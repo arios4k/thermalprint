@@ -38,9 +38,9 @@ The **Windows 11** workflow requires the tag to match the Cargo version and all 
 
 ### Automatic Store submission
 
-After the build, the workflow's **store** job uploads the MSIX to Partner Center, applies [`store-listing.json`](store-listing.json) to every listing language, and submits the update for certification. The job runs [`submit-store.ps1`](submit-store.ps1) with the [Microsoft Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) (`msstore`). It keeps the price, trial, descriptions, and screenshots that are live.
+After the build, the workflow's **store** job uploads the MSIX to Partner Center, applies [`store-listing.json`](store-listing.json) to every listing language, and submits the update for certification. The job runs [`submit-store.ps1`](submit-store.ps1) with the [Microsoft Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) (`msstore`). It keeps the price, trial, descriptions, and screenshots that are live. Each language's `features` list replaces the one in Partner Center, so edit features in `store-listing.json`.
 
-Before each release, update `store-listing.json`: set `version` and write `releaseNotes` ("What's new in this version") in all six languages. Keep `searchTerms` to at most 7 terms per language, each no longer than 30 characters, with no more than 21 words in total and no word repeated. `tests/store_listing.rs` checks these limits and fails when the version does not match `Cargo.toml`.
+Before each release, update `store-listing.json`: set `version`, write `releaseNotes` ("What's new in this version"), and update `features` (up to 20, each 200 characters at most) in all six languages. Keep `searchTerms` to at most 7 terms per language, each no longer than 30 characters, with no more than 21 words in total and no word repeated. `tests/store_listing.rs` checks these limits and fails when the version does not match `Cargo.toml`.
 
 To keep the submission as a draft for a final review in Partner Center, set the repository variable `THERMALPRINT_STORE_SUBMIT` to `draft`. To leave the Store alone for a release, for example a Linux-only fix while an earlier update is still in certification, set it to `skip`, and remove it afterwards.
 

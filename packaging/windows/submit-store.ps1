@@ -6,11 +6,13 @@ Uploads a Store MSIX to Partner Center, applies store-listing.json, and submits 
 Requires the Microsoft Store Developer CLI (msstore), already configured with `msstore reconfigure`.
 The steps run in this order because `msstore publish` replaces any pending draft:
   1. Upload the package into a new draft (no commit).
-  2. Read the draft, set release notes, search terms and short description for every language.
+  2. Read the draft, set release notes, search terms, short description and features for every
+     language.
      A language the Store does not have yet, or has nothing filled in for, gets its title,
      description and screenshots from its `newListing` entry.
   3. Upload any new screenshots, save the draft, then commit it for certification (unless -NoSubmit).
-Existing descriptions and screenshots are kept from the live listing. The base price tier and trial
+Existing descriptions and screenshots are kept from the live listing; features come from
+store-listing.json, so edit them there rather than in Partner Center. The base price tier and trial
 come from store-listing.json and are checked in the draft before it is submitted.
 #>
 param(
@@ -91,7 +93,8 @@ foreach ($language in $listing.listings.PSObject.Properties.Name) {
     Set-Field $base 'ReleaseNotes' $wanted.releaseNotes
     Set-Field $base 'Keywords' @($wanted.searchTerms)
     Set-Field $base 'ShortDescription' $wanted.shortDescription
-    Write-Host "$language listing: release notes, $($wanted.searchTerms.Count) search terms, short description"
+    Set-Field $base 'Features' @($wanted.features)
+    Write-Host "$language listing: release notes, $($wanted.searchTerms.Count) search terms, short description, $(@($wanted.features).Count) features"
 }
 if (!$submission.Pricing) { throw 'The draft has no pricing. Nothing was submitted; check Pricing and availability in Partner Center.' }
 Set-Field $submission.Pricing 'PriceId' $priceId
@@ -138,6 +141,9 @@ foreach ($language in $listing.listings.PSObject.Properties.Name) {
     $want = @($listing.listings.$language.searchTerms) -join '|'
     $have = @($base.Keywords) -join '|'
     if ($have -ne $want) { throw "$language search terms did not save (have '$have')." }
+    if ((@($base.Features) -join '|') -ne (@($listing.listings.$language.features) -join '|')) {
+        throw "$language features did not save."
+    }
     if ($base.ReleaseNotes -ne $listing.listings.$language.releaseNotes) { throw "$language release notes did not save." }
 }
 # Never commit a draft whose price or trial differs from what the app is sold at.

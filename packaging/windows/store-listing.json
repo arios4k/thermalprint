@@ -17,6 +17,20 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
+      "features": [
+        "Design labels with text, images, shapes, barcodes and QR codes, with free-angle rotation and alignment tools.",
+        "Import PDF and image labels, crop away unwanted content, and preview the result before printing.",
+        "Create Code 128, GS1, Data Matrix and QR codes, with checks for content, size and clear space before printing.",
+        "Start with shipping, address, inventory, cable, price, shelf and product QR templates, or save your own reusable designs.",
+        "Print through Windows printer queues with controls for label dimensions, DPI, copies, margins and alignment.",
+        "Set up your printer with a guided assistant and save named label stock profiles for each printer.",
+        "Print batches from CSV data, numbered label runs, or multiple labels arranged on A4 and Letter sheets.",
+        "Watch a folder for incoming labels, with optional automatic printing, background tray controls and startup at login.",
+        "Avoid duplicate automatic jobs with content-based protection that remembers renamed files and survives restarts.",
+        "Review recent print history and confirm reprints using the recorded printer and rendering settings.",
+        "Export labels as PDF, PNG or SVG, and generate ZPL or TSPL for compatible printers.",
+        "Process label files on your device, with English, Spanish, German, French, Portuguese (Brazil) and Italian interfaces and light or dark themes."
+      ],
       "releaseNotes": "Version 0.20.0\n• New languages: Portuguese (Brazil) and Italian.\n• Status messages, error messages and the printing terms guide are now translated in Spanish, German, French, Portuguese and Italian.\n• Templates and sample label text are written in your language, and shrink to stay inside their boxes.\n• Fixes the Spanish printer setup assistant and several cut-off labels."
     },
     "es": {
@@ -29,6 +43,20 @@
         "pegatinas dirección sobres",
         "inventario activos",
         "albarán ZPL PDF recortar"
+      ],
+      "features": [
+        "Diseña etiquetas con texto, imágenes, formas, códigos de barras y QR, con giro libre y herramientas de alineación.",
+        "Importa etiquetas PDF e imágenes, recorta el contenido útil y revisa la vista previa antes de imprimir.",
+        "Crea códigos Code 128, GS1, Data Matrix y QR, con comprobaciones de contenido, tamaño y espacio libre antes de imprimir.",
+        "Usa plantillas de envío, direcciones, inventario, cables, precios, estantes y productos QR, o guarda tus propios diseños.",
+        "Imprime mediante las colas de Windows y ajusta dimensiones, DPI, copias, márgenes y alineación.",
+        "Configura la impresora con un asistente y guarda perfiles de etiquetas con nombre para cada impresora.",
+        "Imprime lotes desde datos CSV, etiquetas numeradas o varias etiquetas en hojas A4 y Carta.",
+        "Supervisa una carpeta con impresión automática opcional, controles en la bandeja del sistema e inicio al iniciar sesión.",
+        "Evita trabajos automáticos duplicados mediante reconocimiento del contenido, incluso al renombrar archivos o reiniciar.",
+        "Consulta el historial y confirma reimpresiones con los ajustes de impresora y de salida guardados.",
+        "Exporta etiquetas como PDF, PNG o SVG y genera ZPL o TSPL para impresoras compatibles.",
+        "Procesa los archivos en tu dispositivo, con interfaz en inglés, español, alemán, francés, portugués (Brasil) e italiano, y temas claro y oscuro."
       ],
       "releaseNotes": "Versión 0.20.0\n• Nuevos idiomas: portugués (Brasil) e italiano.\n• Los mensajes de estado y de error y la guía de términos de impresión ya están traducidos al español, alemán, francés, portugués e italiano.\n• Las plantillas y el texto de ejemplo de las etiquetas aparecen en tu idioma y se reducen para caber en su caja.\n• Corrige el asistente de configuración en español y varios textos cortados."
     },
@@ -43,6 +71,20 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
+      "features": [
+        "Gestalten Sie Etiketten mit Text, Bildern, Formen, Barcodes und QR-Codes sowie freier Drehung und Ausrichtung.",
+        "Importieren Sie PDF- und Bildetiketten, schneiden Sie den gewünschten Inhalt zu und prüfen Sie die Druckvorschau.",
+        "Erstellen Sie Code 128, GS1, Data Matrix und QR-Codes mit Prüfung von Inhalt, Größe und Freiraum vor dem Druck.",
+        "Nutzen Sie Vorlagen für Versand, Adressen, Bestand, Kabel, Preise, Regale und Produkt-QR oder speichern Sie eigene Designs.",
+        "Drucken Sie über Windows-Druckerwarteschlangen mit Einstellungen für Etikettengröße, DPI, Kopien, Ränder und Ausrichtung.",
+        "Richten Sie Drucker mit einem Assistenten ein und speichern Sie benannte Etikettenprofile für jeden Drucker.",
+        "Drucken Sie Serien aus CSV-Daten, nummerierte Etiketten oder mehrere Etiketten auf A4- und Letter-Bögen.",
+        "Überwachen Sie einen Ordner mit optionalem automatischem Druck, Steuerung im Infobereich und Start bei der Anmeldung.",
+        "Vermeiden Sie doppelte automatische Aufträge mit Inhaltserkennung, auch nach Umbenennen oder Neustart.",
+        "Prüfen Sie den Druckverlauf und bestätigen Sie Nachdrucke mit den gespeicherten Drucker- und Ausgabeeinstellungen.",
+        "Exportieren Sie als PDF, PNG oder SVG und erzeugen Sie ZPL oder TSPL für kompatible Drucker.",
+        "Verarbeiten Sie Dateien auf Ihrem Gerät, auf Englisch, Spanisch, Deutsch, Französisch, Portugiesisch (Brasilien) oder Italienisch, mit hellem oder dunklem Design."
+      ],
       "releaseNotes": "Version 0.20.0\n• Neue Sprachen: Portugiesisch (Brasilien) und Italienisch.\n• Statusmeldungen, Fehlermeldungen und die Erklärungen der Druckbegriffe sind jetzt auf Spanisch, Deutsch, Französisch, Portugiesisch und Italienisch übersetzt.\n• Vorlagen und Beispieltexte erscheinen in Ihrer Sprache und werden passend verkleinert.\n• Behebt mehrere abgeschnittene Beschriftungen."
     },
     "fr": {
@@ -56,6 +98,20 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
+      "features": [
+        "Créez des étiquettes avec texte, images, formes, codes-barres et QR, avec rotation libre et outils d’alignement.",
+        "Importez des PDF et des images, recadrez le contenu utile et prévisualisez le résultat avant impression.",
+        "Créez des codes Code 128, GS1, Data Matrix et QR, avec vérification du contenu, de la taille et de l’espace libre.",
+        "Utilisez des modèles d’expédition, d’adresse, de stock, de câble, de prix, de rayon et de produit QR, ou enregistrez vos propres modèles.",
+        "Imprimez avec les files Windows et réglez les dimensions, les DPI, le nombre de copies, les marges et l’alignement.",
+        "Configurez l’imprimante avec un assistant et enregistrez des profils de supports nommés pour chaque imprimante.",
+        "Imprimez des séries à partir de CSV, des étiquettes numérotées ou plusieurs étiquettes sur une feuille A4 ou Letter.",
+        "Surveillez un dossier avec impression automatique en option, commandes dans la zone de notification et démarrage à la connexion.",
+        "Évitez les impressions automatiques en double grâce à une protection qui reconnaît les fichiers renommés et persiste après redémarrage.",
+        "Consultez l’historique et confirmez une réimpression avec les réglages d’imprimante et de rendu enregistrés.",
+        "Exportez en PDF, PNG ou SVG et générez du ZPL ou du TSPL pour les imprimantes compatibles.",
+        "Traitez les fichiers sur votre appareil, avec une interface en anglais, espagnol, allemand, français, portugais (Brésil) ou italien, et un thème clair ou sombre."
+      ],
       "releaseNotes": "Version 0.20.0\n• Nouvelles langues : portugais (Brésil) et italien.\n• Les messages d’état et d’erreur et le guide des termes d’impression sont traduits en espagnol, allemand, français, portugais et italien.\n• Les modèles et les textes d’exemple sont rédigés dans votre langue et rétrécissent pour tenir dans leur cadre.\n• Corrige plusieurs libellés tronqués."
     },
     "pt-br": {
@@ -68,6 +124,20 @@
         "inventário patrimônio estoque",
         "criador rótulos",
         "recortar PDF ZPL"
+      ],
+      "features": [
+        "Crie etiquetas com texto, imagens, formas, códigos de barras e QR, com rotação livre e ferramentas de alinhamento.",
+        "Importe etiquetas em PDF e imagem, recorte o que não precisa e pré-visualize o resultado antes de imprimir.",
+        "Crie códigos Code 128, GS1, Data Matrix e QR, com verificação de conteúdo, tamanho e área livre antes de imprimir.",
+        "Comece com modelos de envio, endereço, estoque, cabo, preço, prateleira e QR de produto, ou salve os seus.",
+        "Imprima pelas filas de impressão do Windows, controlando dimensões, DPI, cópias, margens e alinhamento.",
+        "Configure a impressora com um assistente e salve perfis de etiquetas com nome para cada impressora.",
+        "Imprima lotes a partir de CSV, sequências numeradas ou várias etiquetas em folhas A4 e Carta.",
+        "Monitore uma pasta de etiquetas, com impressão automática opcional, controles na bandeja e início com a sessão.",
+        "Evite impressões automáticas duplicadas com proteção por conteúdo que reconhece arquivos renomeados e persiste após reiniciar.",
+        "Revise o histórico de impressão e confirme reimpressões com as configurações de impressora e saída registradas.",
+        "Exporte etiquetas em PDF, PNG ou SVG e gere ZPL ou TSPL para impressoras compatíveis.",
+        "Processe os arquivos no seu dispositivo, com interface em inglês, espanhol, alemão, francês, português (Brasil) ou italiano e temas claro ou escuro."
       ],
       "releaseNotes": "Versão 0.20.0\n• Novos idiomas: português (Brasil) e italiano.\n• Mensagens de status, mensagens de erro e o guia de termos de impressão agora estão traduzidos para espanhol, alemão, francês, português e italiano.\n• Os modelos e o texto de exemplo das etiquetas aparecem no seu idioma e diminuem para caber na caixa.\n• Corrige vários textos cortados.",
       "newListing": {
@@ -90,6 +160,20 @@
         "indirizzi buste",
         "inventario magazzino",
         "ritaglia PDF ZPL"
+      ],
+      "features": [
+        "Disegna etichette con testo, immagini, forme, codici a barre e QR, con rotazione libera e strumenti di allineamento.",
+        "Importa etichette PDF e immagini, ritaglia il contenuto superfluo e guarda l’anteprima prima di stampare.",
+        "Crea codici Code 128, GS1, Data Matrix e QR, con controlli su contenuto, dimensioni e spazio libero prima della stampa.",
+        "Parti dai modelli per spedizioni, indirizzi, magazzino, cavi, prezzi, scaffali e QR di prodotto, o salva i tuoi.",
+        "Stampa tramite le code di stampa di Windows, regolando dimensioni, DPI, copie, margini e allineamento.",
+        "Configura la stampante con una procedura guidata e salva profili etichette con nome per ogni stampante.",
+        "Stampa serie da dati CSV, numerazioni progressive o più etichette su fogli A4 e Letter.",
+        "Monitora una cartella di etichette, con stampa automatica facoltativa, comandi nell’area di notifica e avvio all’accesso.",
+        "Evita stampe automatiche doppie con una protezione basata sul contenuto, che riconosce i file rinominati anche dopo il riavvio.",
+        "Controlla la cronologia di stampa e conferma le ristampe con le impostazioni di stampante e uscita registrate.",
+        "Esporta le etichette in PDF, PNG o SVG e genera ZPL o TSPL per stampanti compatibili.",
+        "Elabora i file sul tuo dispositivo, con interfaccia in inglese, spagnolo, tedesco, francese, portoghese (Brasile) o italiano e temi chiaro o scuro."
       ],
       "releaseNotes": "Versione 0.20.0\n• Nuove lingue: portoghese (Brasile) e italiano.\n• Messaggi di stato, messaggi di errore e la guida ai termini di stampa sono ora tradotti in spagnolo, tedesco, francese, portoghese e italiano.\n• I modelli e i testi di esempio delle etichette sono nella tua lingua e si rimpiccioliscono per stare nel riquadro.\n• Corregge diversi testi tagliati.",
       "newListing": {

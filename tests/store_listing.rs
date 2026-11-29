@@ -60,6 +60,28 @@ fn the_package_declares_exactly_the_listed_languages() {
     assert_eq!(declared, LANGUAGES);
 }
 
+/// The submission replaces each listing's features with these, so every language needs them.
+#[test]
+fn every_listing_has_the_same_number_of_features_within_store_limits() {
+    let listing = listing();
+    let mut counts = HashSet::new();
+    for language in LANGUAGES {
+        let features = listing["listings"][language]["features"]
+            .as_array()
+            .unwrap_or_else(|| panic!("{language} needs features"));
+        assert!((1..=20).contains(&features.len()), "{language}");
+        counts.insert(features.len());
+        for feature in features {
+            let feature = feature.as_str().expect("features are strings");
+            assert!(
+                !feature.trim().is_empty() && feature.chars().count() <= 200,
+                "{language}: \"{feature}\" must be 1 to 200 characters"
+            );
+        }
+    }
+    assert_eq!(counts.len(), 1, "a language is missing a feature");
+}
+
 /// Languages added after the first submission carry what the Store needs to create them.
 #[test]
 fn new_listings_have_a_title_description_and_store_sized_screenshots() {
