@@ -16,6 +16,7 @@ description: |
   Prepare shipping labels
   - Import PDF and image labels (PNG, JPEG, TIFF, BMP, WebP) from carriers and marketplaces such as Vinted, eBay, Etsy, Shopify, USPS, UPS, and FedEx. No account connection is needed.
   - Crop away instructions and whitespace automatically, review the result, and print a queue of labels in order.
+  - Use Assist Crop to suggest a region with offline text recognition and Check label to find codes that went missing during cropping or resizing.
   - Watch a folder such as Downloads: new labels join the queue by themselves, even ones saved while the app was closed, and can optionally print automatically after a short countdown you can cancel.
 
   Design your own labels
@@ -99,6 +100,8 @@ parts:
     stage-packages:
       - cups-client
       - poppler-utils
+      - tesseract-ocr
+      - tesseract-ocr-eng
     override-pull: |
       craftctl default
       craftctl set version="$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')"

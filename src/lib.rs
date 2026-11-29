@@ -12,6 +12,7 @@ pub mod duplicates;
 pub mod export;
 pub mod history;
 pub mod i18n;
+mod label_check;
 pub mod layout;
 pub mod printing;
 pub mod process;

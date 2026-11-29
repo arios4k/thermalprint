@@ -10,7 +10,8 @@ The steps run in this order because `msstore publish` replaces any pending draft
      A language the Store does not have yet, or has nothing filled in for, gets its title,
      description and screenshots from its `newListing` entry.
   3. Upload any new screenshots, save the draft, then commit it for certification (unless -NoSubmit).
-Existing descriptions and screenshots are kept from the live listing. The base price tier and trial
+Existing descriptions are kept. Release screenshots go first, followed by existing screenshots that fit.
+The base price tier and trial
 come from store-listing.json and are checked in the draft before it is submitted.
 #>
 param(
@@ -71,22 +72,34 @@ foreach ($language in $listing.listings.PSObject.Properties.Name) {
     }
     if (!$current.BaseListing) { Set-Field $current 'BaseListing' ([pscustomobject]@{}) }
     $base = $current.BaseListing
-    # Fill only what is missing: the Store may already list a language the package declares,
-    # with no text or pictures yet. Anything already there is kept.
+    # Fill title and description only when the live listing lacks them.
+    $existingImages = @($base.Images | Where-Object { $_ })
+    $existingShots = @($existingImages | Where-Object { $_.ImageType -eq 'Screenshot' })
+    $paths = @($wanted.releaseScreenshots | Where-Object { $_ })
     if ($new) {
         if ([string]::IsNullOrWhiteSpace($base.Title)) { Set-Field $base 'Title' $new.title }
         if ([string]::IsNullOrWhiteSpace($base.Description)) { Set-Field $base 'Description' $new.description }
-        if (!@($base.Images | Where-Object { $_.ImageType -eq 'Screenshot' }).Count) {
-            $images = @(foreach ($path in $new.screenshots) {
-                $file = Join-Path $root $path
-                if (!(Test-Path $file)) { throw "Screenshot not found: $file" }
-                $name = "listings/$language/$(Split-Path -Leaf $file)"
-                $screenshots[$name] = $file
-                [pscustomobject]@{ FileName = $name; FileStatus = 'PendingUpload'; ImageType = 'Screenshot' }
-            })
-            Set-Field $base 'Images' (@($base.Images | Where-Object { $_ }) + $images)
-            Write-Host "$language listing: adding $($images.Count) screenshots"
-        }
+        if (!$existingShots.Count) { $paths += @($new.screenshots) }
+    }
+    if ($paths.Count) {
+        if ($paths.Count -gt 10) { throw "$language has more than ten screenshots to upload." }
+        $images = @(foreach ($path in $paths) {
+            $file = Join-Path $root $path
+            if (!(Test-Path -LiteralPath $file -PathType Leaf)) { throw "Screenshot not found: $file" }
+            $name = "listings/$language/$(Split-Path -Leaf $file)"
+            if ($screenshots.ContainsKey($name)) { throw "Duplicate screenshot name: $name" }
+            $screenshots[$name] = $file
+            [pscustomobject]@{ FileName = $name; FileStatus = 'PendingUpload'; ImageType = 'Screenshot' }
+        })
+        $oldShots = @($existingShots | Where-Object {
+            $leaf = $_.FileName -replace '^.*[/\\]', ''
+            !$screenshots.ContainsKey("listings/$language/$leaf")
+        })
+        $keep = 10 - $images.Count
+        $otherImages = @($existingImages | Where-Object { $_.ImageType -ne 'Screenshot' })
+        if ($keep -gt 0) { $images += @($oldShots | Select-Object -First $keep) }
+        Set-Field $base 'Images' ($otherImages + $images)
+        Write-Host "$language listing: uploading $($paths.Count) screenshots"
     }
     Set-Field $base 'ReleaseNotes' $wanted.releaseNotes
     Set-Field $base 'Keywords' @($wanted.searchTerms)
@@ -139,6 +152,12 @@ foreach ($language in $listing.listings.PSObject.Properties.Name) {
     $have = @($base.Keywords) -join '|'
     if ($have -ne $want) { throw "$language search terms did not save (have '$have')." }
     if ($base.ReleaseNotes -ne $listing.listings.$language.releaseNotes) { throw "$language release notes did not save." }
+    foreach ($path in @($listing.listings.$language.releaseScreenshots | Where-Object { $_ })) {
+        $name = "listings/$language/$(Split-Path -Leaf $path)"
+        if (!($base.Images | Where-Object { $_.FileName -eq $name -and $_.ImageType -eq 'Screenshot' })) {
+            throw "$language screenshot did not save: $name"
+        }
+    }
 }
 # Never commit a draft whose price or trial differs from what the app is sold at.
 if ($saved.Pricing.PriceId -ne $priceId) {

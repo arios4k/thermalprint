@@ -86,6 +86,28 @@ fn new_listings_have_a_title_description_and_store_sized_screenshots() {
 }
 
 #[test]
+fn release_screenshots_cover_both_features_in_every_language() {
+    let listing = listing();
+    for language in LANGUAGES {
+        let screenshots = listing["listings"][language]["releaseScreenshots"]
+            .as_array()
+            .unwrap_or_else(|| panic!("{language} needs release screenshots"));
+        assert_eq!(screenshots.len(), 2);
+        for (path, feature) in screenshots.iter().zip(["assist-crop", "label-check"]) {
+            let path = path.as_str().expect("screenshot paths are strings");
+            assert_eq!(
+                path,
+                format!("docs/store/screenshots/{language}/{feature}.png")
+            );
+            let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path);
+            let (width, height) =
+                image::image_dimensions(&file).unwrap_or_else(|error| panic!("{path}: {error}"));
+            assert!(width >= 1366 && height >= 768, "{path} is too small");
+        }
+    }
+}
+
+#[test]
 fn search_terms_fit_the_store_rules_and_never_repeat_a_word() {
     let listing = listing();
     for language in LANGUAGES {

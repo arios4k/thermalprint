@@ -1,6 +1,6 @@
 [package]
 name = "thermalprint"
-version = "0.20.0"
+version = "0.21.0"
 edition = "2024"
 authors = ["Alexis Rios-Negron"]
 rust-version = "1.96"
@@ -33,6 +33,7 @@ csv = "1"
 tray-icon = { version = "0.26.1", default-features = false, features = ["ksni"] }
 sha2 = "0.10"
 fs2 = "0.4"
+rxing = { version = "0.9.3", default-features = false, features = ["encoding_rs", "decoders", "full_barcode_format_support", "multi_barcode_readers"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 zbus = "5.19"
