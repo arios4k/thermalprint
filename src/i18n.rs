@@ -146,6 +146,60 @@ macro_rules! trf {
 pub(crate) use trf;
 
 const ES: &[(&str, &str)] = &[
+    ("Check label", "Comprobar etiqueta"),
+    (
+        "Compare barcodes in the original and prepared label",
+        "Comparar los códigos de barras del original y de la etiqueta preparada",
+    ),
+    ("Checking barcodes…", "Comprobando códigos de barras…"),
+    (
+        "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
+        "{matched} coinciden y {missing} faltan o no se pueden leer. Revisa el recorte y el tamaño de la etiqueta.",
+    ),
+    (
+        "Matching barcode values ({count}). Scan a test print to confirm.",
+        "Valores de códigos de barras coincidentes ({count}). Escanea una impresión de prueba para confirmarlo.",
+    ),
+    (
+        "No barcode could be read in the original. The label could not be verified.",
+        "No se pudo leer ningún código de barras en el original. No se pudo verificar la etiqueta.",
+    ),
+    ("Show code locations", "Mostrar ubicación de los códigos"),
+    (
+        "Label Check could not finish. Try again.",
+        "No se pudo completar la comprobación. Inténtalo de nuevo.",
+    ),
+    ("Assist Crop", "Recorte asistido"),
+    (
+        "Use local text recognition to suggest a shipping label region",
+        "Usar el reconocimiento de texto local para sugerir una zona de la etiqueta de envío",
+    ),
+    (
+        "Looking for shipping label text…",
+        "Buscando texto de la etiqueta de envío…",
+    ),
+    (
+        "The blue outline on the original page shows the suggested crop.",
+        "El contorno azul de la página original muestra el recorte sugerido.",
+    ),
+    ("Use suggested crop", "Usar recorte sugerido"),
+    ("Dismiss suggestion", "Descartar sugerencia"),
+    (
+        "No clear shipping label found. Choose a region or adjust the crop manually.",
+        "No se encontró una etiqueta de envío clara. Selecciona una zona o ajusta el recorte manualmente.",
+    ),
+    (
+        "Install Tesseract with English language data and make it available on PATH to use Assist Crop.",
+        "Instala Tesseract con los datos de idioma inglés y añádelo a PATH para usar el recorte asistido.",
+    ),
+    (
+        "Tesseract could not read the page. Check that its English language data is installed.",
+        "Tesseract no pudo leer la página. Comprueba que estén instalados los datos de idioma inglés.",
+    ),
+    (
+        "Could not read the OCR result.",
+        "No se pudo leer el resultado del reconocimiento de texto.",
+    ),
     ("No matches", "Sin coincidencias"),
     ("Open ThermalPrint", "Abrir ThermalPrint"),
     ("Check barcodes", "Comprobar códigos"),
@@ -3309,6 +3363,60 @@ const ES: &[(&str, &str)] = &[
     ("Printed with ThermalPrint", "Impreso con ThermalPrint"),
 ];
 const DE: &[(&str, &str)] = &[
+    ("Check label", "Etikett prüfen"),
+    (
+        "Compare barcodes in the original and prepared label",
+        "Barcodes im Original und auf dem vorbereiteten Etikett vergleichen",
+    ),
+    ("Checking barcodes…", "Barcodes werden geprüft…"),
+    (
+        "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
+        "{matched} stimmen überein, {missing} fehlen oder sind unlesbar. Prüfe Zuschnitt und Etikettengröße.",
+    ),
+    (
+        "Matching barcode values ({count}). Scan a test print to confirm.",
+        "Übereinstimmende Barcodewerte ({count}). Scanne zur Bestätigung einen Testdruck.",
+    ),
+    (
+        "No barcode could be read in the original. The label could not be verified.",
+        "Im Original war kein Barcode lesbar. Das Etikett konnte nicht geprüft werden.",
+    ),
+    ("Show code locations", "Codepositionen anzeigen"),
+    (
+        "Label Check could not finish. Try again.",
+        "Die Etikettenprüfung konnte nicht abgeschlossen werden. Versuche es erneut.",
+    ),
+    ("Assist Crop", "Zuschnitthilfe"),
+    (
+        "Use local text recognition to suggest a shipping label region",
+        "Mit lokaler Texterkennung einen Bereich für das Versandetikett vorschlagen",
+    ),
+    (
+        "Looking for shipping label text…",
+        "Text des Versandetiketts wird gesucht…",
+    ),
+    (
+        "The blue outline on the original page shows the suggested crop.",
+        "Der blaue Rahmen auf der Originalseite zeigt den vorgeschlagenen Zuschnitt.",
+    ),
+    ("Use suggested crop", "Vorgeschlagenen Zuschnitt verwenden"),
+    ("Dismiss suggestion", "Vorschlag verwerfen"),
+    (
+        "No clear shipping label found. Choose a region or adjust the crop manually.",
+        "Kein eindeutiges Versandetikett gefunden. Wähle einen Bereich oder passe den Zuschnitt manuell an.",
+    ),
+    (
+        "Install Tesseract with English language data and make it available on PATH to use Assist Crop.",
+        "Installiere Tesseract mit englischen Sprachdaten und füge es zu PATH hinzu, um die Zuschnitthilfe zu nutzen.",
+    ),
+    (
+        "Tesseract could not read the page. Check that its English language data is installed.",
+        "Tesseract konnte die Seite nicht lesen. Prüfe, ob die englischen Sprachdaten installiert sind.",
+    ),
+    (
+        "Could not read the OCR result.",
+        "Das Ergebnis der Texterkennung konnte nicht gelesen werden.",
+    ),
     ("No matches", "Keine Treffer"),
     ("Open ThermalPrint", "ThermalPrint öffnen"),
     ("Check barcodes", "Barcodes prüfen"),
@@ -6391,6 +6499,60 @@ const DE: &[(&str, &str)] = &[
     ("Printed with ThermalPrint", "Gedruckt mit ThermalPrint"),
 ];
 const FR: &[(&str, &str)] = &[
+    ("Check label", "Vérifier l’étiquette"),
+    (
+        "Compare barcodes in the original and prepared label",
+        "Comparer les codes-barres de l’original et de l’étiquette préparée",
+    ),
+    ("Checking barcodes…", "Vérification des codes-barres…"),
+    (
+        "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
+        "{matched} correspondent et {missing} sont manquants ou illisibles. Vérifiez le recadrage et la taille de l’étiquette.",
+    ),
+    (
+        "Matching barcode values ({count}). Scan a test print to confirm.",
+        "Valeurs de codes-barres correspondantes ({count}). Scannez une impression de test pour confirmer.",
+    ),
+    (
+        "No barcode could be read in the original. The label could not be verified.",
+        "Aucun code-barres n’a pu être lu dans l’original. L’étiquette n’a pas pu être vérifiée.",
+    ),
+    ("Show code locations", "Afficher l’emplacement des codes"),
+    (
+        "Label Check could not finish. Try again.",
+        "La vérification de l’étiquette n’a pas abouti. Réessayez.",
+    ),
+    ("Assist Crop", "Recadrage assisté"),
+    (
+        "Use local text recognition to suggest a shipping label region",
+        "Utiliser la reconnaissance de texte locale pour proposer une zone d’étiquette d’expédition",
+    ),
+    (
+        "Looking for shipping label text…",
+        "Recherche du texte de l’étiquette d’expédition…",
+    ),
+    (
+        "The blue outline on the original page shows the suggested crop.",
+        "Le contour bleu sur la page d’origine indique le recadrage proposé.",
+    ),
+    ("Use suggested crop", "Utiliser le recadrage proposé"),
+    ("Dismiss suggestion", "Ignorer la suggestion"),
+    (
+        "No clear shipping label found. Choose a region or adjust the crop manually.",
+        "Aucune étiquette d’expédition clairement identifiable. Choisissez une zone ou ajustez le recadrage manuellement.",
+    ),
+    (
+        "Install Tesseract with English language data and make it available on PATH to use Assist Crop.",
+        "Installez Tesseract avec les données pour l’anglais et ajoutez-le au PATH pour utiliser le recadrage assisté.",
+    ),
+    (
+        "Tesseract could not read the page. Check that its English language data is installed.",
+        "Tesseract n’a pas pu lire la page. Vérifiez que les données pour l’anglais sont installées.",
+    ),
+    (
+        "Could not read the OCR result.",
+        "Impossible de lire le résultat de la reconnaissance de texte.",
+    ),
     ("No matches", "Aucun résultat"),
     ("Open ThermalPrint", "Ouvrir ThermalPrint"),
     ("Check barcodes", "Vérifier les codes"),
@@ -9564,6 +9726,60 @@ const FR: &[(&str, &str)] = &[
 ];
 
 const PT: &[(&str, &str)] = &[
+    ("Check label", "Verificar etiqueta"),
+    (
+        "Compare barcodes in the original and prepared label",
+        "Comparar os códigos de barras no original e na etiqueta preparada",
+    ),
+    ("Checking barcodes…", "Verificando códigos de barras…"),
+    (
+        "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
+        "{matched} correspondem e {missing} estão ausentes ou ilegíveis. Verifique o recorte e o tamanho da etiqueta.",
+    ),
+    (
+        "Matching barcode values ({count}). Scan a test print to confirm.",
+        "Valores de códigos de barras correspondentes ({count}). Escaneie uma impressão de teste para confirmar.",
+    ),
+    (
+        "No barcode could be read in the original. The label could not be verified.",
+        "Nenhum código de barras pôde ser lido no original. Não foi possível verificar a etiqueta.",
+    ),
+    ("Show code locations", "Mostrar a localização dos códigos"),
+    (
+        "Label Check could not finish. Try again.",
+        "Não foi possível concluir a verificação da etiqueta. Tente novamente.",
+    ),
+    ("Assist Crop", "Recorte assistido"),
+    (
+        "Use local text recognition to suggest a shipping label region",
+        "Usar o reconhecimento de texto local para sugerir uma área da etiqueta de envio",
+    ),
+    (
+        "Looking for shipping label text…",
+        "Procurando texto da etiqueta de envio…",
+    ),
+    (
+        "The blue outline on the original page shows the suggested crop.",
+        "O contorno azul na página original mostra o recorte sugerido.",
+    ),
+    ("Use suggested crop", "Usar recorte sugerido"),
+    ("Dismiss suggestion", "Dispensar sugestão"),
+    (
+        "No clear shipping label found. Choose a region or adjust the crop manually.",
+        "Nenhuma etiqueta de envio foi identificada com clareza. Escolha uma área ou ajuste o recorte manualmente.",
+    ),
+    (
+        "Install Tesseract with English language data and make it available on PATH to use Assist Crop.",
+        "Instale o Tesseract com os dados de idioma em inglês e adicione-o ao PATH para usar o recorte assistido.",
+    ),
+    (
+        "Tesseract could not read the page. Check that its English language data is installed.",
+        "O Tesseract não conseguiu ler a página. Verifique se os dados de idioma em inglês estão instalados.",
+    ),
+    (
+        "Could not read the OCR result.",
+        "Não foi possível ler o resultado do reconhecimento de texto.",
+    ),
     ("No matches", "Nenhum resultado"),
     ("Open ThermalPrint", "Abrir o ThermalPrint"),
     ("Check barcodes", "Verificar códigos"),
@@ -12695,6 +12911,60 @@ const PT: &[(&str, &str)] = &[
 ];
 
 const IT: &[(&str, &str)] = &[
+    ("Check label", "Controlla etichetta"),
+    (
+        "Compare barcodes in the original and prepared label",
+        "Confronta i codici a barre nell’originale e nell’etichetta preparata",
+    ),
+    ("Checking barcodes…", "Controllo dei codici a barre…"),
+    (
+        "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
+        "{matched} corrispondono e {missing} mancano o sono illeggibili. Controlla il ritaglio e le dimensioni dell’etichetta.",
+    ),
+    (
+        "Matching barcode values ({count}). Scan a test print to confirm.",
+        "Valori dei codici a barre corrispondenti ({count}). Scansiona una stampa di prova per confermare.",
+    ),
+    (
+        "No barcode could be read in the original. The label could not be verified.",
+        "Non è stato possibile leggere alcun codice a barre nell’originale. L’etichetta non ha potuto essere verificata.",
+    ),
+    ("Show code locations", "Mostra la posizione dei codici"),
+    (
+        "Label Check could not finish. Try again.",
+        "Impossibile completare il controllo dell’etichetta. Riprova.",
+    ),
+    ("Assist Crop", "Ritaglio assistito"),
+    (
+        "Use local text recognition to suggest a shipping label region",
+        "Usa il riconoscimento locale del testo per suggerire un’area dell’etichetta di spedizione",
+    ),
+    (
+        "Looking for shipping label text…",
+        "Ricerca del testo dell’etichetta di spedizione…",
+    ),
+    (
+        "The blue outline on the original page shows the suggested crop.",
+        "Il contorno blu sulla pagina originale mostra il ritaglio suggerito.",
+    ),
+    ("Use suggested crop", "Usa ritaglio suggerito"),
+    ("Dismiss suggestion", "Ignora suggerimento"),
+    (
+        "No clear shipping label found. Choose a region or adjust the crop manually.",
+        "Nessuna etichetta di spedizione chiaramente riconoscibile. Scegli un’area o regola il ritaglio manualmente.",
+    ),
+    (
+        "Install Tesseract with English language data and make it available on PATH to use Assist Crop.",
+        "Installa Tesseract con i dati per l’inglese e aggiungilo al PATH per usare il ritaglio assistito.",
+    ),
+    (
+        "Tesseract could not read the page. Check that its English language data is installed.",
+        "Tesseract non ha potuto leggere la pagina. Verifica che i dati per l’inglese siano installati.",
+    ),
+    (
+        "Could not read the OCR result.",
+        "Impossibile leggere il risultato del riconoscimento del testo.",
+    ),
     ("No matches", "Nessun risultato"),
     ("Open ThermalPrint", "Apri ThermalPrint"),
     ("Check barcodes", "Controlla codici"),

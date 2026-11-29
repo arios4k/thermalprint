@@ -1,4 +1,5 @@
 mod about;
+mod label_check;
 mod navigation;
 mod notices;
 mod screenshots;
@@ -47,6 +48,12 @@ enum Area {
 }
 enum Message {
     Loaded(Arc<Page>, Detection),
+    CropAssisted(Arc<Page>, Crop, anyhow::Result<Option<Crop>>),
+    LabelChecked(
+        Arc<Output>,
+        label_check::Target,
+        anyhow::Result<crate::label_check::Report>,
+    ),
     Files(Vec<PathBuf>),
     BatchDone {
         /// Queue positions that were submitted.
@@ -131,6 +138,10 @@ pub struct ThermalPrint {
     designer: Designer,
     page: Option<Arc<Page>>,
     detection: Option<Detection>,
+    assisted_crop: Option<Crop>,
+    finding_crop: bool,
+    checking_label: bool,
+    label_check: Option<(label_check::Target, crate::label_check::Report)>,
     crop: Crop,
     output: Option<Arc<Output>>,
     original_texture: Option<egui::TextureHandle>,
@@ -255,6 +266,10 @@ impl ThermalPrint {
             designer: Designer::new(),
             page: None,
             detection: None,
+            assisted_crop: None,
+            finding_crop: false,
+            checking_label: false,
+            label_check: None,
             crop: Crop::FULL,
             output: None,
             original_texture: None,
@@ -922,6 +937,7 @@ impl ThermalPrint {
         };
         let settings = self.settings.clone();
         self.output = None;
+        self.label_check = None;
         self.output_texture = None;
         self.dirty = false;
         self.task(crate::i18n::tr("Preparing label…"), move || {
@@ -1017,12 +1033,48 @@ impl ThermalPrint {
     }
     fn poll(&mut self, ctx: &egui::Context) {
         while let Ok(msg) = self.rx.try_recv() {
-            if !matches!(msg, Message::Printers(_)) {
+            if !matches!(
+                msg,
+                Message::Printers(_) | Message::CropAssisted(..) | Message::LabelChecked(..)
+            ) {
                 self.busy = false;
             }
             match msg {
                 Message::Files(files) => self.append_files(files),
+                Message::CropAssisted(page, original_crop, result) => {
+                    self.finding_crop = false;
+                    if self.settings.mode == Mode::Automatic
+                        && self.crop == original_crop
+                        && self
+                            .page
+                            .as_ref()
+                            .is_some_and(|current| Arc::ptr_eq(current, &page))
+                    {
+                        match result {
+                            Ok(Some(crop)) => {
+                                self.assisted_crop = Some(crop);
+                                self.original = true;
+                                self.zoom = 1.;
+                            }
+                            Ok(None) => {
+                                self.notices.push(
+                                    crate::i18n::tr("No clear shipping label found. Choose a region or adjust the crop manually."),
+                                    false,
+                                    None,
+                                );
+                            }
+                            Err(error) => {
+                                self.notices.push(format!("{error:#}"), true, None);
+                            }
+                        }
+                    }
+                }
+                Message::LabelChecked(output, target, result) => {
+                    self.finish_label_check(&output, target, result);
+                }
                 Message::Loaded(page, d) => {
+                    self.label_check = None;
+                    self.assisted_crop = None;
                     let auto = (page.clone(), d.needs_review, d.proposed);
                     let selected = if let Some(i) = self.loading_selection.take() {
                         i
@@ -3184,12 +3236,13 @@ impl ThermalPrint {
                 (Mode::Manual, "Crop label", "Manual", "Manually adjust the crop on the original document"),
                 (Mode::FullPage, "Blank custom", "Full page", "Use the entire page without cropping"),
             ] { if crate::designer_ui::icon_action(ui, icon, label, tip, true, self.settings.mode == mode).clicked() { self.settings.mode = mode; } }});
-            if self.settings.mode!=old_mode {self.dirty=true;self.drag=None;self.zoom=1.;match self.settings.mode {Mode::Automatic=>{self.original=false;if let Some(d)=&self.detection {self.crop=d.proposed;self.reviewed = !d.needs_review;}},Mode::Manual=>{self.original=true;self.reviewed=false;},Mode::FullPage=>{self.original=false;self.reviewed=true;}}}
-            if self.settings.mode==Mode::Automatic && let Some(d)=self.detection.clone(){ui.label(RichText::new(d.message).small());if !d.candidates.is_empty(){ui.horizontal_wrapped(|ui|{for (i,c) in d.candidates.iter().enumerate(){if ui.selectable_label(self.crop==*c,crate::i18n::trf!("Region {value}", value = i+1)).clicked(){self.crop = *c;self.dirty=true;self.original=true;self.reviewed=false;}}});}}
+            if self.settings.mode!=old_mode {self.assisted_crop=None;self.dirty=true;self.drag=None;self.zoom=1.;match self.settings.mode {Mode::Automatic=>{self.original=false;if let Some(d)=&self.detection {self.crop=d.proposed;self.reviewed = !d.needs_review;}},Mode::Manual=>{self.original=true;self.reviewed=false;},Mode::FullPage=>{self.original=false;self.reviewed=true;}}}
+            if self.settings.mode==Mode::Automatic && let Some(d)=self.detection.clone(){ui.label(RichText::new(d.message).small());if !d.candidates.is_empty(){ui.horizontal_wrapped(|ui|{for (i,c) in d.candidates.iter().enumerate(){if ui.selectable_label(self.crop==*c,crate::i18n::trf!("Region {value}", value = i+1)).clicked(){self.assisted_crop=None;self.crop = *c;self.dirty=true;self.original=true;self.reviewed=false;}}});}}
             if self.settings.mode==Mode::Automatic && let Some(d)=self.detection.clone() && d.candidates.len()>1 && d.proposed==Crop::FULL
                 && crate::designer_ui::icon_button(ui, "Import label", &crate::i18n::trf!("Queue all {count} detected regions", count = d.candidates.len())).clicked()
                 && let (Some(i),Some(page))=(self.selected,self.page.as_ref()) {
                         let items=d.candidates.into_iter().map(|crop|QueueItem{thumb:None,path:page.path.clone(),page:page.index,crop,reviewed:false,mode:Mode::Automatic}).collect::<Vec<_>>();
+                        self.assisted_crop=None;
                         self.queue.splice(i..=i,items);
                         self.crop=self.queue[i].crop;
                         self.reviewed=false;
@@ -3197,9 +3250,10 @@ impl ThermalPrint {
                         self.dirty=true;
                         self.status=crate::i18n::tr("Review each detected region before printing all").into();
             }
+            self.assist_crop_controls(ui);
             if self.settings.mode==Mode::Manual {ui.label(RichText::new(crate::i18n::tr("Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.")).small());}
             if self.page.is_some()&&self.settings.mode!=Mode::FullPage {
-                if crate::designer_ui::icon_action(ui, "Fit preview", "Reset to entire page", "Reset the crop to use the entire original page", true, false).clicked(){self.crop=Crop::FULL;self.dirty=true;self.reviewed=false;}
+                if crate::designer_ui::icon_action(ui, "Fit preview", "Reset to entire page", "Reset the crop to use the entire original page", true, false).clicked(){self.assisted_crop=None;self.crop=Crop::FULL;self.dirty=true;self.reviewed=false;}
                 ui.checkbox(&mut self.reviewed,crate::i18n::tr("I checked the crop and barcode edges"));
             }
             });
@@ -3361,6 +3415,71 @@ impl ThermalPrint {
             self.print();
         }
     }
+    fn assist_crop_controls(&mut self, ui: &mut egui::Ui) {
+        use crate::i18n::tr;
+
+        if self.settings.mode != Mode::Automatic
+            || !self
+                .detection
+                .as_ref()
+                .is_some_and(|d| d.needs_review && d.candidates.len() > 1)
+            || self.page.is_none()
+        {
+            return;
+        }
+        if let Some(crop) = self.assisted_crop {
+            ui.label(
+                RichText::new(tr(
+                    "The blue outline on the original page shows the suggested crop.",
+                ))
+                .small(),
+            );
+            ui.horizontal_wrapped(|ui| {
+                if crate::designer_ui::icon_button(ui, "Check", tr("Use suggested crop")).clicked()
+                {
+                    self.assisted_crop = None;
+                    self.settings.mode = Mode::Manual;
+                    self.crop = crop;
+                    self.original = true;
+                    self.reviewed = false;
+                    self.drag = None;
+                    self.dirty = true;
+                }
+                if crate::designer_ui::icon_button(ui, "Close", tr("Dismiss suggestion")).clicked()
+                {
+                    self.assisted_crop = None;
+                }
+            });
+        } else if crate::designer_ui::icon_action(
+            ui,
+            "Auto extract",
+            "Assist Crop",
+            "Use local text recognition to suggest a shipping label region",
+            !self.finding_crop,
+            false,
+        )
+        .clicked()
+            && let (Some(page), Some(detection)) = (self.page.clone(), self.detection.as_ref())
+        {
+            let candidates = detection.candidates.clone();
+            self.finding_crop = true;
+            let tx = self.tx.clone();
+            let ctx = ui.ctx().clone();
+            let original_crop = self.crop;
+            std::thread::spawn(move || {
+                let result = detection::ocr::suggest(&page.image, &candidates);
+                let _ = tx.send(Message::CropAssisted(page, original_crop, result));
+                ctx.request_repaint();
+            });
+        }
+        if self.finding_crop {
+            ui.horizontal(|ui| {
+                ui.spinner();
+                ui.label(tr("Looking for shipping label text…"));
+            });
+        }
+    }
+
     fn preview(&mut self, ui: &mut egui::Ui) {
         ui.horizontal_wrapped(|ui| {
             Self::import_step_heading(ui, "Preview", "Preview");
@@ -3421,6 +3540,7 @@ impl ThermalPrint {
         });
         if self.page.is_some() {
             self.action_bar(ui);
+            self.label_check_controls(ui);
         }
         ui.separator();
         if self.page.is_none() {
@@ -3515,6 +3635,9 @@ impl ThermalPrint {
                     Rect::from_min_max(Pos2::ZERO, Pos2::new(1., 1.)),
                     Color32::WHITE,
                 );
+                if self.original {
+                    self.draw_label_check_markers(ui, rect);
+                }
                 if self.original && self.settings.mode != Mode::FullPage {
                     let crop_rect = Rect::from_min_size(
                         rect.min + Vec2::new(self.crop.x * size.x, self.crop.y * size.y),
@@ -3537,6 +3660,18 @@ impl ThermalPrint {
                             Rect::from_center_size(p, Vec2::splat(9.)),
                             2.,
                             color,
+                        );
+                    }
+                    if let Some(crop) = self.assisted_crop {
+                        let suggested = Rect::from_min_size(
+                            rect.min + Vec2::new(crop.x * size.x, crop.y * size.y),
+                            Vec2::new(crop.w * size.x, crop.h * size.y),
+                        );
+                        ui.painter().rect_stroke(
+                            suggested.shrink(2.),
+                            0.,
+                            Stroke::new(3., Color32::from_rgb(46, 101, 190)),
+                            StrokeKind::Inside,
                         );
                     }
                     if self.settings.mode == Mode::Manual && !self.busy {

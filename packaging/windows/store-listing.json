@@ -1,13 +1,13 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "0.20.0",
+  "version": "0.21.0",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
   },
   "listings": {
     "en-us": {
-      "shortDescription": "Design and print shipping labels, barcodes, and QR codes on thermal and regular printers.",
+      "shortDescription": "Design and print shipping labels, barcodes, and QR codes. Use assisted cropping and check imported codes before printing.",
       "searchTerms": [
         "thermal printer",
         "label maker designer",
@@ -17,10 +17,14 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 0.20.0\n• New languages: Portuguese (Brazil) and Italian.\n• Status messages, error messages and the printing terms guide are now translated in Spanish, German, French, Portuguese and Italian.\n• Templates and sample label text are written in your language, and shrink to stay inside their boxes.\n• Fixes the Spanish printer setup assistant and several cut-off labels."
+      "releaseNotes": "Version 0.21.0\n• Assist Crop suggests a shipping-label region when automatic cropping needs review. It uses a local Tesseract installation with English language data.\n• Check label compares barcodes and QR codes in the original and print-ready images and highlights codes that are missing or unreadable.\n• Both tools run on demand. Automatic printing keeps its existing review rules.",
+      "releaseScreenshots": [
+        "docs/store/screenshots/en-us/assist-crop.png",
+        "docs/store/screenshots/en-us/label-check.png"
+      ]
     },
     "es": {
-      "shortDescription": "Diseña e imprime etiquetas de envío, códigos de barras y QR en impresoras térmicas y convencionales.",
+      "shortDescription": "Diseña e imprime etiquetas de envío y códigos de barras y QR. Usa el recorte asistido y comprueba los códigos importados.",
       "searchTerms": [
         "impresora térmica",
         "etiquetadora diseñador",
@@ -30,10 +34,14 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 0.20.0\n• Nuevos idiomas: portugués (Brasil) e italiano.\n• Los mensajes de estado y de error y la guía de términos de impresión ya están traducidos al español, alemán, francés, portugués e italiano.\n• Las plantillas y el texto de ejemplo de las etiquetas aparecen en tu idioma y se reducen para caber en su caja.\n• Corrige el asistente de configuración en español y varios textos cortados."
+      "releaseNotes": "Versión 0.21.0\n• El recorte asistido sugiere una zona de la etiqueta de envío cuando el recorte automático requiere revisión. Usa una instalación local de Tesseract con datos en inglés.\n• Comprobar etiqueta compara los códigos de barras y QR del original y de la imagen preparada para imprimir, y resalta los que faltan o no se pueden leer.\n• Ambas herramientas se ejecutan a petición. Se mantienen las reglas de revisión de la impresión automática.",
+      "releaseScreenshots": [
+        "docs/store/screenshots/es/assist-crop.png",
+        "docs/store/screenshots/es/label-check.png"
+      ]
     },
     "de": {
-      "shortDescription": "Versandetiketten, Barcodes und QR-Codes gestalten und auf Thermo- und normalen Druckern drucken.",
+      "shortDescription": "Versandetiketten, Barcodes und QR-Codes gestalten und drucken. Importierte Etiketten mit Zuschnitthilfe vorbereiten und Codes prüfen.",
       "searchTerms": [
         "Thermodrucker Aufkleber 4x6",
         "Etikettendrucker Beschriftung",
@@ -43,10 +51,14 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 0.20.0\n• Neue Sprachen: Portugiesisch (Brasilien) und Italienisch.\n• Statusmeldungen, Fehlermeldungen und die Erklärungen der Druckbegriffe sind jetzt auf Spanisch, Deutsch, Französisch, Portugiesisch und Italienisch übersetzt.\n• Vorlagen und Beispieltexte erscheinen in Ihrer Sprache und werden passend verkleinert.\n• Behebt mehrere abgeschnittene Beschriftungen."
+      "releaseNotes": "Version 0.21.0\n• Die Zuschnitthilfe schlägt einen Bereich für das Versandetikett vor, wenn der automatische Zuschnitt geprüft werden muss. Sie verwendet lokal installiertes Tesseract mit englischen Sprachdaten.\n• Etikett prüfen vergleicht Barcodes und QR-Codes im Original und im Druckbild und markiert fehlende oder unlesbare Codes.\n• Beide Werkzeuge starten auf Anfrage. Für den automatischen Druck gelten die bisherigen Prüfregeln.",
+      "releaseScreenshots": [
+        "docs/store/screenshots/de/assist-crop.png",
+        "docs/store/screenshots/de/label-check.png"
+      ]
     },
     "fr": {
-      "shortDescription": "Créez et imprimez des étiquettes d’expédition, codes-barres et QR sur imprimantes thermiques ou classiques.",
+      "shortDescription": "Créez et imprimez des étiquettes d’expédition et des codes-barres et QR. Recadrez les étiquettes importées et vérifiez leurs codes.",
       "searchTerms": [
         "imprimante thermique",
         "étiqueteuse autocollant",
@@ -56,10 +68,14 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 0.20.0\n• Nouvelles langues : portugais (Brésil) et italien.\n• Les messages d’état et d’erreur et le guide des termes d’impression sont traduits en espagnol, allemand, français, portugais et italien.\n• Les modèles et les textes d’exemple sont rédigés dans votre langue et rétrécissent pour tenir dans leur cadre.\n• Corrige plusieurs libellés tronqués."
+      "releaseNotes": "Version 0.21.0\n• Le recadrage assisté propose une zone d’étiquette d’expédition lorsque le recadrage automatique doit être vérifié. Il utilise une installation locale de Tesseract avec les données pour l’anglais.\n• Vérifier l’étiquette compare les codes-barres et les codes QR de l’original et de l’image prête à imprimer, et repère les codes manquants ou illisibles.\n• Les deux outils fonctionnent à la demande. Les règles de vérification de l’impression automatique restent en vigueur.",
+      "releaseScreenshots": [
+        "docs/store/screenshots/fr/assist-crop.png",
+        "docs/store/screenshots/fr/label-check.png"
+      ]
     },
     "pt-br": {
-      "shortDescription": "Crie e imprima etiquetas de envio, códigos de barras e QR em impressoras térmicas e comuns.",
+      "shortDescription": "Crie e imprima etiquetas de envio e códigos de barras e QR. Use o recorte assistido e verifique os códigos importados.",
       "searchTerms": [
         "impressora térmica",
         "etiquetas envio 4x6",
@@ -69,7 +85,7 @@
         "criador rótulos",
         "recortar PDF ZPL"
       ],
-      "releaseNotes": "Versão 0.20.0\n• Novos idiomas: português (Brasil) e italiano.\n• Mensagens de status, mensagens de erro e o guia de termos de impressão agora estão traduzidos para espanhol, alemão, francês, português e italiano.\n• Os modelos e o texto de exemplo das etiquetas aparecem no seu idioma e diminuem para caber na caixa.\n• Corrige vários textos cortados.",
+      "releaseNotes": "Versão 0.21.0\n• O recorte assistido sugere uma área da etiqueta de envio quando o recorte automático precisa de revisão. Usa uma instalação local do Tesseract com dados em inglês.\n• Verificar etiqueta compara os códigos de barras e QR do original e da imagem pronta para impressão e destaca os códigos ausentes ou ilegíveis.\n• As duas ferramentas funcionam sob demanda. As regras de revisão da impressão automática continuam em vigor.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
@@ -78,10 +94,14 @@
           "docs/store/screenshots/pt-br/designer.png",
           "docs/store/screenshots/pt-br/import.png"
         ]
-      }
+      },
+      "releaseScreenshots": [
+        "docs/store/screenshots/pt-br/assist-crop.png",
+        "docs/store/screenshots/pt-br/label-check.png"
+      ]
     },
     "it": {
-      "shortDescription": "Crea e stampa etichette di spedizione, codici a barre e QR su stampanti termiche e normali.",
+      "shortDescription": "Crea e stampa etichette di spedizione e codici a barre e QR. Usa il ritaglio assistito e verifica i codici importati.",
       "searchTerms": [
         "stampante termica",
         "etichettatrice adesivi",
@@ -91,7 +111,7 @@
         "inventario magazzino",
         "ritaglia PDF ZPL"
       ],
-      "releaseNotes": "Versione 0.20.0\n• Nuove lingue: portoghese (Brasile) e italiano.\n• Messaggi di stato, messaggi di errore e la guida ai termini di stampa sono ora tradotti in spagnolo, tedesco, francese, portoghese e italiano.\n• I modelli e i testi di esempio delle etichette sono nella tua lingua e si rimpiccioliscono per stare nel riquadro.\n• Corregge diversi testi tagliati.",
+      "releaseNotes": "Versione 0.21.0\n• Il ritaglio assistito suggerisce un’area dell’etichetta di spedizione quando il ritaglio automatico richiede una verifica. Usa un’installazione locale di Tesseract con i dati per l’inglese.\n• Controlla etichetta confronta i codici a barre e QR dell’originale e dell’immagine pronta per la stampa ed evidenzia i codici mancanti o illeggibili.\n• Entrambi gli strumenti si attivano su richiesta. Per la stampa automatica continuano a valere le regole di verifica esistenti.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",
@@ -100,7 +120,11 @@
           "docs/store/screenshots/it/designer.png",
           "docs/store/screenshots/it/import.png"
         ]
-      }
+      },
+      "releaseScreenshots": [
+        "docs/store/screenshots/it/assist-crop.png",
+        "docs/store/screenshots/it/label-check.png"
+      ]
     }
   }
 }

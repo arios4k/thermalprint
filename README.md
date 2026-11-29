@@ -44,7 +44,15 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 - **Smart cropping.** Import PDFs or images, crop away instructions and whitespace while keeping every part of the label that has a barcode, and review the result before printing.
 - **A focused sidebar.** The **Label** tab walks you through extract, paper, and print. The **Automation** tab holds the watch folder, automatic printing, and background printing.
+- **Review imported labels.** Assist Crop suggests a shipping-label region using local Tesseract OCR. Check label compares barcode and QR values before and after preparing the label.
 - **Save clicks.** Watch a folder such as Downloads so new labels join the queue, even ones saved while the app was closed, and optionally print them by themselves.
+
+[Assist Crop instructions](https://arios4k.github.io/thermalprint/manual/import.html#assist-crop) · [Check label instructions](https://arios4k.github.io/thermalprint/manual/import.html#check-label)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/manual/img/label-check-dark.png">
+  <img src="docs/manual/img/label-check-light.png" width="1000" alt="ThermalPrint Check label marks a missing QR code outside the crop">
+</picture>
 
 ### Print with confidence
 
@@ -144,7 +152,7 @@ Run these from the download folder, keeping only the RPM matching your Fedora re
 | Print resolution | 203, 300, or 600 DPI |
 | Desktop | Linux with X11 or Wayland and a configured CUPS printer, or Windows 11 x64 and an installed Windows printer |
 
-ThermalPrint prepares labels; it does not purchase postage or generate carrier tracking numbers. Raw ZPL and TSPL require a compatible printer and a deliberately configured raw queue. This is an early release: check a physical test print and scan before relying on a shipping workflow. The app does not currently decode imported barcodes or verify physical scan quality. See the [manual](https://arios4k.github.io/thermalprint/manual/) for processing limits and printer details, and [Troubleshooting](https://arios4k.github.io/thermalprint/manual/troubleshooting.html) when a print comes out wrong.
+ThermalPrint prepares labels; it does not purchase postage or generate carrier tracking numbers. Raw ZPL and TSPL require a compatible printer and a deliberately configured raw queue. This is an early release: check a physical test print and scan before relying on a shipping workflow. Use Check label to compare codes in the original and prepared image. A physical test scan verifies print quality. See the [manual](https://arios4k.github.io/thermalprint/manual/) for processing limits and printer details, and [Troubleshooting](https://arios4k.github.io/thermalprint/manual/troubleshooting.html) when a print comes out wrong.
 
 ## Build from source
 
