@@ -66,11 +66,18 @@ pub fn list_in(dir: &Path) -> Vec<UserTemplate> {
 /// replaces that template. Returns the path and whether an older one was replaced.
 pub fn save_in(dir: &Path, doc: &LabelDocument) -> Result<(PathBuf, bool)> {
     doc.validate()?;
-    std::fs::create_dir_all(dir).context("Could not create the templates folder")?;
+    std::fs::create_dir_all(dir)
+        .context(crate::i18n::tr("Could not create the templates folder"))?;
     let path = dir.join(format!("{}.thermalprint", file_stem(&doc.title)));
     let replaced = path.exists();
     if !replaced && list_in(dir).len() >= MAX_TEMPLATES {
-        bail!("You already have {MAX_TEMPLATES} templates. Remove one first");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "You already have {MAX_TEMPLATES} templates. Remove one first",
+                MAX_TEMPLATES = MAX_TEMPLATES
+            )
+        );
     }
     let mut copy = doc.clone();
     copy.title = path
@@ -89,9 +96,12 @@ pub fn remove_in(dir: &Path, path: &Path) -> Result<()> {
             .extension()
             .is_none_or(|e| !e.eq_ignore_ascii_case("thermalprint"))
     {
-        bail!("That file is not one of your templates");
+        bail!(
+            "{}",
+            crate::i18n::tr("That file is not one of your templates")
+        );
     }
-    std::fs::remove_file(path).context("Could not remove the template")
+    std::fs::remove_file(path).context(crate::i18n::tr("Could not remove the template"))
 }
 
 pub fn list() -> Vec<UserTemplate> {
@@ -99,13 +109,13 @@ pub fn list() -> Vec<UserTemplate> {
 }
 pub fn save(doc: &LabelDocument) -> Result<(PathBuf, bool)> {
     save_in(
-        &templates_dir().context("No settings folder is available")?,
+        &templates_dir().context(crate::i18n::tr("No settings folder is available"))?,
         doc,
     )
 }
 pub fn remove(path: &Path) -> Result<()> {
     remove_in(
-        &templates_dir().context("No settings folder is available")?,
+        &templates_dir().context(crate::i18n::tr("No settings folder is available"))?,
         path,
     )
 }

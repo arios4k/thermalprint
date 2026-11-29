@@ -195,6 +195,19 @@ impl ThermalPrint {
         let screenshot_directory = std::env::var_os("THERMALPRINT_SCREENSHOTS").map(PathBuf::from);
         let screenshot_style =
             std::env::var("THERMALPRINT_SCREENSHOTS_STYLE").unwrap_or_else(|_| "light".into());
+        // Choose the language first: default settings include text written in it.
+        // Documentation screenshots always use English, whatever the system language.
+        if screenshot_directory.is_some() {
+            // THERMALPRINT_SCREENSHOTS_LANGUAGE (es, de, fr, pt, it) previews a translation.
+            crate::i18n::set_resolved(
+                std::env::var("THERMALPRINT_SCREENSHOTS_LANGUAGE")
+                    .map_or(crate::i18n::Resolved::English, |code| {
+                        crate::i18n::detect(&code)
+                    }),
+            );
+        } else {
+            crate::i18n::init();
+        }
         let settings = if screenshot_directory.is_some() {
             Settings {
                 theme: if screenshot_style == "dark" {
@@ -252,7 +265,7 @@ impl ThermalPrint {
             tx,
             rx,
             busy: false,
-            status: "Ready · Your documents stay on this computer".into(),
+            status: crate::i18n::tr("Ready · Your documents stay on this computer").into(),
             error: false,
             dirty: false,
             original: false,
@@ -309,18 +322,6 @@ impl ThermalPrint {
         };
         // Create and verify the tray from the running event loop, not the constructor.
         app.sync_watcher();
-        // Documentation screenshots always use English, whatever the system language.
-        if screenshot_directory.is_some() {
-            // THERMALPRINT_SCREENSHOTS_LANGUAGE (es, de, fr) previews a translation.
-            crate::i18n::set_resolved(
-                std::env::var("THERMALPRINT_SCREENSHOTS_LANGUAGE")
-                    .map_or(crate::i18n::Resolved::English, |code| {
-                        crate::i18n::detect(&code)
-                    }),
-            );
-        } else {
-            crate::i18n::init();
-        }
         if let Some(directory) = screenshot_directory {
             screenshots::seed(&mut app, &cc.egui_ctx);
             app.capture = Some(screenshots::Capture::new(directory, screenshot_style));
@@ -353,9 +354,9 @@ impl ThermalPrint {
                     tracing::error!(error=%e,"Operation failed");
                     Message::Error(format!("{e:#}"))
                 }
-                Err(_) => {
-                    Message::Error("Processing failed unexpectedly. Try another document.".into())
-                }
+                Err(_) => Message::Error(
+                    crate::i18n::tr("Processing failed unexpectedly. Try another document.").into(),
+                ),
             };
             let _ = tx.send(message);
         });
@@ -369,26 +370,29 @@ impl ThermalPrint {
         let tx = self.tx.clone();
         std::thread::spawn(move || {
             let result = std::panic::catch_unwind(printing::discover)
-                .map_err(|_| "Could not read the printer list".to_owned())
+                .map_err(|_| crate::i18n::tr("Could not read the printer list").to_owned())
                 .and_then(|r| r.map_err(|e| format!("{e:#}")));
             let _ = tx.send(Message::Printers(result));
         });
     }
     fn load(&mut self, path: PathBuf, index: usize) {
-        self.task("Rendering document at 300 DPI…", move || {
-            let page = Arc::new(document::load(&path, index)?);
-            let detection = detection::detect(&page.image);
-            Ok(Message::Loaded(page, detection))
-        });
+        self.task(
+            crate::i18n::tr("Rendering document at 300 DPI…"),
+            move || {
+                let page = Arc::new(document::load(&path, index)?);
+                let detection = detection::detect(&page.image);
+                Ok(Message::Loaded(page, detection))
+            },
+        );
     }
     fn open(&mut self) {
         self.open_in(None);
     }
     /// Choose label files, starting in `dir` when it exists.
     fn open_in(&mut self, dir: Option<PathBuf>) {
-        self.task("Choose shipping labels…", move || {
+        self.task(crate::i18n::tr("Choose shipping labels…"), move || {
             let mut dialog = rfd::FileDialog::new().add_filter(
-                "Labels",
+                crate::i18n::tr("Labels"),
                 &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp"],
             );
             if let Some(dir) = dir.filter(|d| d.is_dir()) {
@@ -439,7 +443,10 @@ impl ThermalPrint {
             Err(error) => {
                 self.watcher = None;
                 self.settings.watch_enabled = false;
-                self.status = format!("Watch folder is off · {error:#}");
+                self.status = crate::i18n::trf!(
+                    "Watch folder is off · {error}",
+                    error = format!("{:#}", error)
+                );
                 self.watch_error = Some(self.status.clone());
                 self.error = true;
             }
@@ -490,8 +497,11 @@ impl ThermalPrint {
         match scanned {
             Ok(files) => {
                 if self.watch_error.take().is_some() {
-                    self.notices
-                        .push("The watch folder is readable again", false, None);
+                    self.notices.push(
+                        crate::i18n::tr("The watch folder is readable again"),
+                        false,
+                        None,
+                    );
                 }
                 if files.is_empty() {
                     return;
@@ -504,12 +514,14 @@ impl ThermalPrint {
                 }
                 if while_closed > 0 {
                     let text = if self.settings.auto_print {
-                        format!(
-                            "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them."
+                        crate::i18n::trf!(
+                            "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them.",
+                            while_closed = while_closed
                         )
                     } else {
-                        format!(
-                            "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder."
+                        crate::i18n::trf!(
+                            "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder.",
+                            while_closed = while_closed
                         )
                     };
                     self.notices.push(text, false, None);
@@ -521,8 +533,9 @@ impl ThermalPrint {
                 }
                 self.append_files(files);
                 if !visible {
-                    let text = format!(
-                        "{count} new label(s) from the watch folder are waiting in Import & Convert"
+                    let text = crate::i18n::trf!(
+                        "{count} new label(s) from the watch folder are waiting in Import & Convert",
+                        count = count
                     );
                     self.status = text.clone();
                     self.notices.push(text, false, None);
@@ -530,7 +543,10 @@ impl ThermalPrint {
             }
             Err(error) => {
                 // A drive that is briefly unavailable should not switch watching off for good.
-                let text = format!("Cannot read the watch folder, still trying · {error:#}");
+                let text = crate::i18n::trf!(
+                    "Cannot read the watch folder, still trying · {error}",
+                    error = format!("{:#}", error)
+                );
                 if self.watch_error.is_none() {
                     self.notices.push(text.clone(), true, None);
                 }
@@ -827,11 +843,11 @@ impl ThermalPrint {
             return;
         };
         if self.settings.media.is_empty() {
-            self.status = "Select printer media".into();
+            self.status = crate::i18n::tr("Select printer media").into();
             return;
         }
         if self.queue.iter().any(|i| !i.reviewed) {
-            self.status = "Review every queued label before printing all".into();
+            self.status = crate::i18n::tr("Review every queued label before printing all").into();
             self.error = true;
             return;
         }
@@ -840,8 +856,8 @@ impl ThermalPrint {
         let keep_going = settings.keep_going;
         self.task(
             printing::platform_message(
-                "Submitting labels to CUPS in order…",
-                "Submitting labels to Windows in order…",
+                crate::i18n::tr("Submitting labels to CUPS in order…"),
+                crate::i18n::tr("Submitting labels to Windows in order…"),
             ),
             move || {
                 let total = queue.len();
@@ -880,16 +896,12 @@ impl ThermalPrint {
                 }
                 let detail = match failed.first() {
                     None => printing::platform_message(
-                        "All labels submitted to CUPS in order",
-                        "All labels submitted to Windows in order",
+                        crate::i18n::tr("All labels submitted to CUPS in order"),
+                        crate::i18n::tr("All labels submitted to Windows in order"),
                     )
                     .to_string(),
-                    Some((index, e)) if keep_going => format!(
-                        "{} label(s) failed and stayed in the queue · first, label {}: {e}",
-                        failed.len(),
-                        index + 1
-                    ),
-                    Some((index, e)) => format!("Stopped at label {}: {e}", index + 1),
+                    Some((index, e)) if keep_going => crate::i18n::trf!("{count} label(s) failed and stayed in the queue · first, label {value}: {e}", count = failed.len(), value = index + 1, e = e),
+                    Some((index, e)) => crate::i18n::trf!("Stopped at label {value}: {e}", value = index + 1, e = e),
                 };
                 Ok(Message::BatchDone {
                     printed,
@@ -912,7 +924,7 @@ impl ThermalPrint {
         self.output = None;
         self.output_texture = None;
         self.dirty = false;
-        self.task("Preparing label…", move || {
+        self.task(crate::i18n::tr("Preparing label…"), move || {
             Ok(Message::Rendered(Arc::new(layout::render(
                 &page, crop, &settings,
             )?)))
@@ -995,7 +1007,10 @@ impl ThermalPrint {
             self.settings.resolution.clear();
         }
         self.notices.push(
-            format!("Printer switched to {name} for labels from the watch folder"),
+            crate::i18n::trf!(
+                "Printer switched to {name} for labels from the watch folder",
+                name = name
+            ),
             false,
             None,
         );
@@ -1054,10 +1069,10 @@ impl ThermalPrint {
                     self.original = self.settings.mode == Mode::Manual;
                     self.dirty = true;
                     self.zoom = 1.;
-                    self.status = format!(
-                        "Label {} of {} ready for review",
-                        selected + 1,
-                        self.queue.len()
+                    self.status = crate::i18n::trf!(
+                        "Label {value} of {count} ready for review",
+                        value = selected + 1,
+                        count = self.queue.len()
                     );
                     self.persist();
                     self.consider_auto_print(auto.0, auto.1, auto.2);
@@ -1072,24 +1087,32 @@ impl ThermalPrint {
                         .file_name()
                         .map(|n| n.to_string_lossy().into_owned())
                         .unwrap_or_default();
-                    self.status = format!("Printed automatically · {name} · {detail}");
+                    self.status = crate::i18n::trf!(
+                        "Printed automatically · {name} · {detail}",
+                        name = name,
+                        detail = detail
+                    );
                     self.error = false;
-                    self.notices
-                        .push(format!("Printed automatically: {name}"), false, None);
+                    self.notices.push(
+                        crate::i18n::trf!("Printed automatically: {name}", name = name),
+                        false,
+                        None,
+                    );
                     self.finish_auto_printed(path, page);
                 }
                 Message::Rendered(output) => {
                     self.output_texture = Some(Self::texture(ctx, "output", &output.image));
                     self.status = if output.clipped {
-                        "Adjust layout to resolve clipping".into()
+                        crate::i18n::tr("Adjust layout to resolve clipping").into()
                     } else {
-                        "Label ready · Inspect barcode detail before printing".into()
+                        crate::i18n::tr("Label ready · Inspect barcode detail before printing")
+                            .into()
                     };
                     self.output = Some(output);
                 }
                 Message::Printers(Err(e)) => {
                     self.finding_printers = false;
-                    self.status = format!("Could not list printers: {e}");
+                    self.status = crate::i18n::trf!("Could not list printers: {e}", e = e);
                     self.error = true;
                 }
                 Message::Printers(Ok(p)) => {
@@ -1114,12 +1137,12 @@ impl ThermalPrint {
                     }
                     self.status = if self.printers.is_empty() {
                         printing::snap_connection_hint()
-                            .unwrap_or("No printers found. Add a label printer in your system settings; export is available.")
+                            .unwrap_or(crate::i18n::tr("No printers found. Add a label printer in your system settings; export is available."))
                             .into()
                     } else {
                         printing::platform_message(
-                            "CUPS printers refreshed",
-                            "Windows printers refreshed",
+                            crate::i18n::tr("CUPS printers refreshed"),
+                            crate::i18n::tr("Windows printers refreshed"),
                         )
                         .into()
                     };
@@ -1130,7 +1153,12 @@ impl ThermalPrint {
                     detail,
                 } => {
                     let submitted = printed.len();
-                    self.status = format!("{detail} · {submitted}/{total} submitted");
+                    self.status = crate::i18n::trf!(
+                        "{detail} · {submitted}/{total} submitted",
+                        detail = detail,
+                        submitted = submitted,
+                        total = total
+                    );
                     self.error = submitted < total;
                     self.notices.push(self.status.clone(), self.error, None);
                     self.finish_printed(printed);
@@ -1152,7 +1180,7 @@ impl ThermalPrint {
                     self.status = s;
                     self.error = false;
                 }
-                Message::Cancelled => self.status = "Ready".into(),
+                Message::Cancelled => self.status = crate::i18n::tr("Ready").into(),
                 Message::Error(e) => {
                     self.advance_next = false;
                     if let Some(path) = self.auto_in_flight.take() {
@@ -1175,7 +1203,7 @@ impl ThermalPrint {
         }
         self.settings.store_profile();
         if let Err(e) = self.settings.save() {
-            self.status = format!("Could not save preferences: {e}");
+            self.status = crate::i18n::trf!("Could not save preferences: {e}", e = e);
             self.error = true;
         }
     }
@@ -1215,9 +1243,11 @@ impl ThermalPrint {
             .find(|p| p.name == self.settings.printer)
             .cloned()
         else {
-            self.status =
-                printing::platform_message("Select a CUPS printer", "Select a Windows printer")
-                    .into();
+            self.status = printing::platform_message(
+                crate::i18n::tr("Select a CUPS printer"),
+                crate::i18n::tr("Select a Windows printer"),
+            )
+            .into();
             self.error = true;
             return;
         };
@@ -1234,7 +1264,10 @@ impl ThermalPrint {
         };
         self.persist();
         self.task(
-            printing::platform_message("Submitting to CUPS…", "Submitting to Windows…"),
+            printing::platform_message(
+                crate::i18n::tr("Submitting to CUPS…"),
+                crate::i18n::tr("Submitting to Windows…"),
+            ),
             move || {
                 let submitted = printing::submit(&output, &settings, &printer)?;
                 if let Some((path, page)) = source {
@@ -1249,7 +1282,10 @@ impl ThermalPrint {
                     );
                 }
                 Ok(Message::PrintedOne {
-                    detail: format!("Submitted · {submitted}. Use Job status to check the queue."),
+                    detail: crate::i18n::trf!(
+                        "Submitted · {submitted}. Use Job status to check the queue.",
+                        submitted = submitted
+                    ),
                     index,
                 })
             },
@@ -1303,7 +1339,10 @@ impl ThermalPrint {
                     }
                     if let Err(error) = crate::history::relocate(&path, &new) {
                         self.notices.push(
-                            format!("Cannot update print history: {error:#}"),
+                            crate::i18n::trf!(
+                                "Cannot update print history: {error}",
+                                error = format!("{:#}", error)
+                            ),
                             true,
                             None,
                         );
@@ -1319,17 +1358,20 @@ impl ThermalPrint {
         }
         if let Some(e) = failed {
             self.notices.push(
-                format!("Printed, but could not move a label to Processed · {e}"),
+                crate::i18n::trf!(
+                    "Printed, but could not move a label to Processed · {e}",
+                    e = e
+                ),
                 true,
                 None,
             );
         }
         if !moves.is_empty() {
             self.notices.push(
-                format!(
-                    "{} label(s) moved to {}",
-                    moves.len(),
-                    crate::watch::PROCESSED_DIR
+                crate::i18n::trf!(
+                    "{count} label(s) moved to {value}",
+                    count = moves.len(),
+                    value = crate::watch::PROCESSED_DIR
                 ),
                 false,
                 Some(moves),
@@ -1368,17 +1410,17 @@ impl ThermalPrint {
     /// The printer for an automatic print, or what is missing.
     fn auto_printer(&self) -> Result<printing::Printer, &'static str> {
         if self.settings.printer.is_empty() {
-            return Err("no printer is selected");
+            return Err(crate::i18n::tr("no printer is selected"));
         }
         let Some(printer) = self
             .printers
             .iter()
             .find(|p| p.name == self.settings.printer)
         else {
-            return Err("the selected printer is not available");
+            return Err(crate::i18n::tr("the selected printer is not available"));
         };
         if self.settings.media.is_empty() {
-            return Err("no printer media is selected");
+            return Err(crate::i18n::tr("no printer media is selected"));
         }
         Ok(printer.clone())
     }
@@ -1406,7 +1448,10 @@ impl ThermalPrint {
         }
         if self.auto_paused {
             self.notices.push(
-                format!("Automatic printing is paused, so {name} was not printed."),
+                crate::i18n::trf!(
+                    "Automatic printing is paused, so {name} was not printed.",
+                    name = name
+                ),
                 false,
                 None,
             );
@@ -1414,7 +1459,11 @@ impl ThermalPrint {
         }
         if let Err(reason) = self.auto_printer() {
             self.notices.push(
-                format!("{name} was not printed automatically · {reason}"),
+                crate::i18n::trf!(
+                    "{name} was not printed automatically · {reason}",
+                    name = name,
+                    reason = reason
+                ),
                 true,
                 None,
             );
@@ -1426,17 +1475,23 @@ impl ThermalPrint {
         let fingerprint = match crate::duplicates::fingerprint(&page.path, page.index) {
             Ok(fingerprint) => fingerprint,
             Err(e) => {
-                self.pause_auto(format!("Cannot check duplicate labels: {e:#}"));
+                self.pause_auto(crate::i18n::trf!(
+                    "Cannot check duplicate labels: {e}",
+                    e = format!("{:#}", e)
+                ));
                 return;
             }
         };
         match crate::duplicates::contains(&fingerprint) {
             Ok(true) => {
-                self.notices.push(format!("{name} matches a label already submitted or awaiting review. Use Print manually for another copy."), false, None);
+                self.notices.push(crate::i18n::trf!("{name} matches a label already submitted or awaiting review. Use Print manually for another copy.", name = name), false, None);
                 return;
             }
             Err(e) => {
-                self.pause_auto(format!("Cannot check duplicate labels: {e:#}"));
+                self.pause_auto(crate::i18n::trf!(
+                    "Cannot check duplicate labels: {e}",
+                    e = format!("{:#}", e)
+                ));
                 return;
             }
             Ok(false) => {}
@@ -1477,9 +1532,7 @@ impl ThermalPrint {
             if !self.auto_limit_told {
                 self.auto_limit_told = true;
                 self.notices.push(
-                    format!(
-                        "Automatic printing is limited to {per_minute} labels per minute; the rest are waiting."
-                    ),
+                    crate::i18n::trf!("Automatic printing is limited to {per_minute} labels per minute; the rest are waiting.", per_minute = per_minute),
                     false,
                     None,
                 );
@@ -1505,42 +1558,50 @@ impl ThermalPrint {
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
         self.auto_in_flight = Some(job.path.clone());
-        self.task(&format!("Printing {name} automatically…"), move || {
-            let page = document::load(&job.path, job.page)?;
-            let output = layout::render(&page, job.crop, &settings)?;
-            if crate::duplicates::fingerprint(&job.path, job.page)? != job.fingerprint {
-                anyhow::bail!("The label changed during its countdown. Review it before printing.");
-            }
-            crate::duplicates::reserve(&job.fingerprint)?;
-            let submitted = printing::submit(&output, &settings, &printer)?;
-            // Preserve the reservation even when this final bookkeeping write fails.
-            if let Err(error) = crate::duplicates::submitted(&job.fingerprint) {
-                tracing::warn!(%error, "Cannot finalize automatic print reservation");
-            }
-            crate::history::record(
-                crate::history::import_entry(
-                    &job.path,
-                    job.page,
-                    &settings.printer,
-                    settings.copies,
-                )
-                .with_settings(&settings, Some(job.crop)),
-            );
-            Ok(Message::AutoPrinted {
-                path: job.path,
-                page: job.page,
-                detail: submitted,
-            })
-        });
+        self.task(
+            &crate::i18n::trf!("Printing {name} automatically…", name = name),
+            move || {
+                let page = document::load(&job.path, job.page)?;
+                let output = layout::render(&page, job.crop, &settings)?;
+                if crate::duplicates::fingerprint(&job.path, job.page)? != job.fingerprint {
+                    anyhow::bail!(
+                        "{}",
+                        crate::i18n::tr(
+                            "The label changed during its countdown. Review it before printing."
+                        )
+                    );
+                }
+                crate::duplicates::reserve(&job.fingerprint)?;
+                let submitted = printing::submit(&output, &settings, &printer)?;
+                // Preserve the reservation even when this final bookkeeping write fails.
+                if let Err(error) = crate::duplicates::submitted(&job.fingerprint) {
+                    tracing::warn!(%error, "Cannot finalize automatic print reservation");
+                }
+                crate::history::record(
+                    crate::history::import_entry(
+                        &job.path,
+                        job.page,
+                        &settings.printer,
+                        settings.copies,
+                    )
+                    .with_settings(&settings, Some(job.crop)),
+                );
+                Ok(Message::AutoPrinted {
+                    path: job.path,
+                    page: job.page,
+                    detail: submitted,
+                })
+            },
+        );
     }
     /// Stop automatic printing after a problem, so one fault does not repeat on every file.
     fn pause_auto(&mut self, reason: String) {
-        self.status = format!("Automatic printing paused · {reason}");
+        self.status = crate::i18n::trf!("Automatic printing paused · {reason}", reason = reason);
         self.error = true;
         self.auto_paused = true;
         self.auto_jobs.clear();
         self.notices.push(
-            format!("Automatic printing is paused · {reason}"),
+            crate::i18n::trf!("Automatic printing is paused · {reason}", reason = reason),
             true,
             None,
         );
@@ -1552,16 +1613,17 @@ impl ThermalPrint {
             let waiting = self.auto_jobs.len();
             self.auto_jobs.clear();
             let text = if waiting > 0 {
-                format!(
-                    "Automatic printing is paused. {waiting} waiting label(s) stay in the queue."
+                crate::i18n::trf!(
+                    "Automatic printing is paused. {waiting} waiting label(s) stay in the queue.",
+                    waiting = waiting
                 )
             } else {
-                "Automatic printing is paused.".to_string()
+                crate::i18n::tr("Automatic printing is paused.").to_string()
             };
             self.notices.push(text, false, None);
         } else {
             self.notices
-                .push("Automatic printing resumed.", false, None);
+                .push(crate::i18n::tr("Automatic printing resumed."), false, None);
         }
     }
     /// The first-time warning shown before automatic printing is turned on.
@@ -1627,7 +1689,10 @@ impl ThermalPrint {
                     }
                     if let Err(error) = crate::history::relocate(archived, original) {
                         self.notices.push(
-                            format!("Cannot update print history: {error:#}"),
+                            crate::i18n::trf!(
+                                "Cannot update print history: {error}",
+                                error = format!("{:#}", error)
+                            ),
                             true,
                             None,
                         );
@@ -1640,7 +1705,7 @@ impl ThermalPrint {
         }
         if restored.is_empty() {
             self.notices.push(
-                "Nothing to undo: the files were already moved or replaced",
+                crate::i18n::tr("Nothing to undo: the files were already moved or replaced"),
                 true,
                 None,
             );
@@ -1656,7 +1721,10 @@ impl ThermalPrint {
         self.append_files(restored);
         self.persist();
         self.notices.push(
-            format!("{count} label(s) moved back to the watch folder and added to the queue"),
+            crate::i18n::trf!(
+                "{count} label(s) moved back to the watch folder and added to the queue",
+                count = count
+            ),
             false,
             None,
         );
@@ -1678,20 +1746,22 @@ impl ThermalPrint {
             .find(|p| p.name == self.settings.printer)
             .cloned()
         else {
-            self.status =
-                printing::platform_message("Select a CUPS printer", "Select a Windows printer")
-                    .into();
+            self.status = printing::platform_message(
+                crate::i18n::tr("Select a CUPS printer"),
+                crate::i18n::tr("Select a Windows printer"),
+            )
+            .into();
             self.error = true;
             return;
         };
         let mut settings = self.settings.clone();
         settings.copies = 1;
         self.persist();
-        self.task("Submitting alignment test…", move || {
+        self.task(crate::i18n::tr("Submitting alignment test…"), move || {
             let output = printing::alignment_test_output(&settings, &printer)?;
-            Ok(Message::Done(format!(
-                "Alignment test submitted · {}",
-                printing::submit(&output, &settings, &printer)?
+            Ok(Message::Done(crate::i18n::trf!(
+                "Alignment test submitted · {value}",
+                value = printing::submit(&output, &settings, &printer)?
             )))
         });
     }
@@ -1700,7 +1770,7 @@ impl ThermalPrint {
             return;
         }
         let output = self.output.clone().unwrap();
-        self.task("Exporting label…", move || {
+        self.task(crate::i18n::tr("Exporting label…"), move || {
             let extension = if pdf { "pdf" } else { "png" };
             if let Some(mut path) = rfd::FileDialog::new()
                 .add_filter(extension, &[extension])
@@ -1711,7 +1781,10 @@ impl ThermalPrint {
                     path.set_extension(extension);
                 }
                 export::save(&output, &path)?;
-                Ok(Message::Done(format!("Exported {}", path.display())))
+                Ok(Message::Done(crate::i18n::trf!(
+                    "Exported {value}",
+                    value = path.display()
+                )))
             } else {
                 Ok(Message::Cancelled)
             }
@@ -1866,7 +1939,7 @@ impl ThermalPrint {
             ui.spacing_mut().item_spacing = Vec2::splat(gap);
             for (i, t) in design::TEMPLATES.iter().enumerate() {
                 if Self::template_tile(ui, t.name, Vec2::new(tile, 104.))
-                    .on_hover_text(t.description)
+                    .on_hover_text(crate::i18n::tr(t.description))
                     .clicked()
                 {
                     self.designer.request_template(i);
@@ -1914,9 +1987,9 @@ impl ThermalPrint {
                         .strong(),
                 );
                 ui.label(
-                    RichText::new(format!(
-                        "{} label(s) were still in the queue when you last closed the app.",
-                        offer.len()
+                    RichText::new(crate::i18n::trf!(
+                        "{count} label(s) were still in the queue when you last closed the app.",
+                        count = offer.len()
                     ))
                     .weak(),
                 );
@@ -2350,8 +2423,10 @@ impl ThermalPrint {
                 self.append_files(vec![path.clone()]);
             }
             _ => {
-                self.status =
-                    "That label is no longer available. Add the file again with Add labels…".into();
+                self.status = crate::i18n::tr(
+                    "That label is no longer available. Add the file again with Add labels…",
+                )
+                .into();
                 self.error = true;
             }
         }
@@ -2369,9 +2444,9 @@ impl ThermalPrint {
             ui.set_width(ui.available_width());
             Self::center_heading(ui, crate::i18n::tr("Recent prints"), "Status");
             ui.label(
-                RichText::new(
+                RichText::new(crate::i18n::tr(
                     "Open a past label to review it. Nothing prints until you press Print.",
-                )
+                ))
                 .small()
                 .weak(),
             );
@@ -2491,7 +2566,7 @@ impl ThermalPrint {
                     ui.label(crate::i18n::tr("Printer resolution"));
                     egui::ComboBox::from_id_salt("center-resolution")
                         .selected_text(if self.settings.resolution.is_empty() {
-                            "Driver default"
+                            crate::i18n::tr("Driver default")
                         } else {
                             &self.settings.resolution
                         })
@@ -2499,7 +2574,7 @@ impl ThermalPrint {
                             ui.selectable_value(
                                 &mut self.settings.resolution,
                                 String::new(),
-                                "Driver default",
+                                crate::i18n::tr("Driver default"),
                             );
                             for r in &p.resolutions {
                                 ui.selectable_value(&mut self.settings.resolution, r.clone(), r);
@@ -2662,15 +2737,15 @@ impl ThermalPrint {
             if crate::designer_ui::icon_action(ui, "Import label", "Open import queue", "Open imported labels for review", true, false).clicked() {
                 self.area = Area::Import;
             }
-            if crate::designer_ui::icon_action(ui, "Status", printing::platform_message("Check CUPS job status", "Check Windows print queue status"), "Check jobs submitted to the selected printer", !self.settings.printer.is_empty() && !self.busy, false).clicked() {
+            if crate::designer_ui::icon_action(ui, "Status", printing::platform_message("Check CUPS job status", crate::i18n::tr("Check Windows print queue status")), "Check jobs submitted to the selected printer", !self.settings.printer.is_empty() && !self.busy, false).clicked() {
                 let p = self.settings.printer.clone();
                 if !p.is_empty() {
-                    self.task(printing::platform_message("Checking CUPS queue…", "Checking Windows print queue…"), move || {
+                    self.task(printing::platform_message(crate::i18n::tr("Checking CUPS queue…"), crate::i18n::tr("Checking Windows print queue…")), move || {
                         Ok(Message::Done(printing::job_status(&p)?))
                     });
                 }
             }
-            ui.label(RichText::new(crate::i18n::tr(printing::platform_message("A successful submission means CUPS accepted the job; check physical output and barcode readability.", "Windows accepted the job. Check the printed label and scan its barcode."))).small().weak());
+            ui.label(RichText::new(crate::i18n::tr(printing::platform_message("A successful submission means CUPS accepted the job; check physical output and barcode readability.", crate::i18n::tr("Windows accepted the job. Check the printed label and scan its barcode.")))).small().weak());
 
         });
     }
@@ -2818,9 +2893,9 @@ impl ThermalPrint {
             crate::help::notice(
                 ui,
                 "Restore your last queue?",
-                &format!(
-                    "{} label(s) were still in the queue when you last closed the app.",
-                    offer.len()
+                &crate::i18n::trf!(
+                    "{count} label(s) were still in the queue when you last closed the app.",
+                    count = offer.len()
                 ),
                 false,
             );
@@ -2929,7 +3004,12 @@ impl ThermalPrint {
                                     egui::WidgetInfo::labeled(
                                         egui::Role::Button,
                                         true,
-                                        format!("Label {} of {}: {name}", i + 1, self.queue.len()),
+                                        crate::i18n::trf!(
+                                            "Label {value} of {count}: {name}",
+                                            value = i + 1,
+                                            count = self.queue.len(),
+                                            name = name
+                                        ),
                                     )
                                 });
                                 if response.clicked() {
@@ -2954,7 +3034,11 @@ impl ThermalPrint {
                                     i + 1,
                                     name,
                                     item.page + 1,
-                                    if item.reviewed { "Ready" } else { "Review" }
+                                    if item.reviewed {
+                                        crate::i18n::tr("Ready")
+                                    } else {
+                                        crate::i18n::tr("Review")
+                                    }
                                 );
                                 if ui
                                     .selectable_label(self.selected == Some(i), label)
@@ -3101,9 +3185,9 @@ impl ThermalPrint {
                 (Mode::FullPage, "Blank custom", "Full page", "Use the entire page without cropping"),
             ] { if crate::designer_ui::icon_action(ui, icon, label, tip, true, self.settings.mode == mode).clicked() { self.settings.mode = mode; } }});
             if self.settings.mode!=old_mode {self.dirty=true;self.drag=None;self.zoom=1.;match self.settings.mode {Mode::Automatic=>{self.original=false;if let Some(d)=&self.detection {self.crop=d.proposed;self.reviewed = !d.needs_review;}},Mode::Manual=>{self.original=true;self.reviewed=false;},Mode::FullPage=>{self.original=false;self.reviewed=true;}}}
-            if self.settings.mode==Mode::Automatic && let Some(d)=self.detection.clone(){ui.label(RichText::new(d.message).small());if !d.candidates.is_empty(){ui.horizontal_wrapped(|ui|{for (i,c) in d.candidates.iter().enumerate(){if ui.selectable_label(self.crop==*c,format!("Region {}",i+1)).clicked(){self.crop = *c;self.dirty=true;self.original=true;self.reviewed=false;}}});}}
+            if self.settings.mode==Mode::Automatic && let Some(d)=self.detection.clone(){ui.label(RichText::new(d.message).small());if !d.candidates.is_empty(){ui.horizontal_wrapped(|ui|{for (i,c) in d.candidates.iter().enumerate(){if ui.selectable_label(self.crop==*c,crate::i18n::trf!("Region {value}", value = i+1)).clicked(){self.crop = *c;self.dirty=true;self.original=true;self.reviewed=false;}}});}}
             if self.settings.mode==Mode::Automatic && let Some(d)=self.detection.clone() && d.candidates.len()>1 && d.proposed==Crop::FULL
-                && crate::designer_ui::icon_button(ui, "Import label", &format!("Queue all {} detected regions",d.candidates.len())).clicked()
+                && crate::designer_ui::icon_button(ui, "Import label", &crate::i18n::trf!("Queue all {count} detected regions", count = d.candidates.len())).clicked()
                 && let (Some(i),Some(page))=(self.selected,self.page.as_ref()) {
                         let items=d.candidates.into_iter().map(|crop|QueueItem{thumb:None,path:page.path.clone(),page:page.index,crop,reviewed:false,mode:Mode::Automatic}).collect::<Vec<_>>();
                         self.queue.splice(i..=i,items);
@@ -3111,7 +3195,7 @@ impl ThermalPrint {
                         self.reviewed=false;
                         self.original=true;
                         self.dirty=true;
-                        self.status="Review each detected region before printing all".into();
+                        self.status=crate::i18n::tr("Review each detected region before printing all").into();
             }
             if self.settings.mode==Mode::Manual {ui.label(RichText::new(crate::i18n::tr("Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.")).small());}
             if self.page.is_some()&&self.settings.mode!=Mode::FullPage {
@@ -3147,19 +3231,11 @@ impl ThermalPrint {
                 self.media_picker(ui, "media");
                 if !p.resolutions.is_empty(){ui.collapsing(crate::i18n::tr("Advanced driver resolution"), |ui| {egui::ComboBox::from_id_salt("resolution").selected_text(if self.settings.resolution.is_empty(){"Driver default resolution"}else{&self.settings.resolution}).show_ui(ui,|ui|{ui.selectable_value(&mut self.settings.resolution,String::new(),crate::i18n::tr("Driver default resolution"));for r in &p.resolutions{ui.selectable_value(&mut self.settings.resolution,r.clone(),r);}});});}
             }
-            ui.horizontal(|ui|{ui.label(crate::i18n::tr("Copies"));ui.add(egui::DragValue::new(&mut self.settings.copies).range(1..=999));if crate::designer_ui::icon_action(ui, "Refresh", "", printing::platform_message("Refresh available CUPS printers", "Refresh available Windows printers"), !self.busy, false).clicked(){self.refresh_printers();}});
+            ui.horizontal(|ui|{ui.label(crate::i18n::tr("Copies"));ui.add(egui::DragValue::new(&mut self.settings.copies).range(1..=999));if crate::designer_ui::icon_action(ui, "Refresh", "", printing::platform_message("Refresh available CUPS printers", crate::i18n::tr("Refresh available Windows printers")), !self.busy, false).clicked(){self.refresh_printers();}});
             self.print_readiness(ui, true);
             if !self.settings.printer.is_empty() {
                 ui.label(
-                    RichText::new(format!(
-                        "{}: {} × {:.1} × {:.1} mm · {} · {} dpi",
-                        crate::i18n::tr("Will print"),
-                        self.settings.copies,
-                        self.settings.width_mm,
-                        self.settings.height_mm,
-                        self.settings.printer,
-                        self.settings.dpi
-                    ))
+                    RichText::new(crate::i18n::trf!("{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi", value = crate::i18n::tr("Will print"), copies = self.settings.copies, width_mm = format!("{:.1}", self.settings.width_mm), height_mm = format!("{:.1}", self.settings.height_mm), printer = self.settings.printer, dpi = self.settings.dpi))
                     .small()
                     .weak(),
                 );
@@ -3170,7 +3246,7 @@ impl ThermalPrint {
             }
             ui.horizontal(|ui|{if crate::designer_ui::icon_action(ui, "Export document", "PDF", "Export the prepared label as PDF", self.ready(), false).clicked(){self.export(true);}
                 if crate::designer_ui::icon_action(ui, "Add image / logo...", "PNG", "Export the prepared label as PNG", self.ready(), false).clicked(){self.export(false);}});
-            if crate::designer_ui::icon_action(ui, "Status", "Job status", printing::platform_message("Check jobs submitted to the selected CUPS printer", "Check jobs submitted to the selected Windows printer"), !self.settings.printer.is_empty() && !self.busy, false).clicked(){let p=self.settings.printer.clone();self.task(printing::platform_message("Checking CUPS queue…", "Checking Windows print queue…"),move||Ok(Message::Done(printing::job_status(&p)?)));}
+            if crate::designer_ui::icon_action(ui, "Status", "Job status", printing::platform_message("Check jobs submitted to the selected CUPS printer", crate::i18n::tr("Check jobs submitted to the selected Windows printer")), !self.settings.printer.is_empty() && !self.busy, false).clicked(){let p=self.settings.printer.clone();self.task(printing::platform_message(crate::i18n::tr("Checking CUPS queue…"), crate::i18n::tr("Checking Windows print queue…")),move||Ok(Message::Done(printing::job_status(&p)?)));}
             });
         });
     }
@@ -3968,7 +4044,7 @@ impl eframe::App for ThermalPrint {
             Some(notices::Action::CancelPrint(id)) => {
                 self.auto_jobs.retain(|job| job.id != id);
                 self.notices.push(
-                    "Automatic print cancelled. The label stays in the queue.",
+                    crate::i18n::tr("Automatic print cancelled. The label stays in the queue."),
                     false,
                     None,
                 );

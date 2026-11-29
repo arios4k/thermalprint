@@ -332,7 +332,7 @@ impl Designer {
             texture: None,
             output: None,
             drag: None,
-            status: "Create a label or choose a template".into(),
+            status: crate::i18n::tr("Create a label or choose a template").into(),
             error: false,
             job: None,
             batch: None,
@@ -398,7 +398,11 @@ impl Designer {
         self.zoom = 1.;
         self.pan = Vec2::ZERO;
         self.changed();
-        self.status = format!("Label matched to the stock profile: {width:.1} × {length:.1} mm");
+        self.status = crate::i18n::trf!(
+            "Label matched to the stock profile: {width} × {length} mm",
+            width = format!("{:.1}", width),
+            length = format!("{:.1}", length)
+        );
         true
     }
     pub(crate) fn demo_document(&mut self, doc: LabelDocument) {
@@ -534,7 +538,8 @@ impl Designer {
             .filter(|o| self.selected.contains(&o.id) && o.locked)
             .count();
         if locked == self.selected.len() {
-            self.status = "Locked objects cannot be deleted. Unlock them first.".into();
+            self.status =
+                crate::i18n::tr("Locked objects cannot be deleted. Unlock them first.").into();
             self.error = true;
             return;
         }
@@ -648,12 +653,13 @@ impl Designer {
             Ok(()) => {
                 self.path = Some(path.clone());
                 self.saved_document = self.doc.clone();
-                self.status = format!("Saved {}", path.display());
+                self.status = crate::i18n::trf!("Saved {value}", value = path.display());
                 self.error = false;
                 true
             }
             Err(error) => {
-                self.status = format!("Save failed: {error:#}");
+                self.status =
+                    crate::i18n::trf!("Save failed: {error}", error = format!("{:#}", error));
                 self.error = true;
                 false
             }
@@ -662,7 +668,7 @@ impl Designer {
     fn save(&mut self, as_new: bool) -> bool {
         let path = if !as_new { self.path.clone() } else { None }.or_else(|| {
             rfd::FileDialog::new()
-                .add_filter("ThermalPrint design", &["thermalprint"])
+                .add_filter(crate::i18n::tr("ThermalPrint design"), &["thermalprint"])
                 .set_file_name(format!("{}.thermalprint", self.doc.title.replace(' ', "-")))
                 .save_file()
         });
@@ -676,7 +682,7 @@ impl Designer {
     }
     fn open(&mut self) {
         if let Some(path) = rfd::FileDialog::new()
-            .add_filter("ThermalPrint design", &["thermalprint"])
+            .add_filter(crate::i18n::tr("ThermalPrint design"), &["thermalprint"])
             .pick_file()
         {
             self.request_open(path);
@@ -696,15 +702,18 @@ impl Designer {
         match crate::user_templates::save(&self.doc) {
             Ok((_, replaced)) => {
                 self.status = if replaced {
-                    "Template replaced"
+                    crate::i18n::tr("Template replaced")
                 } else {
-                    "Saved as a template"
+                    crate::i18n::tr("Saved as a template")
                 }
                 .into();
                 self.error = false;
             }
             Err(error) => {
-                self.status = format!("Could not save the template: {error:#}");
+                self.status = crate::i18n::trf!(
+                    "Could not save the template: {error}",
+                    error = format!("{:#}", error)
+                );
                 self.error = true;
             }
         }
@@ -720,7 +729,10 @@ impl Designer {
                 self.request_action(PendingAction::Copy(Box::new(doc)));
             }
             Err(error) => {
-                self.status = format!("Could not open the template: {error:#}");
+                self.status = crate::i18n::trf!(
+                    "Could not open the template: {error}",
+                    error = format!("{:#}", error)
+                );
                 self.error = true;
             }
         }
@@ -807,7 +819,7 @@ impl Designer {
                 {
                     self.recovered = None;
                     self.replace_document(doc.clone(), None, false);
-                    self.status = "Design restored · save to keep it".into();
+                    self.status = crate::i18n::tr("Design restored · save to keep it").into();
                 }
                 if icon_action(
                     ui,
@@ -869,23 +881,27 @@ impl Designer {
         match action {
             PendingAction::New => {
                 self.replace_document(LabelDocument::blank(101.6, 152.4), None, true);
-                self.status = "New label".into();
+                self.status = crate::i18n::tr("New label").into();
             }
             PendingAction::Template(index) => {
                 self.replace_document(design::from_template(index), None, false);
-                self.status = "Template opened · save to keep your label".into();
+                self.status = crate::i18n::tr("Template opened · save to keep your label").into();
             }
             PendingAction::Copy(doc) => {
                 self.replace_document(*doc, None, false);
-                self.status = "Past label opened as a copy · save to keep it".into();
+                self.status =
+                    crate::i18n::tr("Past label opened as a copy · save to keep it").into();
             }
             PendingAction::Open(path) => match LabelDocument::load(&path) {
                 Ok(doc) => {
                     self.replace_document(doc, Some(path), true);
-                    self.status = "Design opened".into();
+                    self.status = crate::i18n::tr("Design opened").into();
                 }
                 Err(error) => {
-                    self.status = format!("Cannot open design: {error:#}");
+                    self.status = crate::i18n::trf!(
+                        "Cannot open design: {error}",
+                        error = format!("{:#}", error)
+                    );
                     self.error = true;
                 }
             },
@@ -1029,7 +1045,12 @@ impl Designer {
         self.error = false;
         std::thread::spawn(move || {
             let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(run))
-                .unwrap_or_else(|_| Err(anyhow::anyhow!("Operation failed unexpectedly")));
+                .unwrap_or_else(|_| {
+                    Err(anyhow::anyhow!(
+                        "{}",
+                        crate::i18n::tr("Operation failed unexpectedly")
+                    ))
+                });
             let _ = tx.send(result);
         });
     }
@@ -1066,14 +1087,17 @@ impl Designer {
             path.set_extension(ext);
         }
         let doc = self.doc.clone();
-        self.start_job("Exporting design…", move || {
+        self.start_job(crate::i18n::tr("Exporting design…"), move || {
             if let Some(language) = crate::raw::RawLanguage::from_extension(ext) {
                 std::fs::write(&path, language.encode(&doc, dpi)?)?;
             } else {
                 let output = design_render::render_label(&doc, dpi)?;
                 export::save(&output, &path)?;
             }
-            Ok(format!("Exported {}", path.display()))
+            Ok(crate::i18n::trf!(
+                "Exported {value}",
+                value = path.display()
+            ))
         });
     }
     fn print(&mut self, settings: &Settings, printers: &[Printer]) {
@@ -1085,7 +1109,7 @@ impl Designer {
             .find(|p| p.name == settings.printer)
             .cloned()
         else {
-            self.status = "Choose a printer in Print Center".into();
+            self.status = crate::i18n::tr("Choose a printer in Print Center").into();
             self.error = true;
             return;
         };
@@ -1102,8 +1126,8 @@ impl Designer {
         let path = self.path.clone();
         self.start_job(
             printing::platform_message(
-                "Submitting design to CUPS…",
-                "Submitting design to Windows…",
+                crate::i18n::tr("Submitting design to CUPS…"),
+                crate::i18n::tr("Submitting design to Windows…"),
             ),
             move || {
                 let submitted = if let Some(language) = raw {
@@ -1135,7 +1159,10 @@ impl Designer {
     }
     fn batch_choose(state: &mut BatchState) {
         let Some(path) = rfd::FileDialog::new()
-            .add_filter("Spreadsheet export", &["csv", "tsv", "txt"])
+            .add_filter(
+                crate::i18n::tr("Spreadsheet export"),
+                &["csv", "tsv", "txt"],
+            )
             .pick_file()
         else {
             return;
@@ -1147,8 +1174,11 @@ impl Designer {
             .and_then(|meta| {
                 if meta.len() > crate::batch::MAX_BYTES as u64 {
                     anyhow::bail!(
-                        "The file is larger than {} MB",
-                        crate::batch::MAX_BYTES / 1_000_000
+                        "{}",
+                        crate::i18n::trf!(
+                            "The file is larger than {value} MB",
+                            value = crate::batch::MAX_BYTES / 1_000_000
+                        )
                     );
                 }
                 Ok(std::fs::read(&path)?)
@@ -1233,7 +1263,9 @@ impl Designer {
                                 }
                                 missing |= !self.gallery_thumbs.contains_key(&key);
                                 let texture = self.gallery_thumbs.get(&key);
-                                if gallery_card(ui, t.name, texture, t.description).clicked() {
+                                if gallery_card(ui, t.name, texture, crate::i18n::tr(t.description))
+                                    .clicked()
+                                {
                                     open_builtin = Some(i);
                                 }
                             }
@@ -1299,7 +1331,7 @@ impl Designer {
         }
         if let Some(path) = remove_user {
             match crate::user_templates::remove(&path) {
-                Ok(()) => self.status = "Template removed".into(),
+                Ok(()) => self.status = crate::i18n::tr("Template removed").into(),
                 Err(error) => {
                     self.status = format!("{error:#}");
                     self.error = true;
@@ -1568,7 +1600,7 @@ impl Designer {
                     crate::footer::Footer::default()
                 };
                 let margin = settings.safe_margin_mm;
-                self.start_job("Preparing sheet…", move || {
+                self.start_job(crate::i18n::tr("Preparing sheet…"), move || {
                     let outputs = (0..count)
                         .map(|i| {
                             let label = crate::batch::apply_range(&doc, first, 1, i);
@@ -1590,21 +1622,28 @@ impl Designer {
                                 };
                                 export::save(page, &target)?;
                             }
-                            Ok(format!("Saved {} sheet(s) as PDF", pages.len()))
+                            Ok(crate::i18n::trf!(
+                                "Saved {count} sheet(s) as PDF",
+                                count = pages.len()
+                            ))
                         }
                         None => {
                             for (n, page) in pages.iter().enumerate() {
                                 printing::submit(page, &settings, &printer).map_err(|e| {
                                     anyhow::anyhow!(
-                                        "Stopped at sheet {} of {}: {e:#}",
-                                        n + 1,
-                                        pages.len()
+                                        "{}",
+                                        crate::i18n::trf!(
+                                            "Stopped at sheet {value} of {count}: {e}",
+                                            value = n + 1,
+                                            count = pages.len(),
+                                            e = format!("{:#}", e)
+                                        )
                                     )
                                 })?;
                             }
-                            Ok(format!(
-                                "Submitted {} sheet(s). Use Job status to check the queue.",
-                                pages.len()
+                            Ok(crate::i18n::trf!(
+                                "Submitted {count} sheet(s). Use Job status to check the queue.",
+                                count = pages.len()
                             ))
                         }
                     }
@@ -1683,7 +1722,7 @@ impl Designer {
             let make: LabelMaker =
                 Arc::new(move |index| crate::batch::apply_range(&doc, first, step, index));
             self.run_labels(
-                "Printing number range…",
+                crate::i18n::tr("Printing number range…"),
                 "label",
                 total,
                 make,
@@ -1730,27 +1769,22 @@ impl Designer {
                     return;
                 };
                 let found = crate::batch::compare(&self.doc, &table);
-                ui.label(format!(
-                    "{} · {} rows · {} columns",
-                    state.file,
-                    table.rows.len(),
-                    table.headers.len()
-                ));
+                ui.label(crate::i18n::trf!("{file} · {count} rows · {count2} columns", file = state.file, count = table.rows.len(), count2 = table.headers.len()));
                 if found.used == 0 && found.missing.is_empty() {
                     ui.colored_label(
                         Color32::from_rgb(200, 120, 20),
-                        "This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}.",
+                        crate::i18n::tr("This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}."),
                     );
                 }
                 for name in &found.missing {
                     ui.colored_label(
                         Color32::from_rgb(200, 60, 60),
-                        format!("The design uses ${{{name}}} but the file has no column with that name."),
+                        crate::i18n::trf!("The design uses ${{name}} but the file has no column with that name.", name = name),
                     );
                 }
                 if !found.unused.is_empty() {
                     ui.label(
-                        RichText::new(format!("Columns not used: {}", found.unused.join(", ")))
+                        RichText::new(crate::i18n::trf!("Columns not used: {value}", value = found.unused.join(", ")))
                             .small()
                             .weak(),
                     );
@@ -1762,7 +1796,7 @@ impl Designer {
                     ui.label(crate::i18n::tr("Preview row"));
                     ui.add(egui::DragValue::new(&mut shown).range(1..=table.rows.len()))
                         .accessible_name(crate::i18n::tr("Preview row number"));
-                    ui.label(format!("of {}", table.rows.len()));
+                    ui.label(crate::i18n::trf!("of {count}", count = table.rows.len()));
                 });
                 state.row = shown - 1;
                 if state.preview.as_ref().map(|(row, _)| *row) != Some(state.row) {
@@ -1803,10 +1837,10 @@ impl Designer {
                         ui,
                         ready && self.job.is_none(),
                         "Print device",
-                        &format!(
-                            "Print {} labels{}",
-                            table.rows.len(),
-                            if copies > 1 { format!(" × {copies} copies") } else { String::new() }
+                        &crate::i18n::trf!(
+                            "Print {count} labels{suffix}",
+                            count = table.rows.len(),
+                            suffix = if copies > 1 { crate::i18n::trf!(" × {copies} copies", copies = copies) } else { String::new() }
                         ),
                         Vec2::ZERO,
                     )
@@ -1822,13 +1856,13 @@ impl Designer {
             let make: LabelMaker =
                 Arc::new(move |index| crate::batch::apply_row(&doc, &table, index));
             self.run_labels(
-                "Printing batch…",
+                crate::i18n::tr("Printing batch…"),
                 "row",
                 total,
                 make,
                 settings,
                 printer,
-                "batch of",
+                crate::i18n::tr("batch of"),
             );
             open = false;
         }
@@ -1860,9 +1894,21 @@ impl Designer {
         let title = self.doc.title.clone();
         let original = self.doc.clone();
         self.start_job(status, move || {
-            let label_noun = if noun == "row" { "Row" } else { "Label" };
+            let label_noun = if noun == "row" {
+                crate::i18n::tr("Row")
+            } else {
+                crate::i18n::tr("Label")
+            };
             crate::batch::preflight_with(label_noun, total, settings.dpi, |i| make(i)).map_err(
-                |problems| anyhow::anyhow!("Nothing was printed. {}", problems.join(" · ")),
+                |problems| {
+                    anyhow::anyhow!(
+                        "{}",
+                        crate::i18n::trf!(
+                            "Nothing was printed. {value}",
+                            value = problems.join(" · ")
+                        )
+                    )
+                },
             )?;
             for index in 0..total {
                 let label = make(index);
@@ -1880,15 +1926,25 @@ impl Designer {
                     printing::submit(&output, &settings, &printer)
                 }
                 .map_err(|e| {
-                    anyhow::anyhow!("Stopped at {noun} {} of {total}: {e:#}", index + 1)
+                    anyhow::anyhow!(
+                        "{}",
+                        crate::i18n::trf!(
+                            "Stopped at {noun} {index} of {total}: {error}",
+                            noun = crate::i18n::tr(noun),
+                            index = index + 1,
+                            total = total,
+                            error = format!("{e:#}")
+                        )
+                    )
                 })?;
             }
             let mut entry =
                 crate::history::design_entry(&original, None, &settings.printer, settings.copies);
-            entry.title = format!("{title} · {history_word} {total}");
+            entry.title = format!("{title} · {} {total}", crate::i18n::tr(history_word));
             crate::history::record(entry);
-            Ok(format!(
-                "Submitted {total} labels. Use Job status to check the queue."
+            Ok(crate::i18n::trf!(
+                "Submitted {total} labels. Use Job status to check the queue.",
+                total = total
             ))
         });
     }
@@ -2138,7 +2194,7 @@ impl Designer {
                     ui.add(
                         egui::TextEdit::singleline(&mut footer.message)
                             .char_limit(crate::footer::MAX_MESSAGE_CHARS)
-                            .hint_text(crate::footer::DEFAULT_MESSAGE)
+                            .hint_text(crate::i18n::tr(crate::footer::DEFAULT_MESSAGE))
                             .desired_width(f32::INFINITY),
                     )
                     .labelled_by(label.id)
@@ -2283,7 +2339,7 @@ impl Designer {
                 self.rendered_revision = Some(rev);
             }
             Err(e) => {
-                self.status = format!("Design preview: {e:#}");
+                self.status = crate::i18n::trf!("Design preview: {e}", e = format!("{:#}", e));
                 self.error = true;
                 // The canvas is never wiped: the last preview stays (or blank paper, if
                 // there is none yet) so the objects can still be selected and fixed.
@@ -2546,13 +2602,13 @@ impl Designer {
                 });
                 icon_menu(ui, "Export document", crate::i18n::tr("Export"), |ui| {
                     for (name, format) in [
-                        ("PDF document", "pdf"),
-                        ("PNG image", "png"),
-                        ("SVG vector", "svg"),
-                        ("ZPL label", "zpl"),
-                        ("TSPL label", "tspl"),
+                        (crate::i18n::tr("PDF document"), "pdf"),
+                        (crate::i18n::tr("PNG image"), "png"),
+                        (crate::i18n::tr("SVG vector"), "svg"),
+                        (crate::i18n::tr("ZPL label"), "zpl"),
+                        (crate::i18n::tr("TSPL label"), "tspl"),
                     ] {
-                        if icon_button(ui, "Export document", name).clicked() {
+                        if icon_button(ui, "Export document", crate::i18n::tr(name)).clicked() {
                             self.export(format, settings.dpi);
                             ui.close();
                         }
@@ -2561,7 +2617,7 @@ impl Designer {
                     ui.radio_value(&mut self.raw_language, None, crate::i18n::tr("Print through the printer driver"))
                         .on_hover_text(crate::i18n::tr("Recommended. The printer's driver handles the label size and printing."));
                     ui.radio_value(&mut self.raw_language, Some(crate::raw::RawLanguage::Zpl), crate::i18n::tr("Print using raw ZPL"))
-                        .on_hover_text(crate::i18n::tr(printing::platform_message("Requires a ZPL-compatible printer and raw CUPS queue.", "Requires a ZPL-compatible printer that accepts RAW jobs.")));
+                        .on_hover_text(crate::i18n::tr(printing::platform_message("Requires a ZPL-compatible printer and raw CUPS queue.", crate::i18n::tr("Requires a ZPL-compatible printer that accepts RAW jobs."))));
                     ui.radio_value(&mut self.raw_language, Some(crate::raw::RawLanguage::Tspl), crate::i18n::tr("Print using raw TSPL"))
                         .on_hover_text(crate::i18n::tr(printing::platform_message("For TSPL printers such as many 4 × 6 shipping printers. Requires a raw CUPS queue. The printer keeps its own gap calibration.", "For TSPL printers such as many 4 × 6 shipping printers. Requires a printer that accepts RAW jobs. The printer keeps its own gap calibration.")));
                 });
@@ -2680,12 +2736,12 @@ impl Designer {
                         && (width - self.doc.effective_height_mm()).abs() < 0.5
                         && (height - self.doc.width_mm).abs() < 0.5
                         && icon_action(ui, "Rotate stock", "Use rotated printing",
-                            "This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change.", true, false).clicked() {
+                            crate::i18n::tr("This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change."), true, false).clicked() {
                         self.checkpoint();
                         self.doc.rotated_printing = true;
                         self.doc.auto_length = false;
                         self.changed();
-                        self.status = "Rotated printing: the label is rotated 90° when it prints".into();
+                        self.status = crate::i18n::tr("Rotated printing: the label is rotated 90° when it prints").into();
                     }
                     if let Some(&(width, height)) = printer.media_sizes.get(&settings.media)
                         && icon_action(ui, "Rotate stock", "Match label to printer media",
@@ -2698,7 +2754,7 @@ impl Designer {
                         self.zoom = 1.;
                         self.pan = Vec2::ZERO;
                         self.changed();
-                        self.status = format!("Label matched to printer media: {width:.1} × {height:.1} mm");
+                        self.status = crate::i18n::trf!("Label matched to printer media: {width} × {height} mm", width = format!("{:.1}", width), height = format!("{:.1}", height));
                     }
                 }
             }
@@ -2769,7 +2825,7 @@ impl Designer {
             match crate::address_book::remove(&name) {
                 Ok(list) => {
                     self.addresses = list;
-                    self.status = "Address removed".into();
+                    self.status = crate::i18n::tr("Address removed").into();
                 }
                 Err(error) => {
                     self.status = format!("{error:#}");
@@ -2783,11 +2839,14 @@ impl Designer {
         match crate::address_book::add(&name, text) {
             Ok(list) => {
                 self.addresses = list;
-                self.status = format!("Saved {name} to the address book");
+                self.status = crate::i18n::trf!("Saved {name} to the address book", name = name);
                 self.error = false;
             }
             Err(error) => {
-                self.status = format!("Could not save the address: {error:#}");
+                self.status = crate::i18n::trf!(
+                    "Could not save the address: {error}",
+                    error = format!("{:#}", error)
+                );
                 self.error = true;
             }
         }
@@ -2883,7 +2942,8 @@ impl Designer {
                     ui.close();
                 }
                 Err(error) => {
-                    self.status = format!("Could not read the logo: {error}");
+                    self.status =
+                        crate::i18n::trf!("Could not read the logo: {error}", error = error);
                     self.error = true;
                 }
             }
@@ -2892,7 +2952,7 @@ impl Designer {
             && let Some(dir) = symbols::logos_dir()
         {
             match symbols::remove_logo_in(&dir, &path) {
-                Ok(()) => self.status = "Logo removed".into(),
+                Ok(()) => self.status = crate::i18n::tr("Logo removed").into(),
                 Err(error) => {
                     self.status = format!("{error:#}");
                     self.error = true;
@@ -2921,14 +2981,18 @@ impl Designer {
                     if o.options.image_mode == design::ImageMode::Original {
                         o.options.image_mode = design::ImageMode::Threshold;
                     }
-                    self.status =
-                        "Logo added to the QR code · the code now uses High error correction"
-                            .into();
+                    self.status = crate::i18n::tr(
+                        "Logo added to the QR code · the code now uses High error correction",
+                    )
+                    .into();
                     self.error = false;
                 }
             }
             Err(error) => {
-                self.status = format!("Could not use that logo: {error:#}");
+                self.status = crate::i18n::trf!(
+                    "Could not use that logo: {error}",
+                    error = format!("{:#}", error)
+                );
                 self.error = true;
             }
         }
@@ -2938,18 +3002,23 @@ impl Designer {
             .decode(data_base64)
             .map_err(anyhow::Error::from)
             .and_then(|bytes| {
-                let dir = crate::symbols::logos_dir()
-                    .ok_or_else(|| anyhow::anyhow!("No settings folder is available"))?;
+                let dir = crate::symbols::logos_dir().ok_or_else(|| {
+                    anyhow::anyhow!("{}", crate::i18n::tr("No settings folder is available"))
+                })?;
                 let name = format!("Logo {}", crate::symbols::list_logos_in(&dir).len() + 1);
                 crate::symbols::save_logo_in(&dir, &name, &bytes)
             });
         match result {
             Ok(_) => {
-                self.status = "Saved to your logos · find it under Symbols and logos".into();
+                self.status =
+                    crate::i18n::tr("Saved to your logos · find it under Symbols and logos").into();
                 self.error = false;
             }
             Err(error) => {
-                self.status = format!("Could not save the logo: {error:#}");
+                self.status = crate::i18n::trf!(
+                    "Could not save the logo: {error}",
+                    error = format!("{:#}", error)
+                );
                 self.error = true;
             }
         }
@@ -2961,7 +3030,7 @@ impl Designer {
             if element_tool(ui, "Add text").clicked() {
                 self.add(
                     Element::Text {
-                        text: "Your text".into(),
+                        text: crate::i18n::tr("Your text").into(),
                         font_pt: 14.,
                         bold: false,
                         align: TextAlign::Left,
@@ -2973,7 +3042,7 @@ impl Designer {
             if element_tool(ui, "Add address").clicked() {
                 self.add(
                     Element::Text {
-                        text: "Name\nStreet address\nCity, region ZIP".into(),
+                        text: crate::i18n::tr("Name\nStreet address\nCity, region ZIP").into(),
                         font_pt: 11.,
                         bold: false,
                         align: TextAlign::Left,
@@ -3027,7 +3096,10 @@ impl Designer {
             }
             if element_tool(ui, "Add image / logo...").clicked() {
                 if let Some(path) = rfd::FileDialog::new()
-                    .add_filter("Image", &["png", "jpg", "jpeg", "webp", "bmp"])
+                    .add_filter(
+                        crate::i18n::tr("Image"),
+                        &["png", "jpg", "jpeg", "webp", "bmp"],
+                    )
                     .pick_file()
                 {
                     match std::fs::read(path) {
@@ -3040,7 +3112,8 @@ impl Designer {
                             25.,
                         ),
                         _ => {
-                            self.status = "Image could not be read or exceeds 9 MB".into();
+                            self.status =
+                                crate::i18n::tr("Image could not be read or exceeds 9 MB").into();
                             self.error = true;
                         }
                     }
@@ -3059,7 +3132,7 @@ impl Designer {
                 ui.label(crate::i18n::tr("Templates"));
                 for (i, t) in design::TEMPLATES.iter().enumerate() {
                     if template_button(ui, t.name)
-                        .on_hover_text(t.description)
+                        .on_hover_text(crate::i18n::tr(t.description))
                         .clicked()
                     {
                         self.request_template(i);
@@ -3090,7 +3163,7 @@ impl Designer {
                 }
                 if let Some(path) = remove {
                     match crate::user_templates::remove(&path) {
-                        Ok(()) => self.status = "Template removed".into(),
+                        Ok(()) => self.status = crate::i18n::tr("Template removed").into(),
                         Err(error) => {
                             self.status = format!("{error:#}");
                             self.error = true;
@@ -3138,7 +3211,7 @@ impl Designer {
             .first()
             .and_then(|id| self.doc.objects.iter().find(|object| object.id == *id))
             .map(|object| format!("{} #{}", object.label(), object.id))
-            .unwrap_or_else(|| "Select an object".into());
+            .unwrap_or_else(|| crate::i18n::tr("Select an object").into());
         ui.label(crate::i18n::tr("Object"));
         egui::ComboBox::from_id_salt("designer-object-picker")
             .selected_text(selected_name)
@@ -3167,7 +3240,10 @@ impl Designer {
             .response
             .accessible_name(crate::i18n::tr("Select label object"));
         if self.selected.len() > 1 {
-            ui.label(format!("{} objects selected", self.selected.len()));
+            ui.label(crate::i18n::trf!(
+                "{count} objects selected",
+                count = self.selected.len()
+            ));
             let unlocked = self
                 .doc
                 .objects
@@ -3575,7 +3651,7 @@ impl Designer {
                                 .speed(0.2)
                                 .custom_formatter(|value, _| {
                                     if value == 0. {
-                                        "Auto".to_owned()
+                                        crate::i18n::tr("Auto").to_owned()
                                     } else {
                                         format!("{value:.1} pt")
                                     }
@@ -3759,11 +3835,13 @@ impl Designer {
                             ShapeKind::DividerVertical,
                         ] {
                             let name = match k {
-                                ShapeKind::Rectangle => "Rectangle",
-                                ShapeKind::Ellipse => "Ellipse",
-                                ShapeKind::Line => "Line",
-                                ShapeKind::DividerHorizontal => "Horizontal divider",
-                                ShapeKind::DividerVertical => "Vertical divider",
+                                ShapeKind::Rectangle => crate::i18n::tr("Rectangle"),
+                                ShapeKind::Ellipse => crate::i18n::tr("Ellipse"),
+                                ShapeKind::Line => crate::i18n::tr("Line"),
+                                ShapeKind::DividerHorizontal => {
+                                    crate::i18n::tr("Horizontal divider")
+                                }
+                                ShapeKind::DividerVertical => crate::i18n::tr("Vertical divider"),
                             };
                             ui.selectable_value(kind, k, name);
                         }
@@ -3859,12 +3937,12 @@ impl Designer {
         }
         if add_font
             && let Some(path) = rfd::FileDialog::new()
-                .add_filter("Font", &["ttf", "otf"])
+                .add_filter(crate::i18n::tr("Font"), &["ttf", "otf"])
                 .pick_file()
         {
             match crate::fonts::install(&path) {
                 Ok(name) => {
-                    self.status = format!("Font {name} added");
+                    self.status = crate::i18n::trf!("Font {name} added", name = name);
                     self.error = false;
                     self.fonts = crate::fonts::list();
                     self.default_font = name.clone();
@@ -3881,7 +3959,10 @@ impl Designer {
         }
         if pick_qr_logo
             && let Some(path) = rfd::FileDialog::new()
-                .add_filter("Image", &["png", "jpg", "jpeg", "webp", "bmp"])
+                .add_filter(
+                    crate::i18n::tr("Image"),
+                    &["png", "jpg", "jpeg", "webp", "bmp"],
+                )
                 .pick_file()
         {
             qr_logo_path = Some(path);
@@ -4407,8 +4488,10 @@ fn element_tool(ui: &mut egui::Ui, label: &str) -> egui::Response {
                 .frame(false)
                 .min_size(Vec2::splat(42.)),
         )
-        .on_hover_text(crate::help::tooltip(label));
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), label));
+        .on_hover_text(crate::help::tooltip(crate::i18n::tr(label)));
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), crate::i18n::tr(label))
+    });
     let painter = ui.painter();
     if response.hovered() || response.has_focus() {
         painter.rect_filled(
@@ -5143,18 +5226,20 @@ fn qr_level_name(level: design::QrLevel) -> &'static str {
 }
 fn image_mode_name(mode: design::ImageMode) -> &'static str {
     match mode {
-        design::ImageMode::Original => "Original",
-        design::ImageMode::Threshold => "Black and white",
-        design::ImageMode::Dither => "Dithered",
+        design::ImageMode::Original => crate::i18n::tr("Original"),
+        design::ImageMode::Threshold => crate::i18n::tr("Black and white"),
+        design::ImageMode::Dither => crate::i18n::tr("Dithered"),
     }
 }
 fn image_mode_hint(mode: design::ImageMode) -> &'static str {
     match mode {
-        design::ImageMode::Original => "Draw the picture as it is and let the printer convert it",
-        design::ImageMode::Threshold => {
-            "Every pixel becomes black or white. Good for logos and line art"
+        design::ImageMode::Original => {
+            crate::i18n::tr("Draw the picture as it is and let the printer convert it")
         }
-        design::ImageMode::Dither => "Shading made of black dots. Good for photos",
+        design::ImageMode::Threshold => {
+            crate::i18n::tr("Every pixel becomes black or white. Good for logos and line art")
+        }
+        design::ImageMode::Dither => crate::i18n::tr("Shading made of black dots. Good for photos"),
     }
 }
 /// What to tell the user about the check digit of an EAN or UPC value.
@@ -5248,12 +5333,18 @@ fn check_digit_hint(kind: BarcodeKind, data: &str) -> Option<String> {
     };
     let digit = design_render::check_digit(kind, data)?;
     if data.len() == body {
-        Some(format!("Check digit {digit} is added when printed"))
+        Some(crate::i18n::trf!(
+            "Check digit {digit} is added when printed",
+            digit = digit
+        ))
     } else if data.len() == body + 1 {
         if data.ends_with(digit) {
-            Some("The check digit is correct".into())
+            Some(crate::i18n::tr("The check digit is correct").into())
         } else {
-            Some(format!("Wrong check digit: it should be {digit}"))
+            Some(crate::i18n::trf!(
+                "Wrong check digit: it should be {digit}",
+                digit = digit
+            ))
         }
     } else {
         None
@@ -5334,23 +5425,27 @@ fn barcode_name(kind: BarcodeKind) -> &'static str {
 
 fn barcode_hint(kind: BarcodeKind) -> &'static str {
     match kind {
-        BarcodeKind::Code128 => "A compact barcode for letters, digits, and product references.",
-        BarcodeKind::Code39 => {
-            "A barcode for uppercase letters, digits, and a limited set of symbols."
+        BarcodeKind::Code128 => {
+            crate::i18n::tr("A compact barcode for letters, digits, and product references.")
         }
-        BarcodeKind::Code93 => "A denser alternative to Code 39 for letters, digits, and symbols.",
+        BarcodeKind::Code39 => crate::i18n::tr(
+            "A barcode for uppercase letters, digits, and a limited set of symbols.",
+        ),
+        BarcodeKind::Code93 => {
+            crate::i18n::tr("A denser alternative to Code 39 for letters, digits, and symbols.")
+        }
         BarcodeKind::Ean13 => crate::help::explanation("EAN"),
-        BarcodeKind::Ean8 => {
-            "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit."
-        }
+        BarcodeKind::Ean8 => crate::i18n::tr(
+            "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit.",
+        ),
         BarcodeKind::UpcA => crate::help::explanation("UPC"),
-        BarcodeKind::Itf => "Digits only, in pairs. Common on shipping cartons.",
-        BarcodeKind::Codabar => {
-            "Digits and a few symbols, framed by A–D. Used in libraries and blood banks."
-        }
-        BarcodeKind::DataMatrix => {
-            "A small square 2D symbol for tiny parts and labels. Keep the object roughly square."
-        }
+        BarcodeKind::Itf => crate::i18n::tr("Digits only, in pairs. Common on shipping cartons."),
+        BarcodeKind::Codabar => crate::i18n::tr(
+            "Digits and a few symbols, framed by A–D. Used in libraries and blood banks.",
+        ),
+        BarcodeKind::DataMatrix => crate::i18n::tr(
+            "A small square 2D symbol for tiny parts and labels. Keep the object roughly square.",
+        ),
         BarcodeKind::Gs1128 => {
             "The logistics barcode for pallets and cartons. Type GS1 data such as (01)09506000134352(10)LOT7."
         }

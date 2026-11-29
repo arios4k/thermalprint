@@ -18,7 +18,13 @@ pub struct Table {
 /// Parse CSV, semicolon-, or tab-separated text. The first row names the columns.
 pub fn parse_table(bytes: &[u8]) -> Result<Table> {
     if bytes.len() > MAX_BYTES {
-        bail!("The file is larger than {} MB", MAX_BYTES / 1_000_000);
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "The file is larger than {value} MB",
+                value = MAX_BYTES / 1_000_000
+            )
+        );
     }
     let bytes = bytes.strip_prefix(b"\xEF\xBB\xBF").unwrap_or(bytes);
     let first_line = bytes.split(|&b| b == b'\n').next().unwrap_or_default();
@@ -33,28 +39,37 @@ pub fn parse_table(bytes: &[u8]) -> Result<Table> {
         .from_reader(bytes);
     let headers: Vec<String> = reader
         .headers()
-        .context("Could not read the header row")?
+        .context(crate::i18n::tr("Could not read the header row"))?
         .iter()
         .map(|h| h.trim().to_owned())
         .collect();
     if headers.is_empty() || headers.iter().all(String::is_empty) {
-        bail!("The first row must name the columns");
+        bail!("{}", crate::i18n::tr("The first row must name the columns"));
     }
     if headers.len() > MAX_COLUMNS {
-        bail!("More than {MAX_COLUMNS} columns");
+        bail!(
+            "{}",
+            crate::i18n::trf!("More than {MAX_COLUMNS} columns", MAX_COLUMNS = MAX_COLUMNS)
+        );
     }
     if let Some(position) = headers.iter().position(String::is_empty) {
-        bail!("Column {} has no name", position + 1);
+        bail!(
+            "{}",
+            crate::i18n::trf!("Column {value} has no name", value = position + 1)
+        );
     }
     let mut seen = std::collections::HashSet::new();
     for header in &headers {
         if !seen.insert(header.to_lowercase()) {
-            bail!("Two columns are named \"{header}\"");
+            bail!(
+                "{}",
+                crate::i18n::trf!("Two columns are named \"{header}\"", header = header)
+            );
         }
     }
     let mut rows = Vec::new();
     for record in reader.records() {
-        let record = record.context("Could not read a data row")?;
+        let record = record.context(crate::i18n::tr("Could not read a data row"))?;
         let mut row: Vec<String> = record.iter().map(|c| c.trim().to_owned()).collect();
         row.resize(headers.len(), String::new());
         if row.iter().all(String::is_empty) {
@@ -62,11 +77,20 @@ pub fn parse_table(bytes: &[u8]) -> Result<Table> {
         }
         rows.push(row);
         if rows.len() > MAX_ROWS {
-            bail!("More than {MAX_ROWS} rows. Split the file into smaller batches");
+            bail!(
+                "{}",
+                crate::i18n::trf!(
+                    "More than {MAX_ROWS} rows. Split the file into smaller batches",
+                    MAX_ROWS = MAX_ROWS
+                )
+            );
         }
     }
     if rows.is_empty() {
-        bail!("The file has a header but no data rows");
+        bail!(
+            "{}",
+            crate::i18n::tr("The file has a header but no data rows")
+        );
     }
     Ok(Table { headers, rows })
 }
@@ -175,7 +199,7 @@ pub fn compare(doc: &LabelDocument, table: &Table) -> Match {
 /// Render every row before anything is sent, so one bad row cannot waste a roll of labels.
 /// Returns up to five problems, numbered by data row (1 is the first row after the header).
 pub fn preflight(doc: &LabelDocument, table: &Table, dpi: u32) -> Result<(), Vec<String>> {
-    preflight_with("Row", table.rows.len(), dpi, |index| {
+    preflight_with(crate::i18n::tr("Row"), table.rows.len(), dpi, |index| {
         apply_row(doc, table, index)
     })
 }

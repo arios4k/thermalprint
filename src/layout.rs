@@ -17,11 +17,18 @@ pub struct Output {
     pub height_mm: f32,
     pub dpi: u32,
 }
+const CLIPPED_WARNING: &str = "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper.";
+
 impl Output {
     pub fn clipping_message(&self) -> Option<&str> {
+        // The clipping warning ends the same way whatever it measured, in every language.
+        let ending = crate::i18n::tr(CLIPPED_WARNING)
+            .split("{exceeds}")
+            .last()
+            .unwrap_or_default();
         self.warnings
             .iter()
-            .find(|warning| warning.starts_with("Content is "))
+            .find(|warning| warning.ends_with(ending))
             .map(String::as_str)
     }
 
@@ -36,7 +43,8 @@ impl Output {
                 && height_mm.is_finite()
                 && (10.0..=500.0).contains(&width_mm)
                 && (10.0..=500.0).contains(&height_mm),
-            "Printer media dimensions are invalid"
+            "{}",
+            crate::i18n::tr("Printer media dimensions are invalid")
         );
         if self.width_mm == width_mm && self.height_mm == height_mm {
             return Ok(self.clone());
@@ -45,8 +53,11 @@ impl Output {
         let height = Self::mm_to_pixels(height_mm, self.dpi).max(1) as u32;
         ensure!(
             width as u64 * height as u64 <= MAX_OUTPUT_PIXELS,
-            "The output is too large at {} DPI. Choose a lower resolution",
-            self.dpi
+            "{}",
+            crate::i18n::trf!(
+                "The output is too large at {dpi} DPI. Choose a lower resolution",
+                dpi = self.dpi
+            )
         );
         let factor = (width as f32 / self.image.width() as f32)
             .min(height as f32 / self.image.height() as f32);
@@ -111,19 +122,22 @@ pub fn render(page: &Page, crop: Crop, s: &Settings) -> Result<Output> {
         || s.margin_mm < 0.
         || s.scale_percent <= 0.
     {
-        bail!("Invalid paper or scaling settings");
+        bail!("{}", crate::i18n::tr("Invalid paper or scaling settings"));
     }
     let width = (s.width_mm / 25.4 * s.dpi as f32).round() as u32;
     let height = (s.height_mm / 25.4 * s.dpi as f32).round() as u32;
     if width as u64 * height as u64 > MAX_OUTPUT_PIXELS {
         bail!(
-            "The output is too large at {} DPI. Choose a lower resolution",
-            s.dpi
+            "{}",
+            crate::i18n::trf!(
+                "The output is too large at {dpi} DPI. Choose a lower resolution",
+                dpi = s.dpi
+            )
         );
     }
     let margin = (s.margin_mm / 25.4 * s.dpi as f32).round() as u32;
     if margin * 2 >= width || margin * 2 >= height {
-        bail!("Margins leave no printable area");
+        bail!("{}", crate::i18n::tr("Margins leave no printable area"));
     }
     let (x, y, w, h) = crop.pixels(page.image.width(), page.image.height());
     let source = imageops::crop_imm(&page.image, x, y, w, h).to_image();
@@ -162,28 +176,36 @@ pub fn render(page: &Page, crop: Crop, s: &Settings) -> Result<Output> {
         let width_mm = overflow_w as f32 * 25.4 / s.dpi as f32;
         let height_mm = overflow_h as f32 * 25.4 / s.dpi as f32;
         let exceeds = match (overflow_w > 0, overflow_h > 0) {
-            (true, true) => format!("{width_mm:.1} mm too wide and {height_mm:.1} mm too tall"),
-            (true, false) => format!("{width_mm:.1} mm too wide"),
-            (false, true) => format!("{height_mm:.1} mm too tall"),
+            (true, true) => crate::i18n::trf!(
+                "{width_mm} mm too wide and {height_mm} mm too tall",
+                width_mm = format!("{:.1}", width_mm),
+                height_mm = format!("{:.1}", height_mm)
+            ),
+            (true, false) => crate::i18n::trf!(
+                "{width_mm} mm too wide",
+                width_mm = format!("{:.1}", width_mm)
+            ),
+            (false, true) => crate::i18n::trf!(
+                "{height_mm} mm too tall",
+                height_mm = format!("{:.1}", height_mm)
+            ),
             (false, false) => unreachable!(),
         };
-        warnings.push(format!(
-            "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper."
-        ));
+        warnings.push(crate::i18n::fill(CLIPPED_WARNING, &[("exceeds", &exceeds)]));
     }
     let physical_scale = (target_w as f32 / s.dpi as f32 * 25.4) / mm_w;
     if physical_scale < 0.8 {
-        warnings.push(format!("Content is reduced to {:.0}% of its source size. Small text and barcode modules may become unreadable.",physical_scale*100.));
+        warnings.push(crate::i18n::trf!("Content is reduced to {value}% of its source size. Small text and barcode modules may become unreadable.", value = format!("{:.0}", physical_scale*100.)));
     }
     if factor > 1.05 {
-        warnings.push("Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.".into());
+        warnings.push(crate::i18n::tr("Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.").into());
     }
     if !page
         .path
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
     {
-        warnings.push("Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.".into());
+        warnings.push(crate::i18n::tr("Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.").into());
     }
     let mut canvas = RgbImage::from_pixel(width, height, image::Rgb([255; 3]));
     // Avoid unbounded intermediate allocations for oversized actual/custom layouts.
@@ -200,8 +222,10 @@ pub fn render(page: &Page, crop: Crop, s: &Settings) -> Result<Output> {
                 *p = image::Rgb([if l < 160 { 0 } else { 255 }; 3]);
             }
             warnings.push(
-                "Black-and-white thresholding is enabled. Inspect fine bars before printing."
-                    .into(),
+                crate::i18n::tr(
+                    "Black-and-white thresholding is enabled. Inspect fine bars before printing.",
+                )
+                .into(),
             );
         }
         // Imported labels print exactly as laid out: the designer's optional footer is never

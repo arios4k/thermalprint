@@ -53,7 +53,7 @@ impl Queue {
         let mut handle = PRINTER_HANDLE::default();
         win32(
             unsafe { OpenPrinterW(name.as_ptr(), &mut handle, null()) } != 0,
-            "Open Windows printer",
+            crate::i18n::tr("Open Windows printer"),
         )?;
         Ok(Self(handle))
     }
@@ -61,11 +61,11 @@ impl Queue {
     fn info(&self) -> Result<Vec<usize>> {
         let mut bytes = 0;
         unsafe { GetPrinterW(self.0, 2, null_mut(), 0, &mut bytes) };
-        win32(bytes > 0, "Query Windows printer")?;
+        win32(bytes > 0, crate::i18n::tr("Query Windows printer"))?;
         let mut buffer = vec![0usize; (bytes as usize).div_ceil(size_of::<usize>())];
         win32(
             unsafe { GetPrinterW(self.0, 2, buffer.as_mut_ptr().cast(), bytes, &mut bytes) } != 0,
-            "Read Windows printer information",
+            crate::i18n::tr("Read Windows printer information"),
         )?;
         Ok(buffer)
     }
@@ -95,7 +95,7 @@ pub fn discover() -> Result<Vec<Printer>> {
     let (mut bytes, mut count) = (0, 0);
     let initial = unsafe { EnumPrintersW(flags, null(), 4, null_mut(), 0, &mut bytes, &mut count) };
     if bytes == 0 {
-        win32(initial != 0, "Enumerate Windows printers")?;
+        win32(initial != 0, crate::i18n::tr("Enumerate Windows printers"))?;
         return Ok(Vec::new());
     }
     let mut buffer = vec![0usize; (bytes as usize).div_ceil(size_of::<usize>())];
@@ -111,7 +111,7 @@ pub fn discover() -> Result<Vec<Printer>> {
                 &mut count,
             )
         } != 0,
-        "Enumerate Windows printers",
+        crate::i18n::tr("Enumerate Windows printers"),
     )?;
     let entries = unsafe {
         std::slice::from_raw_parts(buffer.as_ptr().cast::<PRINTER_INFO_4W>(), count as usize)
@@ -213,13 +213,15 @@ fn printer_dc(p: &Printer, s: &Settings, width_mm: f32, height_mm: f32) -> Resul
     let bytes = properties(null_mut(), null(), 0);
     ensure!(
         bytes >= size_of::<DEVMODEW>() as i32,
-        "Printer driver did not return print settings"
+        "{}",
+        crate::i18n::tr("Printer driver did not return print settings")
     );
     let mut buffer = vec![0usize; (bytes as usize).div_ceil(size_of::<usize>())];
     let mode = buffer.as_mut_ptr().cast::<DEVMODEW>();
     ensure!(
         properties(mode, null(), DM_OUT_BUFFER) == 1,
-        "Could not load printer settings"
+        "{}",
+        crate::i18n::tr("Could not load printer settings")
     );
 
     // Preserve driver-private data appended to DEVMODE and have the driver validate changes.
@@ -261,7 +263,8 @@ fn printer_dc(p: &Printer, s: &Settings, width_mm: f32, height_mm: f32) -> Resul
         } else {
             ensure!(
                 p.media.contains(&s.media),
-                "Select a size advertised by the Windows printer"
+                "{}",
+                crate::i18n::tr("Select a size advertised by the Windows printer")
             );
             fields.dmPaperSize = s.media.parse::<u16>()? as i16;
             (*mode).dmFields |= DM_PAPERSIZE;
@@ -269,13 +272,14 @@ fn printer_dc(p: &Printer, s: &Settings, width_mm: f32, height_mm: f32) -> Resul
         if !s.resolution.is_empty() {
             ensure!(
                 p.resolutions.contains(&s.resolution),
-                "Selected printer resolution is no longer supported"
+                "{}",
+                crate::i18n::tr("Selected printer resolution is no longer supported")
             );
             let (x, y) = s
                 .resolution
                 .trim_end_matches("dpi")
                 .split_once('x')
-                .context("Invalid printer resolution")?;
+                .context(crate::i18n::tr("Invalid printer resolution"))?;
             fields.dmPrintQuality = x.parse()?;
             (*mode).dmYResolution = y.parse()?;
             (*mode).dmFields |= DM_PRINTQUALITY | DM_YRESOLUTION;
@@ -283,10 +287,14 @@ fn printer_dc(p: &Printer, s: &Settings, width_mm: f32, height_mm: f32) -> Resul
     }
     ensure!(
         properties(mode, mode, DM_IN_BUFFER | DM_OUT_BUFFER) == 1,
-        "Printer driver rejected the print settings"
+        "{}",
+        crate::i18n::tr("Printer driver rejected the print settings")
     );
     let dc = unsafe { CreateDCW(null(), name.as_ptr(), null(), mode) };
-    win32(!dc.is_null(), "Create Windows printer device context")?;
+    win32(
+        !dc.is_null(),
+        crate::i18n::tr("Create Windows printer device context"),
+    )?;
     Ok(PrinterDc(dc))
 }
 
@@ -295,7 +303,8 @@ fn device_geometry(dc: &PrinterDc, width_mm: f32, height_mm: f32) -> Result<Devi
     let (dpi_x, dpi_y) = (cap(LOGPIXELSX), cap(LOGPIXELSY));
     ensure!(
         dpi_x > 0 && dpi_y > 0,
-        "Printer driver did not report a usable resolution"
+        "{}",
+        crate::i18n::tr("Printer driver did not report a usable resolution")
     );
     let (physical_width, physical_height) = (cap(PHYSICALWIDTH), cap(PHYSICALHEIGHT));
     let (actual_w, actual_h) = (
@@ -304,7 +313,14 @@ fn device_geometry(dc: &PrinterDc, width_mm: f32, height_mm: f32) -> Result<Devi
     );
     ensure!(
         (actual_w - width_mm).abs() < 0.5 && (actual_h - height_mm).abs() < 0.5,
-        "Selected media is {width_mm:.1} × {height_mm:.1} mm, but the Windows driver configured {actual_w:.1} × {actual_h:.1} mm. Check the selected label size and driver paper setting."
+        "{}",
+        crate::i18n::trf!(
+            "Selected media is {width_mm} × {height_mm} mm, but the Windows driver configured {actual_w} × {actual_h} mm. Check the selected label size and driver paper setting.",
+            width_mm = format!("{:.1}", width_mm),
+            height_mm = format!("{:.1}", height_mm),
+            actual_w = format!("{:.1}", actual_w),
+            actual_h = format!("{:.1}", actual_h)
+        )
     );
     let (offset_x, offset_y) = (cap(PHYSICALOFFSETX), cap(PHYSICALOFFSETY));
     let margins_mm = super::margins_from_device_caps(
@@ -313,7 +329,9 @@ fn device_geometry(dc: &PrinterDc, width_mm: f32, height_mm: f32) -> Result<Devi
         (cap(HORZRES), cap(VERTRES)),
         (dpi_x, dpi_y),
     )
-    .context("Windows printer driver returned invalid printable-area metrics")?;
+    .context(crate::i18n::tr(
+        "Windows printer driver returned invalid printable-area metrics",
+    ))?;
     Ok(DeviceGeometry {
         dpi_x,
         dpi_y,
@@ -336,7 +354,8 @@ pub fn alignment_geometry(
     if !s.resolution.is_empty() {
         ensure!(
             s.resolution == format!("{}x{}dpi", geometry.dpi_x, geometry.dpi_y),
-            "Printer driver changed the requested resolution"
+            "{}",
+            crate::i18n::tr("Printer driver changed the requested resolution")
         );
     }
     Ok((geometry.dpi_x as u32, geometry.margins_mm))
@@ -345,11 +364,13 @@ pub fn alignment_geometry(
 fn check_selection(s: &Settings, p: &Printer) -> Result<()> {
     ensure!(
         s.printer == p.name,
-        "Printer selection has changed. Refresh printers and try again."
+        "{}",
+        crate::i18n::tr("Printer selection has changed. Refresh printers and try again.")
     );
     ensure!(
         (1..=999).contains(&s.copies),
-        "Copies must be between 1 and 999"
+        "{}",
+        crate::i18n::tr("Copies must be between 1 and 999")
     );
     Ok(())
 }
@@ -359,9 +380,9 @@ pub fn submit(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
     ensure!(
         !output.clipped,
         "{}",
-        output
-            .clipping_message()
-            .unwrap_or("Printing blocked: content would be clipped")
+        output.clipping_message().unwrap_or(crate::i18n::tr(
+            "Printing blocked: content would be clipped"
+        ))
     );
     let dc = printer_dc(p, s, output.width_mm, output.height_mm)?;
     let geometry = device_geometry(&dc, output.width_mm, output.height_mm)?;
@@ -369,20 +390,24 @@ pub fn submit(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
     if !s.resolution.is_empty() {
         ensure!(
             s.resolution == format!("{dpi_x}x{dpi_y}dpi"),
-            "Printer driver changed the requested resolution"
+            "{}",
+            crate::i18n::tr("Printer driver changed the requested resolution")
         );
     }
     let output = output.shifted(s.offset_x_mm, s.offset_y_mm);
     let (w, h) = (output.image.width() as i32, output.image.height() as i32);
     if let Some(overflow) = super::outside_printable_area_mm(&output, geometry.margins_mm) {
         bail!(
-            "Printing blocked: content extends {:.1} mm beyond printable width and {:.1} mm beyond printable height (left {:.1}, right {:.1}, top {:.1}, bottom {:.1}). Reduce scale, move content inward, or choose media with a larger printable area.",
-            overflow.0 + overflow.2,
-            overflow.1 + overflow.3,
-            overflow.0,
-            overflow.2,
-            overflow.1,
-            overflow.3
+            "{}",
+            crate::i18n::trf!(
+                "Printing blocked: content extends {value} mm beyond printable width and {value2} mm beyond printable height (left {value3}, right {value4}, top {value5}, bottom {value6}). Reduce scale, move content inward, or choose media with a larger printable area.",
+                value = format!("{:.1}", overflow.0 + overflow.2),
+                value2 = format!("{:.1}", overflow.1 + overflow.3),
+                value3 = format!("{:.1}", overflow.0),
+                value4 = format!("{:.1}", overflow.2),
+                value5 = format!("{:.1}", overflow.1),
+                value6 = format!("{:.1}", overflow.3)
+            )
         );
     }
     let pixels: Vec<[u8; 4]> = output
@@ -409,10 +434,13 @@ pub fn submit(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
         ..Default::default()
     };
     let id = unsafe { StartDocW(dc.0, &doc) };
-    win32(id > 0, "Start Windows print job")?;
+    win32(id > 0, crate::i18n::tr("Start Windows print job"))?;
     let result = (|| -> Result<()> {
         for _ in 0..s.copies {
-            win32(unsafe { StartPage(dc.0) } > 0, "Start label page")?;
+            win32(
+                unsafe { StartPage(dc.0) } > 0,
+                crate::i18n::tr("Start label page"),
+            )?;
             unsafe { SetStretchBltMode(dc.0, COLORONCOLOR) };
             let lines = unsafe {
                 StretchDIBits(
@@ -431,16 +459,28 @@ pub fn submit(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
                     SRCCOPY,
                 )
             };
-            win32(lines > 0, "Send label raster to printer driver")?;
-            win32(unsafe { EndPage(dc.0) } > 0, "Finish label page")?;
+            win32(
+                lines > 0,
+                crate::i18n::tr("Send label raster to printer driver"),
+            )?;
+            win32(
+                unsafe { EndPage(dc.0) } > 0,
+                crate::i18n::tr("Finish label page"),
+            )?;
         }
-        win32(unsafe { EndDoc(dc.0) } > 0, "Submit Windows print job")
+        win32(
+            unsafe { EndDoc(dc.0) } > 0,
+            crate::i18n::tr("Submit Windows print job"),
+        )
     })();
     if result.is_err() {
         unsafe { AbortDoc(dc.0) };
     }
     result?;
-    Ok(format!("Job {id} submitted to the Windows print queue"))
+    Ok(crate::i18n::trf!(
+        "Job {id} submitted to the Windows print queue",
+        id = id
+    ))
 }
 
 pub fn job_status(printer: &str) -> Result<String> {
@@ -448,17 +488,22 @@ pub fn job_status(printer: &str) -> Result<String> {
     let buffer = queue.info()?;
     let info = unsafe { &*buffer.as_ptr().cast::<PRINTER_INFO_2W>() };
     let state = [
-        (PRINTER_STATUS_OFFLINE, "Offline"),
-        (PRINTER_STATUS_PAUSED, "Paused"),
-        (PRINTER_STATUS_PAPER_OUT, "Out of paper"),
-        (PRINTER_STATUS_PAPER_JAM, "Paper jam"),
-        (PRINTER_STATUS_ERROR, "Printer error"),
-        (PRINTER_STATUS_PRINTING, "Printing"),
+        (PRINTER_STATUS_OFFLINE, crate::i18n::tr("Offline")),
+        (PRINTER_STATUS_PAUSED, crate::i18n::tr("Paused")),
+        (PRINTER_STATUS_PAPER_OUT, crate::i18n::tr("Out of paper")),
+        (PRINTER_STATUS_PAPER_JAM, crate::i18n::tr("Paper jam")),
+        (PRINTER_STATUS_ERROR, crate::i18n::tr("Printer error")),
+        (PRINTER_STATUS_PRINTING, crate::i18n::tr("Printing")),
     ]
     .into_iter()
     .find_map(|(flag, label)| (info.Status & flag != 0).then_some(label))
-    .unwrap_or("Available");
-    Ok(format!("{printer}: {state}\nPending jobs: {}", info.cJobs))
+    .unwrap_or(crate::i18n::tr("Available"));
+    Ok(crate::i18n::trf!(
+        "{printer}: {state}\nPending jobs: {cJobs}",
+        printer = printer,
+        state = state,
+        cJobs = info.cJobs
+    ))
 }
 
 pub fn submit_raw(
@@ -479,34 +524,50 @@ pub fn submit_raw(
     };
     let len: u32 = size_of_val(data).try_into()?;
     let id = unsafe { StartDocPrinterW(queue.0, 1, &doc) };
-    win32(id != 0, &format!("Start raw {name} print job"))?;
+    win32(
+        id != 0,
+        &crate::i18n::trf!("Start raw {name} print job", name = name),
+    )?;
     let result = (|| -> Result<()> {
         for _ in 0..s.copies {
             win32(
                 unsafe { StartPagePrinter(queue.0) } != 0,
-                &format!("Start raw {name} label"),
+                &crate::i18n::trf!("Start raw {name} label", name = name),
             )?;
             let mut written = 0;
             win32(
                 unsafe { WritePrinter(queue.0, data.as_ptr().cast(), len, &mut written) } != 0,
-                &format!("Write raw {name} label"),
+                &crate::i18n::trf!("Write raw {name} label", name = name),
             )?;
             if written != len {
-                bail!("Printer accepted only {written} of {len} {name} bytes");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!(
+                        "Printer accepted only {written} of {len} {name} bytes",
+                        written = written,
+                        len = len,
+                        name = name
+                    )
+                );
             }
             win32(
                 unsafe { EndPagePrinter(queue.0) } != 0,
-                &format!("Finish raw {name} label"),
+                &crate::i18n::trf!("Finish raw {name} label", name = name),
             )?;
         }
         win32(
             unsafe { EndDocPrinter(queue.0) } != 0,
-            &format!("Submit raw {name} job"),
+            &crate::i18n::trf!("Submit raw {name} job", name = name),
         )
     })();
     if result.is_err() {
         unsafe { AbortPrinter(queue.0) };
     }
     result?;
-    Ok(format!("{} {name} copies submitted in job {id}", s.copies))
+    Ok(crate::i18n::trf!(
+        "{copies} {name} copies submitted in job {id}",
+        copies = s.copies,
+        name = name,
+        id = id
+    ))
 }

@@ -21,7 +21,7 @@ pub fn output_within(cmd: &mut Command, limit: Duration) -> Result<Output> {
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .with_context(|| format!("Could not start {program}"))?;
+        .with_context(|| crate::i18n::trf!("Could not start {program}", program = program))?;
     // Read both pipes on their own threads so a chatty program cannot fill a pipe and stall.
     let mut stdout = child.stdout.take().expect("stdout is piped");
     let mut stderr = child.stderr.take().expect("stderr is piped");
@@ -44,8 +44,12 @@ pub fn output_within(cmd: &mut Command, limit: Duration) -> Result<Output> {
             let _ = child.kill();
             let _ = child.wait();
             bail!(
-                "{program} did not answer within {} seconds",
-                limit.as_secs()
+                "{}",
+                crate::i18n::trf!(
+                    "{program} did not answer within {value} seconds",
+                    program = program,
+                    value = limit.as_secs()
+                )
             );
         }
         std::thread::sleep(Duration::from_millis(20));

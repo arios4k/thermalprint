@@ -75,7 +75,7 @@ impl Default for Footer {
     fn default() -> Self {
         Self {
             message_enabled: false,
-            message: DEFAULT_MESSAGE.into(),
+            message: crate::i18n::tr(DEFAULT_MESSAGE).into(),
             qr_enabled: false,
             qr_text: DEFAULT_QR_TEXT.into(),
             align: FooterAlign::Left,

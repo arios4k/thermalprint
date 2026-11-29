@@ -39,9 +39,10 @@ impl ThermalPrint {
                         tracing::info!("Desktop tray icon is ready");
                     }
                     if self.tray_error.take().is_some()
-                        && self
-                            .status
-                            .starts_with("Background printing needs a tray icon:")
+                        && self.status.starts_with(&crate::i18n::trf!(
+                            "Background printing needs a tray icon: {error}",
+                            error = ""
+                        ))
                     {
                         self.status = crate::i18n::tr("Tray icon restored").into();
                         self.error = false;
@@ -51,7 +52,10 @@ impl ThermalPrint {
                     self.tray = None;
                     self.tray_error = Some(format!("{error:#}"));
                     if !self.background_startup.waiting() {
-                        self.status = format!("Background printing needs a tray icon: {error:#}");
+                        self.status = crate::i18n::trf!(
+                            "Background printing needs a tray icon: {error}",
+                            error = format!("{:#}", error)
+                        );
                         self.error = true;
                     }
                 }
@@ -74,11 +78,12 @@ impl ThermalPrint {
                     "Background startup: desktop tray did not become ready within 30 seconds"
                 );
                 self.show_window(ctx);
-                self.status = format!(
-                    "Background printing needs a tray icon: {}",
-                    self.tray_error
+                self.status = crate::i18n::trf!(
+                    "Background printing needs a tray icon: {error}",
+                    error = self
+                        .tray_error
                         .as_deref()
-                        .unwrap_or("The desktop status tray is not ready.")
+                        .unwrap_or(crate::i18n::tr("The desktop status tray is not ready."))
                 );
                 self.error = true;
             }
@@ -104,7 +109,7 @@ impl ThermalPrint {
                             self.persist();
                         }
                         Err(error) => {
-                            self.status = format!("Cannot create a tray icon. Enable your desktop's tray support and try again: {error:#}");
+                            self.status = crate::i18n::trf!("Cannot create a tray icon. Enable your desktop's tray support and try again: {error}", error = format!("{:#}", error));
                             self.error = true;
                         }
                     }
@@ -118,7 +123,7 @@ impl ThermalPrint {
                             self.persist();
                         }
                         Err(error) => {
-                            self.status = format!("Cannot disable startup: {error:#}");
+                            self.status = crate::i18n::trf!("Cannot disable startup: {error}", error = format!("{:#}", error));
                             self.error = true;
                         }
                     }
@@ -137,7 +142,7 @@ impl ThermalPrint {
                         self.persist();
                     }
                     Err(error) => {
-                        self.status = format!("Cannot update startup: {error:#}");
+                        self.status = crate::i18n::trf!("Cannot update startup: {error}", error = format!("{:#}", error));
                         self.error = true;
                     }
                 }
@@ -163,7 +168,7 @@ impl ThermalPrint {
                         match crate::duplicates::clear() {
                             Ok(()) => {
                                 self.duplicate_clear = false;
-                                self.notices.push("Duplicate protection cleared", false, None);
+                                self.notices.push(crate::i18n::tr("Duplicate protection cleared"), false, None);
                             }
                             Err(error) => {
                                 self.status = format!("{error:#}");
@@ -473,7 +478,7 @@ impl ThermalPrint {
                 }
                 for m in &p.media {
                     ui.selectable_value(&mut media, m.clone(), p.media_label(m))
-                        .on_hover_text(format!("Driver code: {m}"));
+                        .on_hover_text(crate::i18n::trf!("Driver code: {m}", m = m));
                 }
             });
         if media != self.settings.media {
@@ -860,15 +865,7 @@ impl ThermalPrint {
             ui.heading(crate::i18n::tr("Reprint label?"));
             ui.label(&entry.title);
             if let Some(settings) = &entry.settings {
-                ui.label(format!(
-                    "{} · {} copies · {:.1} × {:.1} mm · {} DPI · {}",
-                    entry.printer,
-                    entry.copies,
-                    settings.width_mm,
-                    settings.height_mm,
-                    settings.dpi,
-                    settings.media
-                ));
+                ui.label(crate::i18n::trf!("{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}", printer = entry.printer, copies = entry.copies, width_mm = format!("{:.1}", settings.width_mm), height_mm = format!("{:.1}", settings.height_mm), dpi = settings.dpi, media = settings.media));
             }
             ui.label(crate::i18n::tr(
                 "This sends another print job using the recorded settings.",
@@ -901,17 +898,22 @@ impl ThermalPrint {
             .find(|p| p.name == entry.printer)
             .cloned()
         else {
-            self.status =
-                "The recorded printer is unavailable. Open the label and choose a printer.".into();
+            self.status = crate::i18n::tr(
+                "The recorded printer is unavailable. Open the label and choose a printer.",
+            )
+            .into();
             self.error = true;
             return;
         };
-        self.task("Reprinting label…", move || {
+        self.task(crate::i18n::tr("Reprinting label…"), move || {
             if let Some(language) = entry.raw_language() {
                 let doc = entry.design.as_ref().ok_or_else(|| {
                     anyhow::anyhow!(
-                        "Open this saved design for review before sending raw {} again.",
-                        language.name()
+                        "{}",
+                        crate::i18n::trf!(
+                            "Open this saved design for review before sending raw {value} again.",
+                            value = language.name()
+                        )
                     )
                 })?;
                 let detail = printing::submit_raw(
@@ -935,15 +937,17 @@ impl ThermalPrint {
                     let doc = if let Some(doc) = &entry.design {
                         doc.clone()
                     } else {
-                        let path = entry
-                            .source
-                            .as_ref()
-                            .ok_or_else(|| anyhow::anyhow!("Saved design is unavailable"))?;
+                        let path = entry.source.as_ref().ok_or_else(|| {
+                            anyhow::anyhow!("{}", crate::i18n::tr("Saved design is unavailable"))
+                        })?;
                         if entry.fingerprint.as_ref()
                             != Some(&crate::duplicates::fingerprint(path, entry.page)?)
                         {
                             anyhow::bail!(
-                                "The saved design changed. Open it for review before printing."
+                                "{}",
+                                crate::i18n::tr(
+                                    "The saved design changed. Open it for review before printing."
+                                )
                             );
                         }
                         crate::design::LabelDocument::load(path)?
@@ -956,15 +960,17 @@ impl ThermalPrint {
                     )?
                 }
                 crate::history::Kind::Import => {
-                    let path = entry
-                        .source
-                        .as_ref()
-                        .ok_or_else(|| anyhow::anyhow!("Source label is unavailable"))?;
+                    let path = entry.source.as_ref().ok_or_else(|| {
+                        anyhow::anyhow!("{}", crate::i18n::tr("Source label is unavailable"))
+                    })?;
                     if entry.fingerprint.as_ref()
                         != Some(&crate::duplicates::fingerprint(path, entry.page)?)
                     {
                         anyhow::bail!(
-                            "The source label changed. Open it for review before printing."
+                            "{}",
+                            crate::i18n::tr(
+                                "The source label changed. Open it for review before printing."
+                            )
                         );
                     }
                     let page = document::load(path, entry.page)?;

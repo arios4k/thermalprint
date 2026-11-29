@@ -339,13 +339,20 @@ pub fn list_logos_in(dir: &Path) -> Vec<Logo> {
 /// Save an image (any format the app can read) as a PNG logo. The same name replaces the old one.
 pub fn save_logo_in(dir: &Path, name: &str, image_bytes: &[u8]) -> Result<PathBuf> {
     if image_bytes.len() as u64 > MAX_LOGO_BYTES {
-        bail!("The image is larger than 9 MB");
+        bail!("{}", crate::i18n::tr("The image is larger than 9 MB"));
     }
-    let decoded = image::load_from_memory(image_bytes).context("The image could not be read")?;
-    std::fs::create_dir_all(dir).context("Could not create the logos folder")?;
+    let decoded = image::load_from_memory(image_bytes)
+        .context(crate::i18n::tr("The image could not be read"))?;
+    std::fs::create_dir_all(dir).context(crate::i18n::tr("Could not create the logos folder"))?;
     let path = dir.join(format!("{}.png", safe_name(name)));
     if !path.exists() && list_logos_in(dir).len() >= MAX_LOGOS {
-        bail!("You already have {MAX_LOGOS} saved logos. Remove one first");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "You already have {MAX_LOGOS} saved logos. Remove one first",
+                MAX_LOGOS = MAX_LOGOS
+            )
+        );
     }
     decoded.save_with_format(&path, image::ImageFormat::Png)?;
     Ok(path)
@@ -358,9 +365,9 @@ pub fn remove_logo_in(dir: &Path, path: &Path) -> Result<()> {
             .extension()
             .is_none_or(|e| !e.eq_ignore_ascii_case("png"))
     {
-        bail!("That file is not one of your logos");
+        bail!("{}", crate::i18n::tr("That file is not one of your logos"));
     }
-    std::fs::remove_file(path).context("Could not remove the logo")
+    std::fs::remove_file(path).context(crate::i18n::tr("Could not remove the logo"))
 }
 
 #[cfg(test)]

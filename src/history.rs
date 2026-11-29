@@ -88,7 +88,7 @@ pub fn import_entry(path: &Path, page: usize, printer: &str, copies: u16) -> Ent
         title: path
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_else(|| "Imported label".into()),
+            .unwrap_or_else(|| crate::i18n::tr("Imported label").into()),
         copies,
         kind: Kind::Import,
         source: Some(path.to_owned()),
@@ -158,7 +158,9 @@ pub fn record_to(path: &Path, entry: Entry) -> Result<()> {
     save_to(path, &entries)
 }
 fn save_to(path: &Path, entries: &[Entry]) -> Result<()> {
-    let parent = path.parent().context("History path has no folder")?;
+    let parent = path
+        .parent()
+        .context(crate::i18n::tr("History path has no folder"))?;
     std::fs::create_dir_all(parent)?;
     let mut file = tempfile::NamedTempFile::new_in(parent)?;
     serde_json::to_writer(file.as_file_mut(), entries)?;
@@ -183,7 +185,7 @@ pub fn record(entry: Entry) {
 
 /// Keep reprints working when a watched file moves to or from Processed.
 pub fn relocate(old: &Path, new: &Path) -> Result<()> {
-    let path = history_path().context("No history folder")?;
+    let path = history_path().context(crate::i18n::tr("No history folder"))?;
     relocate_in(&path, old, new)
 }
 fn relocate_in(path: &Path, old: &Path, new: &Path) -> Result<()> {

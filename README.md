@@ -58,7 +58,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 - **Its own look.** A teal accent, a clean interface font, an icon and a name on every button, and window controls that match Windows or Linux. Light and dark mode follow your system, and a compact layout suits small screens.
 - **Accessible.** Every control works from the keyboard with a visible focus ring, screen readers hear a name for every button and tab, and text meets WCAG AA contrast in light and dark mode.
-- **In your language.** English, Spanish, German and French, plus a built-in guide to printing terms.
+- **In your language.** English, Spanish, German, French, Portuguese (Brazil) and Italian: the interface, status and error messages, templates and sample label text, and a built-in guide to printing terms.
 
 Document processing happens on your computer. ThermalPrint works with local files from carriers and marketplaces, including Vinted, eBay, Etsy, Shopify, USPS, UPS, and FedEx, without connecting to their accounts.
 
