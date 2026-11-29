@@ -1,9 +1,17 @@
 <!--
 title: What's new
 group: Reference
-summary: Changes in versions 0.6.0 to 0.20.0, how they work, and where to read more.
+summary: Changes in versions 0.6.0 to 0.21.0, how they work, and where to read more.
 -->
 <p>This page lists what changed recently and links to the full explanation of each tool. Your version is shown in <strong>☰ → About ThermalPrint</strong>.</p>
+
+<h2 id="version-0-21-0">Version 0.21.0</h2>
+<p>Two offline tools for checking imported labels before printing.</p>
+<ul>
+  <li><strong>Assist Crop</strong> suggests a region when automatic cropping finds several areas and needs review. Review the outline and adjust the crop before confirming. The Snap includes Tesseract. Other packages use a local Tesseract installation with English language data.</li>
+  <li><strong>Check label</strong> compares the codes it can read in the original page with those in the prepared label. When possible, it highlights missing or unreadable codes on the original.</li>
+  <li>Both tools run when selected and the automatic printing rules continue to apply. See <a href="import.html#assist-crop">Assist Crop</a> and <a href="import.html#check-label">Check label</a>.</li>
+</ul>
 
 <h2 id="version-0-20-0">Version 0.20.0</h2>
 <p>Two new languages, and much less English left in the others.</p>

@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.21.0" date="2026-11-28">
+      <description>
+        <p>New tools for checking imported shipping labels before printing.</p>
+        <ul>
+          <li>Assist Crop uses local Tesseract OCR to suggest which region contains the shipping label when automatic cropping needs review.</li>
+          <li>Check label compares barcode and QR values in the original and prepared label, and marks missing or unreadable codes.</li>
+          <li>Both tools run on demand. Automatic printing continues to follow the existing review rules.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.20.0" date="2026-11-28">
       <description>
         <p>Portuguese and Italian, and a fuller translation in every language.</p>

@@ -9,7 +9,7 @@ The package name and executable are both `thermalprint`. The APT repository live
 To install a downloaded `.deb` directly, use APT so package dependencies are installed:
 
 ```sh
-sudo apt install ./thermalprint_0.20.0-1_amd64.deb
+sudo apt install ./thermalprint_0.21.0-1_amd64.deb
 ```
 
 Replace the filename with the version you downloaded. The application appears as **ThermalPrint** in the desktop launcher, using the bundled color icon. You can also run `thermalprint` from a terminal.
@@ -18,7 +18,7 @@ Replace the filename with the version you downloaded. The application appears as
 
 Software centers (GNOME Software, KDE Discover, and the Zorin store) show release notes from [`data/org.thermalprint.ThermalPrint.metainfo.xml`](../data/org.thermalprint.ThermalPrint.metainfo.xml), which the deb, RPM, and Snap packages all install. When you bump the version, add a `<release version="…" date="…">` entry with a short `<description>` at the top of `<releases>`. A test (`tests/metainfo.rs`) fails if the newest entry does not match the `Cargo.toml` version. Validate the file with `appstreamcli validate --no-net data/org.thermalprint.ThermalPrint.metainfo.xml`. Whether a given store displays the notes for a snap depends on that store; the Snap Store itself has no per-release notes field.
 
-The Microsoft Store takes its "What's new" text and search terms from [`packaging/windows/store-listing.json`](../packaging/windows/store-listing.json). Update its `version` and the release notes in all six languages with every version bump; `tests/store_listing.rs` fails until they match. A `v*` tag then uploads and submits the Windows update automatically. See [Microsoft Store releases](../packaging/windows/README.md#automatic-store-submission).
+The Microsoft Store takes its "What's new" text and search terms from [`packaging/windows/store-listing.json`](../packaging/windows/store-listing.json). Update its `version` and the release notes in all six languages with every version bump; `tests/store_listing.rs` fails until they match. For visual changes, list the localized image paths under each locale’s `releaseScreenshots`. A `v*` tag then uploads and submits the Windows update automatically. See [Microsoft Store releases](../packaging/windows/README.md#automatic-store-submission).
 
 ### Release automation
 

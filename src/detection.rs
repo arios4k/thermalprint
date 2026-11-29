@@ -1,5 +1,7 @@
 //! Conservative whitespace/layout analysis. This is a proposal, never a semantic
 //! claim that a carrier label or barcode has been recognized.
+pub(crate) mod ocr;
+
 use image::RgbImage;
 use serde::{Deserialize, Serialize};
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
