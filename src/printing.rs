@@ -66,16 +66,16 @@ impl Printer {
         }
         let &(w, h) = self.media_sizes.get(media)?;
         (!media_size_matches((w, h), (width, height))).then(||
-            format!("Output is {width:.1} × {height:.1} mm; printer media is {w:.1} × {h:.1} mm. Choose matching media or change the output dimensions."))
+            crate::i18n::trf!("Output is {width} × {height} mm; printer media is {w} × {h} mm. Choose matching media or change the output dimensions.", width = format!("{:.1}", width), height = format!("{:.1}", height), w = format!("{:.1}", w), h = format!("{:.1}", h)))
     }
     pub fn media_label(&self, code: &str) -> String {
         match code {
-            "" => "Select media".into(),
-            "Custom" => "Custom — match output dimensions".into(),
+            "" => crate::i18n::tr("Select media").into(),
+            "Custom" => crate::i18n::tr("Custom — match output dimensions").into(),
             _ => self.media_labels.get(code).cloned().unwrap_or_else(|| {
                 match self.media_sizes.get(code) {
                     Some(&(w, h)) => format!("{code} — {w:.1} × {h:.1} mm"),
-                    None => format!("{code} — driver-defined size"),
+                    None => crate::i18n::trf!("{code} — driver-defined size", code = code),
                 }
             }),
         }
@@ -85,18 +85,23 @@ impl Printer {
         if settings.media == "Custom" {
             ensure!(
                 self.custom_media,
-                "The selected printer does not support custom media"
+                "{}",
+                crate::i18n::tr("The selected printer does not support custom media")
             );
             ensure!(
                 [settings.width_mm, settings.height_mm]
                     .iter()
                     .all(|dimension| dimension.is_finite() && (10.0..=500.0).contains(dimension)),
-                "Custom media dimensions are invalid"
+                "{}",
+                crate::i18n::tr("Custom media dimensions are invalid")
             );
             return Ok((settings.width_mm, settings.height_mm));
         }
         let Some(&(media_width, media_height)) = self.media_sizes.get(&settings.media) else {
-            bail!("The printer did not report dimensions for the selected media");
+            bail!(
+                "{}",
+                crate::i18n::tr("The printer did not report dimensions for the selected media")
+            );
         };
         let landscape = settings.width_mm > settings.height_mm;
         Ok(
@@ -406,8 +411,9 @@ fn run(program: &str, args: &[&str]) -> Result<String> {
         crate::process::QUERY_TIMEOUT,
     )
     .with_context(|| {
-        format!(
-            "{program} failed. Check that CUPS is running and its client utilities are installed."
+        crate::i18n::trf!(
+            "{program} failed. Check that CUPS is running and its client utilities are installed.",
+            program = program
         )
     })?;
     if !o.status.success() {
@@ -428,13 +434,15 @@ pub fn snap_connection_hint() -> Option<&'static str> {
 
 #[cfg(unix)]
 fn snap_hint_for(in_snap: bool, server: Option<&str>) -> Option<&'static str> {
-    const HINT: &str = "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)";
+    let hint = crate::i18n::tr(
+        "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)",
+    );
     let socket = match server {
         Some(path) if path.starts_with('/') => path,
         Some(_) => return None, // A remote server is the user's explicit choice.
         None => "/var/cups/cups.sock",
     };
-    (in_snap && !std::path::Path::new(socket).exists()).then_some(HINT)
+    (in_snap && !std::path::Path::new(socket).exists()).then_some(hint)
 }
 
 #[cfg(unix)]
@@ -474,7 +482,7 @@ fn describe(name: String, line: String, is_default: bool) -> Printer {
         ..Default::default()
     };
     if line.contains(" disabled ") {
-        p.problem = Some("This printer queue is paused or offline in CUPS".into());
+        p.problem = Some(crate::i18n::tr("This printer queue is paused or offline in CUPS").into());
     }
     match run("lpoptions", &["-p", &name, "-l"]) {
         Ok(options) => {
@@ -501,7 +509,10 @@ fn describe(name: String, line: String, is_default: bool) -> Printer {
         }
         Err(error) => {
             tracing::warn!(printer = %name, error = %format!("{error:#}"), "Printer options unavailable");
-            p.problem = Some("This printer did not answer. It may be off or disconnected".into());
+            p.problem = Some(
+                crate::i18n::tr("This printer did not answer. It may be off or disconnected")
+                    .into(),
+            );
         }
     }
     if let Some(ppd) = driver_description(&name) {
@@ -543,16 +554,19 @@ fn submit_unix(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
     if output.clipped {
         bail!(
             "{}",
-            output
-                .clipping_message()
-                .unwrap_or("Printing blocked: content would be clipped")
+            output.clipping_message().unwrap_or(crate::i18n::tr(
+                "Printing blocked: content would be clipped"
+            ))
         );
     }
     if s.printer != p.name {
-        bail!("Printer selection has changed. Refresh printers and try again.");
+        bail!(
+            "{}",
+            crate::i18n::tr("Printer selection has changed. Refresh printers and try again.")
+        );
     }
     if !(1..=999).contains(&s.copies) {
-        bail!("Copies must be between 1 and 999");
+        bail!("{}", crate::i18n::tr("Copies must be between 1 and 999"));
     }
     let media = if s.media == "Custom" && p.custom_media {
         format!("Custom.{:.2}x{:.2}mm", output.width_mm, output.height_mm)
@@ -560,7 +574,10 @@ fn submit_unix(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
         s.media.clone()
     } else {
         bail!(
-            "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first."
+            "{}",
+            crate::i18n::tr(
+                "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first."
+            )
         );
     };
     let mut file = tempfile::Builder::new().suffix(".pdf").tempfile()?;
@@ -593,7 +610,10 @@ fn submit_unix(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
     ]);
     if !s.resolution.is_empty() {
         if !p.resolutions.contains(&s.resolution) {
-            bail!("Selected printer resolution is no longer supported");
+            bail!(
+                "{}",
+                crate::i18n::tr("Selected printer resolution is no longer supported")
+            );
         }
         cmd.args(["-o", &format!("{}={}", p.resolution_option, s.resolution)]);
     }
@@ -601,16 +621,19 @@ fn submit_unix(output: &Output, s: &Settings, p: &Printer) -> Result<String> {
         cmd.arg(file.path()).env("LC_ALL", "C"),
         crate::process::SUBMIT_TIMEOUT,
     )
-    .context("CUPS did not accept the job")?;
+    .context(crate::i18n::tr("CUPS did not accept the job"))?;
     if !o.status.success() {
         bail!(
-            "CUPS rejected the job: {}",
-            String::from_utf8_lossy(&o.stderr).trim()
+            "{}",
+            crate::i18n::trf!(
+                "CUPS rejected the job: {value}",
+                value = String::from_utf8_lossy(&o.stderr).trim()
+            )
         );
     }
     let text = String::from_utf8_lossy(&o.stdout).trim().to_owned();
     if text.is_empty() {
-        Ok("Job submitted to CUPS".into())
+        Ok(crate::i18n::tr("Job submitted to CUPS").into())
     } else {
         Ok(text)
     }
@@ -623,7 +646,7 @@ pub fn job_status(printer: &str) -> Result<String> {
         "{}\n{}",
         state.trim(),
         if pending.trim().is_empty() {
-            "No pending jobs. This does not confirm physical delivery."
+            crate::i18n::tr("No pending jobs. This does not confirm physical delivery.")
         } else {
             pending.trim()
         }
@@ -699,7 +722,7 @@ pub fn submit_raw(
 ) -> Result<String> {
     let name = language.name();
     if s.printer != p.name {
-        bail!("Printer selection changed");
+        bail!("{}", crate::i18n::tr("Printer selection changed"));
     }
     let mut file = tempfile::Builder::new()
         .suffix(&format!(".{}", language.extension()))
@@ -723,18 +746,24 @@ pub fn submit_raw(
                 .arg(file.path()),
             crate::process::SUBMIT_TIMEOUT,
         )
-        .context("CUPS did not accept the job")?;
+        .context(crate::i18n::tr("CUPS did not accept the job"))?;
         if !o.status.success() {
             bail!(
-                "CUPS rejected raw {name}: {}",
-                String::from_utf8_lossy(&o.stderr)
+                "{}",
+                crate::i18n::trf!(
+                    "CUPS rejected raw {name}: {value}",
+                    name = name,
+                    value = String::from_utf8_lossy(&o.stderr)
+                )
             );
         }
         last = String::from_utf8_lossy(&o.stdout).trim().into();
     }
-    Ok(format!(
-        "{} {name} copies submitted. Last job: {last}",
-        s.copies
+    Ok(crate::i18n::trf!(
+        "{copies} {name} copies submitted. Last job: {last}",
+        copies = s.copies,
+        name = name,
+        last = last
     ))
 }
 

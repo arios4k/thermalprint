@@ -60,6 +60,17 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.20.0" date="2026-11-28">
+      <description>
+        <p>Portuguese and Italian, and a fuller translation in every language.</p>
+        <ul>
+          <li>Use ThermalPrint in Brazilian Portuguese or Italian when your system is set to either language.</li>
+          <li>Read status messages, error messages, and the printing terms guide in Spanish, German, French, Portuguese, and Italian.</li>
+          <li>Start from templates and sample label text written in your language, which shrinks to stay inside its box.</li>
+          <li>Fix the Spanish printer setup assistant, which named its steps with the wrong word, and several cut-off labels.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.19.1" date="2026-11-26">
       <description>
         <p>Fix the Fedora and Copr packages for 0.19. The app is unchanged from 0.19.0.</p>

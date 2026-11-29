@@ -4,7 +4,8 @@ use serde_json::Value;
 use std::collections::HashSet;
 
 const LISTING: &str = include_str!("../packaging/windows/store-listing.json");
-const LANGUAGES: [&str; 4] = ["en-us", "es", "de", "fr"];
+const LANGUAGES: [&str; 6] = ["en-us", "es", "de", "fr", "pt-br", "it"];
+const MANIFEST: &str = include_str!("../packaging/windows/AppxManifest.xml");
 
 fn listing() -> Value {
     serde_json::from_str(LISTING).expect("store-listing.json is valid JSON")
@@ -47,6 +48,41 @@ fn every_package_language_has_a_listing_and_nothing_else() {
     let mut expected = LANGUAGES.to_vec();
     expected.sort_unstable();
     assert_eq!(keys, expected);
+}
+
+#[test]
+fn the_package_declares_exactly_the_listed_languages() {
+    let declared: Vec<&str> = MANIFEST
+        .split("<Resource Language=\"")
+        .skip(1)
+        .filter_map(|rest| rest.split('"').next())
+        .collect();
+    assert_eq!(declared, LANGUAGES);
+}
+
+/// Languages added after the first submission carry what the Store needs to create them.
+#[test]
+fn new_listings_have_a_title_description_and_store_sized_screenshots() {
+    let listing = listing();
+    for language in ["pt-br", "it"] {
+        let new = &listing["listings"][language]["newListing"];
+        assert_eq!(new["title"], "ThermalPrint", "{language}");
+        let description = new["description"]
+            .as_str()
+            .unwrap_or_else(|| panic!("{language} needs a description"));
+        assert!(!description.is_empty() && description.chars().count() <= 10_000);
+        let screenshots = new["screenshots"]
+            .as_array()
+            .unwrap_or_else(|| panic!("{language} needs screenshots"));
+        assert!((1..=10).contains(&screenshots.len()), "{language}");
+        for path in screenshots {
+            let path = path.as_str().expect("screenshot paths are strings");
+            let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path);
+            let (width, height) =
+                image::image_dimensions(&file).unwrap_or_else(|error| panic!("{path}: {error}"));
+            assert!(width >= 1366 && height >= 768, "{path} is too small");
+        }
+    }
 }
 
 #[test]

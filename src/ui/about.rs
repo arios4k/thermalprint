@@ -114,7 +114,7 @@ fn hero_details(ui: &mut egui::Ui) {
     ui.label(
         RichText::new(crate::i18n::tr(crate::printing::platform_message(
             "Design and prepare thermal labels for Linux.",
-            "Design and prepare thermal labels for Windows 11.",
+            crate::i18n::tr("Design and prepare thermal labels for Windows 11."),
         )))
         .weak(),
     );
@@ -143,7 +143,7 @@ fn hero_details(ui: &mut egui::Ui) {
         egui::WidgetInfo::labeled(
             egui::Role::Button,
             true,
-            "Copy ThermalPrint version information",
+            crate::i18n::tr("Copy ThermalPrint version information"),
         )
     });
     let tint = tinted(ACCENT, if dark { 0.30 } else { 0.14 });
@@ -427,7 +427,11 @@ fn app_link(ui: &mut egui::Ui, icon: &egui::TextureHandle, title: &str, subtitle
     // A real button keeps focus, keyboard activation, and accessibility actions.
     let response = ui
         .add_sized([width, height], egui::Button::new("").frame(false))
-        .accessible_name(format!("{title}. {subtitle}. Opens in your browser"));
+        .accessible_name(crate::i18n::trf!(
+            "{title}. {subtitle}. Opens in your browser",
+            title = title,
+            subtitle = subtitle
+        ));
     let rect = response.rect;
     ui.painter().image(
         icon.id(),

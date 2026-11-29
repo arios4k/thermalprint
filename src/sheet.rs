@@ -64,30 +64,36 @@ impl SheetSpec {
     pub fn positions(&self, label_w: f32, label_h: f32) -> Result<Vec<(f32, f32)>> {
         let ok = |v: f32| v.is_finite() && v >= 0.;
         if !ok(self.margin_mm) || !ok(self.gap_mm) || !label_w.is_finite() || !label_h.is_finite() {
-            bail!("The sheet settings are not valid numbers");
+            bail!(
+                "{}",
+                crate::i18n::tr("The sheet settings are not valid numbers")
+            );
         }
         if !self.page.width_mm.is_finite()
             || !self.page.height_mm.is_finite()
             || self.page.width_mm <= 0.
             || self.page.height_mm <= 0.
         {
-            bail!("The paper size is not valid");
+            bail!("{}", crate::i18n::tr("The paper size is not valid"));
         }
         if !(1..=50).contains(&self.columns) || !(1..=50).contains(&self.rows) {
-            bail!("Use 1 to 50 columns and rows");
+            bail!("{}", crate::i18n::tr("Use 1 to 50 columns and rows"));
         }
         let (pw, ph) = self.page.size_mm();
         let used_w = self.columns as f32 * label_w + (self.columns - 1) as f32 * self.gap_mm;
         let used_h = self.rows as f32 * label_h + (self.rows - 1) as f32 * self.gap_mm;
         if used_w > pw - 2. * self.margin_mm + 0.01 || used_h > ph - 2. * self.margin_mm + 0.01 {
             bail!(
-                "{}×{} labels of {:.1} × {:.1} mm do not fit on a {:.1} × {:.1} mm page with these margins",
-                self.columns,
-                self.rows,
-                label_w,
-                label_h,
-                pw,
-                ph
+                "{}",
+                crate::i18n::trf!(
+                    "{columns}×{rows} labels of {label_w} × {label_h} mm do not fit on a {pw} × {ph} mm page with these margins",
+                    columns = self.columns,
+                    rows = self.rows,
+                    label_w = format!("{:.1}", label_w),
+                    label_h = format!("{:.1}", label_h),
+                    pw = format!("{:.1}", pw),
+                    ph = format!("{:.1}", ph)
+                )
             );
         }
         let (x0, y0) = ((pw - used_w) / 2., (ph - used_h) / 2.);
@@ -113,7 +119,7 @@ pub fn sheets_needed(labels: usize, spec: &SheetSpec) -> usize {
 /// All labels must be the same size and resolution.
 pub fn compose(labels: &[Output], spec: &SheetSpec) -> Result<Vec<Output>> {
     let Some(first) = labels.first() else {
-        bail!("There are no labels to place");
+        bail!("{}", crate::i18n::tr("There are no labels to place"));
     };
     let dpi = first.dpi;
     if labels.iter().any(|l| {
@@ -121,14 +127,23 @@ pub fn compose(labels: &[Output], spec: &SheetSpec) -> Result<Vec<Output>> {
             || (l.width_mm - first.width_mm).abs() > 0.01
             || (l.height_mm - first.height_mm).abs() > 0.01
     }) {
-        bail!("Every label on a sheet must have the same size");
+        bail!(
+            "{}",
+            crate::i18n::tr("Every label on a sheet must have the same size")
+        );
     }
     let cells = spec.positions(first.width_mm, first.height_mm)?;
     let (pw, ph) = spec.page.size_mm();
     let dots = |mm: f32| (mm / 25.4 * dpi as f32).round() as u32;
     let (w, h) = (dots(pw), dots(ph));
     if w as u64 * h as u64 > crate::layout::MAX_OUTPUT_PIXELS {
-        bail!("The sheet is too large at {dpi} DPI. Choose a lower resolution");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "The sheet is too large at {dpi} DPI. Choose a lower resolution",
+                dpi = dpi
+            )
+        );
     }
     let mut pages = Vec::new();
     for chunk in labels.chunks(cells.len()) {

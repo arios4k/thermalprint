@@ -522,24 +522,30 @@ pub fn lookup(name: &str, bold: bool) -> Option<&'static Font> {
 /// Copy a font file into the fonts folder after checking that it can be read.
 pub fn install_in(dir: &Path, source: &Path) -> Result<String> {
     if !is_font_file(source) {
-        bail!("Choose a .ttf or .otf font file");
+        bail!("{}", crate::i18n::tr("Choose a .ttf or .otf font file"));
     }
-    let metadata = std::fs::metadata(source).context("The font file could not be read")?;
+    let metadata =
+        std::fs::metadata(source).context(crate::i18n::tr("The font file could not be read"))?;
     if !metadata.is_file() || metadata.len() > MAX_BYTES {
-        bail!("The font file is larger than 20 MB");
+        bail!("{}", crate::i18n::tr("The font file is larger than 20 MB"));
     }
-    let bytes = std::fs::read(source).context("The font file could not be read")?;
-    Font::from_bytes(bytes.as_slice(), FontSettings::default())
-        .map_err(|e| anyhow::anyhow!("This is not a usable font: {e}"))?;
+    let bytes =
+        std::fs::read(source).context(crate::i18n::tr("The font file could not be read"))?;
+    Font::from_bytes(bytes.as_slice(), FontSettings::default()).map_err(|e| {
+        anyhow::anyhow!(
+            "{}",
+            crate::i18n::trf!("This is not a usable font: {e}", e = e)
+        )
+    })?;
     let name = source
         .file_stem()
         .map(|s| s.to_string_lossy().into_owned())
         .unwrap_or_default();
     if !is_valid_name(&name) || name.starts_with(BUILTIN_PREFIX) || name.starts_with(SYSTEM_PREFIX)
     {
-        bail!("The font file name is not usable");
+        bail!("{}", crate::i18n::tr("The font file name is not usable"));
     }
-    std::fs::create_dir_all(dir).context("Could not create the fonts folder")?;
+    std::fs::create_dir_all(dir).context(crate::i18n::tr("Could not create the fonts folder"))?;
     let target = dir.join(format!(
         "{name}.{}",
         source
@@ -548,15 +554,21 @@ pub fn install_in(dir: &Path, source: &Path) -> Result<String> {
             .unwrap_or_default()
     ));
     if !target.exists() && list_in(dir).len() >= MAX_FONTS {
-        bail!("You already have {MAX_FONTS} fonts. Remove one first");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "You already have {MAX_FONTS} fonts. Remove one first",
+                MAX_FONTS = MAX_FONTS
+            )
+        );
     }
-    std::fs::write(&target, bytes).context("Could not store the font")?;
+    std::fs::write(&target, bytes).context(crate::i18n::tr("Could not store the font"))?;
     Ok(name)
 }
 
 pub fn install(source: &Path) -> Result<String> {
     install_in(
-        &fonts_dir().context("No settings folder is available")?,
+        &fonts_dir().context(crate::i18n::tr("No settings folder is available"))?,
         source,
     )
 }

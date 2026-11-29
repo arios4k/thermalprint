@@ -304,12 +304,15 @@ fn draw_text(
 }
 fn encoded(kind: BarcodeKind, data: &str) -> Result<Vec<u8>> {
     if data.is_empty() {
-        bail!("Barcode data is empty");
+        bail!("{}", crate::i18n::tr("Barcode data is empty"));
     }
     match kind {
         BarcodeKind::Code128 => {
             if !data.bytes().all(|b| (32..=126).contains(&b)) {
-                bail!("Code 128 currently accepts printable ASCII");
+                bail!(
+                    "{}",
+                    crate::i18n::tr("Code 128 currently accepts printable ASCII")
+                );
             }
             Ok(Code128::new(format!("Ɓ{data}"))
                 .map_err(|e| anyhow::anyhow!("Code 128: {e:?}"))?
@@ -323,7 +326,7 @@ fn encoded(kind: BarcodeKind, data: &str) -> Result<Vec<u8>> {
             .encode()),
         BarcodeKind::UpcA => {
             if !data.bytes().all(|b| b.is_ascii_digit()) || ![11, 12].contains(&data.len()) {
-                bail!("UPC-A requires 11 or 12 digits");
+                bail!("{}", crate::i18n::tr("UPC-A requires 11 or 12 digits"));
             }
             Ok(EAN13::new(format!("0{data}"))
                 .map_err(|e| anyhow::anyhow!("UPC-A: {e:?}"))?
@@ -331,7 +334,10 @@ fn encoded(kind: BarcodeKind, data: &str) -> Result<Vec<u8>> {
         }
         BarcodeKind::Ean8 => {
             if !data.bytes().all(|b| b.is_ascii_digit()) || ![7, 8].contains(&data.len()) {
-                bail!("EAN-8 requires 7 digits, or 8 including the check digit");
+                bail!(
+                    "{}",
+                    crate::i18n::tr("EAN-8 requires 7 digits, or 8 including the check digit")
+                );
             }
             Ok(EAN8::new(data)
                 .map_err(|e| anyhow::anyhow!("EAN-8: {e:?}"))?
@@ -339,7 +345,10 @@ fn encoded(kind: BarcodeKind, data: &str) -> Result<Vec<u8>> {
         }
         BarcodeKind::Itf => {
             if !data.bytes().all(|b| b.is_ascii_digit()) || !data.len().is_multiple_of(2) {
-                bail!("ITF requires an even number of digits");
+                bail!(
+                    "{}",
+                    crate::i18n::tr("ITF requires an even number of digits")
+                );
             }
             Ok(TF::interleaved(data)
                 .map_err(|e| anyhow::anyhow!("ITF: {e:?}"))?
@@ -355,7 +364,10 @@ fn encoded(kind: BarcodeKind, data: &str) -> Result<Vec<u8>> {
                     .all(|b| b.is_ascii_digit() || b"-$:/.+".contains(b));
             if !framed {
                 bail!(
-                    "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between"
+                    "{}",
+                    crate::i18n::tr(
+                        "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between"
+                    )
                 );
             }
             Ok(Codabar::new(data)
@@ -372,7 +384,7 @@ fn encoded(kind: BarcodeKind, data: &str) -> Result<Vec<u8>> {
                 .encode())
         }
         BarcodeKind::DataMatrix | BarcodeKind::Gs1DataMatrix => {
-            bail!("Data Matrix is a 2D symbol")
+            bail!("{}", crate::i18n::tr("Data Matrix is a 2D symbol"))
         }
     }
 }
@@ -387,13 +399,24 @@ fn draw_data_matrix(im: &mut RgbaImage, data: &str, gs1: bool) -> Result<()> {
     } else {
         datamatrix::DataMatrix::encode_str(data, squares)
     }
-    .map_err(|e| anyhow::anyhow!("Data Matrix data cannot be encoded: {e:?}"))?;
+    .map_err(|e| {
+        anyhow::anyhow!(
+            "{}",
+            crate::i18n::trf!(
+                "Data Matrix data cannot be encoded: {e}",
+                e = format!("{:?}", e)
+            )
+        )
+    })?;
     let bitmap = code.bitmap();
     // Two quiet-zone modules on every side keep the symbol scannable.
     let modules = bitmap.width().max(bitmap.height()) as u32 + 4;
     let module = im.width().min(im.height()) / modules;
     if module < 2 {
-        bail!("Data Matrix is too small; enlarge the object or use shorter data");
+        bail!(
+            "{}",
+            crate::i18n::tr("Data Matrix is too small; enlarge the object or use shorter data")
+        );
     }
     let left = (im.width() - modules * module) / 2 + 2 * module;
     let top = (im.height() - modules * module) / 2 + 2 * module;
@@ -464,14 +487,20 @@ fn draw_barcode(
     let data = expand(data, serial);
     if matches!(kind, BarcodeKind::DataMatrix | BarcodeKind::Gs1DataMatrix) {
         if data.is_empty() {
-            bail!("Barcode data is empty");
+            bail!("{}", crate::i18n::tr("Barcode data is empty"));
         }
         return draw_data_matrix(im, &data, kind == BarcodeKind::Gs1DataMatrix);
     }
     let bits = encoded(kind, &data)?;
     let module = (im.width() / (bits.len() as u32 + 20)).min(12);
     if module < 2 {
-        bail!("Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.",
+                dpi = dpi
+            )
+        );
     }
     let barcode_w = (bits.len() as u32 + 20) * module;
     let left = (im.width() - barcode_w) / 2 + 10 * module;
@@ -526,10 +555,10 @@ fn draw_barcode(
 /// small, and store it as base64 PNG. Anything the app can read is accepted.
 pub fn prepare_qr_logo(bytes: &[u8]) -> Result<String> {
     if bytes.len() > 9_000_000 {
-        bail!("The image is larger than 9 MB");
+        bail!("{}", crate::i18n::tr("The image is larger than 9 MB"));
     }
     let mut image = image::load_from_memory(bytes)
-        .context("The image could not be read")?
+        .context(crate::i18n::tr("The image could not be read"))?
         .to_rgba8();
     let longest = image.width().max(image.height());
     if longest > crate::design::QR_LOGO_MAX_PIXELS {
@@ -541,7 +570,10 @@ pub fn prepare_qr_logo(bytes: &[u8]) -> Result<String> {
     let png = crate::symbols::png_bytes(&image)?;
     let text = base64::engine::general_purpose::STANDARD.encode(png);
     if text.len() > crate::design::QR_LOGO_MAX_BASE64 {
-        bail!("The logo is too detailed; use a simpler image");
+        bail!(
+            "{}",
+            crate::i18n::tr("The logo is too detailed; use a simpler image")
+        );
     }
     Ok(text)
 }
@@ -559,10 +591,10 @@ fn build_qr(text: &str, level: QrLevel, with_logo: bool) -> Result<QrCode> {
     let level = if with_logo { QrLevel::High } else { level };
     let level = qr_ec_level(level);
     let code = QrCode::with_error_correction_level(text.as_bytes(), level)
-        .context("QR data cannot be encoded")?;
+        .context(crate::i18n::tr("QR data cannot be encoded"))?;
     if with_logo && (code.width() as u32) < crate::design::QR_LOGO_MIN_MODULES {
         return QrCode::with_version(text.as_bytes(), qrcode::Version::Normal(5), level)
-            .context("QR data cannot be encoded");
+            .context(crate::i18n::tr("QR data cannot be encoded"));
     }
     Ok(code)
 }
@@ -597,10 +629,18 @@ fn draw_qr(im: &mut RgbaImage, data: &str, serial: u64, options: &ObjectOptions)
     let modules = code.width() as u32 + 8;
     let module = im.width().min(im.height()) / modules;
     if module < 2 {
-        bail!("QR code is too small; enlarge the object");
+        bail!(
+            "{}",
+            crate::i18n::tr("QR code is too small; enlarge the object")
+        );
     }
     if with_logo && module < 3 {
-        bail!("QR code is too small for a logo; enlarge the object or remove the logo");
+        bail!(
+            "{}",
+            crate::i18n::tr(
+                "QR code is too small for a logo; enlarge the object or remove the logo"
+            )
+        );
     }
     let left = (im.width() - modules * module) / 2 + 4 * module;
     let top = (im.height() - modules * module) / 2 + 4 * module;
@@ -649,7 +689,7 @@ fn draw_qr_logo(
 ) -> Result<()> {
     let bytes = base64::engine::general_purpose::STANDARD.decode(data)?;
     let src = image::load_from_memory(&bytes)
-        .context("The QR logo could not be read")?
+        .context(crate::i18n::tr("The QR logo could not be read"))?
         .to_rgba8();
     let inner = box_side.saturating_sub(2 * module).max(1);
     let fit = (inner as f32 / src.width() as f32).min(inner as f32 / src.height() as f32);
@@ -732,7 +772,7 @@ fn adjust_image(image: &mut RgbaImage, options: &ObjectOptions) {
 fn draw_image(im: &mut RgbaImage, data: &str, options: &ObjectOptions) -> Result<()> {
     let bytes = base64::engine::general_purpose::STANDARD.decode(data)?;
     if bytes.len() > 9_000_000 {
-        bail!("Image exceeds 9 MB");
+        bail!("{}", crate::i18n::tr("Image exceeds 9 MB"));
     }
     let src = image::load_from_memory(&bytes)?.to_rgba8();
     let fit =
@@ -754,7 +794,7 @@ fn render_object(o: &DesignObject, dpi: u32, serial: u64) -> Result<RgbaImage> {
     let w = dots(o.width_mm, dpi).max(1);
     let h = dots(o.height_mm, dpi).max(1);
     if w as u64 * h as u64 > crate::layout::MAX_OUTPUT_PIXELS {
-        bail!("Object exceeds render limit");
+        bail!("{}", crate::i18n::tr("Object exceeds render limit"));
     }
     let mut im = RgbaImage::new(w, h);
     let options = &o.options;
@@ -800,7 +840,7 @@ fn rotate_layer(im: RgbaImage, degrees: f32) -> Result<RgbaImage> {
         crate::design::rotated_size(im.width() as f32, im.height() as f32, degrees);
     let (width, height) = (width.ceil() as u32, height.ceil() as u32);
     if width as u64 * height as u64 > crate::layout::MAX_OUTPUT_PIXELS {
-        bail!("Rotated object exceeds render limit");
+        bail!("{}", crate::i18n::tr("Rotated object exceeds render limit"));
     }
     let mut output = RgbaImage::new(width, height);
     let (sin, cos) = degrees.to_radians().sin_cos();
@@ -875,14 +915,21 @@ pub fn check_codes(doc: &LabelDocument, dpi: u32) -> Result<String> {
         .filter(|o| matches!(o.element, Element::Barcode { .. } | Element::Qr { .. }))
         .count();
     if count == 0 {
-        return Ok("This design has no barcodes or QR codes.".into());
+        return Ok(crate::i18n::tr("This design has no barcodes or QR codes.").into());
     }
     let output = render_label(doc, dpi)?;
     if output.clipped {
-        bail!("A code or other object extends beyond the label. Move it inside the paper.");
+        bail!(
+            "{}",
+            crate::i18n::tr(
+                "A code or other object extends beyond the label. Move it inside the paper."
+            )
+        );
     }
-    Ok(format!(
-        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner."
+    Ok(crate::i18n::trf!(
+        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner.",
+        count = count,
+        dpi = dpi
     ))
 }
 /// The label as designed, the same way up as the canvas. Fails when a barcode or QR code
@@ -893,9 +940,12 @@ pub fn render_label(doc: &LabelDocument, dpi: u32) -> Result<Output> {
         && let Some(object) = doc.objects.iter().find(|o| o.id == *id)
     {
         bail!(
-            "{} #{} overlaps another object. Move the objects apart to preserve the code and its clear space.",
-            object.label(),
-            object.id
+            "{}",
+            crate::i18n::trf!(
+                "{value} #{id} overlaps another object. Move the objects apart to preserve the code and its clear space.",
+                value = object.label(),
+                id = object.id
+            )
         );
     }
     Ok(output)
@@ -922,12 +972,18 @@ pub fn overlap_warning(doc: &LabelDocument, overlaps: &[u64]) -> Option<String> 
 pub fn render_preview(doc: &LabelDocument, dpi: u32) -> Result<(Output, Vec<u64>)> {
     doc.validate()?;
     if ![203, 300, 600].contains(&dpi) {
-        bail!("Choose 203, 300, or 600 DPI");
+        bail!("{}", crate::i18n::tr("Choose 203, 300, or 600 DPI"));
     }
     let w = dots(doc.width_mm, dpi).max(1);
     let h = dots(doc.effective_height_mm(), dpi).max(1);
     if w as u64 * h as u64 > crate::layout::MAX_OUTPUT_PIXELS {
-        bail!("The label is too large at {dpi} DPI. Choose a lower resolution");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "The label is too large at {dpi} DPI. Choose a lower resolution",
+                dpi = dpi
+            )
+        );
     }
     let mut image = RgbImage::from_pixel(w, h, Rgb([255; 3]));
     let mut warnings = vec![];
@@ -943,7 +999,11 @@ pub fn render_preview(doc: &LabelDocument, dpi: u32) -> Result<(Output, Vec<u64>
             || oy + layer.height() as i64 > h as i64
         {
             clipped = true;
-            warnings.push(format!("{} #{} extends past paper edge", o.label(), o.id));
+            warnings.push(crate::i18n::trf!(
+                "{value} #{id} extends past paper edge",
+                value = o.label(),
+                id = o.id
+            ));
         }
         for (x, y, p) in layer.enumerate_pixels() {
             let px = ox + x as i64;

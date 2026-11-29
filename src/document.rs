@@ -29,15 +29,19 @@ fn opaque(image: DynamicImage) -> RgbImage {
 }
 pub fn load(path: &Path, index: usize) -> Result<Page> {
     if std::fs::metadata(path)?.len() > 256 * 1024 * 1024 {
-        bail!("Document exceeds the 256 MB import limit");
+        bail!(
+            "{}",
+            crate::i18n::tr("Document exceeds the 256 MB import limit")
+        );
     }
     if path
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
     {
         #[cfg(windows)]
-        return load_pdfium(path, index)
-            .context("Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported");
+        return load_pdfium(path, index).context(crate::i18n::tr(
+            "Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported",
+        ));
         #[cfg(unix)]
         {
             match load_pdfium(path, index) {
@@ -46,7 +50,7 @@ pub fn load(path: &Path, index: usize) -> Result<Page> {
                     tracing::debug!(error=%e,"PDFium unavailable or import failed; trying Poppler");
                 }
             }
-            return load_poppler(path,index).context("Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported.");
+            return load_poppler(path,index).context(crate::i18n::tr("Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported."));
         }
     }
     let mut reader = image::ImageReader::open(path)?.with_guessed_format()?;
@@ -55,9 +59,14 @@ pub fn load(path: &Path, index: usize) -> Result<Page> {
     limits.max_image_width = Some(20000);
     limits.max_image_height = Some(20000);
     reader.limits(limits);
-    let img = reader.decode().context("Unsupported or damaged image")?;
+    let img = reader
+        .decode()
+        .context(crate::i18n::tr("Unsupported or damaged image"))?;
     if img.width() as u64 * img.height() as u64 > MAX_PIXELS {
-        bail!("Image exceeds the 45 megapixel limit");
+        bail!(
+            "{}",
+            crate::i18n::tr("Image exceeds the 45 megapixel limit")
+        );
     }
     // Raster physical size is ambiguous; use 300 DPI and surface this in the UI.
     Ok(Page {
@@ -91,12 +100,12 @@ fn load_pdfium(path: &Path, index: usize) -> Result<Page> {
             Some(directory) => PathBuf::from(directory),
             None => std::env::current_exe()?
                 .parent()
-                .context("Missing application directory")?
+                .context(crate::i18n::tr("Missing application directory"))?
                 .to_path_buf(),
         };
         let bindings =
             Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path(&directory))
-                .context("Could not load PDFium")?;
+                .context(crate::i18n::tr("Could not load PDFium"))?;
         Ok(Pdfium::new(bindings))
     });
     let pdfium = PDFIUM
@@ -109,7 +118,7 @@ fn render_pdf_page(pdfium: &Pdfium, path: &Path, index: usize) -> Result<Page> {
     let doc = pdfium.load_pdf_from_file(path, None)?;
     let count = doc.pages().len() as usize;
     if index >= count {
-        bail!("Page is outside the document");
+        bail!("{}", crate::i18n::tr("Page is outside the document"));
     }
     let page = doc.pages().get(index.try_into()?)?;
     let width_mm = page.width().value / 72. * 25.4;
@@ -117,7 +126,10 @@ fn render_pdf_page(pdfium: &Pdfium, path: &Path, index: usize) -> Result<Page> {
     let w = (width_mm / 25.4 * RENDER_DPI as f32).ceil() as i32;
     let h = (height_mm / 25.4 * RENDER_DPI as f32).ceil() as i32;
     if w <= 0 || h <= 0 || w as u64 * h as u64 > MAX_PIXELS {
-        bail!("PDF page exceeds the 45 megapixel render limit");
+        bail!(
+            "{}",
+            crate::i18n::tr("PDF page exceeds the 45 megapixel render limit")
+        );
     }
     let image = opaque(
         page.render_with_config(
@@ -150,11 +162,11 @@ fn load_poppler(path: &Path, index: usize) -> Result<Page> {
     let count = info
         .lines()
         .find_map(|l| l.strip_prefix("Pages:"))
-        .context("PDF has no page count")?
+        .context(crate::i18n::tr("PDF has no page count"))?
         .trim()
         .parse::<usize>()?;
     if index >= count {
-        bail!("Page is outside the document");
+        bail!("{}", crate::i18n::tr("Page is outside the document"));
     }
     // Query this page: mixed-size documents must not inherit page one's dimensions.
     let n = (index + 1).to_string();
@@ -169,7 +181,7 @@ fn load_poppler(path: &Path, index: usize) -> Result<Page> {
     let size = text
         .lines()
         .find(|l| l.contains(" size:") || l.starts_with("Page size:"))
-        .context("Missing PDF page dimensions")?;
+        .context(crate::i18n::tr("Missing PDF page dimensions"))?;
     let dims = size
         .split_once("size:")
         .unwrap()
@@ -193,7 +205,7 @@ fn load_poppler(path: &Path, index: usize) -> Result<Page> {
         || height_mm <= 0.
         || width_mm * height_mm / 25.4f32.powi(2) * (RENDER_DPI as f32).powi(2) > MAX_PIXELS as f32
     {
-        bail!("PDF page exceeds the render limit");
+        bail!("{}", crate::i18n::tr("PDF page exceeds the render limit"));
     }
     let dir = tempfile::tempdir()?;
     let prefix = dir.path().join("page");
@@ -206,8 +218,11 @@ fn load_poppler(path: &Path, index: usize) -> Result<Page> {
     )?;
     if !result.status.success() {
         bail!(
-            "PDF render failed: {}",
-            String::from_utf8_lossy(&result.stderr)
+            "{}",
+            crate::i18n::trf!(
+                "PDF render failed: {value}",
+                value = String::from_utf8_lossy(&result.stderr)
+            )
         );
     }
     let image = image::open(prefix.with_extension("png"))?.to_rgb8();

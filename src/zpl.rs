@@ -5,7 +5,7 @@ use anyhow::{Result, bail};
 use std::fmt::Write as _;
 pub fn encode_output(output: &Output) -> Result<Vec<u8>> {
     if output.clipped {
-        bail!("Resolve clipping before ZPL output");
+        bail!("{}", crate::i18n::tr("Resolve clipping before ZPL output"));
     }
     let w = output.image.width();
     let h = output.image.height();

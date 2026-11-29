@@ -174,24 +174,24 @@ impl ObjectOptions {
     }
     pub fn validate(&self) -> Result<()> {
         if !self.line_spacing.is_finite() || !(0.5..=3.).contains(&self.line_spacing) {
-            bail!("Invalid line spacing");
+            bail!("{}", crate::i18n::tr("Invalid line spacing"));
         }
         if !self.contrast.is_finite() || !(-1.0..=1.).contains(&self.contrast) {
-            bail!("Invalid image contrast");
+            bail!("{}", crate::i18n::tr("Invalid image contrast"));
         }
         if !self.barcode_text_pt.is_finite()
             || !(self.barcode_text_pt == 0. || (2.0..=60.).contains(&self.barcode_text_pt))
         {
-            bail!("Invalid barcode text size");
+            bail!("{}", crate::i18n::tr("Invalid barcode text size"));
         }
         if !self.font.is_empty() && !crate::fonts::is_valid_name(&self.font) {
-            bail!("Invalid font name");
+            bail!("{}", crate::i18n::tr("Invalid font name"));
         }
         if self.qr_logo.len() > QR_LOGO_MAX_BASE64 {
-            bail!("QR logo is too large");
+            bail!("{}", crate::i18n::tr("QR logo is too large"));
         }
         if !(1..=100).contains(&self.qr_logo_percent) {
-            bail!("Invalid QR logo size");
+            bail!("{}", crate::i18n::tr("Invalid QR logo size"));
         }
         Ok(())
     }
@@ -415,17 +415,17 @@ impl DesignObject {
     }
     pub fn label(&self) -> &'static str {
         match &self.element {
-            Element::Text { .. } => "Text",
-            Element::Barcode { .. } => "Barcode",
+            Element::Text { .. } => crate::i18n::tr("Text"),
+            Element::Barcode { .. } => crate::i18n::tr("Barcode"),
             Element::Qr { .. } => "QR code",
             Element::Shape { kind, .. } => match kind {
-                ShapeKind::Rectangle => "Rectangle",
-                ShapeKind::Ellipse => "Ellipse",
-                ShapeKind::Line => "Line",
-                ShapeKind::DividerHorizontal => "Horizontal divider",
-                ShapeKind::DividerVertical => "Vertical divider",
+                ShapeKind::Rectangle => crate::i18n::tr("Rectangle"),
+                ShapeKind::Ellipse => crate::i18n::tr("Ellipse"),
+                ShapeKind::Line => crate::i18n::tr("Line"),
+                ShapeKind::DividerHorizontal => crate::i18n::tr("Horizontal divider"),
+                ShapeKind::DividerVertical => crate::i18n::tr("Vertical divider"),
             },
-            Element::Image { .. } => "Image",
+            Element::Image { .. } => crate::i18n::tr("Image"),
         }
     }
 }
@@ -473,7 +473,7 @@ impl LabelDocument {
     pub fn blank(width_mm: f32, height_mm: f32) -> Self {
         Self {
             version: FORMAT_VERSION,
-            title: "Untitled label".into(),
+            title: crate::i18n::tr("Untitled label").into(),
             width_mm,
             height_mm,
             serial_number: 1,
@@ -559,22 +559,28 @@ impl LabelDocument {
     }
     pub fn validate(&self) -> Result<()> {
         if self.version != FORMAT_VERSION {
-            bail!("Unsupported .thermalprint version {}", self.version);
+            bail!(
+                "{}",
+                crate::i18n::trf!(
+                    "Unsupported .thermalprint version {version}",
+                    version = self.version
+                )
+            );
         }
         if self.title.len() > 256 || self.objects.len() > 1000 {
-            bail!("Design exceeds document limits");
+            bail!("{}", crate::i18n::tr("Design exceeds document limits"));
         }
         if ![self.width_mm, self.height_mm]
             .iter()
             .all(|v| v.is_finite() && *v > 0. && *v <= 2000.)
         {
-            bail!("Invalid label dimensions");
+            bail!("{}", crate::i18n::tr("Invalid label dimensions"));
         }
         if !self.grid_mm.is_finite() || !(0.5..=50.).contains(&self.grid_mm) {
-            bail!("Invalid grid size");
+            bail!("{}", crate::i18n::tr("Invalid grid size"));
         }
         if !self.auto_margin_mm.is_finite() || !(0. ..=50.).contains(&self.auto_margin_mm) {
-            bail!("Invalid bottom margin");
+            bail!("{}", crate::i18n::tr("Invalid bottom margin"));
         }
         let mut seen = std::collections::HashSet::new();
         for o in &self.objects {
@@ -589,7 +595,7 @@ impl LabelDocument {
                 || o.height_mm > 2000.
                 || !o.rotation.is_finite()
             {
-                bail!("Invalid design object");
+                bail!("{}", crate::i18n::tr("Invalid design object"));
             }
             match &o.element {
                 Element::Text { text, font_pt, .. }
@@ -597,18 +603,21 @@ impl LabelDocument {
                         || !font_pt.is_finite()
                         || !(3.0..=300.0).contains(font_pt) =>
                 {
-                    bail!("Invalid text object")
+                    bail!("{}", crate::i18n::tr("Invalid text object"))
                 }
                 Element::Barcode { data, .. } | Element::Qr { data } if data.len() > 2048 => {
-                    bail!("Barcode data is too long")
+                    bail!("{}", crate::i18n::tr("Barcode data is too long"))
                 }
                 Element::Shape { stroke_mm, .. }
                     if !stroke_mm.is_finite() || !(0.05..=20.0).contains(stroke_mm) =>
                 {
-                    bail!("Invalid line width")
+                    bail!("{}", crate::i18n::tr("Invalid line width"))
                 }
                 Element::Image { data_base64 } if data_base64.len() > 12_000_000 => {
-                    bail!("Embedded image exceeds the 9 MB limit")
+                    bail!(
+                        "{}",
+                        crate::i18n::tr("Embedded image exceeds the 9 MB limit")
+                    )
                 }
                 _ => {}
             }
@@ -629,7 +638,7 @@ impl LabelDocument {
     }
     pub fn load(path: &Path) -> Result<Self> {
         if std::fs::metadata(path)?.len() > 16_000_000 {
-            bail!("Design file exceeds 16 MB");
+            bail!("{}", crate::i18n::tr("Design file exceeds 16 MB"));
         }
         let d: Self = serde_json::from_slice(&std::fs::read(path)?)?;
         d.validate()?;
@@ -738,7 +747,7 @@ pub const TEMPLATES: &[Template] = &[
 pub fn from_template(index: usize) -> LabelDocument {
     let t = &TEMPLATES[index.min(TEMPLATES.len() - 1)];
     let mut d = LabelDocument::blank(t.width_mm, t.height_mm);
-    d.title = t.name.into();
+    d.title = crate::i18n::tr(t.name).into();
     let width = d.width_mm;
     let text = |s: &str, size: f32, bold: bool, align: TextAlign| Element::Text {
         text: s.into(),
@@ -755,7 +764,7 @@ pub fn from_template(index: usize) -> LabelDocument {
         1 => {
             d.add(
                 text(
-                    "CUSTOM SHIPPING LABEL · NOT POSTAGE",
+                    crate::i18n::tr("CUSTOM SHIPPING LABEL · NOT POSTAGE"),
                     8.,
                     true,
                     TextAlign::Center,
@@ -767,7 +776,7 @@ pub fn from_template(index: usize) -> LabelDocument {
             );
             d.add(
                 text(
-                    "FROM\nYour name\nStreet address\nCity, region ZIP",
+                    crate::i18n::tr("FROM\nYour name\nStreet address\nCity, region ZIP"),
                     10.,
                     false,
                     TextAlign::Left,
@@ -790,7 +799,7 @@ pub fn from_template(index: usize) -> LabelDocument {
             );
             d.add(
                 text(
-                    "SHIP TO\nRecipient name\nStreet address\nCity, region ZIP",
+                    crate::i18n::tr("SHIP TO\nRecipient name\nStreet address\nCity, region ZIP"),
                     16.,
                     true,
                     TextAlign::Left,
@@ -802,7 +811,9 @@ pub fn from_template(index: usize) -> LabelDocument {
             );
             d.add(
                 text(
-                    "Add your own reference or QR code. This label is not carrier postage.",
+                    crate::i18n::tr(
+                        "Add your own reference or QR code. This label is not carrier postage.",
+                    ),
                     8.,
                     false,
                     TextAlign::Center,
@@ -816,7 +827,7 @@ pub fn from_template(index: usize) -> LabelDocument {
         2 => {
             d.add(
                 text(
-                    "Your name\nStreet address\nCity, region ZIP",
+                    crate::i18n::tr("Your name\nStreet address\nCity, region ZIP"),
                     9.,
                     false,
                     TextAlign::Left,
@@ -829,7 +840,12 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         3 => {
             d.add(
-                text("PRODUCT NAME", 12., true, TextAlign::Center),
+                text(
+                    crate::i18n::tr("PRODUCT NAME"),
+                    12.,
+                    true,
+                    TextAlign::Center,
+                ),
                 3.,
                 2.,
                 width - 6.,
@@ -841,9 +857,9 @@ pub fn from_template(index: usize) -> LabelDocument {
             d.add(
                 text(
                     if index == 4 {
-                        "INVENTORY ITEM"
+                        crate::i18n::tr("INVENTORY ITEM")
                     } else {
-                        "ASSET NAME"
+                        crate::i18n::tr("ASSET NAME")
                     },
                     13.,
                     true,
@@ -869,7 +885,12 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         7 => {
             d.add(
-                text("AISLE A · BIN 01", 22., true, TextAlign::Center),
+                text(
+                    crate::i18n::tr("AISLE A · BIN 01"),
+                    22.,
+                    true,
+                    TextAlign::Center,
+                ),
                 5.,
                 14.,
                 width - 10.,
@@ -878,14 +899,14 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         8 => {
             d.add(
-                text("PRODUCT NAME", 10., false, TextAlign::Left),
+                text(crate::i18n::tr("PRODUCT NAME"), 10., false, TextAlign::Left),
                 3.,
                 3.,
                 width - 6.,
                 7.,
             );
             d.add(
-                text("$9.99", 22., true, TextAlign::Right),
+                text(crate::i18n::tr("$9.99"), 22., true, TextAlign::Right),
                 3.,
                 11.,
                 width - 6.,
@@ -894,7 +915,7 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         9 => {
             d.add(
-                text("YOUR NAME", 24., true, TextAlign::Center),
+                text(crate::i18n::tr("YOUR NAME"), 24., true, TextAlign::Center),
                 4.,
                 9.,
                 width - 8.,
@@ -903,14 +924,14 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         11 => {
             d.add(
-                text("CABLE A-01", 12., true, TextAlign::Center),
+                text(crate::i18n::tr("CABLE A-01"), 12., true, TextAlign::Center),
                 2.,
                 7.,
                 32.,
                 9.,
             );
             d.add(
-                text("CABLE A-01", 12., true, TextAlign::Center),
+                text(crate::i18n::tr("CABLE A-01"), 12., true, TextAlign::Center),
                 42.,
                 7.,
                 32.,
@@ -930,14 +951,14 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         12 => {
             d.add(
-                text("PRODUCT NAME", 12., true, TextAlign::Left),
+                text(crate::i18n::tr("PRODUCT NAME"), 12., true, TextAlign::Left),
                 3.,
                 3.,
                 70.,
                 8.,
             );
             d.add(
-                text("$9.99", 22., true, TextAlign::Right),
+                text(crate::i18n::tr("$9.99"), 22., true, TextAlign::Right),
                 3.,
                 13.,
                 70.,
@@ -947,7 +968,12 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         13 => {
             d.add(
-                text("AISLE A · BIN 01", 18., true, TextAlign::Center),
+                text(
+                    crate::i18n::tr("AISLE A · BIN 01"),
+                    18.,
+                    true,
+                    TextAlign::Center,
+                ),
                 3.,
                 2.,
                 95.,
@@ -956,7 +982,13 @@ pub fn from_template(index: usize) -> LabelDocument {
             d.add(code("BIN-A-01"), 5., 16., 91., 17.);
         }
         14 => {
-            d.add(text("PRODUCT", 8., true, TextAlign::Left), 2., 2., 34., 5.);
+            d.add(
+                text(crate::i18n::tr("PRODUCT"), 8., true, TextAlign::Left),
+                2.,
+                2.,
+                34.,
+                5.,
+            );
             d.add(
                 Element::Qr {
                     data: "SKU-001".into(),
@@ -976,7 +1008,12 @@ pub fn from_template(index: usize) -> LabelDocument {
         }
         10 => {
             d.add(
-                text("FRAGILE\nHANDLE WITH CARE", 24., true, TextAlign::Center),
+                text(
+                    crate::i18n::tr("FRAGILE\nHANDLE WITH CARE"),
+                    24.,
+                    true,
+                    TextAlign::Center,
+                ),
                 4.,
                 9.,
                 width - 8.,
@@ -984,6 +1021,12 @@ pub fn from_template(index: usize) -> LabelDocument {
             );
         }
         _ => {}
+    }
+    // Translations are longer than English: let template text shrink to stay in its box.
+    for object in &mut d.objects {
+        if matches!(object.element, Element::Text { .. }) {
+            object.options.fit = true;
+        }
     }
     d
 }

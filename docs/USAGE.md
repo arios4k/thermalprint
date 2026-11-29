@@ -91,7 +91,7 @@ ThermalPrint uses the Linux CUPS client programs rather than brand-specific prin
 
 Print Center shows descriptive driver media names and a readiness summary. If the output size differs from the selected stock, **Match output to printer media** sets the output dimensions to that stock. In Label Designer, **Match label to printer media** resizes the canvas while preserving object sizes and positions; Undo can reverse it. If the smaller label size is intentional, choose matching printer media instead.
 
-Printing terms such as CUPS and DPI have contextual help. **☰ → Printing terms** opens the searchable glossary.
+Printing terms such as CUPS and DPI have contextual help. **☰ → Printing terms** opens the searchable glossary. The interface, messages, glossary, and templates follow your system language: English, Spanish, German, French, Portuguese (Brazil), or Italian.
 
 The printer panel gives a **best-effort hint** when a queue name or advertised media suggests a label printer. CUPS does not expose a definitive “thermal printer” flag, and a hint does not establish driver compatibility. Printer names and media choices come from your local CUPS configuration. Zebra, Rollo, Brother, ORGSTA, and other printers can work when their CUPS driver or driverless queue accepts the chosen media and PDF jobs. The ORGSTA hint is based on the queue name, not a driver guarantee. Raw ZPL is available only through a compatible CUPS raw queue.
 

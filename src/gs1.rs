@@ -96,13 +96,20 @@ fn valid_date(value: &str) -> bool {
 }
 
 fn check_value(ai: &str, value: &str) -> Result<String> {
-    let kind =
-        spec(ai).ok_or_else(|| anyhow::anyhow!("({ai}) is not a supported GS1 identifier"))?;
+    let kind = spec(ai).ok_or_else(|| {
+        anyhow::anyhow!(
+            "{}",
+            crate::i18n::trf!("({ai}) is not a supported GS1 identifier", ai = ai)
+        )
+    })?;
     let digits = |v: &str| v.bytes().all(|b| b.is_ascii_digit());
     match kind {
         Kind::Fixed { len, check } => {
             if !digits(value) {
-                bail!("({ai}) must be digits only");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!("({ai}) must be digits only", ai = ai)
+                );
             }
             if check && value.len() == len - 1 {
                 // The check digit may be left off; it is added.
@@ -111,37 +118,63 @@ fn check_value(ai: &str, value: &str) -> Result<String> {
             }
             if value.len() != len {
                 bail!(
-                    "({ai}) needs {len} digits{}",
-                    if check {
-                        format!(", or {} without the check digit", len - 1)
-                    } else {
-                        String::new()
-                    }
+                    "{}",
+                    crate::i18n::trf!(
+                        "({ai}) needs {len} digits{value}",
+                        ai = ai,
+                        len = len,
+                        value = if check {
+                            crate::i18n::trf!(
+                                ", or {value} without the check digit",
+                                value = len - 1
+                            )
+                        } else {
+                            String::new()
+                        }
+                    )
                 );
             }
             if check && check_digit(&value[..len - 1]) != value.chars().last() {
-                bail!("({ai}) has a wrong check digit");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!("({ai}) has a wrong check digit", ai = ai)
+                );
             }
         }
         Kind::Date => {
             if value.len() != 6 || !digits(value) || !valid_date(value) {
-                bail!("({ai}) must be a date as YYMMDD");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!("({ai}) must be a date as YYMMDD", ai = ai)
+                );
             }
         }
         Kind::VarDigits(max) => {
             if value.is_empty() || value.len() > max || !digits(value) {
-                bail!("({ai}) needs 1 to {max} digits");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!("({ai}) needs 1 to {max} digits", ai = ai, max = max)
+                );
             }
         }
         Kind::VarText(max) => {
             if value.is_empty() || value.len() > max {
-                bail!("({ai}) needs 1 to {max} characters");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!("({ai}) needs 1 to {max} characters", ai = ai, max = max)
+                );
             }
             if !value
                 .bytes()
                 .all(|b| (33..=126).contains(&b) && b != b'(' && b != b')')
             {
-                bail!("({ai}) accepts letters, digits, and symbols but no spaces or brackets");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!(
+                        "({ai}) accepts letters, digits, and symbols but no spaces or brackets",
+                        ai = ai
+                    )
+                );
             }
         }
     }
@@ -152,23 +185,29 @@ fn check_value(ai: &str, value: &str) -> Result<String> {
 pub fn parse(text: &str) -> Result<Vec<Field>> {
     let text = text.trim();
     if text.is_empty() {
-        bail!("Enter GS1 data such as (01)09506000134352(10)LOT7");
+        bail!(
+            "{}",
+            crate::i18n::tr("Enter GS1 data such as (01)09506000134352(10)LOT7")
+        );
     }
     let mut fields = Vec::new();
     let mut rest = text;
     while !rest.is_empty() {
         let Some(after) = rest.strip_prefix('(') else {
-            bail!("GS1 data must look like (01)09506000134352(10)LOT7");
+            bail!(
+                "{}",
+                crate::i18n::tr("GS1 data must look like (01)09506000134352(10)LOT7")
+            );
         };
         let Some(close) = after.find(')') else {
-            bail!("A bracket is not closed");
+            bail!("{}", crate::i18n::tr("A bracket is not closed"));
         };
         let ai = &after[..close];
         let tail = &after[close + 1..];
         let end = tail.find('(').unwrap_or(tail.len());
         let value = &tail[..end];
         if fields.iter().any(|f: &Field| f.ai == ai) {
-            bail!("({ai}) appears twice");
+            bail!("{}", crate::i18n::trf!("({ai}) appears twice", ai = ai));
         }
         fields.push(Field {
             ai: ai.to_string(),
@@ -204,7 +243,10 @@ pub fn element_string(fields: &[Field], separator: char) -> String {
 /// mix of character sets (pairs of digits are packed in set C).
 pub fn code128_symbol(fields: &[Field]) -> Result<String> {
     if fields.is_empty() {
-        bail!("Enter GS1 data such as (01)09506000134352(10)LOT7");
+        bail!(
+            "{}",
+            crate::i18n::tr("Enter GS1 data such as (01)09506000134352(10)LOT7")
+        );
     }
     let chars: Vec<char> = element_string(fields, GS).chars().collect();
     let run = |from: usize| {
@@ -255,13 +297,21 @@ pub fn code128_symbol(fields: &[Field]) -> Result<String> {
 /// a variable-length field has to come last.
 pub fn data_matrix_payload(fields: &[Field]) -> Result<String> {
     if fields.is_empty() {
-        bail!("Enter GS1 data such as (01)09506000134352(10)LOT7");
+        bail!(
+            "{}",
+            crate::i18n::tr("Enter GS1 data such as (01)09506000134352(10)LOT7")
+        );
     }
     if fields[..fields.len() - 1]
         .iter()
         .any(|f| is_variable(&f.ai))
     {
-        bail!("In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last");
+        bail!(
+            "{}",
+            crate::i18n::tr(
+                "In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last"
+            )
+        );
     }
     Ok(element_string(fields, GS))
 }
@@ -270,18 +320,27 @@ pub fn data_matrix_payload(fields: &[Field]) -> Result<String> {
 /// and the check digit, as 18 digits.
 pub fn sscc(extension: u8, company_prefix: &str, serial: &str) -> Result<String> {
     if extension > 9 {
-        bail!("The extension digit is 0 to 9");
+        bail!("{}", crate::i18n::tr("The extension digit is 0 to 9"));
     }
     let digits = |v: &str| !v.is_empty() && v.bytes().all(|b| b.is_ascii_digit());
     if !digits(company_prefix) || !(6..=12).contains(&company_prefix.len()) {
-        bail!("The company prefix is 6 to 12 digits");
+        bail!(
+            "{}",
+            crate::i18n::tr("The company prefix is 6 to 12 digits")
+        );
     }
     if !digits(serial) {
-        bail!("The serial reference is digits only");
+        bail!("{}", crate::i18n::tr("The serial reference is digits only"));
     }
     let room = 16 - company_prefix.len();
     if serial.len() > room {
-        bail!("The serial reference can have at most {room} digits with this prefix");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "The serial reference can have at most {room} digits with this prefix",
+                room = room
+            )
+        );
     }
     let body = format!("{extension}{company_prefix}{serial:0>room$}");
     let digit = check_digit(&body).unwrap_or('0');

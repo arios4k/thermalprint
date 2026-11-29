@@ -1,8 +1,9 @@
 //! Interface translations. The app is written in English; each translation maps an
-//! exact English string to its Spanish, German, or French text. A string with no
+//! exact English string to its Spanish, German, French, Portuguese (Brazil), or Italian text. A string with no
 //! entry is shown in English, so missing translations never break the interface.
 //! The language follows the operating system (`LC_ALL`, `LC_MESSAGES`, `LANGUAGE`, `LANG`).
-//! Only static labels are translated; status messages and file names are not.
+//! Messages that carry values use `trf!`, whose `{name}` placeholders a translation may
+//! reorder. File names, printer names, and the text on the user's labels are never changed.
 use std::{
     collections::HashMap,
     sync::{
@@ -18,6 +19,9 @@ pub enum Resolved {
     Spanish = 1,
     German = 2,
     French = 3,
+    /// Brazilian Portuguese, also used for other Portuguese locales.
+    Portuguese = 4,
+    Italian = 5,
 }
 
 static ACTIVE: AtomicU8 = AtomicU8::new(0);
@@ -29,6 +33,8 @@ pub fn detect(locale: &str) -> Resolved {
         Some("es") => Resolved::Spanish,
         Some("de") => Resolved::German,
         Some("fr") => Resolved::French,
+        Some("pt") => Resolved::Portuguese,
+        Some("it") => Resolved::Italian,
         _ => Resolved::English,
     }
 }
@@ -68,6 +74,8 @@ fn lookup(table: &'static [(&'static str, &'static str)]) -> HashMap<&'static st
 static SPANISH: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(ES));
 static GERMAN: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(DE));
 static FRENCH: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(FR));
+static PORTUGUESE: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(PT));
+static ITALIAN: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(IT));
 
 pub fn translate(language: Resolved, text: &str) -> &str {
     let table = match language {
@@ -75,6 +83,8 @@ pub fn translate(language: Resolved, text: &str) -> &str {
         Resolved::Spanish => &*SPANISH,
         Resolved::German => &*GERMAN,
         Resolved::French => &*FRENCH,
+        Resolved::Portuguese => &*PORTUGUESE,
+        Resolved::Italian => &*ITALIAN,
     };
     table.get(text).copied().unwrap_or(text)
 }
@@ -85,10 +95,55 @@ pub fn tr(text: &str) -> &str {
         1 => Resolved::Spanish,
         2 => Resolved::German,
         3 => Resolved::French,
+        4 => Resolved::Portuguese,
+        5 => Resolved::Italian,
         _ => Resolved::English,
     };
     translate(language, text)
 }
+
+/// Translate a template, then put each value where its `{name}` placeholder is. Values are
+/// inserted once, so braces inside a file or printer name are left alone.
+pub fn fill(template: &str, values: &[(&str, &dyn std::fmt::Display)]) -> String {
+    insert(tr(template), values)
+}
+
+fn insert(text: &str, values: &[(&str, &dyn std::fmt::Display)]) -> String {
+    let mut result = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(open) = rest.find('{') {
+        result.push_str(&rest[..open]);
+        rest = &rest[open..];
+        let value = rest.find('}').and_then(|close| {
+            let name = &rest[1..close];
+            let (_, value) = values.iter().find(|(key, _)| *key == name)?;
+            Some((close, value))
+        });
+        match value {
+            Some((close, value)) => {
+                result.push_str(&value.to_string());
+                rest = &rest[close + 1..];
+            }
+            None => {
+                result.push('{');
+                rest = &rest[1..];
+            }
+        }
+    }
+    result.push_str(rest);
+    result
+}
+
+/// `format!` for a translated message: `trf!("Saved {name}", name = file)`.
+macro_rules! trf {
+    ($text:literal $(, $name:ident = $value:expr)* $(,)?) => {
+        $crate::i18n::fill(
+            $text,
+            &[$((stringify!($name), &$value as &dyn ::std::fmt::Display)),*],
+        )
+    };
+}
+pub(crate) use trf;
 
 const ES: &[(&str, &str)] = &[
     ("No matches", "Sin coincidencias"),
@@ -934,7 +989,7 @@ const ES: &[(&str, &str)] = &[
     ("Blank custom", "En blanco"),
     ("Shipping 4 × 6", "Envío 4 × 6"),
     ("Return address", "Remitente"),
-    ("Product barcode", "Código de barras de producto"),
+    ("Product barcode", "Código de producto"),
     ("Inventory", "Inventario"),
     ("QR code", "Código QR"),
     ("Asset tracking", "Seguimiento de activos"),
@@ -1160,7 +1215,7 @@ const ES: &[(&str, &str)] = &[
         "Pon ${serial} en el texto, código de barras o contenido QR. Usa ${serial:4} para números con ceros a la izquierda, como 0007. Añade un prefijo escribiéndolo antes del número, por ejemplo INV-${serial:4}.",
     ),
     ("First number", "Primer número"),
-    ("Step", "Incremento"),
+    ("Step", "Paso"),
     ("Step between numbers", "Incremento entre números"),
     ("Serials", "Series"),
     (
@@ -1651,6 +1706,1607 @@ const ES: &[(&str, &str)] = &[
         "Sample design · editable text, barcode, and QR code",
         "Diseño de ejemplo · texto, código de barras y código QR editables",
     ),
+    // 0.20.0: status and error messages, printing terms, and sample labels
+    (
+        "Could not create the settings folder",
+        "No se pudo crear la carpeta de ajustes",
+    ),
+    (
+        "Could not save the address book",
+        "No se pudo guardar la libreta de direcciones",
+    ),
+    (
+        "An address needs a name and some text",
+        "Una dirección necesita un nombre y algún texto",
+    ),
+    (
+        "The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}",
+        "El nombre puede tener {MAX_NAME} caracteres y la dirección {MAX_ADDRESS}",
+    ),
+    (
+        "The address book is full ({MAX_ENTRIES}). Remove an entry first",
+        "La libreta de direcciones está llena ({MAX_ENTRIES}). Elimina primero una entrada",
+    ),
+    (
+        "No settings folder is available",
+        "No hay ninguna carpeta de ajustes disponible",
+    ),
+    (
+        "has several pages, so it was not printed automatically. Review it in the queue.",
+        "tiene varias páginas, así que no se imprimió automáticamente. Revísala en la cola.",
+    ),
+    (
+        "needs a review, so it was not printed automatically. Check the crop in the queue.",
+        "necesita revisión, así que no se imprimió automáticamente. Comprueba el recorte en la cola.",
+    ),
+    (
+        "No application settings folder",
+        "No hay carpeta de ajustes de la aplicación",
+    ),
+    (
+        "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension.",
+        "El escritorio no ofrece una bandeja de estado. Activa una extensión StatusNotifier/AppIndicator.",
+    ),
+    (
+        "ThermalPrint · automatic printing off",
+        "ThermalPrint · impresión automática desactivada",
+    ),
+    (
+        "ThermalPrint · automatic printing paused",
+        "ThermalPrint · impresión automática en pausa",
+    ),
+    (
+        "ThermalPrint · watching for labels",
+        "ThermalPrint · esperando etiquetas",
+    ),
+    (
+        "No desktop configuration folder",
+        "No hay carpeta de configuración del escritorio",
+    ),
+    (
+        "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup.",
+        "El inicio automático está desactivado en Windows. Activa ThermalPrint en Configuración → Aplicaciones → Inicio.",
+    ),
+    (
+        "Cannot open startup settings: {code}",
+        "No se pueden abrir los ajustes de inicio: {code}",
+    ),
+    (
+        "Cannot update startup settings: {result}",
+        "No se pueden actualizar los ajustes de inicio: {result}",
+    ),
+    (
+        "Startup is supported on Windows and Linux",
+        "El inicio automático es compatible con Windows y Linux",
+    ),
+    (
+        "The file is larger than {value} MB",
+        "El archivo supera los {value} MB",
+    ),
+    (
+        "Could not read the header row",
+        "No se pudo leer la fila de encabezado",
+    ),
+    (
+        "The first row must name the columns",
+        "La primera fila debe nombrar las columnas",
+    ),
+    (
+        "More than {MAX_COLUMNS} columns",
+        "Más de {MAX_COLUMNS} columnas",
+    ),
+    (
+        "Column {value} has no name",
+        "La columna {value} no tiene nombre",
+    ),
+    (
+        "Two columns are named \"{header}\"",
+        "Dos columnas se llaman “{header}”",
+    ),
+    (
+        "Could not read a data row",
+        "No se pudo leer una fila de datos",
+    ),
+    (
+        "More than {MAX_ROWS} rows. Split the file into smaller batches",
+        "Más de {MAX_ROWS} filas. Divide el archivo en lotes más pequeños",
+    ),
+    (
+        "The file has a header but no data rows",
+        "El archivo tiene encabezado pero ninguna fila de datos",
+    ),
+    ("Row", "Fila"),
+    (
+        "Invalid alignment-test geometry",
+        "Geometría de la prueba de alineación no válida",
+    ),
+    (
+        "The alignment test is too large at {dpi} DPI. Choose a lower resolution",
+        "La prueba de alineación es demasiado grande a {dpi} DPI. Elige una resolución menor",
+    ),
+    (
+        "The printer's unprintable margins leave no room for an alignment pattern",
+        "Los márgenes no imprimibles de la impresora no dejan espacio para un patrón de alineación",
+    ),
+    (
+        "The printer's unprintable margins leave no room for the alignment cross",
+        "Los márgenes no imprimibles de la impresora no dejan espacio para la cruz de alineación",
+    ),
+    ("Invalid line spacing", "Interlineado no válido"),
+    ("Invalid image contrast", "Contraste de imagen no válido"),
+    (
+        "Invalid barcode text size",
+        "Tamaño de texto del código de barras no válido",
+    ),
+    ("Invalid font name", "Nombre de fuente no válido"),
+    (
+        "QR logo is too large",
+        "El logotipo del QR es demasiado grande",
+    ),
+    (
+        "Invalid QR logo size",
+        "Tamaño del logotipo del QR no válido",
+    ),
+    ("Text", "Texto"),
+    ("Barcode", "Código de barras"),
+    ("Rectangle", "Rectángulo"),
+    ("Ellipse", "Elipse"),
+    ("Line", "Línea"),
+    ("Horizontal divider", "Separador horizontal"),
+    ("Vertical divider", "Separador vertical"),
+    ("Image", "Imagen"),
+    ("Untitled label", "Etiqueta sin título"),
+    (
+        "Unsupported .thermalprint version {version}",
+        "Versión {version} de .thermalprint no compatible",
+    ),
+    (
+        "Design exceeds document limits",
+        "El diseño supera los límites del documento",
+    ),
+    (
+        "Invalid label dimensions",
+        "Dimensiones de etiqueta no válidas",
+    ),
+    ("Invalid grid size", "Tamaño de cuadrícula no válido"),
+    ("Invalid bottom margin", "Margen inferior no válido"),
+    ("Invalid design object", "Objeto de diseño no válido"),
+    ("Invalid text object", "Objeto de texto no válido"),
+    (
+        "Barcode data is too long",
+        "Los datos del código de barras son demasiado largos",
+    ),
+    ("Invalid line width", "Grosor de línea no válido"),
+    (
+        "Embedded image exceeds the 9 MB limit",
+        "La imagen incrustada supera el límite de 9 MB",
+    ),
+    (
+        "Design file exceeds 16 MB",
+        "El archivo de diseño supera los 16 MB",
+    ),
+    (
+        "CUSTOM SHIPPING LABEL · NOT POSTAGE",
+        "ENVÍO PERSONALIZADO · NO ES FRANQUEO",
+    ),
+    (
+        "FROM\nYour name\nStreet address\nCity, region ZIP",
+        "DE\nTu nombre\nCalle y número\nCiudad, provincia, CP",
+    ),
+    (
+        "SHIP TO\nRecipient name\nStreet address\nCity, region ZIP",
+        "PARA\nNombre del destinatario\nCalle y número\nCiudad, provincia, CP",
+    ),
+    (
+        "Add your own reference or QR code. This label is not carrier postage.",
+        "Añade tu referencia o un código QR. Esta etiqueta no es franqueo postal.",
+    ),
+    (
+        "Your name\nStreet address\nCity, region ZIP",
+        "Tu nombre\nCalle y número\nCiudad, provincia, CP",
+    ),
+    ("PRODUCT NAME", "NOMBRE DEL PRODUCTO"),
+    ("INVENTORY ITEM", "ARTÍCULO DE INVENTARIO"),
+    ("ASSET NAME", "NOMBRE DEL EQUIPO"),
+    ("AISLE A · BIN 01", "PASILLO A · CAJA 01"),
+    ("$9.99", "9,99 €"),
+    ("YOUR NAME", "TU NOMBRE"),
+    ("CABLE A-01", "CABLE A-01"),
+    ("PRODUCT", "PRODUCTO"),
+    ("FRAGILE\nHANDLE WITH CARE", "FRÁGIL\nMANIPULAR CON CUIDADO"),
+    (
+        "Barcode data is empty",
+        "Los datos del código de barras están vacíos",
+    ),
+    (
+        "Code 128 currently accepts printable ASCII",
+        "Code 128 admite actualmente ASCII imprimible",
+    ),
+    (
+        "UPC-A requires 11 or 12 digits",
+        "UPC-A requiere 11 o 12 dígitos",
+    ),
+    (
+        "EAN-8 requires 7 digits, or 8 including the check digit",
+        "EAN-8 requiere 7 dígitos, u 8 con el dígito de control",
+    ),
+    (
+        "ITF requires an even number of digits",
+        "ITF requiere un número par de dígitos",
+    ),
+    (
+        "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between",
+        "Codabar debe empezar y terminar con A, B, C o D y usar dígitos o - $ : / . + entre ellos",
+    ),
+    ("Data Matrix is a 2D symbol", "Data Matrix es un símbolo 2D"),
+    (
+        "Data Matrix data cannot be encoded: {e}",
+        "No se pueden codificar los datos Data Matrix: {e}",
+    ),
+    (
+        "Data Matrix is too small; enlarge the object or use shorter data",
+        "Data Matrix es demasiado pequeño; amplía el objeto o usa menos datos",
+    ),
+    (
+        "Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.",
+        "El código de barras es demasiado estrecho a {dpi} DPI. Ensánchalo o usa un valor más corto.",
+    ),
+    ("The image is larger than 9 MB", "La imagen supera los 9 MB"),
+    ("The image could not be read", "No se pudo leer la imagen"),
+    (
+        "The logo is too detailed; use a simpler image",
+        "El logotipo tiene demasiado detalle; usa una imagen más sencilla",
+    ),
+    (
+        "QR data cannot be encoded",
+        "No se pueden codificar los datos QR",
+    ),
+    (
+        "QR code is too small; enlarge the object",
+        "El código QR es demasiado pequeño; amplía el objeto",
+    ),
+    (
+        "QR code is too small for a logo; enlarge the object or remove the logo",
+        "El código QR es demasiado pequeño para un logotipo; amplía el objeto o quita el logotipo",
+    ),
+    (
+        "The QR logo could not be read",
+        "No se pudo leer el logotipo del QR",
+    ),
+    ("Image exceeds 9 MB", "La imagen supera los 9 MB"),
+    (
+        "Object exceeds render limit",
+        "El objeto supera el límite de renderizado",
+    ),
+    (
+        "Rotated object exceeds render limit",
+        "El objeto girado supera el límite de renderizado",
+    ),
+    (
+        "This design has no barcodes or QR codes.",
+        "Este diseño no tiene códigos de barras ni códigos QR.",
+    ),
+    (
+        "A code or other object extends beyond the label. Move it inside the paper.",
+        "Un código u otro objeto sobresale de la etiqueta. Muévelo dentro del papel.",
+    ),
+    (
+        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner.",
+        "{count} código(s) superaron las comprobaciones de contenido, tamaño y zona libre a {dpi} DPI. Comprueba una impresión física con tu lector.",
+    ),
+    (
+        "{value} #{id} overlaps another object. Move the objects apart to preserve the code and its clear space.",
+        "{value} #{id} se superpone a otro objeto. Separa los objetos para conservar el código y su zona libre.",
+    ),
+    ("Choose 203, 300, or 600 DPI", "Elige 203, 300 o 600 DPI"),
+    (
+        "The label is too large at {dpi} DPI. Choose a lower resolution",
+        "La etiqueta es demasiado grande a {dpi} DPI. Elige una resolución menor",
+    ),
+    (
+        "{value} #{id} extends past paper edge",
+        "{value} #{id} sobresale del borde del papel",
+    ),
+    (
+        "Create a label or choose a template",
+        "Crea una etiqueta o elige una plantilla",
+    ),
+    (
+        "Label matched to the stock profile: {width} × {length} mm",
+        "Etiqueta ajustada al perfil de etiquetas: {width} × {length} mm",
+    ),
+    (
+        "Locked objects cannot be deleted. Unlock them first.",
+        "Los objetos bloqueados no se pueden eliminar. Desbloquéalos primero.",
+    ),
+    ("Saved {value}", "Guardado {value}"),
+    ("Save failed: {error}", "Error al guardar: {error}"),
+    ("ThermalPrint design", "Diseño de ThermalPrint"),
+    ("Template replaced", "Plantilla reemplazada"),
+    ("Saved as a template", "Guardado como plantilla"),
+    (
+        "Could not save the template: {error}",
+        "No se pudo guardar la plantilla: {error}",
+    ),
+    (
+        "Could not open the template: {error}",
+        "No se pudo abrir la plantilla: {error}",
+    ),
+    (
+        "Design restored · save to keep it",
+        "Diseño restaurado · guárdalo para conservarlo",
+    ),
+    (
+        "Template opened · save to keep your label",
+        "Plantilla abierta · guarda para conservar tu etiqueta",
+    ),
+    (
+        "Past label opened as a copy · save to keep it",
+        "Etiqueta anterior abierta como copia · guarda para conservarla",
+    ),
+    ("Design opened", "Diseño abierto"),
+    (
+        "Cannot open design: {error}",
+        "No se puede abrir el diseño: {error}",
+    ),
+    (
+        "Operation failed unexpectedly",
+        "La operación falló de forma inesperada",
+    ),
+    ("Exporting design…", "Exportando diseño…"),
+    ("Exported {value}", "Exportado {value}"),
+    (
+        "Choose a printer in Print Center",
+        "Elige una impresora en el Centro de impresión",
+    ),
+    ("Submitting design to CUPS…", "Enviando diseño a CUPS…"),
+    (
+        "Submitting design to Windows…",
+        "Enviando diseño a Windows…",
+    ),
+    ("Spreadsheet export", "Exportación de hoja de cálculo"),
+    ("Template removed", "Plantilla eliminada"),
+    ("Preparing sheet…", "Preparando hoja…"),
+    (
+        "Saved {count} sheet(s) as PDF",
+        "{count} hoja(s) guardadas como PDF",
+    ),
+    (
+        "Stopped at sheet {value} of {count}: {e}",
+        "Detenido en la hoja {value} de {count}: {e}",
+    ),
+    (
+        "Submitted {count} sheet(s). Use Job status to check the queue.",
+        "{count} hoja(s) enviadas. Usa Estado del trabajo para revisar la cola.",
+    ),
+    ("Printing number range…", "Imprimiendo intervalo numérico…"),
+    (
+        "{file} · {count} rows · {count2} columns",
+        "{file} · {count} filas · {count2} columnas",
+    ),
+    (
+        "This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}.",
+        "Este diseño aún no tiene marcadores ${column}. Escríbelos en un texto, código de barras o QR, por ejemplo ${Name}.",
+    ),
+    (
+        "The design uses ${{name}} but the file has no column with that name.",
+        "El diseño usa ${{name}} pero el archivo no tiene ninguna columna con ese nombre.",
+    ),
+    ("Columns not used: {value}", "Columnas sin usar: {value}"),
+    ("of {count}", "de {count}"),
+    (
+        "Print {count} labels{suffix}",
+        "Imprimir {count} etiquetas{suffix}",
+    ),
+    (" × {copies} copies", " × {copies} copias"),
+    ("Printing batch…", "Imprimiendo lote…"),
+    ("batch of", "lote de"),
+    (
+        "Nothing was printed. {value}",
+        "No se imprimió nada. {value}",
+    ),
+    (
+        "Stopped at {noun} {index} of {total}: {error}",
+        "Detenido en {noun} {index} de {total}: {error}",
+    ),
+    (
+        "Submitted {total} labels. Use Job status to check the queue.",
+        "{total} etiquetas enviadas. Usa Estado del trabajo para revisar la cola.",
+    ),
+    ("Design preview: {e}", "Vista previa del diseño: {e}"),
+    ("PDF document", "Documento PDF"),
+    ("PNG image", "Imagen PNG"),
+    ("SVG vector", "Vector SVG"),
+    ("ZPL label", "Etiqueta ZPL"),
+    ("TSPL label", "Etiqueta TSPL"),
+    (
+        "Requires a ZPL-compatible printer that accepts RAW jobs.",
+        "Requiere una impresora compatible con ZPL que acepte trabajos RAW.",
+    ),
+    (
+        "This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change.",
+        "Esta etiqueta es el papel de la impresora girado de lado. Sigue diseñándola así y gírala 90° al imprimir. Ctrl+Z deshace este cambio.",
+    ),
+    (
+        "Rotated printing: the label is rotated 90° when it prints",
+        "Impresión girada: la etiqueta se gira 90° al imprimir",
+    ),
+    (
+        "Label matched to printer media: {width} × {height} mm",
+        "Etiqueta ajustada al papel de la impresora: {width} × {height} mm",
+    ),
+    ("Address removed", "Dirección eliminada"),
+    (
+        "Saved {name} to the address book",
+        "{name} guardada en la libreta de direcciones",
+    ),
+    (
+        "Could not save the address: {error}",
+        "No se pudo guardar la dirección: {error}",
+    ),
+    (
+        "Could not read the logo: {error}",
+        "No se pudo leer el logotipo: {error}",
+    ),
+    ("Logo removed", "Logotipo eliminado"),
+    (
+        "Logo added to the QR code · the code now uses High error correction",
+        "Logotipo añadido al código QR · ahora usa corrección de errores Alta",
+    ),
+    (
+        "Could not use that logo: {error}",
+        "No se pudo usar ese logotipo: {error}",
+    ),
+    (
+        "Saved to your logos · find it under Symbols and logos",
+        "Guardado en tus logotipos · está en Símbolos y logotipos",
+    ),
+    (
+        "Could not save the logo: {error}",
+        "No se pudo guardar el logotipo: {error}",
+    ),
+    ("Your text", "Tu texto"),
+    (
+        "Name\nStreet address\nCity, region ZIP",
+        "Nombre\nCalle y número\nCiudad, provincia, CP",
+    ),
+    (
+        "Image could not be read or exceeds 9 MB",
+        "No se pudo leer la imagen o supera los 9 MB",
+    ),
+    ("Select an object", "Selecciona un objeto"),
+    ("{count} objects selected", "{count} objetos seleccionados"),
+    ("Auto", "Auto"),
+    ("Font {name} added", "Fuente {name} añadida"),
+    ("Original", "Original"),
+    ("Black and white", "Blanco y negro"),
+    ("Dithered", "Tramado"),
+    (
+        "Draw the picture as it is and let the printer convert it",
+        "Dibuja la imagen tal cual y deja que la impresora la convierta",
+    ),
+    (
+        "Every pixel becomes black or white. Good for logos and line art",
+        "Cada píxel pasa a ser negro o blanco. Bueno para logotipos y dibujos de línea",
+    ),
+    (
+        "Shading made of black dots. Good for photos",
+        "Sombreado hecho de puntos negros. Bueno para fotos",
+    ),
+    (
+        "Check digit {digit} is added when printed",
+        "El dígito de control {digit} se añade al imprimir",
+    ),
+    (
+        "The check digit is correct",
+        "El dígito de control es correcto",
+    ),
+    (
+        "Wrong check digit: it should be {digit}",
+        "Dígito de control incorrecto: debe ser {digit}",
+    ),
+    (
+        "A compact barcode for letters, digits, and product references.",
+        "Un código de barras compacto para letras, dígitos y referencias de producto.",
+    ),
+    (
+        "A barcode for uppercase letters, digits, and a limited set of symbols.",
+        "Un código de barras para mayúsculas, dígitos y unos pocos símbolos.",
+    ),
+    (
+        "A denser alternative to Code 39 for letters, digits, and symbols.",
+        "Una alternativa más densa a Code 39 para letras, dígitos y símbolos.",
+    ),
+    (
+        "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit.",
+        "Un código comercial corto para paquetes pequeños. Introduce 7 dígitos, u 8 con el de control.",
+    ),
+    (
+        "Digits only, in pairs. Common on shipping cartons.",
+        "Solo dígitos, en pares. Habitual en cajas de envío.",
+    ),
+    (
+        "Digits and a few symbols, framed by A–D. Used in libraries and blood banks.",
+        "Dígitos y algunos símbolos, delimitados por A–D. Se usa en bibliotecas y bancos de sangre.",
+    ),
+    (
+        "A small square 2D symbol for tiny parts and labels. Keep the object roughly square.",
+        "Un símbolo 2D cuadrado y pequeño para piezas y etiquetas diminutas. Mantén el objeto casi cuadrado.",
+    ),
+    (
+        "No clear content found. Full page preserved; choose a crop manually.",
+        "No se encontró contenido claro. Se conserva la página completa; recorta manualmente.",
+    ),
+    (
+        "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
+        "Espacios en blanco recortados con un margen de seguridad. Revisa todos los bordes y las zonas libres de los códigos antes de imprimir.",
+    ),
+    (
+        "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
+        "Se seleccionó la probable etiqueta de envío; las instrucciones aparte quedan fuera de la vista previa y la impresión. Revisa cada borde y zona libre antes de confirmar.",
+    ),
+    (
+        "Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.",
+        "Se encontraron grupos de contenido separados. Se conserva la página completa. Elige una región y confirma que quedan todos los datos de envío y las zonas libres.",
+    ),
+    (
+        "Document exceeds the 256 MB import limit",
+        "El documento supera el límite de importación de 256 MB",
+    ),
+    (
+        "Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported",
+        "No se puede renderizar el PDF. Los PDF cifrados o dañados quizá haya que volver a exportarlos",
+    ),
+    (
+        "Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported.",
+        "No se puede renderizar el PDF. Instala libpdfium.so o las utilidades Poppler (pdfinfo y pdftoppm). Los PDF cifrados o dañados quizá haya que volver a exportarlos.",
+    ),
+    (
+        "Unsupported or damaged image",
+        "Imagen no compatible o dañada",
+    ),
+    (
+        "Image exceeds the 45 megapixel limit",
+        "La imagen supera el límite de 45 megapíxeles",
+    ),
+    (
+        "Missing application directory",
+        "Falta el directorio de la aplicación",
+    ),
+    ("Could not load PDFium", "No se pudo cargar PDFium"),
+    (
+        "Page is outside the document",
+        "La página está fuera del documento",
+    ),
+    (
+        "PDF page exceeds the 45 megapixel render limit",
+        "La página PDF supera el límite de renderizado de 45 megapíxeles",
+    ),
+    (
+        "PDF has no page count",
+        "El PDF no indica el número de páginas",
+    ),
+    (
+        "Missing PDF page dimensions",
+        "Faltan las dimensiones de la página PDF",
+    ),
+    (
+        "PDF page exceeds the render limit",
+        "La página PDF supera el límite de renderizado",
+    ),
+    (
+        "PDF render failed: {value}",
+        "Error al renderizar el PDF: {value}",
+    ),
+    ("Label exceeds 50 MB", "La etiqueta supera los 50 MB"),
+    (
+        "Cannot read automatic print reservations",
+        "No se pueden leer las reservas de impresión automática",
+    ),
+    ("No reservation folder", "No hay carpeta de reservas"),
+    (
+        "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted.",
+        "Esta etiqueta ya se envió o requiere revisión tras una impresión interrumpida. Revísala y usa la impresión manual si quieres otra copia.",
+    ),
+    (
+        "Automatic print history is full. Review and clear duplicate protection in Print Center.",
+        "El historial de impresión automática está lleno. Revisa y borra la protección contra duplicados en el Centro de impresión.",
+    ),
+    (
+        "Automatic print history is full",
+        "El historial de impresión automática está lleno",
+    ),
+    (
+        "Resolve clipping before exporting",
+        "Corrige el recorte de contenido antes de exportar",
+    ),
+    (
+        "Choose a .pdf, .png, or .svg filename",
+        "Elige un nombre de archivo .pdf, .png o .svg",
+    ),
+    (
+        "Choose a .ttf or .otf font file",
+        "Elige un archivo de fuente .ttf u .otf",
+    ),
+    (
+        "The font file could not be read",
+        "No se pudo leer el archivo de fuente",
+    ),
+    (
+        "The font file is larger than 20 MB",
+        "El archivo de fuente supera los 20 MB",
+    ),
+    (
+        "This is not a usable font: {e}",
+        "Esta fuente no se puede usar: {e}",
+    ),
+    (
+        "The font file name is not usable",
+        "El nombre del archivo de fuente no es utilizable",
+    ),
+    (
+        "Could not create the fonts folder",
+        "No se pudo crear la carpeta de fuentes",
+    ),
+    (
+        "You already have {MAX_FONTS} fonts. Remove one first",
+        "Ya tienes {MAX_FONTS} fuentes. Elimina una primero",
+    ),
+    ("Could not store the font", "No se pudo guardar la fuente"),
+    (
+        "({ai}) is not a supported GS1 identifier",
+        "({ai}) no es un identificador GS1 compatible",
+    ),
+    ("({ai}) must be digits only", "({ai}) solo admite dígitos"),
+    (
+        "({ai}) needs {len} digits{value}",
+        "({ai}) necesita {len} dígitos{value}",
+    ),
+    (
+        ", or {value} without the check digit",
+        ", o {value} sin el dígito de control",
+    ),
+    (
+        "({ai}) has a wrong check digit",
+        "({ai}) tiene un dígito de control incorrecto",
+    ),
+    (
+        "({ai}) must be a date as YYMMDD",
+        "({ai}) debe ser una fecha AAMMDD",
+    ),
+    (
+        "({ai}) needs 1 to {max} digits",
+        "({ai}) necesita de 1 a {max} dígitos",
+    ),
+    (
+        "({ai}) needs 1 to {max} characters",
+        "({ai}) necesita de 1 a {max} caracteres",
+    ),
+    (
+        "({ai}) accepts letters, digits, and symbols but no spaces or brackets",
+        "({ai}) admite letras, dígitos y símbolos, pero no espacios ni paréntesis",
+    ),
+    (
+        "Enter GS1 data such as (01)09506000134352(10)LOT7",
+        "Introduce datos GS1 como (01)09506000134352(10)LOT7",
+    ),
+    (
+        "GS1 data must look like (01)09506000134352(10)LOT7",
+        "Los datos GS1 deben tener la forma (01)09506000134352(10)LOT7",
+    ),
+    ("A bracket is not closed", "Falta cerrar un paréntesis"),
+    ("({ai}) appears twice", "({ai}) aparece dos veces"),
+    (
+        "In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last",
+        "En un GS1 Data Matrix, pon al final el campo de longitud variable (como lote o serie)",
+    ),
+    (
+        "The extension digit is 0 to 9",
+        "El dígito de extensión va de 0 a 9",
+    ),
+    (
+        "The company prefix is 6 to 12 digits",
+        "El prefijo de empresa tiene de 6 a 12 dígitos",
+    ),
+    (
+        "The serial reference is digits only",
+        "La referencia de serie solo admite dígitos",
+    ),
+    (
+        "The serial reference can have at most {room} digits with this prefix",
+        "La referencia de serie puede tener como máximo {room} dígitos con este prefijo",
+    ),
+    ("About {term}", "Acerca de {term}"),
+    (
+        "A little printing clarity",
+        "Un poco de claridad sobre impresión",
+    ),
+    (
+        "Plain-language explanations, all in one place.",
+        "Explicaciones en lenguaje sencillo, todas en un solo lugar.",
+    ),
+    (
+        "Search terms or explanations…",
+        "Buscar términos o explicaciones…",
+    ),
+    (
+        "Show all printing terms",
+        "Mostrar todos los términos de impresión",
+    ),
+    ("No matching terms", "No hay términos coincidentes"),
+    (
+        "Try a word such as printer, image, or barcode, or clear the search.",
+        "Prueba una palabra como impresora, imagen o código de barras, o borra la búsqueda.",
+    ),
+    (
+        "Open in your browser: {url}",
+        "Abrir en el navegador: {url}",
+    ),
+    ("Imported label", "Etiqueta importada"),
+    (
+        "History path has no folder",
+        "La ruta del historial no tiene carpeta",
+    ),
+    ("No history folder", "No hay carpeta de historial"),
+    (
+        "Printer media dimensions are invalid",
+        "Las dimensiones del papel de la impresora no son válidas",
+    ),
+    (
+        "The output is too large at {dpi} DPI. Choose a lower resolution",
+        "La salida es demasiado grande a {dpi} DPI. Elige una resolución menor",
+    ),
+    (
+        "Invalid paper or scaling settings",
+        "Ajustes de papel o de escala no válidos",
+    ),
+    (
+        "Margins leave no printable area",
+        "Los márgenes no dejan área imprimible",
+    ),
+    (
+        "{width_mm} mm too wide and {height_mm} mm too tall",
+        "{width_mm} mm de más a lo ancho y {height_mm} mm de más a lo alto",
+    ),
+    ("{width_mm} mm too wide", "{width_mm} mm de más a lo ancho"),
+    ("{height_mm} mm too tall", "{height_mm} mm de más a lo alto"),
+    (
+        "Content is reduced to {value}% of its source size. Small text and barcode modules may become unreadable.",
+        "El contenido se reduce al {value}% de su tamaño original. El texto pequeño y las barras pueden volverse ilegibles.",
+    ),
+    (
+        "Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.",
+        "Se amplían los píxeles originales. Subir la resolución no recupera el detalle perdido de los códigos.",
+    ),
+    (
+        "Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.",
+        "El tamaño físico de la imagen se estima a 300 DPI. Comprueba las dimensiones al usar Tamaño real.",
+    ),
+    (
+        "Black-and-white thresholding is enabled. Inspect fine bars before printing.",
+        "El umbral de blanco y negro está activado. Revisa las barras finas antes de imprimir.",
+    ),
+    ("Open Windows printer", "Abrir la impresora de Windows"),
+    ("Query Windows printer", "Consultar la impresora de Windows"),
+    (
+        "Read Windows printer information",
+        "Leer la información de la impresora de Windows",
+    ),
+    (
+        "Enumerate Windows printers",
+        "Enumerar las impresoras de Windows",
+    ),
+    (
+        "Printer driver did not return print settings",
+        "El controlador no devolvió los ajustes de impresión",
+    ),
+    (
+        "Could not load printer settings",
+        "No se pudieron cargar los ajustes de la impresora",
+    ),
+    (
+        "Select a size advertised by the Windows printer",
+        "Selecciona un tamaño ofrecido por la impresora de Windows",
+    ),
+    (
+        "Selected printer resolution is no longer supported",
+        "La resolución seleccionada ya no es compatible",
+    ),
+    (
+        "Invalid printer resolution",
+        "Resolución de impresora no válida",
+    ),
+    (
+        "Printer driver rejected the print settings",
+        "El controlador rechazó los ajustes de impresión",
+    ),
+    (
+        "Create Windows printer device context",
+        "Crear el contexto de dispositivo de la impresora de Windows",
+    ),
+    (
+        "Printer driver did not report a usable resolution",
+        "El controlador no indicó una resolución utilizable",
+    ),
+    (
+        "Selected media is {width_mm} × {height_mm} mm, but the Windows driver configured {actual_w} × {actual_h} mm. Check the selected label size and driver paper setting.",
+        "El papel seleccionado mide {width_mm} × {height_mm} mm, pero el controlador de Windows configuró {actual_w} × {actual_h} mm. Revisa el tamaño de etiqueta y el papel en el controlador.",
+    ),
+    (
+        "Windows printer driver returned invalid printable-area metrics",
+        "El controlador de Windows devolvió medidas de área imprimible no válidas",
+    ),
+    (
+        "Printer driver changed the requested resolution",
+        "El controlador cambió la resolución solicitada",
+    ),
+    (
+        "Printer selection has changed. Refresh printers and try again.",
+        "La impresora seleccionada ha cambiado. Actualiza las impresoras e inténtalo de nuevo.",
+    ),
+    (
+        "Copies must be between 1 and 999",
+        "Las copias deben estar entre 1 y 999",
+    ),
+    (
+        "Printing blocked: content would be clipped",
+        "Impresión bloqueada: el contenido quedaría cortado",
+    ),
+    (
+        "Printing blocked: content extends {value} mm beyond printable width and {value2} mm beyond printable height (left {value3}, right {value4}, top {value5}, bottom {value6}). Reduce scale, move content inward, or choose media with a larger printable area.",
+        "Impresión bloqueada: el contenido sobrepasa en {value} mm el ancho imprimible y en {value2} mm el alto imprimible (izquierda {value3}, derecha {value4}, arriba {value5}, abajo {value6}). Reduce la escala, mueve el contenido hacia dentro o elige un papel con mayor área imprimible.",
+    ),
+    (
+        "Start Windows print job",
+        "Iniciar el trabajo de impresión de Windows",
+    ),
+    ("Start label page", "Iniciar la página de la etiqueta"),
+    (
+        "Send label raster to printer driver",
+        "Enviar la imagen de la etiqueta al controlador",
+    ),
+    ("Finish label page", "Finalizar la página de la etiqueta"),
+    (
+        "Submit Windows print job",
+        "Enviar el trabajo de impresión de Windows",
+    ),
+    (
+        "Job {id} submitted to the Windows print queue",
+        "Trabajo {id} enviado a la cola de impresión de Windows",
+    ),
+    ("Offline", "Sin conexión"),
+    ("Paused", "En pausa"),
+    ("Out of paper", "Sin papel"),
+    ("Paper jam", "Atasco de papel"),
+    ("Printer error", "Error de impresora"),
+    ("Available", "Disponible"),
+    (
+        "{printer}: {state}\nPending jobs: {cJobs}",
+        "{printer}: {state}\nTrabajos pendientes: {cJobs}",
+    ),
+    (
+        "Start raw {name} print job",
+        "Iniciar el trabajo de impresión {name} sin procesar",
+    ),
+    (
+        "Start raw {name} label",
+        "Iniciar la etiqueta {name} sin procesar",
+    ),
+    (
+        "Write raw {name} label",
+        "Escribir la etiqueta {name} sin procesar",
+    ),
+    (
+        "Printer accepted only {written} of {len} {name} bytes",
+        "La impresora solo aceptó {written} de {len} bytes {name}",
+    ),
+    (
+        "Finish raw {name} label",
+        "Finalizar la etiqueta {name} sin procesar",
+    ),
+    (
+        "Submit raw {name} job",
+        "Enviar el trabajo {name} sin procesar",
+    ),
+    (
+        "{copies} {name} copies submitted in job {id}",
+        "{copies} copias {name} enviadas en el trabajo {id}",
+    ),
+    (
+        "Output is {width} × {height} mm; printer media is {w} × {h} mm. Choose matching media or change the output dimensions.",
+        "La salida mide {width} × {height} mm; el papel de la impresora, {w} × {h} mm. Elige un papel que coincida o cambia las dimensiones de salida.",
+    ),
+    ("Select media", "Seleccionar papel"),
+    (
+        "Custom — match output dimensions",
+        "Personalizado — igual a las dimensiones de salida",
+    ),
+    (
+        "{code} — driver-defined size",
+        "{code} — tamaño definido por el controlador",
+    ),
+    (
+        "The selected printer does not support custom media",
+        "La impresora seleccionada no admite papel personalizado",
+    ),
+    (
+        "Custom media dimensions are invalid",
+        "Las dimensiones del papel personalizado no son válidas",
+    ),
+    (
+        "The printer did not report dimensions for the selected media",
+        "La impresora no indicó las dimensiones del papel seleccionado",
+    ),
+    (
+        "{program} failed. Check that CUPS is running and its client utilities are installed.",
+        "{program} falló. Comprueba que CUPS esté en marcha y sus utilidades de cliente instaladas.",
+    ),
+    (
+        "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)",
+        "La impresión no está conectada. Ejecuta en un terminal: sudo snap connect thermalprint:cups cups:cups (instala antes el Snap cups si hace falta)",
+    ),
+    (
+        "This printer queue is paused or offline in CUPS",
+        "Esta cola de impresora está en pausa o sin conexión en CUPS",
+    ),
+    (
+        "This printer did not answer. It may be off or disconnected",
+        "Esta impresora no respondió. Puede estar apagada o desconectada",
+    ),
+    (
+        "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first.",
+        "Selecciona un tamaño ofrecido por la impresora. Si el controlador no ofrece ninguno, configura antes una cola de etiquetas en CUPS.",
+    ),
+    ("CUPS did not accept the job", "CUPS no aceptó el trabajo"),
+    (
+        "CUPS rejected the job: {value}",
+        "CUPS rechazó el trabajo: {value}",
+    ),
+    ("Job submitted to CUPS", "Trabajo enviado a CUPS"),
+    (
+        "No pending jobs. This does not confirm physical delivery.",
+        "No hay trabajos pendientes. Esto no confirma la entrega física.",
+    ),
+    (
+        "Printer selection changed",
+        "La impresora seleccionada ha cambiado",
+    ),
+    (
+        "CUPS rejected raw {name}: {value}",
+        "CUPS rechazó {name} sin procesar: {value}",
+    ),
+    (
+        "{copies} {name} copies submitted. Last job: {last}",
+        "{copies} copias {name} enviadas. Último trabajo: {last}",
+    ),
+    ("Could not start {program}", "No se pudo iniciar {program}"),
+    (
+        "{program} did not answer within {value} seconds",
+        "{program} no respondió en {value} segundos",
+    ),
+    (
+        "Enter a phone number with digits only, such as +1 555 0100",
+        "Introduce un número de teléfono solo con dígitos, como +1 555 0100",
+    ),
+    (
+        "Enter a web address without spaces",
+        "Introduce una dirección web sin espacios",
+    ),
+    (
+        "Only http and https addresses are supported",
+        "Solo se admiten direcciones http y https",
+    ),
+    ("Enter the network name", "Introduce el nombre de la red"),
+    (
+        "Enter the password, or choose an open network",
+        "Introduce la contraseña o elige una red abierta",
+    ),
+    (
+        "Enter a name for the contact card",
+        "Introduce un nombre para la tarjeta de contacto",
+    ),
+    (
+        "The email address does not look right",
+        "La dirección de correo no parece correcta",
+    ),
+    (
+        "Enter a valid email address",
+        "Introduce una dirección de correo válida",
+    ),
+    (
+        "Could not create the recovery folder",
+        "No se pudo crear la carpeta de recuperación",
+    ),
+    (
+        "Could not store the recovery copy",
+        "No se pudo guardar la copia de recuperación",
+    ),
+    (
+        "The sheet settings are not valid numbers",
+        "Los ajustes de la hoja no son números válidos",
+    ),
+    (
+        "The paper size is not valid",
+        "El tamaño de papel no es válido",
+    ),
+    (
+        "Use 1 to 50 columns and rows",
+        "Usa de 1 a 50 columnas y filas",
+    ),
+    (
+        "{columns}×{rows} labels of {label_w} × {label_h} mm do not fit on a {pw} × {ph} mm page with these margins",
+        "{columns}×{rows} etiquetas de {label_w} × {label_h} mm no caben en una página de {pw} × {ph} mm con estos márgenes",
+    ),
+    (
+        "There are no labels to place",
+        "No hay etiquetas que colocar",
+    ),
+    (
+        "Every label on a sheet must have the same size",
+        "Todas las etiquetas de una hoja deben tener el mismo tamaño",
+    ),
+    (
+        "The sheet is too large at {dpi} DPI. Choose a lower resolution",
+        "La hoja es demasiado grande a {dpi} DPI. Elige una resolución menor",
+    ),
+    (
+        "Could not create the logos folder",
+        "No se pudo crear la carpeta de logotipos",
+    ),
+    (
+        "You already have {MAX_LOGOS} saved logos. Remove one first",
+        "Ya tienes {MAX_LOGOS} logotipos guardados. Elimina uno primero",
+    ),
+    (
+        "That file is not one of your logos",
+        "Ese archivo no es uno de tus logotipos",
+    ),
+    (
+        "Could not remove the logo",
+        "No se pudo eliminar el logotipo",
+    ),
+    (
+        "Resolve clipping before TSPL output",
+        "Corrige el recorte de contenido antes de generar TSPL",
+    ),
+    (
+        "Design and prepare thermal labels for Windows 11.",
+        "Diseña y prepara etiquetas térmicas para Windows 11.",
+    ),
+    (
+        "Copy ThermalPrint version information",
+        "Copiar la información de versión de ThermalPrint",
+    ),
+    (
+        "{title}. {subtitle}. Opens in your browser",
+        "{title}. {subtitle}. Se abre en el navegador",
+    ),
+    (
+        "Label with an object near the edge",
+        "Etiqueta con un objeto cerca del borde",
+    ),
+    ("TOO CLOSE TO THE EDGE", "MUY CERCA DEL BORDE"),
+    (
+        "Label with a safe margin",
+        "Etiqueta con margen de seguridad",
+    ),
+    ("NEAR THE EDGE", "CERCA DEL BORDE"),
+    ("Photo label", "Etiqueta con foto"),
+    ("Scan to track", "Escanea para rastrear"),
+    ("Demo thermal printer", "Impresora térmica de muestra"),
+    ("Office inkjet", "Impresora de oficina"),
+    ("Square 4 × 4", "Cuadrada 4 × 4"),
+    ("Legal paper", "Papel Legal"),
+    (
+        "Demo thermal printer · example queue",
+        "Impresora térmica de muestra · cola de ejemplo",
+    ),
+    (
+        "Northline · shipping label",
+        "Northline · etiqueta de envío",
+    ),
+    (
+        "SMALL BATCH GOODS / ORDER TP-1048",
+        "PRODUCCIÓN ARTESANAL / PEDIDO TP-1048",
+    ),
+    (
+        "FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000",
+        "DE\nNorthline Studio\nCalle de Muestra 42\n00000 Ciudad Ejemplo",
+    ),
+    ("SHIP TO", "ENVIAR A"),
+    (
+        "Alex Morgan\n123 Example Street\nSample City, CA 00000",
+        "Alex Moreno\nCalle Ejemplo 123\n00000 Villa Muestra",
+    ),
+    (
+        "DEMO LABEL / NOT POSTAGE",
+        "ETIQUETA DE MUESTRA / SIN FRANQUEO",
+    ),
+    ("Fragile carton", "Caja frágil"),
+    (
+        "Handle with care · this side up · order TP-1048",
+        "Manipular con cuidado · este lado arriba · pedido TP-1048",
+    ),
+    ("Customer label", "Etiqueta de cliente"),
+    ("Ship to: ${Name}", "Enviar a: ${Name}"),
+    ("Shelf tag", "Rótulo de estante"),
+    ("Close window", "Cerrar ventana"),
+    ("Restore window", "Restaurar ventana"),
+    ("Maximize window", "Maximizar ventana"),
+    ("Minimize window", "Minimizar ventana"),
+    (
+        "Background printing needs a tray icon: {error}",
+        "La impresión en segundo plano necesita un icono en la bandeja: {error}",
+    ),
+    (
+        "The desktop status tray is not ready.",
+        "La bandeja de estado del escritorio no está lista.",
+    ),
+    (
+        "Cannot create a tray icon. Enable your desktop's tray support and try again: {error}",
+        "No se puede crear el icono de la bandeja. Activa la compatibilidad con bandeja del escritorio e inténtalo de nuevo: {error}",
+    ),
+    (
+        "Cannot disable startup: {error}",
+        "No se puede desactivar el inicio automático: {error}",
+    ),
+    (
+        "Cannot update startup: {error}",
+        "No se puede actualizar el inicio automático: {error}",
+    ),
+    (
+        "Duplicate protection cleared",
+        "Protección contra duplicados borrada",
+    ),
+    ("Driver code: {m}", "Código del controlador: {m}"),
+    (
+        "{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+        "{printer} · {copies} copias · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+    ),
+    (
+        "The recorded printer is unavailable. Open the label and choose a printer.",
+        "La impresora registrada no está disponible. Abre la etiqueta y elige una impresora.",
+    ),
+    ("Reprinting label…", "Reimprimiendo etiqueta…"),
+    (
+        "Open this saved design for review before sending raw {value} again.",
+        "Abre este diseño guardado para revisarlo antes de volver a enviar {value} sin procesar.",
+    ),
+    (
+        "Saved design is unavailable",
+        "El diseño guardado no está disponible",
+    ),
+    (
+        "The saved design changed. Open it for review before printing.",
+        "El diseño guardado cambió. Ábrelo para revisarlo antes de imprimir.",
+    ),
+    (
+        "Source label is unavailable",
+        "La etiqueta original no está disponible",
+    ),
+    (
+        "The source label changed. Open it for review before printing.",
+        "La etiqueta original cambió. Ábrela para revisarla antes de imprimir.",
+    ),
+    (
+        "Ready · Your documents stay on this computer",
+        "Listo · Tus documentos no salen de este equipo",
+    ),
+    (
+        "Processing failed unexpectedly. Try another document.",
+        "El procesamiento falló de forma inesperada. Prueba con otro documento.",
+    ),
+    (
+        "Could not read the printer list",
+        "No se pudo leer la lista de impresoras",
+    ),
+    (
+        "Rendering document at 300 DPI…",
+        "Renderizando documento a 300 DPI…",
+    ),
+    ("Choose shipping labels…", "Elige etiquetas de envío…"),
+    ("Labels", "Etiquetas"),
+    (
+        "Watch folder is off · {error}",
+        "Carpeta vigilada desactivada · {error}",
+    ),
+    (
+        "The watch folder is readable again",
+        "La carpeta vigilada vuelve a ser legible",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them.",
+        "{while_closed} etiqueta(s) guardadas con ThermalPrint cerrado se añadieron desde la carpeta vigilada y se imprimirán automáticamente. Pulsa Cancelar o Pausar impresión automática para detenerlas.",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder.",
+        "{while_closed} etiqueta(s) guardadas con ThermalPrint cerrado se añadieron desde la carpeta vigilada.",
+    ),
+    (
+        "{count} new label(s) from the watch folder are waiting in Import & Convert",
+        "{count} etiqueta(s) nuevas de la carpeta vigilada esperan en Importar y convertir",
+    ),
+    (
+        "Cannot read the watch folder, still trying · {error}",
+        "No se puede leer la carpeta vigilada, se sigue intentando · {error}",
+    ),
+    (
+        "Select printer media",
+        "Selecciona el papel de la impresora",
+    ),
+    (
+        "Review every queued label before printing all",
+        "Revisa todas las etiquetas de la cola antes de imprimirlas todas",
+    ),
+    (
+        "Submitting labels to CUPS in order…",
+        "Enviando etiquetas a CUPS en orden…",
+    ),
+    (
+        "Submitting labels to Windows in order…",
+        "Enviando etiquetas a Windows en orden…",
+    ),
+    (
+        "All labels submitted to CUPS in order",
+        "Todas las etiquetas se enviaron a CUPS en orden",
+    ),
+    (
+        "All labels submitted to Windows in order",
+        "Todas las etiquetas se enviaron a Windows en orden",
+    ),
+    (
+        "{count} label(s) failed and stayed in the queue · first, label {value}: {e}",
+        "{count} etiqueta(s) fallaron y siguen en la cola · primera, etiqueta {value}: {e}",
+    ),
+    (
+        "Stopped at label {value}: {e}",
+        "Detenido en la etiqueta {value}: {e}",
+    ),
+    ("Preparing label…", "Preparando etiqueta…"),
+    (
+        "Printer switched to {name} for labels from the watch folder",
+        "Impresora cambiada a {name} para las etiquetas de la carpeta vigilada",
+    ),
+    (
+        "Label {value} of {count} ready for review",
+        "Etiqueta {value} de {count} lista para revisar",
+    ),
+    (
+        "Printed automatically · {name} · {detail}",
+        "Impresa automáticamente · {name} · {detail}",
+    ),
+    (
+        "Printed automatically: {name}",
+        "Impresa automáticamente: {name}",
+    ),
+    (
+        "Adjust layout to resolve clipping",
+        "Ajusta el diseño para evitar el recorte",
+    ),
+    (
+        "Label ready · Inspect barcode detail before printing",
+        "Etiqueta lista · Revisa el detalle de los códigos antes de imprimir",
+    ),
+    (
+        "Could not list printers: {e}",
+        "No se pudieron listar las impresoras: {e}",
+    ),
+    (
+        "No printers found. Add a label printer in your system settings; export is available.",
+        "No se encontraron impresoras. Añade una impresora de etiquetas en los ajustes del sistema; puedes exportar.",
+    ),
+    ("CUPS printers refreshed", "Impresoras CUPS actualizadas"),
+    (
+        "Windows printers refreshed",
+        "Impresoras de Windows actualizadas",
+    ),
+    (
+        "{detail} · {submitted}/{total} submitted",
+        "{detail} · {submitted}/{total} enviadas",
+    ),
+    ("Ready", "Listo"),
+    (
+        "Could not save preferences: {e}",
+        "No se pudieron guardar las preferencias: {e}",
+    ),
+    ("Select a CUPS printer", "Selecciona una impresora CUPS"),
+    (
+        "Select a Windows printer",
+        "Selecciona una impresora de Windows",
+    ),
+    ("Submitting to CUPS…", "Enviando a CUPS…"),
+    ("Submitting to Windows…", "Enviando a Windows…"),
+    (
+        "Submitted · {submitted}. Use Job status to check the queue.",
+        "Enviado · {submitted}. Usa Estado del trabajo para revisar la cola.",
+    ),
+    (
+        "Cannot update print history: {error}",
+        "No se puede actualizar el historial de impresión: {error}",
+    ),
+    (
+        "Printed, but could not move a label to Processed · {e}",
+        "Impresa, pero no se pudo mover una etiqueta a Processed · {e}",
+    ),
+    (
+        "{count} label(s) moved to {value}",
+        "{count} etiqueta(s) movidas a {value}",
+    ),
+    (
+        "no printer is selected",
+        "no hay ninguna impresora seleccionada",
+    ),
+    (
+        "the selected printer is not available",
+        "la impresora seleccionada no está disponible",
+    ),
+    (
+        "no printer media is selected",
+        "no hay ningún papel seleccionado",
+    ),
+    (
+        "Automatic printing is paused, so {name} was not printed.",
+        "La impresión automática está en pausa, así que {name} no se imprimió.",
+    ),
+    (
+        "{name} was not printed automatically · {reason}",
+        "{name} no se imprimió automáticamente · {reason}",
+    ),
+    (
+        "Cannot check duplicate labels: {e}",
+        "No se pueden comprobar etiquetas duplicadas: {e}",
+    ),
+    (
+        "{name} matches a label already submitted or awaiting review. Use Print manually for another copy.",
+        "{name} coincide con una etiqueta ya enviada o pendiente de revisión. Usa la impresión manual para otra copia.",
+    ),
+    (
+        "Automatic printing is limited to {per_minute} labels per minute; the rest are waiting.",
+        "La impresión automática está limitada a {per_minute} etiquetas por minuto; las demás esperan.",
+    ),
+    (
+        "Printing {name} automatically…",
+        "Imprimiendo {name} automáticamente…",
+    ),
+    (
+        "The label changed during its countdown. Review it before printing.",
+        "La etiqueta cambió durante la cuenta atrás. Revísala antes de imprimir.",
+    ),
+    (
+        "Automatic printing paused · {reason}",
+        "Impresión automática en pausa · {reason}",
+    ),
+    (
+        "Automatic printing is paused · {reason}",
+        "La impresión automática está en pausa · {reason}",
+    ),
+    (
+        "Automatic printing is paused. {waiting} waiting label(s) stay in the queue.",
+        "La impresión automática está en pausa. {waiting} etiqueta(s) en espera siguen en la cola.",
+    ),
+    (
+        "Automatic printing is paused.",
+        "La impresión automática está en pausa.",
+    ),
+    (
+        "Automatic printing resumed.",
+        "Impresión automática reanudada.",
+    ),
+    (
+        "Nothing to undo: the files were already moved or replaced",
+        "Nada que deshacer: los archivos ya se movieron o reemplazaron",
+    ),
+    (
+        "{count} label(s) moved back to the watch folder and added to the queue",
+        "{count} etiqueta(s) devueltas a la carpeta vigilada y añadidas a la cola",
+    ),
+    (
+        "Submitting alignment test…",
+        "Enviando prueba de alineación…",
+    ),
+    (
+        "Alignment test submitted · {value}",
+        "Prueba de alineación enviada · {value}",
+    ),
+    ("Exporting label…", "Exportando etiqueta…"),
+    (
+        "{count} label(s) were still in the queue when you last closed the app.",
+        "{count} etiqueta(s) seguían en la cola cuando cerraste la aplicación.",
+    ),
+    (
+        "That label is no longer available. Add the file again with Add labels…",
+        "Esa etiqueta ya no está disponible. Vuelve a añadir el archivo con Añadir etiquetas…",
+    ),
+    (
+        "Open a past label to review it. Nothing prints until you press Print.",
+        "Abre una etiqueta anterior para revisarla. Nada se imprime hasta que pulses Imprimir.",
+    ),
+    ("Driver default", "Predeterminada del controlador"),
+    (
+        "Check Windows print queue status",
+        "Comprobar el estado de la cola de Windows",
+    ),
+    ("Checking CUPS queue…", "Comprobando la cola de CUPS…"),
+    (
+        "Checking Windows print queue…",
+        "Comprobando la cola de Windows…",
+    ),
+    (
+        "Windows accepted the job. Check the printed label and scan its barcode.",
+        "Windows aceptó el trabajo. Revisa la etiqueta impresa y escanea su código.",
+    ),
+    (
+        "Label {value} of {count}: {name}",
+        "Etiqueta {value} de {count}: {name}",
+    ),
+    ("Review", "Por revisar"),
+    ("Region {value}", "Región {value}"),
+    (
+        "Queue all {count} detected regions",
+        "Poner en cola las {count} regiones detectadas",
+    ),
+    (
+        "Review each detected region before printing all",
+        "Revisa cada región detectada antes de imprimirlas todas",
+    ),
+    (
+        "Refresh available Windows printers",
+        "Actualizar las impresoras de Windows disponibles",
+    ),
+    (
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+    ),
+    (
+        "Check jobs submitted to the selected Windows printer",
+        "Comprobar los trabajos enviados a la impresora de Windows seleccionada",
+    ),
+    (
+        "Automatic print cancelled. The label stays in the queue.",
+        "Impresión automática cancelada. La etiqueta sigue en la cola.",
+    ),
+    (
+        "Could not create the templates folder",
+        "No se pudo crear la carpeta de plantillas",
+    ),
+    (
+        "You already have {MAX_TEMPLATES} templates. Remove one first",
+        "Ya tienes {MAX_TEMPLATES} plantillas. Elimina una primero",
+    ),
+    (
+        "That file is not one of your templates",
+        "Ese archivo no es una de tus plantillas",
+    ),
+    (
+        "Could not remove the template",
+        "No se pudo eliminar la plantilla",
+    ),
+    ("Cannot read {value}", "No se puede leer {value}"),
+    ("Cannot create {value}", "No se puede crear {value}"),
+    (
+        "Cannot move {value} to {value2}",
+        "No se puede mover {value} a {value2}",
+    ),
+    (
+        "Cannot move {value} back to {value2}",
+        "No se puede devolver {value} a {value2}",
+    ),
+    (
+        "The Snap can read your home folder only. For folders on other drives, run: sudo snap connect thermalprint:removable-media",
+        "El Snap solo puede leer tu carpeta personal. Para carpetas en otras unidades, ejecuta: sudo snap connect thermalprint:removable-media",
+    ),
+    (
+        "The Snap cannot read hidden folders. Choose a folder such as Downloads.",
+        "El Snap no puede leer carpetas ocultas. Elige una carpeta como Descargas.",
+    ),
+    ("{value} is not a folder", "{value} no es una carpeta"),
+    (
+        "Resolve clipping before ZPL output",
+        "Corrige el recorte de contenido antes de generar ZPL",
+    ),
+    ("Start with an empty canvas", "Empieza con un lienzo vacío"),
+    (
+        "Custom shipment address layout",
+        "Diseño propio de dirección de envío",
+    ),
+    ("Compact sender details", "Datos compactos del remitente"),
+    (
+        "Product name and Code 128",
+        "Nombre del producto y Code 128",
+    ),
+    ("Item and stock code", "Artículo y código de inventario"),
+    ("Scannable URL or text", "URL o texto escaneable"),
+    ("Asset name and code", "Nombre y código del equipo"),
+    ("Large location text", "Texto grande de ubicación"),
+    ("Product and price", "Producto y precio"),
+    ("Large centered name", "Nombre grande centrado"),
+    ("Handling warning", "Advertencia de manipulación"),
+    (
+        "Windows manages printers, drivers, and queued jobs. After submitting a job, check the physical output.",
+        "Windows administra impresoras, controladores y trabajos en cola. Tras enviar un trabajo, revisa la salida física.",
+    ),
+    (
+        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: el servicio de impresión de Linux. Administra impresoras, controladores y trabajos en cola. Que CUPS acepte un trabajo significa que se envió, no que el papel se haya impreso.",
+    ),
+    (
+        "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
+        "Puntos por pulgada: la resolución usada para generar o imprimir una etiqueta. Usa la resolución de tu impresora para que texto y códigos salgan nítidos.",
+    ),
+    (
+        "Portable Document Format: a document format that preserves page size and layout, useful for sharing and printing labels.",
+        "Portable Document Format: un formato que conserva el tamaño y la maquetación de la página, útil para compartir e imprimir etiquetas.",
+    ),
+    (
+        "Portable Network Graphics: a lossless image format that preserves sharp text and barcode edges.",
+        "Portable Network Graphics: un formato de imagen sin pérdida que conserva nítidos el texto y los bordes de los códigos.",
+    ),
+    (
+        "Scalable Vector Graphics: an image format that keeps shapes and text sharp when resized.",
+        "Scalable Vector Graphics: un formato de imagen que mantiene nítidas las formas y el texto al cambiar de tamaño.",
+    ),
+    (
+        "Zebra Programming Language: printer commands for compatible label printers. Raw ZPL bypasses normal driver processing and requires a compatible printer and queue.",
+        "Zebra Programming Language: órdenes para impresoras de etiquetas compatibles. El ZPL sin procesar omite el controlador habitual y requiere impresora y cola compatibles.",
+    ),
+    (
+        "Quick Response code: a square barcode that can store a web address or text and be scanned with a phone or compatible scanner.",
+        "Código Quick Response: un código cuadrado que puede guardar una dirección web o texto y leerse con un móvil o un lector compatible.",
+    ),
+    (
+        "European Article Number: a retail product barcode standard. EAN-13 uses 13 digits, including a check digit.",
+        "European Article Number: un estándar de códigos de barras para el comercio. EAN-13 usa 13 dígitos, incluido el de control.",
+    ),
+    (
+        "Universal Product Code: a retail product barcode standard. UPC-A uses 12 digits, including a check digit.",
+        "Universal Product Code: un estándar de códigos de barras para el comercio. UPC-A usa 12 dígitos, incluido el de control.",
+    ),
+    (
+        "Stock keeping unit: your own identifier for a product or inventory item.",
+        "Stock keeping unit: tu propio identificador para un producto o artículo de inventario.",
+    ),
+    (
+        "A compressed photo format. Compression can blur barcode edges; prefer PDF or PNG when available.",
+        "Un formato de foto comprimido. La compresión puede difuminar los bordes de los códigos; usa PDF o PNG si es posible.",
+    ),
+    (
+        "Tagged Image File Format: an image format often used for scanned documents.",
+        "Tagged Image File Format: un formato de imagen usado a menudo para documentos escaneados.",
+    ),
+    (
+        "Bitmap: a raster image format that stores an image as pixels.",
+        "Mapa de bits: un formato de imagen que guarda la imagen como píxeles.",
+    ),
+    (
+        "An image format that supports compressed pictures. Lossy compression can soften fine barcode detail.",
+        "Un formato de imagen con compresión. La compresión con pérdida puede suavizar los detalles finos de los códigos.",
+    ),
+    ("Windows print queue", "Cola de impresión de Windows"),
+    ("Printers & quality", "Impresoras y calidad"),
+    ("Documents & images", "Documentos e imágenes"),
+    ("Barcodes & inventory", "Códigos e inventario"),
+    ("Add Rectangle", "Añadir rectángulo"),
+    ("Add Ellipse", "Añadir elipse"),
+    ("Add Line", "Añadir línea"),
+    ("Add Horizontal divider", "Añadir separador horizontal"),
+    ("Add Vertical divider", "Añadir separador vertical"),
+    ("Add text", "Añadir texto"),
+    ("Add address", "Añadir dirección"),
+    ("Add Code 128", "Añadir Code 128"),
+    ("Add QR code", "Añadir código QR"),
+    ("Add image / logo...", "Añadir imagen o logotipo..."),
+    (
+        "Choose a label template",
+        "Elegir una plantilla de etiqueta",
+    ),
+    ("numbers", "números"),
+    ("row", "fila"),
+    ("label", "etiqueta"),
+    (
+        "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper.",
+        "El contenido sobrepasa el área imprimible: {exceeds}. La impresión está bloqueada. Usa Ajustar, gira, reduce la escala o elige un papel más grande.",
+    ),
+    ("Printed with ThermalPrint", "Impreso con ThermalPrint"),
 ];
 const DE: &[(&str, &str)] = &[
     ("No matches", "Keine Treffer"),
@@ -2469,7 +4125,7 @@ const DE: &[(&str, &str)] = &[
         "Media matches the output dimensions. Import or design a label to print.",
         "Das Medium entspricht den Ausgabemaßen. Importieren oder gestalten Sie ein Etikett zum Drucken.",
     ),
-    ("Blank custom", "Leer (benutzerdefiniert)"),
+    ("Blank custom", "Leer"),
     ("Shipping 4 × 6", "Versand 4 × 6"),
     ("Return address", "Absender"),
     ("Product barcode", "Produkt-Barcode"),
@@ -3177,6 +4833,1562 @@ const DE: &[(&str, &str)] = &[
         "Sample design · editable text, barcode, and QR code",
         "Beispielentwurf · bearbeitbarer Text, Barcode und QR-Code",
     ),
+    // 0.20.0: status and error messages, printing terms, and sample labels
+    (
+        "Could not create the settings folder",
+        "Der Einstellungsordner konnte nicht erstellt werden",
+    ),
+    (
+        "Could not save the address book",
+        "Das Adressbuch konnte nicht gespeichert werden",
+    ),
+    (
+        "An address needs a name and some text",
+        "Eine Adresse braucht einen Namen und Text",
+    ),
+    (
+        "The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}",
+        "Der Name darf {MAX_NAME} Zeichen haben und die Adresse {MAX_ADDRESS}",
+    ),
+    (
+        "The address book is full ({MAX_ENTRIES}). Remove an entry first",
+        "Das Adressbuch ist voll ({MAX_ENTRIES}). Entfernen Sie zuerst einen Eintrag",
+    ),
+    (
+        "No settings folder is available",
+        "Kein Einstellungsordner verfügbar",
+    ),
+    (
+        "has several pages, so it was not printed automatically. Review it in the queue.",
+        "hat mehrere Seiten und wurde daher nicht automatisch gedruckt. Prüfen Sie es in der Warteschlange.",
+    ),
+    (
+        "needs a review, so it was not printed automatically. Check the crop in the queue.",
+        "muss geprüft werden und wurde daher nicht automatisch gedruckt. Prüfen Sie den Zuschnitt in der Warteschlange.",
+    ),
+    (
+        "No application settings folder",
+        "Kein Einstellungsordner der Anwendung",
+    ),
+    (
+        "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension.",
+        "Der Desktop bietet keinen Infobereich. Aktivieren Sie eine StatusNotifier-/AppIndicator-Erweiterung.",
+    ),
+    (
+        "ThermalPrint · automatic printing off",
+        "ThermalPrint · automatisches Drucken aus",
+    ),
+    (
+        "ThermalPrint · automatic printing paused",
+        "ThermalPrint · automatisches Drucken pausiert",
+    ),
+    (
+        "ThermalPrint · watching for labels",
+        "ThermalPrint · wartet auf Etiketten",
+    ),
+    (
+        "No desktop configuration folder",
+        "Kein Konfigurationsordner des Desktops",
+    ),
+    (
+        "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup.",
+        "Der Autostart ist in Windows deaktiviert. Aktivieren Sie ThermalPrint unter Einstellungen → Apps → Autostart.",
+    ),
+    (
+        "Cannot open startup settings: {code}",
+        "Autostart-Einstellungen können nicht geöffnet werden: {code}",
+    ),
+    (
+        "Cannot update startup settings: {result}",
+        "Autostart-Einstellungen können nicht geändert werden: {result}",
+    ),
+    (
+        "Startup is supported on Windows and Linux",
+        "Autostart wird unter Windows und Linux unterstützt",
+    ),
+    (
+        "The file is larger than {value} MB",
+        "Die Datei ist größer als {value} MB",
+    ),
+    (
+        "Could not read the header row",
+        "Die Kopfzeile konnte nicht gelesen werden",
+    ),
+    (
+        "The first row must name the columns",
+        "Die erste Zeile muss die Spalten benennen",
+    ),
+    (
+        "More than {MAX_COLUMNS} columns",
+        "Mehr als {MAX_COLUMNS} Spalten",
+    ),
+    (
+        "Column {value} has no name",
+        "Spalte {value} hat keinen Namen",
+    ),
+    (
+        "Two columns are named \"{header}\"",
+        "Zwei Spalten heißen „{header}“",
+    ),
+    (
+        "Could not read a data row",
+        "Eine Datenzeile konnte nicht gelesen werden",
+    ),
+    (
+        "More than {MAX_ROWS} rows. Split the file into smaller batches",
+        "Mehr als {MAX_ROWS} Zeilen. Teilen Sie die Datei in kleinere Stapel auf",
+    ),
+    (
+        "The file has a header but no data rows",
+        "Die Datei hat eine Kopfzeile, aber keine Datenzeilen",
+    ),
+    ("Row", "Zeile"),
+    (
+        "Invalid alignment-test geometry",
+        "Ungültige Geometrie des Ausrichtungstests",
+    ),
+    (
+        "The alignment test is too large at {dpi} DPI. Choose a lower resolution",
+        "Der Ausrichtungstest ist bei {dpi} DPI zu groß. Wählen Sie eine niedrigere Auflösung",
+    ),
+    (
+        "The printer's unprintable margins leave no room for an alignment pattern",
+        "Die nicht bedruckbaren Ränder des Druckers lassen keinen Platz für ein Ausrichtungsmuster",
+    ),
+    (
+        "The printer's unprintable margins leave no room for the alignment cross",
+        "Die nicht bedruckbaren Ränder des Druckers lassen keinen Platz für das Ausrichtungskreuz",
+    ),
+    ("Invalid line spacing", "Ungültiger Zeilenabstand"),
+    ("Invalid image contrast", "Ungültiger Bildkontrast"),
+    (
+        "Invalid barcode text size",
+        "Ungültige Textgröße des Barcodes",
+    ),
+    ("Invalid font name", "Ungültiger Schriftname"),
+    ("QR logo is too large", "Das QR-Logo ist zu groß"),
+    ("Invalid QR logo size", "Ungültige Größe des QR-Logos"),
+    ("Text", "Text"),
+    ("Barcode", "Barcode"),
+    ("Rectangle", "Rechteck"),
+    ("Ellipse", "Ellipse"),
+    ("Line", "Linie"),
+    ("Horizontal divider", "Horizontale Trennlinie"),
+    ("Vertical divider", "Vertikale Trennlinie"),
+    ("Image", "Bild"),
+    ("Untitled label", "Unbenanntes Etikett"),
+    (
+        "Unsupported .thermalprint version {version}",
+        "Nicht unterstützte .thermalprint-Version {version}",
+    ),
+    (
+        "Design exceeds document limits",
+        "Das Design überschreitet die Dokumentgrenzen",
+    ),
+    ("Invalid label dimensions", "Ungültige Etikettenmaße"),
+    ("Invalid grid size", "Ungültige Rastergröße"),
+    ("Invalid bottom margin", "Ungültiger unterer Rand"),
+    ("Invalid design object", "Ungültiges Designobjekt"),
+    ("Invalid text object", "Ungültiges Textobjekt"),
+    ("Barcode data is too long", "Die Barcode-Daten sind zu lang"),
+    ("Invalid line width", "Ungültige Linienstärke"),
+    (
+        "Embedded image exceeds the 9 MB limit",
+        "Das eingebettete Bild überschreitet das Limit von 9 MB",
+    ),
+    (
+        "Design file exceeds 16 MB",
+        "Die Designdatei ist größer als 16 MB",
+    ),
+    (
+        "CUSTOM SHIPPING LABEL · NOT POSTAGE",
+        "EIGENES VERSANDETIKETT · KEIN PORTO",
+    ),
+    (
+        "FROM\nYour name\nStreet address\nCity, region ZIP",
+        "VON\nIhr Name\nStraße und Hausnummer\nPLZ und Ort",
+    ),
+    (
+        "SHIP TO\nRecipient name\nStreet address\nCity, region ZIP",
+        "AN\nName des Empfängers\nStraße und Hausnummer\nPLZ und Ort",
+    ),
+    (
+        "Add your own reference or QR code. This label is not carrier postage.",
+        "Eigene Referenz oder QR-Code ergänzen. Dieses Etikett ist kein Porto.",
+    ),
+    (
+        "Your name\nStreet address\nCity, region ZIP",
+        "Ihr Name\nStraße und Hausnummer\nPLZ und Ort",
+    ),
+    ("PRODUCT NAME", "PRODUKTNAME"),
+    ("INVENTORY ITEM", "LAGERARTIKEL"),
+    ("ASSET NAME", "GERÄTENAME"),
+    ("AISLE A · BIN 01", "GANG A · FACH 01"),
+    ("$9.99", "9,99 €"),
+    ("YOUR NAME", "IHR NAME"),
+    ("CABLE A-01", "KABEL A-01"),
+    ("PRODUCT", "PRODUKT"),
+    ("FRAGILE\nHANDLE WITH CARE", "ZERBRECHLICH\nVORSICHT"),
+    ("Barcode data is empty", "Die Barcode-Daten sind leer"),
+    (
+        "Code 128 currently accepts printable ASCII",
+        "Code 128 unterstützt derzeit druckbare ASCII-Zeichen",
+    ),
+    (
+        "UPC-A requires 11 or 12 digits",
+        "UPC-A benötigt 11 oder 12 Ziffern",
+    ),
+    (
+        "EAN-8 requires 7 digits, or 8 including the check digit",
+        "EAN-8 benötigt 7 Ziffern oder 8 mit Prüfziffer",
+    ),
+    (
+        "ITF requires an even number of digits",
+        "ITF benötigt eine gerade Anzahl von Ziffern",
+    ),
+    (
+        "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between",
+        "Codabar muss mit A, B, C oder D beginnen und enden und dazwischen Ziffern oder - $ : / . + verwenden",
+    ),
+    (
+        "Data Matrix is a 2D symbol",
+        "Data Matrix ist ein 2D-Symbol",
+    ),
+    (
+        "Data Matrix data cannot be encoded: {e}",
+        "Data-Matrix-Daten können nicht codiert werden: {e}",
+    ),
+    (
+        "Data Matrix is too small; enlarge the object or use shorter data",
+        "Data Matrix ist zu klein; vergrößern Sie das Objekt oder verwenden Sie weniger Daten",
+    ),
+    (
+        "Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.",
+        "Der Barcode ist bei {dpi} DPI zu schmal. Verbreitern Sie ihn oder verwenden Sie einen kürzeren Wert.",
+    ),
+    (
+        "The image is larger than 9 MB",
+        "Das Bild ist größer als 9 MB",
+    ),
+    (
+        "The image could not be read",
+        "Das Bild konnte nicht gelesen werden",
+    ),
+    (
+        "The logo is too detailed; use a simpler image",
+        "Das Logo ist zu detailreich; verwenden Sie ein einfacheres Bild",
+    ),
+    (
+        "QR data cannot be encoded",
+        "QR-Daten können nicht codiert werden",
+    ),
+    (
+        "QR code is too small; enlarge the object",
+        "Der QR-Code ist zu klein; vergrößern Sie das Objekt",
+    ),
+    (
+        "QR code is too small for a logo; enlarge the object or remove the logo",
+        "Der QR-Code ist zu klein für ein Logo; vergrößern Sie das Objekt oder entfernen Sie das Logo",
+    ),
+    (
+        "The QR logo could not be read",
+        "Das QR-Logo konnte nicht gelesen werden",
+    ),
+    ("Image exceeds 9 MB", "Das Bild überschreitet 9 MB"),
+    (
+        "Object exceeds render limit",
+        "Das Objekt überschreitet die Rendergrenze",
+    ),
+    (
+        "Rotated object exceeds render limit",
+        "Das gedrehte Objekt überschreitet die Rendergrenze",
+    ),
+    (
+        "This design has no barcodes or QR codes.",
+        "Dieses Design enthält keine Barcodes oder QR-Codes.",
+    ),
+    (
+        "A code or other object extends beyond the label. Move it inside the paper.",
+        "Ein Code oder anderes Objekt ragt über das Etikett hinaus. Verschieben Sie es auf das Papier.",
+    ),
+    (
+        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner.",
+        "{count} Code(s) haben Inhalt, Größe und Ruhezone bei {dpi} DPI bestanden. Prüfen Sie einen Ausdruck mit Ihrem Scanner.",
+    ),
+    (
+        "{value} #{id} overlaps another object. Move the objects apart to preserve the code and its clear space.",
+        "{value} #{id} überlappt ein anderes Objekt. Schieben Sie die Objekte auseinander, um Code und Ruhezone zu erhalten.",
+    ),
+    (
+        "Choose 203, 300, or 600 DPI",
+        "Wählen Sie 203, 300 oder 600 DPI",
+    ),
+    (
+        "The label is too large at {dpi} DPI. Choose a lower resolution",
+        "Das Etikett ist bei {dpi} DPI zu groß. Wählen Sie eine niedrigere Auflösung",
+    ),
+    (
+        "{value} #{id} extends past paper edge",
+        "{value} #{id} ragt über den Papierrand hinaus",
+    ),
+    (
+        "Create a label or choose a template",
+        "Etikett erstellen oder Vorlage wählen",
+    ),
+    (
+        "Label matched to the stock profile: {width} × {length} mm",
+        "Etikett an das Materialprofil angepasst: {width} × {length} mm",
+    ),
+    (
+        "Locked objects cannot be deleted. Unlock them first.",
+        "Gesperrte Objekte können nicht gelöscht werden. Entsperren Sie sie zuerst.",
+    ),
+    ("Saved {value}", "{value} gespeichert"),
+    ("Save failed: {error}", "Speichern fehlgeschlagen: {error}"),
+    ("ThermalPrint design", "ThermalPrint-Design"),
+    ("Template replaced", "Vorlage ersetzt"),
+    ("Saved as a template", "Als Vorlage gespeichert"),
+    (
+        "Could not save the template: {error}",
+        "Die Vorlage konnte nicht gespeichert werden: {error}",
+    ),
+    (
+        "Could not open the template: {error}",
+        "Die Vorlage konnte nicht geöffnet werden: {error}",
+    ),
+    (
+        "Design restored · save to keep it",
+        "Design wiederhergestellt · zum Behalten speichern",
+    ),
+    (
+        "Template opened · save to keep your label",
+        "Vorlage geöffnet · speichern, um Ihr Etikett zu behalten",
+    ),
+    (
+        "Past label opened as a copy · save to keep it",
+        "Früheres Etikett als Kopie geöffnet · zum Behalten speichern",
+    ),
+    ("Design opened", "Design geöffnet"),
+    (
+        "Cannot open design: {error}",
+        "Design kann nicht geöffnet werden: {error}",
+    ),
+    (
+        "Operation failed unexpectedly",
+        "Der Vorgang ist unerwartet fehlgeschlagen",
+    ),
+    ("Exporting design…", "Design wird exportiert…"),
+    ("Exported {value}", "{value} exportiert"),
+    (
+        "Choose a printer in Print Center",
+        "Wählen Sie im Druckcenter einen Drucker",
+    ),
+    (
+        "Submitting design to CUPS…",
+        "Design wird an CUPS gesendet…",
+    ),
+    (
+        "Submitting design to Windows…",
+        "Design wird an Windows gesendet…",
+    ),
+    ("Spreadsheet export", "Tabellenexport"),
+    ("Template removed", "Vorlage entfernt"),
+    ("Preparing sheet…", "Bogen wird vorbereitet…"),
+    (
+        "Saved {count} sheet(s) as PDF",
+        "{count} Bogen als PDF gespeichert",
+    ),
+    (
+        "Stopped at sheet {value} of {count}: {e}",
+        "Bei Bogen {value} von {count} angehalten: {e}",
+    ),
+    (
+        "Submitted {count} sheet(s). Use Job status to check the queue.",
+        "{count} Bogen gesendet. Prüfen Sie die Warteschlange mit Auftragsstatus.",
+    ),
+    ("Printing number range…", "Nummernbereich wird gedruckt…"),
+    (
+        "{file} · {count} rows · {count2} columns",
+        "{file} · {count} Zeilen · {count2} Spalten",
+    ),
+    (
+        "This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}.",
+        "Dieses Design hat noch keine ${column}-Platzhalter. Geben Sie sie in ein Text-, Barcode- oder QR-Objekt ein, zum Beispiel ${Name}.",
+    ),
+    (
+        "The design uses ${{name}} but the file has no column with that name.",
+        "Das Design verwendet ${{name}}, aber die Datei hat keine Spalte mit diesem Namen.",
+    ),
+    (
+        "Columns not used: {value}",
+        "Nicht verwendete Spalten: {value}",
+    ),
+    ("of {count}", "von {count}"),
+    (
+        "Print {count} labels{suffix}",
+        "{count} Etiketten drucken{suffix}",
+    ),
+    (" × {copies} copies", " × {copies} Kopien"),
+    ("Printing batch…", "Stapel wird gedruckt…"),
+    ("batch of", "Stapel mit"),
+    (
+        "Nothing was printed. {value}",
+        "Nichts wurde gedruckt. {value}",
+    ),
+    (
+        "Stopped at {noun} {index} of {total}: {error}",
+        "Angehalten bei {noun} {index} von {total}: {error}",
+    ),
+    (
+        "Submitted {total} labels. Use Job status to check the queue.",
+        "{total} Etiketten gesendet. Prüfen Sie die Warteschlange mit Auftragsstatus.",
+    ),
+    ("Design preview: {e}", "Designvorschau: {e}"),
+    ("PDF document", "PDF-Dokument"),
+    ("PNG image", "PNG-Bild"),
+    ("SVG vector", "SVG-Vektorgrafik"),
+    ("ZPL label", "ZPL-Etikett"),
+    ("TSPL label", "TSPL-Etikett"),
+    (
+        "Requires a ZPL-compatible printer that accepts RAW jobs.",
+        "Erfordert einen ZPL-kompatiblen Drucker, der RAW-Aufträge annimmt.",
+    ),
+    (
+        "This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change.",
+        "Dieses Etikett ist das quer gedrehte Druckermaterial. Gestalten Sie es weiter so und drehen Sie es beim Drucken um 90°. Strg+Z macht die Änderung rückgängig.",
+    ),
+    (
+        "Rotated printing: the label is rotated 90° when it prints",
+        "Gedreht drucken: Das Etikett wird beim Drucken um 90° gedreht",
+    ),
+    (
+        "Label matched to printer media: {width} × {height} mm",
+        "Etikett an das Druckermedium angepasst: {width} × {height} mm",
+    ),
+    ("Address removed", "Adresse entfernt"),
+    (
+        "Saved {name} to the address book",
+        "{name} im Adressbuch gespeichert",
+    ),
+    (
+        "Could not save the address: {error}",
+        "Die Adresse konnte nicht gespeichert werden: {error}",
+    ),
+    (
+        "Could not read the logo: {error}",
+        "Das Logo konnte nicht gelesen werden: {error}",
+    ),
+    ("Logo removed", "Logo entfernt"),
+    (
+        "Logo added to the QR code · the code now uses High error correction",
+        "Logo zum QR-Code hinzugefügt · jetzt mit hoher Fehlerkorrektur",
+    ),
+    (
+        "Could not use that logo: {error}",
+        "Dieses Logo konnte nicht verwendet werden: {error}",
+    ),
+    (
+        "Saved to your logos · find it under Symbols and logos",
+        "In Ihren Logos gespeichert · unter Symbole und Logos",
+    ),
+    (
+        "Could not save the logo: {error}",
+        "Das Logo konnte nicht gespeichert werden: {error}",
+    ),
+    ("Your text", "Ihr Text"),
+    (
+        "Name\nStreet address\nCity, region ZIP",
+        "Name\nStraße und Hausnummer\nPLZ und Ort",
+    ),
+    (
+        "Image could not be read or exceeds 9 MB",
+        "Das Bild konnte nicht gelesen werden oder ist größer als 9 MB",
+    ),
+    ("Select an object", "Objekt auswählen"),
+    ("{count} objects selected", "{count} Objekte ausgewählt"),
+    ("Auto", "Auto"),
+    ("Font {name} added", "Schrift {name} hinzugefügt"),
+    ("Original", "Original"),
+    ("Black and white", "Schwarzweiß"),
+    ("Dithered", "Gerastert"),
+    (
+        "Draw the picture as it is and let the printer convert it",
+        "Zeichnet das Bild unverändert und überlässt die Umwandlung dem Drucker",
+    ),
+    (
+        "Every pixel becomes black or white. Good for logos and line art",
+        "Jedes Pixel wird schwarz oder weiß. Gut für Logos und Strichzeichnungen",
+    ),
+    (
+        "Shading made of black dots. Good for photos",
+        "Schattierung aus schwarzen Punkten. Gut für Fotos",
+    ),
+    (
+        "Check digit {digit} is added when printed",
+        "Prüfziffer {digit} wird beim Drucken ergänzt",
+    ),
+    ("The check digit is correct", "Die Prüfziffer ist richtig"),
+    (
+        "Wrong check digit: it should be {digit}",
+        "Falsche Prüfziffer: Sie sollte {digit} sein",
+    ),
+    (
+        "A compact barcode for letters, digits, and product references.",
+        "Ein kompakter Barcode für Buchstaben, Ziffern und Produktreferenzen.",
+    ),
+    (
+        "A barcode for uppercase letters, digits, and a limited set of symbols.",
+        "Ein Barcode für Großbuchstaben, Ziffern und wenige Sonderzeichen.",
+    ),
+    (
+        "A denser alternative to Code 39 for letters, digits, and symbols.",
+        "Eine dichtere Alternative zu Code 39 für Buchstaben, Ziffern und Symbole.",
+    ),
+    (
+        "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit.",
+        "Ein kurzer Handelsbarcode für kleine Packungen. Geben Sie 7 Ziffern ein oder 8 mit Prüfziffer.",
+    ),
+    (
+        "Digits only, in pairs. Common on shipping cartons.",
+        "Nur Ziffern, paarweise. Üblich auf Versandkartons.",
+    ),
+    (
+        "Digits and a few symbols, framed by A–D. Used in libraries and blood banks.",
+        "Ziffern und einige Symbole, eingerahmt von A–D. Genutzt in Bibliotheken und Blutbanken.",
+    ),
+    (
+        "A small square 2D symbol for tiny parts and labels. Keep the object roughly square.",
+        "Ein kleines quadratisches 2D-Symbol für winzige Teile und Etiketten. Halten Sie das Objekt ungefähr quadratisch.",
+    ),
+    (
+        "No clear content found. Full page preserved; choose a crop manually.",
+        "Kein eindeutiger Inhalt gefunden. Die ganze Seite bleibt erhalten; schneiden Sie manuell zu.",
+    ),
+    (
+        "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
+        "Leerraum mit Sicherheitsabstand abgeschnitten. Prüfen Sie vor dem Drucken alle Kanten und die Ruhezonen der Barcodes.",
+    ),
+    (
+        "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
+        "Wahrscheinliches Versandetikett ausgewählt; separate Anleitungen sind in Vorschau und Druck ausgeschlossen. Prüfen Sie vor der Bestätigung alle Kanten und Ruhezonen.",
+    ),
+    (
+        "Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.",
+        "Getrennte Inhaltsbereiche gefunden. Die ganze Seite bleibt erhalten. Wählen Sie einen Bereich und bestätigen Sie, dass alle Versanddaten und Ruhezonen erhalten bleiben.",
+    ),
+    (
+        "Document exceeds the 256 MB import limit",
+        "Das Dokument überschreitet das Importlimit von 256 MB",
+    ),
+    (
+        "Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported",
+        "PDF kann nicht dargestellt werden. Verschlüsselte oder beschädigte PDFs müssen eventuell neu exportiert werden",
+    ),
+    (
+        "Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported.",
+        "PDF kann nicht dargestellt werden. Installieren Sie libpdfium.so oder die Poppler-Werkzeuge (pdfinfo und pdftoppm). Verschlüsselte oder beschädigte PDFs müssen eventuell neu exportiert werden.",
+    ),
+    (
+        "Unsupported or damaged image",
+        "Nicht unterstütztes oder beschädigtes Bild",
+    ),
+    (
+        "Image exceeds the 45 megapixel limit",
+        "Das Bild überschreitet das Limit von 45 Megapixeln",
+    ),
+    (
+        "Missing application directory",
+        "Anwendungsverzeichnis fehlt",
+    ),
+    (
+        "Could not load PDFium",
+        "PDFium konnte nicht geladen werden",
+    ),
+    (
+        "Page is outside the document",
+        "Die Seite liegt außerhalb des Dokuments",
+    ),
+    (
+        "PDF page exceeds the 45 megapixel render limit",
+        "Die PDF-Seite überschreitet das Renderlimit von 45 Megapixeln",
+    ),
+    ("PDF has no page count", "Das PDF hat keine Seitenanzahl"),
+    ("Missing PDF page dimensions", "PDF-Seitenmaße fehlen"),
+    (
+        "PDF page exceeds the render limit",
+        "Die PDF-Seite überschreitet das Renderlimit",
+    ),
+    (
+        "PDF render failed: {value}",
+        "PDF-Darstellung fehlgeschlagen: {value}",
+    ),
+    ("Label exceeds 50 MB", "Das Etikett ist größer als 50 MB"),
+    (
+        "Cannot read automatic print reservations",
+        "Reservierungen für den automatischen Druck können nicht gelesen werden",
+    ),
+    ("No reservation folder", "Kein Reservierungsordner"),
+    (
+        "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted.",
+        "Dieses Etikett wurde bereits gesendet oder muss nach einem unterbrochenen Druck geprüft werden. Prüfen Sie es und drucken Sie manuell, wenn Sie eine weitere Kopie möchten.",
+    ),
+    (
+        "Automatic print history is full. Review and clear duplicate protection in Print Center.",
+        "Der Verlauf des automatischen Drucks ist voll. Prüfen und löschen Sie den Duplikatschutz im Druckcenter.",
+    ),
+    (
+        "Automatic print history is full",
+        "Der Verlauf des automatischen Drucks ist voll",
+    ),
+    (
+        "Resolve clipping before exporting",
+        "Beheben Sie das Abschneiden vor dem Export",
+    ),
+    (
+        "Choose a .pdf, .png, or .svg filename",
+        "Wählen Sie einen Dateinamen mit .pdf, .png oder .svg",
+    ),
+    (
+        "Choose a .ttf or .otf font file",
+        "Wählen Sie eine .ttf- oder .otf-Schriftdatei",
+    ),
+    (
+        "The font file could not be read",
+        "Die Schriftdatei konnte nicht gelesen werden",
+    ),
+    (
+        "The font file is larger than 20 MB",
+        "Die Schriftdatei ist größer als 20 MB",
+    ),
+    (
+        "This is not a usable font: {e}",
+        "Diese Schrift ist nicht verwendbar: {e}",
+    ),
+    (
+        "The font file name is not usable",
+        "Der Name der Schriftdatei ist nicht verwendbar",
+    ),
+    (
+        "Could not create the fonts folder",
+        "Der Schriftenordner konnte nicht erstellt werden",
+    ),
+    (
+        "You already have {MAX_FONTS} fonts. Remove one first",
+        "Sie haben bereits {MAX_FONTS} Schriften. Entfernen Sie zuerst eine",
+    ),
+    (
+        "Could not store the font",
+        "Die Schrift konnte nicht gespeichert werden",
+    ),
+    (
+        "({ai}) is not a supported GS1 identifier",
+        "({ai}) ist keine unterstützte GS1-Kennung",
+    ),
+    (
+        "({ai}) must be digits only",
+        "({ai}) darf nur Ziffern enthalten",
+    ),
+    (
+        "({ai}) needs {len} digits{value}",
+        "({ai}) benötigt {len} Ziffern{value}",
+    ),
+    (
+        ", or {value} without the check digit",
+        ", oder {value} ohne Prüfziffer",
+    ),
+    (
+        "({ai}) has a wrong check digit",
+        "({ai}) hat eine falsche Prüfziffer",
+    ),
+    (
+        "({ai}) must be a date as YYMMDD",
+        "({ai}) muss ein Datum im Format JJMMTT sein",
+    ),
+    (
+        "({ai}) needs 1 to {max} digits",
+        "({ai}) benötigt 1 bis {max} Ziffern",
+    ),
+    (
+        "({ai}) needs 1 to {max} characters",
+        "({ai}) benötigt 1 bis {max} Zeichen",
+    ),
+    (
+        "({ai}) accepts letters, digits, and symbols but no spaces or brackets",
+        "({ai}) akzeptiert Buchstaben, Ziffern und Symbole, aber keine Leerzeichen oder Klammern",
+    ),
+    (
+        "Enter GS1 data such as (01)09506000134352(10)LOT7",
+        "Geben Sie GS1-Daten wie (01)09506000134352(10)LOT7 ein",
+    ),
+    (
+        "GS1 data must look like (01)09506000134352(10)LOT7",
+        "GS1-Daten müssen so aussehen: (01)09506000134352(10)LOT7",
+    ),
+    (
+        "A bracket is not closed",
+        "Eine Klammer ist nicht geschlossen",
+    ),
+    ("({ai}) appears twice", "({ai}) kommt zweimal vor"),
+    (
+        "In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last",
+        "Setzen Sie in einem GS1 Data Matrix das Feld variabler Länge (z. B. Charge oder Seriennummer) ans Ende",
+    ),
+    (
+        "The extension digit is 0 to 9",
+        "Die Erweiterungsziffer ist 0 bis 9",
+    ),
+    (
+        "The company prefix is 6 to 12 digits",
+        "Das Unternehmenspräfix hat 6 bis 12 Ziffern",
+    ),
+    (
+        "The serial reference is digits only",
+        "Die Serienreferenz besteht nur aus Ziffern",
+    ),
+    (
+        "The serial reference can have at most {room} digits with this prefix",
+        "Die Serienreferenz darf mit diesem Präfix höchstens {room} Ziffern haben",
+    ),
+    ("About {term}", "Über {term}"),
+    ("A little printing clarity", "Klarheit rund ums Drucken"),
+    (
+        "Plain-language explanations, all in one place.",
+        "Verständliche Erklärungen, alle an einem Ort.",
+    ),
+    (
+        "Search terms or explanations…",
+        "Begriffe oder Erklärungen suchen…",
+    ),
+    ("Show all printing terms", "Alle Druckbegriffe anzeigen"),
+    ("No matching terms", "Keine passenden Begriffe"),
+    (
+        "Try a word such as printer, image, or barcode, or clear the search.",
+        "Versuchen Sie ein Wort wie Drucker, Bild oder Barcode oder leeren Sie die Suche.",
+    ),
+    ("Open in your browser: {url}", "Im Browser öffnen: {url}"),
+    ("Imported label", "Importiertes Etikett"),
+    (
+        "History path has no folder",
+        "Der Verlaufspfad hat keinen Ordner",
+    ),
+    ("No history folder", "Kein Verlaufsordner"),
+    (
+        "Printer media dimensions are invalid",
+        "Die Maße des Druckermediums sind ungültig",
+    ),
+    (
+        "The output is too large at {dpi} DPI. Choose a lower resolution",
+        "Die Ausgabe ist bei {dpi} DPI zu groß. Wählen Sie eine niedrigere Auflösung",
+    ),
+    (
+        "Invalid paper or scaling settings",
+        "Ungültige Papier- oder Skalierungseinstellungen",
+    ),
+    (
+        "Margins leave no printable area",
+        "Die Ränder lassen keinen Druckbereich übrig",
+    ),
+    (
+        "{width_mm} mm too wide and {height_mm} mm too tall",
+        "{width_mm} mm zu breit und {height_mm} mm zu hoch",
+    ),
+    ("{width_mm} mm too wide", "{width_mm} mm zu breit"),
+    ("{height_mm} mm too tall", "{height_mm} mm zu hoch"),
+    (
+        "Content is reduced to {value}% of its source size. Small text and barcode modules may become unreadable.",
+        "Der Inhalt wird auf {value}% der Originalgröße verkleinert. Kleiner Text und Barcodemodule können unlesbar werden.",
+    ),
+    (
+        "Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.",
+        "Die Quellpixel werden vergrößert. Eine höhere Auflösung stellt fehlende Barcodedetails nicht wieder her.",
+    ),
+    (
+        "Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.",
+        "Die physische Bildgröße wird mit 300 DPI geschätzt. Prüfen Sie die Maße bei Verwendung von Originalgröße.",
+    ),
+    (
+        "Black-and-white thresholding is enabled. Inspect fine bars before printing.",
+        "Schwarzweiß-Schwellenwert ist aktiv. Prüfen Sie vor dem Drucken die feinen Balken.",
+    ),
+    ("Open Windows printer", "Windows-Drucker öffnen"),
+    ("Query Windows printer", "Windows-Drucker abfragen"),
+    (
+        "Read Windows printer information",
+        "Windows-Druckerinformationen lesen",
+    ),
+    ("Enumerate Windows printers", "Windows-Drucker auflisten"),
+    (
+        "Printer driver did not return print settings",
+        "Der Treiber hat keine Druckeinstellungen geliefert",
+    ),
+    (
+        "Could not load printer settings",
+        "Druckereinstellungen konnten nicht geladen werden",
+    ),
+    (
+        "Select a size advertised by the Windows printer",
+        "Wählen Sie ein vom Windows-Drucker angebotenes Format",
+    ),
+    (
+        "Selected printer resolution is no longer supported",
+        "Die gewählte Auflösung wird nicht mehr unterstützt",
+    ),
+    ("Invalid printer resolution", "Ungültige Druckerauflösung"),
+    (
+        "Printer driver rejected the print settings",
+        "Der Treiber hat die Druckeinstellungen abgelehnt",
+    ),
+    (
+        "Create Windows printer device context",
+        "Windows-Druckergerätekontext erstellen",
+    ),
+    (
+        "Printer driver did not report a usable resolution",
+        "Der Treiber hat keine nutzbare Auflösung gemeldet",
+    ),
+    (
+        "Selected media is {width_mm} × {height_mm} mm, but the Windows driver configured {actual_w} × {actual_h} mm. Check the selected label size and driver paper setting.",
+        "Das gewählte Medium misst {width_mm} × {height_mm} mm, der Windows-Treiber hat jedoch {actual_w} × {actual_h} mm eingestellt. Prüfen Sie Etikettenformat und Papiereinstellung im Treiber.",
+    ),
+    (
+        "Windows printer driver returned invalid printable-area metrics",
+        "Der Windows-Treiber lieferte ungültige Werte zum Druckbereich",
+    ),
+    (
+        "Printer driver changed the requested resolution",
+        "Der Treiber hat die angeforderte Auflösung geändert",
+    ),
+    (
+        "Printer selection has changed. Refresh printers and try again.",
+        "Die Druckerauswahl hat sich geändert. Aktualisieren Sie die Drucker und versuchen Sie es erneut.",
+    ),
+    (
+        "Copies must be between 1 and 999",
+        "Die Kopienzahl muss zwischen 1 und 999 liegen",
+    ),
+    (
+        "Printing blocked: content would be clipped",
+        "Druck blockiert: Inhalt würde abgeschnitten",
+    ),
+    (
+        "Printing blocked: content extends {value} mm beyond printable width and {value2} mm beyond printable height (left {value3}, right {value4}, top {value5}, bottom {value6}). Reduce scale, move content inward, or choose media with a larger printable area.",
+        "Druck blockiert: Der Inhalt überschreitet die druckbare Breite um {value} mm und die druckbare Höhe um {value2} mm (links {value3}, rechts {value4}, oben {value5}, unten {value6}). Verkleinern Sie die Skalierung, verschieben Sie den Inhalt nach innen oder wählen Sie ein Medium mit größerem Druckbereich.",
+    ),
+    ("Start Windows print job", "Windows-Druckauftrag starten"),
+    ("Start label page", "Etikettenseite beginnen"),
+    (
+        "Send label raster to printer driver",
+        "Etikettenraster an den Druckertreiber senden",
+    ),
+    ("Finish label page", "Etikettenseite abschließen"),
+    ("Submit Windows print job", "Windows-Druckauftrag senden"),
+    (
+        "Job {id} submitted to the Windows print queue",
+        "Auftrag {id} an die Windows-Druckwarteschlange gesendet",
+    ),
+    ("Offline", "Offline"),
+    ("Paused", "Angehalten"),
+    ("Out of paper", "Kein Papier"),
+    ("Paper jam", "Papierstau"),
+    ("Printer error", "Druckerfehler"),
+    ("Available", "Verfügbar"),
+    (
+        "{printer}: {state}\nPending jobs: {cJobs}",
+        "{printer}: {state}\nAusstehende Aufträge: {cJobs}",
+    ),
+    (
+        "Start raw {name} print job",
+        "Roh-{name}-Druckauftrag starten",
+    ),
+    ("Start raw {name} label", "Roh-{name}-Etikett beginnen"),
+    ("Write raw {name} label", "Roh-{name}-Etikett schreiben"),
+    (
+        "Printer accepted only {written} of {len} {name} bytes",
+        "Der Drucker hat nur {written} von {len} {name}-Bytes angenommen",
+    ),
+    ("Finish raw {name} label", "Roh-{name}-Etikett abschließen"),
+    ("Submit raw {name} job", "Roh-{name}-Auftrag senden"),
+    (
+        "{copies} {name} copies submitted in job {id}",
+        "{copies} {name}-Kopien in Auftrag {id} gesendet",
+    ),
+    (
+        "Output is {width} × {height} mm; printer media is {w} × {h} mm. Choose matching media or change the output dimensions.",
+        "Die Ausgabe misst {width} × {height} mm, das Druckermedium {w} × {h} mm. Wählen Sie ein passendes Medium oder ändern Sie die Ausgabemaße.",
+    ),
+    ("Select media", "Medium wählen"),
+    (
+        "Custom — match output dimensions",
+        "Benutzerdefiniert — wie Ausgabemaße",
+    ),
+    (
+        "{code} — driver-defined size",
+        "{code} — vom Treiber festgelegte Größe",
+    ),
+    (
+        "The selected printer does not support custom media",
+        "Der gewählte Drucker unterstützt keine eigenen Formate",
+    ),
+    (
+        "Custom media dimensions are invalid",
+        "Die Maße des eigenen Formats sind ungültig",
+    ),
+    (
+        "The printer did not report dimensions for the selected media",
+        "Der Drucker hat keine Maße für das gewählte Medium gemeldet",
+    ),
+    (
+        "{program} failed. Check that CUPS is running and its client utilities are installed.",
+        "{program} ist fehlgeschlagen. Prüfen Sie, ob CUPS läuft und die Client-Werkzeuge installiert sind.",
+    ),
+    (
+        "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)",
+        "Drucken ist nicht verbunden. Führen Sie in einem Terminal aus: sudo snap connect thermalprint:cups cups:cups (bei Bedarf zuerst den cups-Snap installieren)",
+    ),
+    (
+        "This printer queue is paused or offline in CUPS",
+        "Diese Druckerwarteschlange ist in CUPS angehalten oder offline",
+    ),
+    (
+        "This printer did not answer. It may be off or disconnected",
+        "Dieser Drucker hat nicht geantwortet. Er ist möglicherweise aus oder getrennt",
+    ),
+    (
+        "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first.",
+        "Wählen Sie ein vom Drucker angebotenes Format. Bietet der Treiber keines an, richten Sie zuerst eine Etikettenwarteschlange in CUPS ein.",
+    ),
+    (
+        "CUPS did not accept the job",
+        "CUPS hat den Auftrag nicht angenommen",
+    ),
+    (
+        "CUPS rejected the job: {value}",
+        "CUPS hat den Auftrag abgelehnt: {value}",
+    ),
+    ("Job submitted to CUPS", "Auftrag an CUPS gesendet"),
+    (
+        "No pending jobs. This does not confirm physical delivery.",
+        "Keine ausstehenden Aufträge. Das bestätigt nicht den tatsächlichen Ausdruck.",
+    ),
+    (
+        "Printer selection changed",
+        "Die Druckerauswahl hat sich geändert",
+    ),
+    (
+        "CUPS rejected raw {name}: {value}",
+        "CUPS hat Roh-{name} abgelehnt: {value}",
+    ),
+    (
+        "{copies} {name} copies submitted. Last job: {last}",
+        "{copies} {name}-Kopien gesendet. Letzter Auftrag: {last}",
+    ),
+    (
+        "Could not start {program}",
+        "{program} konnte nicht gestartet werden",
+    ),
+    (
+        "{program} did not answer within {value} seconds",
+        "{program} hat innerhalb von {value} Sekunden nicht geantwortet",
+    ),
+    (
+        "Enter a phone number with digits only, such as +1 555 0100",
+        "Geben Sie eine Telefonnummer nur mit Ziffern ein, z. B. +1 555 0100",
+    ),
+    (
+        "Enter a web address without spaces",
+        "Geben Sie eine Webadresse ohne Leerzeichen ein",
+    ),
+    (
+        "Only http and https addresses are supported",
+        "Nur http- und https-Adressen werden unterstützt",
+    ),
+    ("Enter the network name", "Geben Sie den Netzwerknamen ein"),
+    (
+        "Enter the password, or choose an open network",
+        "Geben Sie das Passwort ein oder wählen Sie ein offenes Netzwerk",
+    ),
+    (
+        "Enter a name for the contact card",
+        "Geben Sie einen Namen für die Kontaktkarte ein",
+    ),
+    (
+        "The email address does not look right",
+        "Die E-Mail-Adresse sieht nicht richtig aus",
+    ),
+    (
+        "Enter a valid email address",
+        "Geben Sie eine gültige E-Mail-Adresse ein",
+    ),
+    (
+        "Could not create the recovery folder",
+        "Der Wiederherstellungsordner konnte nicht erstellt werden",
+    ),
+    (
+        "Could not store the recovery copy",
+        "Die Wiederherstellungskopie konnte nicht gespeichert werden",
+    ),
+    (
+        "The sheet settings are not valid numbers",
+        "Die Bogeneinstellungen sind keine gültigen Zahlen",
+    ),
+    (
+        "The paper size is not valid",
+        "Das Papierformat ist ungültig",
+    ),
+    (
+        "Use 1 to 50 columns and rows",
+        "Verwenden Sie 1 bis 50 Spalten und Zeilen",
+    ),
+    (
+        "{columns}×{rows} labels of {label_w} × {label_h} mm do not fit on a {pw} × {ph} mm page with these margins",
+        "{columns}×{rows} Etiketten mit {label_w} × {label_h} mm passen mit diesen Rändern nicht auf eine Seite mit {pw} × {ph} mm",
+    ),
+    (
+        "There are no labels to place",
+        "Es gibt keine Etiketten zum Platzieren",
+    ),
+    (
+        "Every label on a sheet must have the same size",
+        "Alle Etiketten eines Bogens müssen gleich groß sein",
+    ),
+    (
+        "The sheet is too large at {dpi} DPI. Choose a lower resolution",
+        "Der Bogen ist bei {dpi} DPI zu groß. Wählen Sie eine niedrigere Auflösung",
+    ),
+    (
+        "Could not create the logos folder",
+        "Der Logo-Ordner konnte nicht erstellt werden",
+    ),
+    (
+        "You already have {MAX_LOGOS} saved logos. Remove one first",
+        "Sie haben bereits {MAX_LOGOS} gespeicherte Logos. Entfernen Sie zuerst eines",
+    ),
+    (
+        "That file is not one of your logos",
+        "Diese Datei ist keines Ihrer Logos",
+    ),
+    (
+        "Could not remove the logo",
+        "Das Logo konnte nicht entfernt werden",
+    ),
+    (
+        "Resolve clipping before TSPL output",
+        "Beheben Sie das Abschneiden vor der TSPL-Ausgabe",
+    ),
+    (
+        "Design and prepare thermal labels for Windows 11.",
+        "Thermoetiketten für Windows 11 gestalten und vorbereiten.",
+    ),
+    (
+        "Copy ThermalPrint version information",
+        "ThermalPrint-Versionsinformationen kopieren",
+    ),
+    (
+        "{title}. {subtitle}. Opens in your browser",
+        "{title}. {subtitle}. Wird im Browser geöffnet",
+    ),
+    (
+        "Label with an object near the edge",
+        "Etikett mit Objekt nahe am Rand",
+    ),
+    ("TOO CLOSE TO THE EDGE", "ZU NAH AM RAND"),
+    ("Label with a safe margin", "Etikett mit Sicherheitsrand"),
+    ("NEAR THE EDGE", "NAH AM RAND"),
+    ("Photo label", "Fotoetikett"),
+    ("Scan to track", "Zur Verfolgung scannen"),
+    ("Demo thermal printer", "Demo-Thermodrucker"),
+    ("Office inkjet", "Büro-Tintendrucker"),
+    ("Square 4 × 4", "Quadratisch 4 × 4"),
+    ("Legal paper", "Legal-Papier"),
+    (
+        "Demo thermal printer · example queue",
+        "Demo-Thermodrucker · Beispielwarteschlange",
+    ),
+    ("Northline · shipping label", "Northline · Versandetikett"),
+    (
+        "SMALL BATCH GOODS / ORDER TP-1048",
+        "KLEINSERIEN / BESTELLUNG TP-1048",
+    ),
+    (
+        "FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000",
+        "VON\nNorthline Studio\nMusterweg 42\n00000 Beispielstadt",
+    ),
+    ("SHIP TO", "EMPFÄNGER"),
+    (
+        "Alex Morgan\n123 Example Street\nSample City, CA 00000",
+        "Alex Becker\nBeispielstraße 123\n00000 Musterstadt",
+    ),
+    ("DEMO LABEL / NOT POSTAGE", "MUSTERETIKETT / KEIN PORTO"),
+    ("Fragile carton", "Zerbrechlicher Karton"),
+    (
+        "Handle with care · this side up · order TP-1048",
+        "Vorsicht · diese Seite oben · Bestellung TP-1048",
+    ),
+    ("Customer label", "Kundenetikett"),
+    ("Ship to: ${Name}", "An: ${Name}"),
+    ("Shelf tag", "Regaletikett"),
+    ("Close window", "Fenster schließen"),
+    ("Restore window", "Fenster wiederherstellen"),
+    ("Maximize window", "Fenster maximieren"),
+    ("Minimize window", "Fenster minimieren"),
+    (
+        "Background printing needs a tray icon: {error}",
+        "Für den Hintergrunddruck ist ein Symbol im Infobereich nötig: {error}",
+    ),
+    (
+        "The desktop status tray is not ready.",
+        "Der Infobereich des Desktops ist nicht bereit.",
+    ),
+    (
+        "Cannot create a tray icon. Enable your desktop's tray support and try again: {error}",
+        "Symbol im Infobereich kann nicht erstellt werden. Aktivieren Sie die Unterstützung des Desktops und versuchen Sie es erneut: {error}",
+    ),
+    (
+        "Cannot disable startup: {error}",
+        "Autostart kann nicht deaktiviert werden: {error}",
+    ),
+    (
+        "Cannot update startup: {error}",
+        "Autostart kann nicht geändert werden: {error}",
+    ),
+    ("Duplicate protection cleared", "Duplikatschutz gelöscht"),
+    ("Driver code: {m}", "Treibercode: {m}"),
+    (
+        "{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+        "{printer} · {copies} Kopien · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+    ),
+    (
+        "The recorded printer is unavailable. Open the label and choose a printer.",
+        "Der gespeicherte Drucker ist nicht verfügbar. Öffnen Sie das Etikett und wählen Sie einen Drucker.",
+    ),
+    ("Reprinting label…", "Etikett wird erneut gedruckt…"),
+    (
+        "Open this saved design for review before sending raw {value} again.",
+        "Öffnen und prüfen Sie dieses gespeicherte Design, bevor Sie Roh-{value} erneut senden.",
+    ),
+    (
+        "Saved design is unavailable",
+        "Das gespeicherte Design ist nicht verfügbar",
+    ),
+    (
+        "The saved design changed. Open it for review before printing.",
+        "Das gespeicherte Design wurde geändert. Öffnen und prüfen Sie es vor dem Drucken.",
+    ),
+    (
+        "Source label is unavailable",
+        "Das Quelletikett ist nicht verfügbar",
+    ),
+    (
+        "The source label changed. Open it for review before printing.",
+        "Das Quelletikett wurde geändert. Öffnen und prüfen Sie es vor dem Drucken.",
+    ),
+    (
+        "Ready · Your documents stay on this computer",
+        "Bereit · Ihre Dokumente bleiben auf diesem Computer",
+    ),
+    (
+        "Processing failed unexpectedly. Try another document.",
+        "Die Verarbeitung ist unerwartet fehlgeschlagen. Versuchen Sie ein anderes Dokument.",
+    ),
+    (
+        "Could not read the printer list",
+        "Die Druckerliste konnte nicht gelesen werden",
+    ),
+    (
+        "Rendering document at 300 DPI…",
+        "Dokument wird mit 300 DPI dargestellt…",
+    ),
+    ("Choose shipping labels…", "Versandetiketten wählen…"),
+    ("Labels", "Etiketten"),
+    (
+        "Watch folder is off · {error}",
+        "Überwachter Ordner ist aus · {error}",
+    ),
+    (
+        "The watch folder is readable again",
+        "Der überwachte Ordner ist wieder lesbar",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them.",
+        "{while_closed} bei geschlossenem ThermalPrint gespeicherte Etikett(en) wurden aus dem überwachten Ordner hinzugefügt und werden automatisch gedruckt. Mit Abbrechen oder Auto-Druck pausieren stoppen Sie sie.",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder.",
+        "{while_closed} bei geschlossenem ThermalPrint gespeicherte Etikett(en) wurden aus dem überwachten Ordner hinzugefügt.",
+    ),
+    (
+        "{count} new label(s) from the watch folder are waiting in Import & Convert",
+        "{count} neue Etikett(en) aus dem überwachten Ordner warten unter Importieren & Konvertieren",
+    ),
+    (
+        "Cannot read the watch folder, still trying · {error}",
+        "Überwachter Ordner nicht lesbar, neuer Versuch läuft · {error}",
+    ),
+    ("Select printer media", "Druckermedium wählen"),
+    (
+        "Review every queued label before printing all",
+        "Prüfen Sie jedes Etikett in der Warteschlange, bevor Sie alle drucken",
+    ),
+    (
+        "Submitting labels to CUPS in order…",
+        "Etiketten werden der Reihe nach an CUPS gesendet…",
+    ),
+    (
+        "Submitting labels to Windows in order…",
+        "Etiketten werden der Reihe nach an Windows gesendet…",
+    ),
+    (
+        "All labels submitted to CUPS in order",
+        "Alle Etiketten wurden der Reihe nach an CUPS gesendet",
+    ),
+    (
+        "All labels submitted to Windows in order",
+        "Alle Etiketten wurden der Reihe nach an Windows gesendet",
+    ),
+    (
+        "{count} label(s) failed and stayed in the queue · first, label {value}: {e}",
+        "{count} Etikett(en) fehlgeschlagen und noch in der Warteschlange · zuerst Etikett {value}: {e}",
+    ),
+    (
+        "Stopped at label {value}: {e}",
+        "Bei Etikett {value} angehalten: {e}",
+    ),
+    ("Preparing label…", "Etikett wird vorbereitet…"),
+    (
+        "Printer switched to {name} for labels from the watch folder",
+        "Drucker für Etiketten aus dem überwachten Ordner auf {name} umgestellt",
+    ),
+    (
+        "Label {value} of {count} ready for review",
+        "Etikett {value} von {count} bereit zur Prüfung",
+    ),
+    (
+        "Printed automatically · {name} · {detail}",
+        "Automatisch gedruckt · {name} · {detail}",
+    ),
+    (
+        "Printed automatically: {name}",
+        "Automatisch gedruckt: {name}",
+    ),
+    (
+        "Adjust layout to resolve clipping",
+        "Layout anpassen, damit nichts abgeschnitten wird",
+    ),
+    (
+        "Label ready · Inspect barcode detail before printing",
+        "Etikett bereit · Barcodedetails vor dem Drucken prüfen",
+    ),
+    (
+        "Could not list printers: {e}",
+        "Drucker konnten nicht aufgelistet werden: {e}",
+    ),
+    (
+        "No printers found. Add a label printer in your system settings; export is available.",
+        "Keine Drucker gefunden. Fügen Sie in den Systemeinstellungen einen Etikettendrucker hinzu; Export ist möglich.",
+    ),
+    ("CUPS printers refreshed", "CUPS-Drucker aktualisiert"),
+    ("Windows printers refreshed", "Windows-Drucker aktualisiert"),
+    (
+        "{detail} · {submitted}/{total} submitted",
+        "{detail} · {submitted}/{total} gesendet",
+    ),
+    ("Ready", "Bereit"),
+    (
+        "Could not save preferences: {e}",
+        "Einstellungen konnten nicht gespeichert werden: {e}",
+    ),
+    ("Select a CUPS printer", "CUPS-Drucker wählen"),
+    ("Select a Windows printer", "Windows-Drucker wählen"),
+    ("Submitting to CUPS…", "Wird an CUPS gesendet…"),
+    ("Submitting to Windows…", "Wird an Windows gesendet…"),
+    (
+        "Submitted · {submitted}. Use Job status to check the queue.",
+        "Gesendet · {submitted}. Prüfen Sie die Warteschlange mit Auftragsstatus.",
+    ),
+    (
+        "Cannot update print history: {error}",
+        "Druckverlauf kann nicht aktualisiert werden: {error}",
+    ),
+    (
+        "Printed, but could not move a label to Processed · {e}",
+        "Gedruckt, aber ein Etikett konnte nicht nach Processed verschoben werden · {e}",
+    ),
+    (
+        "{count} label(s) moved to {value}",
+        "{count} Etikett(en) nach {value} verschoben",
+    ),
+    ("no printer is selected", "kein Drucker ausgewählt"),
+    (
+        "the selected printer is not available",
+        "der ausgewählte Drucker ist nicht verfügbar",
+    ),
+    (
+        "no printer media is selected",
+        "kein Druckermedium ausgewählt",
+    ),
+    (
+        "Automatic printing is paused, so {name} was not printed.",
+        "Automatisches Drucken ist pausiert, daher wurde {name} nicht gedruckt.",
+    ),
+    (
+        "{name} was not printed automatically · {reason}",
+        "{name} wurde nicht automatisch gedruckt · {reason}",
+    ),
+    (
+        "Cannot check duplicate labels: {e}",
+        "Doppelte Etiketten können nicht geprüft werden: {e}",
+    ),
+    (
+        "{name} matches a label already submitted or awaiting review. Use Print manually for another copy.",
+        "{name} entspricht einem bereits gesendeten oder zu prüfenden Etikett. Drucken Sie manuell für eine weitere Kopie.",
+    ),
+    (
+        "Automatic printing is limited to {per_minute} labels per minute; the rest are waiting.",
+        "Der automatische Druck ist auf {per_minute} Etiketten pro Minute begrenzt; die übrigen warten.",
+    ),
+    (
+        "Printing {name} automatically…",
+        "{name} wird automatisch gedruckt…",
+    ),
+    (
+        "The label changed during its countdown. Review it before printing.",
+        "Das Etikett wurde während des Countdowns geändert. Prüfen Sie es vor dem Drucken.",
+    ),
+    (
+        "Automatic printing paused · {reason}",
+        "Automatisches Drucken pausiert · {reason}",
+    ),
+    (
+        "Automatic printing is paused · {reason}",
+        "Automatisches Drucken ist pausiert · {reason}",
+    ),
+    (
+        "Automatic printing is paused. {waiting} waiting label(s) stay in the queue.",
+        "Automatisches Drucken ist pausiert. {waiting} wartende(s) Etikett(en) bleiben in der Warteschlange.",
+    ),
+    (
+        "Automatic printing is paused.",
+        "Automatisches Drucken ist pausiert.",
+    ),
+    (
+        "Automatic printing resumed.",
+        "Automatisches Drucken fortgesetzt.",
+    ),
+    (
+        "Nothing to undo: the files were already moved or replaced",
+        "Nichts rückgängig zu machen: Die Dateien wurden bereits verschoben oder ersetzt",
+    ),
+    (
+        "{count} label(s) moved back to the watch folder and added to the queue",
+        "{count} Etikett(en) zurück in den überwachten Ordner verschoben und in die Warteschlange aufgenommen",
+    ),
+    (
+        "Submitting alignment test…",
+        "Ausrichtungstest wird gesendet…",
+    ),
+    (
+        "Alignment test submitted · {value}",
+        "Ausrichtungstest gesendet · {value}",
+    ),
+    ("Exporting label…", "Etikett wird exportiert…"),
+    (
+        "{count} label(s) were still in the queue when you last closed the app.",
+        "{count} Etikett(en) waren beim letzten Schließen der App noch in der Warteschlange.",
+    ),
+    (
+        "That label is no longer available. Add the file again with Add labels…",
+        "Dieses Etikett ist nicht mehr verfügbar. Fügen Sie die Datei erneut hinzu mit Etiketten hinzufügen…",
+    ),
+    (
+        "Open a past label to review it. Nothing prints until you press Print.",
+        "Öffnen Sie ein früheres Etikett zur Prüfung. Nichts wird gedruckt, bis Sie Drucken wählen.",
+    ),
+    ("Driver default", "Treiberstandard"),
+    (
+        "Check Windows print queue status",
+        "Status der Windows-Warteschlange prüfen",
+    ),
+    ("Checking CUPS queue…", "CUPS-Warteschlange wird geprüft…"),
+    (
+        "Checking Windows print queue…",
+        "Windows-Warteschlange wird geprüft…",
+    ),
+    (
+        "Windows accepted the job. Check the printed label and scan its barcode.",
+        "Windows hat den Auftrag angenommen. Prüfen Sie das gedruckte Etikett und scannen Sie den Barcode.",
+    ),
+    (
+        "Label {value} of {count}: {name}",
+        "Etikett {value} von {count}: {name}",
+    ),
+    ("Review", "Prüfen"),
+    ("Region {value}", "Bereich {value}"),
+    (
+        "Queue all {count} detected regions",
+        "Alle {count} erkannten Bereiche einreihen",
+    ),
+    (
+        "Review each detected region before printing all",
+        "Prüfen Sie jeden erkannten Bereich, bevor Sie alle drucken",
+    ),
+    (
+        "Refresh available Windows printers",
+        "Verfügbare Windows-Drucker aktualisieren",
+    ),
+    (
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+    ),
+    (
+        "Check jobs submitted to the selected Windows printer",
+        "An den gewählten Windows-Drucker gesendete Aufträge prüfen",
+    ),
+    (
+        "Automatic print cancelled. The label stays in the queue.",
+        "Automatischer Druck abgebrochen. Das Etikett bleibt in der Warteschlange.",
+    ),
+    (
+        "Could not create the templates folder",
+        "Der Vorlagenordner konnte nicht erstellt werden",
+    ),
+    (
+        "You already have {MAX_TEMPLATES} templates. Remove one first",
+        "Sie haben bereits {MAX_TEMPLATES} Vorlagen. Entfernen Sie zuerst eine",
+    ),
+    (
+        "That file is not one of your templates",
+        "Diese Datei ist keine Ihrer Vorlagen",
+    ),
+    (
+        "Could not remove the template",
+        "Die Vorlage konnte nicht entfernt werden",
+    ),
+    ("Cannot read {value}", "{value} kann nicht gelesen werden"),
+    (
+        "Cannot create {value}",
+        "{value} kann nicht erstellt werden",
+    ),
+    (
+        "Cannot move {value} to {value2}",
+        "{value} kann nicht nach {value2} verschoben werden",
+    ),
+    (
+        "Cannot move {value} back to {value2}",
+        "{value} kann nicht zurück nach {value2} verschoben werden",
+    ),
+    (
+        "The Snap can read your home folder only. For folders on other drives, run: sudo snap connect thermalprint:removable-media",
+        "Der Snap kann nur Ihren persönlichen Ordner lesen. Für Ordner auf anderen Laufwerken führen Sie aus: sudo snap connect thermalprint:removable-media",
+    ),
+    (
+        "The Snap cannot read hidden folders. Choose a folder such as Downloads.",
+        "Der Snap kann keine versteckten Ordner lesen. Wählen Sie einen Ordner wie Downloads.",
+    ),
+    ("{value} is not a folder", "{value} ist kein Ordner"),
+    (
+        "Resolve clipping before ZPL output",
+        "Beheben Sie das Abschneiden vor der ZPL-Ausgabe",
+    ),
+    ("Start with an empty canvas", "Mit leerer Fläche beginnen"),
+    (
+        "Custom shipment address layout",
+        "Eigenes Versandadresslayout",
+    ),
+    ("Compact sender details", "Kompakte Absenderangaben"),
+    ("Product name and Code 128", "Produktname und Code 128"),
+    ("Item and stock code", "Artikel und Lagercode"),
+    ("Scannable URL or text", "Scanbare URL oder Text"),
+    ("Asset name and code", "Gerätename und Code"),
+    ("Large location text", "Großer Standorttext"),
+    ("Product and price", "Produkt und Preis"),
+    ("Large centered name", "Großer zentrierter Name"),
+    ("Handling warning", "Handhabungshinweis"),
+    (
+        "Windows manages printers, drivers, and queued jobs. After submitting a job, check the physical output.",
+        "Windows verwaltet Drucker, Treiber und Druckaufträge. Prüfen Sie nach dem Senden den tatsächlichen Ausdruck.",
+    ),
+    (
+        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: der Druckdienst von Linux. Er verwaltet Drucker, Treiber und Warteschlangen. Von CUPS angenommen heißt, dass der Auftrag gesendet wurde, nicht dass gedruckt wurde.",
+    ),
+    (
+        "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
+        "Punkte pro Zoll: die Auflösung, mit der ein Etikett berechnet oder gedruckt wird. Passen Sie sie an Ihren Drucker an, damit Text und Barcodes scharf sind.",
+    ),
+    (
+        "Portable Document Format: a document format that preserves page size and layout, useful for sharing and printing labels.",
+        "Portable Document Format: ein Dokumentformat, das Seitengröße und Layout bewahrt, praktisch zum Weitergeben und Drucken von Etiketten.",
+    ),
+    (
+        "Portable Network Graphics: a lossless image format that preserves sharp text and barcode edges.",
+        "Portable Network Graphics: ein verlustfreies Bildformat, das Text- und Barcodekanten scharf hält.",
+    ),
+    (
+        "Scalable Vector Graphics: an image format that keeps shapes and text sharp when resized.",
+        "Scalable Vector Graphics: ein Bildformat, bei dem Formen und Text auch beim Skalieren scharf bleiben.",
+    ),
+    (
+        "Zebra Programming Language: printer commands for compatible label printers. Raw ZPL bypasses normal driver processing and requires a compatible printer and queue.",
+        "Zebra Programming Language: Druckerbefehle für kompatible Etikettendrucker. Roh-ZPL umgeht die normale Treiberverarbeitung und braucht einen passenden Drucker samt Warteschlange.",
+    ),
+    (
+        "Quick Response code: a square barcode that can store a web address or text and be scanned with a phone or compatible scanner.",
+        "Quick-Response-Code: ein quadratischer Code, der eine Webadresse oder Text speichert und mit Smartphone oder Scanner gelesen wird.",
+    ),
+    (
+        "European Article Number: a retail product barcode standard. EAN-13 uses 13 digits, including a check digit.",
+        "European Article Number: ein Barcodestandard für Handelsware. EAN-13 hat 13 Ziffern einschließlich Prüfziffer.",
+    ),
+    (
+        "Universal Product Code: a retail product barcode standard. UPC-A uses 12 digits, including a check digit.",
+        "Universal Product Code: ein Barcodestandard für Handelsware. UPC-A hat 12 Ziffern einschließlich Prüfziffer.",
+    ),
+    (
+        "Stock keeping unit: your own identifier for a product or inventory item.",
+        "Stock Keeping Unit: Ihre eigene Kennung für ein Produkt oder einen Lagerartikel.",
+    ),
+    (
+        "A compressed photo format. Compression can blur barcode edges; prefer PDF or PNG when available.",
+        "Ein komprimiertes Fotoformat. Die Kompression kann Barcodekanten verwischen; nutzen Sie möglichst PDF oder PNG.",
+    ),
+    (
+        "Tagged Image File Format: an image format often used for scanned documents.",
+        "Tagged Image File Format: ein Bildformat, das oft für gescannte Dokumente genutzt wird.",
+    ),
+    (
+        "Bitmap: a raster image format that stores an image as pixels.",
+        "Bitmap: ein Rasterbildformat, das ein Bild als Pixel speichert.",
+    ),
+    (
+        "An image format that supports compressed pictures. Lossy compression can soften fine barcode detail.",
+        "Ein Bildformat mit Kompression. Verlustbehaftete Kompression kann feine Barcodedetails weichzeichnen.",
+    ),
+    ("Windows print queue", "Windows-Druckwarteschlange"),
+    ("Printers & quality", "Drucker und Qualität"),
+    ("Documents & images", "Dokumente und Bilder"),
+    ("Barcodes & inventory", "Barcodes und Lager"),
+    ("Add Rectangle", "Rechteck hinzufügen"),
+    ("Add Ellipse", "Ellipse hinzufügen"),
+    ("Add Line", "Linie hinzufügen"),
+    (
+        "Add Horizontal divider",
+        "Horizontale Trennlinie hinzufügen",
+    ),
+    ("Add Vertical divider", "Vertikale Trennlinie hinzufügen"),
+    ("Add text", "Text hinzufügen"),
+    ("Add address", "Adresse hinzufügen"),
+    ("Add Code 128", "Code 128 hinzufügen"),
+    ("Add QR code", "QR-Code hinzufügen"),
+    ("Add image / logo...", "Bild oder Logo hinzufügen..."),
+    ("Choose a label template", "Etikettenvorlage wählen"),
+    ("numbers", "Nummern"),
+    ("row", "Zeile"),
+    ("label", "Etikett"),
+    (
+        "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper.",
+        "Der Inhalt passt nicht in den Druckbereich: {exceeds}. Drucken ist blockiert. Nutzen Sie Einpassen, drehen, verkleinern Sie oder wählen Sie größeres Papier.",
+    ),
+    ("Printed with ThermalPrint", "Gedruckt mit ThermalPrint"),
 ];
 const FR: &[(&str, &str)] = &[
     ("No matches", "Aucun résultat"),
@@ -4748,13 +7960,7918 @@ const FR: &[(&str, &str)] = &[
         "Sample design · editable text, barcode, and QR code",
         "Modèle d'exemple · texte, code-barres et code QR modifiables",
     ),
+    // 0.20.0: status and error messages, printing terms, and sample labels
+    (
+        "Could not create the settings folder",
+        "Impossible de créer le dossier des réglages",
+    ),
+    (
+        "Could not save the address book",
+        "Impossible d’enregistrer le carnet d’adresses",
+    ),
+    (
+        "An address needs a name and some text",
+        "Une adresse doit avoir un nom et du texte",
+    ),
+    (
+        "The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}",
+        "Le nom peut contenir {MAX_NAME} caractères et l’adresse {MAX_ADDRESS}",
+    ),
+    (
+        "The address book is full ({MAX_ENTRIES}). Remove an entry first",
+        "Le carnet d’adresses est plein ({MAX_ENTRIES}). Supprimez d’abord une entrée",
+    ),
+    (
+        "No settings folder is available",
+        "Aucun dossier de réglages disponible",
+    ),
+    (
+        "has several pages, so it was not printed automatically. Review it in the queue.",
+        "comporte plusieurs pages et n’a donc pas été imprimé automatiquement. Vérifiez-le dans la file.",
+    ),
+    (
+        "needs a review, so it was not printed automatically. Check the crop in the queue.",
+        "doit être vérifié et n’a donc pas été imprimé automatiquement. Contrôlez le recadrage dans la file.",
+    ),
+    (
+        "No application settings folder",
+        "Aucun dossier de réglages de l’application",
+    ),
+    (
+        "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension.",
+        "Le bureau ne propose pas de zone de notification. Activez une extension StatusNotifier/AppIndicator.",
+    ),
+    (
+        "ThermalPrint · automatic printing off",
+        "ThermalPrint · impression automatique désactivée",
+    ),
+    (
+        "ThermalPrint · automatic printing paused",
+        "ThermalPrint · impression automatique en pause",
+    ),
+    (
+        "ThermalPrint · watching for labels",
+        "ThermalPrint · en attente d’étiquettes",
+    ),
+    (
+        "No desktop configuration folder",
+        "Aucun dossier de configuration du bureau",
+    ),
+    (
+        "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup.",
+        "Le démarrage automatique est désactivé dans Windows. Activez ThermalPrint dans Paramètres → Applications → Démarrage.",
+    ),
+    (
+        "Cannot open startup settings: {code}",
+        "Impossible d’ouvrir les réglages de démarrage : {code}",
+    ),
+    (
+        "Cannot update startup settings: {result}",
+        "Impossible de modifier les réglages de démarrage : {result}",
+    ),
+    (
+        "Startup is supported on Windows and Linux",
+        "Le démarrage automatique est pris en charge sous Windows et Linux",
+    ),
+    (
+        "The file is larger than {value} MB",
+        "Le fichier dépasse {value} Mo",
+    ),
+    (
+        "Could not read the header row",
+        "Impossible de lire la ligne d’en-tête",
+    ),
+    (
+        "The first row must name the columns",
+        "La première ligne doit nommer les colonnes",
+    ),
+    (
+        "More than {MAX_COLUMNS} columns",
+        "Plus de {MAX_COLUMNS} colonnes",
+    ),
+    (
+        "Column {value} has no name",
+        "La colonne {value} n’a pas de nom",
+    ),
+    (
+        "Two columns are named \"{header}\"",
+        "Deux colonnes s’appellent « {header} »",
+    ),
+    (
+        "Could not read a data row",
+        "Impossible de lire une ligne de données",
+    ),
+    (
+        "More than {MAX_ROWS} rows. Split the file into smaller batches",
+        "Plus de {MAX_ROWS} lignes. Divisez le fichier en lots plus petits",
+    ),
+    (
+        "The file has a header but no data rows",
+        "Le fichier a un en-tête mais aucune ligne de données",
+    ),
+    ("Row", "Ligne"),
+    (
+        "Invalid alignment-test geometry",
+        "Géométrie du test d’alignement non valide",
+    ),
+    (
+        "The alignment test is too large at {dpi} DPI. Choose a lower resolution",
+        "Le test d’alignement est trop grand à {dpi} DPI. Choisissez une résolution plus basse",
+    ),
+    (
+        "The printer's unprintable margins leave no room for an alignment pattern",
+        "Les marges non imprimables de l’imprimante ne laissent pas de place pour un motif d’alignement",
+    ),
+    (
+        "The printer's unprintable margins leave no room for the alignment cross",
+        "Les marges non imprimables de l’imprimante ne laissent pas de place pour la croix d’alignement",
+    ),
+    ("Invalid line spacing", "Interligne non valide"),
+    ("Invalid image contrast", "Contraste d’image non valide"),
+    (
+        "Invalid barcode text size",
+        "Taille du texte du code-barres non valide",
+    ),
+    ("Invalid font name", "Nom de police non valide"),
+    ("QR logo is too large", "Le logo du QR est trop volumineux"),
+    ("Invalid QR logo size", "Taille du logo QR non valide"),
+    ("Text", "Texte"),
+    ("Barcode", "Code-barres"),
+    ("Rectangle", "Rectangle"),
+    ("Ellipse", "Ellipse"),
+    ("Line", "Ligne"),
+    ("Horizontal divider", "Séparateur horizontal"),
+    ("Vertical divider", "Séparateur vertical"),
+    ("Image", "Image"),
+    ("Untitled label", "Étiquette sans titre"),
+    (
+        "Unsupported .thermalprint version {version}",
+        "Version .thermalprint {version} non prise en charge",
+    ),
+    (
+        "Design exceeds document limits",
+        "Le modèle dépasse les limites du document",
+    ),
+    (
+        "Invalid label dimensions",
+        "Dimensions d’étiquette non valides",
+    ),
+    ("Invalid grid size", "Taille de grille non valide"),
+    ("Invalid bottom margin", "Marge inférieure non valide"),
+    ("Invalid design object", "Objet de modèle non valide"),
+    ("Invalid text object", "Objet texte non valide"),
+    (
+        "Barcode data is too long",
+        "Les données du code-barres sont trop longues",
+    ),
+    ("Invalid line width", "Épaisseur de trait non valide"),
+    (
+        "Embedded image exceeds the 9 MB limit",
+        "L’image intégrée dépasse la limite de 9 Mo",
+    ),
+    (
+        "Design file exceeds 16 MB",
+        "Le fichier de modèle dépasse 16 Mo",
+    ),
+    (
+        "CUSTOM SHIPPING LABEL · NOT POSTAGE",
+        "EXPÉDITION PERSONNALISÉE · NON AFFRANCHI",
+    ),
+    (
+        "FROM\nYour name\nStreet address\nCity, region ZIP",
+        "EXPÉDITEUR\nVotre nom\nNuméro et rue\nCode postal et ville",
+    ),
+    (
+        "SHIP TO\nRecipient name\nStreet address\nCity, region ZIP",
+        "DESTINATAIRE\nNom du destinataire\nNuméro et rue\nCode postal et ville",
+    ),
+    (
+        "Add your own reference or QR code. This label is not carrier postage.",
+        "Ajoutez votre référence ou un code QR. Cette étiquette n’affranchit pas le colis.",
+    ),
+    (
+        "Your name\nStreet address\nCity, region ZIP",
+        "Votre nom\nNuméro et rue\nCode postal et ville",
+    ),
+    ("PRODUCT NAME", "NOM DU PRODUIT"),
+    ("INVENTORY ITEM", "ARTICLE EN STOCK"),
+    ("ASSET NAME", "NOM DE L’ÉQUIPEMENT"),
+    ("AISLE A · BIN 01", "ALLÉE A · BAC 01"),
+    ("$9.99", "9,99 €"),
+    ("YOUR NAME", "VOTRE NOM"),
+    ("CABLE A-01", "CÂBLE A-01"),
+    ("PRODUCT", "PRODUIT"),
+    (
+        "FRAGILE\nHANDLE WITH CARE",
+        "FRAGILE\nÀ MANIPULER AVEC SOIN",
+    ),
+    (
+        "Barcode data is empty",
+        "Les données du code-barres sont vides",
+    ),
+    (
+        "Code 128 currently accepts printable ASCII",
+        "Code 128 accepte actuellement l’ASCII imprimable",
+    ),
+    (
+        "UPC-A requires 11 or 12 digits",
+        "UPC-A exige 11 ou 12 chiffres",
+    ),
+    (
+        "EAN-8 requires 7 digits, or 8 including the check digit",
+        "EAN-8 exige 7 chiffres, ou 8 avec la clé de contrôle",
+    ),
+    (
+        "ITF requires an even number of digits",
+        "ITF exige un nombre pair de chiffres",
+    ),
+    (
+        "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between",
+        "Codabar doit commencer et finir par A, B, C ou D et n’utiliser entre les deux que des chiffres ou - $ : / . +",
+    ),
+    (
+        "Data Matrix is a 2D symbol",
+        "Data Matrix est un symbole 2D",
+    ),
+    (
+        "Data Matrix data cannot be encoded: {e}",
+        "Impossible d’encoder les données Data Matrix : {e}",
+    ),
+    (
+        "Data Matrix is too small; enlarge the object or use shorter data",
+        "Data Matrix est trop petit ; agrandissez l’objet ou raccourcissez les données",
+    ),
+    (
+        "Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.",
+        "Le code-barres est trop étroit à {dpi} DPI. Élargissez-le ou utilisez une valeur plus courte.",
+    ),
+    ("The image is larger than 9 MB", "L’image dépasse 9 Mo"),
+    ("The image could not be read", "Impossible de lire l’image"),
+    (
+        "The logo is too detailed; use a simpler image",
+        "Le logo est trop détaillé ; utilisez une image plus simple",
+    ),
+    (
+        "QR data cannot be encoded",
+        "Impossible d’encoder les données QR",
+    ),
+    (
+        "QR code is too small; enlarge the object",
+        "Le code QR est trop petit ; agrandissez l’objet",
+    ),
+    (
+        "QR code is too small for a logo; enlarge the object or remove the logo",
+        "Le code QR est trop petit pour un logo ; agrandissez l’objet ou retirez le logo",
+    ),
+    (
+        "The QR logo could not be read",
+        "Impossible de lire le logo du QR",
+    ),
+    ("Image exceeds 9 MB", "L’image excède 9 Mo"),
+    (
+        "Object exceeds render limit",
+        "L’objet dépasse la limite de rendu",
+    ),
+    (
+        "Rotated object exceeds render limit",
+        "L’objet pivoté dépasse la limite de rendu",
+    ),
+    (
+        "This design has no barcodes or QR codes.",
+        "Ce modèle ne contient ni code-barres ni code QR.",
+    ),
+    (
+        "A code or other object extends beyond the label. Move it inside the paper.",
+        "Un code ou un autre objet dépasse de l’étiquette. Replacez-le sur le papier.",
+    ),
+    (
+        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner.",
+        "{count} code(s) ont réussi les contrôles de contenu, de taille et de zone libre à {dpi} DPI. Vérifiez une impression avec votre lecteur.",
+    ),
+    (
+        "{value} #{id} overlaps another object. Move the objects apart to preserve the code and its clear space.",
+        "{value} #{id} chevauche un autre objet. Écartez les objets pour préserver le code et sa zone libre.",
+    ),
+    (
+        "Choose 203, 300, or 600 DPI",
+        "Choisissez 203, 300 ou 600 DPI",
+    ),
+    (
+        "The label is too large at {dpi} DPI. Choose a lower resolution",
+        "L’étiquette est trop grande à {dpi} DPI. Choisissez une résolution plus basse",
+    ),
+    (
+        "{value} #{id} extends past paper edge",
+        "{value} #{id} dépasse du bord du papier",
+    ),
+    (
+        "Create a label or choose a template",
+        "Créez une étiquette ou choisissez un modèle",
+    ),
+    (
+        "Label matched to the stock profile: {width} × {length} mm",
+        "Étiquette ajustée au profil de support : {width} × {length} mm",
+    ),
+    (
+        "Locked objects cannot be deleted. Unlock them first.",
+        "Les objets verrouillés ne peuvent pas être supprimés. Déverrouillez-les d’abord.",
+    ),
+    ("Saved {value}", "{value} enregistré"),
+    (
+        "Save failed: {error}",
+        "Échec de l’enregistrement : {error}",
+    ),
+    ("ThermalPrint design", "Modèle ThermalPrint"),
+    ("Template replaced", "Modèle remplacé"),
+    ("Saved as a template", "Enregistré comme modèle"),
+    (
+        "Could not save the template: {error}",
+        "Impossible d’enregistrer le modèle : {error}",
+    ),
+    (
+        "Could not open the template: {error}",
+        "Impossible d’ouvrir le modèle : {error}",
+    ),
+    (
+        "Design restored · save to keep it",
+        "Modèle restauré · enregistrez-le pour le conserver",
+    ),
+    (
+        "Template opened · save to keep your label",
+        "Modèle ouvert · enregistrez pour conserver votre étiquette",
+    ),
+    (
+        "Past label opened as a copy · save to keep it",
+        "Ancienne étiquette ouverte en copie · enregistrez pour la conserver",
+    ),
+    ("Design opened", "Modèle ouvert"),
+    (
+        "Cannot open design: {error}",
+        "Impossible d’ouvrir le modèle : {error}",
+    ),
+    (
+        "Operation failed unexpectedly",
+        "L’opération a échoué de façon inattendue",
+    ),
+    ("Exporting design…", "Exportation du modèle…"),
+    ("Exported {value}", "{value} exporté"),
+    (
+        "Choose a printer in Print Center",
+        "Choisissez une imprimante dans le Centre d’impression",
+    ),
+    ("Submitting design to CUPS…", "Envoi du modèle à CUPS…"),
+    (
+        "Submitting design to Windows…",
+        "Envoi du modèle à Windows…",
+    ),
+    ("Spreadsheet export", "Export de tableur"),
+    ("Template removed", "Modèle supprimé"),
+    ("Preparing sheet…", "Préparation de la planche…"),
+    (
+        "Saved {count} sheet(s) as PDF",
+        "{count} planche(s) enregistrée(s) en PDF",
+    ),
+    (
+        "Stopped at sheet {value} of {count}: {e}",
+        "Arrêt à la planche {value} sur {count} : {e}",
+    ),
+    (
+        "Submitted {count} sheet(s). Use Job status to check the queue.",
+        "{count} planche(s) envoyée(s). Utilisez État du travail pour vérifier la file.",
+    ),
+    (
+        "Printing number range…",
+        "Impression de la plage de numéros…",
+    ),
+    (
+        "{file} · {count} rows · {count2} columns",
+        "{file} · {count} lignes · {count2} colonnes",
+    ),
+    (
+        "This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}.",
+        "Ce modèle n’a pas encore de champs ${column}. Saisissez-les dans un texte, un code-barres ou un QR, par exemple ${Name}.",
+    ),
+    (
+        "The design uses ${{name}} but the file has no column with that name.",
+        "Le modèle utilise ${{name}} mais le fichier n’a aucune colonne de ce nom.",
+    ),
+    (
+        "Columns not used: {value}",
+        "Colonnes non utilisées : {value}",
+    ),
+    ("of {count}", "sur {count}"),
+    (
+        "Print {count} labels{suffix}",
+        "Imprimer {count} étiquettes{suffix}",
+    ),
+    (" × {copies} copies", " × {copies} copies"),
+    ("Printing batch…", "Impression du lot…"),
+    ("batch of", "lot de"),
+    (
+        "Nothing was printed. {value}",
+        "Rien n’a été imprimé. {value}",
+    ),
+    (
+        "Stopped at {noun} {index} of {total}: {error}",
+        "Arrêt à : {noun} {index} sur {total} : {error}",
+    ),
+    (
+        "Submitted {total} labels. Use Job status to check the queue.",
+        "{total} étiquettes envoyées. Utilisez État du travail pour vérifier la file.",
+    ),
+    ("Design preview: {e}", "Aperçu du modèle : {e}"),
+    ("PDF document", "Document PDF"),
+    ("PNG image", "Image PNG"),
+    ("SVG vector", "Vectoriel SVG"),
+    ("ZPL label", "Étiquette ZPL"),
+    ("TSPL label", "Étiquette TSPL"),
+    (
+        "Requires a ZPL-compatible printer that accepts RAW jobs.",
+        "Nécessite une imprimante compatible ZPL qui accepte les travaux RAW.",
+    ),
+    (
+        "This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change.",
+        "Cette étiquette correspond au support de l’imprimante tourné sur le côté. Continuez ainsi et pivotez-la de 90° à l’impression. Ctrl+Z annule ce changement.",
+    ),
+    (
+        "Rotated printing: the label is rotated 90° when it prints",
+        "Impression pivotée : l’étiquette est tournée de 90° à l’impression",
+    ),
+    (
+        "Label matched to printer media: {width} × {height} mm",
+        "Étiquette ajustée au support de l’imprimante : {width} × {height} mm",
+    ),
+    ("Address removed", "Adresse supprimée"),
+    (
+        "Saved {name} to the address book",
+        "{name} enregistré dans le carnet d’adresses",
+    ),
+    (
+        "Could not save the address: {error}",
+        "Impossible d’enregistrer l’adresse : {error}",
+    ),
+    (
+        "Could not read the logo: {error}",
+        "Impossible de lire le logo : {error}",
+    ),
+    ("Logo removed", "Logo supprimé"),
+    (
+        "Logo added to the QR code · the code now uses High error correction",
+        "Logo ajouté au code QR · il utilise maintenant la correction d’erreurs élevée",
+    ),
+    (
+        "Could not use that logo: {error}",
+        "Impossible d’utiliser ce logo : {error}",
+    ),
+    (
+        "Saved to your logos · find it under Symbols and logos",
+        "Enregistré dans vos logos · voir Symboles et logos",
+    ),
+    (
+        "Could not save the logo: {error}",
+        "Impossible d’enregistrer le logo : {error}",
+    ),
+    ("Your text", "Votre texte"),
+    (
+        "Name\nStreet address\nCity, region ZIP",
+        "Nom\nNuméro et rue\nCode postal et ville",
+    ),
+    (
+        "Image could not be read or exceeds 9 MB",
+        "Image illisible ou supérieure à 9 Mo",
+    ),
+    ("Select an object", "Sélectionnez un objet"),
+    ("{count} objects selected", "{count} objets sélectionnés"),
+    ("Auto", "Auto"),
+    ("Font {name} added", "Police {name} ajoutée"),
+    ("Original", "Original"),
+    ("Black and white", "Noir et blanc"),
+    ("Dithered", "Tramé"),
+    (
+        "Draw the picture as it is and let the printer convert it",
+        "Dessine l’image telle quelle et laisse l’imprimante la convertir",
+    ),
+    (
+        "Every pixel becomes black or white. Good for logos and line art",
+        "Chaque pixel devient noir ou blanc. Adapté aux logos et aux dessins au trait",
+    ),
+    (
+        "Shading made of black dots. Good for photos",
+        "Ombrage composé de points noirs. Adapté aux photos",
+    ),
+    (
+        "Check digit {digit} is added when printed",
+        "La clé de contrôle {digit} est ajoutée à l’impression",
+    ),
+    (
+        "The check digit is correct",
+        "La clé de contrôle est correcte",
+    ),
+    (
+        "Wrong check digit: it should be {digit}",
+        "Clé de contrôle erronée : elle devrait être {digit}",
+    ),
+    (
+        "A compact barcode for letters, digits, and product references.",
+        "Un code-barres compact pour les lettres, chiffres et références de produit.",
+    ),
+    (
+        "A barcode for uppercase letters, digits, and a limited set of symbols.",
+        "Un code-barres pour les majuscules, les chiffres et quelques symboles.",
+    ),
+    (
+        "A denser alternative to Code 39 for letters, digits, and symbols.",
+        "Une alternative plus dense au Code 39 pour les lettres, chiffres et symboles.",
+    ),
+    (
+        "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit.",
+        "Un code commercial court pour les petits emballages. Saisissez 7 chiffres, ou 8 avec la clé de contrôle.",
+    ),
+    (
+        "Digits only, in pairs. Common on shipping cartons.",
+        "Chiffres uniquement, par paires. Courant sur les cartons d’expédition.",
+    ),
+    (
+        "Digits and a few symbols, framed by A–D. Used in libraries and blood banks.",
+        "Chiffres et quelques symboles, encadrés par A–D. Utilisé dans les bibliothèques et les banques du sang.",
+    ),
+    (
+        "A small square 2D symbol for tiny parts and labels. Keep the object roughly square.",
+        "Un petit symbole 2D carré pour les petites pièces et étiquettes. Gardez l’objet à peu près carré.",
+    ),
+    (
+        "No clear content found. Full page preserved; choose a crop manually.",
+        "Aucun contenu net trouvé. Page entière conservée ; recadrez manuellement.",
+    ),
+    (
+        "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
+        "Blancs rognés avec une marge de sécurité. Vérifiez tous les bords et les zones libres des codes avant d’imprimer.",
+    ),
+    (
+        "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
+        "Étiquette d’expédition probable sélectionnée ; les instructions séparées sont exclues de l’aperçu et de l’impression. Vérifiez chaque bord et zone libre avant de confirmer.",
+    ),
+    (
+        "Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.",
+        "Plusieurs blocs de contenu trouvés. Page entière conservée. Choisissez une zone et confirmez que toutes les informations d’expédition et les zones libres sont présentes.",
+    ),
+    (
+        "Document exceeds the 256 MB import limit",
+        "Le document dépasse la limite d’importation de 256 Mo",
+    ),
+    (
+        "Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported",
+        "Impossible d’afficher le PDF. Les PDF chiffrés ou endommagés doivent peut-être être réexportés",
+    ),
+    (
+        "Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported.",
+        "Impossible d’afficher le PDF. Installez libpdfium.so ou les utilitaires Poppler (pdfinfo et pdftoppm). Les PDF chiffrés ou endommagés doivent peut-être être réexportés.",
+    ),
+    (
+        "Unsupported or damaged image",
+        "Image non prise en charge ou endommagée",
+    ),
+    (
+        "Image exceeds the 45 megapixel limit",
+        "L’image dépasse la limite de 45 mégapixels",
+    ),
+    (
+        "Missing application directory",
+        "Dossier de l’application introuvable",
+    ),
+    ("Could not load PDFium", "Impossible de charger PDFium"),
+    (
+        "Page is outside the document",
+        "La page est hors du document",
+    ),
+    (
+        "PDF page exceeds the 45 megapixel render limit",
+        "La page PDF dépasse la limite de rendu de 45 mégapixels",
+    ),
+    (
+        "PDF has no page count",
+        "Le PDF n’indique pas son nombre de pages",
+    ),
+    (
+        "Missing PDF page dimensions",
+        "Dimensions de la page PDF manquantes",
+    ),
+    (
+        "PDF page exceeds the render limit",
+        "La page PDF dépasse la limite de rendu",
+    ),
+    ("PDF render failed: {value}", "Échec du rendu PDF : {value}"),
+    ("Label exceeds 50 MB", "L’étiquette dépasse 50 Mo"),
+    (
+        "Cannot read automatic print reservations",
+        "Impossible de lire les réservations d’impression automatique",
+    ),
+    ("No reservation folder", "Aucun dossier de réservation"),
+    (
+        "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted.",
+        "Cette étiquette a déjà été envoyée ou doit être vérifiée après une impression interrompue. Vérifiez-la et imprimez manuellement si vous voulez un autre exemplaire.",
+    ),
+    (
+        "Automatic print history is full. Review and clear duplicate protection in Print Center.",
+        "L’historique d’impression automatique est plein. Vérifiez et réinitialisez la protection contre les doublons dans le Centre d’impression.",
+    ),
+    (
+        "Automatic print history is full",
+        "L’historique d’impression automatique est plein",
+    ),
+    (
+        "Resolve clipping before exporting",
+        "Corrigez le contenu rogné avant d’exporter",
+    ),
+    (
+        "Choose a .pdf, .png, or .svg filename",
+        "Choisissez un nom de fichier .pdf, .png ou .svg",
+    ),
+    (
+        "Choose a .ttf or .otf font file",
+        "Choisissez un fichier de police .ttf ou .otf",
+    ),
+    (
+        "The font file could not be read",
+        "Impossible de lire le fichier de police",
+    ),
+    (
+        "The font file is larger than 20 MB",
+        "Le fichier de police dépasse 20 Mo",
+    ),
+    (
+        "This is not a usable font: {e}",
+        "Police inutilisable : {e}",
+    ),
+    (
+        "The font file name is not usable",
+        "Le nom du fichier de police est inutilisable",
+    ),
+    (
+        "Could not create the fonts folder",
+        "Impossible de créer le dossier des polices",
+    ),
+    (
+        "You already have {MAX_FONTS} fonts. Remove one first",
+        "Vous avez déjà {MAX_FONTS} polices. Supprimez-en une d’abord",
+    ),
+    (
+        "Could not store the font",
+        "Impossible d’enregistrer la police",
+    ),
+    (
+        "({ai}) is not a supported GS1 identifier",
+        "({ai}) n’est pas un identifiant GS1 pris en charge",
+    ),
+    (
+        "({ai}) must be digits only",
+        "({ai}) ne doit contenir que des chiffres",
+    ),
+    (
+        "({ai}) needs {len} digits{value}",
+        "({ai}) exige {len} chiffres{value}",
+    ),
+    (
+        ", or {value} without the check digit",
+        ", ou {value} sans la clé de contrôle",
+    ),
+    (
+        "({ai}) has a wrong check digit",
+        "({ai}) a une clé de contrôle erronée",
+    ),
+    (
+        "({ai}) must be a date as YYMMDD",
+        "({ai}) doit être une date au format AAMMJJ",
+    ),
+    (
+        "({ai}) needs 1 to {max} digits",
+        "({ai}) exige de 1 à {max} chiffres",
+    ),
+    (
+        "({ai}) needs 1 to {max} characters",
+        "({ai}) exige de 1 à {max} caractères",
+    ),
+    (
+        "({ai}) accepts letters, digits, and symbols but no spaces or brackets",
+        "({ai}) accepte lettres, chiffres et symboles, mais ni espaces ni parenthèses",
+    ),
+    (
+        "Enter GS1 data such as (01)09506000134352(10)LOT7",
+        "Saisissez des données GS1 comme (01)09506000134352(10)LOT7",
+    ),
+    (
+        "GS1 data must look like (01)09506000134352(10)LOT7",
+        "Les données GS1 doivent ressembler à (01)09506000134352(10)LOT7",
+    ),
+    ("A bracket is not closed", "Une parenthèse n’est pas fermée"),
+    ("({ai}) appears twice", "({ai}) apparaît deux fois"),
+    (
+        "In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last",
+        "Dans un GS1 Data Matrix, placez le champ de longueur variable (lot ou numéro de série) en dernier",
+    ),
+    (
+        "The extension digit is 0 to 9",
+        "Le chiffre d’extension va de 0 à 9",
+    ),
+    (
+        "The company prefix is 6 to 12 digits",
+        "Le préfixe d’entreprise compte de 6 à 12 chiffres",
+    ),
+    (
+        "The serial reference is digits only",
+        "La référence de série ne contient que des chiffres",
+    ),
+    (
+        "The serial reference can have at most {room} digits with this prefix",
+        "La référence de série peut compter au plus {room} chiffres avec ce préfixe",
+    ),
+    ("About {term}", "À propos de {term}"),
+    ("A little printing clarity", "L’impression en clair"),
+    (
+        "Plain-language explanations, all in one place.",
+        "Des explications simples, réunies au même endroit.",
+    ),
+    (
+        "Search terms or explanations…",
+        "Rechercher un terme ou une explication…",
+    ),
+    (
+        "Show all printing terms",
+        "Afficher tous les termes d’impression",
+    ),
+    ("No matching terms", "Aucun terme correspondant"),
+    (
+        "Try a word such as printer, image, or barcode, or clear the search.",
+        "Essayez un mot comme imprimante, image ou code-barres, ou effacez la recherche.",
+    ),
+    (
+        "Open in your browser: {url}",
+        "Ouvrir dans le navigateur : {url}",
+    ),
+    ("Imported label", "Étiquette importée"),
+    (
+        "History path has no folder",
+        "Le chemin de l’historique n’a pas de dossier",
+    ),
+    ("No history folder", "Aucun dossier d’historique"),
+    (
+        "Printer media dimensions are invalid",
+        "Les dimensions du support de l’imprimante ne sont pas valides",
+    ),
+    (
+        "The output is too large at {dpi} DPI. Choose a lower resolution",
+        "La sortie est trop grande à {dpi} DPI. Choisissez une résolution plus basse",
+    ),
+    (
+        "Invalid paper or scaling settings",
+        "Réglages de papier ou d’échelle non valides",
+    ),
+    (
+        "Margins leave no printable area",
+        "Les marges ne laissent aucune zone imprimable",
+    ),
+    (
+        "{width_mm} mm too wide and {height_mm} mm too tall",
+        "{width_mm} mm trop large et {height_mm} mm trop haut",
+    ),
+    ("{width_mm} mm too wide", "{width_mm} mm trop large"),
+    ("{height_mm} mm too tall", "{height_mm} mm trop haut"),
+    (
+        "Content is reduced to {value}% of its source size. Small text and barcode modules may become unreadable.",
+        "Le contenu est réduit à {value}% de sa taille d’origine. Les petits textes et les barres peuvent devenir illisibles.",
+    ),
+    (
+        "Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.",
+        "Les pixels source sont agrandis. Augmenter la résolution ne restaure pas les détails manquants d’un code-barres.",
+    ),
+    (
+        "Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.",
+        "La taille physique de l’image est estimée à 300 DPI. Vérifiez les dimensions avec Taille réelle.",
+    ),
+    (
+        "Black-and-white thresholding is enabled. Inspect fine bars before printing.",
+        "Le seuillage noir et blanc est activé. Vérifiez les barres fines avant d’imprimer.",
+    ),
+    ("Open Windows printer", "Ouverture de l’imprimante Windows"),
+    (
+        "Query Windows printer",
+        "Interrogation de l’imprimante Windows",
+    ),
+    (
+        "Read Windows printer information",
+        "Lecture des informations de l’imprimante Windows",
+    ),
+    (
+        "Enumerate Windows printers",
+        "Énumération des imprimantes Windows",
+    ),
+    (
+        "Printer driver did not return print settings",
+        "Le pilote n’a renvoyé aucun réglage d’impression",
+    ),
+    (
+        "Could not load printer settings",
+        "Impossible de charger les réglages de l’imprimante",
+    ),
+    (
+        "Select a size advertised by the Windows printer",
+        "Sélectionnez un format proposé par l’imprimante Windows",
+    ),
+    (
+        "Selected printer resolution is no longer supported",
+        "La résolution choisie n’est plus prise en charge",
+    ),
+    (
+        "Invalid printer resolution",
+        "Résolution d’imprimante non valide",
+    ),
+    (
+        "Printer driver rejected the print settings",
+        "Le pilote a refusé les réglages d’impression",
+    ),
+    (
+        "Create Windows printer device context",
+        "Création du contexte d’imprimante Windows",
+    ),
+    (
+        "Printer driver did not report a usable resolution",
+        "Le pilote n’a indiqué aucune résolution exploitable",
+    ),
+    (
+        "Selected media is {width_mm} × {height_mm} mm, but the Windows driver configured {actual_w} × {actual_h} mm. Check the selected label size and driver paper setting.",
+        "Le support choisi mesure {width_mm} × {height_mm} mm, mais le pilote Windows a configuré {actual_w} × {actual_h} mm. Vérifiez le format d’étiquette et le réglage du papier dans le pilote.",
+    ),
+    (
+        "Windows printer driver returned invalid printable-area metrics",
+        "Le pilote Windows a renvoyé des mesures de zone imprimable non valides",
+    ),
+    (
+        "Printer driver changed the requested resolution",
+        "Le pilote a modifié la résolution demandée",
+    ),
+    (
+        "Printer selection has changed. Refresh printers and try again.",
+        "La sélection d’imprimante a changé. Actualisez les imprimantes et réessayez.",
+    ),
+    (
+        "Copies must be between 1 and 999",
+        "Le nombre de copies doit être compris entre 1 et 999",
+    ),
+    (
+        "Printing blocked: content would be clipped",
+        "Impression bloquée : le contenu serait rogné",
+    ),
+    (
+        "Printing blocked: content extends {value} mm beyond printable width and {value2} mm beyond printable height (left {value3}, right {value4}, top {value5}, bottom {value6}). Reduce scale, move content inward, or choose media with a larger printable area.",
+        "Impression bloquée : le contenu dépasse de {value} mm la largeur imprimable et de {value2} mm la hauteur imprimable (gauche {value3}, droite {value4}, haut {value5}, bas {value6}). Réduisez l’échelle, déplacez le contenu vers l’intérieur ou choisissez un support offrant une zone imprimable plus grande.",
+    ),
+    (
+        "Start Windows print job",
+        "Démarrage du travail d’impression Windows",
+    ),
+    ("Start label page", "Début de la page d’étiquette"),
+    (
+        "Send label raster to printer driver",
+        "Envoi de l’image de l’étiquette au pilote",
+    ),
+    ("Finish label page", "Fin de la page d’étiquette"),
+    (
+        "Submit Windows print job",
+        "Envoi du travail d’impression Windows",
+    ),
+    (
+        "Job {id} submitted to the Windows print queue",
+        "Travail {id} envoyé à la file d’impression Windows",
+    ),
+    ("Offline", "Hors ligne"),
+    ("Paused", "En pause"),
+    ("Out of paper", "Plus de papier"),
+    ("Paper jam", "Bourrage papier"),
+    ("Printer error", "Erreur d’imprimante"),
+    ("Available", "Disponible"),
+    (
+        "{printer}: {state}\nPending jobs: {cJobs}",
+        "{printer} : {state}\nTravaux en attente : {cJobs}",
+    ),
+    (
+        "Start raw {name} print job",
+        "Démarrage du travail {name} brut",
+    ),
+    (
+        "Start raw {name} label",
+        "Début de l’étiquette {name} brute",
+    ),
+    (
+        "Write raw {name} label",
+        "Écriture de l’étiquette {name} brute",
+    ),
+    (
+        "Printer accepted only {written} of {len} {name} bytes",
+        "L’imprimante n’a accepté que {written} octets {name} sur {len}",
+    ),
+    ("Finish raw {name} label", "Fin de l’étiquette {name} brute"),
+    ("Submit raw {name} job", "Envoi du travail {name} brut"),
+    (
+        "{copies} {name} copies submitted in job {id}",
+        "{copies} copies {name} envoyées dans le travail {id}",
+    ),
+    (
+        "Output is {width} × {height} mm; printer media is {w} × {h} mm. Choose matching media or change the output dimensions.",
+        "La sortie mesure {width} × {height} mm ; le support de l’imprimante {w} × {h} mm. Choisissez un support correspondant ou modifiez les dimensions de sortie.",
+    ),
+    ("Select media", "Choisir le support"),
+    (
+        "Custom — match output dimensions",
+        "Personnalisé — selon les dimensions de sortie",
+    ),
+    (
+        "{code} — driver-defined size",
+        "{code} — format défini par le pilote",
+    ),
+    (
+        "The selected printer does not support custom media",
+        "L’imprimante choisie n’accepte pas les formats personnalisés",
+    ),
+    (
+        "Custom media dimensions are invalid",
+        "Les dimensions du format personnalisé ne sont pas valides",
+    ),
+    (
+        "The printer did not report dimensions for the selected media",
+        "L’imprimante n’a pas indiqué les dimensions du support choisi",
+    ),
+    (
+        "{program} failed. Check that CUPS is running and its client utilities are installed.",
+        "Échec de {program}. Vérifiez que CUPS fonctionne et que ses utilitaires clients sont installés.",
+    ),
+    (
+        "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)",
+        "L’impression n’est pas connectée. Dans un terminal, lancez : sudo snap connect thermalprint:cups cups:cups (installez d’abord le Snap cups si nécessaire)",
+    ),
+    (
+        "This printer queue is paused or offline in CUPS",
+        "Cette file d’impression est en pause ou hors ligne dans CUPS",
+    ),
+    (
+        "This printer did not answer. It may be off or disconnected",
+        "Cette imprimante n’a pas répondu. Elle est peut-être éteinte ou débranchée",
+    ),
+    (
+        "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first.",
+        "Sélectionnez un format proposé par l’imprimante. Si le pilote n’en propose aucun, configurez d’abord une file d’étiquettes dans CUPS.",
+    ),
+    (
+        "CUPS did not accept the job",
+        "CUPS n’a pas accepté le travail",
+    ),
+    (
+        "CUPS rejected the job: {value}",
+        "CUPS a refusé le travail : {value}",
+    ),
+    ("Job submitted to CUPS", "Travail envoyé à CUPS"),
+    (
+        "No pending jobs. This does not confirm physical delivery.",
+        "Aucun travail en attente. Cela ne confirme pas l’impression effective.",
+    ),
+    (
+        "Printer selection changed",
+        "La sélection d’imprimante a changé",
+    ),
+    (
+        "CUPS rejected raw {name}: {value}",
+        "CUPS a refusé le {name} brut : {value}",
+    ),
+    (
+        "{copies} {name} copies submitted. Last job: {last}",
+        "{copies} copies {name} envoyées. Dernier travail : {last}",
+    ),
+    (
+        "Could not start {program}",
+        "Impossible de lancer {program}",
+    ),
+    (
+        "{program} did not answer within {value} seconds",
+        "{program} n’a pas répondu en {value} secondes",
+    ),
+    (
+        "Enter a phone number with digits only, such as +1 555 0100",
+        "Saisissez un numéro composé uniquement de chiffres, comme +1 555 0100",
+    ),
+    (
+        "Enter a web address without spaces",
+        "Saisissez une adresse web sans espaces",
+    ),
+    (
+        "Only http and https addresses are supported",
+        "Seules les adresses http et https sont prises en charge",
+    ),
+    ("Enter the network name", "Saisissez le nom du réseau"),
+    (
+        "Enter the password, or choose an open network",
+        "Saisissez le mot de passe ou choisissez un réseau ouvert",
+    ),
+    (
+        "Enter a name for the contact card",
+        "Saisissez un nom pour la fiche contact",
+    ),
+    (
+        "The email address does not look right",
+        "L’adresse e-mail semble incorrecte",
+    ),
+    (
+        "Enter a valid email address",
+        "Saisissez une adresse e-mail valide",
+    ),
+    (
+        "Could not create the recovery folder",
+        "Impossible de créer le dossier de récupération",
+    ),
+    (
+        "Could not store the recovery copy",
+        "Impossible d’enregistrer la copie de récupération",
+    ),
+    (
+        "The sheet settings are not valid numbers",
+        "Les réglages de la planche ne sont pas des nombres valides",
+    ),
+    (
+        "The paper size is not valid",
+        "Le format du papier n’est pas valide",
+    ),
+    (
+        "Use 1 to 50 columns and rows",
+        "Utilisez de 1 à 50 colonnes et lignes",
+    ),
+    (
+        "{columns}×{rows} labels of {label_w} × {label_h} mm do not fit on a {pw} × {ph} mm page with these margins",
+        "{columns}×{rows} étiquettes de {label_w} × {label_h} mm ne tiennent pas sur une page de {pw} × {ph} mm avec ces marges",
+    ),
+    ("There are no labels to place", "Aucune étiquette à placer"),
+    (
+        "Every label on a sheet must have the same size",
+        "Toutes les étiquettes d’une planche doivent avoir la même taille",
+    ),
+    (
+        "The sheet is too large at {dpi} DPI. Choose a lower resolution",
+        "La planche est trop grande à {dpi} DPI. Choisissez une résolution plus basse",
+    ),
+    (
+        "Could not create the logos folder",
+        "Impossible de créer le dossier des logos",
+    ),
+    (
+        "You already have {MAX_LOGOS} saved logos. Remove one first",
+        "Vous avez déjà {MAX_LOGOS} logos enregistrés. Supprimez-en un d’abord",
+    ),
+    (
+        "That file is not one of your logos",
+        "Ce fichier ne fait pas partie de vos logos",
+    ),
+    (
+        "Could not remove the logo",
+        "Impossible de supprimer le logo",
+    ),
+    (
+        "Resolve clipping before TSPL output",
+        "Corrigez le contenu rogné avant la sortie TSPL",
+    ),
+    (
+        "Design and prepare thermal labels for Windows 11.",
+        "Créez et préparez des étiquettes thermiques sous Windows 11.",
+    ),
+    (
+        "Copy ThermalPrint version information",
+        "Copier les informations de version de ThermalPrint",
+    ),
+    (
+        "{title}. {subtitle}. Opens in your browser",
+        "{title}. {subtitle}. S’ouvre dans le navigateur",
+    ),
+    (
+        "Label with an object near the edge",
+        "Étiquette avec un objet près du bord",
+    ),
+    ("TOO CLOSE TO THE EDGE", "TROP PRÈS DU BORD"),
+    (
+        "Label with a safe margin",
+        "Étiquette avec marge de sécurité",
+    ),
+    ("NEAR THE EDGE", "PRÈS DU BORD"),
+    ("Photo label", "Étiquette photo"),
+    ("Scan to track", "Scannez pour suivre"),
+    ("Demo thermal printer", "Imprimante de démo"),
+    ("Office inkjet", "Imprimante de bureau"),
+    ("Square 4 × 4", "Carrée 4 × 4"),
+    ("Legal paper", "Papier Legal"),
+    (
+        "Demo thermal printer · example queue",
+        "Imprimante thermique de démonstration · file d’exemple",
+    ),
+    (
+        "Northline · shipping label",
+        "Northline · étiquette d’expédition",
+    ),
+    (
+        "SMALL BATCH GOODS / ORDER TP-1048",
+        "PETITES SÉRIES / COMMANDE TP-1048",
+    ),
+    (
+        "FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000",
+        "EXPÉDITEUR\nNorthline Studio\n42 rue de la Démo\n00000 Ville-Exemple",
+    ),
+    ("SHIP TO", "DESTINATAIRE"),
+    (
+        "Alex Morgan\n123 Example Street\nSample City, CA 00000",
+        "Alex Martin\n123 rue de l’Exemple\n00000 Exempleville",
+    ),
+    ("DEMO LABEL / NOT POSTAGE", "EXEMPLE / NON AFFRANCHI"),
+    ("Fragile carton", "Colis fragile"),
+    (
+        "Handle with care · this side up · order TP-1048",
+        "Fragile · haut de ce côté · commande TP-1048",
+    ),
+    ("Customer label", "Étiquette client"),
+    ("Ship to: ${Name}", "Pour : ${Name}"),
+    ("Shelf tag", "Étiquette de rayon"),
+    ("Close window", "Fermer la fenêtre"),
+    ("Restore window", "Restaurer la fenêtre"),
+    ("Maximize window", "Agrandir la fenêtre"),
+    ("Minimize window", "Réduire la fenêtre"),
+    (
+        "Background printing needs a tray icon: {error}",
+        "L’impression en arrière-plan nécessite une icône de notification : {error}",
+    ),
+    (
+        "The desktop status tray is not ready.",
+        "La zone de notification du bureau n’est pas prête.",
+    ),
+    (
+        "Cannot create a tray icon. Enable your desktop's tray support and try again: {error}",
+        "Impossible de créer l’icône de notification. Activez la prise en charge par votre bureau et réessayez : {error}",
+    ),
+    (
+        "Cannot disable startup: {error}",
+        "Impossible de désactiver le démarrage automatique : {error}",
+    ),
+    (
+        "Cannot update startup: {error}",
+        "Impossible de modifier le démarrage automatique : {error}",
+    ),
+    (
+        "Duplicate protection cleared",
+        "Protection contre les doublons réinitialisée",
+    ),
+    ("Driver code: {m}", "Code du pilote : {m}"),
+    (
+        "{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+        "{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+    ),
+    (
+        "The recorded printer is unavailable. Open the label and choose a printer.",
+        "L’imprimante enregistrée est indisponible. Ouvrez l’étiquette et choisissez une imprimante.",
+    ),
+    ("Reprinting label…", "Réimpression de l’étiquette…"),
+    (
+        "Open this saved design for review before sending raw {value} again.",
+        "Ouvrez ce modèle enregistré pour le vérifier avant de renvoyer du {value} brut.",
+    ),
+    (
+        "Saved design is unavailable",
+        "Le modèle enregistré est indisponible",
+    ),
+    (
+        "The saved design changed. Open it for review before printing.",
+        "Le modèle enregistré a changé. Ouvrez-le pour le vérifier avant d’imprimer.",
+    ),
+    (
+        "Source label is unavailable",
+        "L’étiquette source est indisponible",
+    ),
+    (
+        "The source label changed. Open it for review before printing.",
+        "L’étiquette source a changé. Ouvrez-la pour la vérifier avant d’imprimer.",
+    ),
+    (
+        "Ready · Your documents stay on this computer",
+        "Prêt · Vos documents restent sur cet ordinateur",
+    ),
+    (
+        "Processing failed unexpectedly. Try another document.",
+        "Le traitement a échoué de façon inattendue. Essayez un autre document.",
+    ),
+    (
+        "Could not read the printer list",
+        "Impossible de lire la liste des imprimantes",
+    ),
+    (
+        "Rendering document at 300 DPI…",
+        "Rendu du document à 300 DPI…",
+    ),
+    (
+        "Choose shipping labels…",
+        "Choisissez des étiquettes d’expédition…",
+    ),
+    ("Labels", "Étiquettes"),
+    (
+        "Watch folder is off · {error}",
+        "Surveillance du dossier désactivée · {error}",
+    ),
+    (
+        "The watch folder is readable again",
+        "Le dossier surveillé est de nouveau lisible",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them.",
+        "{while_closed} étiquette(s) enregistrée(s) pendant que ThermalPrint était fermé ont été ajoutées depuis le dossier surveillé et seront imprimées automatiquement. Appuyez sur Annuler ou mettez l’impression auto en pause pour les arrêter.",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder.",
+        "{while_closed} étiquette(s) enregistrée(s) pendant que ThermalPrint était fermé ont été ajoutées depuis le dossier surveillé.",
+    ),
+    (
+        "{count} new label(s) from the watch folder are waiting in Import & Convert",
+        "{count} nouvelle(s) étiquette(s) du dossier surveillé attendent dans Importer et convertir",
+    ),
+    (
+        "Cannot read the watch folder, still trying · {error}",
+        "Dossier surveillé illisible, nouvelle tentative en cours · {error}",
+    ),
+    (
+        "Select printer media",
+        "Sélectionnez le support de l’imprimante",
+    ),
+    (
+        "Review every queued label before printing all",
+        "Vérifiez chaque étiquette de la file avant de tout imprimer",
+    ),
+    (
+        "Submitting labels to CUPS in order…",
+        "Envoi des étiquettes à CUPS dans l’ordre…",
+    ),
+    (
+        "Submitting labels to Windows in order…",
+        "Envoi des étiquettes à Windows dans l’ordre…",
+    ),
+    (
+        "All labels submitted to CUPS in order",
+        "Toutes les étiquettes ont été envoyées à CUPS dans l’ordre",
+    ),
+    (
+        "All labels submitted to Windows in order",
+        "Toutes les étiquettes ont été envoyées à Windows dans l’ordre",
+    ),
+    (
+        "{count} label(s) failed and stayed in the queue · first, label {value}: {e}",
+        "{count} étiquette(s) en échec, restées dans la file · la première, étiquette {value} : {e}",
+    ),
+    (
+        "Stopped at label {value}: {e}",
+        "Arrêt à l’étiquette {value} : {e}",
+    ),
+    ("Preparing label…", "Préparation de l’étiquette…"),
+    (
+        "Printer switched to {name} for labels from the watch folder",
+        "Imprimante remplacée par {name} pour les étiquettes du dossier surveillé",
+    ),
+    (
+        "Label {value} of {count} ready for review",
+        "Étiquette {value} sur {count} prête à vérifier",
+    ),
+    (
+        "Printed automatically · {name} · {detail}",
+        "Imprimé automatiquement · {name} · {detail}",
+    ),
+    (
+        "Printed automatically: {name}",
+        "Imprimé automatiquement : {name}",
+    ),
+    (
+        "Adjust layout to resolve clipping",
+        "Ajustez la mise en page pour éviter le rognage",
+    ),
+    (
+        "Label ready · Inspect barcode detail before printing",
+        "Étiquette prête · Vérifiez les codes-barres avant d’imprimer",
+    ),
+    (
+        "Could not list printers: {e}",
+        "Impossible de lister les imprimantes : {e}",
+    ),
+    (
+        "No printers found. Add a label printer in your system settings; export is available.",
+        "Aucune imprimante trouvée. Ajoutez une imprimante d’étiquettes dans les réglages système ; l’export reste disponible.",
+    ),
+    ("CUPS printers refreshed", "Imprimantes CUPS actualisées"),
+    (
+        "Windows printers refreshed",
+        "Imprimantes Windows actualisées",
+    ),
+    (
+        "{detail} · {submitted}/{total} submitted",
+        "{detail} · {submitted}/{total} envoyées",
+    ),
+    ("Ready", "Prêt"),
+    (
+        "Could not save preferences: {e}",
+        "Impossible d’enregistrer les préférences : {e}",
+    ),
+    ("Select a CUPS printer", "Sélectionnez une imprimante CUPS"),
+    (
+        "Select a Windows printer",
+        "Sélectionnez une imprimante Windows",
+    ),
+    ("Submitting to CUPS…", "Envoi à CUPS…"),
+    ("Submitting to Windows…", "Envoi à Windows…"),
+    (
+        "Submitted · {submitted}. Use Job status to check the queue.",
+        "Envoyé · {submitted}. Utilisez État du travail pour vérifier la file.",
+    ),
+    (
+        "Cannot update print history: {error}",
+        "Impossible de mettre à jour l’historique d’impression : {error}",
+    ),
+    (
+        "Printed, but could not move a label to Processed · {e}",
+        "Imprimé, mais impossible de déplacer une étiquette vers Processed · {e}",
+    ),
+    (
+        "{count} label(s) moved to {value}",
+        "{count} étiquette(s) déplacée(s) vers {value}",
+    ),
+    ("no printer is selected", "aucune imprimante sélectionnée"),
+    (
+        "the selected printer is not available",
+        "l’imprimante sélectionnée est indisponible",
+    ),
+    ("no printer media is selected", "aucun support sélectionné"),
+    (
+        "Automatic printing is paused, so {name} was not printed.",
+        "L’impression automatique est en pause : {name} n’a pas été imprimé.",
+    ),
+    (
+        "{name} was not printed automatically · {reason}",
+        "{name} n’a pas été imprimé automatiquement · {reason}",
+    ),
+    (
+        "Cannot check duplicate labels: {e}",
+        "Impossible de vérifier les doublons : {e}",
+    ),
+    (
+        "{name} matches a label already submitted or awaiting review. Use Print manually for another copy.",
+        "{name} correspond à une étiquette déjà envoyée ou à vérifier. Imprimez manuellement pour un autre exemplaire.",
+    ),
+    (
+        "Automatic printing is limited to {per_minute} labels per minute; the rest are waiting.",
+        "L’impression automatique est limitée à {per_minute} étiquettes par minute ; les autres attendent.",
+    ),
+    (
+        "Printing {name} automatically…",
+        "Impression automatique de {name}…",
+    ),
+    (
+        "The label changed during its countdown. Review it before printing.",
+        "L’étiquette a changé pendant le compte à rebours. Vérifiez-la avant d’imprimer.",
+    ),
+    (
+        "Automatic printing paused · {reason}",
+        "Impression automatique mise en pause · {reason}",
+    ),
+    (
+        "Automatic printing is paused · {reason}",
+        "L’impression automatique est en pause · {reason}",
+    ),
+    (
+        "Automatic printing is paused. {waiting} waiting label(s) stay in the queue.",
+        "L’impression automatique est en pause. {waiting} étiquette(s) en attente restent dans la file.",
+    ),
+    (
+        "Automatic printing is paused.",
+        "L’impression automatique est en pause.",
+    ),
+    (
+        "Automatic printing resumed.",
+        "Impression automatique reprise.",
+    ),
+    (
+        "Nothing to undo: the files were already moved or replaced",
+        "Rien à annuler : les fichiers ont déjà été déplacés ou remplacés",
+    ),
+    (
+        "{count} label(s) moved back to the watch folder and added to the queue",
+        "{count} étiquette(s) replacée(s) dans le dossier surveillé et ajoutée(s) à la file",
+    ),
+    ("Submitting alignment test…", "Envoi du test d’alignement…"),
+    (
+        "Alignment test submitted · {value}",
+        "Test d’alignement envoyé · {value}",
+    ),
+    ("Exporting label…", "Exportation de l’étiquette…"),
+    (
+        "{count} label(s) were still in the queue when you last closed the app.",
+        "{count} étiquette(s) étaient encore dans la file à la dernière fermeture.",
+    ),
+    (
+        "That label is no longer available. Add the file again with Add labels…",
+        "Cette étiquette n’est plus disponible. Ajoutez de nouveau le fichier avec Ajouter des étiquettes…",
+    ),
+    (
+        "Open a past label to review it. Nothing prints until you press Print.",
+        "Ouvrez une ancienne étiquette pour la vérifier. Rien ne s’imprime avant que vous appuyiez sur Imprimer.",
+    ),
+    ("Driver default", "Valeur du pilote"),
+    (
+        "Check Windows print queue status",
+        "Vérifier l’état de la file Windows",
+    ),
+    ("Checking CUPS queue…", "Vérification de la file CUPS…"),
+    (
+        "Checking Windows print queue…",
+        "Vérification de la file Windows…",
+    ),
+    (
+        "Windows accepted the job. Check the printed label and scan its barcode.",
+        "Windows a accepté le travail. Vérifiez l’étiquette imprimée et scannez son code-barres.",
+    ),
+    (
+        "Label {value} of {count}: {name}",
+        "Étiquette {value} sur {count} : {name}",
+    ),
+    ("Review", "À vérifier"),
+    ("Region {value}", "Zone {value}"),
+    (
+        "Queue all {count} detected regions",
+        "Mettre en file les {count} zones détectées",
+    ),
+    (
+        "Review each detected region before printing all",
+        "Vérifiez chaque zone détectée avant de tout imprimer",
+    ),
+    (
+        "Refresh available Windows printers",
+        "Actualiser les imprimantes Windows disponibles",
+    ),
+    (
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+        "{value} : {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+    ),
+    (
+        "Check jobs submitted to the selected Windows printer",
+        "Vérifier les travaux envoyés à l’imprimante Windows sélectionnée",
+    ),
+    (
+        "Automatic print cancelled. The label stays in the queue.",
+        "Impression automatique annulée. L’étiquette reste dans la file.",
+    ),
+    (
+        "Could not create the templates folder",
+        "Impossible de créer le dossier des modèles",
+    ),
+    (
+        "You already have {MAX_TEMPLATES} templates. Remove one first",
+        "Vous avez déjà {MAX_TEMPLATES} modèles. Supprimez-en un d’abord",
+    ),
+    (
+        "That file is not one of your templates",
+        "Ce fichier ne fait pas partie de vos modèles",
+    ),
+    (
+        "Could not remove the template",
+        "Impossible de supprimer le modèle",
+    ),
+    ("Cannot read {value}", "Impossible de lire {value}"),
+    ("Cannot create {value}", "Impossible de créer {value}"),
+    (
+        "Cannot move {value} to {value2}",
+        "Impossible de déplacer {value} vers {value2}",
+    ),
+    (
+        "Cannot move {value} back to {value2}",
+        "Impossible de replacer {value} dans {value2}",
+    ),
+    (
+        "The Snap can read your home folder only. For folders on other drives, run: sudo snap connect thermalprint:removable-media",
+        "Le Snap ne peut lire que votre dossier personnel. Pour les dossiers d’autres disques, lancez : sudo snap connect thermalprint:removable-media",
+    ),
+    (
+        "The Snap cannot read hidden folders. Choose a folder such as Downloads.",
+        "Le Snap ne peut pas lire les dossiers cachés. Choisissez un dossier comme Téléchargements.",
+    ),
+    ("{value} is not a folder", "{value} n’est pas un dossier"),
+    (
+        "Resolve clipping before ZPL output",
+        "Corrigez le contenu rogné avant la sortie ZPL",
+    ),
+    ("Start with an empty canvas", "Partir d’un canevas vide"),
+    (
+        "Custom shipment address layout",
+        "Mise en page d’adresse d’expédition personnalisée",
+    ),
+    (
+        "Compact sender details",
+        "Coordonnées compactes de l’expéditeur",
+    ),
+    ("Product name and Code 128", "Nom du produit et Code 128"),
+    ("Item and stock code", "Article et code de stock"),
+    ("Scannable URL or text", "URL ou texte à scanner"),
+    ("Asset name and code", "Nom et code de l’équipement"),
+    ("Large location text", "Texte d’emplacement en grand"),
+    ("Product and price", "Produit et prix"),
+    ("Large centered name", "Grand nom centré"),
+    ("Handling warning", "Consigne de manutention"),
+    (
+        "Windows manages printers, drivers, and queued jobs. After submitting a job, check the physical output.",
+        "Windows gère les imprimantes, les pilotes et les travaux en file. Après l’envoi, vérifiez l’impression obtenue.",
+    ),
+    (
+        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System : le service d’impression de Linux. Il gère imprimantes, pilotes et files d’attente. Un travail accepté par CUPS a été envoyé, pas forcément imprimé.",
+    ),
+    (
+        "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
+        "Points par pouce : la résolution de rendu ou d’impression d’une étiquette. Utilisez celle de votre imprimante pour des textes et des codes nets.",
+    ),
+    (
+        "Portable Document Format: a document format that preserves page size and layout, useful for sharing and printing labels.",
+        "Portable Document Format : un format qui préserve la taille et la mise en page, pratique pour partager et imprimer des étiquettes.",
+    ),
+    (
+        "Portable Network Graphics: a lossless image format that preserves sharp text and barcode edges.",
+        "Portable Network Graphics : un format d’image sans perte qui garde nets les textes et les bords des codes-barres.",
+    ),
+    (
+        "Scalable Vector Graphics: an image format that keeps shapes and text sharp when resized.",
+        "Scalable Vector Graphics : un format d’image qui garde formes et textes nets lors du redimensionnement.",
+    ),
+    (
+        "Zebra Programming Language: printer commands for compatible label printers. Raw ZPL bypasses normal driver processing and requires a compatible printer and queue.",
+        "Zebra Programming Language : des commandes pour imprimantes d’étiquettes compatibles. Le ZPL brut contourne le traitement du pilote et exige une imprimante et une file compatibles.",
+    ),
+    (
+        "Quick Response code: a square barcode that can store a web address or text and be scanned with a phone or compatible scanner.",
+        "Code Quick Response : un code carré pouvant contenir une adresse web ou du texte, lisible avec un téléphone ou un lecteur compatible.",
+    ),
+    (
+        "European Article Number: a retail product barcode standard. EAN-13 uses 13 digits, including a check digit.",
+        "European Article Number : une norme de code-barres pour le commerce. EAN-13 compte 13 chiffres, clé de contrôle comprise.",
+    ),
+    (
+        "Universal Product Code: a retail product barcode standard. UPC-A uses 12 digits, including a check digit.",
+        "Universal Product Code : une norme de code-barres pour le commerce. UPC-A compte 12 chiffres, clé de contrôle comprise.",
+    ),
+    (
+        "Stock keeping unit: your own identifier for a product or inventory item.",
+        "Stock keeping unit : votre propre identifiant pour un produit ou un article en stock.",
+    ),
+    (
+        "A compressed photo format. Compression can blur barcode edges; prefer PDF or PNG when available.",
+        "Un format photo compressé. La compression peut flouter les bords des codes-barres ; préférez le PDF ou le PNG.",
+    ),
+    (
+        "Tagged Image File Format: an image format often used for scanned documents.",
+        "Tagged Image File Format : un format d’image souvent utilisé pour les documents numérisés.",
+    ),
+    (
+        "Bitmap: a raster image format that stores an image as pixels.",
+        "Bitmap : un format matriciel qui enregistre une image sous forme de pixels.",
+    ),
+    (
+        "An image format that supports compressed pictures. Lossy compression can soften fine barcode detail.",
+        "Un format d’image compressé. La compression avec perte peut adoucir les détails fins des codes-barres.",
+    ),
+    ("Windows print queue", "File d’impression Windows"),
+    ("Printers & quality", "Imprimantes et qualité"),
+    ("Documents & images", "Documents et images"),
+    ("Barcodes & inventory", "Codes-barres et stock"),
+    ("Add Rectangle", "Ajouter un rectangle"),
+    ("Add Ellipse", "Ajouter une ellipse"),
+    ("Add Line", "Ajouter une ligne"),
+    ("Add Horizontal divider", "Ajouter un séparateur horizontal"),
+    ("Add Vertical divider", "Ajouter un séparateur vertical"),
+    ("Add text", "Ajouter du texte"),
+    ("Add address", "Ajouter une adresse"),
+    ("Add Code 128", "Ajouter un Code 128"),
+    ("Add QR code", "Ajouter un code QR"),
+    ("Add image / logo...", "Ajouter une image ou un logo..."),
+    ("Choose a label template", "Choisir un modèle d’étiquette"),
+    ("numbers", "numéros"),
+    ("row", "ligne"),
+    ("label", "étiquette"),
+    (
+        "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper.",
+        "Le contenu dépasse la zone imprimable : {exceeds}. L’impression est bloquée. Utilisez Ajuster, pivotez, réduisez l’échelle ou choisissez un papier plus grand.",
+    ),
+    ("Printed with ThermalPrint", "Imprimé avec ThermalPrint"),
+];
+
+const PT: &[(&str, &str)] = &[
+    ("No matches", "Nenhum resultado"),
+    ("Open ThermalPrint", "Abrir o ThermalPrint"),
+    ("Check barcodes", "Verificar códigos"),
+    ("Background printing", "Impressão em segundo plano"),
+    (
+        "Keep running when the window is closed",
+        "Continuar em execução ao fechar a janela",
+    ),
+    (
+        "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
+        "O menu da bandeja abre o ThermalPrint, pausa a impressão automática ou encerra o aplicativo. O computador precisa estar ligado e ativo.",
+    ),
+    ("Start at login", "Iniciar com a sessão"),
+    (
+        "Automatic printing checks file contents to prevent repeat prints, even after a file is renamed.",
+        "A impressão automática verifica o conteúdo dos arquivos para evitar impressões repetidas, mesmo que o arquivo seja renomeado.",
+    ),
+    (
+        "Clear duplicate protection…",
+        "Limpar proteção contra duplicatas…",
+    ),
+    (
+        "Clear duplicate protection?",
+        "Limpar proteção contra duplicatas?",
+    ),
+    (
+        "Previously printed files can print automatically again if they arrive in the watch folder.",
+        "Arquivos já impressos poderão ser impressos automaticamente de novo se chegarem à pasta monitorada.",
+    ),
+    (
+        "Clear duplicate protection",
+        "Limpar proteção contra duplicatas",
+    ),
+    (
+        "Printer setup assistant",
+        "Assistente de configuração da impressora",
+    ),
+    (
+        "Set up printer and label stock",
+        "Configurar impressora e etiquetas",
+    ),
+    ("Next", "Avançar"),
+    ("Print one test label", "Imprimir uma etiqueta de teste"),
+    ("Close assistant", "Fechar assistente"),
+    ("Saved label stock", "Etiquetas salvas"),
+    ("Stock profile name", "Nome do perfil de etiquetas"),
+    ("Save stock profile", "Salvar perfil de etiquetas"),
+    ("Reprint…", "Reimprimir…"),
+    (
+        "Review and reprint with the recorded settings",
+        "Revisar e reimprimir com os ajustes registrados",
+    ),
+    ("Reprint label?", "Reimprimir etiqueta?"),
+    (
+        "This sends another print job using the recorded settings.",
+        "Isto envia outro trabalho de impressão com os ajustes registrados.",
+    ),
+    ("Reprint", "Reimprimir"),
+    ("Cable flag", "Bandeira para cabo"),
+    (
+        "Matching cable IDs on both sides of a fold",
+        "Identificações iguais nos dois lados da dobra",
+    ),
+    ("Price and barcode", "Preço e código de barras"),
+    (
+        "Product, price, and scannable stock code",
+        "Produto, preço e código de estoque legível por leitor",
+    ),
+    ("Shelf barcode", "Código de prateleira"),
+    (
+        "Shelf location with a stock barcode",
+        "Localização na prateleira com código de barras de estoque",
+    ),
+    ("Small product QR", "QR pequeno de produto"),
+    (
+        "Compact product details and QR code",
+        "Dados compactos do produto e código QR",
+    ),
+    ("Printing", "Imprimindo"),
+    (
+        "Print labels automatically?",
+        "Imprimir etiquetas automaticamente?",
+    ),
+    (
+        "Every label that lands in the watch folder will print by itself, without you pressing Print. A folder used only for labels is safest.",
+        "Cada etiqueta que chegar à pasta monitorada será impressa sozinha, sem você clicar em Imprimir. O mais seguro é usar uma pasta só para etiquetas.",
+    ),
+    (
+        "This looks like your Downloads folder: an invoice or any other PDF saved there could print too. A separate folder just for labels is safer.",
+        "Esta parece ser a sua pasta de Downloads: uma fatura ou qualquer outro PDF salvo nela também poderia ser impresso. É mais seguro usar uma pasta separada só para etiquetas.",
+    ),
+    (
+        "Only single-page labels whose crop needs no review print. Each one waits 5 seconds with a Cancel button, and Pause stops everything.",
+        "Só são impressas etiquetas de uma página cujo recorte não precisa de revisão. Cada uma espera 5 segundos com um botão Cancelar, e Pausar interrompe tudo.",
+    ),
+    ("Turn on", "Ativar"),
+    ("auto-print paused", "impressão automática pausada"),
+    ("auto-print on", "impressão automática ativada"),
+    ("Resume auto-print", "Retomar impressão automática"),
+    ("Pause auto-print", "Pausar impressão automática"),
+    (
+        "Stop or restart printing labels by themselves. Waiting labels stay in the queue.",
+        "Interrompe ou retoma a impressão automática de etiquetas. As etiquetas em espera continuam na fila.",
+    ),
+    (
+        "Print labels automatically",
+        "Imprimir etiquetas automaticamente",
+    ),
+    (
+        "Print labels that land in this folder by themselves. Only single-page labels whose crop needs no review print; the rest wait in the queue. Off until you turn it on.",
+        "Imprime sozinho as etiquetas que chegam a esta pasta. Só são impressas etiquetas de uma página cujo recorte não precisa de revisão; as demais esperam na fila. Desativado até você ativar.",
+    ),
+    ("Only files named", "Somente arquivos chamados"),
+    (
+        "Leave empty to print every label. Use * for any letters and ? for one letter; separate several names with commas.",
+        "Deixe vazio para imprimir todas as etiquetas. Use * para quaisquer caracteres e ? para um caractere; separe vários nomes com vírgulas.",
+    ),
+    (
+        "File names that print automatically",
+        "Nomes de arquivos impressos automaticamente",
+    ),
+    ("Most per minute", "Máximo por minuto"),
+    (
+        "A burst of files cannot print more labels than this in one minute; the rest wait.",
+        "Uma leva de arquivos não pode imprimir mais etiquetas do que isto em um minuto; o restante espera.",
+    ),
+    (
+        "Most labels printed automatically per minute",
+        "Máximo de etiquetas impressas automaticamente por minuto",
+    ),
+    ("Safe margin", "Margem de segurança"),
+    (
+        "Keep content this far from the label's edge. It is shaded on the canvas and objects inside it are flagged, even when the printer's driver reports no unprintable border. It is remembered for each printer.",
+        "Mantenha o conteúdo a esta distância da borda da etiqueta. A área é sombreada na área de desenho e os objetos dentro dela são sinalizados, mesmo quando o driver da impressora não informa nenhuma borda não imprimível. O valor é lembrado para cada impressora.",
+    ),
+    (
+        "Safe margin in millimeters",
+        "Margem de segurança em milímetros",
+    ),
+    (
+        "These objects reach into the unprintable border or your safe margin and may be cut off:",
+        "Estes objetos invadem a borda não imprimível ou a sua margem de segurança e podem ser cortados:",
+    ),
+    (
+        "Choose a printer in Print Center to see its unprintable border, or set a safe margin in the View menu.",
+        "Escolha uma impressora na Central de impressão para ver a borda não imprimível dela, ou defina uma margem de segurança no menu Exibir.",
+    ),
+    (
+        "Select printer media in Print Center to see its unprintable border, or set a safe margin in the View menu.",
+        "Selecione a mídia da impressora na Central de impressão para ver a borda não imprimível, ou defina uma margem de segurança no menu Exibir.",
+    ),
+    (
+        "Choose media that matches this label's size to see the printer's unprintable border, or set a safe margin in the View menu.",
+        "Escolha uma mídia que corresponda ao tamanho desta etiqueta para ver a borda não imprimível da impressora, ou defina uma margem de segurança no menu Exibir.",
+    ),
+    (
+        "The printer's driver reports no unprintable border for this media. Set a safe margin in the View menu to keep content away from the edge.",
+        "O driver da impressora não informa nenhuma borda não imprimível para esta mídia. Defina uma margem de segurança no menu Exibir para manter o conteúdo longe da borda.",
+    ),
+    (
+        "Keeps designs this far from the label's edge. Use it when your printer cuts off the edges but its driver reports no unprintable border. It is remembered for each printer.",
+        "Mantém os desenhos a esta distância da borda da etiqueta. Use quando a impressora corta as bordas, mas o driver não informa nenhuma borda não imprimível. O valor é lembrado para cada impressora.",
+    ),
+    ("Logo in the center", "Logotipo no centro"),
+    (
+        "A logo hides part of the code. ThermalPrint keeps it small enough, and uses the highest error correction, so phones can still scan it.",
+        "Um logotipo encobre parte do código. O ThermalPrint o mantém pequeno o bastante e usa a maior correção de erros, para que celulares ainda consigam lê-lo.",
+    ),
+    ("Add logo…", "Adicionar logotipo…"),
+    ("Change logo…", "Trocar logotipo…"),
+    ("Remove logo", "Remover logotipo"),
+    ("Choose a saved logo", "Escolher um logotipo salvo"),
+    ("Logo size", "Tamanho do logotipo"),
+    (
+        "The share of the code's width that is cleared for the logo",
+        "A parte da largura do código que é liberada para o logotipo",
+    ),
+    (
+        "Largest size that scans reliably:",
+        "Maior tamanho com leitura confiável:",
+    ),
+    (
+        "Error correction is set to High while a logo is used.",
+        "A correção de erros fica em Alta enquanto houver um logotipo.",
+    ),
+    (
+        "The code is small for a logo. Make it at least this wide:",
+        "O código é pequeno para um logotipo. Use pelo menos esta largura:",
+    ),
+    ("No printer selected", "Nenhuma impressora selecionada"),
+    (
+        "No recent documents yet. Labels you open will appear here.",
+        "Ainda não há documentos recentes. As etiquetas que você abrir aparecerão aqui.",
+    ),
+    ("Reviewed", "Revisada"),
+    (
+        "Print this label (Ctrl+P)",
+        "Imprimir esta etiqueta (Ctrl+P)",
+    ),
+    ("Add a label first", "Adicione uma etiqueta primeiro"),
+    (
+        "The preview is still being prepared",
+        "A pré-visualização ainda está sendo preparada",
+    ),
+    (
+        "The label would be clipped. Adjust the layout",
+        "A etiqueta seria cortada. Ajuste o layout",
+    ),
+    (
+        "Tick Reviewed once you have checked the crop",
+        "Marque Revisada depois de conferir o recorte",
+    ),
+    (
+        "Wait for the current operation to finish",
+        "Aguarde a operação atual terminar",
+    ),
+    ("Undo", "Desfazer"),
+    ("Dismiss", "Dispensar"),
+    ("Watching", "Monitorando"),
+    ("Hide this", "Ocultar"),
+    ("Turn watching back on", "Reativar o monitoramento"),
+    ("Recent messages", "Mensagens recentes"),
+    ("Show recent messages", "Mostrar mensagens recentes"),
+    ("Add from Processed…", "Adicionar da pasta Processed…"),
+    (
+        "Keep going if a label fails",
+        "Continuar se uma etiqueta falhar",
+    ),
+    ("Open Import & Convert", "Abrir Importar e converter"),
+    ("Messages", "Mensagens"),
+    ("Will print", "Será impresso"),
+    (
+        "Labels added from now on count as reviewed, so Print all does not wait for you to check each crop. Turn this on only for labels whose layout you trust.",
+        "As etiquetas adicionadas a partir de agora contam como revisadas, para que Imprimir tudo não espere você conferir cada recorte. Ative isto apenas para etiquetas em cujo layout você confia.",
+    ),
+    (
+        "Choose labels from the Processed folder to print them again",
+        "Escolha etiquetas da pasta Processed para imprimi-las de novo",
+    ),
+    (
+        "Print all skips a label that fails and continues with the rest. Failed labels stay in the queue.",
+        "Imprimir tudo pula a etiqueta que falhar e continua com as demais. As etiquetas com falha ficam na fila.",
+    ),
+    ("Nothing yet", "Nada ainda"),
+    ("Current printer", "Impressora atual"),
+    (
+        "Printer for watched labels",
+        "Impressora para etiquetas monitoradas",
+    ),
+    (
+        "Skip review for automatic crops",
+        "Dispensar revisão em recortes automáticos",
+    ),
+    ("Get ready to print", "Prepare-se para imprimir"),
+    (
+        "Choose your label printer in Import & Convert",
+        "Escolha a impressora de etiquetas em Importar e converter",
+    ),
+    (
+        "Add your label printer in your system settings, then reopen the app",
+        "Adicione a impressora de etiquetas nas configurações do sistema e reabra o aplicativo",
+    ),
+    (
+        "Choose the label size your printer has loaded",
+        "Escolha o tamanho de etiqueta carregado na impressora",
+    ),
+    (
+        "Optional: watch a folder such as Downloads so new labels appear by themselves",
+        "Opcional: monitore uma pasta, como Downloads, para que etiquetas novas apareçam sozinhas",
+    ),
+    ("Restore your last queue?", "Restaurar a última fila?"),
+    (
+        "Move printed labels to a Processed folder",
+        "Mover etiquetas impressas para uma pasta Processed",
+    ),
+    (
+        "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
+        "Depois de impressas, as etiquetas da pasta monitorada são removidas da fila e movidas para uma pasta Processed dentro dela. Etiquetas adicionadas de outros lugares não são movidas.",
+    ),
+    ("About ThermalPrint", "Sobre o ThermalPrint"),
+    ("Add labels…", "Adicionar etiquetas…"),
+    ("Advanced driver resolution", "Resolução avançada do driver"),
+    ("Copies", "Cópias"),
+    ("Height", "Altura"),
+    ("Width", "Largura"),
+    ("W", "L"),
+    ("H", "A"),
+    (
+        "Import PDF or image labels (Ctrl+O)",
+        "Importar etiquetas em PDF ou imagem (Ctrl+O)",
+    ),
+    ("Printing service: CUPS", "Serviço de impressão: CUPS"),
+    (
+        "Refresh available CUPS printers",
+        "Atualizar impressoras CUPS disponíveis",
+    ),
+    ("Rendering DPI", "DPI de renderização"),
+    ("Save", "Salvar"),
+    ("Serial variable", "Variável de série"),
+    (
+        "Swap label width and height",
+        "Trocar largura e altura da etiqueta",
+    ),
+    ("Swap portrait / landscape", "Alternar retrato / paisagem"),
+    ("Templates", "Modelos"),
+    ("Zoom in", "Ampliar"),
+    ("Zoom out", "Reduzir"),
+    (
+        "A successful submission means CUPS accepted the job; check physical output and barcode readability.",
+        "Um envio bem-sucedido significa que o CUPS aceitou o trabalho; confira a impressão e a leitura dos códigos de barras.",
+    ),
+    ("Actual size", "Tamanho real"),
+    (
+        "Add new PDF and image labels automatically when they appear in a folder, such as Downloads. Files already there when you turn this on are ignored; labels saved while ThermalPrint is closed are added when it opens.",
+        "Adiciona automaticamente novas etiquetas em PDF e imagem quando aparecem em uma pasta, como Downloads. Os arquivos que já estiverem lá quando você ativar são ignorados; etiquetas salvas com o ThermalPrint fechado são adicionadas quando ele abre.",
+    ),
+    ("Alignment", "Alinhamento"),
+    ("Back", "Voltar"),
+    ("Backward", "Para trás"),
+    (
+        "Barcode or QR code content",
+        "Conteúdo do código de barras ou QR",
+    ),
+    (
+        "Black-and-white threshold (advanced)",
+        "Limiar de preto e branco (avançado)",
+    ),
+    ("Bold", "Negrito"),
+    ("Cancel", "Cancelar"),
+    ("Center", "Centro"),
+    (
+        "Check CUPS job status",
+        "Verificar status do trabalho no CUPS",
+    ),
+    (
+        "Check jobs submitted to the selected CUPS printer",
+        "Verificar os trabalhos enviados à impressora CUPS selecionada",
+    ),
+    (
+        "Check jobs submitted to the selected printer",
+        "Verificar os trabalhos enviados à impressora selecionada",
+    ),
+    (
+        "Check the original crop, then confirm it in the left panel.",
+        "Confira o recorte original e confirme no painel esquerdo.",
+    ),
+    ("Choose CSV file…", "Escolher arquivo CSV…"),
+    (
+        "Choose a printer in Print Center first.",
+        "Primeiro escolha uma impressora na Central de impressão.",
+    ),
+    (
+        "Choose a printer in Print Center to print this design. Export is available without a printer.",
+        "Escolha uma impressora na Central de impressão para imprimir este desenho. A exportação está disponível sem impressora.",
+    ),
+    ("Choose folder…", "Escolher pasta…"),
+    ("Clear", "Limpar"),
+    ("Clear history", "Limpar histórico"),
+    ("Close", "Fechar"),
+    ("Copy version information", "Copiar informações da versão"),
+    ("Credits and license", "Créditos e licença"),
+    ("Custom scale", "Escala personalizada"),
+    (
+        "Default processing preserves tones. Thresholding can damage fine barcode detail.",
+        "O processamento padrão preserva os tons. O limiar pode danificar detalhes finos de códigos de barras.",
+    ),
+    ("Delete", "Excluir"),
+    (
+        "Delete all selected objects",
+        "Excluir todos os objetos selecionados",
+    ),
+    ("Delete selected", "Excluir selecionados"),
+    ("Delete selected objects", "Excluir objetos selecionados"),
+    (
+        "Design a custom label or prepare a downloaded shipping label.",
+        "Crie uma etiqueta personalizada ou prepare uma etiqueta de envio baixada.",
+    ),
+    (
+        "Design and prepare thermal labels for Linux.",
+        "Crie e prepare etiquetas térmicas no Linux.",
+    ),
+    ("Discard", "Descartar"),
+    (
+        "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
+        "Arraste para desenhar. Arraste dentro para mover; arraste um canto para redimensionar. As coordenadas do recorte referem-se à página original.",
+    ),
+    (
+        "Drag to move · square to resize · circle to rotate · Shift: 15°",
+        "Arraste para mover · quadrado redimensiona · círculo gira · Shift: 15°",
+    ),
+    (
+        "Drag to rotate freely. Hold Shift to snap to 15°.",
+        "Arraste para girar livremente. Segure Shift para ajustar em passos de 15°.",
+    ),
+    ("Driver default resolution", "Resolução padrão do driver"),
+    (
+        "Drop PDFs or images to build a print queue",
+        "Solte PDFs ou imagens para montar uma fila de impressão",
+    ),
+    (
+        "Drop a downloaded label anywhere.",
+        "Solte uma etiqueta baixada em qualquer lugar.",
+    ),
+    ("Duplicate", "Duplicar"),
+    (
+        "Duplicate selected objects (Ctrl+D)",
+        "Duplicar objetos selecionados (Ctrl+D)",
+    ),
+    (
+        "Embedded image. Resize with W/H or the canvas handle.",
+        "Imagem incorporada. Redimensione com L/A ou pela alça na área de desenho.",
+    ),
+    (
+        "Enter your real product code or reference",
+        "Digite o código ou a referência real do produto",
+    ),
+    (
+        "Every row is checked first; nothing prints if a row has a problem.",
+        "Todas as linhas são verificadas antes; nada é impresso se alguma tiver problema.",
+    ),
+    ("Explore ThermalPrint", "Conheça o ThermalPrint"),
+    (
+        "Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Exporte um CSV da sua planilha. Os nomes das colunas não diferenciam maiúsculas e minúsculas; ${serial} conta a partir do número de série do desenho.",
+    ),
+    ("Export", "Exportar"),
+    (
+        "Export the prepared label as PDF",
+        "Exportar a etiqueta preparada como PDF",
+    ),
+    (
+        "Export the prepared label as PNG",
+        "Exportar a etiqueta preparada como PNG",
+    ),
+    ("File", "Arquivo"),
+    ("Filled", "Preenchido"),
+    (
+        "Fit label to canvas and reset panning",
+        "Ajustar a etiqueta à área de desenho e redefinir a posição",
+    ),
+    (
+        "Fit label to the preview area",
+        "Ajustar a etiqueta à área de pré-visualização",
+    ),
+    ("Fit within paper", "Ajustar ao papel"),
+    ("Focus canvas", "Focar na área de desenho"),
+    ("Font size in points", "Tamanho da fonte em pontos"),
+    ("Forward", "Para frente"),
+    (
+        "From any marketplace or carrier. No account needed.",
+        "De qualquer loja virtual ou transportadora. Sem conta.",
+    ),
+    (
+        "Hide navigation and properties to expand the canvas",
+        "Ocultar navegação e propriedades para ampliar a área de desenho",
+    ),
+    ("Horizontal", "Horizontal"),
+    (
+        "Horizontal print offset in millimeters",
+        "Deslocamento horizontal de impressão em milímetros",
+    ),
+    (
+        "I checked the crop and barcode edges",
+        "Conferi o recorte e as bordas dos códigos de barras",
+    ),
+    (
+        "If the loaded paper matches the printer media, match the output below. Otherwise select media that matches the label size you want.",
+        "Se o papel carregado corresponder à mídia da impressora, ajuste a saída abaixo. Caso contrário, selecione uma mídia do tamanho de etiqueta que você quer.",
+    ),
+    (
+        "If the loaded paper matches the printer media, use the button below. To keep the current label size, choose matching media in Print Center instead.",
+        "Se o papel carregado corresponder à mídia da impressora, use o botão abaixo. Para manter o tamanho atual da etiqueta, escolha uma mídia correspondente na Central de impressão.",
+    ),
+    ("Job status", "Status do trabalho"),
+    ("Label", "Etiqueta"),
+    (
+        "Label height in millimeters",
+        "Altura da etiqueta em milímetros",
+    ),
+    ("Label name", "Nome da etiqueta"),
+    (
+        "Label setup (no selection)",
+        "Configuração da etiqueta (sem seleção)",
+    ),
+    ("Label stock", "Mídia de etiquetas"),
+    (
+        "Label width in millimeters",
+        "Largura da etiqueta em milímetros",
+    ),
+    ("Labels, ready to go.", "Etiquetas prontas para usar."),
+    ("Left", "Esquerda"),
+    ("MIT License", "Licença MIT"),
+    ("Main menu", "Menu principal"),
+    (
+        "Match label to printer media",
+        "Ajustar etiqueta à mídia da impressora",
+    ),
+    (
+        "Match output to printer media",
+        "Ajustar saída à mídia da impressora",
+    ),
+    ("More from the author", "Mais do autor"),
+    (
+        "Move label earlier in the print queue",
+        "Mover a etiqueta para antes na fila de impressão",
+    ),
+    (
+        "Move label later in the print queue",
+        "Mover a etiqueta para depois na fila de impressão",
+    ),
+    (
+        "Move object one layer backward",
+        "Mover o objeto uma camada para trás",
+    ),
+    (
+        "Move object one layer forward",
+        "Mover o objeto uma camada para frente",
+    ),
+    ("New label", "Nova etiqueta"),
+    ("No folder chosen", "Nenhuma pasta escolhida"),
+    (
+        "No printer selected. Export is available without a printer.",
+        "Nenhuma impressora selecionada. A exportação está disponível sem impressora.",
+    ),
+    ("Object", "Objeto"),
+    (
+        "Object height in millimeters",
+        "Altura do objeto em milímetros",
+    ),
+    (
+        "Object horizontal position in millimeters",
+        "Posição horizontal do objeto em milímetros",
+    ),
+    ("Object text", "Texto do objeto"),
+    (
+        "Object vertical position in millimeters",
+        "Posição vertical do objeto em milímetros",
+    ),
+    (
+        "Object width in millimeters",
+        "Largura do objeto em milímetros",
+    ),
+    ("Open", "Abrir"),
+    (
+        "Open a saved label design",
+        "Abrir um desenho de etiqueta salvo",
+    ),
+    ("Open import queue", "Abrir fila de importação"),
+    (
+        "Open imported labels for review",
+        "Abrir etiquetas importadas para revisão",
+    ),
+    (
+        "Open this label for review",
+        "Abrir esta etiqueta para revisão",
+    ),
+    ("Original / crop", "Original / recorte"),
+    (
+        "Output label proportions",
+        "Proporções da etiqueta de saída",
+    ),
+    ("Output label size", "Tamanho da etiqueta de saída"),
+    ("Output settings", "Configurações de saída"),
+    ("Page", "Página"),
+    ("Prepare your label", "Prepare sua etiqueta"),
+    ("Preview row", "Linha da pré-visualização"),
+    ("Preview row number", "Número da linha da pré-visualização"),
+    (
+        "Preview the final label as it will print",
+        "Pré-visualizar a etiqueta final como será impressa",
+    ),
+    ("Print", "Imprimir"),
+    ("Print Center", "Central de impressão"),
+    ("Print alignment test", "Teste de alinhamento"),
+    ("Print label   Ctrl+P", "Imprimir etiqueta   Ctrl+P"),
+    (
+        "Print label using the selected printer",
+        "Imprimir a etiqueta na impressora selecionada",
+    ),
+    (
+        "Print one label per row of a spreadsheet, filling ${column} placeholders",
+        "Imprime uma etiqueta por linha de uma planilha, preenchendo os campos ${column}",
+    ),
+    ("Print using raw ZPL", "Imprimir com ZPL bruto"),
+    ("Printer & media", "Impressora e mídia"),
+    ("Printer queue", "Fila da impressora"),
+    ("Printer resolution", "Resolução da impressora"),
+    ("Printer status", "Status da impressora"),
+    ("Printing terms", "Termos de impressão"),
+    (
+        "Prints a ruler label with a 1 mm border so you can measure the offset",
+        "Imprime uma etiqueta com régua e borda de 1 mm para você medir o deslocamento",
+    ),
+    ("Properties", "Propriedades"),
+    ("Properties panel", "Painel de propriedades"),
+    (
+        "Put ${column} placeholders in text, barcode, and QR content. Each row of your spreadsheet becomes one label.",
+        "Coloque campos ${column} no texto, no código de barras e no conteúdo QR. Cada linha da planilha vira uma etiqueta.",
+    ),
+    ("QR code content", "Conteúdo do código QR"),
+    ("QR content", "Conteúdo QR"),
+    ("Queue & diagnostics", "Fila e diagnóstico"),
+    ("Quit", "Sair"),
+    (
+        "Raw ZPL: verify printer compatibility and loaded label size.",
+        "ZPL bruto: confira a compatibilidade da impressora e o tamanho da etiqueta carregada.",
+    ),
+    ("Recent documents", "Documentos recentes"),
+    ("Recent prints", "Impressões recentes"),
+    ("Redo (Ctrl+Y)", "Refazer (Ctrl+Y)"),
+    ("Refresh printers", "Atualizar impressoras"),
+    (
+        "Remove this label from the import queue",
+        "Remover esta etiqueta da fila de importação",
+    ),
+    (
+        "Requires a ZPL-compatible printer and raw CUPS queue.",
+        "Requer uma impressora compatível com ZPL e uma fila CUPS bruta.",
+    ),
+    ("Reset offset", "Redefinir deslocamento"),
+    (
+        "Reset the crop to use the entire original page",
+        "Redefinir o recorte para usar a página original inteira",
+    ),
+    ("Reset to entire page", "Usar a página inteira"),
+    ("Right", "Direita"),
+    ("Rotate", "Girar"),
+    ("Rotation", "Rotação"),
+    ("Save as…", "Salvar como…"),
+    ("Save changes?", "Salvar alterações?"),
+    ("Save design (Ctrl+S)", "Salvar desenho (Ctrl+S)"),
+    (
+        "Save your changes to keep them, or discard them to continue.",
+        "Salve as alterações para mantê-las, ou descarte-as para continuar.",
+    ),
+    (
+        "Select an object on the canvas.",
+        "Selecione um objeto na área de desenho.",
+    ),
+    ("Select label object", "Selecionar objeto da etiqueta"),
+    (
+        "Select printer media in Print Center before printing.",
+        "Selecione a mídia da impressora na Central de impressão antes de imprimir.",
+    ),
+    (
+        "Set the canvas dimensions to the selected printer stock. Object sizes and positions are preserved; Ctrl+Z undoes this change.",
+        "Define a área de desenho com as dimensões da mídia da impressora selecionada. Tamanhos e posições dos objetos são mantidos; Ctrl+Z desfaz a alteração.",
+    ),
+    (
+        "Set up your printer and check your next print run.",
+        "Configure a impressora e confira a próxima impressão.",
+    ),
+    (
+        "Settings above are remembered for each printer. Use the offset if labels print slightly off-center.",
+        "As configurações acima são lembradas para cada impressora. Use o deslocamento se as etiquetas saírem um pouco descentralizadas.",
+    ),
+    (
+        "Shape stroke width in millimeters",
+        "Espessura do contorno da forma em milímetros",
+    ),
+    (
+        "Shift-click to select multiple objects. Use Ctrl+C/V, Ctrl+D, Delete, Ctrl+Z/Y.",
+        "Shift+clique seleciona vários objetos. Use Ctrl+C/V, Ctrl+D, Delete, Ctrl+Z/Y.",
+    ),
+    ("Show grid", "Mostrar grade"),
+    ("Show value below bars", "Mostrar o valor abaixo das barras"),
+    ("Snap to grid", "Ajustar à grade"),
+    (
+        "Text · ${date} and ${serial} are dynamic",
+        "Texto · ${date} e ${serial} são dinâmicos",
+    ),
+    ("Thermal label", "Etiqueta térmica"),
+    (
+        "These dimensions control the output and stock preview. Match them to the printer media size above.",
+        "Estas dimensões controlam a saída e a pré-visualização da mídia. Faça-as coincidir com o tamanho da mídia da impressora acima.",
+    ),
+    (
+        "This row cannot be previewed. Printing will report the problem.",
+        "Não é possível pré-visualizar esta linha. A impressão informará o problema.",
+    ),
+    ("Undo (Ctrl+Z)", "Desfazer (Ctrl+Z)"),
+    (
+        "Update the output width and height to match the selected printer stock",
+        "Atualiza largura e altura de saída para a mídia da impressora selecionada",
+    ),
+    ("Vertical", "Vertical"),
+    (
+        "Vertical print offset in millimeters",
+        "Deslocamento vertical de impressão em milímetros",
+    ),
+    ("View", "Exibir"),
+    (
+        "View the next label (Alt+Right)",
+        "Ver a próxima etiqueta (Alt+Direita)",
+    ),
+    (
+        "View the original document and adjust the crop",
+        "Ver o documento original e ajustar o recorte",
+    ),
+    (
+        "View the previous label (Alt+Left)",
+        "Ver a etiqueta anterior (Alt+Esquerda)",
+    ),
+    ("WORKSPACE", "ÁREA DE TRABALHO"),
+    ("Watch a folder", "Monitorar uma pasta"),
+    ("Watch for new labels", "Monitorar novas etiquetas"),
+    (
+        "Your label has unsaved changes.",
+        "Sua etiqueta tem alterações não salvas.",
+    ),
+    ("Your label workspace", "Seu espaço de etiquetas"),
+    ("Home", "Início"),
+    ("Label Designer", "Editor de etiquetas"),
+    ("Import & Convert", "Importar e converter"),
+    (
+        "Open your workspace and label templates",
+        "Abrir a área de trabalho e os modelos de etiqueta",
+    ),
+    (
+        "Create and edit a custom label",
+        "Criar e editar uma etiqueta personalizada",
+    ),
+    (
+        "Import, crop, and prepare existing labels",
+        "Importar, recortar e preparar etiquetas existentes",
+    ),
+    (
+        "Configure printer, stock, and queue settings",
+        "Configurar impressora, mídia e fila",
+    ),
+    ("Create a label", "Crie uma etiqueta"),
+    ("Build something of your own", "Faça algo do seu jeito"),
+    (
+        "Add text, shapes, barcodes and QR codes to a precisely sized canvas.",
+        "Adicione texto, formas, códigos de barras e códigos QR em uma área de desenho com tamanho exato.",
+    ),
+    ("Create new label", "Criar nova etiqueta"),
+    ("Import & convert", "Importar e converter"),
+    (
+        "Get existing labels ready to print",
+        "Deixe etiquetas existentes prontas para imprimir",
+    ),
+    (
+        "Open PDFs or images, remove instructions, review crops, then print in order.",
+        "Abra PDFs ou imagens, remova instruções, revise os recortes e imprima em ordem.",
+    ),
+    ("Open existing labels", "Abrir etiquetas existentes"),
+    ("Project & source code", "Projeto e código-fonte"),
+    (
+        "Documentation, releases, and source",
+        "Documentação, versões e código-fonte",
+    ),
+    ("Report an issue", "Relatar um problema"),
+    (
+        "Share a bug or suggest an improvement",
+        "Informe um erro ou sugira uma melhoria",
+    ),
+    ("Created by", "Criado por"),
+    (
+        "Free to use, modify, and share",
+        "Livre para usar, modificar e compartilhar",
+    ),
+    ("Thermal labels", "Etiquetas térmicas"),
+    ("Linux app", "Aplicativo Linux"),
+    ("Open source", "Código aberto"),
+    ("Version copied", "Versão copiada"),
+    (
+        "Power tools for your desktop",
+        "Ferramentas avançadas para o seu desktop",
+    ),
+    ("Battery health for GNOME", "Saúde da bateria para GNOME"),
+    ("Version", "Versão"),
+    ("Batch print from CSV", "Impressão em lote de CSV"),
+    ("Batch print from CSV…", "Impressão em lote de CSV…"),
+    ("Preparing", "Preparando"),
+    (
+        "Wait for the current operation to finish.",
+        "Aguarde a operação atual terminar.",
+    ),
+    ("Add a label", "Adicione uma etiqueta"),
+    (
+        "Import a PDF or image to start preparing a print.",
+        "Importe um PDF ou imagem para começar a preparar a impressão.",
+    ),
+    ("Adjust the layout", "Ajuste o layout"),
+    (
+        "The label would be clipped. Use Fit within paper or change the output dimensions.",
+        "A etiqueta seria cortada. Use Ajustar ao papel ou altere as dimensões de saída.",
+    ),
+    ("Review the crop", "Revise o recorte"),
+    (
+        "Check the original crop and barcode edges, then confirm the review in Extract.",
+        "Confira o recorte original e as bordas dos códigos de barras e confirme a revisão em Extrair.",
+    ),
+    ("Preparing preview", "Preparando pré-visualização"),
+    (
+        "The label preview is being generated.",
+        "A pré-visualização da etiqueta está sendo gerada.",
+    ),
+    ("Choose a printer", "Escolha uma impressora"),
+    (
+        "Select an available printer before printing. You can still export a prepared label.",
+        "Selecione uma impressora disponível antes de imprimir. Você ainda pode exportar a etiqueta preparada.",
+    ),
+    ("Choose printer media", "Escolha a mídia da impressora"),
+    (
+        "Select a supported media size that matches the loaded labels.",
+        "Selecione um tamanho de mídia compatível com as etiquetas carregadas.",
+    ),
+    (
+        "Label size differs from printer media",
+        "Tamanho da etiqueta difere da mídia da impressora",
+    ),
+    ("Ready to submit", "Pronto para enviar"),
+    ("Printer configured", "Impressora configurada"),
+    ("Verify the loaded stock", "Confira a mídia carregada"),
+    (
+        "The driver does not report dimensions for this media. Check that the loaded labels match the output size.",
+        "O driver não informa as dimensões desta mídia. Confira se as etiquetas carregadas correspondem ao tamanho de saída.",
+    ),
+    (
+        "Crop reviewed and output prepared. Check the loaded stock before printing.",
+        "Recorte revisado e saída preparada. Confira a mídia carregada antes de imprimir.",
+    ),
+    (
+        "Media matches the output dimensions. Import or design a label to print.",
+        "A mídia corresponde às dimensões de saída. Importe ou crie uma etiqueta para imprimir.",
+    ),
+    ("Blank custom", "Em branco"),
+    ("Shipping 4 × 6", "Envio 4 × 6"),
+    ("Return address", "Remetente"),
+    ("Product barcode", "Código de produto"),
+    ("Inventory", "Estoque"),
+    ("QR code", "Código QR"),
+    ("Asset tracking", "Controle de patrimônio"),
+    ("Shelf", "Prateleira"),
+    ("Price tag", "Etiqueta de preço"),
+    ("Name label", "Etiqueta de nome"),
+    ("Fragile", "Frágil"),
+    ("Help", "Ajuda"),
+    ("Help & Manual", "Ajuda e manual"),
+    ("Tray icon restored", "Ícone da bandeja restaurado"),
+    (
+        "Open the user manual in your browser (F1)",
+        "Abrir o manual do usuário no navegador (F1)",
+    ),
+    ("Save as template…", "Salvar como modelo…"),
+    (
+        "Keep this design in your Templates menu, named after the label",
+        "Guarda este desenho no menu Modelos, com o nome da etiqueta",
+    ),
+    ("Smart guides", "Guias inteligentes"),
+    (
+        "Snap to other objects' edges and centers while dragging",
+        "Ajusta às bordas e aos centros de outros objetos ao arrastar",
+    ),
+    ("Show printable area", "Mostrar área imprimível"),
+    (
+        "Shade the border your printer cannot print on",
+        "Sombreia a borda em que a impressora não consegue imprimir",
+    ),
+    (
+        "These objects reach into the printer's unprintable border and may be cut off:",
+        "Estes objetos invadem a borda não imprimível da impressora e podem ser cortados:",
+    ),
+    ("Your templates", "Seus modelos"),
+    ("Remove this template", "Remover este modelo"),
+    ("Grid size", "Tamanho da grade"),
+    ("Grid size in millimeters", "Tamanho da grade em milímetros"),
+    ("Align", "Alinhar"),
+    ("Distribute evenly", "Distribuir uniformemente"),
+    ("Center on label", "Centralizar na etiqueta"),
+    ("Lock all", "Bloquear tudo"),
+    ("Unlock all", "Desbloquear tudo"),
+    ("Rotate 90°", "Girar 90°"),
+    (
+        "Turn the object a quarter turn clockwise",
+        "Gira o objeto um quarto de volta no sentido horário",
+    ),
+    ("Flip horizontally", "Inverter na horizontal"),
+    ("Flip vertically", "Inverter na vertical"),
+    ("Lock position and size", "Bloquear posição e tamanho"),
+    ("Italic", "Itálico"),
+    ("Inverse", "Invertido"),
+    (
+        "White letters on a black box",
+        "Letras brancas em uma caixa preta",
+    ),
+    ("Wrap long lines", "Quebrar linhas longas"),
+    ("Shrink to fit the box", "Reduzir para caber na caixa"),
+    ("Line spacing", "Espaçamento entre linhas"),
+    (
+        "Line spacing multiplier",
+        "Multiplicador do espaçamento entre linhas",
+    ),
+    ("Text size", "Tamanho do texto"),
+    (
+        "Readable text size in points",
+        "Tamanho do texto legível em pontos",
+    ),
+    ("Text above the bars", "Texto acima das barras"),
+    (
+        "QR error correction level",
+        "Nível de correção de erros do QR",
+    ),
+    ("Contrast", "Contraste"),
+    (
+        "Image contrast in percent",
+        "Contraste da imagem em porcentagem",
+    ),
+    ("Cut-off", "Limiar de corte"),
+    (
+        "Pixels darker than this print black",
+        "Pixels mais escuros que este valor são impressos em preto",
+    ),
+    ("Invert black and white", "Inverter preto e branco"),
+    ("Reset image adjustments", "Redefinir ajustes da imagem"),
+    (
+        "Spacing of the guide grid. Snapping moves in steps of a fifth of it.",
+        "Espaçamento da grade de guia. O ajuste se move em passos de um quinto dele.",
+    ),
+    (
+        "A locked object cannot be moved, resized, rotated, or deleted from the canvas",
+        "Um objeto bloqueado não pode ser movido, redimensionado, girado nem excluído na área de desenho",
+    ),
+    (
+        "Break lines at spaces so they fit the box width",
+        "Quebra as linhas nos espaços para caberem na largura da caixa",
+    ),
+    (
+        "Make the text smaller until all of it fits inside the box",
+        "Diminui o texto até que ele caiba inteiro na caixa",
+    ),
+    (
+        "More error correction survives more damage but makes a denser code",
+        "Mais correção de erros resiste a mais danos, mas gera um código mais denso",
+    ),
+    (
+        "How the image is reduced to black and white",
+        "Como a imagem é convertida em preto e branco",
+    ),
+    ("Align left", "Alinhar à esquerda"),
+    ("Align center", "Alinhar ao centro"),
+    ("Align right", "Alinhar à direita"),
+    ("Align top", "Alinhar ao topo"),
+    ("Align middle", "Alinhar ao meio"),
+    ("Align bottom", "Alinhar à base"),
+    ("Distribute horizontally", "Distribuir na horizontal"),
+    ("Distribute vertically", "Distribuir na vertical"),
+    (
+        "Center horizontally on label",
+        "Centralizar na horizontal na etiqueta",
+    ),
+    (
+        "Center vertically on label",
+        "Centralizar na vertical na etiqueta",
+    ),
+    (
+        "Lock all selected objects",
+        "Bloquear todos os objetos selecionados",
+    ),
+    (
+        "Unlock all selected objects",
+        "Desbloquear todos os objetos selecionados",
+    ),
+    (
+        "Return the image mode, contrast, and cut-off to their defaults",
+        "Restaura o padrão do modo de imagem, do contraste e do limiar de corte",
+    ),
+    ("Website", "Site"),
+    ("Wi-Fi", "Wi-Fi"),
+    ("Contact card", "Cartão de contato"),
+    ("Email", "E-mail"),
+    ("Phone number", "Número de telefone"),
+    ("Build the content", "Montar o conteúdo"),
+    ("Kind of QR content", "Tipo de conteúdo QR"),
+    ("Web address", "Endereço web"),
+    ("Network name", "Nome da rede"),
+    ("Password", "Senha"),
+    ("WPA / WPA2", "WPA / WPA2"),
+    ("WEP", "WEP"),
+    ("No password", "Sem senha"),
+    ("Hidden network", "Rede oculta"),
+    ("Name", "Nome"),
+    ("Organization", "Organização"),
+    ("Phone", "Telefone"),
+    ("Email address", "Endereço de e-mail"),
+    ("Address", "Endereço"),
+    ("Subject", "Assunto"),
+    ("Message", "Mensagem"),
+    ("Use this content", "Usar este conteúdo"),
+    (
+        "Replace the QR content with what you entered",
+        "Substitui o conteúdo do QR pelo que você digitou",
+    ),
+    (
+        "Unsaved changes from your last session were found:",
+        "Foram encontradas alterações não salvas da sua última sessão:",
+    ),
+    ("Restore", "Restaurar"),
+    (
+        "Reopen the design from your last session as an unsaved copy",
+        "Reabre o desenho da última sessão como uma cópia não salva",
+    ),
+    ("Delete the recovered copy", "Excluir a cópia recuperada"),
+    ("Template gallery", "Galeria de modelos"),
+    ("Search", "Pesquisar"),
+    ("Search templates", "Pesquisar modelos"),
+    (
+        "Nothing saved yet. Use File → Save as template… to add one.",
+        "Nada salvo ainda. Use Arquivo → Salvar como modelo… para adicionar um.",
+    ),
+    ("Print on a sheet", "Imprimir em folha"),
+    ("Paper", "Papel"),
+    ("Resolution", "Resolução"),
+    ("Columns", "Colunas"),
+    ("Rows", "Linhas"),
+    ("Page margin", "Margem da página"),
+    (
+        "Page margin in millimeters",
+        "Margem da página em milímetros",
+    ),
+    ("Gap between labels", "Espaço entre etiquetas"),
+    (
+        "Gap between labels in millimeters",
+        "Espaço entre etiquetas em milímetros",
+    ),
+    ("How many labels", "Quantas etiquetas"),
+    ("Number of labels", "Número de etiquetas"),
+    ("Fit as many as possible", "Encaixar o máximo possível"),
+    (
+        "Choose the most columns and rows of this label size that fit the page",
+        "Escolhe o maior número de colunas e linhas deste tamanho de etiqueta que cabe na página",
+    ),
+    (
+        "The selected printer does not list this paper. You can still save a PDF.",
+        "A impressora selecionada não lista este papel. Ainda é possível salvar um PDF.",
+    ),
+    ("Save as PDF", "Salvar como PDF"),
+    (
+        "Save the sheet as a PDF file",
+        "Salvar a folha como arquivo PDF",
+    ),
+    ("Print sheet", "Imprimir folha"),
+    (
+        "Send the sheet to the selected printer",
+        "Enviar a folha à impressora selecionada",
+    ),
+    ("labels per page", "etiquetas por página"),
+    ("page", "página"),
+    ("pages", "páginas"),
+    ("Print a number range", "Imprimir um intervalo numérico"),
+    (
+        "Put ${serial} in text, barcode, or QR content. Use ${serial:4} for numbers padded with zeros, like 0007. Add a prefix by typing it before the number, for example INV-${serial:4}.",
+        "Coloque ${serial} no texto, no código de barras ou no conteúdo QR. Use ${serial:4} para números completados com zeros, como 0007. Para adicionar um prefixo, digite-o antes do número, por exemplo INV-${serial:4}.",
+    ),
+    ("First number", "Primeiro número"),
+    ("Step", "Passo"),
+    ("Step between numbers", "Incremento entre os números"),
+    ("Serials", "Números de série"),
+    (
+        "This design has no ${serial} yet, so every label would be the same.",
+        "Este desenho ainda não tem ${serial}, então todas as etiquetas seriam iguais.",
+    ),
+    ("Print labels:", "Imprimir etiquetas:"),
+    (
+        "Every label is checked first; nothing prints if one has a problem.",
+        "Todas as etiquetas são verificadas antes; nada é impresso se alguma tiver problema.",
+    ),
+    ("Template gallery…", "Galeria de modelos…"),
+    (
+        "Browse the built-in templates and your own with previews",
+        "Navegar pelos modelos incluídos e pelos seus, com pré-visualização",
+    ),
+    ("Print on a sheet…", "Imprimir em folha…"),
+    ("Print a number range…", "Imprimir um intervalo numérico…"),
+    (
+        "Print labels numbered by ${serial} with a start, step, and count",
+        "Imprime etiquetas numeradas por ${serial} com início, incremento e quantidade",
+    ),
+    ("Address book", "Catálogo de endereços"),
+    (
+        "Nothing saved yet. Select a text object and choose Save to address book.",
+        "Nada salvo ainda. Selecione um objeto de texto e escolha Salvar no catálogo de endereços.",
+    ),
+    ("Remove this address", "Remover este endereço"),
+    ("Symbols", "Símbolos"),
+    ("Your logos", "Seus logotipos"),
+    ("Remove this logo", "Remover este logotipo"),
+    ("Symbols and logos", "Símbolos e logotipos"),
+    (
+        "Auto-length (continuous roll)",
+        "Comprimento automático (rolo contínuo)",
+    ),
+    (
+        "Print only as long as the content needs, plus a bottom margin. Use it with continuous label rolls.",
+        "Imprime apenas o comprimento que o conteúdo exige, mais uma margem inferior. Use com rolos de etiqueta contínuos.",
+    ),
+    ("Bottom margin", "Margem inferior"),
+    (
+        "Bottom margin in millimeters",
+        "Margem inferior em milímetros",
+    ),
+    ("Printed length", "Comprimento impresso"),
+    ("Save to address book", "Salvar no catálogo de endereços"),
+    (
+        "Keep this text, named after its first line, in your address book",
+        "Guarda este texto no catálogo de endereços, com o nome da primeira linha",
+    ),
+    ("Font", "Fonte"),
+    (
+        "This font is not installed on this computer, so the built-in font is used.",
+        "Esta fonte não está instalada neste computador, então a fonte incluída é usada.",
+    ),
+    (
+        "Add a font from a .ttf or .otf file",
+        "Adicionar uma fonte de um arquivo .ttf ou .otf",
+    ),
+    ("Save as logo", "Salvar como logotipo"),
+    (
+        "Keep this image under Symbols and logos so you can add it to any label",
+        "Guarda esta imagem em Símbolos e logotipos para adicioná-la a qualquer etiqueta",
+    ),
+    ("Prints as", "Impresso como"),
+    ("SSCC helper", "Assistente de SSCC"),
+    (
+        "An SSCC numbers one pallet or parcel: extension digit, your GS1 company prefix, and a serial reference. The check digit is added for you.",
+        "Um SSCC numera um palete ou volume: dígito de extensão, seu prefixo de empresa GS1 e uma referência de série. O dígito verificador é adicionado para você.",
+    ),
+    ("Extension digit", "Dígito de extensão"),
+    ("Company prefix", "Prefixo da empresa"),
+    ("Serial reference", "Referência de série"),
+    ("Use this SSCC", "Usar este SSCC"),
+    (
+        "Replace the barcode content with (00) and the SSCC",
+        "Substitui o conteúdo do código de barras por (00) e o SSCC",
+    ),
+    (
+        "The logistics barcode for pallets and cartons. Type GS1 data such as (01)09506000134352(10)LOT7.",
+        "O código de barras logístico para paletes e caixas. Digite dados GS1 como (01)09506000134352(10)LOT7.",
+    ),
+    (
+        "A small square symbol for GS1 data such as (01)09506000134352(10)LOT7. Put a batch or serial last.",
+        "Um pequeno símbolo quadrado para dados GS1 como (01)09506000134352(10)LOT7. Coloque lote ou série por último.",
+    ),
+    ("Rotate 90° when printing", "Girar 90° ao imprimir"),
+    (
+        "For wide content: design the label turned on its side so the text reads straight, and it is rotated 90° when it prints, to fit the label stock as loaded.",
+        "Para conteúdo largo: crie a etiqueta virada de lado para o texto ficar na horizontal, e ela é girada 90° na impressão para caber na mídia como está carregada.",
+    ),
+    (
+        "Rotated 90° counterclockwise to print on",
+        "Girada 90° no sentido anti-horário na impressão em",
+    ),
+    (
+        "Rotated 90° clockwise to print on",
+        "Girada 90° no sentido horário na impressão em",
+    ),
+    ("Rotate the other way", "Girar no outro sentido"),
+    (
+        "Which way the design faces on the printed label. Check “As printed” beside the canvas.",
+        "Para que lado o desenho fica na etiqueta impressa. Veja “Como impresso” ao lado da área de desenho.",
+    ),
+    (
+        "Not available with rotated printing.",
+        "Indisponível com impressão girada.",
+    ),
+    ("Rotated printing.", "Impressão girada."),
+    (
+        "You are designing the label on its side. When it prints, it is rotated 90° counterclockwise to fit",
+        "Você está criando a etiqueta de lado. Na impressão, ela é girada 90° no sentido antiorario para caber em",
+    ),
+    (
+        "You are designing the label on its side. When it prints, it is rotated 90° clockwise to fit",
+        "Você está criando a etiqueta de lado. Na impressão, ela é girada 90° no sentido horário para caber em",
+    ),
+    (
+        "See “As printed” in the corner.",
+        "Veja “Como impresso” no canto.",
+    ),
+    ("As printed", "Como impresso"),
+    (
+        "Rotated printing: Print rotates it 90° to fit",
+        "Impressão girada: Imprimir gira 90° para caber em",
+    ),
+    ("Default (DejaVu Sans)", "Padrão (DejaVu Sans)"),
+    (
+        "Built in · prints the same everywhere",
+        "Incluída · imprime igual em qualquer lugar",
+    ),
+    ("Your fonts", "Suas fontes"),
+    ("On this computer", "Neste computador"),
+    ("Search fonts", "Pesquisar fontes"),
+    ("No fonts match.", "Nenhuma fonte corresponde."),
+    (
+        "This font has no bold style. Choose a bold font instead.",
+        "Esta fonte não tem estilo negrito. Escolha uma fonte em negrito.",
+    ),
+    (
+        "Another computer needs this font installed to print the label the same way.",
+        "Outro computador precisa ter esta fonte instalada para imprimir a etiqueta da mesma forma.",
+    ),
+    (
+        "Condensed (Noto Sans Condensed)",
+        "Condensada (Noto Sans Condensed)",
+    ),
+    (
+        "Monospace (DejaVu Sans Mono)",
+        "Monoespaçada (DejaVu Sans Mono)",
+    ),
+    ("Serif (DejaVu Serif)", "Com serifa (DejaVu Serif)"),
+    (
+        "Headline (Noto Sans Display ExtraCondensed Black)",
+        "Título (Noto Sans Display ExtraCondensed Black)",
+    ),
+    ("Rounded (Varela Round)", "Arredondada (Varela Round)"),
+    ("Choose a font", "Escolher uma fonte"),
+    // Label footer
+    ("Label footer", "Rodapé da etiqueta"),
+    (
+        "The footer QR code was left out because there is not enough blank space at the bottom of this label for it. The message still prints.",
+        "O código QR do rodapé foi omitido porque não há espaço em branco suficiente na parte inferior desta etiqueta. A mensagem ainda é impressa.",
+    ),
+    ("Print a footer message", "Imprimir uma mensagem no rodapé"),
+    ("Footer message", "Mensagem do rodapé"),
+    ("QR code link or text", "Link ou texto do código QR"),
+    ("Footer QR code content", "Conteúdo do código QR do rodapé"),
+    (
+        "Enter a message to print the footer. The QR code prints only with a message.",
+        "Digite uma mensagem para imprimir o rodapé. O código QR só é impresso com uma mensagem.",
+    ),
+    (
+        "Scan a test print with your phone before printing a batch.",
+        "Leia uma impressão de teste com o celular antes de imprimir um lote.",
+    ),
+    ("Reset footer", "Redefinir rodapé"),
+    (
+        "The QR text is too long to encode. Shorten it.",
+        "O texto do QR é longo demais para codificar. Encurte-o.",
+    ),
+    (
+        "The footer QR code was left out because it would be large on this short label. The message still prints.",
+        "O código QR do rodapé foi omitido porque ficaria grande nesta etiqueta curta. A mensagem ainda é impressa.",
+    ),
+    // 0.15.0: designer footer, overlap warning, symbols
+    (
+        "Add a QR code before the message",
+        "Adicionar um código QR antes da mensagem",
+    ),
+    (
+        "Turn the footer off and restore the default message, QR code link, and alignment",
+        "Desativa o rodapé e restaura a mensagem, o link do código QR e o alinhamento padrão",
+    ),
+    (
+        "The footer was left out: part of the design is in the blank space it needs at the bottom of the label. Move objects up, choose another alignment, or turn the footer off. The label size is unchanged.",
+        "O rodapé foi omitido: parte do desenho está no espaço em branco de que ele precisa na parte inferior da etiqueta. Mova os objetos para cima, escolha outro alinhamento ou desative o rodapé. O tamanho da etiqueta não muda.",
+    ),
+    (
+        "The footer was left out: the label is too small for it inside the printable area.",
+        "O rodapé foi omitido: a etiqueta é pequena demais para ele dentro da área imprimível.",
+    ),
+    (
+        "Adds a small message, and if you like a QR code, along the bottom of labels you design here when you print them. Imported shipping labels never get a footer.",
+        "Adiciona uma pequena mensagem, e se quiser um código QR, na parte inferior das etiquetas criadas aqui quando você as imprime. Etiquetas de envio importadas nunca recebem rodapé.",
+    ),
+    (
+        "Choose where the whole footer sits along the bottom edge. Pick a side where your design leaves blank space.",
+        "Escolha onde o rodapé inteiro fica ao longo da borda inferior. Escolha um lado em que o desenho deixe espaço em branco.",
+    ),
+    (
+        "The label size and printable area never change. If that spot is not blank or is outside the printable area, the QR code, or the whole footer, is left out and a note says why. Exports do not include the footer.",
+        "O tamanho da etiqueta e a área imprimível nunca mudam. Se o local não estiver em branco ou estiver fora da área imprimível, o código QR, ou o rodapé inteiro, é omitido e uma nota explica o motivo. As exportações não incluem o rodapé.",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom-left",
+        "Coloca o rodapé inteiro, com o código QR, no canto inferior esquerdo",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom center",
+        "Coloca o rodapé inteiro, com o código QR, na parte inferior central",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom-right",
+        "Coloca o rodapé inteiro, com o código QR, no canto inferior direito",
+    ),
+    (
+        "The footer fits: the canvas shows it where it will print.",
+        "O rodapé cabe: a área de desenho mostra onde ele será impresso.",
+    ),
+    ("Footer", "Rodapé"),
+    (
+        "Show the label footer settings in the properties panel",
+        "Mostra as configurações do rodapé no painel de propriedades",
+    ),
+    (
+        "Print is off while a barcode or QR code overlaps another object. Move or resize them so they no longer touch, and Print turns back on.",
+        "Imprimir fica desativado enquanto um código de barras ou QR se sobrepõe a outro objeto. Mova ou redimensione até não se tocarem, e Imprimir volta a funcionar.",
+    ),
+    (
+        "Overlap: these codes touch another object, so Print is off until they are apart. Move or resize them:",
+        "Sobreposição: estes códigos tocam outro objeto, então Imprimir fica desativado até separá-los. Mova ou redimensione:",
+    ),
+    ("This side up", "Este lado para cima"),
+    ("Keep dry", "Manter seco"),
+    ("Recycling", "Reciclagem"),
+    ("Hazard", "Perigo"),
+    ("Do not stack", "Não empilhar"),
+    ("Keep cool", "Manter refrigerado"),
+    ("Keep out of sunlight", "Proteger da luz solar"),
+    ("Package", "Pacote"),
+    // Interface reorganization
+    (
+        "Check every barcode and QR code for content, size, clear space, overlap, and clipping",
+        "Verifica conteúdo, tamanho, área livre, sobreposição e cortes de todos os códigos de barras e QR",
+    ),
+    (
+        "Choose a printer on the Printer tab first. Stock profiles belong to a printer.",
+        "Primeiro escolha uma impressora na aba Impressora. Os perfis de etiquetas pertencem a uma impressora.",
+    ),
+    ("Compact layout", "Layout compacto"),
+    ("Hide other notes", "Ocultar outras notas"),
+    ("Label footer…", "Rodapé da etiqueta…"),
+    ("Label footer (on)…", "Rodapé da etiqueta (ativado)…"),
+    (
+        "Labels you print are listed here, so you can open or reprint them.",
+        "As etiquetas que você imprimir são listadas aqui, para abri-las ou reimprimi-las.",
+    ),
+    ("More notes", "Mais notas"),
+    (
+        "Tighter spacing, so more fits on a small screen",
+        "Espaçamento menor, para caber mais em telas pequenas",
+    ),
+    ("Zoom to 100%", "Zoom em 100%"),
+    ("Printer", "Impressora"),
+    ("Automation", "Automação"),
+    (
+        "Place copies of this label on one page of any paper size your printer supports, for an office printer or a sheet of sticky labels. ${serial} counts up from one label to the next.",
+        "Coloca cópias desta etiqueta em uma página de qualquer tamanho de papel aceito pela impressora, para uma impressora de escritório ou uma folha de etiquetas adesivas. ${serial} avança de uma etiqueta para a próxima.",
+    ),
+    ("Printer paper size", "Tamanho de papel da impressora"),
+    ("Custom size", "Tamanho personalizado"),
+    (
+        "Place several labels on one page of any paper size",
+        "Coloca várias etiquetas em uma página de qualquer tamanho de papel",
+    ),
+    (
+        "Choose the paper or labels loaded in the printer. Custom uses the output dimensions.",
+        "Escolha o papel ou as etiquetas carregados na impressora. Personalizado usa as dimensões de saída.",
+    ),
+    (
+        "Choose a printer and paper size, check alignment, and save it all as a stock profile you can load later.",
+        "Escolha impressora e tamanho do papel, confira o alinhamento e salve tudo como um perfil de etiquetas para carregar depois.",
+    ),
+    ("Use the paper size", "Usar o tamanho do papel"),
+    ("Choose printer", "Escolher impressora"),
+    ("Looking for printers…", "Procurando impressoras…"),
+    (
+        "No printers found. Add a printer in your system settings, then refresh.",
+        "Nenhuma impressora encontrada. Adicione uma nas configurações do sistema e atualize.",
+    ),
+    (
+        "Choose a printer first.",
+        "Primeiro escolha uma impressora.",
+    ),
+    ("Paper or label size", "Tamanho do papel ou etiqueta"),
+    ("Custom dimensions", "Dimensões personalizadas"),
+    (
+        "This printer does not list its paper sizes. Configure them in its driver.",
+        "Esta impressora não lista os tamanhos de papel. Configure-os no driver.",
+    ),
+    ("Saves:", "Salva:"),
+    (
+        "For example: 4 × 6 shipping labels",
+        "Por exemplo: etiquetas de envio 4 × 6",
+    ),
+    ("Replace stock profile", "Substituir perfil de etiquetas"),
+    ("Stock profile saved", "Perfil de etiquetas salvo"),
+    (
+        "A profile with this name already exists for this printer. Saving replaces it.",
+        "Já existe um perfil com este nome para esta impressora. Salvar o substitui.",
+    ),
+    (
+        "You have reached the limit of saved stock profiles. Delete one to add another.",
+        "Você atingiu o limite de perfis de etiquetas salvos. Exclua um para adicionar outro.",
+    ),
+    (
+        "A stock profile remembers a printer with its paper size, resolution, and alignment. Load one to switch to all of it at once.",
+        "Um perfil de etiquetas lembra uma impressora com tamanho do papel, resolução e alinhamento. Carregue um para trocar tudo de uma vez.",
+    ),
+    (
+        "No saved stock yet. Set up the printer and paper, then save them below.",
+        "Nenhum perfil salvo ainda. Configure a impressora e o papel e salve abaixo.",
+    ),
+    ("Load", "Carregar"),
+    (
+        "This printer is not connected",
+        "Esta impressora não está conectada",
+    ),
+    ("Delete stock profile?", "Excluir perfil de etiquetas?"),
+    ("Stock profile deleted", "Perfil de etiquetas excluído"),
+    (
+        "Choose the printer you will print on.",
+        "Escolha a impressora em que vai imprimir.",
+    ),
+    (
+        "Choose the size loaded in the printer. Label printers list their label sizes; office printers list every paper size they support, such as Letter, Legal, or A4.",
+        "Escolha o tamanho carregado na impressora. Impressoras de etiquetas listam os tamanhos de etiqueta; impressoras de escritório listam todos os papéis aceitos, como Carta, Ofício ou A4.",
+    ),
+    (
+        "Optional. Print one test page and compare its 1 mm border to the edges. If it is off, move it with the offsets.",
+        "Opcional. Imprima uma página de teste e compare a borda de 1 mm com as bordas. Se estiver desalinhada, ajuste com os deslocamentos.",
+    ),
+    (
+        "Name this setup so you can switch back to it in one click from Label stock.",
+        "Dê um nome a esta configuração para voltar a ela com um clique em Mídia de etiquetas.",
+    ),
+    (
+        "It is now the active profile. Switch profiles any time from Active profile at the top of Print Center.",
+        "Agora é o perfil ativo. Troque de perfil quando quiser em Perfil ativo, no topo da Central de impressão.",
+    ),
+    ("Finish", "Concluir"),
+    ("Set up another", "Configurar outro"),
+    ("Active profile:", "Perfil ativo:"),
+    ("Stock profile updated", "Perfil de etiquetas atualizado"),
+    ("None", "Nenhum"),
+    (
+        "Changed since it was loaded",
+        "Alterado desde que foi carregado",
+    ),
+    ("Update profile", "Atualizar perfil"),
+    ("Active", "Ativo"),
+    (
+        "Save the current printer, paper, resolution, and alignment into this profile",
+        "Salva neste perfil a impressora, o papel, a resolução e o alinhamento atuais",
+    ),
+    (
+        "Changed since it was loaded. Update profile saves the changes.",
+        "Alterado desde que foi carregado. Atualizar perfil salva as mudanças.",
+    ),
+    ("Saved and active:", "Salvo e ativo:"),
+    (
+        "Save the current setup as a new profile",
+        "Salvar a configuração atual como novo perfil",
+    ),
+    ("Unsaved", "Não salvo"),
+    ("rotated printing", "impressão girada"),
+    ("{count} objects", "{count} objetos"),
+    ("1 copy", "1 cópia"),
+    ("{count} copies", "{count} cópias"),
+    ("Printer media: {media}", "Mídia da impressora: {media}"),
+    ("Not selected", "Não selecionada"),
+    ("Custom — matches output", "Personalizada — igual à saída"),
+    (
+        "{count} imported labels queued",
+        "{count} etiquetas importadas na fila",
+    ),
+    (
+        "Print queue · {count} labels",
+        "Fila de impressão · {count} etiquetas",
+    ),
+    ("Label {n} of {total}", "Etiqueta {n} de {total}"),
+    ("Queued labels", "Etiquetas na fila"),
+    (
+        "Print all {count} labels in order",
+        "Imprimir todas as {count} etiquetas em ordem",
+    ),
+    ("Recently opened", "Abertos recentemente"),
+    ("of {total}", "de {total}"),
+    (
+        "Advanced layout & resolution",
+        "Layout e resolução avançados",
+    ),
+    (
+        "Demo workspace · All sample labels are fictional",
+        "Área de demonstração · Todas as etiquetas de exemplo são fictícias",
+    ),
+    ("Automatic", "Automático"),
+    ("Manual", "Manual"),
+    ("Full page", "Página inteira"),
+    ("Preview", "Pré-visualização"),
+    ("01  EXTRACT", "01  EXTRAIR"),
+    ("02  PAPER & LAYOUT", "02  PAPEL E LAYOUT"),
+    ("03  PRINT & EXPORT", "03  IMPRIMIR E EXPORTAR"),
+    (
+        "Automatically detect the label region",
+        "Detectar automaticamente a área da etiqueta",
+    ),
+    (
+        "Manually adjust the crop on the original document",
+        "Ajustar manualmente o recorte no documento original",
+    ),
+    (
+        "Use the entire page without cropping",
+        "Usar a página inteira sem recorte",
+    ),
+    (
+        "Paper boundary · Final output uses the full-resolution render",
+        "Limite do papel · A saída final usa a renderização em resolução completa",
+    ),
+    (
+        "Original document · Green boundary is the crop · Crop before rotating",
+        "Documento original · A borda verde é o recorte · Recorte antes de girar",
+    ),
+    (
+        "Likely thermal label printer",
+        "Provável impressora térmica de etiquetas",
+    ),
+    (
+        "Likely label printer · check media",
+        "Provável impressora de etiquetas · confira a mídia",
+    ),
+    (
+        "Supports label-sized media · verify printer type",
+        "Aceita mídia no tamanho de etiqueta · confira o tipo de impressora",
+    ),
+    (
+        "Printer type unknown · check its driver and paper",
+        "Tipo de impressora desconhecido · confira o driver e o papel",
+    ),
+    (
+        "Margins & image enhancement",
+        "Margens e melhoria de imagem",
+    ),
+    (
+        "Print through the printer driver",
+        "Imprimir pelo driver da impressora",
+    ),
+    (
+        "Recommended. The printer's driver handles the label size and printing.",
+        "Recomendado. O driver da impressora cuida do tamanho da etiqueta e da impressão.",
+    ),
+    ("Print using raw TSPL", "Imprimir com TSPL bruto"),
+    (
+        "Raw TSPL: verify printer compatibility and loaded label size.",
+        "TSPL bruto: confira a compatibilidade da impressora e o tamanho da etiqueta carregada.",
+    ),
+    (
+        "For TSPL printers such as many 4 × 6 shipping printers. Requires a raw CUPS queue. The printer keeps its own gap calibration.",
+        "Para impressoras TSPL, como muitas impressoras de envio 4 × 6. Requer uma fila CUPS bruta. A impressora mantém a própria calibração de espaçamento.",
+    ),
+    (
+        "For TSPL printers such as many 4 × 6 shipping printers. Requires a printer that accepts RAW jobs. The printer keeps its own gap calibration.",
+        "Para impressoras TSPL, como muitas impressoras de envio 4 × 6. Requer uma impressora que aceite trabalhos RAW. A impressora mantém a própria calibração de espaçamento.",
+    ),
+    (
+        "Sample design · editable text, barcode, and QR code",
+        "Desenho de exemplo · texto, código de barras e código QR editáveis",
+    ),
+    // 0.20.0: status and error messages, printing terms, and sample labels
+    (
+        "Could not create the settings folder",
+        "Não foi possível criar a pasta de configurações",
+    ),
+    (
+        "Could not save the address book",
+        "Não foi possível salvar o catálogo de endereços",
+    ),
+    (
+        "An address needs a name and some text",
+        "Um endereço precisa de um nome e de algum texto",
+    ),
+    (
+        "The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}",
+        "O nome pode ter {MAX_NAME} caracteres e o endereço {MAX_ADDRESS}",
+    ),
+    (
+        "The address book is full ({MAX_ENTRIES}). Remove an entry first",
+        "O catálogo de endereços está cheio ({MAX_ENTRIES}). Remova uma entrada primeiro",
+    ),
+    (
+        "No settings folder is available",
+        "Nenhuma pasta de configurações disponível",
+    ),
+    (
+        "has several pages, so it was not printed automatically. Review it in the queue.",
+        "tem várias páginas, por isso não foi impresso automaticamente. Revise-o na fila.",
+    ),
+    (
+        "needs a review, so it was not printed automatically. Check the crop in the queue.",
+        "precisa de revisão, por isso não foi impresso automaticamente. Confira o recorte na fila.",
+    ),
+    (
+        "No application settings folder",
+        "Nenhuma pasta de configurações do aplicativo",
+    ),
+    (
+        "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension.",
+        "A área de trabalho não oferece bandeja de status. Ative uma extensão StatusNotifier/AppIndicator.",
+    ),
+    (
+        "ThermalPrint · automatic printing off",
+        "ThermalPrint · impressão automática desativada",
+    ),
+    (
+        "ThermalPrint · automatic printing paused",
+        "ThermalPrint · impressão automática pausada",
+    ),
+    (
+        "ThermalPrint · watching for labels",
+        "ThermalPrint · monitorando etiquetas",
+    ),
+    (
+        "No desktop configuration folder",
+        "Nenhuma pasta de configuração da área de trabalho",
+    ),
+    (
+        "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup.",
+        "A inicialização está desativada no Windows. Ative o ThermalPrint em Configurações → Aplicativos → Inicialização.",
+    ),
+    (
+        "Cannot open startup settings: {code}",
+        "Não é possível abrir as configurações de inicialização: {code}",
+    ),
+    (
+        "Cannot update startup settings: {result}",
+        "Não é possível atualizar as configurações de inicialização: {result}",
+    ),
+    (
+        "Startup is supported on Windows and Linux",
+        "A inicialização automática é compatível com Windows e Linux",
+    ),
+    (
+        "The file is larger than {value} MB",
+        "O arquivo é maior que {value} MB",
+    ),
+    (
+        "Could not read the header row",
+        "Não foi possível ler a linha de cabeçalho",
+    ),
+    (
+        "The first row must name the columns",
+        "A primeira linha deve nomear as colunas",
+    ),
+    (
+        "More than {MAX_COLUMNS} columns",
+        "Mais de {MAX_COLUMNS} colunas",
+    ),
+    (
+        "Column {value} has no name",
+        "A coluna {value} não tem nome",
+    ),
+    (
+        "Two columns are named \"{header}\"",
+        "Duas colunas se chamam “{header}”",
+    ),
+    (
+        "Could not read a data row",
+        "Não foi possível ler uma linha de dados",
+    ),
+    (
+        "More than {MAX_ROWS} rows. Split the file into smaller batches",
+        "Mais de {MAX_ROWS} linhas. Divida o arquivo em lotes menores",
+    ),
+    (
+        "The file has a header but no data rows",
+        "O arquivo tem cabeçalho, mas nenhuma linha de dados",
+    ),
+    ("Row", "Linha"),
+    (
+        "Invalid alignment-test geometry",
+        "Geometria do teste de alinhamento inválida",
+    ),
+    (
+        "The alignment test is too large at {dpi} DPI. Choose a lower resolution",
+        "O teste de alinhamento é grande demais a {dpi} DPI. Escolha uma resolução menor",
+    ),
+    (
+        "The printer's unprintable margins leave no room for an alignment pattern",
+        "As margens não imprimíveis da impressora não deixam espaço para um padrão de alinhamento",
+    ),
+    (
+        "The printer's unprintable margins leave no room for the alignment cross",
+        "As margens não imprimíveis da impressora não deixam espaço para a cruz de alinhamento",
+    ),
+    ("Invalid line spacing", "Espaçamento entre linhas inválido"),
+    ("Invalid image contrast", "Contraste de imagem inválido"),
+    (
+        "Invalid barcode text size",
+        "Tamanho do texto do código de barras inválido",
+    ),
+    ("Invalid font name", "Nome de fonte inválido"),
+    ("QR logo is too large", "O logotipo do QR é grande demais"),
+    ("Invalid QR logo size", "Tamanho do logotipo do QR inválido"),
+    ("Text", "Texto"),
+    ("Barcode", "Código de barras"),
+    ("Rectangle", "Retângulo"),
+    ("Ellipse", "Elipse"),
+    ("Line", "Linha"),
+    ("Horizontal divider", "Divisor horizontal"),
+    ("Vertical divider", "Divisor vertical"),
+    ("Image", "Imagem"),
+    ("Untitled label", "Etiqueta sem título"),
+    (
+        "Unsupported .thermalprint version {version}",
+        "Versão {version} de .thermalprint não compatível",
+    ),
+    (
+        "Design exceeds document limits",
+        "O desenho excede os limites do documento",
+    ),
+    (
+        "Invalid label dimensions",
+        "Dimensões de etiqueta inválidas",
+    ),
+    ("Invalid grid size", "Tamanho de grade inválido"),
+    ("Invalid bottom margin", "Margem inferior inválida"),
+    ("Invalid design object", "Objeto de desenho inválido"),
+    ("Invalid text object", "Objeto de texto inválido"),
+    (
+        "Barcode data is too long",
+        "Os dados do código de barras são longos demais",
+    ),
+    ("Invalid line width", "Espessura de linha inválida"),
+    (
+        "Embedded image exceeds the 9 MB limit",
+        "A imagem incorporada excede o limite de 9 MB",
+    ),
+    (
+        "Design file exceeds 16 MB",
+        "O arquivo de desenho excede 16 MB",
+    ),
+    (
+        "CUSTOM SHIPPING LABEL · NOT POSTAGE",
+        "ENVIO PERSONALIZADO · NÃO É POSTAGEM",
+    ),
+    (
+        "FROM\nYour name\nStreet address\nCity, region ZIP",
+        "DE\nSeu nome\nRua e número\nCidade, UF, CEP",
+    ),
+    (
+        "SHIP TO\nRecipient name\nStreet address\nCity, region ZIP",
+        "PARA\nNome do destinatário\nRua e número\nCidade, UF, CEP",
+    ),
+    (
+        "Add your own reference or QR code. This label is not carrier postage.",
+        "Adicione sua referência ou um código QR. Esta etiqueta não é postagem.",
+    ),
+    (
+        "Your name\nStreet address\nCity, region ZIP",
+        "Seu nome\nRua e número\nCidade, UF, CEP",
+    ),
+    ("PRODUCT NAME", "NOME DO PRODUTO"),
+    ("INVENTORY ITEM", "ITEM DE ESTOQUE"),
+    ("ASSET NAME", "NOME DO PATRIMÔNIO"),
+    ("AISLE A · BIN 01", "CORREDOR A · CAIXA 01"),
+    ("$9.99", "R$ 9,99"),
+    ("YOUR NAME", "SEU NOME"),
+    ("CABLE A-01", "CABO A-01"),
+    ("PRODUCT", "PRODUTO"),
+    ("FRAGILE\nHANDLE WITH CARE", "FRÁGIL\nMANUSEIE COM CUIDADO"),
+    (
+        "Barcode data is empty",
+        "Os dados do código de barras estão vazios",
+    ),
+    (
+        "Code 128 currently accepts printable ASCII",
+        "O Code 128 aceita atualmente ASCII imprimível",
+    ),
+    (
+        "UPC-A requires 11 or 12 digits",
+        "UPC-A exige 11 ou 12 dígitos",
+    ),
+    (
+        "EAN-8 requires 7 digits, or 8 including the check digit",
+        "EAN-8 exige 7 dígitos, ou 8 com o dígito verificador",
+    ),
+    (
+        "ITF requires an even number of digits",
+        "ITF exige um número par de dígitos",
+    ),
+    (
+        "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between",
+        "O Codabar deve começar e terminar com A, B, C ou D e usar dígitos ou - $ : / . + entre eles",
+    ),
+    ("Data Matrix is a 2D symbol", "Data Matrix é um símbolo 2D"),
+    (
+        "Data Matrix data cannot be encoded: {e}",
+        "Não é possível codificar os dados Data Matrix: {e}",
+    ),
+    (
+        "Data Matrix is too small; enlarge the object or use shorter data",
+        "O Data Matrix é pequeno demais; amplie o objeto ou use menos dados",
+    ),
+    (
+        "Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.",
+        "O código de barras é estreito demais a {dpi} DPI. Alargue-o ou use um valor mais curto.",
+    ),
+    ("The image is larger than 9 MB", "A imagem é maior que 9 MB"),
+    (
+        "The image could not be read",
+        "Não foi possível ler a imagem",
+    ),
+    (
+        "The logo is too detailed; use a simpler image",
+        "O logotipo é detalhado demais; use uma imagem mais simples",
+    ),
+    (
+        "QR data cannot be encoded",
+        "Não é possível codificar os dados QR",
+    ),
+    (
+        "QR code is too small; enlarge the object",
+        "O código QR é pequeno demais; amplie o objeto",
+    ),
+    (
+        "QR code is too small for a logo; enlarge the object or remove the logo",
+        "O código QR é pequeno demais para um logotipo; amplie o objeto ou remova o logotipo",
+    ),
+    (
+        "The QR logo could not be read",
+        "Não foi possível ler o logotipo do QR",
+    ),
+    ("Image exceeds 9 MB", "A imagem excede 9 MB"),
+    (
+        "Object exceeds render limit",
+        "O objeto excede o limite de renderização",
+    ),
+    (
+        "Rotated object exceeds render limit",
+        "O objeto girado excede o limite de renderização",
+    ),
+    (
+        "This design has no barcodes or QR codes.",
+        "Este desenho não tem códigos de barras nem códigos QR.",
+    ),
+    (
+        "A code or other object extends beyond the label. Move it inside the paper.",
+        "Um código ou outro objeto ultrapassa a etiqueta. Mova-o para dentro do papel.",
+    ),
+    (
+        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner.",
+        "{count} código(s) passaram nas verificações de conteúdo, tamanho e área livre a {dpi} DPI. Confira uma impressão com seu leitor.",
+    ),
+    (
+        "{value} #{id} overlaps another object. Move the objects apart to preserve the code and its clear space.",
+        "{value} #{id} se sobrepõe a outro objeto. Afaste os objetos para preservar o código e sua área livre.",
+    ),
+    ("Choose 203, 300, or 600 DPI", "Escolha 203, 300 ou 600 DPI"),
+    (
+        "The label is too large at {dpi} DPI. Choose a lower resolution",
+        "A etiqueta é grande demais a {dpi} DPI. Escolha uma resolução menor",
+    ),
+    (
+        "{value} #{id} extends past paper edge",
+        "{value} #{id} ultrapassa a borda do papel",
+    ),
+    (
+        "Create a label or choose a template",
+        "Crie uma etiqueta ou escolha um modelo",
+    ),
+    (
+        "Label matched to the stock profile: {width} × {length} mm",
+        "Etiqueta ajustada ao perfil de etiquetas: {width} × {length} mm",
+    ),
+    (
+        "Locked objects cannot be deleted. Unlock them first.",
+        "Objetos bloqueados não podem ser excluídos. Desbloqueie-os primeiro.",
+    ),
+    ("Saved {value}", "{value} salvo"),
+    ("Save failed: {error}", "Falha ao salvar: {error}"),
+    ("ThermalPrint design", "Desenho do ThermalPrint"),
+    ("Template replaced", "Modelo substituído"),
+    ("Saved as a template", "Salvo como modelo"),
+    (
+        "Could not save the template: {error}",
+        "Não foi possível salvar o modelo: {error}",
+    ),
+    (
+        "Could not open the template: {error}",
+        "Não foi possível abrir o modelo: {error}",
+    ),
+    (
+        "Design restored · save to keep it",
+        "Desenho restaurado · salve para mantê-lo",
+    ),
+    (
+        "Template opened · save to keep your label",
+        "Modelo aberto · salve para manter sua etiqueta",
+    ),
+    (
+        "Past label opened as a copy · save to keep it",
+        "Etiqueta anterior aberta como cópia · salve para mantê-la",
+    ),
+    ("Design opened", "Desenho aberto"),
+    (
+        "Cannot open design: {error}",
+        "Não é possível abrir o desenho: {error}",
+    ),
+    (
+        "Operation failed unexpectedly",
+        "A operação falhou inesperadamente",
+    ),
+    ("Exporting design…", "Exportando desenho…"),
+    ("Exported {value}", "{value} exportado"),
+    (
+        "Choose a printer in Print Center",
+        "Escolha uma impressora na Central de impressão",
+    ),
+    ("Submitting design to CUPS…", "Enviando desenho ao CUPS…"),
+    (
+        "Submitting design to Windows…",
+        "Enviando desenho ao Windows…",
+    ),
+    ("Spreadsheet export", "Exportação de planilha"),
+    ("Template removed", "Modelo removido"),
+    ("Preparing sheet…", "Preparando folha…"),
+    (
+        "Saved {count} sheet(s) as PDF",
+        "{count} folha(s) salva(s) como PDF",
+    ),
+    (
+        "Stopped at sheet {value} of {count}: {e}",
+        "Parou na folha {value} de {count}: {e}",
+    ),
+    (
+        "Submitted {count} sheet(s). Use Job status to check the queue.",
+        "{count} folha(s) enviada(s). Use Status do trabalho para verificar a fila.",
+    ),
+    ("Printing number range…", "Imprimindo intervalo numérico…"),
+    (
+        "{file} · {count} rows · {count2} columns",
+        "{file} · {count} linhas · {count2} colunas",
+    ),
+    (
+        "This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}.",
+        "Este desenho ainda não tem campos ${column}. Digite-os em um texto, código de barras ou QR, por exemplo ${Name}.",
+    ),
+    (
+        "The design uses ${{name}} but the file has no column with that name.",
+        "O desenho usa ${{name}}, mas o arquivo não tem coluna com esse nome.",
+    ),
+    ("Columns not used: {value}", "Colunas não usadas: {value}"),
+    ("of {count}", "de {count}"),
+    (
+        "Print {count} labels{suffix}",
+        "Imprimir {count} etiquetas{suffix}",
+    ),
+    (" × {copies} copies", " × {copies} cópias"),
+    ("Printing batch…", "Imprimindo lote…"),
+    ("batch of", "lote de"),
+    ("Nothing was printed. {value}", "Nada foi impresso. {value}"),
+    (
+        "Stopped at {noun} {index} of {total}: {error}",
+        "Parou em: {noun} {index} de {total}: {error}",
+    ),
+    (
+        "Submitted {total} labels. Use Job status to check the queue.",
+        "{total} etiquetas enviadas. Use Status do trabalho para verificar a fila.",
+    ),
+    ("Design preview: {e}", "Pré-visualização do desenho: {e}"),
+    ("PDF document", "Documento PDF"),
+    ("PNG image", "Imagem PNG"),
+    ("SVG vector", "Vetor SVG"),
+    ("ZPL label", "Etiqueta ZPL"),
+    ("TSPL label", "Etiqueta TSPL"),
+    (
+        "Requires a ZPL-compatible printer that accepts RAW jobs.",
+        "Requer uma impressora compatível com ZPL que aceite trabalhos RAW.",
+    ),
+    (
+        "This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change.",
+        "Esta etiqueta é a mídia da impressora virada de lado. Continue criando assim e gire 90° na impressão. Ctrl+Z desfaz a alteração.",
+    ),
+    (
+        "Rotated printing: the label is rotated 90° when it prints",
+        "Impressão girada: a etiqueta é girada 90° ao imprimir",
+    ),
+    (
+        "Label matched to printer media: {width} × {height} mm",
+        "Etiqueta ajustada à mídia da impressora: {width} × {height} mm",
+    ),
+    ("Address removed", "Endereço removido"),
+    (
+        "Saved {name} to the address book",
+        "{name} salvo no catálogo de endereços",
+    ),
+    (
+        "Could not save the address: {error}",
+        "Não foi possível salvar o endereço: {error}",
+    ),
+    (
+        "Could not read the logo: {error}",
+        "Não foi possível ler o logotipo: {error}",
+    ),
+    ("Logo removed", "Logotipo removido"),
+    (
+        "Logo added to the QR code · the code now uses High error correction",
+        "Logotipo adicionado ao código QR · agora usa correção de erros Alta",
+    ),
+    (
+        "Could not use that logo: {error}",
+        "Não foi possível usar esse logotipo: {error}",
+    ),
+    (
+        "Saved to your logos · find it under Symbols and logos",
+        "Salvo nos seus logotipos · está em Símbolos e logotipos",
+    ),
+    (
+        "Could not save the logo: {error}",
+        "Não foi possível salvar o logotipo: {error}",
+    ),
+    ("Your text", "Seu texto"),
+    (
+        "Name\nStreet address\nCity, region ZIP",
+        "Nome\nRua e número\nCidade, UF, CEP",
+    ),
+    (
+        "Image could not be read or exceeds 9 MB",
+        "Não foi possível ler a imagem, ou ela excede 9 MB",
+    ),
+    ("Select an object", "Selecione um objeto"),
+    ("{count} objects selected", "{count} objetos selecionados"),
+    ("Auto", "Auto"),
+    ("Font {name} added", "Fonte {name} adicionada"),
+    ("Original", "Original"),
+    ("Black and white", "Preto e branco"),
+    ("Dithered", "Pontilhado"),
+    (
+        "Draw the picture as it is and let the printer convert it",
+        "Desenha a imagem como está e deixa a impressora convertê-la",
+    ),
+    (
+        "Every pixel becomes black or white. Good for logos and line art",
+        "Cada pixel vira preto ou branco. Bom para logotipos e desenhos de traço",
+    ),
+    (
+        "Shading made of black dots. Good for photos",
+        "Sombreamento feito de pontos pretos. Bom para fotos",
+    ),
+    (
+        "Check digit {digit} is added when printed",
+        "O dígito verificador {digit} é adicionado na impressão",
+    ),
+    (
+        "The check digit is correct",
+        "O dígito verificador está correto",
+    ),
+    (
+        "Wrong check digit: it should be {digit}",
+        "Dígito verificador errado: deveria ser {digit}",
+    ),
+    (
+        "A compact barcode for letters, digits, and product references.",
+        "Um código de barras compacto para letras, dígitos e referências de produto.",
+    ),
+    (
+        "A barcode for uppercase letters, digits, and a limited set of symbols.",
+        "Um código de barras para letras maiúsculas, dígitos e alguns símbolos.",
+    ),
+    (
+        "A denser alternative to Code 39 for letters, digits, and symbols.",
+        "Uma alternativa mais densa ao Code 39 para letras, dígitos e símbolos.",
+    ),
+    (
+        "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit.",
+        "Um código comercial curto para embalagens pequenas. Digite 7 dígitos, ou 8 com o verificador.",
+    ),
+    (
+        "Digits only, in pairs. Common on shipping cartons.",
+        "Somente dígitos, em pares. Comum em caixas de envio.",
+    ),
+    (
+        "Digits and a few symbols, framed by A–D. Used in libraries and blood banks.",
+        "Dígitos e alguns símbolos, delimitados por A–D. Usado em bibliotecas e bancos de sangue.",
+    ),
+    (
+        "A small square 2D symbol for tiny parts and labels. Keep the object roughly square.",
+        "Um pequeno símbolo 2D quadrado para peças e etiquetas minúsculas. Mantenha o objeto quase quadrado.",
+    ),
+    (
+        "No clear content found. Full page preserved; choose a crop manually.",
+        "Nenhum conteúdo nítido encontrado. Página inteira preservada; recorte manualmente.",
+    ),
+    (
+        "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
+        "Espaços em branco aparados com folga de segurança. Confira todas as bordas e áreas livres dos códigos antes de imprimir.",
+    ),
+    (
+        "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
+        "Provável etiqueta de envio selecionada; instruções separadas ficam fora da pré-visualização e da impressão. Confira cada borda e área livre antes de confirmar.",
+    ),
+    (
+        "Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.",
+        "Grupos de conteúdo separados encontrados. Página inteira preservada. Selecione uma área e confirme que todos os dados de envio e áreas livres permanecem.",
+    ),
+    (
+        "Document exceeds the 256 MB import limit",
+        "O documento excede o limite de importação de 256 MB",
+    ),
+    (
+        "Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported",
+        "Não é possível renderizar o PDF. PDFs criptografados ou danificados podem precisar ser exportados de novo",
+    ),
+    (
+        "Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported.",
+        "Não é possível renderizar o PDF. Instale libpdfium.so ou os utilitários Poppler (pdfinfo e pdftoppm). PDFs criptografados ou danificados podem precisar ser exportados de novo.",
+    ),
+    (
+        "Unsupported or damaged image",
+        "Imagem não compatível ou danificada",
+    ),
+    (
+        "Image exceeds the 45 megapixel limit",
+        "A imagem excede o limite de 45 megapixels",
+    ),
+    (
+        "Missing application directory",
+        "Pasta do aplicativo ausente",
+    ),
+    (
+        "Could not load PDFium",
+        "Não foi possível carregar o PDFium",
+    ),
+    (
+        "Page is outside the document",
+        "A página está fora do documento",
+    ),
+    (
+        "PDF page exceeds the 45 megapixel render limit",
+        "A página PDF excede o limite de renderização de 45 megapixels",
+    ),
+    (
+        "PDF has no page count",
+        "O PDF não informa o número de páginas",
+    ),
+    (
+        "Missing PDF page dimensions",
+        "Dimensões da página PDF ausentes",
+    ),
+    (
+        "PDF page exceeds the render limit",
+        "A página PDF excede o limite de renderização",
+    ),
+    (
+        "PDF render failed: {value}",
+        "Falha ao renderizar o PDF: {value}",
+    ),
+    ("Label exceeds 50 MB", "A etiqueta excede 50 MB"),
+    (
+        "Cannot read automatic print reservations",
+        "Não é possível ler as reservas de impressão automática",
+    ),
+    ("No reservation folder", "Nenhuma pasta de reservas"),
+    (
+        "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted.",
+        "Esta etiqueta já foi enviada ou precisa de revisão após uma impressão interrompida. Revise-a e imprima manualmente se quiser outra cópia.",
+    ),
+    (
+        "Automatic print history is full. Review and clear duplicate protection in Print Center.",
+        "O histórico de impressão automática está cheio. Revise e limpe a proteção contra duplicatas na Central de impressão.",
+    ),
+    (
+        "Automatic print history is full",
+        "O histórico de impressão automática está cheio",
+    ),
+    (
+        "Resolve clipping before exporting",
+        "Resolva o corte de conteúdo antes de exportar",
+    ),
+    (
+        "Choose a .pdf, .png, or .svg filename",
+        "Escolha um nome de arquivo .pdf, .png ou .svg",
+    ),
+    (
+        "Choose a .ttf or .otf font file",
+        "Escolha um arquivo de fonte .ttf ou .otf",
+    ),
+    (
+        "The font file could not be read",
+        "Não foi possível ler o arquivo de fonte",
+    ),
+    (
+        "The font file is larger than 20 MB",
+        "O arquivo de fonte é maior que 20 MB",
+    ),
+    (
+        "This is not a usable font: {e}",
+        "Esta fonte não pode ser usada: {e}",
+    ),
+    (
+        "The font file name is not usable",
+        "O nome do arquivo de fonte não pode ser usado",
+    ),
+    (
+        "Could not create the fonts folder",
+        "Não foi possível criar a pasta de fontes",
+    ),
+    (
+        "You already have {MAX_FONTS} fonts. Remove one first",
+        "Você já tem {MAX_FONTS} fontes. Remova uma primeiro",
+    ),
+    (
+        "Could not store the font",
+        "Não foi possível armazenar a fonte",
+    ),
+    (
+        "({ai}) is not a supported GS1 identifier",
+        "({ai}) não é um identificador GS1 compatível",
+    ),
+    (
+        "({ai}) must be digits only",
+        "({ai}) deve conter apenas dígitos",
+    ),
+    (
+        "({ai}) needs {len} digits{value}",
+        "({ai}) exige {len} dígitos{value}",
+    ),
+    (
+        ", or {value} without the check digit",
+        ", ou {value} sem o dígito verificador",
+    ),
+    (
+        "({ai}) has a wrong check digit",
+        "({ai}) tem um dígito verificador errado",
+    ),
+    (
+        "({ai}) must be a date as YYMMDD",
+        "({ai}) deve ser uma data no formato AAMMDD",
+    ),
+    (
+        "({ai}) needs 1 to {max} digits",
+        "({ai}) exige de 1 a {max} dígitos",
+    ),
+    (
+        "({ai}) needs 1 to {max} characters",
+        "({ai}) exige de 1 a {max} caracteres",
+    ),
+    (
+        "({ai}) accepts letters, digits, and symbols but no spaces or brackets",
+        "({ai}) aceita letras, dígitos e símbolos, mas não espaços nem parênteses",
+    ),
+    (
+        "Enter GS1 data such as (01)09506000134352(10)LOT7",
+        "Digite dados GS1 como (01)09506000134352(10)LOT7",
+    ),
+    (
+        "GS1 data must look like (01)09506000134352(10)LOT7",
+        "Os dados GS1 devem ser como (01)09506000134352(10)LOT7",
+    ),
+    ("A bracket is not closed", "Há um parêntese sem fechar"),
+    ("({ai}) appears twice", "({ai}) aparece duas vezes"),
+    (
+        "In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last",
+        "Em um GS1 Data Matrix, coloque o campo de tamanho variável (como lote ou série) por último",
+    ),
+    (
+        "The extension digit is 0 to 9",
+        "O dígito de extensão vai de 0 a 9",
+    ),
+    (
+        "The company prefix is 6 to 12 digits",
+        "O prefixo da empresa tem de 6 a 12 dígitos",
+    ),
+    (
+        "The serial reference is digits only",
+        "A referência de série contém apenas dígitos",
+    ),
+    (
+        "The serial reference can have at most {room} digits with this prefix",
+        "A referência de série pode ter no máximo {room} dígitos com este prefixo",
+    ),
+    ("About {term}", "Sobre {term}"),
+    (
+        "A little printing clarity",
+        "Um pouco de clareza sobre impressão",
+    ),
+    (
+        "Plain-language explanations, all in one place.",
+        "Explicações em linguagem simples, tudo em um só lugar.",
+    ),
+    (
+        "Search terms or explanations…",
+        "Pesquisar termos ou explicações…",
+    ),
+    (
+        "Show all printing terms",
+        "Mostrar todos os termos de impressão",
+    ),
+    ("No matching terms", "Nenhum termo correspondente"),
+    (
+        "Try a word such as printer, image, or barcode, or clear the search.",
+        "Tente uma palavra como impressora, imagem ou código de barras, ou limpe a pesquisa.",
+    ),
+    ("Open in your browser: {url}", "Abrir no navegador: {url}"),
+    ("Imported label", "Etiqueta importada"),
+    (
+        "History path has no folder",
+        "O caminho do histórico não tem pasta",
+    ),
+    ("No history folder", "Nenhuma pasta de histórico"),
+    (
+        "Printer media dimensions are invalid",
+        "As dimensões da mídia da impressora são inválidas",
+    ),
+    (
+        "The output is too large at {dpi} DPI. Choose a lower resolution",
+        "A saída é grande demais a {dpi} DPI. Escolha uma resolução menor",
+    ),
+    (
+        "Invalid paper or scaling settings",
+        "Configurações de papel ou escala inválidas",
+    ),
+    (
+        "Margins leave no printable area",
+        "As margens não deixam área imprimível",
+    ),
+    (
+        "{width_mm} mm too wide and {height_mm} mm too tall",
+        "{width_mm} mm largo demais e {height_mm} mm alto demais",
+    ),
+    ("{width_mm} mm too wide", "{width_mm} mm largo demais"),
+    ("{height_mm} mm too tall", "{height_mm} mm alto demais"),
+    (
+        "Content is reduced to {value}% of its source size. Small text and barcode modules may become unreadable.",
+        "O conteúdo é reduzido a {value}% do tamanho original. Textos pequenos e barras podem ficar ilegíveis.",
+    ),
+    (
+        "Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.",
+        "Os pixels de origem são ampliados. Aumentar a resolução não recupera detalhes perdidos do código de barras.",
+    ),
+    (
+        "Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.",
+        "O tamanho físico da imagem é estimado a 300 DPI. Confira as dimensões ao usar Tamanho real.",
+    ),
+    (
+        "Black-and-white thresholding is enabled. Inspect fine bars before printing.",
+        "O limiar de preto e branco está ativado. Confira as barras finas antes de imprimir.",
+    ),
+    ("Open Windows printer", "Abrir a impressora do Windows"),
+    ("Query Windows printer", "Consultar a impressora do Windows"),
+    (
+        "Read Windows printer information",
+        "Ler as informações da impressora do Windows",
+    ),
+    (
+        "Enumerate Windows printers",
+        "Listar as impressoras do Windows",
+    ),
+    (
+        "Printer driver did not return print settings",
+        "O driver não retornou as configurações de impressão",
+    ),
+    (
+        "Could not load printer settings",
+        "Não foi possível carregar as configurações da impressora",
+    ),
+    (
+        "Select a size advertised by the Windows printer",
+        "Selecione um tamanho oferecido pela impressora do Windows",
+    ),
+    (
+        "Selected printer resolution is no longer supported",
+        "A resolução selecionada não é mais compatível",
+    ),
+    (
+        "Invalid printer resolution",
+        "Resolução de impressora inválida",
+    ),
+    (
+        "Printer driver rejected the print settings",
+        "O driver rejeitou as configurações de impressão",
+    ),
+    (
+        "Create Windows printer device context",
+        "Criar o contexto de dispositivo da impressora do Windows",
+    ),
+    (
+        "Printer driver did not report a usable resolution",
+        "O driver não informou uma resolução utilizável",
+    ),
+    (
+        "Selected media is {width_mm} × {height_mm} mm, but the Windows driver configured {actual_w} × {actual_h} mm. Check the selected label size and driver paper setting.",
+        "A mídia selecionada tem {width_mm} × {height_mm} mm, mas o driver do Windows configurou {actual_w} × {actual_h} mm. Confira o tamanho da etiqueta e o papel no driver.",
+    ),
+    (
+        "Windows printer driver returned invalid printable-area metrics",
+        "O driver do Windows retornou medidas inválidas da área imprimível",
+    ),
+    (
+        "Printer driver changed the requested resolution",
+        "O driver alterou a resolução solicitada",
+    ),
+    (
+        "Printer selection has changed. Refresh printers and try again.",
+        "A impressora selecionada mudou. Atualize as impressoras e tente de novo.",
+    ),
+    (
+        "Copies must be between 1 and 999",
+        "As cópias devem estar entre 1 e 999",
+    ),
+    (
+        "Printing blocked: content would be clipped",
+        "Impressão bloqueada: o conteúdo seria cortado",
+    ),
+    (
+        "Printing blocked: content extends {value} mm beyond printable width and {value2} mm beyond printable height (left {value3}, right {value4}, top {value5}, bottom {value6}). Reduce scale, move content inward, or choose media with a larger printable area.",
+        "Impressão bloqueada: o conteúdo ultrapassa em {value} mm a largura imprimível e em {value2} mm a altura imprimível (esquerda {value3}, direita {value4}, topo {value5}, base {value6}). Reduza a escala, mova o conteúdo para dentro ou escolha uma mídia com área imprimível maior.",
+    ),
+    (
+        "Start Windows print job",
+        "Iniciar o trabalho de impressão do Windows",
+    ),
+    ("Start label page", "Iniciar a página da etiqueta"),
+    (
+        "Send label raster to printer driver",
+        "Enviar a imagem da etiqueta ao driver",
+    ),
+    ("Finish label page", "Finalizar a página da etiqueta"),
+    (
+        "Submit Windows print job",
+        "Enviar o trabalho de impressão do Windows",
+    ),
+    (
+        "Job {id} submitted to the Windows print queue",
+        "Trabalho {id} enviado à fila de impressão do Windows",
+    ),
+    ("Offline", "Offline"),
+    ("Paused", "Pausada"),
+    ("Out of paper", "Sem papel"),
+    ("Paper jam", "Atolamento de papel"),
+    ("Printer error", "Erro na impressora"),
+    ("Available", "Disponível"),
+    (
+        "{printer}: {state}\nPending jobs: {cJobs}",
+        "{printer}: {state}\nTrabalhos pendentes: {cJobs}",
+    ),
+    (
+        "Start raw {name} print job",
+        "Iniciar o trabalho {name} bruto",
+    ),
+    ("Start raw {name} label", "Iniciar a etiqueta {name} bruta"),
+    ("Write raw {name} label", "Gravar a etiqueta {name} bruta"),
+    (
+        "Printer accepted only {written} of {len} {name} bytes",
+        "A impressora aceitou apenas {written} de {len} bytes {name}",
+    ),
+    (
+        "Finish raw {name} label",
+        "Finalizar a etiqueta {name} bruta",
+    ),
+    ("Submit raw {name} job", "Enviar o trabalho {name} bruto"),
+    (
+        "{copies} {name} copies submitted in job {id}",
+        "{copies} cópias {name} enviadas no trabalho {id}",
+    ),
+    (
+        "Output is {width} × {height} mm; printer media is {w} × {h} mm. Choose matching media or change the output dimensions.",
+        "A saída tem {width} × {height} mm; a mídia da impressora tem {w} × {h} mm. Escolha uma mídia correspondente ou altere as dimensões de saída.",
+    ),
+    ("Select media", "Selecionar mídia"),
+    (
+        "Custom — match output dimensions",
+        "Personalizada — igual às dimensões de saída",
+    ),
+    (
+        "{code} — driver-defined size",
+        "{code} — tamanho definido pelo driver",
+    ),
+    (
+        "The selected printer does not support custom media",
+        "A impressora selecionada não aceita mídia personalizada",
+    ),
+    (
+        "Custom media dimensions are invalid",
+        "As dimensões da mídia personalizada são inválidas",
+    ),
+    (
+        "The printer did not report dimensions for the selected media",
+        "A impressora não informou as dimensões da mídia selecionada",
+    ),
+    (
+        "{program} failed. Check that CUPS is running and its client utilities are installed.",
+        "{program} falhou. Verifique se o CUPS está em execução e se os utilitários de cliente estão instalados.",
+    ),
+    (
+        "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)",
+        "A impressão não está conectada. Em um terminal, execute: sudo snap connect thermalprint:cups cups:cups (instale antes o Snap cups, se necessário)",
+    ),
+    (
+        "This printer queue is paused or offline in CUPS",
+        "Esta fila de impressora está pausada ou offline no CUPS",
+    ),
+    (
+        "This printer did not answer. It may be off or disconnected",
+        "Esta impressora não respondeu. Ela pode estar desligada ou desconectada",
+    ),
+    (
+        "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first.",
+        "Selecione um tamanho oferecido pela impressora. Se o driver não oferecer nenhum, configure antes uma fila de etiquetas no CUPS.",
+    ),
+    (
+        "CUPS did not accept the job",
+        "O CUPS não aceitou o trabalho",
+    ),
+    (
+        "CUPS rejected the job: {value}",
+        "O CUPS rejeitou o trabalho: {value}",
+    ),
+    ("Job submitted to CUPS", "Trabalho enviado ao CUPS"),
+    (
+        "No pending jobs. This does not confirm physical delivery.",
+        "Nenhum trabalho pendente. Isso não confirma a entrega física.",
+    ),
+    (
+        "Printer selection changed",
+        "A impressora selecionada mudou",
+    ),
+    (
+        "CUPS rejected raw {name}: {value}",
+        "O CUPS rejeitou o {name} bruto: {value}",
+    ),
+    (
+        "{copies} {name} copies submitted. Last job: {last}",
+        "{copies} cópias {name} enviadas. Último trabalho: {last}",
+    ),
+    (
+        "Could not start {program}",
+        "Não foi possível iniciar {program}",
+    ),
+    (
+        "{program} did not answer within {value} seconds",
+        "{program} não respondeu em {value} segundos",
+    ),
+    (
+        "Enter a phone number with digits only, such as +1 555 0100",
+        "Digite um telefone apenas com dígitos, como +1 555 0100",
+    ),
+    (
+        "Enter a web address without spaces",
+        "Digite um endereço web sem espaços",
+    ),
+    (
+        "Only http and https addresses are supported",
+        "Somente endereços http e https são aceitos",
+    ),
+    ("Enter the network name", "Digite o nome da rede"),
+    (
+        "Enter the password, or choose an open network",
+        "Digite a senha ou escolha uma rede aberta",
+    ),
+    (
+        "Enter a name for the contact card",
+        "Digite um nome para o cartão de contato",
+    ),
+    (
+        "The email address does not look right",
+        "O endereço de e-mail não parece correto",
+    ),
+    (
+        "Enter a valid email address",
+        "Digite um endereço de e-mail válido",
+    ),
+    (
+        "Could not create the recovery folder",
+        "Não foi possível criar a pasta de recuperação",
+    ),
+    (
+        "Could not store the recovery copy",
+        "Não foi possível armazenar a cópia de recuperação",
+    ),
+    (
+        "The sheet settings are not valid numbers",
+        "As configurações da folha não são números válidos",
+    ),
+    (
+        "The paper size is not valid",
+        "O tamanho do papel é inválido",
+    ),
+    (
+        "Use 1 to 50 columns and rows",
+        "Use de 1 a 50 colunas e linhas",
+    ),
+    (
+        "{columns}×{rows} labels of {label_w} × {label_h} mm do not fit on a {pw} × {ph} mm page with these margins",
+        "{columns}×{rows} etiquetas de {label_w} × {label_h} mm não cabem em uma página de {pw} × {ph} mm com estas margens",
+    ),
+    (
+        "There are no labels to place",
+        "Não há etiquetas para posicionar",
+    ),
+    (
+        "Every label on a sheet must have the same size",
+        "Todas as etiquetas de uma folha devem ter o mesmo tamanho",
+    ),
+    (
+        "The sheet is too large at {dpi} DPI. Choose a lower resolution",
+        "A folha é grande demais a {dpi} DPI. Escolha uma resolução menor",
+    ),
+    (
+        "Could not create the logos folder",
+        "Não foi possível criar a pasta de logotipos",
+    ),
+    (
+        "You already have {MAX_LOGOS} saved logos. Remove one first",
+        "Você já tem {MAX_LOGOS} logotipos salvos. Remova um primeiro",
+    ),
+    (
+        "That file is not one of your logos",
+        "Esse arquivo não é um dos seus logotipos",
+    ),
+    (
+        "Could not remove the logo",
+        "Não foi possível remover o logotipo",
+    ),
+    (
+        "Resolve clipping before TSPL output",
+        "Resolva o corte de conteúdo antes da saída TSPL",
+    ),
+    (
+        "Design and prepare thermal labels for Windows 11.",
+        "Crie e prepare etiquetas térmicas no Windows 11.",
+    ),
+    (
+        "Copy ThermalPrint version information",
+        "Copiar informações da versão do ThermalPrint",
+    ),
+    (
+        "{title}. {subtitle}. Opens in your browser",
+        "{title}. {subtitle}. Abre no navegador",
+    ),
+    (
+        "Label with an object near the edge",
+        "Etiqueta com um objeto perto da borda",
+    ),
+    ("TOO CLOSE TO THE EDGE", "PERTO DEMAIS DA BORDA"),
+    (
+        "Label with a safe margin",
+        "Etiqueta com margem de segurança",
+    ),
+    ("NEAR THE EDGE", "PERTO DA BORDA"),
+    ("Photo label", "Etiqueta com foto"),
+    ("Scan to track", "Leia para rastrear"),
+    ("Demo thermal printer", "Impressora de demonstração"),
+    ("Office inkjet", "Impressora de escritório"),
+    ("Square 4 × 4", "Quadrada 4 × 4"),
+    ("Legal paper", "Papel Ofício"),
+    (
+        "Demo thermal printer · example queue",
+        "Impressora térmica de demonstração · fila de exemplo",
+    ),
+    (
+        "Northline · shipping label",
+        "Northline · etiqueta de envio",
+    ),
+    (
+        "SMALL BATCH GOODS / ORDER TP-1048",
+        "PRODUÇÃO ARTESANAL / PEDIDO TP-1048",
+    ),
+    (
+        "FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000",
+        "DE\nNorthline Studio\nRua da Amostra, 42\nCidade Exemplo - 00000-000",
+    ),
+    ("SHIP TO", "DESTINATÁRIO"),
+    (
+        "Alex Morgan\n123 Example Street\nSample City, CA 00000",
+        "Alex Silva\nRua Exemplo, 123\nVila Modelo - 00000-000",
+    ),
+    ("DEMO LABEL / NOT POSTAGE", "ETIQUETA DEMO / SEM POSTAGEM"),
+    ("Fragile carton", "Caixa frágil"),
+    (
+        "Handle with care · this side up · order TP-1048",
+        "Manuseie com cuidado · este lado para cima · pedido TP-1048",
+    ),
+    ("Customer label", "Etiqueta de cliente"),
+    ("Ship to: ${Name}", "Para: ${Name}"),
+    ("Shelf tag", "Etiqueta de prateleira"),
+    ("Close window", "Fechar janela"),
+    ("Restore window", "Restaurar janela"),
+    ("Maximize window", "Maximizar janela"),
+    ("Minimize window", "Minimizar janela"),
+    (
+        "Background printing needs a tray icon: {error}",
+        "A impressão em segundo plano precisa de um ícone na bandeja: {error}",
+    ),
+    (
+        "The desktop status tray is not ready.",
+        "A bandeja de status da área de trabalho não está pronta.",
+    ),
+    (
+        "Cannot create a tray icon. Enable your desktop's tray support and try again: {error}",
+        "Não é possível criar o ícone na bandeja. Ative o suporte à bandeja da área de trabalho e tente de novo: {error}",
+    ),
+    (
+        "Cannot disable startup: {error}",
+        "Não é possível desativar a inicialização: {error}",
+    ),
+    (
+        "Cannot update startup: {error}",
+        "Não é possível atualizar a inicialização: {error}",
+    ),
+    (
+        "Duplicate protection cleared",
+        "Proteção contra duplicatas limpa",
+    ),
+    ("Driver code: {m}", "Código do driver: {m}"),
+    (
+        "{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+        "{printer} · {copies} cópias · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+    ),
+    (
+        "The recorded printer is unavailable. Open the label and choose a printer.",
+        "A impressora registrada não está disponível. Abra a etiqueta e escolha uma impressora.",
+    ),
+    ("Reprinting label…", "Reimprimindo etiqueta…"),
+    (
+        "Open this saved design for review before sending raw {value} again.",
+        "Abra este desenho salvo para revisão antes de enviar {value} bruto novamente.",
+    ),
+    (
+        "Saved design is unavailable",
+        "O desenho salvo não está disponível",
+    ),
+    (
+        "The saved design changed. Open it for review before printing.",
+        "O desenho salvo mudou. Abra-o para revisão antes de imprimir.",
+    ),
+    (
+        "Source label is unavailable",
+        "A etiqueta de origem não está disponível",
+    ),
+    (
+        "The source label changed. Open it for review before printing.",
+        "A etiqueta de origem mudou. Abra-a para revisão antes de imprimir.",
+    ),
+    (
+        "Ready · Your documents stay on this computer",
+        "Pronto · Seus documentos ficam neste computador",
+    ),
+    (
+        "Processing failed unexpectedly. Try another document.",
+        "O processamento falhou inesperadamente. Tente outro documento.",
+    ),
+    (
+        "Could not read the printer list",
+        "Não foi possível ler a lista de impressoras",
+    ),
+    (
+        "Rendering document at 300 DPI…",
+        "Renderizando documento a 300 DPI…",
+    ),
+    ("Choose shipping labels…", "Escolha etiquetas de envio…"),
+    ("Labels", "Etiquetas"),
+    (
+        "Watch folder is off · {error}",
+        "Pasta monitorada desativada · {error}",
+    ),
+    (
+        "The watch folder is readable again",
+        "A pasta monitorada voltou a ser legível",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them.",
+        "{while_closed} etiqueta(s) salva(s) com o ThermalPrint fechado foram adicionadas da pasta monitorada e serão impressas automaticamente. Clique em Cancelar ou Pausar impressão automática para impedir.",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder.",
+        "{while_closed} etiqueta(s) salva(s) com o ThermalPrint fechado foram adicionadas da pasta monitorada.",
+    ),
+    (
+        "{count} new label(s) from the watch folder are waiting in Import & Convert",
+        "{count} nova(s) etiqueta(s) da pasta monitorada aguardam em Importar e converter",
+    ),
+    (
+        "Cannot read the watch folder, still trying · {error}",
+        "Não é possível ler a pasta monitorada, tentando ainda · {error}",
+    ),
+    ("Select printer media", "Selecione a mídia da impressora"),
+    (
+        "Review every queued label before printing all",
+        "Revise todas as etiquetas da fila antes de imprimir tudo",
+    ),
+    (
+        "Submitting labels to CUPS in order…",
+        "Enviando etiquetas ao CUPS em ordem…",
+    ),
+    (
+        "Submitting labels to Windows in order…",
+        "Enviando etiquetas ao Windows em ordem…",
+    ),
+    (
+        "All labels submitted to CUPS in order",
+        "Todas as etiquetas foram enviadas ao CUPS em ordem",
+    ),
+    (
+        "All labels submitted to Windows in order",
+        "Todas as etiquetas foram enviadas ao Windows em ordem",
+    ),
+    (
+        "{count} label(s) failed and stayed in the queue · first, label {value}: {e}",
+        "{count} etiqueta(s) falharam e continuam na fila · a primeira, etiqueta {value}: {e}",
+    ),
+    (
+        "Stopped at label {value}: {e}",
+        "Parou na etiqueta {value}: {e}",
+    ),
+    ("Preparing label…", "Preparando etiqueta…"),
+    (
+        "Printer switched to {name} for labels from the watch folder",
+        "Impressora alterada para {name} para as etiquetas da pasta monitorada",
+    ),
+    (
+        "Label {value} of {count} ready for review",
+        "Etiqueta {value} de {count} pronta para revisão",
+    ),
+    (
+        "Printed automatically · {name} · {detail}",
+        "Impressa automaticamente · {name} · {detail}",
+    ),
+    (
+        "Printed automatically: {name}",
+        "Impressa automaticamente: {name}",
+    ),
+    (
+        "Adjust layout to resolve clipping",
+        "Ajuste o layout para evitar cortes",
+    ),
+    (
+        "Label ready · Inspect barcode detail before printing",
+        "Etiqueta pronta · Confira os códigos de barras antes de imprimir",
+    ),
+    (
+        "Could not list printers: {e}",
+        "Não foi possível listar as impressoras: {e}",
+    ),
+    (
+        "No printers found. Add a label printer in your system settings; export is available.",
+        "Nenhuma impressora encontrada. Adicione uma impressora de etiquetas nas configurações do sistema; a exportação está disponível.",
+    ),
+    ("CUPS printers refreshed", "Impressoras CUPS atualizadas"),
+    (
+        "Windows printers refreshed",
+        "Impressoras do Windows atualizadas",
+    ),
+    (
+        "{detail} · {submitted}/{total} submitted",
+        "{detail} · {submitted}/{total} enviadas",
+    ),
+    ("Ready", "Pronto"),
+    (
+        "Could not save preferences: {e}",
+        "Não foi possível salvar as preferências: {e}",
+    ),
+    ("Select a CUPS printer", "Selecione uma impressora CUPS"),
+    (
+        "Select a Windows printer",
+        "Selecione uma impressora do Windows",
+    ),
+    ("Submitting to CUPS…", "Enviando ao CUPS…"),
+    ("Submitting to Windows…", "Enviando ao Windows…"),
+    (
+        "Submitted · {submitted}. Use Job status to check the queue.",
+        "Enviado · {submitted}. Use Status do trabalho para verificar a fila.",
+    ),
+    (
+        "Cannot update print history: {error}",
+        "Não é possível atualizar o histórico de impressão: {error}",
+    ),
+    (
+        "Printed, but could not move a label to Processed · {e}",
+        "Impressa, mas não foi possível mover uma etiqueta para Processed · {e}",
+    ),
+    (
+        "{count} label(s) moved to {value}",
+        "{count} etiqueta(s) movida(s) para {value}",
+    ),
+    ("no printer is selected", "nenhuma impressora selecionada"),
+    (
+        "the selected printer is not available",
+        "a impressora selecionada não está disponível",
+    ),
+    ("no printer media is selected", "nenhuma mídia selecionada"),
+    (
+        "Automatic printing is paused, so {name} was not printed.",
+        "A impressão automática está pausada, por isso {name} não foi impresso.",
+    ),
+    (
+        "{name} was not printed automatically · {reason}",
+        "{name} não foi impresso automaticamente · {reason}",
+    ),
+    (
+        "Cannot check duplicate labels: {e}",
+        "Não é possível verificar etiquetas duplicadas: {e}",
+    ),
+    (
+        "{name} matches a label already submitted or awaiting review. Use Print manually for another copy.",
+        "{name} corresponde a uma etiqueta já enviada ou aguardando revisão. Imprima manualmente para outra cópia.",
+    ),
+    (
+        "Automatic printing is limited to {per_minute} labels per minute; the rest are waiting.",
+        "A impressão automática está limitada a {per_minute} etiquetas por minuto; as demais aguardam.",
+    ),
+    (
+        "Printing {name} automatically…",
+        "Imprimindo {name} automaticamente…",
+    ),
+    (
+        "The label changed during its countdown. Review it before printing.",
+        "A etiqueta mudou durante a contagem regressiva. Revise-a antes de imprimir.",
+    ),
+    (
+        "Automatic printing paused · {reason}",
+        "Impressão automática pausada · {reason}",
+    ),
+    (
+        "Automatic printing is paused · {reason}",
+        "A impressão automática está pausada · {reason}",
+    ),
+    (
+        "Automatic printing is paused. {waiting} waiting label(s) stay in the queue.",
+        "A impressão automática está pausada. {waiting} etiqueta(s) em espera continuam na fila.",
+    ),
+    (
+        "Automatic printing is paused.",
+        "A impressão automática está pausada.",
+    ),
+    (
+        "Automatic printing resumed.",
+        "Impressão automática retomada.",
+    ),
+    (
+        "Nothing to undo: the files were already moved or replaced",
+        "Nada a desfazer: os arquivos já foram movidos ou substituídos",
+    ),
+    (
+        "{count} label(s) moved back to the watch folder and added to the queue",
+        "{count} etiqueta(s) devolvida(s) à pasta monitorada e adicionada(s) à fila",
+    ),
+    (
+        "Submitting alignment test…",
+        "Enviando teste de alinhamento…",
+    ),
+    (
+        "Alignment test submitted · {value}",
+        "Teste de alinhamento enviado · {value}",
+    ),
+    ("Exporting label…", "Exportando etiqueta…"),
+    (
+        "{count} label(s) were still in the queue when you last closed the app.",
+        "{count} etiqueta(s) ainda estavam na fila quando você fechou o aplicativo.",
+    ),
+    (
+        "That label is no longer available. Add the file again with Add labels…",
+        "Essa etiqueta não está mais disponível. Adicione o arquivo de novo com Adicionar etiquetas…",
+    ),
+    (
+        "Open a past label to review it. Nothing prints until you press Print.",
+        "Abra uma etiqueta anterior para revisá-la. Nada é impresso até você clicar em Imprimir.",
+    ),
+    ("Driver default", "Padrão do driver"),
+    (
+        "Check Windows print queue status",
+        "Verificar o status da fila do Windows",
+    ),
+    ("Checking CUPS queue…", "Verificando a fila do CUPS…"),
+    (
+        "Checking Windows print queue…",
+        "Verificando a fila do Windows…",
+    ),
+    (
+        "Windows accepted the job. Check the printed label and scan its barcode.",
+        "O Windows aceitou o trabalho. Confira a etiqueta impressa e leia o código de barras.",
+    ),
+    (
+        "Label {value} of {count}: {name}",
+        "Etiqueta {value} de {count}: {name}",
+    ),
+    ("Review", "Revisar"),
+    ("Region {value}", "Área {value}"),
+    (
+        "Queue all {count} detected regions",
+        "Enfileirar todas as {count} áreas detectadas",
+    ),
+    (
+        "Review each detected region before printing all",
+        "Revise cada área detectada antes de imprimir tudo",
+    ),
+    (
+        "Refresh available Windows printers",
+        "Atualizar impressoras do Windows disponíveis",
+    ),
+    (
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+    ),
+    (
+        "Check jobs submitted to the selected Windows printer",
+        "Verificar os trabalhos enviados à impressora do Windows selecionada",
+    ),
+    (
+        "Automatic print cancelled. The label stays in the queue.",
+        "Impressão automática cancelada. A etiqueta continua na fila.",
+    ),
+    (
+        "Could not create the templates folder",
+        "Não foi possível criar a pasta de modelos",
+    ),
+    (
+        "You already have {MAX_TEMPLATES} templates. Remove one first",
+        "Você já tem {MAX_TEMPLATES} modelos. Remova um primeiro",
+    ),
+    (
+        "That file is not one of your templates",
+        "Esse arquivo não é um dos seus modelos",
+    ),
+    (
+        "Could not remove the template",
+        "Não foi possível remover o modelo",
+    ),
+    ("Cannot read {value}", "Não é possível ler {value}"),
+    ("Cannot create {value}", "Não é possível criar {value}"),
+    (
+        "Cannot move {value} to {value2}",
+        "Não é possível mover {value} para {value2}",
+    ),
+    (
+        "Cannot move {value} back to {value2}",
+        "Não é possível mover {value} de volta para {value2}",
+    ),
+    (
+        "The Snap can read your home folder only. For folders on other drives, run: sudo snap connect thermalprint:removable-media",
+        "O Snap só lê sua pasta pessoal. Para pastas em outras unidades, execute: sudo snap connect thermalprint:removable-media",
+    ),
+    (
+        "The Snap cannot read hidden folders. Choose a folder such as Downloads.",
+        "O Snap não lê pastas ocultas. Escolha uma pasta como Downloads.",
+    ),
+    ("{value} is not a folder", "{value} não é uma pasta"),
+    (
+        "Resolve clipping before ZPL output",
+        "Resolva o corte de conteúdo antes da saída ZPL",
+    ),
+    ("Start with an empty canvas", "Comece com a área em branco"),
+    (
+        "Custom shipment address layout",
+        "Layout personalizado de endereço de envio",
+    ),
+    ("Compact sender details", "Dados compactos do remetente"),
+    ("Product name and Code 128", "Nome do produto e Code 128"),
+    ("Item and stock code", "Item e código de estoque"),
+    ("Scannable URL or text", "URL ou texto legível por leitor"),
+    ("Asset name and code", "Nome e código do patrimônio"),
+    ("Large location text", "Texto grande de localização"),
+    ("Product and price", "Produto e preço"),
+    ("Large centered name", "Nome grande centralizado"),
+    ("Handling warning", "Aviso de manuseio"),
+    (
+        "Windows manages printers, drivers, and queued jobs. After submitting a job, check the physical output.",
+        "O Windows gerencia impressoras, drivers e trabalhos na fila. Após enviar um trabalho, confira a impressão.",
+    ),
+    (
+        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: o serviço de impressão do Linux. Gerencia impressoras, drivers e filas. Aceito pelo CUPS significa que o trabalho foi enviado, não que o papel foi impresso.",
+    ),
+    (
+        "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
+        "Pontos por polegada: a resolução usada para gerar ou imprimir uma etiqueta. Use a resolução da sua impressora para texto e códigos nítidos.",
+    ),
+    (
+        "Portable Document Format: a document format that preserves page size and layout, useful for sharing and printing labels.",
+        "Portable Document Format: um formato que preserva o tamanho e o layout da página, útil para compartilhar e imprimir etiquetas.",
+    ),
+    (
+        "Portable Network Graphics: a lossless image format that preserves sharp text and barcode edges.",
+        "Portable Network Graphics: um formato de imagem sem perdas que mantém nítidos o texto e as bordas dos códigos.",
+    ),
+    (
+        "Scalable Vector Graphics: an image format that keeps shapes and text sharp when resized.",
+        "Scalable Vector Graphics: um formato de imagem que mantém formas e texto nítidos ao redimensionar.",
+    ),
+    (
+        "Zebra Programming Language: printer commands for compatible label printers. Raw ZPL bypasses normal driver processing and requires a compatible printer and queue.",
+        "Zebra Programming Language: comandos para impressoras de etiquetas compatíveis. O ZPL bruto ignora o processamento normal do driver e exige impressora e fila compatíveis.",
+    ),
+    (
+        "Quick Response code: a square barcode that can store a web address or text and be scanned with a phone or compatible scanner.",
+        "Código Quick Response: um código quadrado que guarda um endereço web ou texto e pode ser lido por celular ou leitor compatível.",
+    ),
+    (
+        "European Article Number: a retail product barcode standard. EAN-13 uses 13 digits, including a check digit.",
+        "European Article Number: um padrão de código de barras para o varejo. O EAN-13 usa 13 dígitos, incluindo o verificador.",
+    ),
+    (
+        "Universal Product Code: a retail product barcode standard. UPC-A uses 12 digits, including a check digit.",
+        "Universal Product Code: um padrão de código de barras para o varejo. O UPC-A usa 12 dígitos, incluindo o verificador.",
+    ),
+    (
+        "Stock keeping unit: your own identifier for a product or inventory item.",
+        "Stock keeping unit: seu próprio identificador de produto ou item de estoque.",
+    ),
+    (
+        "A compressed photo format. Compression can blur barcode edges; prefer PDF or PNG when available.",
+        "Um formato de foto compactado. A compactação pode borrar as bordas dos códigos; prefira PDF ou PNG quando possível.",
+    ),
+    (
+        "Tagged Image File Format: an image format often used for scanned documents.",
+        "Tagged Image File Format: um formato de imagem muito usado em documentos digitalizados.",
+    ),
+    (
+        "Bitmap: a raster image format that stores an image as pixels.",
+        "Bitmap: um formato raster que armazena a imagem como pixels.",
+    ),
+    (
+        "An image format that supports compressed pictures. Lossy compression can soften fine barcode detail.",
+        "Um formato de imagem com compactação. A compactação com perdas pode suavizar detalhes finos do código de barras.",
+    ),
+    ("Windows print queue", "Fila de impressão do Windows"),
+    ("Printers & quality", "Impressoras e qualidade"),
+    ("Documents & images", "Documentos e imagens"),
+    ("Barcodes & inventory", "Códigos de barras e estoque"),
+    ("Add Rectangle", "Adicionar retângulo"),
+    ("Add Ellipse", "Adicionar elipse"),
+    ("Add Line", "Adicionar linha"),
+    ("Add Horizontal divider", "Adicionar divisor horizontal"),
+    ("Add Vertical divider", "Adicionar divisor vertical"),
+    ("Add text", "Adicionar texto"),
+    ("Add address", "Adicionar endereço"),
+    ("Add Code 128", "Adicionar Code 128"),
+    ("Add QR code", "Adicionar código QR"),
+    ("Add image / logo...", "Adicionar imagem ou logotipo..."),
+    ("Choose a label template", "Escolher um modelo de etiqueta"),
+    ("numbers", "números"),
+    ("row", "linha"),
+    ("label", "etiqueta"),
+    (
+        "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper.",
+        "O conteúdo ultrapassa a área imprimível: {exceeds}. A impressão está bloqueada. Use Ajustar, gire, reduza a escala ou escolha um papel maior.",
+    ),
+    ("Printed with ThermalPrint", "Impresso com ThermalPrint"),
+];
+
+const IT: &[(&str, &str)] = &[
+    ("No matches", "Nessun risultato"),
+    ("Open ThermalPrint", "Apri ThermalPrint"),
+    ("Check barcodes", "Controlla codici"),
+    ("Background printing", "Stampa in background"),
+    (
+        "Keep running when the window is closed",
+        "Continua l’esecuzione quando la finestra è chiusa",
+    ),
+    (
+        "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
+        "Il menu nell’area di notifica apre ThermalPrint, sospende la stampa automatica o chiude l’app. Il computer deve essere acceso e attivo.",
+    ),
+    ("Start at login", "Avvia all’accesso"),
+    (
+        "Automatic printing checks file contents to prevent repeat prints, even after a file is renamed.",
+        "La stampa automatica controlla il contenuto dei file per evitare stampe ripetute, anche se un file viene rinominato.",
+    ),
+    (
+        "Clear duplicate protection…",
+        "Cancella protezione dai duplicati…",
+    ),
+    (
+        "Clear duplicate protection?",
+        "Cancellare la protezione dai duplicati?",
+    ),
+    (
+        "Previously printed files can print automatically again if they arrive in the watch folder.",
+        "I file già stampati potranno essere stampati di nuovo automaticamente se arrivano nella cartella monitorata.",
+    ),
+    (
+        "Clear duplicate protection",
+        "Cancella protezione dai duplicati",
+    ),
+    (
+        "Printer setup assistant",
+        "Configurazione guidata della stampante",
+    ),
+    (
+        "Set up printer and label stock",
+        "Configura stampante ed etichette",
+    ),
+    ("Next", "Avanti"),
+    ("Print one test label", "Stampa un’etichetta di prova"),
+    ("Close assistant", "Chiudi configurazione guidata"),
+    ("Saved label stock", "Etichette salvate"),
+    ("Stock profile name", "Nome del profilo etichette"),
+    ("Save stock profile", "Salva profilo etichette"),
+    ("Reprint…", "Ristampa…"),
+    (
+        "Review and reprint with the recorded settings",
+        "Controlla e ristampa con le impostazioni registrate",
+    ),
+    ("Reprint label?", "Ristampare l’etichetta?"),
+    (
+        "This sends another print job using the recorded settings.",
+        "Viene inviato un altro lavoro di stampa con le impostazioni registrate.",
+    ),
+    ("Reprint", "Ristampa"),
+    ("Cable flag", "Bandierina per cavi"),
+    (
+        "Matching cable IDs on both sides of a fold",
+        "Identificativi uguali sui due lati della piega",
+    ),
+    ("Price and barcode", "Prezzo e codice a barre"),
+    (
+        "Product, price, and scannable stock code",
+        "Prodotto, prezzo e codice di magazzino leggibile",
+    ),
+    ("Shelf barcode", "Codice scaffale"),
+    (
+        "Shelf location with a stock barcode",
+        "Posizione a scaffale con codice a barre di magazzino",
+    ),
+    ("Small product QR", "QR prodotto piccolo"),
+    (
+        "Compact product details and QR code",
+        "Dati compatti del prodotto e codice QR",
+    ),
+    ("Printing", "Stampa di"),
+    (
+        "Print labels automatically?",
+        "Stampare le etichette automaticamente?",
+    ),
+    (
+        "Every label that lands in the watch folder will print by itself, without you pressing Print. A folder used only for labels is safest.",
+        "Ogni etichetta che arriva nella cartella monitorata verrà stampata da sola, senza che tu prema Stampa. La scelta più sicura è una cartella usata solo per le etichette.",
+    ),
+    (
+        "This looks like your Downloads folder: an invoice or any other PDF saved there could print too. A separate folder just for labels is safer.",
+        "Sembra la tua cartella Download: anche una fattura o un altro PDF salvato lì potrebbe essere stampato. È più sicuro usare una cartella separata solo per le etichette.",
+    ),
+    (
+        "Only single-page labels whose crop needs no review print. Each one waits 5 seconds with a Cancel button, and Pause stops everything.",
+        "Vengono stampate solo le etichette di una pagina il cui ritaglio non richiede controllo. Ognuna attende 5 secondi con un pulsante Annulla, e Pausa ferma tutto.",
+    ),
+    ("Turn on", "Attiva"),
+    ("auto-print paused", "stampa automatica in pausa"),
+    ("auto-print on", "stampa automatica attiva"),
+    ("Resume auto-print", "Riprendi stampa automatica"),
+    ("Pause auto-print", "Sospendi stampa automatica"),
+    (
+        "Stop or restart printing labels by themselves. Waiting labels stay in the queue.",
+        "Ferma o riavvia la stampa automatica delle etichette. Le etichette in attesa restano in coda.",
+    ),
+    (
+        "Print labels automatically",
+        "Stampa le etichette automaticamente",
+    ),
+    (
+        "Print labels that land in this folder by themselves. Only single-page labels whose crop needs no review print; the rest wait in the queue. Off until you turn it on.",
+        "Stampa da sole le etichette che arrivano in questa cartella. Vengono stampate solo le etichette di una pagina il cui ritaglio non richiede controllo; le altre attendono in coda. Disattivato finché non lo attivi.",
+    ),
+    ("Only files named", "Solo file con nome"),
+    (
+        "Leave empty to print every label. Use * for any letters and ? for one letter; separate several names with commas.",
+        "Lascia vuoto per stampare tutte le etichette. Usa * per qualsiasi sequenza di caratteri e ? per un solo carattere; separa più nomi con virgole.",
+    ),
+    (
+        "File names that print automatically",
+        "Nomi dei file stampati automaticamente",
+    ),
+    ("Most per minute", "Massimo al minuto"),
+    (
+        "A burst of files cannot print more labels than this in one minute; the rest wait.",
+        "Un arrivo di molti file non può stampare più etichette di così in un minuto; le altre attendono.",
+    ),
+    (
+        "Most labels printed automatically per minute",
+        "Numero massimo di etichette stampate automaticamente al minuto",
+    ),
+    ("Safe margin", "Margine di sicurezza"),
+    (
+        "Keep content this far from the label's edge. It is shaded on the canvas and objects inside it are flagged, even when the printer's driver reports no unprintable border. It is remembered for each printer.",
+        "Mantieni il contenuto a questa distanza dal bordo dell’etichetta. La zona è ombreggiata nell’area di disegno e gli oggetti al suo interno vengono segnalati, anche quando il driver della stampante non indica alcun bordo non stampabile. Il valore viene ricordato per ogni stampante.",
+    ),
+    (
+        "Safe margin in millimeters",
+        "Margine di sicurezza in millimetri",
+    ),
+    (
+        "These objects reach into the unprintable border or your safe margin and may be cut off:",
+        "Questi oggetti entrano nel bordo non stampabile o nel margine di sicurezza e potrebbero essere tagliati:",
+    ),
+    (
+        "Choose a printer in Print Center to see its unprintable border, or set a safe margin in the View menu.",
+        "Scegli una stampante nel Centro stampa per vederne il bordo non stampabile, oppure imposta un margine di sicurezza nel menu Visualizza.",
+    ),
+    (
+        "Select printer media in Print Center to see its unprintable border, or set a safe margin in the View menu.",
+        "Seleziona il supporto della stampante nel Centro stampa per vederne il bordo non stampabile, oppure imposta un margine di sicurezza nel menu Visualizza.",
+    ),
+    (
+        "Choose media that matches this label's size to see the printer's unprintable border, or set a safe margin in the View menu.",
+        "Scegli un supporto che corrisponda alle dimensioni di questa etichetta per vedere il bordo non stampabile della stampante, oppure imposta un margine di sicurezza nel menu Visualizza.",
+    ),
+    (
+        "The printer's driver reports no unprintable border for this media. Set a safe margin in the View menu to keep content away from the edge.",
+        "Il driver della stampante non indica alcun bordo non stampabile per questo supporto. Imposta un margine di sicurezza nel menu Visualizza per tenere il contenuto lontano dal bordo.",
+    ),
+    (
+        "Keeps designs this far from the label's edge. Use it when your printer cuts off the edges but its driver reports no unprintable border. It is remembered for each printer.",
+        "Mantiene i disegni a questa distanza dal bordo dell’etichetta. Usalo quando la stampante taglia i bordi ma il driver non indica alcun bordo non stampabile. Il valore viene ricordato per ogni stampante.",
+    ),
+    ("Logo in the center", "Logo al centro"),
+    (
+        "A logo hides part of the code. ThermalPrint keeps it small enough, and uses the highest error correction, so phones can still scan it.",
+        "Un logo nasconde parte del codice. ThermalPrint lo mantiene abbastanza piccolo e usa la massima correzione degli errori, così i telefoni riescono ancora a leggerlo.",
+    ),
+    ("Add logo…", "Aggiungi logo…"),
+    ("Change logo…", "Cambia logo…"),
+    ("Remove logo", "Rimuovi logo"),
+    ("Choose a saved logo", "Scegli un logo salvato"),
+    ("Logo size", "Dimensione del logo"),
+    (
+        "The share of the code's width that is cleared for the logo",
+        "La porzione della larghezza del codice liberata per il logo",
+    ),
+    (
+        "Largest size that scans reliably:",
+        "Dimensione massima con lettura affidabile:",
+    ),
+    (
+        "Error correction is set to High while a logo is used.",
+        "La correzione degli errori è impostata su Alta quando si usa un logo.",
+    ),
+    (
+        "The code is small for a logo. Make it at least this wide:",
+        "Il codice è piccolo per un logo. Rendilo largo almeno:",
+    ),
+    ("No printer selected", "Nessuna stampante selezionata"),
+    (
+        "No recent documents yet. Labels you open will appear here.",
+        "Nessun documento recente. Le etichette che apri compariranno qui.",
+    ),
+    ("Reviewed", "Controllata"),
+    (
+        "Print this label (Ctrl+P)",
+        "Stampa questa etichetta (Ctrl+P)",
+    ),
+    ("Add a label first", "Aggiungi prima un’etichetta"),
+    (
+        "The preview is still being prepared",
+        "L’anteprima è ancora in preparazione",
+    ),
+    (
+        "The label would be clipped. Adjust the layout",
+        "L’etichetta verrebbe tagliata. Modifica il layout",
+    ),
+    (
+        "Tick Reviewed once you have checked the crop",
+        "Spunta Controllata dopo aver verificato il ritaglio",
+    ),
+    (
+        "Wait for the current operation to finish",
+        "Attendi il termine dell’operazione in corso",
+    ),
+    ("Undo", "Annulla"),
+    ("Dismiss", "Ignora"),
+    ("Watching", "Monitoraggio di"),
+    ("Hide this", "Nascondi"),
+    ("Turn watching back on", "Riattiva il monitoraggio"),
+    ("Recent messages", "Messaggi recenti"),
+    ("Show recent messages", "Mostra messaggi recenti"),
+    ("Add from Processed…", "Aggiungi da Processed…"),
+    (
+        "Keep going if a label fails",
+        "Continua se un’etichetta non riesce",
+    ),
+    ("Open Import & Convert", "Apri Importa e converti"),
+    ("Messages", "Messaggi"),
+    ("Will print", "Verrà stampato"),
+    (
+        "Labels added from now on count as reviewed, so Print all does not wait for you to check each crop. Turn this on only for labels whose layout you trust.",
+        "Le etichette aggiunte da ora in poi risultano già controllate, così Stampa tutto non aspetta che tu verifichi ogni ritaglio. Attivalo solo per etichette di cui ti fidi del layout.",
+    ),
+    (
+        "Choose labels from the Processed folder to print them again",
+        "Scegli le etichette dalla cartella Processed per stamparle di nuovo",
+    ),
+    (
+        "Print all skips a label that fails and continues with the rest. Failed labels stay in the queue.",
+        "Stampa tutto salta le etichette che non riescono e continua con le altre. Le etichette non riuscite restano in coda.",
+    ),
+    ("Nothing yet", "Ancora niente"),
+    ("Current printer", "Stampante attuale"),
+    (
+        "Printer for watched labels",
+        "Stampante per le etichette monitorate",
+    ),
+    (
+        "Skip review for automatic crops",
+        "Salta il controllo per i ritagli automatici",
+    ),
+    ("Get ready to print", "Preparati a stampare"),
+    (
+        "Choose your label printer in Import & Convert",
+        "Scegli la stampante per etichette in Importa e converti",
+    ),
+    (
+        "Add your label printer in your system settings, then reopen the app",
+        "Aggiungi la stampante per etichette nelle impostazioni di sistema, poi riapri l’app",
+    ),
+    (
+        "Choose the label size your printer has loaded",
+        "Scegli il formato di etichetta caricato nella stampante",
+    ),
+    (
+        "Optional: watch a folder such as Downloads so new labels appear by themselves",
+        "Facoltativo: monitora una cartella, ad esempio Download, per far comparire da sole le nuove etichette",
+    ),
+    ("Restore your last queue?", "Ripristinare l’ultima coda?"),
+    (
+        "Move printed labels to a Processed folder",
+        "Sposta le etichette stampate in una cartella Processed",
+    ),
+    (
+        "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
+        "Dopo la stampa, le etichette della cartella monitorata vengono rimosse dalla coda e spostate in una cartella Processed al suo interno. Le etichette aggiunte da altre posizioni non vengono spostate.",
+    ),
+    ("About ThermalPrint", "Informazioni su ThermalPrint"),
+    ("Add labels…", "Aggiungi etichette…"),
+    (
+        "Advanced driver resolution",
+        "Risoluzione avanzata del driver",
+    ),
+    ("Copies", "Copie"),
+    ("Height", "Altezza"),
+    ("Width", "Larghezza"),
+    ("W", "L"),
+    ("H", "A"),
+    (
+        "Import PDF or image labels (Ctrl+O)",
+        "Importa etichette PDF o immagine (Ctrl+O)",
+    ),
+    ("Printing service: CUPS", "Servizio di stampa: CUPS"),
+    (
+        "Refresh available CUPS printers",
+        "Aggiorna le stampanti CUPS disponibili",
+    ),
+    ("Rendering DPI", "DPI di rendering"),
+    ("Save", "Salva"),
+    ("Serial variable", "Variabile seriale"),
+    (
+        "Swap label width and height",
+        "Scambia larghezza e altezza dell’etichetta",
+    ),
+    (
+        "Swap portrait / landscape",
+        "Scambia verticale / orizzontale",
+    ),
+    ("Templates", "Modelli"),
+    ("Zoom in", "Ingrandisci"),
+    ("Zoom out", "Riduci"),
+    (
+        "A successful submission means CUPS accepted the job; check physical output and barcode readability.",
+        "Un invio riuscito significa che CUPS ha accettato il lavoro; controlla la stampa fisica e la leggibilità dei codici a barre.",
+    ),
+    ("Actual size", "Dimensioni reali"),
+    (
+        "Add new PDF and image labels automatically when they appear in a folder, such as Downloads. Files already there when you turn this on are ignored; labels saved while ThermalPrint is closed are added when it opens.",
+        "Aggiunge automaticamente le nuove etichette PDF e immagine quando compaiono in una cartella, ad esempio Download. I file già presenti al momento dell’attivazione vengono ignorati; le etichette salvate mentre ThermalPrint è chiuso vengono aggiunte alla sua apertura.",
+    ),
+    ("Alignment", "Allineamento"),
+    ("Back", "Indietro"),
+    ("Backward", "Porta indietro"),
+    (
+        "Barcode or QR code content",
+        "Contenuto del codice a barre o QR",
+    ),
+    (
+        "Black-and-white threshold (advanced)",
+        "Soglia bianco e nero (avanzata)",
+    ),
+    ("Bold", "Grassetto"),
+    ("Cancel", "Annulla"),
+    ("Center", "Centro"),
+    (
+        "Check CUPS job status",
+        "Controlla lo stato del lavoro CUPS",
+    ),
+    (
+        "Check jobs submitted to the selected CUPS printer",
+        "Controlla i lavori inviati alla stampante CUPS selezionata",
+    ),
+    (
+        "Check jobs submitted to the selected printer",
+        "Controlla i lavori inviati alla stampante selezionata",
+    ),
+    (
+        "Check the original crop, then confirm it in the left panel.",
+        "Controlla il ritaglio originale, poi confermalo nel pannello a sinistra.",
+    ),
+    ("Choose CSV file…", "Scegli file CSV…"),
+    (
+        "Choose a printer in Print Center first.",
+        "Scegli prima una stampante nel Centro stampa.",
+    ),
+    (
+        "Choose a printer in Print Center to print this design. Export is available without a printer.",
+        "Scegli una stampante nel Centro stampa per stampare questo disegno. L’esportazione è disponibile anche senza stampante.",
+    ),
+    ("Choose folder…", "Scegli cartella…"),
+    ("Clear", "Cancella"),
+    ("Clear history", "Cancella cronologia"),
+    ("Close", "Chiudi"),
+    (
+        "Copy version information",
+        "Copia informazioni sulla versione",
+    ),
+    ("Credits and license", "Crediti e licenza"),
+    ("Custom scale", "Scala personalizzata"),
+    (
+        "Default processing preserves tones. Thresholding can damage fine barcode detail.",
+        "L’elaborazione predefinita conserva i toni. La soglia può danneggiare i dettagli sottili dei codici a barre.",
+    ),
+    ("Delete", "Elimina"),
+    (
+        "Delete all selected objects",
+        "Elimina tutti gli oggetti selezionati",
+    ),
+    ("Delete selected", "Elimina selezionati"),
+    ("Delete selected objects", "Elimina gli oggetti selezionati"),
+    (
+        "Design a custom label or prepare a downloaded shipping label.",
+        "Crea un’etichetta personalizzata o prepara un’etichetta di spedizione scaricata.",
+    ),
+    (
+        "Design and prepare thermal labels for Linux.",
+        "Crea e prepara etichette termiche per Linux.",
+    ),
+    ("Discard", "Scarta"),
+    (
+        "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
+        "Trascina per disegnare. Trascina all’interno per spostare; trascina un angolo per ridimensionare. Le coordinate del ritaglio si riferiscono alla pagina originale.",
+    ),
+    (
+        "Drag to move · square to resize · circle to rotate · Shift: 15°",
+        "Trascina per spostare · quadrato: ridimensiona · cerchio: ruota · Maiusc: 15°",
+    ),
+    (
+        "Drag to rotate freely. Hold Shift to snap to 15°.",
+        "Trascina per ruotare liberamente. Tieni premuto Maiusc per scatti di 15°.",
+    ),
+    (
+        "Driver default resolution",
+        "Risoluzione predefinita del driver",
+    ),
+    (
+        "Drop PDFs or images to build a print queue",
+        "Trascina qui PDF o immagini per creare una coda di stampa",
+    ),
+    (
+        "Drop a downloaded label anywhere.",
+        "Trascina un’etichetta scaricata in un punto qualsiasi.",
+    ),
+    ("Duplicate", "Duplica"),
+    (
+        "Duplicate selected objects (Ctrl+D)",
+        "Duplica gli oggetti selezionati (Ctrl+D)",
+    ),
+    (
+        "Embedded image. Resize with W/H or the canvas handle.",
+        "Immagine incorporata. Ridimensiona con L/A o con la maniglia nell’area di disegno.",
+    ),
+    (
+        "Enter your real product code or reference",
+        "Inserisci il codice o il riferimento reale del prodotto",
+    ),
+    (
+        "Every row is checked first; nothing prints if a row has a problem.",
+        "Ogni riga viene controllata prima; non si stampa nulla se una riga ha un problema.",
+    ),
+    ("Explore ThermalPrint", "Scopri ThermalPrint"),
+    (
+        "Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Esporta un CSV dal tuo foglio di calcolo. I nomi delle colonne non distinguono tra maiuscole e minuscole; ${serial} conta a partire dal numero di serie del disegno.",
+    ),
+    ("Export", "Esporta"),
+    (
+        "Export the prepared label as PDF",
+        "Esporta l’etichetta preparata in PDF",
+    ),
+    (
+        "Export the prepared label as PNG",
+        "Esporta l’etichetta preparata in PNG",
+    ),
+    ("File", "File"),
+    ("Filled", "Pieno"),
+    (
+        "Fit label to canvas and reset panning",
+        "Adatta l’etichetta all’area di disegno e reimposta la posizione",
+    ),
+    (
+        "Fit label to the preview area",
+        "Adatta l’etichetta all’area di anteprima",
+    ),
+    ("Fit within paper", "Adatta al foglio"),
+    ("Focus canvas", "Concentrati sull’area di disegno"),
+    ("Font size in points", "Dimensione del carattere in punti"),
+    ("Forward", "Porta avanti"),
+    (
+        "From any marketplace or carrier. No account needed.",
+        "Da qualsiasi marketplace o corriere. Nessun account richiesto.",
+    ),
+    (
+        "Hide navigation and properties to expand the canvas",
+        "Nascondi navigazione e proprietà per ampliare l’area di disegno",
+    ),
+    ("Horizontal", "Orizzontale"),
+    (
+        "Horizontal print offset in millimeters",
+        "Scostamento di stampa orizzontale in millimetri",
+    ),
+    (
+        "I checked the crop and barcode edges",
+        "Ho controllato il ritaglio e i bordi dei codici a barre",
+    ),
+    (
+        "If the loaded paper matches the printer media, match the output below. Otherwise select media that matches the label size you want.",
+        "Se la carta caricata corrisponde al supporto della stampante, adatta il formato di uscita qui sotto. Altrimenti seleziona un supporto del formato di etichetta desiderato.",
+    ),
+    (
+        "If the loaded paper matches the printer media, use the button below. To keep the current label size, choose matching media in Print Center instead.",
+        "Se la carta caricata corrisponde al supporto della stampante, usa il pulsante qui sotto. Per mantenere il formato attuale dell’etichetta, scegli invece un supporto corrispondente nel Centro stampa.",
+    ),
+    ("Job status", "Stato del lavoro"),
+    ("Label", "Etichetta"),
+    (
+        "Label height in millimeters",
+        "Altezza dell’etichetta in millimetri",
+    ),
+    ("Label name", "Nome dell’etichetta"),
+    (
+        "Label setup (no selection)",
+        "Impostazioni etichetta (nessuna selezione)",
+    ),
+    ("Label stock", "Tipo di etichette"),
+    (
+        "Label width in millimeters",
+        "Larghezza dell’etichetta in millimetri",
+    ),
+    ("Labels, ready to go.", "Etichette pronte all’uso."),
+    ("Left", "Sinistra"),
+    ("MIT License", "Licenza MIT"),
+    ("Main menu", "Menu principale"),
+    (
+        "Match label to printer media",
+        "Adatta l’etichetta al supporto della stampante",
+    ),
+    (
+        "Match output to printer media",
+        "Adatta l’uscita al supporto della stampante",
+    ),
+    ("More from the author", "Altro dall’autore"),
+    (
+        "Move label earlier in the print queue",
+        "Sposta l’etichetta più avanti nella coda di stampa",
+    ),
+    (
+        "Move label later in the print queue",
+        "Sposta l’etichetta più indietro nella coda di stampa",
+    ),
+    (
+        "Move object one layer backward",
+        "Sposta l’oggetto indietro di un livello",
+    ),
+    (
+        "Move object one layer forward",
+        "Sposta l’oggetto avanti di un livello",
+    ),
+    ("New label", "Nuova etichetta"),
+    ("No folder chosen", "Nessuna cartella scelta"),
+    (
+        "No printer selected. Export is available without a printer.",
+        "Nessuna stampante selezionata. L’esportazione è disponibile anche senza stampante.",
+    ),
+    ("Object", "Oggetto"),
+    (
+        "Object height in millimeters",
+        "Altezza dell’oggetto in millimetri",
+    ),
+    (
+        "Object horizontal position in millimeters",
+        "Posizione orizzontale dell’oggetto in millimetri",
+    ),
+    ("Object text", "Testo dell’oggetto"),
+    (
+        "Object vertical position in millimeters",
+        "Posizione verticale dell’oggetto in millimetri",
+    ),
+    (
+        "Object width in millimeters",
+        "Larghezza dell’oggetto in millimetri",
+    ),
+    ("Open", "Apri"),
+    (
+        "Open a saved label design",
+        "Apri un disegno di etichetta salvato",
+    ),
+    ("Open import queue", "Apri coda di importazione"),
+    (
+        "Open imported labels for review",
+        "Apri le etichette importate per il controllo",
+    ),
+    (
+        "Open this label for review",
+        "Apri questa etichetta per il controllo",
+    ),
+    ("Original / crop", "Originale / ritaglio"),
+    (
+        "Output label proportions",
+        "Proporzioni dell’etichetta in uscita",
+    ),
+    ("Output label size", "Formato dell’etichetta in uscita"),
+    ("Output settings", "Impostazioni di uscita"),
+    ("Page", "Pagina"),
+    ("Prepare your label", "Prepara la tua etichetta"),
+    ("Preview row", "Riga in anteprima"),
+    ("Preview row number", "Numero della riga in anteprima"),
+    (
+        "Preview the final label as it will print",
+        "Visualizza l’anteprima dell’etichetta finale come verrà stampata",
+    ),
+    ("Print", "Stampa"),
+    ("Print Center", "Centro stampa"),
+    ("Print alignment test", "Prova di allineamento"),
+    ("Print label   Ctrl+P", "Stampa etichetta   Ctrl+P"),
+    (
+        "Print label using the selected printer",
+        "Stampa l’etichetta con la stampante selezionata",
+    ),
+    (
+        "Print one label per row of a spreadsheet, filling ${column} placeholders",
+        "Stampa un’etichetta per ogni riga di un foglio di calcolo, compilando i segnaposto ${column}",
+    ),
+    ("Print using raw ZPL", "Stampa con ZPL raw"),
+    ("Printer & media", "Stampante e supporto"),
+    ("Printer queue", "Coda della stampante"),
+    ("Printer resolution", "Risoluzione della stampante"),
+    ("Printer status", "Stato della stampante"),
+    ("Printing terms", "Termini di stampa"),
+    (
+        "Prints a ruler label with a 1 mm border so you can measure the offset",
+        "Stampa un’etichetta con righello e bordo di 1 mm per misurare lo scostamento",
+    ),
+    ("Properties", "Proprietà"),
+    ("Properties panel", "Pannello proprietà"),
+    (
+        "Put ${column} placeholders in text, barcode, and QR content. Each row of your spreadsheet becomes one label.",
+        "Inserisci i segnaposto ${column} nel testo, nel codice a barre e nel contenuto QR. Ogni riga del foglio di calcolo diventa un’etichetta.",
+    ),
+    ("QR code content", "Contenuto del codice QR"),
+    ("QR content", "Contenuto QR"),
+    ("Queue & diagnostics", "Coda e diagnostica"),
+    ("Quit", "Esci"),
+    (
+        "Raw ZPL: verify printer compatibility and loaded label size.",
+        "ZPL raw: verifica la compatibilità della stampante e il formato di etichetta caricato.",
+    ),
+    ("Recent documents", "Documenti recenti"),
+    ("Recent prints", "Stampe recenti"),
+    ("Redo (Ctrl+Y)", "Ripeti (Ctrl+Y)"),
+    ("Refresh printers", "Aggiorna stampanti"),
+    (
+        "Remove this label from the import queue",
+        "Rimuovi questa etichetta dalla coda di importazione",
+    ),
+    (
+        "Requires a ZPL-compatible printer and raw CUPS queue.",
+        "Richiede una stampante compatibile con ZPL e una coda CUPS raw.",
+    ),
+    ("Reset offset", "Azzera scostamento"),
+    (
+        "Reset the crop to use the entire original page",
+        "Reimposta il ritaglio per usare l’intera pagina originale",
+    ),
+    ("Reset to entire page", "Ripristina pagina intera"),
+    ("Right", "Destra"),
+    ("Rotate", "Ruota"),
+    ("Rotation", "Rotazione"),
+    ("Save as…", "Salva con nome…"),
+    ("Save changes?", "Salvare le modifiche?"),
+    ("Save design (Ctrl+S)", "Salva disegno (Ctrl+S)"),
+    (
+        "Save your changes to keep them, or discard them to continue.",
+        "Salva le modifiche per conservarle, oppure scartale per continuare.",
+    ),
+    (
+        "Select an object on the canvas.",
+        "Seleziona un oggetto nell’area di disegno.",
+    ),
+    ("Select label object", "Seleziona oggetto dell’etichetta"),
+    (
+        "Select printer media in Print Center before printing.",
+        "Seleziona il supporto della stampante nel Centro stampa prima di stampare.",
+    ),
+    (
+        "Set the canvas dimensions to the selected printer stock. Object sizes and positions are preserved; Ctrl+Z undoes this change.",
+        "Imposta le dimensioni dell’area di disegno su quelle del supporto della stampante selezionata. Dimensioni e posizioni degli oggetti vengono conservate; Ctrl+Z annulla la modifica.",
+    ),
+    (
+        "Set up your printer and check your next print run.",
+        "Configura la stampante e controlla la prossima stampa.",
+    ),
+    (
+        "Settings above are remembered for each printer. Use the offset if labels print slightly off-center.",
+        "Le impostazioni qui sopra vengono ricordate per ogni stampante. Usa lo scostamento se le etichette escono leggermente decentrate.",
+    ),
+    (
+        "Shape stroke width in millimeters",
+        "Spessore del contorno della forma in millimetri",
+    ),
+    (
+        "Shift-click to select multiple objects. Use Ctrl+C/V, Ctrl+D, Delete, Ctrl+Z/Y.",
+        "Maiusc+clic per selezionare più oggetti. Usa Ctrl+C/V, Ctrl+D, Canc, Ctrl+Z/Y.",
+    ),
+    ("Show grid", "Mostra griglia"),
+    ("Show value below bars", "Mostra il valore sotto le barre"),
+    ("Snap to grid", "Aggancia alla griglia"),
+    (
+        "Text · ${date} and ${serial} are dynamic",
+        "Testo · ${date} e ${serial} sono dinamici",
+    ),
+    ("Thermal label", "Etichetta termica"),
+    (
+        "These dimensions control the output and stock preview. Match them to the printer media size above.",
+        "Queste dimensioni determinano l’uscita e l’anteprima del supporto. Falle corrispondere al formato del supporto della stampante qui sopra.",
+    ),
+    (
+        "This row cannot be previewed. Printing will report the problem.",
+        "Impossibile visualizzare l’anteprima di questa riga. La stampa segnalerà il problema.",
+    ),
+    ("Undo (Ctrl+Z)", "Annulla (Ctrl+Z)"),
+    (
+        "Update the output width and height to match the selected printer stock",
+        "Aggiorna larghezza e altezza di uscita in base al supporto della stampante selezionata",
+    ),
+    ("Vertical", "Verticale"),
+    (
+        "Vertical print offset in millimeters",
+        "Scostamento di stampa verticale in millimetri",
+    ),
+    ("View", "Visualizza"),
+    (
+        "View the next label (Alt+Right)",
+        "Visualizza l’etichetta successiva (Alt+Freccia destra)",
+    ),
+    (
+        "View the original document and adjust the crop",
+        "Visualizza il documento originale e regola il ritaglio",
+    ),
+    (
+        "View the previous label (Alt+Left)",
+        "Visualizza l’etichetta precedente (Alt+Freccia sinistra)",
+    ),
+    ("WORKSPACE", "AREA DI LAVORO"),
+    ("Watch a folder", "Monitora una cartella"),
+    ("Watch for new labels", "Monitora nuove etichette"),
+    (
+        "Your label has unsaved changes.",
+        "L’etichetta ha modifiche non salvate.",
+    ),
+    ("Your label workspace", "Il tuo spazio etichette"),
+    ("Home", "Home"),
+    ("Label Designer", "Editor etichette"),
+    ("Import & Convert", "Importa e converti"),
+    (
+        "Open your workspace and label templates",
+        "Apri l’area di lavoro e i modelli di etichetta",
+    ),
+    (
+        "Create and edit a custom label",
+        "Crea e modifica un’etichetta personalizzata",
+    ),
+    (
+        "Import, crop, and prepare existing labels",
+        "Importa, ritaglia e prepara etichette esistenti",
+    ),
+    (
+        "Configure printer, stock, and queue settings",
+        "Configura stampante, supporto e coda",
+    ),
+    ("Create a label", "Crea un’etichetta"),
+    ("Build something of your own", "Realizza qualcosa di tuo"),
+    (
+        "Add text, shapes, barcodes and QR codes to a precisely sized canvas.",
+        "Aggiungi testo, forme, codici a barre e codici QR a un’area di disegno dalle dimensioni precise.",
+    ),
+    ("Create new label", "Crea nuova etichetta"),
+    ("Import & convert", "Importa e converti"),
+    (
+        "Get existing labels ready to print",
+        "Prepara le etichette esistenti per la stampa",
+    ),
+    (
+        "Open PDFs or images, remove instructions, review crops, then print in order.",
+        "Apri PDF o immagini, rimuovi le istruzioni, controlla i ritagli e stampa in ordine.",
+    ),
+    ("Open existing labels", "Apri etichette esistenti"),
+    ("Project & source code", "Progetto e codice sorgente"),
+    (
+        "Documentation, releases, and source",
+        "Documentazione, versioni e sorgenti",
+    ),
+    ("Report an issue", "Segnala un problema"),
+    (
+        "Share a bug or suggest an improvement",
+        "Segnala un errore o suggerisci un miglioramento",
+    ),
+    ("Created by", "Creato da"),
+    (
+        "Free to use, modify, and share",
+        "Libero da usare, modificare e condividere",
+    ),
+    ("Thermal labels", "Etichette termiche"),
+    ("Linux app", "App per Linux"),
+    ("Open source", "Open source"),
+    ("Version copied", "Versione copiata"),
+    (
+        "Power tools for your desktop",
+        "Strumenti avanzati per il tuo desktop",
+    ),
+    ("Battery health for GNOME", "Stato della batteria per GNOME"),
+    ("Version", "Versione"),
+    ("Batch print from CSV", "Stampa in serie da CSV"),
+    ("Batch print from CSV…", "Stampa in serie da CSV…"),
+    ("Preparing", "Preparazione"),
+    (
+        "Wait for the current operation to finish.",
+        "Attendi il termine dell’operazione in corso.",
+    ),
+    ("Add a label", "Aggiungi un’etichetta"),
+    (
+        "Import a PDF or image to start preparing a print.",
+        "Importa un PDF o un’immagine per iniziare a preparare la stampa.",
+    ),
+    ("Adjust the layout", "Modifica il layout"),
+    (
+        "The label would be clipped. Use Fit within paper or change the output dimensions.",
+        "L’etichetta verrebbe tagliata. Usa Adatta al foglio o modifica le dimensioni di uscita.",
+    ),
+    ("Review the crop", "Controlla il ritaglio"),
+    (
+        "Check the original crop and barcode edges, then confirm the review in Extract.",
+        "Controlla il ritaglio originale e i bordi dei codici a barre, poi conferma il controllo in Estrai.",
+    ),
+    ("Preparing preview", "Preparazione dell’anteprima"),
+    (
+        "The label preview is being generated.",
+        "L’anteprima dell’etichetta è in fase di generazione.",
+    ),
+    ("Choose a printer", "Scegli una stampante"),
+    (
+        "Select an available printer before printing. You can still export a prepared label.",
+        "Seleziona una stampante disponibile prima di stampare. Puoi comunque esportare l’etichetta preparata.",
+    ),
+    ("Choose printer media", "Scegli il supporto della stampante"),
+    (
+        "Select a supported media size that matches the loaded labels.",
+        "Seleziona un formato supportato che corrisponda alle etichette caricate.",
+    ),
+    (
+        "Label size differs from printer media",
+        "Il formato dell’etichetta è diverso dal supporto",
+    ),
+    ("Ready to submit", "Pronto per l’invio"),
+    ("Printer configured", "Stampante configurata"),
+    ("Verify the loaded stock", "Verifica le etichette caricate"),
+    (
+        "The driver does not report dimensions for this media. Check that the loaded labels match the output size.",
+        "Il driver non indica le dimensioni di questo supporto. Controlla che le etichette caricate corrispondano al formato di uscita.",
+    ),
+    (
+        "Crop reviewed and output prepared. Check the loaded stock before printing.",
+        "Ritaglio controllato e uscita preparata. Verifica le etichette caricate prima di stampare.",
+    ),
+    (
+        "Media matches the output dimensions. Import or design a label to print.",
+        "Il supporto corrisponde alle dimensioni di uscita. Importa o crea un’etichetta da stampare.",
+    ),
+    ("Blank custom", "Vuota personalizzata"),
+    ("Shipping 4 × 6", "Spedizione 4 × 6"),
+    ("Return address", "Indirizzo mittente"),
+    ("Product barcode", "Codice a barre prodotto"),
+    ("Inventory", "Magazzino"),
+    ("QR code", "Codice QR"),
+    ("Asset tracking", "Tracciamento cespiti"),
+    ("Shelf", "Scaffale"),
+    ("Price tag", "Cartellino prezzo"),
+    ("Name label", "Etichetta nominativa"),
+    ("Fragile", "Fragile"),
+    ("Help", "Aiuto"),
+    ("Help & Manual", "Aiuto e manuale"),
+    (
+        "Tray icon restored",
+        "Icona nell’area di notifica ripristinata",
+    ),
+    (
+        "Open the user manual in your browser (F1)",
+        "Apri il manuale utente nel browser (F1)",
+    ),
+    ("Save as template…", "Salva come modello…"),
+    (
+        "Keep this design in your Templates menu, named after the label",
+        "Conserva questo disegno nel menu Modelli, con il nome dell’etichetta",
+    ),
+    ("Smart guides", "Guide intelligenti"),
+    (
+        "Snap to other objects' edges and centers while dragging",
+        "Aggancia ai bordi e ai centri degli altri oggetti durante il trascinamento",
+    ),
+    ("Show printable area", "Mostra area stampabile"),
+    (
+        "Shade the border your printer cannot print on",
+        "Ombreggia il bordo su cui la stampante non può stampare",
+    ),
+    (
+        "These objects reach into the printer's unprintable border and may be cut off:",
+        "Questi oggetti entrano nel bordo non stampabile della stampante e potrebbero essere tagliati:",
+    ),
+    ("Your templates", "I tuoi modelli"),
+    ("Remove this template", "Rimuovi questo modello"),
+    ("Grid size", "Passo della griglia"),
+    (
+        "Grid size in millimeters",
+        "Passo della griglia in millimetri",
+    ),
+    ("Align", "Allinea"),
+    ("Distribute evenly", "Distribuisci uniformemente"),
+    ("Center on label", "Centra nell’etichetta"),
+    ("Lock all", "Blocca tutto"),
+    ("Unlock all", "Sblocca tutto"),
+    ("Rotate 90°", "Ruota di 90°"),
+    (
+        "Turn the object a quarter turn clockwise",
+        "Ruota l’oggetto di un quarto di giro in senso orario",
+    ),
+    ("Flip horizontally", "Capovolgi orizzontalmente"),
+    ("Flip vertically", "Capovolgi verticalmente"),
+    ("Lock position and size", "Blocca posizione e dimensioni"),
+    ("Italic", "Corsivo"),
+    ("Inverse", "Inverso"),
+    (
+        "White letters on a black box",
+        "Lettere bianche su riquadro nero",
+    ),
+    ("Wrap long lines", "Manda a capo le righe lunghe"),
+    ("Shrink to fit the box", "Riduci per adattare al riquadro"),
+    ("Line spacing", "Interlinea"),
+    ("Line spacing multiplier", "Moltiplicatore dell’interlinea"),
+    ("Text size", "Dimensione del testo"),
+    (
+        "Readable text size in points",
+        "Dimensione del testo leggibile in punti",
+    ),
+    ("Text above the bars", "Testo sopra le barre"),
+    (
+        "QR error correction level",
+        "Livello di correzione errori del QR",
+    ),
+    ("Contrast", "Contrasto"),
+    (
+        "Image contrast in percent",
+        "Contrasto dell’immagine in percentuale",
+    ),
+    ("Cut-off", "Soglia"),
+    (
+        "Pixels darker than this print black",
+        "I pixel più scuri di questo valore vengono stampati in nero",
+    ),
+    ("Invert black and white", "Inverti bianco e nero"),
+    (
+        "Reset image adjustments",
+        "Reimposta le regolazioni dell’immagine",
+    ),
+    (
+        "Spacing of the guide grid. Snapping moves in steps of a fifth of it.",
+        "Spaziatura della griglia guida. L’aggancio si muove a passi di un quinto di essa.",
+    ),
+    (
+        "A locked object cannot be moved, resized, rotated, or deleted from the canvas",
+        "Un oggetto bloccato non può essere spostato, ridimensionato, ruotato o eliminato dall’area di disegno",
+    ),
+    (
+        "Break lines at spaces so they fit the box width",
+        "Va a capo agli spazi per rientrare nella larghezza del riquadro",
+    ),
+    (
+        "Make the text smaller until all of it fits inside the box",
+        "Rimpicciolisce il testo finché non entra tutto nel riquadro",
+    ),
+    (
+        "More error correction survives more damage but makes a denser code",
+        "Una correzione errori più alta tollera più danni ma crea un codice più fitto",
+    ),
+    (
+        "How the image is reduced to black and white",
+        "Come l’immagine viene ridotta in bianco e nero",
+    ),
+    ("Align left", "Allinea a sinistra"),
+    ("Align center", "Allinea al centro"),
+    ("Align right", "Allinea a destra"),
+    ("Align top", "Allinea in alto"),
+    ("Align middle", "Allinea a metà"),
+    ("Align bottom", "Allinea in basso"),
+    ("Distribute horizontally", "Distribuisci orizzontalmente"),
+    ("Distribute vertically", "Distribuisci verticalmente"),
+    (
+        "Center horizontally on label",
+        "Centra orizzontalmente nell’etichetta",
+    ),
+    (
+        "Center vertically on label",
+        "Centra verticalmente nell’etichetta",
+    ),
+    (
+        "Lock all selected objects",
+        "Blocca tutti gli oggetti selezionati",
+    ),
+    (
+        "Unlock all selected objects",
+        "Sblocca tutti gli oggetti selezionati",
+    ),
+    (
+        "Return the image mode, contrast, and cut-off to their defaults",
+        "Riporta modalità immagine, contrasto e soglia ai valori predefiniti",
+    ),
+    ("Website", "Sito web"),
+    ("Wi-Fi", "Wi-Fi"),
+    ("Contact card", "Scheda contatto"),
+    ("Email", "Email"),
+    ("Phone number", "Numero di telefono"),
+    ("Build the content", "Componi il contenuto"),
+    ("Kind of QR content", "Tipo di contenuto QR"),
+    ("Web address", "Indirizzo web"),
+    ("Network name", "Nome della rete"),
+    ("Password", "Password"),
+    ("WPA / WPA2", "WPA / WPA2"),
+    ("WEP", "WEP"),
+    ("No password", "Nessuna password"),
+    ("Hidden network", "Rete nascosta"),
+    ("Name", "Nome"),
+    ("Organization", "Organizzazione"),
+    ("Phone", "Telefono"),
+    ("Email address", "Indirizzo email"),
+    ("Address", "Indirizzo"),
+    ("Subject", "Oggetto"),
+    ("Message", "Messaggio"),
+    ("Use this content", "Usa questo contenuto"),
+    (
+        "Replace the QR content with what you entered",
+        "Sostituisce il contenuto del QR con quanto inserito",
+    ),
+    (
+        "Unsaved changes from your last session were found:",
+        "Sono state trovate modifiche non salvate dell’ultima sessione:",
+    ),
+    ("Restore", "Ripristina"),
+    (
+        "Reopen the design from your last session as an unsaved copy",
+        "Riapre il disegno dell’ultima sessione come copia non salvata",
+    ),
+    ("Delete the recovered copy", "Elimina la copia recuperata"),
+    ("Template gallery", "Galleria dei modelli"),
+    ("Search", "Cerca"),
+    ("Search templates", "Cerca modelli"),
+    (
+        "Nothing saved yet. Use File → Save as template… to add one.",
+        "Ancora niente di salvato. Usa File → Salva come modello… per aggiungerne uno.",
+    ),
+    ("Print on a sheet", "Stampa su foglio"),
+    ("Paper", "Carta"),
+    ("Resolution", "Risoluzione"),
+    ("Columns", "Colonne"),
+    ("Rows", "Righe"),
+    ("Page margin", "Margine della pagina"),
+    (
+        "Page margin in millimeters",
+        "Margine della pagina in millimetri",
+    ),
+    ("Gap between labels", "Spazio tra le etichette"),
+    (
+        "Gap between labels in millimeters",
+        "Spazio tra le etichette in millimetri",
+    ),
+    ("How many labels", "Quante etichette"),
+    ("Number of labels", "Numero di etichette"),
+    ("Fit as many as possible", "Inseriscine il più possibile"),
+    (
+        "Choose the most columns and rows of this label size that fit the page",
+        "Sceglie il maggior numero di colonne e righe di questo formato di etichetta che entra nella pagina",
+    ),
+    (
+        "The selected printer does not list this paper. You can still save a PDF.",
+        "La stampante selezionata non elenca questa carta. Puoi comunque salvare un PDF.",
+    ),
+    ("Save as PDF", "Salva come PDF"),
+    (
+        "Save the sheet as a PDF file",
+        "Salva il foglio come file PDF",
+    ),
+    ("Print sheet", "Stampa foglio"),
+    (
+        "Send the sheet to the selected printer",
+        "Invia il foglio alla stampante selezionata",
+    ),
+    ("labels per page", "etichette per pagina"),
+    ("page", "pagina"),
+    ("pages", "pagine"),
+    ("Print a number range", "Stampa un intervallo numerico"),
+    (
+        "Put ${serial} in text, barcode, or QR content. Use ${serial:4} for numbers padded with zeros, like 0007. Add a prefix by typing it before the number, for example INV-${serial:4}.",
+        "Inserisci ${serial} nel testo, nel codice a barre o nel contenuto QR. Usa ${serial:4} per numeri completati con zeri, come 0007. Aggiungi un prefisso scrivendolo prima del numero, ad esempio INV-${serial:4}.",
+    ),
+    ("First number", "Primo numero"),
+    ("Step", "Passo"),
+    ("Step between numbers", "Incremento tra i numeri"),
+    ("Serials", "Seriali"),
+    (
+        "This design has no ${serial} yet, so every label would be the same.",
+        "Questo disegno non contiene ancora ${serial}, quindi tutte le etichette sarebbero uguali.",
+    ),
+    ("Print labels:", "Stampa etichette:"),
+    (
+        "Every label is checked first; nothing prints if one has a problem.",
+        "Ogni etichetta viene controllata prima; non si stampa nulla se una ha un problema.",
+    ),
+    ("Template gallery…", "Galleria dei modelli…"),
+    (
+        "Browse the built-in templates and your own with previews",
+        "Sfoglia i modelli inclusi e i tuoi, con anteprime",
+    ),
+    ("Print on a sheet…", "Stampa su foglio…"),
+    ("Print a number range…", "Stampa un intervallo numerico…"),
+    (
+        "Print labels numbered by ${serial} with a start, step, and count",
+        "Stampa etichette numerate con ${serial} indicando inizio, incremento e quantità",
+    ),
+    ("Address book", "Rubrica indirizzi"),
+    (
+        "Nothing saved yet. Select a text object and choose Save to address book.",
+        "Ancora niente di salvato. Seleziona un oggetto di testo e scegli Salva nella rubrica.",
+    ),
+    ("Remove this address", "Rimuovi questo indirizzo"),
+    ("Symbols", "Simboli"),
+    ("Your logos", "I tuoi loghi"),
+    ("Remove this logo", "Rimuovi questo logo"),
+    ("Symbols and logos", "Simboli e loghi"),
+    (
+        "Auto-length (continuous roll)",
+        "Lunghezza automatica (rotolo continuo)",
+    ),
+    (
+        "Print only as long as the content needs, plus a bottom margin. Use it with continuous label rolls.",
+        "Stampa solo la lunghezza richiesta dal contenuto, più un margine inferiore. Da usare con rotoli di etichette continui.",
+    ),
+    ("Bottom margin", "Margine inferiore"),
+    (
+        "Bottom margin in millimeters",
+        "Margine inferiore in millimetri",
+    ),
+    ("Printed length", "Lunghezza stampata"),
+    ("Save to address book", "Salva nella rubrica"),
+    (
+        "Keep this text, named after its first line, in your address book",
+        "Conserva questo testo nella rubrica, con il nome della prima riga",
+    ),
+    ("Font", "Carattere"),
+    (
+        "This font is not installed on this computer, so the built-in font is used.",
+        "Questo carattere non è installato su questo computer, quindi viene usato quello incluso.",
+    ),
+    (
+        "Add a font from a .ttf or .otf file",
+        "Aggiungi un carattere da un file .ttf o .otf",
+    ),
+    ("Save as logo", "Salva come logo"),
+    (
+        "Keep this image under Symbols and logos so you can add it to any label",
+        "Conserva questa immagine in Simboli e loghi per aggiungerla a qualsiasi etichetta",
+    ),
+    ("Prints as", "Viene stampato come"),
+    ("SSCC helper", "Assistente SSCC"),
+    (
+        "An SSCC numbers one pallet or parcel: extension digit, your GS1 company prefix, and a serial reference. The check digit is added for you.",
+        "Un SSCC numera un pallet o un collo: cifra di estensione, prefisso aziendale GS1 e riferimento seriale. La cifra di controllo viene aggiunta automaticamente.",
+    ),
+    ("Extension digit", "Cifra di estensione"),
+    ("Company prefix", "Prefisso aziendale"),
+    ("Serial reference", "Riferimento seriale"),
+    ("Use this SSCC", "Usa questo SSCC"),
+    (
+        "Replace the barcode content with (00) and the SSCC",
+        "Sostituisce il contenuto del codice a barre con (00) e l’SSCC",
+    ),
+    (
+        "The logistics barcode for pallets and cartons. Type GS1 data such as (01)09506000134352(10)LOT7.",
+        "Il codice a barre logistico per pallet e cartoni. Digita dati GS1 come (01)09506000134352(10)LOT7.",
+    ),
+    (
+        "A small square symbol for GS1 data such as (01)09506000134352(10)LOT7. Put a batch or serial last.",
+        "Un piccolo simbolo quadrato per dati GS1 come (01)09506000134352(10)LOT7. Metti per ultimo il lotto o il numero di serie.",
+    ),
+    ("Rotate 90° when printing", "Ruota di 90° in stampa"),
+    (
+        "For wide content: design the label turned on its side so the text reads straight, and it is rotated 90° when it prints, to fit the label stock as loaded.",
+        "Per contenuti larghi: disegna l’etichetta girata sul fianco, così il testo si legge dritto; in stampa viene ruotata di 90° per adattarsi alle etichette caricate.",
+    ),
+    (
+        "Rotated 90° counterclockwise to print on",
+        "Ruotata di 90° in senso antiorario per stampare su",
+    ),
+    (
+        "Rotated 90° clockwise to print on",
+        "Ruotata di 90° in senso orario per stampare su",
+    ),
+    ("Rotate the other way", "Ruota nell’altro senso"),
+    (
+        "Which way the design faces on the printed label. Check “As printed” beside the canvas.",
+        "Come è orientato il disegno sull’etichetta stampata. Controlla “Come stampata” accanto all’area di disegno.",
+    ),
+    (
+        "Not available with rotated printing.",
+        "Non disponibile con la stampa ruotata.",
+    ),
+    ("Rotated printing.", "Stampa ruotata."),
+    (
+        "You are designing the label on its side. When it prints, it is rotated 90° counterclockwise to fit",
+        "Stai disegnando l’etichetta sul fianco. In stampa viene ruotata di 90° in senso antiorario per adattarsi a",
+    ),
+    (
+        "You are designing the label on its side. When it prints, it is rotated 90° clockwise to fit",
+        "Stai disegnando l’etichetta sul fianco. In stampa viene ruotata di 90° in senso orario per adattarsi a",
+    ),
+    (
+        "See “As printed” in the corner.",
+        "Vedi “Come stampata” nell’angolo.",
+    ),
+    ("As printed", "Come stampata"),
+    (
+        "Rotated printing: Print rotates it 90° to fit",
+        "Stampa ruotata: Stampa la ruota di 90° per adattarla a",
+    ),
+    ("Default (DejaVu Sans)", "Predefinito (DejaVu Sans)"),
+    (
+        "Built in · prints the same everywhere",
+        "Incluso · si stampa uguale ovunque",
+    ),
+    ("Your fonts", "I tuoi caratteri"),
+    ("On this computer", "Su questo computer"),
+    ("Search fonts", "Cerca caratteri"),
+    ("No fonts match.", "Nessun carattere corrisponde."),
+    (
+        "This font has no bold style. Choose a bold font instead.",
+        "Questo carattere non ha il grassetto. Scegli invece un carattere in grassetto.",
+    ),
+    (
+        "Another computer needs this font installed to print the label the same way.",
+        "Un altro computer deve avere installato questo carattere per stampare l’etichetta allo stesso modo.",
+    ),
+    (
+        "Condensed (Noto Sans Condensed)",
+        "Condensato (Noto Sans Condensed)",
+    ),
+    (
+        "Monospace (DejaVu Sans Mono)",
+        "A spaziatura fissa (DejaVu Sans Mono)",
+    ),
+    ("Serif (DejaVu Serif)", "Con grazie (DejaVu Serif)"),
+    (
+        "Headline (Noto Sans Display ExtraCondensed Black)",
+        "Titolo (Noto Sans Display ExtraCondensed Black)",
+    ),
+    ("Rounded (Varela Round)", "Arrotondato (Varela Round)"),
+    ("Choose a font", "Scegli un carattere"),
+    // Label footer
+    ("Label footer", "Piè di pagina dell’etichetta"),
+    (
+        "The footer QR code was left out because there is not enough blank space at the bottom of this label for it. The message still prints.",
+        "Il codice QR a piè di pagina è stato omesso perché in fondo a questa etichetta non c’è abbastanza spazio bianco. Il messaggio viene comunque stampato.",
+    ),
+    (
+        "Print a footer message",
+        "Stampa un messaggio a piè di pagina",
+    ),
+    ("Footer message", "Messaggio a piè di pagina"),
+    ("QR code link or text", "Link o testo del codice QR"),
+    (
+        "Footer QR code content",
+        "Contenuto del codice QR a piè di pagina",
+    ),
+    (
+        "Enter a message to print the footer. The QR code prints only with a message.",
+        "Inserisci un messaggio per stampare il piè di pagina. Il codice QR si stampa solo con un messaggio.",
+    ),
+    (
+        "Scan a test print with your phone before printing a batch.",
+        "Scansiona una stampa di prova con il telefono prima di stampare in serie.",
+    ),
+    ("Reset footer", "Reimposta piè di pagina"),
+    (
+        "The QR text is too long to encode. Shorten it.",
+        "Il testo del QR è troppo lungo da codificare. Accorcialo.",
+    ),
+    (
+        "The footer QR code was left out because it would be large on this short label. The message still prints.",
+        "Il codice QR a piè di pagina è stato omesso perché risulterebbe grande su questa etichetta corta. Il messaggio viene comunque stampato.",
+    ),
+    // 0.15.0: designer footer, overlap warning, symbols
+    (
+        "Add a QR code before the message",
+        "Aggiungi un codice QR prima del messaggio",
+    ),
+    (
+        "Turn the footer off and restore the default message, QR code link, and alignment",
+        "Disattiva il piè di pagina e ripristina messaggio, link del codice QR e allineamento predefiniti",
+    ),
+    (
+        "The footer was left out: part of the design is in the blank space it needs at the bottom of the label. Move objects up, choose another alignment, or turn the footer off. The label size is unchanged.",
+        "Il piè di pagina è stato omesso: parte del disegno occupa lo spazio bianco che gli serve in fondo all’etichetta. Sposta gli oggetti più in alto, scegli un altro allineamento o disattiva il piè di pagina. Il formato dell’etichetta resta invariato.",
+    ),
+    (
+        "The footer was left out: the label is too small for it inside the printable area.",
+        "Il piè di pagina è stato omesso: l’etichetta è troppo piccola per contenerlo nell’area stampabile.",
+    ),
+    (
+        "Adds a small message, and if you like a QR code, along the bottom of labels you design here when you print them. Imported shipping labels never get a footer.",
+        "Aggiunge un piccolo messaggio, e se vuoi un codice QR, in fondo alle etichette create qui quando le stampi. Le etichette di spedizione importate non ricevono mai un piè di pagina.",
+    ),
+    (
+        "Choose where the whole footer sits along the bottom edge. Pick a side where your design leaves blank space.",
+        "Scegli dove collocare l’intero piè di pagina lungo il bordo inferiore. Scegli un lato in cui il disegno lascia spazio bianco.",
+    ),
+    (
+        "The label size and printable area never change. If that spot is not blank or is outside the printable area, the QR code, or the whole footer, is left out and a note says why. Exports do not include the footer.",
+        "Il formato dell’etichetta e l’area stampabile non cambiano mai. Se il punto scelto non è libero o è fuori dall’area stampabile, il codice QR, o l’intero piè di pagina, viene omesso e una nota spiega il motivo. Le esportazioni non includono il piè di pagina.",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom-left",
+        "Colloca l’intero piè di pagina, codice QR compreso, in basso a sinistra",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom center",
+        "Colloca l’intero piè di pagina, codice QR compreso, in basso al centro",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom-right",
+        "Colloca l’intero piè di pagina, codice QR compreso, in basso a destra",
+    ),
+    (
+        "The footer fits: the canvas shows it where it will print.",
+        "Il piè di pagina ci sta: l’area di disegno mostra dove verrà stampato.",
+    ),
+    ("Footer", "Piè di pagina"),
+    (
+        "Show the label footer settings in the properties panel",
+        "Mostra le impostazioni del piè di pagina nel pannello proprietà",
+    ),
+    (
+        "Print is off while a barcode or QR code overlaps another object. Move or resize them so they no longer touch, and Print turns back on.",
+        "La stampa è disattivata finché un codice a barre o QR si sovrappone a un altro oggetto. Spostali o ridimensionali in modo che non si tocchino più e Stampa tornerà attivo.",
+    ),
+    (
+        "Overlap: these codes touch another object, so Print is off until they are apart. Move or resize them:",
+        "Sovrapposizione: questi codici toccano un altro oggetto, quindi la stampa è disattivata finché non vengono separati. Spostali o ridimensionali:",
+    ),
+    ("This side up", "Questo lato in alto"),
+    ("Keep dry", "Tenere all’asciutto"),
+    ("Recycling", "Riciclo"),
+    ("Hazard", "Pericolo"),
+    ("Do not stack", "Non impilare"),
+    ("Keep cool", "Tenere al fresco"),
+    ("Keep out of sunlight", "Tenere al riparo dal sole"),
+    ("Package", "Pacco"),
+    // Interface reorganization
+    (
+        "Check every barcode and QR code for content, size, clear space, overlap, and clipping",
+        "Controlla contenuto, dimensioni, spazio libero, sovrapposizioni e tagli di ogni codice a barre e QR",
+    ),
+    (
+        "Choose a printer on the Printer tab first. Stock profiles belong to a printer.",
+        "Scegli prima una stampante nella scheda Stampante. I profili etichette appartengono a una stampante.",
+    ),
+    ("Compact layout", "Layout compatto"),
+    ("Hide other notes", "Nascondi altre note"),
+    ("Label footer…", "Piè di pagina dell’etichetta…"),
+    ("Label footer (on)…", "Piè di pagina (attivo)…"),
+    (
+        "Labels you print are listed here, so you can open or reprint them.",
+        "Le etichette che stampi sono elencate qui, così puoi riaprirle o ristamparle.",
+    ),
+    ("More notes", "Altre note"),
+    (
+        "Tighter spacing, so more fits on a small screen",
+        "Spaziatura ridotta, per far stare più cose su uno schermo piccolo",
+    ),
+    ("Zoom to 100%", "Zoom al 100%"),
+    ("Printer", "Stampante"),
+    ("Automation", "Automazione"),
+    (
+        "Place copies of this label on one page of any paper size your printer supports, for an office printer or a sheet of sticky labels. ${serial} counts up from one label to the next.",
+        "Dispone copie di questa etichetta su una pagina di qualsiasi formato di carta supportato dalla stampante, per una stampante da ufficio o un foglio di etichette adesive. ${serial} avanza da un’etichetta alla successiva.",
+    ),
+    ("Printer paper size", "Formato carta della stampante"),
+    ("Custom size", "Formato personalizzato"),
+    (
+        "Place several labels on one page of any paper size",
+        "Dispone più etichette su una pagina di qualsiasi formato",
+    ),
+    (
+        "Choose the paper or labels loaded in the printer. Custom uses the output dimensions.",
+        "Scegli la carta o le etichette caricate nella stampante. Personalizzato usa le dimensioni di uscita.",
+    ),
+    (
+        "Choose a printer and paper size, check alignment, and save it all as a stock profile you can load later.",
+        "Scegli stampante e formato carta, controlla l’allineamento e salva tutto come profilo etichette da caricare in seguito.",
+    ),
+    ("Use the paper size", "Usa il formato della carta"),
+    ("Choose printer", "Scegli stampante"),
+    ("Looking for printers…", "Ricerca delle stampanti…"),
+    (
+        "No printers found. Add a printer in your system settings, then refresh.",
+        "Nessuna stampante trovata. Aggiungine una nelle impostazioni di sistema, poi aggiorna.",
+    ),
+    ("Choose a printer first.", "Scegli prima una stampante."),
+    ("Paper or label size", "Formato carta o etichetta"),
+    ("Custom dimensions", "Dimensioni personalizzate"),
+    (
+        "This printer does not list its paper sizes. Configure them in its driver.",
+        "Questa stampante non elenca i formati carta. Configurali nel suo driver.",
+    ),
+    ("Saves:", "Salva:"),
+    (
+        "For example: 4 × 6 shipping labels",
+        "Ad esempio: etichette di spedizione 4 × 6",
+    ),
+    ("Replace stock profile", "Sostituisci profilo etichette"),
+    ("Stock profile saved", "Profilo etichette salvato"),
+    (
+        "A profile with this name already exists for this printer. Saving replaces it.",
+        "Esiste già un profilo con questo nome per questa stampante. Salvando verrà sostituito.",
+    ),
+    (
+        "You have reached the limit of saved stock profiles. Delete one to add another.",
+        "Hai raggiunto il limite di profili etichette salvati. Eliminane uno per aggiungerne un altro.",
+    ),
+    (
+        "A stock profile remembers a printer with its paper size, resolution, and alignment. Load one to switch to all of it at once.",
+        "Un profilo etichette ricorda una stampante con formato carta, risoluzione e allineamento. Caricane uno per cambiare tutto in una volta.",
+    ),
+    (
+        "No saved stock yet. Set up the printer and paper, then save them below.",
+        "Nessun profilo salvato. Configura stampante e carta, poi salvali qui sotto.",
+    ),
+    ("Load", "Carica"),
+    (
+        "This printer is not connected",
+        "Questa stampante non è collegata",
+    ),
+    ("Delete stock profile?", "Eliminare il profilo etichette?"),
+    ("Stock profile deleted", "Profilo etichette eliminato"),
+    (
+        "Choose the printer you will print on.",
+        "Scegli la stampante con cui stamperai.",
+    ),
+    (
+        "Choose the size loaded in the printer. Label printers list their label sizes; office printers list every paper size they support, such as Letter, Legal, or A4.",
+        "Scegli il formato caricato nella stampante. Le stampanti per etichette elencano i formati delle etichette; quelle da ufficio tutti i formati carta supportati, come Letter, Legal o A4.",
+    ),
+    (
+        "Optional. Print one test page and compare its 1 mm border to the edges. If it is off, move it with the offsets.",
+        "Facoltativo. Stampa una pagina di prova e confronta il bordo di 1 mm con i margini del foglio. Se è fuori posto, correggilo con gli scostamenti.",
+    ),
+    (
+        "Name this setup so you can switch back to it in one click from Label stock.",
+        "Dai un nome a questa configurazione per tornarvi con un clic da Tipo di etichette.",
+    ),
+    (
+        "It is now the active profile. Switch profiles any time from Active profile at the top of Print Center.",
+        "Ora è il profilo attivo. Puoi cambiare profilo in qualsiasi momento da Profilo attivo, in cima al Centro stampa.",
+    ),
+    ("Finish", "Fine"),
+    ("Set up another", "Configurane un altro"),
+    ("Active profile:", "Profilo attivo:"),
+    ("Stock profile updated", "Profilo etichette aggiornato"),
+    ("None", "Nessuno"),
+    (
+        "Changed since it was loaded",
+        "Modificato dopo il caricamento",
+    ),
+    ("Update profile", "Aggiorna profilo"),
+    ("Active", "Attivo"),
+    (
+        "Save the current printer, paper, resolution, and alignment into this profile",
+        "Salva in questo profilo stampante, carta, risoluzione e allineamento attuali",
+    ),
+    (
+        "Changed since it was loaded. Update profile saves the changes.",
+        "Modificato dopo il caricamento. Aggiorna profilo salva le modifiche.",
+    ),
+    ("Saved and active:", "Salvato e attivo:"),
+    (
+        "Save the current setup as a new profile",
+        "Salva la configurazione attuale come nuovo profilo",
+    ),
+    ("Unsaved", "Non salvato"),
+    ("rotated printing", "stampa ruotata"),
+    ("{count} objects", "{count} oggetti"),
+    ("1 copy", "1 copia"),
+    ("{count} copies", "{count} copie"),
+    (
+        "Printer media: {media}",
+        "Supporto della stampante: {media}",
+    ),
+    ("Not selected", "Non selezionato"),
+    ("Custom — matches output", "Personalizzato — come l’uscita"),
+    (
+        "{count} imported labels queued",
+        "{count} etichette importate in coda",
+    ),
+    (
+        "Print queue · {count} labels",
+        "Coda di stampa · {count} etichette",
+    ),
+    ("Label {n} of {total}", "Etichetta {n} di {total}"),
+    ("Queued labels", "Etichette in coda"),
+    (
+        "Print all {count} labels in order",
+        "Stampa tutte le {count} etichette in ordine",
+    ),
+    ("Recently opened", "Aperti di recente"),
+    ("of {total}", "di {total}"),
+    (
+        "Advanced layout & resolution",
+        "Layout e risoluzione avanzati",
+    ),
+    (
+        "Demo workspace · All sample labels are fictional",
+        "Area dimostrativa · Tutte le etichette di esempio sono fittizie",
+    ),
+    ("Automatic", "Automatico"),
+    ("Manual", "Manuale"),
+    ("Full page", "Pagina intera"),
+    ("Preview", "Anteprima"),
+    ("01  EXTRACT", "01  ESTRAI"),
+    ("02  PAPER & LAYOUT", "02  CARTA E LAYOUT"),
+    ("03  PRINT & EXPORT", "03  STAMPA ED ESPORTA"),
+    (
+        "Automatically detect the label region",
+        "Rileva automaticamente l’area dell’etichetta",
+    ),
+    (
+        "Manually adjust the crop on the original document",
+        "Regola manualmente il ritaglio sul documento originale",
+    ),
+    (
+        "Use the entire page without cropping",
+        "Usa l’intera pagina senza ritaglio",
+    ),
+    (
+        "Paper boundary · Final output uses the full-resolution render",
+        "Bordo della carta · L’uscita finale usa il rendering a piena risoluzione",
+    ),
+    (
+        "Original document · Green boundary is the crop · Crop before rotating",
+        "Documento originale · Il bordo verde è il ritaglio · Ritaglia prima di ruotare",
+    ),
+    (
+        "Likely thermal label printer",
+        "Probabile stampante termica per etichette",
+    ),
+    (
+        "Likely label printer · check media",
+        "Probabile stampante per etichette · controlla il supporto",
+    ),
+    (
+        "Supports label-sized media · verify printer type",
+        "Supporta formati etichetta · verifica il tipo di stampante",
+    ),
+    (
+        "Printer type unknown · check its driver and paper",
+        "Tipo di stampante sconosciuto · controlla driver e carta",
+    ),
+    (
+        "Margins & image enhancement",
+        "Margini e miglioramento immagine",
+    ),
+    (
+        "Print through the printer driver",
+        "Stampa tramite il driver della stampante",
+    ),
+    (
+        "Recommended. The printer's driver handles the label size and printing.",
+        "Consigliato. Il driver della stampante gestisce il formato dell’etichetta e la stampa.",
+    ),
+    ("Print using raw TSPL", "Stampa con TSPL raw"),
+    (
+        "Raw TSPL: verify printer compatibility and loaded label size.",
+        "TSPL raw: verifica la compatibilità della stampante e il formato di etichetta caricato.",
+    ),
+    (
+        "For TSPL printers such as many 4 × 6 shipping printers. Requires a raw CUPS queue. The printer keeps its own gap calibration.",
+        "Per stampanti TSPL, come molte stampanti per spedizioni 4 × 6. Richiede una coda CUPS raw. La stampante mantiene la propria calibrazione dell’intervallo.",
+    ),
+    (
+        "For TSPL printers such as many 4 × 6 shipping printers. Requires a printer that accepts RAW jobs. The printer keeps its own gap calibration.",
+        "Per stampanti TSPL, come molte stampanti per spedizioni 4 × 6. Richiede una stampante che accetti lavori RAW. La stampante mantiene la propria calibrazione dell’intervallo.",
+    ),
+    (
+        "Sample design · editable text, barcode, and QR code",
+        "Disegno di esempio · testo, codice a barre e codice QR modificabili",
+    ),
+    // 0.20.0: status and error messages, printing terms, and sample labels
+    (
+        "Could not create the settings folder",
+        "Impossibile creare la cartella delle impostazioni",
+    ),
+    (
+        "Could not save the address book",
+        "Impossibile salvare la rubrica indirizzi",
+    ),
+    (
+        "An address needs a name and some text",
+        "Un indirizzo richiede un nome e del testo",
+    ),
+    (
+        "The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}",
+        "Il nome può avere {MAX_NAME} caratteri e l’indirizzo {MAX_ADDRESS}",
+    ),
+    (
+        "The address book is full ({MAX_ENTRIES}). Remove an entry first",
+        "La rubrica è piena ({MAX_ENTRIES}). Rimuovi prima una voce",
+    ),
+    (
+        "No settings folder is available",
+        "Nessuna cartella delle impostazioni disponibile",
+    ),
+    (
+        "has several pages, so it was not printed automatically. Review it in the queue.",
+        "ha più pagine, quindi non è stato stampato automaticamente. Controllalo nella coda.",
+    ),
+    (
+        "needs a review, so it was not printed automatically. Check the crop in the queue.",
+        "richiede un controllo, quindi non è stato stampato automaticamente. Verifica il ritaglio nella coda.",
+    ),
+    (
+        "No application settings folder",
+        "Nessuna cartella delle impostazioni dell’app",
+    ),
+    (
+        "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension.",
+        "Il desktop non offre un’area di notifica. Attiva un’estensione StatusNotifier/AppIndicator.",
+    ),
+    (
+        "ThermalPrint · automatic printing off",
+        "ThermalPrint · stampa automatica disattivata",
+    ),
+    (
+        "ThermalPrint · automatic printing paused",
+        "ThermalPrint · stampa automatica in pausa",
+    ),
+    (
+        "ThermalPrint · watching for labels",
+        "ThermalPrint · in attesa di etichette",
+    ),
+    (
+        "No desktop configuration folder",
+        "Nessuna cartella di configurazione del desktop",
+    ),
+    (
+        "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup.",
+        "L’avvio automatico è disattivato in Windows. Attiva ThermalPrint in Impostazioni → App → Avvio.",
+    ),
+    (
+        "Cannot open startup settings: {code}",
+        "Impossibile aprire le impostazioni di avvio: {code}",
+    ),
+    (
+        "Cannot update startup settings: {result}",
+        "Impossibile aggiornare le impostazioni di avvio: {result}",
+    ),
+    (
+        "Startup is supported on Windows and Linux",
+        "L’avvio automatico è supportato su Windows e Linux",
+    ),
+    (
+        "The file is larger than {value} MB",
+        "Il file supera {value} MB",
+    ),
+    (
+        "Could not read the header row",
+        "Impossibile leggere la riga di intestazione",
+    ),
+    (
+        "The first row must name the columns",
+        "La prima riga deve indicare i nomi delle colonne",
+    ),
+    (
+        "More than {MAX_COLUMNS} columns",
+        "Più di {MAX_COLUMNS} colonne",
+    ),
+    (
+        "Column {value} has no name",
+        "La colonna {value} non ha un nome",
+    ),
+    (
+        "Two columns are named \"{header}\"",
+        "Due colonne si chiamano “{header}”",
+    ),
+    (
+        "Could not read a data row",
+        "Impossibile leggere una riga di dati",
+    ),
+    (
+        "More than {MAX_ROWS} rows. Split the file into smaller batches",
+        "Più di {MAX_ROWS} righe. Dividi il file in lotti più piccoli",
+    ),
+    (
+        "The file has a header but no data rows",
+        "Il file ha un’intestazione ma nessuna riga di dati",
+    ),
+    ("Row", "Riga"),
+    (
+        "Invalid alignment-test geometry",
+        "Geometria della prova di allineamento non valida",
+    ),
+    (
+        "The alignment test is too large at {dpi} DPI. Choose a lower resolution",
+        "La prova di allineamento è troppo grande a {dpi} DPI. Scegli una risoluzione inferiore",
+    ),
+    (
+        "The printer's unprintable margins leave no room for an alignment pattern",
+        "I margini non stampabili della stampante non lasciano spazio per un motivo di allineamento",
+    ),
+    (
+        "The printer's unprintable margins leave no room for the alignment cross",
+        "I margini non stampabili della stampante non lasciano spazio per la croce di allineamento",
+    ),
+    ("Invalid line spacing", "Interlinea non valida"),
+    ("Invalid image contrast", "Contrasto immagine non valido"),
+    (
+        "Invalid barcode text size",
+        "Dimensione del testo del codice a barre non valida",
+    ),
+    ("Invalid font name", "Nome del carattere non valido"),
+    ("QR logo is too large", "Il logo del QR è troppo grande"),
+    ("Invalid QR logo size", "Dimensione del logo QR non valida"),
+    ("Text", "Testo"),
+    ("Barcode", "Codice a barre"),
+    ("Rectangle", "Rettangolo"),
+    ("Ellipse", "Ellisse"),
+    ("Line", "Linea"),
+    ("Horizontal divider", "Divisore orizzontale"),
+    ("Vertical divider", "Divisore verticale"),
+    ("Image", "Immagine"),
+    ("Untitled label", "Etichetta senza titolo"),
+    (
+        "Unsupported .thermalprint version {version}",
+        "Versione .thermalprint {version} non supportata",
+    ),
+    (
+        "Design exceeds document limits",
+        "Il disegno supera i limiti del documento",
+    ),
+    (
+        "Invalid label dimensions",
+        "Dimensioni dell’etichetta non valide",
+    ),
+    ("Invalid grid size", "Passo della griglia non valido"),
+    ("Invalid bottom margin", "Margine inferiore non valido"),
+    ("Invalid design object", "Oggetto del disegno non valido"),
+    ("Invalid text object", "Oggetto di testo non valido"),
+    (
+        "Barcode data is too long",
+        "I dati del codice a barre sono troppo lunghi",
+    ),
+    ("Invalid line width", "Spessore della linea non valido"),
+    (
+        "Embedded image exceeds the 9 MB limit",
+        "L’immagine incorporata supera il limite di 9 MB",
+    ),
+    (
+        "Design file exceeds 16 MB",
+        "Il file del disegno supera 16 MB",
+    ),
+    (
+        "CUSTOM SHIPPING LABEL · NOT POSTAGE",
+        "SPEDIZIONE PERSONALIZZATA · NON AFFRANCATA",
+    ),
+    (
+        "FROM\nYour name\nStreet address\nCity, region ZIP",
+        "MITTENTE\nIl tuo nome\nVia e numero\nCAP, città, provincia",
+    ),
+    (
+        "SHIP TO\nRecipient name\nStreet address\nCity, region ZIP",
+        "DESTINATARIO\nNome del destinatario\nVia e numero\nCAP, città, provincia",
+    ),
+    (
+        "Add your own reference or QR code. This label is not carrier postage.",
+        "Aggiungi un riferimento o un codice QR. Questa etichetta non è un’affrancatura.",
+    ),
+    (
+        "Your name\nStreet address\nCity, region ZIP",
+        "Il tuo nome\nVia e numero\nCAP, città, provincia",
+    ),
+    ("PRODUCT NAME", "NOME PRODOTTO"),
+    ("INVENTORY ITEM", "ARTICOLO DI MAGAZZINO"),
+    ("ASSET NAME", "NOME DEL BENE"),
+    ("AISLE A · BIN 01", "CORSIA A · POSTO 01"),
+    ("$9.99", "9,99 €"),
+    ("YOUR NAME", "IL TUO NOME"),
+    ("CABLE A-01", "CAVO A-01"),
+    ("PRODUCT", "PRODOTTO"),
+    ("FRAGILE\nHANDLE WITH CARE", "FRAGILE\nMANEGGIARE CON CURA"),
+    (
+        "Barcode data is empty",
+        "I dati del codice a barre sono vuoti",
+    ),
+    (
+        "Code 128 currently accepts printable ASCII",
+        "Code 128 accetta attualmente caratteri ASCII stampabili",
+    ),
+    (
+        "UPC-A requires 11 or 12 digits",
+        "UPC-A richiede 11 o 12 cifre",
+    ),
+    (
+        "EAN-8 requires 7 digits, or 8 including the check digit",
+        "EAN-8 richiede 7 cifre, oppure 8 con la cifra di controllo",
+    ),
+    (
+        "ITF requires an even number of digits",
+        "ITF richiede un numero pari di cifre",
+    ),
+    (
+        "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between",
+        "Codabar deve iniziare e finire con A, B, C o D e usare in mezzo cifre o - $ : / . +",
+    ),
+    ("Data Matrix is a 2D symbol", "Data Matrix è un simbolo 2D"),
+    (
+        "Data Matrix data cannot be encoded: {e}",
+        "Impossibile codificare i dati Data Matrix: {e}",
+    ),
+    (
+        "Data Matrix is too small; enlarge the object or use shorter data",
+        "Data Matrix è troppo piccolo; ingrandisci l’oggetto o usa meno dati",
+    ),
+    (
+        "Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.",
+        "Il codice a barre è troppo stretto a {dpi} DPI. Allargalo o usa un valore più breve.",
+    ),
+    ("The image is larger than 9 MB", "L’immagine supera 9 MB"),
+    (
+        "The image could not be read",
+        "Impossibile leggere l’immagine",
+    ),
+    (
+        "The logo is too detailed; use a simpler image",
+        "Il logo è troppo dettagliato; usa un’immagine più semplice",
+    ),
+    (
+        "QR data cannot be encoded",
+        "Impossibile codificare i dati QR",
+    ),
+    (
+        "QR code is too small; enlarge the object",
+        "Il codice QR è troppo piccolo; ingrandisci l’oggetto",
+    ),
+    (
+        "QR code is too small for a logo; enlarge the object or remove the logo",
+        "Il codice QR è troppo piccolo per un logo; ingrandisci l’oggetto o rimuovi il logo",
+    ),
+    (
+        "The QR logo could not be read",
+        "Impossibile leggere il logo del QR",
+    ),
+    ("Image exceeds 9 MB", "L’immagine è oltre i 9 MB"),
+    (
+        "Object exceeds render limit",
+        "L’oggetto supera il limite di rendering",
+    ),
+    (
+        "Rotated object exceeds render limit",
+        "L’oggetto ruotato supera il limite di rendering",
+    ),
+    (
+        "This design has no barcodes or QR codes.",
+        "Questo disegno non contiene codici a barre né codici QR.",
+    ),
+    (
+        "A code or other object extends beyond the label. Move it inside the paper.",
+        "Un codice o un altro oggetto esce dall’etichetta. Spostalo dentro il foglio.",
+    ),
+    (
+        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner.",
+        "{count} codice/i ha superato i controlli di contenuto, dimensioni e spazio libero a {dpi} DPI. Verifica una stampa con il tuo lettore.",
+    ),
+    (
+        "{value} #{id} overlaps another object. Move the objects apart to preserve the code and its clear space.",
+        "{value} #{id} si sovrappone a un altro oggetto. Allontana gli oggetti per preservare il codice e il suo spazio libero.",
+    ),
+    ("Choose 203, 300, or 600 DPI", "Scegli 203, 300 o 600 DPI"),
+    (
+        "The label is too large at {dpi} DPI. Choose a lower resolution",
+        "L’etichetta è troppo grande a {dpi} DPI. Scegli una risoluzione inferiore",
+    ),
+    (
+        "{value} #{id} extends past paper edge",
+        "{value} #{id} supera il bordo del foglio",
+    ),
+    (
+        "Create a label or choose a template",
+        "Crea un’etichetta o scegli un modello",
+    ),
+    (
+        "Label matched to the stock profile: {width} × {length} mm",
+        "Etichetta adattata al profilo etichette: {width} × {length} mm",
+    ),
+    (
+        "Locked objects cannot be deleted. Unlock them first.",
+        "Gli oggetti bloccati non possono essere eliminati. Sbloccali prima.",
+    ),
+    ("Saved {value}", "{value} salvato"),
+    ("Save failed: {error}", "Salvataggio non riuscito: {error}"),
+    ("ThermalPrint design", "Disegno ThermalPrint"),
+    ("Template replaced", "Modello sostituito"),
+    ("Saved as a template", "Salvato come modello"),
+    (
+        "Could not save the template: {error}",
+        "Impossibile salvare il modello: {error}",
+    ),
+    (
+        "Could not open the template: {error}",
+        "Impossibile aprire il modello: {error}",
+    ),
+    (
+        "Design restored · save to keep it",
+        "Disegno ripristinato · salva per conservarlo",
+    ),
+    (
+        "Template opened · save to keep your label",
+        "Modello aperto · salva per conservare l’etichetta",
+    ),
+    (
+        "Past label opened as a copy · save to keep it",
+        "Etichetta precedente aperta come copia · salva per conservarla",
+    ),
+    ("Design opened", "Disegno aperto"),
+    (
+        "Cannot open design: {error}",
+        "Impossibile aprire il disegno: {error}",
+    ),
+    (
+        "Operation failed unexpectedly",
+        "L’operazione è fallita in modo imprevisto",
+    ),
+    ("Exporting design…", "Esportazione del disegno…"),
+    ("Exported {value}", "{value} esportato"),
+    (
+        "Choose a printer in Print Center",
+        "Scegli una stampante nel Centro stampa",
+    ),
+    ("Submitting design to CUPS…", "Invio del disegno a CUPS…"),
+    (
+        "Submitting design to Windows…",
+        "Invio del disegno a Windows…",
+    ),
+    ("Spreadsheet export", "Esportazione di foglio di calcolo"),
+    ("Template removed", "Modello rimosso"),
+    ("Preparing sheet…", "Preparazione del foglio…"),
+    (
+        "Saved {count} sheet(s) as PDF",
+        "{count} foglio/i salvato/i come PDF",
+    ),
+    (
+        "Stopped at sheet {value} of {count}: {e}",
+        "Interrotto al foglio {value} di {count}: {e}",
+    ),
+    (
+        "Submitted {count} sheet(s). Use Job status to check the queue.",
+        "{count} foglio/i inviato/i. Usa Stato del lavoro per controllare la coda.",
+    ),
+    ("Printing number range…", "Stampa dell’intervallo numerico…"),
+    (
+        "{file} · {count} rows · {count2} columns",
+        "{file} · {count} righe · {count2} colonne",
+    ),
+    (
+        "This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}.",
+        "Questo disegno non ha ancora segnaposto ${column}. Inseriscili in un testo, un codice a barre o un QR, ad esempio ${Name}.",
+    ),
+    (
+        "The design uses ${{name}} but the file has no column with that name.",
+        "Il disegno usa ${{name}} ma il file non ha una colonna con quel nome.",
+    ),
+    ("Columns not used: {value}", "Colonne non usate: {value}"),
+    ("of {count}", "di {count}"),
+    (
+        "Print {count} labels{suffix}",
+        "Stampa {count} etichette{suffix}",
+    ),
+    (" × {copies} copies", " × {copies} copie"),
+    ("Printing batch…", "Stampa del lotto…"),
+    ("batch of", "lotto di"),
+    (
+        "Nothing was printed. {value}",
+        "Non è stato stampato nulla. {value}",
+    ),
+    (
+        "Stopped at {noun} {index} of {total}: {error}",
+        "Interrotto a: {noun} {index} di {total}: {error}",
+    ),
+    (
+        "Submitted {total} labels. Use Job status to check the queue.",
+        "{total} etichette inviate. Usa Stato del lavoro per controllare la coda.",
+    ),
+    ("Design preview: {e}", "Anteprima del disegno: {e}"),
+    ("PDF document", "Documento PDF"),
+    ("PNG image", "Immagine PNG"),
+    ("SVG vector", "Vettoriale SVG"),
+    ("ZPL label", "Etichetta ZPL"),
+    ("TSPL label", "Etichetta TSPL"),
+    (
+        "Requires a ZPL-compatible printer that accepts RAW jobs.",
+        "Richiede una stampante compatibile con ZPL che accetti lavori RAW.",
+    ),
+    (
+        "This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change.",
+        "Questa etichetta è il supporto della stampante girato sul fianco. Continua a disegnarla così e ruotala di 90° in stampa. Ctrl+Z annulla la modifica.",
+    ),
+    (
+        "Rotated printing: the label is rotated 90° when it prints",
+        "Stampa ruotata: l’etichetta viene ruotata di 90° in stampa",
+    ),
+    (
+        "Label matched to printer media: {width} × {height} mm",
+        "Etichetta adattata al supporto della stampante: {width} × {height} mm",
+    ),
+    ("Address removed", "Indirizzo rimosso"),
+    (
+        "Saved {name} to the address book",
+        "{name} salvato nella rubrica",
+    ),
+    (
+        "Could not save the address: {error}",
+        "Impossibile salvare l’indirizzo: {error}",
+    ),
+    (
+        "Could not read the logo: {error}",
+        "Impossibile leggere il logo: {error}",
+    ),
+    ("Logo removed", "Logo rimosso"),
+    (
+        "Logo added to the QR code · the code now uses High error correction",
+        "Logo aggiunto al codice QR · ora usa la correzione errori Alta",
+    ),
+    (
+        "Could not use that logo: {error}",
+        "Impossibile usare quel logo: {error}",
+    ),
+    (
+        "Saved to your logos · find it under Symbols and logos",
+        "Salvato nei tuoi loghi · lo trovi in Simboli e loghi",
+    ),
+    (
+        "Could not save the logo: {error}",
+        "Impossibile salvare il logo: {error}",
+    ),
+    ("Your text", "Il tuo testo"),
+    (
+        "Name\nStreet address\nCity, region ZIP",
+        "Nome\nVia e numero\nCAP, città, provincia",
+    ),
+    (
+        "Image could not be read or exceeds 9 MB",
+        "Impossibile leggere l’immagine, oppure supera 9 MB",
+    ),
+    ("Select an object", "Seleziona un oggetto"),
+    ("{count} objects selected", "{count} oggetti selezionati"),
+    ("Auto", "Auto"),
+    ("Font {name} added", "Carattere {name} aggiunto"),
+    ("Original", "Originale"),
+    ("Black and white", "Bianco e nero"),
+    ("Dithered", "Retinato"),
+    (
+        "Draw the picture as it is and let the printer convert it",
+        "Disegna l’immagine così com’è e lascia che la converta la stampante",
+    ),
+    (
+        "Every pixel becomes black or white. Good for logos and line art",
+        "Ogni pixel diventa nero o bianco. Adatto a loghi e disegni al tratto",
+    ),
+    (
+        "Shading made of black dots. Good for photos",
+        "Sfumature fatte di punti neri. Adatto alle foto",
+    ),
+    (
+        "Check digit {digit} is added when printed",
+        "La cifra di controllo {digit} viene aggiunta in stampa",
+    ),
+    (
+        "The check digit is correct",
+        "La cifra di controllo è corretta",
+    ),
+    (
+        "Wrong check digit: it should be {digit}",
+        "Cifra di controllo errata: dovrebbe essere {digit}",
+    ),
+    (
+        "A compact barcode for letters, digits, and product references.",
+        "Un codice a barre compatto per lettere, cifre e riferimenti di prodotto.",
+    ),
+    (
+        "A barcode for uppercase letters, digits, and a limited set of symbols.",
+        "Un codice a barre per lettere maiuscole, cifre e pochi simboli.",
+    ),
+    (
+        "A denser alternative to Code 39 for letters, digits, and symbols.",
+        "Un’alternativa più compatta a Code 39 per lettere, cifre e simboli.",
+    ),
+    (
+        "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit.",
+        "Un codice commerciale corto per piccole confezioni. Inserisci 7 cifre, oppure 8 con quella di controllo.",
+    ),
+    (
+        "Digits only, in pairs. Common on shipping cartons.",
+        "Solo cifre, a coppie. Comune sui cartoni da spedizione.",
+    ),
+    (
+        "Digits and a few symbols, framed by A–D. Used in libraries and blood banks.",
+        "Cifre e alcuni simboli, racchiusi tra A–D. Usato in biblioteche e banche del sangue.",
+    ),
+    (
+        "A small square 2D symbol for tiny parts and labels. Keep the object roughly square.",
+        "Un piccolo simbolo 2D quadrato per parti ed etichette minuscole. Mantieni l’oggetto all’incirca quadrato.",
+    ),
+    (
+        "No clear content found. Full page preserved; choose a crop manually.",
+        "Nessun contenuto chiaro trovato. Pagina intera conservata; scegli il ritaglio manualmente.",
+    ),
+    (
+        "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
+        "Spazi bianchi rifilati con un margine di sicurezza. Controlla tutti i bordi e le zone libere dei codici prima di stampare.",
+    ),
+    (
+        "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
+        "Selezionata la probabile etichetta di spedizione; le istruzioni separate sono escluse da anteprima e stampa. Controlla ogni bordo e zona libera prima di confermare.",
+    ),
+    (
+        "Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.",
+        "Trovati gruppi di contenuto separati. Pagina intera conservata. Seleziona un’area e conferma che restino tutti i dati di spedizione e le zone libere.",
+    ),
+    (
+        "Document exceeds the 256 MB import limit",
+        "Il documento supera il limite di importazione di 256 MB",
+    ),
+    (
+        "Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported",
+        "Impossibile elaborare il PDF. I PDF cifrati o danneggiati potrebbero dover essere riesportati",
+    ),
+    (
+        "Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported.",
+        "Impossibile elaborare il PDF. Installa libpdfium.so o le utilità Poppler (pdfinfo e pdftoppm). I PDF cifrati o danneggiati potrebbero dover essere riesportati.",
+    ),
+    (
+        "Unsupported or damaged image",
+        "Immagine non supportata o danneggiata",
+    ),
+    (
+        "Image exceeds the 45 megapixel limit",
+        "L’immagine supera il limite di 45 megapixel",
+    ),
+    (
+        "Missing application directory",
+        "Cartella dell’applicazione mancante",
+    ),
+    ("Could not load PDFium", "Impossibile caricare PDFium"),
+    (
+        "Page is outside the document",
+        "La pagina è fuori dal documento",
+    ),
+    (
+        "PDF page exceeds the 45 megapixel render limit",
+        "La pagina PDF supera il limite di rendering di 45 megapixel",
+    ),
+    (
+        "PDF has no page count",
+        "Il PDF non indica il numero di pagine",
+    ),
+    (
+        "Missing PDF page dimensions",
+        "Dimensioni della pagina PDF mancanti",
+    ),
+    (
+        "PDF page exceeds the render limit",
+        "La pagina PDF supera il limite di rendering",
+    ),
+    (
+        "PDF render failed: {value}",
+        "Rendering del PDF non riuscito: {value}",
+    ),
+    ("Label exceeds 50 MB", "L’etichetta supera 50 MB"),
+    (
+        "Cannot read automatic print reservations",
+        "Impossibile leggere le prenotazioni di stampa automatica",
+    ),
+    (
+        "No reservation folder",
+        "Nessuna cartella delle prenotazioni",
+    ),
+    (
+        "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted.",
+        "Questa etichetta è già stata inviata o va controllata dopo una stampa interrotta. Controllala e stampa manualmente se vuoi un’altra copia.",
+    ),
+    (
+        "Automatic print history is full. Review and clear duplicate protection in Print Center.",
+        "La cronologia di stampa automatica è piena. Controlla e cancella la protezione dai duplicati nel Centro stampa.",
+    ),
+    (
+        "Automatic print history is full",
+        "La cronologia di stampa automatica è piena",
+    ),
+    (
+        "Resolve clipping before exporting",
+        "Risolvi il contenuto tagliato prima di esportare",
+    ),
+    (
+        "Choose a .pdf, .png, or .svg filename",
+        "Scegli un nome file .pdf, .png o .svg",
+    ),
+    (
+        "Choose a .ttf or .otf font file",
+        "Scegli un file di carattere .ttf o .otf",
+    ),
+    (
+        "The font file could not be read",
+        "Impossibile leggere il file del carattere",
+    ),
+    (
+        "The font file is larger than 20 MB",
+        "Il file del carattere supera 20 MB",
+    ),
+    (
+        "This is not a usable font: {e}",
+        "Questo carattere non è utilizzabile: {e}",
+    ),
+    (
+        "The font file name is not usable",
+        "Il nome del file del carattere non è utilizzabile",
+    ),
+    (
+        "Could not create the fonts folder",
+        "Impossibile creare la cartella dei caratteri",
+    ),
+    (
+        "You already have {MAX_FONTS} fonts. Remove one first",
+        "Hai già {MAX_FONTS} caratteri. Rimuovine uno prima",
+    ),
+    (
+        "Could not store the font",
+        "Impossibile salvare il carattere",
+    ),
+    (
+        "({ai}) is not a supported GS1 identifier",
+        "({ai}) non è un identificatore GS1 supportato",
+    ),
+    (
+        "({ai}) must be digits only",
+        "({ai}) deve contenere solo cifre",
+    ),
+    (
+        "({ai}) needs {len} digits{value}",
+        "({ai}) richiede {len} cifre{value}",
+    ),
+    (
+        ", or {value} without the check digit",
+        ", oppure {value} senza la cifra di controllo",
+    ),
+    (
+        "({ai}) has a wrong check digit",
+        "({ai}) ha una cifra di controllo errata",
+    ),
+    (
+        "({ai}) must be a date as YYMMDD",
+        "({ai}) deve essere una data nel formato AAMMGG",
+    ),
+    (
+        "({ai}) needs 1 to {max} digits",
+        "({ai}) richiede da 1 a {max} cifre",
+    ),
+    (
+        "({ai}) needs 1 to {max} characters",
+        "({ai}) richiede da 1 a {max} caratteri",
+    ),
+    (
+        "({ai}) accepts letters, digits, and symbols but no spaces or brackets",
+        "({ai}) accetta lettere, cifre e simboli, ma non spazi o parentesi",
+    ),
+    (
+        "Enter GS1 data such as (01)09506000134352(10)LOT7",
+        "Inserisci dati GS1 come (01)09506000134352(10)LOT7",
+    ),
+    (
+        "GS1 data must look like (01)09506000134352(10)LOT7",
+        "I dati GS1 devono avere la forma (01)09506000134352(10)LOT7",
+    ),
+    ("A bracket is not closed", "Una parentesi non è chiusa"),
+    ("({ai}) appears twice", "({ai}) compare due volte"),
+    (
+        "In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last",
+        "In un GS1 Data Matrix, metti per ultimo il campo a lunghezza variabile (come lotto o seriale)",
+    ),
+    (
+        "The extension digit is 0 to 9",
+        "La cifra di estensione va da 0 a 9",
+    ),
+    (
+        "The company prefix is 6 to 12 digits",
+        "Il prefisso aziendale ha da 6 a 12 cifre",
+    ),
+    (
+        "The serial reference is digits only",
+        "Il riferimento seriale contiene solo cifre",
+    ),
+    (
+        "The serial reference can have at most {room} digits with this prefix",
+        "Con questo prefisso il riferimento seriale può avere al massimo {room} cifre",
+    ),
+    ("About {term}", "Informazioni su {term}"),
+    (
+        "A little printing clarity",
+        "Un po’ di chiarezza sulla stampa",
+    ),
+    (
+        "Plain-language explanations, all in one place.",
+        "Spiegazioni in parole semplici, tutte in un unico posto.",
+    ),
+    (
+        "Search terms or explanations…",
+        "Cerca termini o spiegazioni…",
+    ),
+    (
+        "Show all printing terms",
+        "Mostra tutti i termini di stampa",
+    ),
+    ("No matching terms", "Nessun termine corrispondente"),
+    (
+        "Try a word such as printer, image, or barcode, or clear the search.",
+        "Prova una parola come stampante, immagine o codice a barre, oppure cancella la ricerca.",
+    ),
+    ("Open in your browser: {url}", "Apri nel browser: {url}"),
+    ("Imported label", "Etichetta importata"),
+    (
+        "History path has no folder",
+        "Il percorso della cronologia non ha una cartella",
+    ),
+    ("No history folder", "Nessuna cartella della cronologia"),
+    (
+        "Printer media dimensions are invalid",
+        "Le dimensioni del supporto della stampante non sono valide",
+    ),
+    (
+        "The output is too large at {dpi} DPI. Choose a lower resolution",
+        "L’uscita è troppo grande a {dpi} DPI. Scegli una risoluzione inferiore",
+    ),
+    (
+        "Invalid paper or scaling settings",
+        "Impostazioni di carta o scala non valide",
+    ),
+    (
+        "Margins leave no printable area",
+        "I margini non lasciano un’area stampabile",
+    ),
+    (
+        "{width_mm} mm too wide and {height_mm} mm too tall",
+        "{width_mm} mm troppo largo e {height_mm} mm troppo alto",
+    ),
+    ("{width_mm} mm too wide", "{width_mm} mm troppo largo"),
+    ("{height_mm} mm too tall", "{height_mm} mm troppo alto"),
+    (
+        "Content is reduced to {value}% of its source size. Small text and barcode modules may become unreadable.",
+        "Il contenuto è ridotto al {value}% della dimensione originale. Testi piccoli e barre potrebbero diventare illeggibili.",
+    ),
+    (
+        "Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.",
+        "I pixel di origine vengono ingranditi. Aumentare la risoluzione non recupera i dettagli mancanti dei codici.",
+    ),
+    (
+        "Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.",
+        "La dimensione fisica dell’immagine è stimata a 300 DPI. Verifica le misure quando usi Dimensioni reali.",
+    ),
+    (
+        "Black-and-white thresholding is enabled. Inspect fine bars before printing.",
+        "La soglia bianco e nero è attiva. Controlla le barre sottili prima di stampare.",
+    ),
+    (
+        "Open Windows printer",
+        "Apertura della stampante di Windows",
+    ),
+    (
+        "Query Windows printer",
+        "Interrogazione della stampante di Windows",
+    ),
+    (
+        "Read Windows printer information",
+        "Lettura delle informazioni sulla stampante di Windows",
+    ),
+    (
+        "Enumerate Windows printers",
+        "Elenco delle stampanti di Windows",
+    ),
+    (
+        "Printer driver did not return print settings",
+        "Il driver non ha restituito le impostazioni di stampa",
+    ),
+    (
+        "Could not load printer settings",
+        "Impossibile caricare le impostazioni della stampante",
+    ),
+    (
+        "Select a size advertised by the Windows printer",
+        "Seleziona un formato proposto dalla stampante di Windows",
+    ),
+    (
+        "Selected printer resolution is no longer supported",
+        "La risoluzione selezionata non è più supportata",
+    ),
+    (
+        "Invalid printer resolution",
+        "Risoluzione della stampante non valida",
+    ),
+    (
+        "Printer driver rejected the print settings",
+        "Il driver ha rifiutato le impostazioni di stampa",
+    ),
+    (
+        "Create Windows printer device context",
+        "Creazione del contesto di periferica della stampante di Windows",
+    ),
+    (
+        "Printer driver did not report a usable resolution",
+        "Il driver non ha indicato una risoluzione utilizzabile",
+    ),
+    (
+        "Selected media is {width_mm} × {height_mm} mm, but the Windows driver configured {actual_w} × {actual_h} mm. Check the selected label size and driver paper setting.",
+        "Il supporto scelto misura {width_mm} × {height_mm} mm, ma il driver di Windows ha impostato {actual_w} × {actual_h} mm. Controlla il formato etichetta e la carta nel driver.",
+    ),
+    (
+        "Windows printer driver returned invalid printable-area metrics",
+        "Il driver di Windows ha restituito misure non valide dell’area stampabile",
+    ),
+    (
+        "Printer driver changed the requested resolution",
+        "Il driver ha cambiato la risoluzione richiesta",
+    ),
+    (
+        "Printer selection has changed. Refresh printers and try again.",
+        "La stampante selezionata è cambiata. Aggiorna le stampanti e riprova.",
+    ),
+    (
+        "Copies must be between 1 and 999",
+        "Le copie devono essere comprese tra 1 e 999",
+    ),
+    (
+        "Printing blocked: content would be clipped",
+        "Stampa bloccata: il contenuto verrebbe tagliato",
+    ),
+    (
+        "Printing blocked: content extends {value} mm beyond printable width and {value2} mm beyond printable height (left {value3}, right {value4}, top {value5}, bottom {value6}). Reduce scale, move content inward, or choose media with a larger printable area.",
+        "Stampa bloccata: il contenuto supera di {value} mm la larghezza stampabile e di {value2} mm l’altezza stampabile (sinistra {value3}, destra {value4}, alto {value5}, basso {value6}). Riduci la scala, sposta il contenuto verso l’interno o scegli un supporto con area stampabile più ampia.",
+    ),
+    (
+        "Start Windows print job",
+        "Avvio del lavoro di stampa di Windows",
+    ),
+    ("Start label page", "Avvio della pagina etichetta"),
+    (
+        "Send label raster to printer driver",
+        "Invio dell’immagine dell’etichetta al driver",
+    ),
+    ("Finish label page", "Chiusura della pagina etichetta"),
+    (
+        "Submit Windows print job",
+        "Invio del lavoro di stampa di Windows",
+    ),
+    (
+        "Job {id} submitted to the Windows print queue",
+        "Lavoro {id} inviato alla coda di stampa di Windows",
+    ),
+    ("Offline", "Non in linea"),
+    ("Paused", "In pausa"),
+    ("Out of paper", "Carta esaurita"),
+    ("Paper jam", "Inceppamento carta"),
+    ("Printer error", "Errore della stampante"),
+    ("Available", "Disponibile"),
+    (
+        "{printer}: {state}\nPending jobs: {cJobs}",
+        "{printer}: {state}\nLavori in attesa: {cJobs}",
+    ),
+    ("Start raw {name} print job", "Avvio del lavoro {name} raw"),
+    ("Start raw {name} label", "Avvio dell’etichetta {name} raw"),
+    (
+        "Write raw {name} label",
+        "Scrittura dell’etichetta {name} raw",
+    ),
+    (
+        "Printer accepted only {written} of {len} {name} bytes",
+        "La stampante ha accettato solo {written} di {len} byte {name}",
+    ),
+    (
+        "Finish raw {name} label",
+        "Chiusura dell’etichetta {name} raw",
+    ),
+    ("Submit raw {name} job", "Invio del lavoro {name} raw"),
+    (
+        "{copies} {name} copies submitted in job {id}",
+        "{copies} copie {name} inviate nel lavoro {id}",
+    ),
+    (
+        "Output is {width} × {height} mm; printer media is {w} × {h} mm. Choose matching media or change the output dimensions.",
+        "L’uscita misura {width} × {height} mm; il supporto della stampante {w} × {h} mm. Scegli un supporto corrispondente o modifica le dimensioni di uscita.",
+    ),
+    ("Select media", "Seleziona supporto"),
+    (
+        "Custom — match output dimensions",
+        "Personalizzato — come le dimensioni di uscita",
+    ),
+    (
+        "{code} — driver-defined size",
+        "{code} — formato definito dal driver",
+    ),
+    (
+        "The selected printer does not support custom media",
+        "La stampante selezionata non supporta formati personalizzati",
+    ),
+    (
+        "Custom media dimensions are invalid",
+        "Le dimensioni del formato personalizzato non sono valide",
+    ),
+    (
+        "The printer did not report dimensions for the selected media",
+        "La stampante non ha indicato le dimensioni del supporto scelto",
+    ),
+    (
+        "{program} failed. Check that CUPS is running and its client utilities are installed.",
+        "{program} non è riuscito. Controlla che CUPS sia in esecuzione e che le utilità client siano installate.",
+    ),
+    (
+        "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)",
+        "La stampa non è collegata. In un terminale esegui: sudo snap connect thermalprint:cups cups:cups (installa prima lo Snap cups se necessario)",
+    ),
+    (
+        "This printer queue is paused or offline in CUPS",
+        "Questa coda di stampa è in pausa o non in linea in CUPS",
+    ),
+    (
+        "This printer did not answer. It may be off or disconnected",
+        "Questa stampante non ha risposto. Potrebbe essere spenta o scollegata",
+    ),
+    (
+        "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first.",
+        "Seleziona un formato proposto dalla stampante. Se il driver non ne propone, configura prima una coda etichette in CUPS.",
+    ),
+    (
+        "CUPS did not accept the job",
+        "CUPS non ha accettato il lavoro",
+    ),
+    (
+        "CUPS rejected the job: {value}",
+        "CUPS ha rifiutato il lavoro: {value}",
+    ),
+    ("Job submitted to CUPS", "Lavoro inviato a CUPS"),
+    (
+        "No pending jobs. This does not confirm physical delivery.",
+        "Nessun lavoro in attesa. Questo non conferma la stampa effettiva.",
+    ),
+    (
+        "Printer selection changed",
+        "La stampante selezionata è cambiata",
+    ),
+    (
+        "CUPS rejected raw {name}: {value}",
+        "CUPS ha rifiutato il {name} raw: {value}",
+    ),
+    (
+        "{copies} {name} copies submitted. Last job: {last}",
+        "{copies} copie {name} inviate. Ultimo lavoro: {last}",
+    ),
+    ("Could not start {program}", "Impossibile avviare {program}"),
+    (
+        "{program} did not answer within {value} seconds",
+        "{program} non ha risposto entro {value} secondi",
+    ),
+    (
+        "Enter a phone number with digits only, such as +1 555 0100",
+        "Inserisci un numero di telefono di sole cifre, ad esempio +1 555 0100",
+    ),
+    (
+        "Enter a web address without spaces",
+        "Inserisci un indirizzo web senza spazi",
+    ),
+    (
+        "Only http and https addresses are supported",
+        "Sono supportati solo indirizzi http e https",
+    ),
+    ("Enter the network name", "Inserisci il nome della rete"),
+    (
+        "Enter the password, or choose an open network",
+        "Inserisci la password o scegli una rete aperta",
+    ),
+    (
+        "Enter a name for the contact card",
+        "Inserisci un nome per la scheda contatto",
+    ),
+    (
+        "The email address does not look right",
+        "L’indirizzo email non sembra corretto",
+    ),
+    (
+        "Enter a valid email address",
+        "Inserisci un indirizzo email valido",
+    ),
+    (
+        "Could not create the recovery folder",
+        "Impossibile creare la cartella di recupero",
+    ),
+    (
+        "Could not store the recovery copy",
+        "Impossibile salvare la copia di recupero",
+    ),
+    (
+        "The sheet settings are not valid numbers",
+        "Le impostazioni del foglio non sono numeri validi",
+    ),
+    (
+        "The paper size is not valid",
+        "Il formato della carta non è valido",
+    ),
+    (
+        "Use 1 to 50 columns and rows",
+        "Usa da 1 a 50 colonne e righe",
+    ),
+    (
+        "{columns}×{rows} labels of {label_w} × {label_h} mm do not fit on a {pw} × {ph} mm page with these margins",
+        "{columns}×{rows} etichette da {label_w} × {label_h} mm non stanno in una pagina da {pw} × {ph} mm con questi margini",
+    ),
+    (
+        "There are no labels to place",
+        "Non ci sono etichette da disporre",
+    ),
+    (
+        "Every label on a sheet must have the same size",
+        "Tutte le etichette di un foglio devono avere lo stesso formato",
+    ),
+    (
+        "The sheet is too large at {dpi} DPI. Choose a lower resolution",
+        "Il foglio è troppo grande a {dpi} DPI. Scegli una risoluzione inferiore",
+    ),
+    (
+        "Could not create the logos folder",
+        "Impossibile creare la cartella dei loghi",
+    ),
+    (
+        "You already have {MAX_LOGOS} saved logos. Remove one first",
+        "Hai già {MAX_LOGOS} loghi salvati. Rimuovine uno prima",
+    ),
+    (
+        "That file is not one of your logos",
+        "Quel file non è uno dei tuoi loghi",
+    ),
+    ("Could not remove the logo", "Impossibile rimuovere il logo"),
+    (
+        "Resolve clipping before TSPL output",
+        "Risolvi il contenuto tagliato prima dell’uscita TSPL",
+    ),
+    (
+        "Design and prepare thermal labels for Windows 11.",
+        "Crea e prepara etichette termiche per Windows 11.",
+    ),
+    (
+        "Copy ThermalPrint version information",
+        "Copia le informazioni sulla versione di ThermalPrint",
+    ),
+    (
+        "{title}. {subtitle}. Opens in your browser",
+        "{title}. {subtitle}. Si apre nel browser",
+    ),
+    (
+        "Label with an object near the edge",
+        "Etichetta con un oggetto vicino al bordo",
+    ),
+    ("TOO CLOSE TO THE EDGE", "TROPPO VICINO AL BORDO"),
+    (
+        "Label with a safe margin",
+        "Etichetta con margine di sicurezza",
+    ),
+    ("NEAR THE EDGE", "VICINO AL BORDO"),
+    ("Photo label", "Etichetta con foto"),
+    ("Scan to track", "Scansiona per tracciare"),
+    ("Demo thermal printer", "Stampante termica dimostrativa"),
+    ("Office inkjet", "Stampante da ufficio"),
+    ("Square 4 × 4", "Quadrata 4 × 4"),
+    ("Legal paper", "Carta Legal"),
+    (
+        "Demo thermal printer · example queue",
+        "Stampante termica dimostrativa · coda di esempio",
+    ),
+    (
+        "Northline · shipping label",
+        "Northline · etichetta di spedizione",
+    ),
+    (
+        "SMALL BATCH GOODS / ORDER TP-1048",
+        "PICCOLE SERIE / ORDINE TP-1048",
+    ),
+    (
+        "FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000",
+        "MITTENTE\nNorthline Studio\nVia Dimostrativa 42\n00000 Città Esempio",
+    ),
+    ("SHIP TO", "DESTINATARIO"),
+    (
+        "Alex Morgan\n123 Example Street\nSample City, CA 00000",
+        "Alex Rossi\nVia Esempio 123\n00000 Borgo Esempio",
+    ),
+    (
+        "DEMO LABEL / NOT POSTAGE",
+        "ETICHETTA DEMO / NON AFFRANCATA",
+    ),
+    ("Fragile carton", "Scatola fragile"),
+    (
+        "Handle with care · this side up · order TP-1048",
+        "Maneggiare con cura · questo lato in alto · ordine TP-1048",
+    ),
+    ("Customer label", "Etichetta cliente"),
+    ("Ship to: ${Name}", "Per: ${Name}"),
+    ("Shelf tag", "Etichetta da scaffale"),
+    ("Close window", "Chiudi finestra"),
+    ("Restore window", "Ripristina finestra"),
+    ("Maximize window", "Ingrandisci finestra"),
+    ("Minimize window", "Riduci a icona la finestra"),
+    (
+        "Background printing needs a tray icon: {error}",
+        "La stampa in background richiede un’icona nell’area di notifica: {error}",
+    ),
+    (
+        "The desktop status tray is not ready.",
+        "L’area di notifica del desktop non è pronta.",
+    ),
+    (
+        "Cannot create a tray icon. Enable your desktop's tray support and try again: {error}",
+        "Impossibile creare l’icona di notifica. Attiva il supporto del desktop e riprova: {error}",
+    ),
+    (
+        "Cannot disable startup: {error}",
+        "Impossibile disattivare l’avvio automatico: {error}",
+    ),
+    (
+        "Cannot update startup: {error}",
+        "Impossibile aggiornare l’avvio automatico: {error}",
+    ),
+    (
+        "Duplicate protection cleared",
+        "Protezione dai duplicati cancellata",
+    ),
+    ("Driver code: {m}", "Codice del driver: {m}"),
+    (
+        "{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+        "{printer} · {copies} copie · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+    ),
+    (
+        "The recorded printer is unavailable. Open the label and choose a printer.",
+        "La stampante registrata non è disponibile. Apri l’etichetta e scegli una stampante.",
+    ),
+    ("Reprinting label…", "Ristampa dell’etichetta…"),
+    (
+        "Open this saved design for review before sending raw {value} again.",
+        "Apri e controlla questo disegno salvato prima di inviare di nuovo {value} raw.",
+    ),
+    (
+        "Saved design is unavailable",
+        "Il disegno salvato non è disponibile",
+    ),
+    (
+        "The saved design changed. Open it for review before printing.",
+        "Il disegno salvato è cambiato. Aprilo e controllalo prima di stampare.",
+    ),
+    (
+        "Source label is unavailable",
+        "L’etichetta di origine non è disponibile",
+    ),
+    (
+        "The source label changed. Open it for review before printing.",
+        "L’etichetta di origine è cambiata. Aprila e controllala prima di stampare.",
+    ),
+    (
+        "Ready · Your documents stay on this computer",
+        "Pronto · I tuoi documenti restano su questo computer",
+    ),
+    (
+        "Processing failed unexpectedly. Try another document.",
+        "Elaborazione fallita in modo imprevisto. Prova un altro documento.",
+    ),
+    (
+        "Could not read the printer list",
+        "Impossibile leggere l’elenco delle stampanti",
+    ),
+    (
+        "Rendering document at 300 DPI…",
+        "Rendering del documento a 300 DPI…",
+    ),
+    (
+        "Choose shipping labels…",
+        "Scegli le etichette di spedizione…",
+    ),
+    ("Labels", "Etichette"),
+    (
+        "Watch folder is off · {error}",
+        "Cartella monitorata disattivata · {error}",
+    ),
+    (
+        "The watch folder is readable again",
+        "La cartella monitorata è di nuovo leggibile",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them.",
+        "{while_closed} etichetta/e salvata/e mentre ThermalPrint era chiuso sono state aggiunte dalla cartella monitorata e verranno stampate automaticamente. Premi Annulla o Sospendi stampa automatica per fermarle.",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder.",
+        "{while_closed} etichetta/e salvata/e mentre ThermalPrint era chiuso sono state aggiunte dalla cartella monitorata.",
+    ),
+    (
+        "{count} new label(s) from the watch folder are waiting in Import & Convert",
+        "{count} nuova/e etichetta/e dalla cartella monitorata in attesa in Importa e converti",
+    ),
+    (
+        "Cannot read the watch folder, still trying · {error}",
+        "Impossibile leggere la cartella monitorata, nuovo tentativo in corso · {error}",
+    ),
+    (
+        "Select printer media",
+        "Seleziona il supporto della stampante",
+    ),
+    (
+        "Review every queued label before printing all",
+        "Controlla tutte le etichette in coda prima di stamparle tutte",
+    ),
+    (
+        "Submitting labels to CUPS in order…",
+        "Invio delle etichette a CUPS in ordine…",
+    ),
+    (
+        "Submitting labels to Windows in order…",
+        "Invio delle etichette a Windows in ordine…",
+    ),
+    (
+        "All labels submitted to CUPS in order",
+        "Tutte le etichette sono state inviate a CUPS in ordine",
+    ),
+    (
+        "All labels submitted to Windows in order",
+        "Tutte le etichette sono state inviate a Windows in ordine",
+    ),
+    (
+        "{count} label(s) failed and stayed in the queue · first, label {value}: {e}",
+        "{count} etichetta/e non riuscite e rimaste in coda · la prima, etichetta {value}: {e}",
+    ),
+    (
+        "Stopped at label {value}: {e}",
+        "Interrotto all’etichetta {value}: {e}",
+    ),
+    ("Preparing label…", "Preparazione dell’etichetta…"),
+    (
+        "Printer switched to {name} for labels from the watch folder",
+        "Stampante cambiata in {name} per le etichette della cartella monitorata",
+    ),
+    (
+        "Label {value} of {count} ready for review",
+        "Etichetta {value} di {count} pronta per il controllo",
+    ),
+    (
+        "Printed automatically · {name} · {detail}",
+        "Stampata automaticamente · {name} · {detail}",
+    ),
+    (
+        "Printed automatically: {name}",
+        "Stampata automaticamente: {name}",
+    ),
+    (
+        "Adjust layout to resolve clipping",
+        "Modifica il layout per evitare tagli",
+    ),
+    (
+        "Label ready · Inspect barcode detail before printing",
+        "Etichetta pronta · Controlla i codici a barre prima di stampare",
+    ),
+    (
+        "Could not list printers: {e}",
+        "Impossibile elencare le stampanti: {e}",
+    ),
+    (
+        "No printers found. Add a label printer in your system settings; export is available.",
+        "Nessuna stampante trovata. Aggiungi una stampante per etichette nelle impostazioni di sistema; l’esportazione è disponibile.",
+    ),
+    ("CUPS printers refreshed", "Stampanti CUPS aggiornate"),
+    (
+        "Windows printers refreshed",
+        "Stampanti di Windows aggiornate",
+    ),
+    (
+        "{detail} · {submitted}/{total} submitted",
+        "{detail} · {submitted}/{total} inviate",
+    ),
+    ("Ready", "Pronto"),
+    (
+        "Could not save preferences: {e}",
+        "Impossibile salvare le preferenze: {e}",
+    ),
+    ("Select a CUPS printer", "Seleziona una stampante CUPS"),
+    (
+        "Select a Windows printer",
+        "Seleziona una stampante di Windows",
+    ),
+    ("Submitting to CUPS…", "Invio a CUPS…"),
+    ("Submitting to Windows…", "Invio a Windows…"),
+    (
+        "Submitted · {submitted}. Use Job status to check the queue.",
+        "Inviato · {submitted}. Usa Stato del lavoro per controllare la coda.",
+    ),
+    (
+        "Cannot update print history: {error}",
+        "Impossibile aggiornare la cronologia di stampa: {error}",
+    ),
+    (
+        "Printed, but could not move a label to Processed · {e}",
+        "Stampata, ma impossibile spostare un’etichetta in Processed · {e}",
+    ),
+    (
+        "{count} label(s) moved to {value}",
+        "{count} etichetta/e spostata/e in {value}",
+    ),
+    ("no printer is selected", "nessuna stampante selezionata"),
+    (
+        "the selected printer is not available",
+        "la stampante selezionata non è disponibile",
+    ),
+    (
+        "no printer media is selected",
+        "nessun supporto selezionato",
+    ),
+    (
+        "Automatic printing is paused, so {name} was not printed.",
+        "La stampa automatica è in pausa, quindi {name} non è stato stampato.",
+    ),
+    (
+        "{name} was not printed automatically · {reason}",
+        "{name} non è stato stampato automaticamente · {reason}",
+    ),
+    (
+        "Cannot check duplicate labels: {e}",
+        "Impossibile controllare le etichette duplicate: {e}",
+    ),
+    (
+        "{name} matches a label already submitted or awaiting review. Use Print manually for another copy.",
+        "{name} corrisponde a un’etichetta già inviata o in attesa di controllo. Stampa manualmente per un’altra copia.",
+    ),
+    (
+        "Automatic printing is limited to {per_minute} labels per minute; the rest are waiting.",
+        "La stampa automatica è limitata a {per_minute} etichette al minuto; le altre attendono.",
+    ),
+    (
+        "Printing {name} automatically…",
+        "Stampa automatica di {name}…",
+    ),
+    (
+        "The label changed during its countdown. Review it before printing.",
+        "L’etichetta è cambiata durante il conto alla rovescia. Controllala prima di stampare.",
+    ),
+    (
+        "Automatic printing paused · {reason}",
+        "Stampa automatica sospesa · {reason}",
+    ),
+    (
+        "Automatic printing is paused · {reason}",
+        "La stampa automatica è in pausa · {reason}",
+    ),
+    (
+        "Automatic printing is paused. {waiting} waiting label(s) stay in the queue.",
+        "La stampa automatica è in pausa. {waiting} etichetta/e in attesa restano in coda.",
+    ),
+    (
+        "Automatic printing is paused.",
+        "La stampa automatica è in pausa.",
+    ),
+    ("Automatic printing resumed.", "Stampa automatica ripresa."),
+    (
+        "Nothing to undo: the files were already moved or replaced",
+        "Niente da annullare: i file sono già stati spostati o sostituiti",
+    ),
+    (
+        "{count} label(s) moved back to the watch folder and added to the queue",
+        "{count} etichetta/e riportata/e nella cartella monitorata e aggiunta/e alla coda",
+    ),
+    (
+        "Submitting alignment test…",
+        "Invio della prova di allineamento…",
+    ),
+    (
+        "Alignment test submitted · {value}",
+        "Prova di allineamento inviata · {value}",
+    ),
+    ("Exporting label…", "Esportazione dell’etichetta…"),
+    (
+        "{count} label(s) were still in the queue when you last closed the app.",
+        "{count} etichetta/e erano ancora in coda all’ultima chiusura dell’app.",
+    ),
+    (
+        "That label is no longer available. Add the file again with Add labels…",
+        "Quell’etichetta non è più disponibile. Aggiungi di nuovo il file con Aggiungi etichette…",
+    ),
+    (
+        "Open a past label to review it. Nothing prints until you press Print.",
+        "Apri un’etichetta precedente per controllarla. Non si stampa nulla finché non premi Stampa.",
+    ),
+    ("Driver default", "Predefinita del driver"),
+    (
+        "Check Windows print queue status",
+        "Controlla lo stato della coda di Windows",
+    ),
+    ("Checking CUPS queue…", "Controllo della coda CUPS…"),
+    (
+        "Checking Windows print queue…",
+        "Controllo della coda di Windows…",
+    ),
+    (
+        "Windows accepted the job. Check the printed label and scan its barcode.",
+        "Windows ha accettato il lavoro. Controlla l’etichetta stampata e scansiona il codice a barre.",
+    ),
+    (
+        "Label {value} of {count}: {name}",
+        "Etichetta {value} di {count}: {name}",
+    ),
+    ("Review", "Da controllare"),
+    ("Region {value}", "Area {value}"),
+    (
+        "Queue all {count} detected regions",
+        "Metti in coda tutte le {count} aree rilevate",
+    ),
+    (
+        "Review each detected region before printing all",
+        "Controlla ogni area rilevata prima di stamparle tutte",
+    ),
+    (
+        "Refresh available Windows printers",
+        "Aggiorna le stampanti di Windows disponibili",
+    ),
+    (
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+    ),
+    (
+        "Check jobs submitted to the selected Windows printer",
+        "Controlla i lavori inviati alla stampante di Windows selezionata",
+    ),
+    (
+        "Automatic print cancelled. The label stays in the queue.",
+        "Stampa automatica annullata. L’etichetta resta in coda.",
+    ),
+    (
+        "Could not create the templates folder",
+        "Impossibile creare la cartella dei modelli",
+    ),
+    (
+        "You already have {MAX_TEMPLATES} templates. Remove one first",
+        "Hai già {MAX_TEMPLATES} modelli. Rimuovine uno prima",
+    ),
+    (
+        "That file is not one of your templates",
+        "Quel file non è uno dei tuoi modelli",
+    ),
+    (
+        "Could not remove the template",
+        "Impossibile rimuovere il modello",
+    ),
+    ("Cannot read {value}", "Impossibile leggere {value}"),
+    ("Cannot create {value}", "Impossibile creare {value}"),
+    (
+        "Cannot move {value} to {value2}",
+        "Impossibile spostare {value} in {value2}",
+    ),
+    (
+        "Cannot move {value} back to {value2}",
+        "Impossibile riportare {value} in {value2}",
+    ),
+    (
+        "The Snap can read your home folder only. For folders on other drives, run: sudo snap connect thermalprint:removable-media",
+        "Lo Snap può leggere solo la cartella home. Per cartelle su altre unità esegui: sudo snap connect thermalprint:removable-media",
+    ),
+    (
+        "The Snap cannot read hidden folders. Choose a folder such as Downloads.",
+        "Lo Snap non può leggere cartelle nascoste. Scegli una cartella come Download.",
+    ),
+    ("{value} is not a folder", "{value} non è una cartella"),
+    (
+        "Resolve clipping before ZPL output",
+        "Risolvi il contenuto tagliato prima dell’uscita ZPL",
+    ),
+    ("Start with an empty canvas", "Parti da un’area vuota"),
+    (
+        "Custom shipment address layout",
+        "Layout personalizzato per indirizzo di spedizione",
+    ),
+    ("Compact sender details", "Dati compatti del mittente"),
+    ("Product name and Code 128", "Nome del prodotto e Code 128"),
+    ("Item and stock code", "Articolo e codice di magazzino"),
+    ("Scannable URL or text", "URL o testo scansionabile"),
+    ("Asset name and code", "Nome e codice del bene"),
+    ("Large location text", "Testo grande per la posizione"),
+    ("Product and price", "Prodotto e prezzo"),
+    ("Large centered name", "Nome grande centrato"),
+    ("Handling warning", "Avviso di manipolazione"),
+    (
+        "Windows manages printers, drivers, and queued jobs. After submitting a job, check the physical output.",
+        "Windows gestisce stampanti, driver e lavori in coda. Dopo l’invio, controlla la stampa effettiva.",
+    ),
+    (
+        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: il servizio di stampa di Linux. Gestisce stampanti, driver e lavori in coda. Accettato da CUPS significa che il lavoro è stato inviato, non che la carta è stata stampata.",
+    ),
+    (
+        "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
+        "Punti per pollice: la risoluzione usata per generare o stampare un’etichetta. Usa quella supportata dalla stampante per testi e codici nitidi.",
+    ),
+    (
+        "Portable Document Format: a document format that preserves page size and layout, useful for sharing and printing labels.",
+        "Portable Document Format: un formato che conserva dimensioni e impaginazione, utile per condividere e stampare etichette.",
+    ),
+    (
+        "Portable Network Graphics: a lossless image format that preserves sharp text and barcode edges.",
+        "Portable Network Graphics: un formato immagine senza perdita che mantiene nitidi testi e bordi dei codici a barre.",
+    ),
+    (
+        "Scalable Vector Graphics: an image format that keeps shapes and text sharp when resized.",
+        "Scalable Vector Graphics: un formato immagine che mantiene nitide forme e testo quando si ridimensiona.",
+    ),
+    (
+        "Zebra Programming Language: printer commands for compatible label printers. Raw ZPL bypasses normal driver processing and requires a compatible printer and queue.",
+        "Zebra Programming Language: comandi per stampanti di etichette compatibili. Lo ZPL raw salta la normale elaborazione del driver e richiede stampante e coda compatibili.",
+    ),
+    (
+        "Quick Response code: a square barcode that can store a web address or text and be scanned with a phone or compatible scanner.",
+        "Codice Quick Response: un codice quadrato che può contenere un indirizzo web o del testo, leggibile con un telefono o un lettore compatibile.",
+    ),
+    (
+        "European Article Number: a retail product barcode standard. EAN-13 uses 13 digits, including a check digit.",
+        "European Article Number: uno standard di codici a barre per il commercio. EAN-13 usa 13 cifre, compresa quella di controllo.",
+    ),
+    (
+        "Universal Product Code: a retail product barcode standard. UPC-A uses 12 digits, including a check digit.",
+        "Universal Product Code: uno standard di codici a barre per il commercio. UPC-A usa 12 cifre, compresa quella di controllo.",
+    ),
+    (
+        "Stock keeping unit: your own identifier for a product or inventory item.",
+        "Stock keeping unit: il tuo identificativo per un prodotto o un articolo di magazzino.",
+    ),
+    (
+        "A compressed photo format. Compression can blur barcode edges; prefer PDF or PNG when available.",
+        "Un formato fotografico compresso. La compressione può sfocare i bordi dei codici; quando possibile usa PDF o PNG.",
+    ),
+    (
+        "Tagged Image File Format: an image format often used for scanned documents.",
+        "Tagged Image File Format: un formato immagine spesso usato per documenti scansionati.",
+    ),
+    (
+        "Bitmap: a raster image format that stores an image as pixels.",
+        "Bitmap: un formato raster che memorizza l’immagine come pixel.",
+    ),
+    (
+        "An image format that supports compressed pictures. Lossy compression can soften fine barcode detail.",
+        "Un formato per immagini compresse. La compressione con perdita può ammorbidire i dettagli fini dei codici a barre.",
+    ),
+    ("Windows print queue", "Coda di stampa di Windows"),
+    ("Printers & quality", "Stampanti e qualità"),
+    ("Documents & images", "Documenti e immagini"),
+    ("Barcodes & inventory", "Codici a barre e magazzino"),
+    ("Add Rectangle", "Aggiungi rettangolo"),
+    ("Add Ellipse", "Aggiungi ellisse"),
+    ("Add Line", "Aggiungi linea"),
+    ("Add Horizontal divider", "Aggiungi divisore orizzontale"),
+    ("Add Vertical divider", "Aggiungi divisore verticale"),
+    ("Add text", "Aggiungi testo"),
+    ("Add address", "Aggiungi indirizzo"),
+    ("Add Code 128", "Aggiungi Code 128"),
+    ("Add QR code", "Aggiungi codice QR"),
+    ("Add image / logo...", "Aggiungi immagine o logo..."),
+    ("Choose a label template", "Scegli un modello di etichetta"),
+    ("numbers", "numeri"),
+    ("row", "riga"),
+    ("label", "etichetta"),
+    (
+        "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper.",
+        "Il contenuto supera l’area stampabile: {exceeds}. La stampa è bloccata. Usa Adatta, ruota, riduci la scala o scegli una carta più grande.",
+    ),
+    ("Printed with ThermalPrint", "Stampato con ThermalPrint"),
 ];
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    const TABLES: [(&str, &[(&str, &str)]); 3] = [("Spanish", ES), ("German", DE), ("French", FR)];
+    const TABLES: [(&str, &[(&str, &str)]); 5] = [
+        ("Spanish", ES),
+        ("German", DE),
+        ("French", FR),
+        ("Portuguese", PT),
+        ("Italian", IT),
+    ];
 
     fn tokens(text: &str) -> Vec<&str> {
         let mut found = Vec::new();
@@ -4769,13 +15886,32 @@ mod tests {
         found
     }
 
+    /// The `{name}` placeholders of a message, in any order.
+    fn holes(text: &str) -> Vec<&str> {
+        let mut found: Vec<&str> = text
+            .match_indices('{')
+            .filter_map(|(start, _)| {
+                let end = start + text[start..].find('}')?;
+                let name = &text[start + 1..end];
+                let word = |c: char| c.is_ascii_alphanumeric() || c == '_';
+                (!name.is_empty() && name.chars().all(word)).then_some(name)
+            })
+            .collect();
+        found.sort_unstable();
+        found
+    }
+
     #[test]
     fn system_locales_pick_the_matching_language() {
         assert_eq!(detect("es_MX.UTF-8"), Resolved::Spanish);
         assert_eq!(detect("de_DE"), Resolved::German);
         assert_eq!(detect("FR_ca"), Resolved::French);
         assert_eq!(detect("fr:en"), Resolved::French);
-        for other in ["en_US.UTF-8", "pt_BR", "zh_CN", "C", ""] {
+        assert_eq!(detect("pt_BR.UTF-8"), Resolved::Portuguese);
+        assert_eq!(detect("pt_PT"), Resolved::Portuguese);
+        assert_eq!(detect("it_IT.UTF-8"), Resolved::Italian);
+        assert_eq!(detect("it:en"), Resolved::Italian);
+        for other in ["en_US.UTF-8", "nl_NL", "zh_CN", "C", ""] {
             assert_eq!(detect(other), Resolved::English, "{other}");
         }
     }
@@ -4788,6 +15924,8 @@ mod tests {
         );
         assert_eq!(translate(Resolved::German, "Quit"), "Beenden");
         assert_eq!(translate(Resolved::French, "Close"), "Fermer");
+        assert_eq!(translate(Resolved::Portuguese, "Close"), "Fechar");
+        assert_eq!(translate(Resolved::Italian, "Close"), "Chiudi");
         assert_eq!(translate(Resolved::English, "Quit"), "Quit");
         assert_eq!(
             translate(Resolved::French, "No such label"),
@@ -4818,6 +15956,11 @@ mod tests {
                     "{name}: placeholders in {english}"
                 );
                 assert_eq!(
+                    holes(english),
+                    holes(translated),
+                    "{name}: {{values}} in {english}"
+                );
+                assert_eq!(
                     english.ends_with('…'),
                     translated.ends_with('…'),
                     "{name}: ellipsis in {english}"
@@ -4832,30 +15975,66 @@ mod tests {
         }
     }
 
+    /// Every source file except this one, which holds the tables themselves.
+    fn sources() -> Vec<(std::path::PathBuf, String)> {
+        fn walk(dir: &std::path::Path, out: &mut Vec<(std::path::PathBuf, String)>) {
+            for entry in std::fs::read_dir(dir).unwrap().flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    walk(&path, out);
+                } else if path.extension().is_some_and(|e| e == "rs")
+                    && path.file_name().is_some_and(|n| n != "i18n.rs")
+                {
+                    let code = std::fs::read_to_string(&path).unwrap();
+                    out.push((path, code));
+                }
+            }
+        }
+        let mut out = Vec::new();
+        walk(
+            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"),
+            &mut out,
+        );
+        out
+    }
+
+    /// The text of a string literal as the compiler reads it, from just after its quote.
+    fn unescape(literal: &str) -> String {
+        let mut text = String::new();
+        let mut chars = literal.chars();
+        while let Some(c) = chars.next() {
+            match c {
+                '"' => break,
+                '\\' => match chars.next() {
+                    Some('n') => text.push('\n'),
+                    Some('"') => text.push('"'),
+                    Some('\\') => text.push('\\'),
+                    Some('\n') => {
+                        // A line continuation skips the next line's indentation.
+                        let rest = chars.as_str();
+                        chars = rest.trim_start().chars();
+                    }
+                    _ => {}
+                },
+                c => text.push(c),
+            }
+        }
+        text
+    }
+
     #[test]
     fn every_translated_string_exists_in_the_interface_code() {
-        let sources = [
-            include_str!("ui.rs"),
-            include_str!("ui/workflows.rs"),
-            include_str!("background.rs"),
-            include_str!("ui/about.rs"),
-            include_str!("ui/notices.rs"),
-            include_str!("ui/window_chrome.rs"),
-            include_str!("designer_ui.rs"),
-            include_str!("design.rs"),
-            include_str!("fonts.rs"),
-            include_str!("help.rs"),
-            include_str!("footer.rs"),
-            include_str!("design_render.rs"),
-            include_str!("symbols.rs"),
-            include_str!("printing.rs"),
-            include_str!("ui/screenshots.rs"),
-        ]
-        .concat();
+        let literals: std::collections::HashSet<String> = sources()
+            .iter()
+            .flat_map(|(_, code)| {
+                code.match_indices('"')
+                    .map(|(i, _)| unescape(&code[i + 1..]))
+            })
+            .collect();
         let missing: Vec<_> = ES
             .iter()
             .map(|(english, _)| *english)
-            .filter(|english| !sources.contains(&format!("\"{english}\"")))
+            .filter(|english| !literals.contains(*english))
             .collect();
         assert!(
             missing.is_empty(),
@@ -4863,35 +16042,51 @@ mod tests {
         );
     }
 
+    /// Text that reaches `tr` through a variable, so the scan above cannot demand it.
+    #[test]
+    fn printing_terms_and_templates_are_translated_in_every_language() {
+        let mut wanted: Vec<&str> = crate::help::TERMS.iter().map(|(_, text)| *text).collect();
+        for template in crate::design::TEMPLATES {
+            wanted.extend([template.name, template.description]);
+        }
+        for (language, table) in TABLES {
+            for english in &wanted {
+                assert!(
+                    table.iter().any(|(key, _)| key == english),
+                    "{language}: {english:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn filled_messages_keep_values_exactly_as_given() {
+        let name = "{count}.pdf";
+        assert_eq!(
+            insert(
+                "{name}: {count} ${serial}",
+                &[("name", &name), ("count", &2)]
+            ),
+            "{count}.pdf: 2 ${serial}"
+        );
+        assert_eq!(insert("${{name}}", &[("name", &"SKU")]), "${SKU}");
+    }
+
     /// Every string the interface passes straight to `tr("…")` must be translated, so a new
     /// feature cannot ship with English-only labels in the other languages.
     #[test]
     fn every_interface_string_has_a_translation_in_every_language() {
-        fn sources(dir: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
-            for entry in std::fs::read_dir(dir).unwrap().flatten() {
-                let path = entry.path();
-                if path.is_dir() {
-                    sources(&path, out);
-                } else if path.extension().is_some_and(|e| e == "rs")
-                    && path.file_name().is_some_and(|n| n != "i18n.rs")
-                {
-                    out.push(path);
-                }
-            }
-        }
-        let mut files = Vec::new();
-        sources(
-            &std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src"),
-            &mut files,
-        );
         let mut missing = Vec::new();
-        for file in files {
-            let code = std::fs::read_to_string(&file).unwrap();
+        let files = sources();
+        let calls = files
+            .iter()
+            .flat_map(|(path, code)| [(path, code, "tr("), (path, code, "trf!(")]);
+        for (file, code, call) in calls {
             let bytes = code.as_bytes();
             let mut at = 0;
-            while let Some(found) = code[at..].find("tr(") {
+            while let Some(found) = code[at..].find(call) {
                 let start = at + found;
-                at = start + 3;
+                at = start + call.len();
                 let before = code[..start].chars().next_back();
                 if before.is_some_and(|c| c.is_alphanumeric() || c == '_') {
                     continue;
@@ -4903,26 +16098,7 @@ mod tests {
                 if bytes.get(i) != Some(&b'"') {
                     continue;
                 }
-                let mut text = String::new();
-                let mut chars = code[i + 1..].chars();
-                while let Some(c) = chars.next() {
-                    match c {
-                        '"' => break,
-                        '\\' => match chars.next() {
-                            Some('n') => text.push('\n'),
-                            Some('"') => text.push('"'),
-                            Some('\\') => text.push('\\'),
-                            Some('\n') => {
-                                // A line continuation skips the next line's indentation.
-                                let rest = chars.as_str();
-                                let trimmed = rest.trim_start();
-                                chars = trimmed.chars();
-                            }
-                            _ => {}
-                        },
-                        c => text.push(c),
-                    }
-                }
+                let text = unescape(&code[i + 1..]);
                 for (name, table) in TABLES {
                     if !table.iter().any(|(k, _)| *k == text) {
                         missing.push(format!("{name}: {text:?} ({})", file.display()));
@@ -4932,7 +16108,7 @@ mod tests {
         }
         assert!(
             missing.is_empty(),
-            "add these strings to the ES, DE and FR tables in src/i18n.rs:\n{}",
+            "add these strings to the ES, DE, FR, PT and IT tables in src/i18n.rs:\n{}",
             missing.join("\n")
         );
     }

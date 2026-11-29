@@ -29,11 +29,13 @@ def prepare(project: Path, output: Path, offline: bool = False) -> Path:
             else:
                 shutil.copy2(source, stage / name)
         # Tests read the Microsoft Store listing, so the source package needs it too.
-        for name in ("packaging/windows/store-listing.json",):
+        for name in ("packaging/windows/store-listing.json", "packaging/windows/AppxManifest.xml"):
             source = project / name
             if source.exists():
                 (stage / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, stage / name)
+        if (project / "docs/store/screenshots").is_dir():
+            shutil.copytree(project / "docs/store/screenshots", stage / "docs/store/screenshots")
         command = ["cargo", "vendor", "--locked", "--versioned-dirs"]
         if offline:
             command.append("--offline")

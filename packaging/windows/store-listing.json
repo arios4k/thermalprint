@@ -1,6 +1,6 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "0.19.1",
+  "version": "0.20.0",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
@@ -17,7 +17,7 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 0.19.1\n• ThermalPrint is now free, with no trial.\n• Prints directly to TSPL label printers, used by many low-cost 4 × 6 shipping printers. In the Label Designer, Export now chooses: through the printer driver, raw ZPL, or raw TSPL. TSPL label files can also be saved.\n• Spanish, German and French now cover the whole app, including the Import & Convert queue, the Print Center summary and the Label Designer status bar."
+      "releaseNotes": "Version 0.20.0\n• New languages: Portuguese (Brazil) and Italian.\n• Status messages, error messages and the printing terms guide are now translated in Spanish, German, French, Portuguese and Italian.\n• Templates and sample label text are written in your language, and shrink to stay inside their boxes.\n• Fixes the Spanish printer setup assistant and several cut-off labels."
     },
     "es": {
       "shortDescription": "Diseña e imprime etiquetas de envío, códigos de barras y QR en impresoras térmicas y convencionales.",
@@ -30,7 +30,7 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 0.19.1\n• ThermalPrint ahora es gratis, sin período de prueba.\n• Imprime directamente en impresoras de etiquetas TSPL, usadas por muchas impresoras de envío económicas de 4 × 6. En el Diseñador de etiquetas, Exportar ahora permite elegir: a través del controlador de la impresora, ZPL sin procesar o TSPL sin procesar. También se pueden guardar archivos de etiqueta TSPL.\n• El español, el alemán y el francés cubren ahora toda la aplicación, incluida la cola de Importar y convertir, el resumen del Centro de impresión y la barra de estado del Diseñador de etiquetas."
+      "releaseNotes": "Versión 0.20.0\n• Nuevos idiomas: portugués (Brasil) e italiano.\n• Los mensajes de estado y de error y la guía de términos de impresión ya están traducidos al español, alemán, francés, portugués e italiano.\n• Las plantillas y el texto de ejemplo de las etiquetas aparecen en tu idioma y se reducen para caber en su caja.\n• Corrige el asistente de configuración en español y varios textos cortados."
     },
     "de": {
       "shortDescription": "Versandetiketten, Barcodes und QR-Codes gestalten und auf Thermo- und normalen Druckern drucken.",
@@ -43,7 +43,7 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 0.19.1\n• ThermalPrint ist jetzt kostenlos, ohne Testzeitraum.\n• Druckt direkt auf TSPL-Etikettendrucker, die viele günstige 4 × 6-Versanddrucker verwenden. Im Etikettendesigner bietet Exportieren jetzt die Wahl: über den Druckertreiber, Roh-ZPL oder Roh-TSPL. TSPL-Etikettendateien lassen sich ebenfalls speichern.\n• Spanisch, Deutsch und Französisch decken jetzt die ganze App ab, einschließlich der Importwarteschlange, der Übersicht im Druckcenter und der Statusleiste des Etikettendesigners."
+      "releaseNotes": "Version 0.20.0\n• Neue Sprachen: Portugiesisch (Brasilien) und Italienisch.\n• Statusmeldungen, Fehlermeldungen und die Erklärungen der Druckbegriffe sind jetzt auf Spanisch, Deutsch, Französisch, Portugiesisch und Italienisch übersetzt.\n• Vorlagen und Beispieltexte erscheinen in Ihrer Sprache und werden passend verkleinert.\n• Behebt mehrere abgeschnittene Beschriftungen."
     },
     "fr": {
       "shortDescription": "Créez et imprimez des étiquettes d’expédition, codes-barres et QR sur imprimantes thermiques ou classiques.",
@@ -56,7 +56,51 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 0.19.1\n• ThermalPrint est désormais gratuit, sans période d'essai.\n• Imprime directement sur les imprimantes d'étiquettes TSPL, utilisées par de nombreuses imprimantes d'expédition 4 × 6 économiques. Dans le Concepteur d'étiquettes, Exporter permet désormais de choisir : via le pilote de l'imprimante, en ZPL brut ou en TSPL brut. Les fichiers d'étiquette TSPL peuvent aussi être enregistrés.\n• L'espagnol, l'allemand et le français couvrent désormais toute l'application, y compris la file Importer et convertir, le résumé du Centre d'impression et la barre d'état du Concepteur d'étiquettes."
+      "releaseNotes": "Version 0.20.0\n• Nouvelles langues : portugais (Brésil) et italien.\n• Les messages d’état et d’erreur et le guide des termes d’impression sont traduits en espagnol, allemand, français, portugais et italien.\n• Les modèles et les textes d’exemple sont rédigés dans votre langue et rétrécissent pour tenir dans leur cadre.\n• Corrige plusieurs libellés tronqués."
+    },
+    "pt-br": {
+      "shortDescription": "Crie e imprima etiquetas de envio, códigos de barras e QR em impressoras térmicas e comuns.",
+      "searchTerms": [
+        "impressora térmica",
+        "etiquetas envio 4x6",
+        "gerador código barras QR",
+        "adesivo endereço envelope",
+        "inventário patrimônio estoque",
+        "criador rótulos",
+        "recortar PDF ZPL"
+      ],
+      "releaseNotes": "Versão 0.20.0\n• Novos idiomas: português (Brasil) e italiano.\n• Mensagens de status, mensagens de erro e o guia de termos de impressão agora estão traduzidos para espanhol, alemão, francês, português e italiano.\n• Os modelos e o texto de exemplo das etiquetas aparecem no seu idioma e diminuem para caber na caixa.\n• Corrige vários textos cortados.",
+      "newListing": {
+        "title": "ThermalPrint",
+        "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
+        "screenshots": [
+          "docs/store/screenshots/pt-br/home.png",
+          "docs/store/screenshots/pt-br/designer.png",
+          "docs/store/screenshots/pt-br/import.png"
+        ]
+      }
+    },
+    "it": {
+      "shortDescription": "Crea e stampa etichette di spedizione, codici a barre e QR su stampanti termiche e normali.",
+      "searchTerms": [
+        "stampante termica",
+        "etichettatrice adesivi",
+        "etichette spedizione 4x6",
+        "generatore codice barre QR",
+        "indirizzi buste",
+        "inventario magazzino",
+        "ritaglia PDF ZPL"
+      ],
+      "releaseNotes": "Versione 0.20.0\n• Nuove lingue: portoghese (Brasile) e italiano.\n• Messaggi di stato, messaggi di errore e la guida ai termini di stampa sono ora tradotti in spagnolo, tedesco, francese, portoghese e italiano.\n• I modelli e i testi di esempio delle etichette sono nella tua lingua e si rimpiccioliscono per stare nel riquadro.\n• Corregge diversi testi tagliati.",
+      "newListing": {
+        "title": "ThermalPrint",
+        "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",
+        "screenshots": [
+          "docs/store/screenshots/it/home.png",
+          "docs/store/screenshots/it/designer.png",
+          "docs/store/screenshots/it/import.png"
+        ]
+      }
     }
   }
 }

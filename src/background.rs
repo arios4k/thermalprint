@@ -16,7 +16,7 @@ use tray_icon::{
 pub fn directory() -> Result<PathBuf> {
     directories::ProjectDirs::from("org", "ThermalPrint", "ThermalPrint")
         .map(|d| d.config_dir().to_owned())
-        .context("No application settings folder")
+        .context(crate::i18n::tr("No application settings folder"))
 }
 
 /// Keep the lock alive for the process lifetime. A second launch wakes the owner.
@@ -181,7 +181,10 @@ impl Tray {
     pub fn new() -> Result<Self> {
         if !tray_available() {
             anyhow::bail!(
-                "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension."
+                "{}",
+                crate::i18n::tr(
+                    "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension."
+                )
             );
         }
         let menu = Menu::new();
@@ -225,11 +228,11 @@ impl Tray {
             "Pause auto-print"
         }));
         self.icon.set_tooltip(Some(if !enabled {
-            "ThermalPrint · automatic printing off"
+            crate::i18n::tr("ThermalPrint · automatic printing off")
         } else if paused {
-            "ThermalPrint · automatic printing paused"
+            crate::i18n::tr("ThermalPrint · automatic printing paused")
         } else {
-            "ThermalPrint · watching for labels"
+            crate::i18n::tr("ThermalPrint · watching for labels")
         }))?;
         Ok(())
     }
@@ -241,7 +244,7 @@ pub fn set_autostart(enabled: bool) -> Result<()> {
         .map(PathBuf::from)
         .map(|p| p.join(".config"))
         .or_else(|| directories::BaseDirs::new().map(|d| d.config_dir().to_owned()))
-        .context("No desktop configuration folder")?
+        .context(crate::i18n::tr("No desktop configuration folder"))?
         .join("autostart");
     let path = base.join("thermalprint.desktop");
     if !enabled {
@@ -287,7 +290,10 @@ pub fn set_autostart(enabled: bool) -> Result<()> {
         let state = task.RequestEnableAsync()?.join()?;
         if state != StartupTaskState::Enabled {
             bail!(
-                "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup."
+                "{}",
+                crate::i18n::tr(
+                    "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup."
+                )
             );
         }
         return Ok(());
@@ -314,7 +320,10 @@ pub fn set_autostart(enabled: bool) -> Result<()> {
             std::ptr::null_mut(),
         );
         if code != 0 {
-            bail!("Cannot open startup settings: {code}");
+            bail!(
+                "{}",
+                crate::i18n::trf!("Cannot open startup settings: {code}", code = code)
+            );
         }
         let result = if enabled {
             RegSetValueExW(
@@ -330,14 +339,20 @@ pub fn set_autostart(enabled: bool) -> Result<()> {
         };
         RegCloseKey(key);
         if result != 0 && !(result == 2 && !enabled) {
-            bail!("Cannot update startup settings: {result}");
+            bail!(
+                "{}",
+                crate::i18n::trf!("Cannot update startup settings: {result}", result = result)
+            );
         }
     }
     Ok(())
 }
 #[cfg(not(any(windows, target_os = "linux")))]
 pub fn set_autostart(_: bool) -> Result<()> {
-    bail!("Startup is supported on Windows and Linux");
+    bail!(
+        "{}",
+        crate::i18n::tr("Startup is supported on Windows and Linux")
+    );
 }
 
 #[cfg(test)]

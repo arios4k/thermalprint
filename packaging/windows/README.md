@@ -40,7 +40,7 @@ The **Windows 11** workflow requires the tag to match the Cargo version and all 
 
 After the build, the workflow's **store** job uploads the MSIX to Partner Center, applies [`store-listing.json`](store-listing.json) to every listing language, and submits the update for certification. The job runs [`submit-store.ps1`](submit-store.ps1) with the [Microsoft Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) (`msstore`). It keeps the price, trial, descriptions, and screenshots that are live.
 
-Before each release, update `store-listing.json`: set `version` and write `releaseNotes` ("What's new in this version") in all four languages. Keep `searchTerms` to at most 7 terms per language, each no longer than 30 characters, with no more than 21 words in total and no word repeated. `tests/store_listing.rs` checks these limits and fails when the version does not match `Cargo.toml`.
+Before each release, update `store-listing.json`: set `version` and write `releaseNotes` ("What's new in this version") in all six languages. Keep `searchTerms` to at most 7 terms per language, each no longer than 30 characters, with no more than 21 words in total and no word repeated. `tests/store_listing.rs` checks these limits and fails when the version does not match `Cargo.toml`.
 
 To keep the submission as a draft for a final review in Partner Center, set the repository variable `THERMALPRINT_STORE_SUBMIT` to `draft`. To leave the Store alone for a release, for example a Linux-only fix while an earlier update is still in certification, set it to `skip`, and remove it afterwards.
 
@@ -79,4 +79,8 @@ Keep these external Partner Center fields current for each release:
 - **Release notes and search terms:** kept in [`store-listing.json`](store-listing.json) and applied by the store job
 - **Screenshots:** use current Windows screenshots and include fictional label data
 
-The package declares English, Spanish, German, and French resources. Upload matching descriptions or retain an existing fallback in Partner Center.
+The package declares English, Spanish, German, French, Portuguese (Brazil), and Italian resources, matching the listing languages in [`store-listing.json`](store-listing.json); `tests/store_listing.rs` checks that the two agree.
+
+**Adding a language:** add it to `AppxManifest.xml`, `store-listing.json`, and the test. Give its listing a `newListing` entry with a `title`, `description`, and one to ten `screenshots` (paths from the repository root, at least 1366 × 768). When Partner Center does not have that language yet, or has no text or screenshots for it, the submission script fills them in and uploads the screenshots with the package; later releases keep the live description and screenshots. The screenshots in [`docs/store/screenshots`](../../docs/store/screenshots) were captured on Linux, so replace them with Windows captures when you can. The script stops if the whole submission is over 30,000 characters, which more listing languages make more likely.
+
+Don't prepare listings by hand in an unsubmitted draft before a release: `msstore publish` replaces any pending draft. For a first release with a new language, set `THERMALPRINT_STORE_SUBMIT` to `draft` to review the created listing in Partner Center before you submit it.

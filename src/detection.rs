@@ -70,7 +70,10 @@ pub fn detect(image: &RgbImage) -> Detection {
         return Detection {
             proposed: Crop::FULL,
             candidates: vec![],
-            message: "No clear content found. Full page preserved; choose a crop manually.".into(),
+            message: crate::i18n::tr(
+                "No clear content found. Full page preserved; choose a crop manually.",
+            )
+            .into(),
             needs_review: true,
         };
     }
@@ -155,7 +158,7 @@ pub fn detect(image: &RgbImage) -> Detection {
         return Detection {
             proposed: whole,
             candidates,
-            message: "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.".into(),
+            message: crate::i18n::tr("Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.").into(),
             needs_review: false,
         };
     }
@@ -170,11 +173,11 @@ pub fn detect(image: &RgbImage) -> Detection {
         },
         candidates,
         message: if likely_label.is_some() {
-            "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.".into()
+            crate::i18n::tr("Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.").into()
         } else if needs_review {
-            "Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.".into()
+            crate::i18n::tr("Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.").into()
         } else {
-            "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.".into()
+            crate::i18n::tr("Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.").into()
         },
         needs_review,
     }

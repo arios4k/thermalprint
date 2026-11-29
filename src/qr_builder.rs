@@ -88,7 +88,10 @@ fn phone_digits(text: &str) -> Result<String> {
         .collect();
     let digits = cleaned.strip_prefix('+').unwrap_or(&cleaned);
     if digits.len() < 3 || digits.len() > 20 || !digits.chars().all(|c| c.is_ascii_digit()) {
-        bail!("Enter a phone number with digits only, such as +1 555 0100");
+        bail!(
+            "{}",
+            crate::i18n::tr("Enter a phone number with digits only, such as +1 555 0100")
+        );
     }
     Ok(cleaned)
 }
@@ -99,13 +102,16 @@ impl QrContent {
             QrContent::Website(address) => {
                 let address = address.trim();
                 if address.is_empty() || address.chars().any(|c| c.is_whitespace()) {
-                    bail!("Enter a web address without spaces");
+                    bail!("{}", crate::i18n::tr("Enter a web address without spaces"));
                 }
                 let lower = address.to_ascii_lowercase();
                 if lower.starts_with("http://") || lower.starts_with("https://") {
                     Ok(address.to_string())
                 } else if address.contains("://") {
-                    bail!("Only http and https addresses are supported")
+                    bail!(
+                        "{}",
+                        crate::i18n::tr("Only http and https addresses are supported")
+                    )
                 } else {
                     Ok(format!("https://{address}"))
                 }
@@ -117,10 +123,13 @@ impl QrContent {
                 hidden,
             } => {
                 if ssid.is_empty() {
-                    bail!("Enter the network name");
+                    bail!("{}", crate::i18n::tr("Enter the network name"));
                 }
                 if *security != WifiSecurity::Open && password.is_empty() {
-                    bail!("Enter the password, or choose an open network");
+                    bail!(
+                        "{}",
+                        crate::i18n::tr("Enter the password, or choose an open network")
+                    );
                 }
                 let kind = match security {
                     WifiSecurity::Wpa => "WPA",
@@ -139,10 +148,13 @@ impl QrContent {
             }
             QrContent::Contact(contact) => {
                 if contact.name.trim().is_empty() {
-                    bail!("Enter a name for the contact card");
+                    bail!("{}", crate::i18n::tr("Enter a name for the contact card"));
                 }
                 if !contact.email.is_empty() && !looks_like_email(&contact.email) {
-                    bail!("The email address does not look right");
+                    bail!(
+                        "{}",
+                        crate::i18n::tr("The email address does not look right")
+                    );
                 }
                 let mut lines = vec![
                     "BEGIN:VCARD".to_string(),
@@ -170,7 +182,7 @@ impl QrContent {
             }
             QrContent::Email { to, subject, body } => {
                 if !looks_like_email(to.trim()) {
-                    bail!("Enter a valid email address");
+                    bail!("{}", crate::i18n::tr("Enter a valid email address"));
                 }
                 let mut out = format!("mailto:{}", to.trim());
                 let mut parts = Vec::new();

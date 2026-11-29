@@ -340,6 +340,8 @@ mod tests {
                 crate::i18n::Resolved::Spanish,
                 crate::i18n::Resolved::German,
                 crate::i18n::Resolved::French,
+                crate::i18n::Resolved::Portuguese,
+                crate::i18n::Resolved::Italian,
             ] {
                 assert_ne!(
                     crate::i18n::translate(language, label),

@@ -222,10 +222,10 @@ impl Capture {
                             .media_margins
                             .insert("4x6".into(), (2.54, 2.03, 2.54, 2.54));
                     }
-                    app.designer.doc.title = "Label with an object near the edge".into();
+                    app.designer.doc.title = crate::i18n::tr("Label with an object near the edge").into();
                     app.designer.doc.add(
                         Element::Text {
-                            text: "TOO CLOSE TO THE EDGE".into(),
+                            text: crate::i18n::tr("TOO CLOSE TO THE EDGE").into(),
                             font_pt: 9.,
                             bold: true,
                             align: TextAlign::Left,
@@ -263,10 +263,10 @@ impl Capture {
                 "designer-safe-margin" => {
                     // A thermal printer whose driver reports no unprintable border.
                     app.settings.safe_margin_mm = 2.;
-                    app.designer.doc.title = "Label with a safe margin".into();
+                    app.designer.doc.title = crate::i18n::tr("Label with a safe margin").into();
                     app.designer.doc.add(
                         Element::Text {
-                            text: "NEAR THE EDGE".into(),
+                            text: crate::i18n::tr("NEAR THE EDGE").into(),
                             font_pt: 9.,
                             bold: true,
                             align: TextAlign::Left,
@@ -291,7 +291,7 @@ impl Capture {
                         .expect("encode demo picture");
                     let mut doc = app.designer.doc.clone();
                     doc.objects.clear();
-                    doc.title = "Photo label".into();
+                    doc.title = crate::i18n::tr("Photo label").into();
                     let id = doc.add(
                         Element::Image {
                             data_base64: base64::Engine::encode(
@@ -326,7 +326,7 @@ impl Capture {
                     let png = crate::symbols::png_bytes(&badge).expect("encode demo logo");
                     let mut doc = app.designer.doc.clone();
                     doc.objects.clear();
-                    doc.title = "Scan to track".into();
+                    doc.title = crate::i18n::tr("Scan to track").into();
                     let id = doc.add(
                         Element::Qr {
                             data: "https://example.com/track/TP-1048".into(),
@@ -380,7 +380,7 @@ impl Capture {
                     app.print_tab = PrintTab::History;
                     let mut entry = app.history[2].clone();
                     entry.settings = Some(Settings {
-                        printer: "Demo thermal printer".into(),
+                        printer: crate::i18n::tr("Demo thermal printer").into(),
                         media: "4 × 6 in".into(),
                         ..Settings::default()
                     });
@@ -404,7 +404,7 @@ impl Capture {
                         },
                     };
                     let office = crate::settings::StockProfile {
-                        printer: "Office inkjet".into(),
+                        printer: crate::i18n::tr("Office inkjet").into(),
                         settings: crate::settings::PrinterProfile {
                             media: "Legal".into(),
                             dpi: 300,
@@ -414,15 +414,15 @@ impl Capture {
                         },
                     };
                     for (name, stock) in [
-                        ("Shipping 4 × 6", labels),
-                        ("Square 4 × 4", small),
-                        ("Legal paper", office),
+                        (crate::i18n::tr("Shipping 4 × 6"), labels),
+                        (crate::i18n::tr("Square 4 × 4"), small),
+                        (crate::i18n::tr("Legal paper"), office),
                     ] {
                         let key = crate::settings::stock_key(&stock.printer, name);
                         app.settings.stock_profiles.insert(key, stock);
                     }
                     app.settings.active_stock =
-                        Some(crate::settings::stock_key(&printer, "Shipping 4 × 6"));
+                        Some(crate::settings::stock_key(&printer, crate::i18n::tr("Shipping 4 × 6")));
                 }
                 "import-background" => {
                     app.import_tab = ImportTab::Automation;
@@ -474,7 +474,7 @@ impl Capture {
                 }
                 "printer-setup" => {
                     app.setup_step = Some(1);
-                    app.stock_name = "Shipping 4 × 6".into();
+                    app.stock_name = crate::i18n::tr("Shipping 4 × 6").into();
                 }
                 "designer-rotated" => app.designer.demo_document(rotated_demo_design()),
                 "designer-fonts" => {
@@ -531,12 +531,12 @@ impl Capture {
 }
 
 pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
-    app.settings.printer = "Demo thermal printer".into();
+    app.settings.printer = crate::i18n::tr("Demo thermal printer").into();
     app.settings.media = "4x6".into();
     app.printers = vec![Printer {
         name: app.settings.printer.clone(),
         is_default: true,
-        description: "Demo thermal printer · example queue".into(),
+        description: crate::i18n::tr("Demo thermal printer · example queue").into(),
         media: vec!["4x6".into(), "4x4".into()],
         media_labels: [
             ("4x6".into(), "4 × 6 in".into()),
@@ -555,7 +555,7 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
         problem: None,
     }];
     let mut doc = LabelDocument::blank(101.6, 152.4);
-    doc.title = "Northline · shipping label".into();
+    doc.title = crate::i18n::tr("Northline · shipping label").into();
     let mut text = |content: &str, font_pt, bold, x, y, w, h| {
         doc.add(
             Element::Text {
@@ -572,7 +572,7 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
     };
     text("NORTHLINE STUDIO", 17., true, 7., 7., 88., 10.);
     text(
-        "SMALL BATCH GOODS / ORDER TP-1048",
+        crate::i18n::tr("SMALL BATCH GOODS / ORDER TP-1048"),
         8.,
         false,
         7.,
@@ -581,7 +581,7 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
         6.,
     );
     text(
-        "FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000",
+        crate::i18n::tr("FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000"),
         10.,
         false,
         7.,
@@ -589,9 +589,9 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
         57.,
         28.,
     );
-    text("SHIP TO", 9., true, 7., 69., 80., 7.);
+    text(crate::i18n::tr("SHIP TO"), 9., true, 7., 69., 80., 7.);
     text(
-        "Alex Morgan\n123 Example Street\nSample City, CA 00000",
+        crate::i18n::tr("Alex Morgan\n123 Example Street\nSample City, CA 00000"),
         15.,
         true,
         7.,
@@ -599,7 +599,15 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
         88.,
         29.,
     );
-    text("DEMO LABEL / NOT POSTAGE", 8., false, 7., 140., 88., 6.);
+    text(
+        crate::i18n::tr("DEMO LABEL / NOT POSTAGE"),
+        8.,
+        false,
+        7.,
+        140.,
+        88.,
+        6.,
+    );
     doc.add(
         Element::Shape {
             kind: ShapeKind::DividerHorizontal,
@@ -688,7 +696,7 @@ const DEMO_CSV: &str = "Name,City,SKU\nAda Lovelace,London,SKU-1001\nGrace Hoppe
 fn rotated_demo_design() -> LabelDocument {
     let mut doc = LabelDocument::blank(101.6, 152.4);
     doc.set_rotated_printing(true);
-    doc.title = "Fragile carton".into();
+    doc.title = crate::i18n::tr("Fragile carton").into();
     let text = |doc: &mut LabelDocument, content: &str, pt, bold, y, h| {
         doc.add(
             Element::Text {
@@ -706,7 +714,7 @@ fn rotated_demo_design() -> LabelDocument {
     text(&mut doc, "NORTHLINE STUDIO", 26., true, 7., 13.);
     text(
         &mut doc,
-        "Handle with care · this side up · order TP-1048",
+        crate::i18n::tr("Handle with care · this side up · order TP-1048"),
         11.,
         false,
         22.,
@@ -743,13 +751,20 @@ fn rotated_demo_design() -> LabelDocument {
         28.,
         28.,
     );
-    text(&mut doc, "DEMO LABEL / NOT POSTAGE", 8., false, 88., 5.);
+    text(
+        &mut doc,
+        crate::i18n::tr("DEMO LABEL / NOT POSTAGE"),
+        8.,
+        false,
+        88.,
+        5.,
+    );
     doc
 }
 
 fn batch_demo_design() -> LabelDocument {
     let mut doc = LabelDocument::blank(101.6, 50.8);
-    doc.title = "Customer label".into();
+    doc.title = crate::i18n::tr("Customer label").into();
     let text = |doc: &mut LabelDocument, content: &str, pt, bold, y, h| {
         doc.add(
             Element::Text {
@@ -764,7 +779,14 @@ fn batch_demo_design() -> LabelDocument {
             h,
         );
     };
-    text(&mut doc, "Ship to: ${Name}", 16., true, 5., 10.);
+    text(
+        &mut doc,
+        crate::i18n::tr("Ship to: ${Name}"),
+        16.,
+        true,
+        5.,
+        10.,
+    );
     text(&mut doc, "${City}   #${serial}", 12., false, 17., 8.);
     doc.add(
         Element::Barcode {
@@ -793,7 +815,7 @@ fn demo_history() -> Vec<crate::history::Entry> {
     use crate::history::{Entry, Kind};
     let entry = |time: &str, title: &str, copies, kind| Entry {
         time: time.into(),
-        printer: "Demo thermal printer".into(),
+        printer: crate::i18n::tr("Demo thermal printer").into(),
         title: title.into(),
         copies,
         kind,
@@ -802,12 +824,21 @@ fn demo_history() -> Vec<crate::history::Entry> {
     vec![
         entry(
             "2026-11-07 09:14",
-            "Customer label · batch of 3",
+            &format!(
+                "{} · {} 3",
+                crate::i18n::tr("Customer label"),
+                crate::i18n::tr("batch of")
+            ),
             1,
             Kind::Design,
         ),
         entry("2026-11-07 09:02", "demo-order-1048.pdf", 1, Kind::Import),
-        entry("2026-11-06 16:40", "Shelf tag", 2, Kind::Design),
+        entry(
+            "2026-11-06 16:40",
+            crate::i18n::tr("Shelf tag"),
+            2,
+            Kind::Design,
+        ),
     ]
 }
 
