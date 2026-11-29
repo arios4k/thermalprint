@@ -14,12 +14,13 @@ pub fn recovery_dir() -> Option<PathBuf> {
 }
 
 pub fn write_in(dir: &Path, doc: &LabelDocument) -> Result<()> {
-    std::fs::create_dir_all(dir).context("Could not create the recovery folder")?;
+    std::fs::create_dir_all(dir)
+        .context(crate::i18n::tr("Could not create the recovery folder"))?;
     // Write to a side file and rename it, so a crash while writing keeps the older copy.
     let target = dir.join(FILE);
     let partial = dir.join(format!("{FILE}.part"));
     doc.save(&partial)?;
-    std::fs::rename(&partial, &target).context("Could not store the recovery copy")
+    std::fs::rename(&partial, &target).context(crate::i18n::tr("Could not store the recovery copy"))
 }
 
 pub fn read_in(dir: &Path) -> Option<LabelDocument> {

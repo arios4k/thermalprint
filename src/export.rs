@@ -6,7 +6,7 @@ use flate2::{Compression, write::ZlibEncoder};
 use std::{io::Write, path::Path};
 pub fn pdf_bytes(output: &Output) -> Result<Vec<u8>> {
     if output.clipped {
-        bail!("Resolve clipping before exporting");
+        bail!("{}", crate::i18n::tr("Resolve clipping before exporting"));
     }
     let mut z = ZlibEncoder::new(Vec::new(), Compression::default());
     z.write_all(output.image.as_raw())?;
@@ -49,7 +49,7 @@ fn stream(dict: &str, data: &[u8]) -> Vec<u8> {
 }
 pub fn svg_bytes(output: &Output) -> Result<Vec<u8>> {
     if output.clipped {
-        bail!("Resolve clipping before exporting");
+        bail!("{}", crate::i18n::tr("Resolve clipping before exporting"));
     }
     use base64::Engine as _;
     let mut png_data = vec![];
@@ -66,7 +66,7 @@ pub fn svg_bytes(output: &Output) -> Result<Vec<u8>> {
 }
 pub fn save(output: &Output, path: &Path) -> Result<()> {
     if output.clipped {
-        bail!("Resolve clipping before exporting");
+        bail!("{}", crate::i18n::tr("Resolve clipping before exporting"));
     }
     let parent = path
         .parent()
@@ -99,7 +99,10 @@ pub fn save(output: &Output, path: &Path) -> Result<()> {
                 .write_header()?
                 .write_image_data(output.image.as_raw())?;
         }
-        _ => bail!("Choose a .pdf, .png, or .svg filename"),
+        _ => bail!(
+            "{}",
+            crate::i18n::tr("Choose a .pdf, .png, or .svg filename")
+        ),
     }
     file.as_file().sync_all()?;
     file.persist(path)?;

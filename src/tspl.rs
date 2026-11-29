@@ -7,7 +7,7 @@ use anyhow::{Result, bail};
 
 pub fn encode_output(output: &Output) -> Result<Vec<u8>> {
     if output.clipped {
-        bail!("Resolve clipping before TSPL output");
+        bail!("{}", crate::i18n::tr("Resolve clipping before TSPL output"));
     }
     let w = output.image.width();
     let h = output.image.height();

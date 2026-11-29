@@ -16,7 +16,7 @@ fn path() -> Result<std::path::PathBuf> {
 pub fn fingerprint(file: &Path, page: usize) -> Result<String> {
     let mut file = std::fs::File::open(file)?;
     if file.metadata()?.len() > 50_000_000 {
-        bail!("Label exceeds 50 MB");
+        bail!("{}", crate::i18n::tr("Label exceeds 50 MB"));
     }
     let mut hash = Sha256::new();
     let mut buffer = [0; 65536];
@@ -32,15 +32,16 @@ pub fn fingerprint(file: &Path, page: usize) -> Result<String> {
 }
 fn read(path: &Path) -> Result<Vec<Reservation>> {
     match std::fs::read(path) {
-        Ok(bytes) => {
-            serde_json::from_slice(&bytes).context("Cannot read automatic print reservations")
-        }
+        Ok(bytes) => serde_json::from_slice(&bytes)
+            .context(crate::i18n::tr("Cannot read automatic print reservations")),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(vec![]),
         Err(e) => Err(e.into()),
     }
 }
 fn write(path: &Path, entries: &[Reservation]) -> Result<()> {
-    let dir = path.parent().context("No reservation folder")?;
+    let dir = path
+        .parent()
+        .context(crate::i18n::tr("No reservation folder"))?;
     std::fs::create_dir_all(dir)?;
     let mut file = tempfile::NamedTempFile::new_in(dir)?;
     serde_json::to_writer(file.as_file_mut(), entries)?;
@@ -60,12 +61,18 @@ fn reserve_in(path: &Path, fingerprint: &str) -> Result<()> {
     let mut entries = read(path)?;
     if entries.iter().any(|r| r.fingerprint == fingerprint) {
         bail!(
-            "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted."
+            "{}",
+            crate::i18n::tr(
+                "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted."
+            )
         );
     }
     if entries.len() >= 10_000 {
         bail!(
-            "Automatic print history is full. Review and clear duplicate protection in Print Center."
+            "{}",
+            crate::i18n::tr(
+                "Automatic print history is full. Review and clear duplicate protection in Print Center."
+            )
         );
     }
     entries.push(Reservation {
@@ -85,7 +92,7 @@ pub fn submitted(fingerprint: &str) -> Result<()> {
             submitted: true,
         });
     } else {
-        bail!("Automatic print history is full");
+        bail!("{}", crate::i18n::tr("Automatic print history is full"));
     }
     write(&path, &entries)
 }

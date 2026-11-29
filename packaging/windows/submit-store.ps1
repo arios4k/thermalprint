@@ -7,8 +7,10 @@ Requires the Microsoft Store Developer CLI (msstore), already configured with `m
 The steps run in this order because `msstore publish` replaces any pending draft:
   1. Upload the package into a new draft (no commit).
   2. Read the draft, set release notes, search terms and short description for every language.
-  3. Save the draft, then commit it for certification (unless -NoSubmit).
-Descriptions and screenshots are kept from the live listing. The base price tier and trial
+     A language the Store does not have yet, or has nothing filled in for, gets its title,
+     description and screenshots from its `newListing` entry.
+  3. Upload any new screenshots, save the draft, then commit it for certification (unless -NoSubmit).
+Existing descriptions and screenshots are kept from the live listing. The base price tier and trial
 come from store-listing.json and are checked in the draft before it is submitted.
 #>
 param(
@@ -54,13 +56,38 @@ Write-Host "Uploading $Msix to $productId as a draft (base price $priceId, trial
 Invoke-MsStore publish $Msix --appId $productId --noCommit --priceId $priceId | Write-Host
 
 $submission = (Invoke-MsStore submission get $productId) -join "`n" | ConvertFrom-Json
+$root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
+$screenshots = @{}  # name inside the upload archive -> file in this repository
 foreach ($language in $listing.listings.PSObject.Properties.Name) {
     $wanted = $listing.listings.$language
     $current = $submission.Listings.$language
+    $new = $wanted.newListing
     if (!$current) {
-        throw "Partner Center has no '$language' listing. Add the language in Partner Center or remove it from $ListingFile."
+        if (!$new) {
+            throw "Partner Center has no '$language' listing. Add a newListing entry for it in $ListingFile, or add the language in Partner Center."
+        }
+        $current = [pscustomobject]@{}
+        $submission.Listings | Add-Member -NotePropertyName $language -NotePropertyValue $current
     }
+    if (!$current.BaseListing) { Set-Field $current 'BaseListing' ([pscustomobject]@{}) }
     $base = $current.BaseListing
+    # Fill only what is missing: the Store may already list a language the package declares,
+    # with no text or pictures yet. Anything already there is kept.
+    if ($new) {
+        if ([string]::IsNullOrWhiteSpace($base.Title)) { Set-Field $base 'Title' $new.title }
+        if ([string]::IsNullOrWhiteSpace($base.Description)) { Set-Field $base 'Description' $new.description }
+        if (!@($base.Images | Where-Object { $_.ImageType -eq 'Screenshot' }).Count) {
+            $images = @(foreach ($path in $new.screenshots) {
+                $file = Join-Path $root $path
+                if (!(Test-Path $file)) { throw "Screenshot not found: $file" }
+                $name = "listings/$language/$(Split-Path -Leaf $file)"
+                $screenshots[$name] = $file
+                [pscustomobject]@{ FileName = $name; FileStatus = 'PendingUpload'; ImageType = 'Screenshot' }
+            })
+            Set-Field $base 'Images' (@($base.Images | Where-Object { $_ }) + $images)
+            Write-Host "$language listing: adding $($images.Count) screenshots"
+        }
+    }
     Set-Field $base 'ReleaseNotes' $wanted.releaseNotes
     Set-Field $base 'Keywords' @($wanted.searchTerms)
     Set-Field $base 'ShortDescription' $wanted.shortDescription
@@ -75,6 +102,33 @@ $json = $submission | ConvertTo-Json -Depth 100 -Compress
 if ($json.Length -gt 30000) {
     throw "The submission is $($json.Length) characters, too long to pass to msstore. Update the listing in Partner Center instead."
 }
+# The draft has one upload archive, so new screenshots go up together with the new package,
+# replacing the archive that holds only the package.
+if ($screenshots.Count) {
+    if (!$submission.FileUploadUrl) { throw 'The draft has no upload address for screenshots. Nothing was submitted.' }
+    $pending = @($submission.ApplicationPackages | Where-Object { $_.FileStatus -eq 'PendingUpload' })
+    if ($pending.Count -ne 1) {
+        throw "Expected one package waiting for upload, found $($pending.Count). Nothing was submitted."
+    }
+    $work = Join-Path ([IO.Path]::GetTempPath()) "thermalprint-store-$([guid]::NewGuid())"
+    $stage = Join-Path $work 'files'
+    $files = @{ $pending[0].FileName = (Resolve-Path $Msix).Path } + $screenshots
+    foreach ($name in $files.Keys) {
+        $target = Join-Path $stage $name
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $target) | Out-Null
+        Copy-Item -LiteralPath $files[$name] -Destination $target
+    }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $archive = Join-Path $work 'upload.zip'
+    [IO.Compression.ZipFile]::CreateFromDirectory($stage, $archive)
+    # A '+' in the signed address must stay encoded. The address is a secret: never print it.
+    $address = $submission.FileUploadUrl.Replace('+', '%2B')
+    Invoke-RestMethod -Method Put -Uri $address -InFile $archive -ContentType 'application/zip' `
+        -Headers @{ 'x-ms-blob-type' = 'BlockBlob' } | Out-Null
+    Remove-Item -Recurse -Force $work
+    Write-Host "Uploaded the package and $($screenshots.Count) new screenshots"
+}
+
 Invoke-MsStore submission update $productId $json | Write-Host
 
 # Read it back so a field the API ignored fails here, not silently in the Store.

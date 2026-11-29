@@ -68,11 +68,12 @@ pub const TERMS: &[(&str, &str)] = &[
     ),
 ];
 
+/// The explanation of a term, in the interface language.
 pub fn explanation(term: &str) -> &'static str {
     TERMS
         .iter()
         .find(|(key, _)| *key == term)
-        .map(|(_, text)| *text)
+        .map(|(_, text)| crate::i18n::tr(text))
         .unwrap_or("")
 }
 
@@ -84,7 +85,7 @@ pub fn tooltip(text: &str) -> String {
             .any(|word| word == term)
         {
             result.push_str("\n\n");
-            result.push_str(explanation);
+            result.push_str(crate::i18n::tr(explanation));
         }
     }
     result
@@ -94,11 +95,15 @@ pub fn tooltip(text: &str) -> String {
 pub fn hint(ui: &mut egui::Ui, term: &str) {
     let response = ui.small_button("?").on_hover_text(explanation(term));
     response.widget_info(|| {
-        egui::WidgetInfo::labeled(egui::Role::Button, true, format!("About {term}"))
+        egui::WidgetInfo::labeled(
+            egui::Role::Button,
+            true,
+            crate::i18n::trf!("About {term}", term = crate::i18n::tr(term)),
+        )
     });
     egui::Popup::menu(&response).show(|ui| {
         ui.set_max_width(300.);
-        ui.label(egui::RichText::new(term).strong());
+        ui.label(egui::RichText::new(crate::i18n::tr(term)).strong());
         ui.label(explanation(term));
     });
 }
@@ -145,12 +150,15 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
             );
             ui.vertical(|ui| {
                 ui.label(
-                    egui::RichText::new("A little printing clarity")
+                    egui::RichText::new(crate::i18n::tr("A little printing clarity"))
                         .size(23.)
                         .strong(),
                 );
                 ui.label(
-                    egui::RichText::new("Plain-language explanations, all in one place.").weak(),
+                    egui::RichText::new(crate::i18n::tr(
+                        "Plain-language explanations, all in one place.",
+                    ))
+                    .weak(),
                 );
             });
         });
@@ -158,12 +166,12 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
         ui.horizontal(|ui| {
             ui.add(
                 egui::TextEdit::singleline(search)
-                    .hint_text("Search terms or explanations…")
-                    .desired_width((ui.available_width() - 70.).max(120.)),
+                    .hint_text(crate::i18n::tr("Search terms or explanations…"))
+                    .desired_width((ui.available_width() - 120.).max(120.)),
             );
             if ui
-                .button("Clear")
-                .on_hover_text("Show all printing terms")
+                .button(crate::i18n::tr("Clear"))
+                .on_hover_text(crate::i18n::tr("Show all printing terms"))
                 .clicked()
             {
                 search.clear();
@@ -195,7 +203,7 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
                         .copied()
                         .filter(|term| {
                             query.is_empty()
-                                || format!("{term} {}", explanation(term))
+                                || format!("{} {}", crate::i18n::tr(term), explanation(term))
                                     .to_lowercase()
                                     .contains(&query)
                         })
@@ -205,7 +213,11 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
                     }
                     found = true;
                     ui.add_space(4.);
-                    ui.label(egui::RichText::new(group).strong().color(accent));
+                    ui.label(
+                        egui::RichText::new(crate::i18n::tr(group))
+                            .strong()
+                            .color(accent),
+                    );
                     for term in matches {
                         let icon = match term {
                             PRINT_SERVICE => "Print device",
@@ -243,7 +255,11 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
                                     ui.vertical(|ui| {
                                         ui.set_width(text_width);
                                         ui.spacing_mut().item_spacing.y = 6.;
-                                        ui.label(egui::RichText::new(term).size(17.).strong());
+                                        ui.label(
+                                            egui::RichText::new(crate::i18n::tr(term))
+                                                .size(17.)
+                                                .strong(),
+                                        );
                                         ui.add(egui::Label::new(explanation(term)).wrap());
                                     });
                                 });
@@ -251,8 +267,10 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
                     }
                 }
                 if !found {
-                    ui.label(egui::RichText::new("No matching terms").strong());
-                    ui.label("Try a word such as printer, image, or barcode, or clear the search.");
+                    ui.label(egui::RichText::new(crate::i18n::tr("No matching terms")).strong());
+                    ui.label(crate::i18n::tr(
+                        "Try a word such as printer, image, or barcode, or clear the search.",
+                    ));
                 }
             });
     });
@@ -270,7 +288,7 @@ pub fn external_link(ui: &mut egui::Ui, label: &str, url: &str) {
             "External link",
         );
         ui.hyperlink_to(label, url)
-            .on_hover_text(format!("Open in your browser: {url}"));
+            .on_hover_text(crate::i18n::trf!("Open in your browser: {url}", url = url));
     });
 }
 

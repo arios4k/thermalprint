@@ -42,7 +42,9 @@ pub(super) fn title_text(ui: &egui::Ui, left: Pos2, text: &str) {
 pub(super) fn flat_button(ui: &mut egui::Ui, center: Pos2, label: &str) -> egui::Response {
     let rect = Rect::from_center_size(center, Vec2::splat(34.));
     let response = ui.put(rect, egui::Button::new("").frame(false));
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), label));
+    response.widget_info(|| {
+        egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), crate::i18n::tr(label))
+    });
     if response.hovered() || response.has_focus() || response.is_pointer_button_down_on() {
         ui.painter()
             .rect_filled(rect, 8., ui.visuals().widgets.hovered.weak_bg_fill);
@@ -64,19 +66,23 @@ pub(super) fn controls(ui: &mut egui::Ui, bar: Rect) -> f32 {
     };
     let mut center = Pos2::new(bar.right() - 23., bar.center().y);
     for (kind, label, command) in [
-        ("close", "Close window", egui::ViewportCommand::Close),
+        (
+            "close",
+            crate::i18n::tr("Close window"),
+            egui::ViewportCommand::Close,
+        ),
         (
             if maximized { "restore" } else { "maximize" },
             if maximized {
-                "Restore window"
+                crate::i18n::tr("Restore window")
             } else {
-                "Maximize window"
+                crate::i18n::tr("Maximize window")
             },
             egui::ViewportCommand::Maximized(!maximized),
         ),
         (
             "minimize",
-            "Minimize window",
+            crate::i18n::tr("Minimize window"),
             egui::ViewportCommand::Minimized(true),
         ),
     ] {

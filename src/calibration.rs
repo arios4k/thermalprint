@@ -26,13 +26,18 @@ pub fn alignment_test_in_area(
             && [margins_mm.0, margins_mm.1, margins_mm.2, margins_mm.3]
                 .iter()
                 .all(|margin| margin.is_finite() && *margin >= 0.),
-        "Invalid alignment-test geometry"
+        "{}",
+        crate::i18n::tr("Invalid alignment-test geometry")
     );
     let dots = |mm: f32| Output::mm_to_pixels(mm, dpi);
     let (width, height) = (dots(width_mm).max(8) as u32, dots(height_mm).max(8) as u32);
     ensure!(
         width as u64 * height as u64 <= crate::layout::MAX_OUTPUT_PIXELS,
-        "The alignment test is too large at {dpi} DPI. Choose a lower resolution"
+        "{}",
+        crate::i18n::trf!(
+            "The alignment test is too large at {dpi} DPI. Choose a lower resolution",
+            dpi = dpi
+        )
     );
     let mut image = RgbImage::from_pixel(width, height, Rgb([255; 3]));
     let thickness = (dpi / 100).max(2) as i64;
@@ -59,13 +64,17 @@ pub fn alignment_test_in_area(
     }
     ensure!(
         left + right + thickness < w && top + bottom + thickness < h,
-        "The printer's unprintable margins leave no room for an alignment pattern"
+        "{}",
+        crate::i18n::tr("The printer's unprintable margins leave no room for an alignment pattern")
     );
     let (cx, cy, arm) = (w / 2, h / 2, dots(5.));
     if margins_mm != (0., 0., 0., 0.) {
         ensure!(
             cx - arm >= left && cx + arm <= w - right && cy - arm >= top && cy + arm <= h - bottom,
-            "The printer's unprintable margins leave no room for the alignment cross"
+            "{}",
+            crate::i18n::tr(
+                "The printer's unprintable margins leave no room for the alignment cross"
+            )
         );
     }
     fill(left, top, w - left - right, thickness);

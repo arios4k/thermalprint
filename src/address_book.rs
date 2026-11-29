@@ -38,10 +38,12 @@ pub fn load_in(dir: &Path) -> Vec<Entry> {
 }
 
 fn write_in(dir: &Path, entries: &[Entry]) -> Result<()> {
-    std::fs::create_dir_all(dir).context("Could not create the settings folder")?;
+    std::fs::create_dir_all(dir)
+        .context(crate::i18n::tr("Could not create the settings folder"))?;
     let partial = dir.join(format!("{FILE}.part"));
     std::fs::write(&partial, serde_json::to_string_pretty(entries)?)?;
-    std::fs::rename(&partial, dir.join(FILE)).context("Could not save the address book")
+    std::fs::rename(&partial, dir.join(FILE))
+        .context(crate::i18n::tr("Could not save the address book"))
 }
 
 /// Add an address, or replace the one with the same name (ignoring case). Returns the new list.
@@ -49,10 +51,20 @@ pub fn add_in(dir: &Path, name: &str, address: &str) -> Result<Vec<Entry>> {
     let name = name.trim();
     let address = address.trim_end();
     if name.is_empty() || address.trim().is_empty() {
-        bail!("An address needs a name and some text");
+        bail!(
+            "{}",
+            crate::i18n::tr("An address needs a name and some text")
+        );
     }
     if name.chars().count() > MAX_NAME || address.chars().count() > MAX_ADDRESS {
-        bail!("The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}");
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}",
+                MAX_NAME = MAX_NAME,
+                MAX_ADDRESS = MAX_ADDRESS
+            )
+        );
     }
     let mut entries = load_in(dir);
     let entry = Entry {
@@ -66,7 +78,13 @@ pub fn add_in(dir: &Path, name: &str, address: &str) -> Result<Vec<Entry>> {
         Some(existing) => *existing = entry,
         None => {
             if entries.len() >= MAX_ENTRIES {
-                bail!("The address book is full ({MAX_ENTRIES}). Remove an entry first");
+                bail!(
+                    "{}",
+                    crate::i18n::trf!(
+                        "The address book is full ({MAX_ENTRIES}). Remove an entry first",
+                        MAX_ENTRIES = MAX_ENTRIES
+                    )
+                );
             }
             entries.push(entry);
         }
@@ -88,14 +106,14 @@ pub fn load() -> Vec<Entry> {
 }
 pub fn add(name: &str, address: &str) -> Result<Vec<Entry>> {
     add_in(
-        &book_dir().context("No settings folder is available")?,
+        &book_dir().context(crate::i18n::tr("No settings folder is available"))?,
         name,
         address,
     )
 }
 pub fn remove(name: &str) -> Result<Vec<Entry>> {
     remove_in(
-        &book_dir().context("No settings folder is available")?,
+        &book_dir().context(crate::i18n::tr("No settings folder is available"))?,
         name,
     )
 }

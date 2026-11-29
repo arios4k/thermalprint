@@ -78,12 +78,12 @@ impl Skip {
     pub fn message(self) -> Option<&'static str> {
         match self {
             Skip::AlreadyPrinted | Skip::NameFilter => None,
-            Skip::MultiPage => Some(
+            Skip::MultiPage => Some(crate::i18n::tr(
                 "has several pages, so it was not printed automatically. Review it in the queue.",
-            ),
-            Skip::NeedsReview => Some(
+            )),
+            Skip::NeedsReview => Some(crate::i18n::tr(
                 "needs a review, so it was not printed automatically. Check the crop in the queue.",
-            ),
+            )),
         }
     }
 }

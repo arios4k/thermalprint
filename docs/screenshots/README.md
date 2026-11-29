@@ -26,5 +26,6 @@ The user manual uses more screens. Capture each in its own run, so that a dialog
 left open by one screen does not show in the next, naming it in
 `THERMALPRINT_SCREENSHOTS_ONLY`, for example
 `THERMALPRINT_SCREENSHOTS_ONLY=batch`. `THERMALPRINT_SCREENSHOTS_LANGUAGE`
-(`es`, `de`, `fr`) captures a translation. The numbered callouts on the
+(`es`, `de`, `fr`, `pt`, `it`) captures a translation, with the sample
+labels written in that language. The numbered callouts on the
 `*-annotated` manual images are drawn on afterwards.

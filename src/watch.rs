@@ -108,8 +108,9 @@ impl Watcher {
     /// pull in a file from somewhere the user did not choose. The flag is true when the
     /// folder was too large to list completely.
     fn candidates(&self) -> Result<(Vec<(PathBuf, Stamp)>, bool)> {
-        let entries = std::fs::read_dir(&self.dir)
-            .with_context(|| format!("Cannot read {}", self.dir.display()))?;
+        let entries = std::fs::read_dir(&self.dir).with_context(|| {
+            crate::i18n::trf!("Cannot read {value}", value = self.dir.display())
+        })?;
         let mut found = Vec::new();
         let mut count = 0;
         for entry in entries.flatten() {
@@ -178,7 +179,7 @@ pub fn archive(file: &Path, watch_dir: &Path) -> Result<Option<PathBuf>> {
     };
     let processed = watch_dir.join(PROCESSED_DIR);
     std::fs::create_dir_all(&processed)
-        .with_context(|| format!("Cannot create {}", processed.display()))?;
+        .with_context(|| crate::i18n::trf!("Cannot create {value}", value = processed.display()))?;
     let stem = file
         .file_stem()
         .map(|s| s.to_string_lossy().into_owned())
@@ -193,8 +194,13 @@ pub fn archive(file: &Path, watch_dir: &Path) -> Result<Option<PathBuf>> {
         target = processed.join(format!("{stem} ({number}){extension}"));
         number += 1;
     }
-    std::fs::rename(file, &target)
-        .with_context(|| format!("Cannot move {} to {}", file.display(), target.display()))?;
+    std::fs::rename(file, &target).with_context(|| {
+        crate::i18n::trf!(
+            "Cannot move {value} to {value2}",
+            value = file.display(),
+            value2 = target.display()
+        )
+    })?;
     Ok(Some(target))
 }
 
@@ -206,10 +212,10 @@ pub fn restore(original: &Path, archived: &Path) -> Result<bool> {
         return Ok(false);
     }
     std::fs::rename(archived, original).with_context(|| {
-        format!(
-            "Cannot move {} back to {}",
-            archived.display(),
-            original.display()
+        crate::i18n::trf!(
+            "Cannot move {value} back to {value2}",
+            value = archived.display(),
+            value2 = original.display()
         )
     })?;
     Ok(true)
@@ -228,14 +234,16 @@ pub fn snap_access_hint(
         return None;
     }
     let Some(relative) = real_home.and_then(|home| dir.strip_prefix(home).ok()) else {
-        return Some(
+        return Some(crate::i18n::tr(
             "The Snap can read your home folder only. For folders on other drives, run: sudo snap connect thermalprint:removable-media",
-        );
+        ));
     };
     relative
         .components()
         .any(|c| c.as_os_str().to_string_lossy().starts_with('.'))
-        .then_some("The Snap cannot read hidden folders. Choose a folder such as Downloads.")
+        .then_some(crate::i18n::tr(
+            "The Snap cannot read hidden folders. Choose a folder such as Downloads.",
+        ))
 }
 
 pub fn current_snap_hint(dir: &Path) -> Option<&'static str> {
@@ -248,7 +256,10 @@ pub fn current_snap_hint(dir: &Path) -> Option<&'static str> {
 /// Validate a folder before watching it.
 pub fn check(dir: &Path) -> Result<()> {
     if !dir.is_dir() {
-        bail!("{} is not a folder", dir.display());
+        bail!(
+            "{}",
+            crate::i18n::trf!("{value} is not a folder", value = dir.display())
+        );
     }
     Watcher::new(dir)
         .map(|_| ())
