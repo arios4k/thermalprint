@@ -279,6 +279,14 @@ mod tests {
     }
 
     #[test]
+    fn round_label_stock_grids_fit_a_sheet() {
+        // A 2 in circle label is 2 in square; a sheet of them tiles like any square label.
+        let spec = SheetSpec::fitting(Page::A4, 50.8, 50.8, 5., 2.);
+        assert_eq!((spec.columns, spec.rows), (3, 5));
+        assert_eq!(spec.positions(50.8, 50.8).unwrap().len(), 15);
+    }
+
+    #[test]
     fn mixed_label_sizes_are_refused() {
         let spec = SheetSpec::fitting(Page::A4, 50., 30., 5., 0.);
         assert!(compose(&[label(50., 30., 0), label(50., 31., 0)], &spec).is_err());

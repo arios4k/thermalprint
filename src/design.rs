@@ -42,6 +42,19 @@ pub enum ShapeKind {
     DividerHorizontal,
     DividerVertical,
 }
+/// The die-cut shape of the label stock: a rectangle, or a circle inside it, as on round
+/// thermal sticker rolls. The canvas and the paper stay rectangular; only the printed area
+/// takes the shape.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum LabelShape {
+    #[default]
+    Rectangle,
+    /// Round stickers, such as 2 in circle thermal labels.
+    Circle,
+}
+fn is_rectangle_label(shape: &LabelShape) -> bool {
+    *shape == LabelShape::Rectangle
+}
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type")]
 pub enum Element {
@@ -457,6 +470,10 @@ pub struct LabelDocument {
     /// With rotated printing, rotate counterclockwise instead of clockwise.
     #[serde(default, skip_serializing_if = "is_false")]
     pub rotate_counterclockwise: bool,
+    /// Round die-cut stock: the label is the largest circle the canvas holds, and everything
+    /// outside that circle prints white.
+    #[serde(default, skip_serializing_if = "is_rectangle_label")]
+    pub shape: LabelShape,
 }
 pub const DEFAULT_AUTO_MARGIN_MM: f32 = 2.;
 fn default_auto_margin() -> f32 {
@@ -484,6 +501,7 @@ impl LabelDocument {
             auto_margin_mm: DEFAULT_AUTO_MARGIN_MM,
             rotated_printing: false,
             rotate_counterclockwise: false,
+            shape: LabelShape::Rectangle,
         }
     }
     /// The label as the printer sees it, width × length in millimeters: the canvas, or for
@@ -532,6 +550,45 @@ impl LabelDocument {
         let lowest = self.objects.iter().map(|o| outline(o).3).fold(0., f32::max);
         (lowest + self.auto_margin_mm).clamp(5., 2000.)
     }
+    /// The printed area as a circle, in millimeters: center and diameter. The circle is the
+    /// largest one the canvas holds, so square stock gives a round label that fills it.
+    pub fn circle_mm(&self) -> (f32, f32, f32) {
+        let height = self.effective_height_mm();
+        (self.width_mm / 2., height / 2., self.width_mm.min(height))
+    }
+
+    /// Ids of objects whose outline reaches outside a round die cut. Rectangle labels report
+    /// nothing: objects past their edge are covered by the printable border check.
+    pub fn objects_outside_shape(&self) -> Vec<u64> {
+        if self.shape == LabelShape::Rectangle {
+            return vec![];
+        }
+        let (cx, cy, diameter) = self.circle_mm();
+        let radius = diameter / 2.;
+        self.objects
+            .iter()
+            .filter(|o| {
+                let (x0, y0, x1, y1) = outline(o);
+                [(x0, y0), (x1, y0), (x0, y1), (x1, y1)]
+                    .iter()
+                    .any(|&(x, y)| (x - cx).powi(2) + (y - cy).powi(2) > radius * radius + 0.05)
+            })
+            .map(|o| o.id)
+            .collect()
+    }
+
+    /// Choose the die-cut shape. Round stock is a fixed square, so auto-length is turned off
+    /// and the canvas is squared to its shorter side; objects keep their positions.
+    pub fn set_shape(&mut self, shape: LabelShape) {
+        self.shape = shape;
+        if shape == LabelShape::Circle {
+            self.auto_length = false;
+            let side = self.width_mm.min(self.height_mm);
+            self.width_mm = side;
+            self.height_mm = side;
+        }
+    }
+
     pub fn add(
         &mut self,
         element: Element,
@@ -1192,6 +1249,55 @@ mod arrangement_tests {
         assert_eq!(doc.objects_in_margins(margins), [left_edge, bottom_edge]);
         assert!(!doc.objects_in_margins(margins).contains(&inside));
         assert!(doc.objects_in_margins((0., 0., 0., 0.)).is_empty());
+    }
+
+    #[test]
+    fn a_round_label_squares_the_canvas_and_keeps_a_fixed_length() {
+        let mut doc = LabelDocument::blank(101.6, 50.8);
+        doc.auto_length = true;
+        doc.set_shape(LabelShape::Circle);
+        assert_eq!(doc.shape, LabelShape::Circle);
+        assert_eq!((doc.width_mm, doc.height_mm), (50.8, 50.8));
+        assert!(!doc.auto_length, "round stock is a fixed length");
+        assert_eq!(doc.circle_mm(), (25.4, 25.4, 50.8));
+        doc.set_shape(LabelShape::Rectangle);
+        assert_eq!((doc.width_mm, doc.height_mm), (50.8, 50.8));
+    }
+
+    #[test]
+    fn round_labels_report_objects_that_reach_outside_the_circle() {
+        let mut doc = LabelDocument::blank(50.8, 50.8);
+        doc.set_shape(LabelShape::Circle);
+        let centered = rect(&mut doc, 15., 15., 20., 20.);
+        let corner = rect(&mut doc, 0., 0., 12., 12.);
+        assert_eq!(doc.objects_outside_shape(), [corner]);
+        assert!(!doc.objects_outside_shape().contains(&centered));
+        doc.set_shape(LabelShape::Rectangle);
+        assert!(doc.objects_outside_shape().is_empty());
+    }
+
+    #[test]
+    fn every_diameter_sold_for_round_stock_is_supported() {
+        for mm in [50.8_f32, 57.15, 63.5, 76.2, 101.6] {
+            let mut doc = LabelDocument::blank(mm, mm);
+            doc.set_shape(LabelShape::Circle);
+            assert_eq!(doc.circle_mm(), (mm / 2., mm / 2., mm));
+            doc.validate().unwrap();
+        }
+    }
+
+    #[test]
+    fn rectangle_labels_are_saved_without_a_shape_and_older_files_load_as_rectangles() {
+        let doc = LabelDocument::blank(50., 30.);
+        assert!(!serde_json::to_string(&doc).unwrap().contains("shape"));
+        let old = r#"{"version":1,"title":"t","width_mm":50.0,"height_mm":50.0,"serial_number":1,"objects":[],"next_id":1}"#;
+        let loaded: LabelDocument = serde_json::from_str(old).unwrap();
+        assert_eq!(loaded.shape, LabelShape::Rectangle);
+        let mut round = doc.clone();
+        round.set_shape(LabelShape::Circle);
+        let back: LabelDocument =
+            serde_json::from_str(&serde_json::to_string(&round).unwrap()).unwrap();
+        assert_eq!(back, round);
     }
 
     #[test]

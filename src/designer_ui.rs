@@ -1,6 +1,8 @@
 use crate::symbols::Symbol;
 use crate::{
-    design::{self, BarcodeKind, DesignObject, Element, LabelDocument, ShapeKind, TextAlign},
+    design::{
+        self, BarcodeKind, DesignObject, Element, LabelDocument, LabelShape, ShapeKind, TextAlign,
+    },
     design_render, export,
     layout::Output,
     printing::{self, Printer},
@@ -1952,6 +1954,28 @@ impl Designer {
     /// What needs attention under the canvas, most important first.
     fn issues(&self, settings: &Settings, printers: &[Printer]) -> Vec<Issue> {
         let mut issues = vec![];
+        if self.doc.shape == LabelShape::Circle {
+            let outside = self.doc.objects_outside_shape();
+            if !outside.is_empty() {
+                let names: Vec<String> = self
+                    .doc
+                    .objects
+                    .iter()
+                    .filter(|o| outside.contains(&o.id))
+                    .map(|o| format!("{} #{}", o.label(), o.id))
+                    .collect();
+                issues.push(Issue {
+                    level: IssueLevel::Warning,
+                    text: format!(
+                        "{} {}",
+                        crate::i18n::tr(
+                            "These objects reach outside the round label and will print white:"
+                        ),
+                        names.join(", ")
+                    ),
+                });
+            }
+        }
         if let Some(margins) = self.printable {
             let outside = self.doc.objects_in_margins(margins);
             if !outside.is_empty() {
@@ -2082,24 +2106,88 @@ impl Designer {
                         self.changed();
                     }
                 }
-                ui.horizontal(|ui| {
-                    ui.label(crate::i18n::tr("Width"));
-                    ui.add(
-                        egui::DragValue::new(&mut self.doc.width_mm)
-                            .range(1.0..=2000.0)
-                            .speed(0.2)
-                            .suffix(" mm"),
-                    )
-                    .accessible_name(crate::i18n::tr("Label width in millimeters"));
-                    ui.label(crate::i18n::tr("Height"));
-                    ui.add(
-                        egui::DragValue::new(&mut self.doc.height_mm)
-                            .range(1.0..=2000.0)
-                            .speed(0.2)
-                            .suffix(" mm"),
-                    )
-                    .accessible_name(crate::i18n::tr("Label height in millimeters"));
-                });
+                if self.doc.shape == LabelShape::Circle {
+                    // Round stock has one measurement, the diameter, and it is sold in a few
+                    // standard sizes for thermal rolls.
+                    ui.horizontal(|ui| {
+                        ui.label(crate::i18n::tr("Diameter"));
+                        let mut diameter = self.doc.width_mm.min(self.doc.height_mm);
+                        if ui
+                            .add(
+                                egui::DragValue::new(&mut diameter)
+                                    .range(1.0..=2000.0)
+                                    .speed(0.2)
+                                    .suffix(" mm"),
+                            )
+                            .accessible_name(crate::i18n::tr("Label diameter in millimeters"))
+                            .changed()
+                        {
+                            self.doc.width_mm = diameter;
+                            self.doc.height_mm = diameter;
+                        }
+                        let mut picked = None;
+                        egui::ComboBox::from_id_salt("round-diameter")
+                            .selected_text(crate::i18n::tr("Common sizes"))
+                            .width(140.)
+                            .show_ui(ui, |ui| {
+                                for (name, mm) in [
+                                    ("2 in (50.8 mm)", 50.8_f32),
+                                    ("2.25 in (57.2 mm)", 57.15),
+                                    ("2.5 in (63.5 mm)", 63.5),
+                                    ("3 in (76.2 mm)", 76.2),
+                                    ("4 in (101.6 mm)", 101.6),
+                                ] {
+                                    if ui
+                                        .selectable_label((diameter - mm).abs() < 0.05, name)
+                                        .clicked()
+                                    {
+                                        picked = Some(mm);
+                                    }
+                                }
+                            });
+                        if let Some(mm) = picked {
+                            self.doc.width_mm = mm;
+                            self.doc.height_mm = mm;
+                            self.zoom = 1.;
+                            self.pan = Vec2::ZERO;
+                        }
+                    });
+                } else {
+                    ui.horizontal(|ui| {
+                        ui.label(crate::i18n::tr("Width"));
+                        ui.add(
+                            egui::DragValue::new(&mut self.doc.width_mm)
+                                .range(1.0..=2000.0)
+                                .speed(0.2)
+                                .suffix(" mm"),
+                        )
+                        .accessible_name(crate::i18n::tr("Label width in millimeters"));
+                        ui.label(crate::i18n::tr("Height"));
+                        ui.add(
+                            egui::DragValue::new(&mut self.doc.height_mm)
+                                .range(1.0..=2000.0)
+                                .speed(0.2)
+                                .suffix(" mm"),
+                        )
+                        .accessible_name(crate::i18n::tr("Label height in millimeters"));
+                    });
+                }
+                let mut round = self.doc.shape == LabelShape::Circle;
+                ui.checkbox(&mut round, crate::i18n::tr("Round label (die cut)"))
+                    .on_hover_text(crate::i18n::tr("Round stickers such as 2 in circle thermal labels: the label is the largest circle inside the canvas, the canvas becomes square, and everything outside the circle prints white."));
+                if round != (self.doc.shape == LabelShape::Circle) {
+                    self.checkpoint();
+                    self.doc.set_shape(if round {
+                        LabelShape::Circle
+                    } else {
+                        LabelShape::Rectangle
+                    });
+                    self.zoom = 1.;
+                    self.pan = Vec2::ZERO;
+                    self.changed();
+                    self.status =
+                        crate::i18n::tr("Round label: the circle is the printed area").into();
+                }
                 let mut rotated = self.doc.rotated_printing;
                 ui.checkbox(&mut rotated, crate::i18n::tr("Rotate 90° when printing"))
                     .on_hover_text(crate::i18n::tr("For wide content: design the label turned on its side so the text reads straight, and it is rotated 90° when it prints, to fit the label stock as loaded."));
@@ -4091,17 +4179,30 @@ impl Designer {
                     Sense::hover(),
                 );
                 let paper = Rect::from_center_size(outer.center() + self.pan, size);
-                ui.painter().rect_filled(
-                    paper.expand(6.),
-                    8.,
-                    ui.visuals().widgets.noninteractive.bg_stroke.color,
-                );
+                let round = self.doc.shape == LabelShape::Circle;
+                let stock = ui.visuals().widgets.noninteractive.bg_stroke.color;
+                if round {
+                    ui.painter().circle_filled(
+                        paper.center(),
+                        paper.width().min(paper.height()) / 2. + 6.,
+                        stock,
+                    );
+                } else {
+                    ui.painter().rect_filled(paper.expand(6.), 8., stock);
+                }
                 ui.painter().image(
                     tex.id(),
                     paper,
                     Rect::from_min_max(Pos2::ZERO, Pos2::new(1., 1.)),
                     Color32::WHITE,
                 );
+                if round {
+                    ui.painter().circle_stroke(
+                        paper.center(),
+                        paper.width().min(paper.height()) / 2.,
+                        Stroke::new(1.5, Color32::from_rgb(120, 140, 160)),
+                    );
+                }
                 if self.grid {
                     let color = Color32::from_rgba_unmultiplied(90, 110, 130, 45);
                     let step = (size.x / self.doc.width_mm * self.doc.grid_mm).max(4.);
@@ -4130,30 +4231,46 @@ impl Designer {
                         paper.height() / self.doc.height_mm,
                     );
                     let amber = Color32::from_rgba_unmultiplied(235, 150, 20, 95);
-                    let inner = Rect::from_min_max(
-                        Pos2::new(paper.left() + left * sx, paper.top() + top * sy),
-                        Pos2::new(paper.right() - right * sx, paper.bottom() - bottom * sy),
-                    );
-                    for band in [
-                        Rect::from_min_max(paper.min, Pos2::new(paper.right(), inner.top())),
-                        Rect::from_min_max(Pos2::new(paper.left(), inner.bottom()), paper.max),
-                        Rect::from_min_max(
-                            Pos2::new(paper.left(), inner.top()),
-                            Pos2::new(inner.left(), inner.bottom()),
-                        ),
-                        Rect::from_min_max(
-                            Pos2::new(inner.right(), inner.top()),
-                            Pos2::new(paper.right(), inner.bottom()),
-                        ),
-                    ] {
-                        ui.painter().rect_filled(band, 0., amber);
+                    let amber_line = Color32::from_rgb(210, 120, 10);
+                    if round {
+                        // On a round label the safe area is the circle pulled in by the
+                        // margin, not four bands along the square stock's edges.
+                        let margin = left.max(top).max(right).max(bottom);
+                        if margin > 0.01 {
+                            let radius =
+                                (paper.width().min(paper.height()) / 2. - margin * sx).max(1.);
+                            ui.painter().circle_stroke(
+                                paper.center(),
+                                radius,
+                                Stroke::new(1.5, amber_line),
+                            );
+                        }
+                    } else {
+                        let inner = Rect::from_min_max(
+                            Pos2::new(paper.left() + left * sx, paper.top() + top * sy),
+                            Pos2::new(paper.right() - right * sx, paper.bottom() - bottom * sy),
+                        );
+                        for band in [
+                            Rect::from_min_max(paper.min, Pos2::new(paper.right(), inner.top())),
+                            Rect::from_min_max(Pos2::new(paper.left(), inner.bottom()), paper.max),
+                            Rect::from_min_max(
+                                Pos2::new(paper.left(), inner.top()),
+                                Pos2::new(inner.left(), inner.bottom()),
+                            ),
+                            Rect::from_min_max(
+                                Pos2::new(inner.right(), inner.top()),
+                                Pos2::new(paper.right(), inner.bottom()),
+                            ),
+                        ] {
+                            ui.painter().rect_filled(band, 0., amber);
+                        }
+                        ui.painter().rect_stroke(
+                            inner,
+                            0.,
+                            Stroke::new(1.5, amber_line),
+                            StrokeKind::Inside,
+                        );
                     }
-                    ui.painter().rect_stroke(
-                        inner,
-                        0.,
-                        Stroke::new(1.5, Color32::from_rgb(210, 120, 10)),
-                        StrokeKind::Inside,
-                    );
                 }
                 let single = if self.selected.len() == 1 {
                     self.doc

@@ -517,6 +517,10 @@ impl ThermalPrint {
             ("Letter", 215.9, 279.4),
             ("Legal", 215.9, 355.6),
             ("A4", 210., 297.),
+            // Round die-cut stock: the page is the square the circle sits in.
+            ("Round 2 in (50.8 mm)", 50.8, 50.8),
+            ("Round 2.5 in (63.5 mm)", 63.5, 63.5),
+            ("Round 3 in (76.2 mm)", 76.2, 76.2),
         ] {
             if !out
                 .iter()

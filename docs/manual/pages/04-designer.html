@@ -20,7 +20,8 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
   <tr><th>Field</th><th>Meaning</th></tr>
   <tr><td><strong>Label name</strong></td><td>The title of the design. It is used when you save and in your recent prints.</td></tr>
   <tr><td><strong>Printer paper size</strong></td><td>Every paper and label size the selected printer supports, such as 4 × 6 in on a label printer or Letter and Legal on an office printer. Choosing one sets the label to that size and selects the same paper in Print Center. <em>Custom size</em> shows when the label matches none of them. Ctrl+Z undoes the change.</td></tr>
-  <tr><td><strong>Width</strong> and <strong>Height</strong></td><td>The label size in millimeters. With <strong>Rotate 90° when printing</strong> on, they are the canvas as you design it, turned on its side.</td></tr>
+  <tr><td><strong>Width</strong> and <strong>Height</strong></td><td>The label size in millimeters. On a round label there is one field instead, <strong>Diameter</strong>. With <strong>Rotate 90° when printing</strong> on, they are the canvas as you design it, turned on its side.</td></tr>
+  <tr><td><strong>Round label (die cut)</strong></td><td>Optional, off to start. Makes the printed area the largest circle the canvas holds and leaves the corners of the square stock white. See <a href="#round-labels">Round labels</a>.</td></tr>
   <tr><td><strong>Rotate 90° when printing</strong></td><td>Optional, off to start. Design a wide label on its side so the text reads straight, and print it rotated 90° to fit the label stock as loaded. See <a href="designer.html#rotated-printing">Rotated printing</a>. When it is on, <strong>Rotate the other way</strong> appears.</td></tr>
   <tr><td><strong>Serial variable</strong></td><td>The starting number for <code>${serial}</code>. See <a href="objects.html#dynamic-text-date-and-serial-number">Dynamic text</a>. The number range and sheet windows start from it.</td></tr>
   <tr><td><strong>Auto-length (continuous roll)</strong></td><td>Print only as long as the content needs. See <a href="designer.html#labels-with-no-fixed-length">Labels with no fixed length</a>. When it is on, <strong>Bottom margin</strong> and a <strong>Printed length</strong> readout appear. It is not available with rotated printing.</td></tr>
@@ -168,6 +169,17 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 
 <h2 id="labels-with-no-fixed-length">Labels with no fixed length</h2>
 <p>On a continuous roll the label should be as long as its content. On the <strong>Label</strong> tab tick <strong>Auto-length (continuous roll)</strong>: the printed length becomes the lowest edge of any object plus the <strong>Bottom margin</strong> (2 mm to start), and the status bar and <em>Printed length</em> show the result. Use it with <em>Custom</em> media in <a href="print-center.html">Print Center</a>. The canvas keeps the height you set for editing.</p>
+
+<h2 id="round-labels">Round labels</h2>
+<p>Round die-cut stickers, such as 2 inch circle thermal labels for shipping and product tags, print like any other stock. The sticker is a circle cut inside a square piece of media; with <strong>Round label (die cut)</strong> on, ThermalPrint prints only the circle and leaves the corners white, so nothing is ironed onto the liner.</p>
+<ol>
+  <li>Select nothing and open the <strong>Label</strong> tab, then tick <strong>Round label (die cut)</strong>. The canvas becomes square, with the label drawn as a circle inside it. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the change.</li>
+  <li>Set the <strong>Diameter</strong>. Round stock has one measurement, so the Width and Height fields are replaced by it. The <strong>Common sizes</strong> menu has the diameters these rolls are sold in: 2 in (50.8 mm), 2.25 in (57.2 mm), 2.5 in (63.5 mm), 3 in (76.2 mm) and 4 in (101.6 mm).</li>
+  <li>Choose the media that matches the loaded roll in <a href="print-center.html">Print Center</a> — normally the same size as the circle — and print one test label before a run.</li>
+</ol>
+<p>Keep text, barcodes, and QR codes inside the circle: the canvas corners outside it are the part that will not print, and a note under the canvas names any object that reaches outside. The circle is centered on the square stock, so media wider than the circle still prints the circle in the middle.</p>
+<p>Round labels behave the same everywhere else in the app: numbered runs, CSV batches, sheets of labels, PDF and PNG exports, and ZPL or TSPL output all keep the circle. <strong>Auto-length</strong> is turned off, because round stock has a fixed length. <strong>Rotated printing</strong> still works, and the circle stays a circle when the label is turned.</p>
+<div class="callout note"><p>Set the resolution in Print Center to the printer's own: most round thermal rolls print on 203 DPI printers. If the driver does not list the circle's size as media, add it in the printer driver, or choose the closest media and check the size note under the canvas before printing.</p></div>
 
 <h2>Numbered runs and sheets</h2>
 <ul>

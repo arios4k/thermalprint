@@ -3361,6 +3361,25 @@ const ES: &[(&str, &str)] = &[
         "El contenido sobrepasa el área imprimible: {exceeds}. La impresión está bloqueada. Usa Ajustar, gira, reduce la escala o elige un papel más grande.",
     ),
     ("Printed with ThermalPrint", "Impreso con ThermalPrint"),
+    ("Round label (die cut)", "Etiqueta redonda (troquelada)"),
+    (
+        "Round stickers such as 2 in circle thermal labels: the label is the largest circle inside the canvas, the canvas becomes square, and everything outside the circle prints white.",
+        "Pegatinas redondas como las etiquetas térmicas circulares de 2 pulgadas: la etiqueta es el círculo más grande dentro del lienzo, el lienzo pasa a ser cuadrado y todo lo que queda fuera del círculo se imprime en blanco.",
+    ),
+    (
+        "Round label: the circle is the printed area",
+        "Etiqueta redonda: el círculo es el área impresa",
+    ),
+    (
+        "These objects reach outside the round label and will print white:",
+        "Estos objetos salen de la etiqueta redonda y se imprimirán en blanco:",
+    ),
+    ("Diameter", "Diámetro"),
+    (
+        "Label diameter in millimeters",
+        "Diámetro de la etiqueta en milímetros",
+    ),
+    ("Common sizes", "Tamaños comunes"),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -6497,6 +6516,25 @@ const DE: &[(&str, &str)] = &[
         "Der Inhalt passt nicht in den Druckbereich: {exceeds}. Drucken ist blockiert. Nutzen Sie Einpassen, drehen, verkleinern Sie oder wählen Sie größeres Papier.",
     ),
     ("Printed with ThermalPrint", "Gedruckt mit ThermalPrint"),
+    ("Round label (die cut)", "Rundes Etikett (Stanzform)"),
+    (
+        "Round stickers such as 2 in circle thermal labels: the label is the largest circle inside the canvas, the canvas becomes square, and everything outside the circle prints white.",
+        "Runde Aufkleber wie 2-Zoll-Rundetiketten für Thermodrucker: Das Etikett ist der größte Kreis innerhalb der Arbeitsfläche, die Arbeitsfläche wird quadratisch, und alles außerhalb des Kreises wird weiß gedruckt.",
+    ),
+    (
+        "Round label: the circle is the printed area",
+        "Rundes Etikett: Der Kreis ist die Druckfläche",
+    ),
+    (
+        "These objects reach outside the round label and will print white:",
+        "Diese Objekte reichen über das runde Etikett hinaus und werden weiß gedruckt:",
+    ),
+    ("Diameter", "Durchmesser"),
+    (
+        "Label diameter in millimeters",
+        "Etikettendurchmesser in Millimetern",
+    ),
+    ("Common sizes", "Gängige Größen"),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -9723,6 +9761,25 @@ const FR: &[(&str, &str)] = &[
         "Le contenu dépasse la zone imprimable : {exceeds}. L’impression est bloquée. Utilisez Ajuster, pivotez, réduisez l’échelle ou choisissez un papier plus grand.",
     ),
     ("Printed with ThermalPrint", "Imprimé avec ThermalPrint"),
+    ("Round label (die cut)", "Étiquette ronde (prédécoupée)"),
+    (
+        "Round stickers such as 2 in circle thermal labels: the label is the largest circle inside the canvas, the canvas becomes square, and everything outside the circle prints white.",
+        "Autocollants ronds comme les étiquettes thermiques circulaires de 2 pouces : l’étiquette est le plus grand cercle du canevas, le canevas devient carré et tout ce qui est hors du cercle s’imprime en blanc.",
+    ),
+    (
+        "Round label: the circle is the printed area",
+        "Étiquette ronde : le cercle est la zone imprimée",
+    ),
+    (
+        "These objects reach outside the round label and will print white:",
+        "Ces objets dépassent de l’étiquette ronde et s’imprimeront en blanc :",
+    ),
+    ("Diameter", "Diamètre"),
+    (
+        "Label diameter in millimeters",
+        "Diamètre de l’étiquette en millimètres",
+    ),
+    ("Common sizes", "Tailles courantes"),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -12908,6 +12965,25 @@ const PT: &[(&str, &str)] = &[
         "O conteúdo ultrapassa a área imprimível: {exceeds}. A impressão está bloqueada. Use Ajustar, gire, reduza a escala ou escolha um papel maior.",
     ),
     ("Printed with ThermalPrint", "Impresso com ThermalPrint"),
+    ("Round label (die cut)", "Etiqueta redonda (corte circular)"),
+    (
+        "Round stickers such as 2 in circle thermal labels: the label is the largest circle inside the canvas, the canvas becomes square, and everything outside the circle prints white.",
+        "Adesivos redondos como as etiquetas térmicas circulares de 2 polegadas: a etiqueta é o maior círculo dentro da tela, a tela fica quadrada e tudo o que está fora do círculo é impresso em branco.",
+    ),
+    (
+        "Round label: the circle is the printed area",
+        "Etiqueta redonda: o círculo é a área impressa",
+    ),
+    (
+        "These objects reach outside the round label and will print white:",
+        "Estes objetos ultrapassam a etiqueta redonda e serão impressos em branco:",
+    ),
+    ("Diameter", "Diâmetro"),
+    (
+        "Label diameter in millimeters",
+        "Diâmetro da etiqueta em milímetros",
+    ),
+    ("Common sizes", "Tamanhos comuns"),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -16129,6 +16205,25 @@ const IT: &[(&str, &str)] = &[
         "Il contenuto supera l’area stampabile: {exceeds}. La stampa è bloccata. Usa Adatta, ruota, riduci la scala o scegli una carta più grande.",
     ),
     ("Printed with ThermalPrint", "Stampato con ThermalPrint"),
+    ("Round label (die cut)", "Etichetta rotonda (fustellata)"),
+    (
+        "Round stickers such as 2 in circle thermal labels: the label is the largest circle inside the canvas, the canvas becomes square, and everything outside the circle prints white.",
+        "Adesivi rotondi come le etichette termiche circolari da 2 pollici: l’etichetta è il cerchio più grande nell’area di lavoro, l’area diventa quadrata e tutto ciò che sta fuori dal cerchio viene stampato in bianco.",
+    ),
+    (
+        "Round label: the circle is the printed area",
+        "Etichetta rotonda: il cerchio è l’area stampata",
+    ),
+    (
+        "These objects reach outside the round label and will print white:",
+        "Questi oggetti escono dall’etichetta rotonda e verranno stampati in bianco:",
+    ),
+    ("Diameter", "Diametro"),
+    (
+        "Label diameter in millimeters",
+        "Diametro dell’etichetta in millimetri",
+    ),
+    ("Common sizes", "Dimensioni comuni"),
 ];
 
 #[cfg(test)]

@@ -2,8 +2,8 @@
 //! Preview textures are downsampled from this output by the UI.
 use crate::{
     design::{
-        BarcodeKind, DesignObject, Element, ImageMode, LabelDocument, ObjectOptions, QrLevel,
-        ShapeKind, TextAlign,
+        BarcodeKind, DesignObject, Element, ImageMode, LabelDocument, LabelShape, ObjectOptions,
+        QrLevel, ShapeKind, TextAlign,
     },
     layout::Output,
 };
@@ -881,6 +881,25 @@ fn rotate_layer(im: RgbaImage, degrees: f32) -> Result<RgbaImage> {
     Ok(output)
 }
 
+/// White out everything outside a round die cut, so the corners of square stock are never
+/// printed and never inked on a sheet of round stickers. The image stays its full size.
+fn mask_to_label_shape(image: &mut RgbImage, shape: LabelShape) {
+    if shape == LabelShape::Rectangle {
+        return;
+    }
+    let (w, h) = (image.width() as f32, image.height() as f32);
+    let (cx, cy) = (w / 2., h / 2.);
+    let radius = w.min(h) / 2.;
+    let white = Rgb([255; 3]);
+    for (x, y, pixel) in image.enumerate_pixels_mut() {
+        let dx = x as f32 + 0.5 - cx;
+        let dy = y as f32 + 0.5 - cy;
+        if dx * dx + dy * dy > radius * radius {
+            *pixel = white;
+        }
+    }
+}
+
 /// The label as it goes to the printer: like [`render_label`], but with rotated printing
 /// the label is rotated 90°, so it prints on the label stock the way it is loaded.
 pub fn render_for_print(doc: &LabelDocument, dpi: u32) -> Result<Output> {
@@ -897,6 +916,10 @@ pub fn render_with_footer(
 ) -> Result<Output> {
     let mut output = render_label(doc, dpi)?;
     crate::footer::add_to_design(&mut output, footer, safe_margin_mm)?;
+    // Mask again: the footer is added after the label is rendered, and it must not print
+    // outside a round die cut either. Masking first keeps it in canvas coordinates, so
+    // rotated printing turns the masked image and never the other way around.
+    mask_to_label_shape(&mut output.image, doc.shape);
     if doc.rotated_printing {
         output.image = if doc.rotate_counterclockwise {
             imageops::rotate270(&output.image)
@@ -1055,6 +1078,8 @@ pub fn render_preview(doc: &LabelDocument, dpi: u32) -> Result<(Output, Vec<u64>
             overlaps.push(object.id);
         }
     }
+    // The die cut is applied last, so overlap checks compared unmasked pixels.
+    mask_to_label_shape(&mut image, doc.shape);
     Ok((
         Output {
             image,
@@ -1191,6 +1216,41 @@ mod tests {
             let result = render_label(&d, 203);
             assert!(result.is_ok(), "{}: {:?}", d.title, result.err());
         }
+    }
+
+    #[test]
+    fn a_round_label_prints_white_outside_the_circle() {
+        let mut doc = LabelDocument::blank(50.8, 50.8);
+        doc.set_shape(LabelShape::Circle);
+        doc.add(
+            Element::Shape {
+                kind: ShapeKind::Rectangle,
+                stroke_mm: 0.4,
+                filled: true,
+            },
+            0.,
+            0.,
+            50.8,
+            50.8,
+        );
+        let out = render_label(&doc, 203).unwrap();
+        let (w, h) = (out.image.width(), out.image.height());
+        assert_eq!(
+            out.image.get_pixel(0, 0),
+            &Rgb([255, 255, 255]),
+            "the corner of the square stock stays white"
+        );
+        assert_eq!(out.image.get_pixel(w / 2, h / 2), &Rgb([0, 0, 0]));
+        assert_eq!((out.width_mm, out.height_mm), (50.8, 50.8));
+        // Printing, exports, and ZPL/TSPL all wrap the print render, so it is masked too.
+        let printed = render_for_print(&doc, 203).unwrap();
+        assert_eq!(printed.image.get_pixel(0, 0), &Rgb([255, 255, 255]));
+        assert_eq!(
+            printed
+                .image
+                .get_pixel(printed.image.width() / 2, printed.image.height() / 2),
+            &Rgb([0, 0, 0])
+        );
     }
 }
 
