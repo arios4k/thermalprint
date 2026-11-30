@@ -50,6 +50,8 @@ const MANUAL_SCREENS: &[&str] = &[
     "designer-gs1",
     "designer-rotated",
     "designer-fonts",
+    "designer-round",
+    "designer-curved-text",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -141,7 +143,9 @@ impl Capture {
                 | "designer-footer"
                 | "designer-overlap"
                 | "designer-code-check"
-                | "designer-templates" => Area::Designer,
+                | "designer-templates"
+                | "designer-round"
+                | "designer-curved-text" => Area::Designer,
                 "import"
                 | "import-watch"
                 | "import-autoprint"
@@ -387,6 +391,48 @@ impl Capture {
                     app.reprint_entry = Some(entry);
                 }
                 "designer-templates" => app.designer.demo_templates = true,
+                "designer-round" | "designer-curved-text" => {
+                    let name = if scene == "designer-round" {
+                        "Round 2 in"
+                    } else {
+                        "Round rim text"
+                    };
+                    let index = crate::design::TEMPLATES
+                        .iter()
+                        .position(|template| template.name == name)
+                        .expect("the round templates are offered");
+                    app.designer.doc = crate::design::from_template(index);
+                    app.designer.grid = true;
+                    app.designer.status = "Round label · 2 in circle".into();
+                    // The demo printer starts with 4 × 6 media; give it the 2 in square the
+                    // round templates use, so the screenshot has no media mismatch warning.
+                    if let Some(printer) = app.printers.first_mut() {
+                        if !printer.media.iter().any(|media| media == "2x2") {
+                            printer.media.push("2x2".into());
+                        }
+                        printer.media_sizes.insert("2x2".into(), (50.8, 50.8));
+                        printer
+                            .media_labels
+                            .insert("2x2".into(), "2 × 2 in".into());
+                    }
+                    app.settings.media = "2x2".into();
+                    app.settings.width_mm = 50.8;
+                    app.settings.height_mm = 50.8;
+                    if scene == "designer-round" {
+                        app.designer.show_label_tab();
+                    }
+                    if scene == "designer-curved-text"
+                        && let Some(id) = app
+                            .designer
+                            .doc
+                            .objects
+                            .iter()
+                            .find(|object| object.options.curve.is_some())
+                            .map(|object| object.id)
+                    {
+                        app.designer.select_object(id);
+                    }
+                }
                 "print-center-stock" => {
                     app.print_tab = PrintTab::Stock;
                     // Fictional profiles: two for the demo printer, one for an office printer.

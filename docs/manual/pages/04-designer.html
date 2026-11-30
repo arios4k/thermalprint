@@ -26,11 +26,12 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
   <tr><td><strong>Serial variable</strong></td><td>The starting number for <code>${serial}</code>. See <a href="objects.html#dynamic-text-date-and-serial-number">Dynamic text</a>. The number range and sheet windows start from it.</td></tr>
   <tr><td><strong>Auto-length (continuous roll)</strong></td><td>Print only as long as the content needs. See <a href="designer.html#labels-with-no-fixed-length">Labels with no fixed length</a>. When it is on, <strong>Bottom margin</strong> and a <strong>Printed length</strong> readout appear. It is not available with rotated printing.</td></tr>
   <tr><td><strong>Grid size</strong></td><td>The spacing of the guide grid in millimeters (0.5 to 50; 5 to start).</td></tr>
+  <tr><td><strong>Copies</strong></td><td>How many copies of this label Print sends in one go (1 to 999; 1 to start). It is not saved in the design and does not apply to numbered runs, batches, or sheets, which have their own counts. Labels printed automatically always print one copy.</td></tr>
 </table>
 <p>If the label size does not match the media of the selected printer, the note line under the canvas says so and offers <strong>Match label to printer media</strong>. That button resizes the canvas to the printer's stock without moving or resizing your objects, and <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it. If a smaller label is intentional, choose matching media in <a href="print-center.html">Print Center</a> instead.</p>
 
 <h2 id="toolbar">The toolbar</h2>
-<p>Every toolbar button has an icon and a name. The buttons are grouped from left to right, and <strong>Print</strong> stands on its own at the right end, so the main action is always in the same place.</p>
+<p>Every toolbar button has an icon and a name. The buttons are grouped from left to right, and <strong>Print</strong> stands on its own at the right end, so the main action is always in the same place. If the window is too narrow for every button, the row scrolls sideways rather than wrapping, so the canvas keeps its space. How many copies Print sends is set on the <a href="#label-tab">Label tab</a>.</p>
 <table>
   <tr><th>Group</th><th>Control</th><th>What it does</th></tr>
   <tr><td rowspan="3">Document</td><td><strong>File</strong></td><td>A menu with:
@@ -66,7 +67,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
       <li><em>Check barcodes</em>: check every barcode and QR code for valid content, size at the selected DPI, clear space, overlap, and clipping, and report the result below the canvas. See <a href="#code-preflight">Checking barcodes and QR codes</a>.</li>
       <li><em>Focus canvas</em>: the same switch as in the View menu.</li>
     </ul></td></tr>
-  <tr><td>Main action</td><td><strong>Print</strong></td><td>Print the label on the printer and media chosen in <a href="print-center.html">Print Center</a>, or send raw ZPL or TSPL when one of them is chosen in the Export menu. Print is greyed out while a barcode or QR code overlaps another object, and turns back on by itself once they are apart. See <a href="#overlap-warning">When a code overlaps another object</a>.</td></tr>
+  <tr><td>Main action</td><td><strong>Print</strong></td><td>Print the label on the printer and media chosen in <a href="print-center.html">Print Center</a>, or send raw ZPL or TSPL when one of them is chosen in the Export menu. Print is greyed out while a barcode or QR code overlaps another object, and turns back on by itself once they are apart. See <a href="#overlap-warning">When a code overlaps another object</a>. How many copies it sends is set on the <a href="#label-tab">Label tab</a>.</td></tr>
 </table>
 
 <h2>The element palette</h2>
@@ -140,13 +141,15 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 <p><strong>File → Template gallery…</strong> shows every built-in template and every template you saved as a small preview, with a search box. Click a card to open it as an unsaved copy; the trash button under one of your own templates removes it.</p>
 {{figure:designer-gallery|The Template gallery window with previews of the built-in templates|The template gallery. Previews appear a few at a time so the window opens at once.}}
 <p>The element palette's <strong>Choose a label template</strong> icon opens the same built-in layouts as a compact menu. It includes <strong>Cable flag</strong>, <strong>Price and barcode</strong>, <strong>Shelf barcode</strong>, and <strong>Small product QR</strong>, each with a matching icon. Choosing a template asks about unsaved changes before replacing your label.</p>
-{{figure:designer-templates|The template menu with all fifteen built-in templates, each with a matching icon|Use the template menu for a quick choice, or the gallery for larger previews.}}
+{{figure:designer-templates|The template menu with all seventeen built-in templates, each with a matching icon|Use the template menu for a quick choice, or the gallery for larger previews.}}
 <table>
   <tr><th>Template</th><th>Starting size</th><th>Use it for</th></tr>
   <tr><td>Cable flag</td><td>76.2 × 25.4 mm</td><td>Repeated cable identifiers separated by a fold line.</td></tr>
   <tr><td>Price and barcode</td><td>76.2 × 50.8 mm</td><td>A product name and price with a stock barcode.</td></tr>
   <tr><td>Shelf barcode</td><td>101.6 × 38.1 mm</td><td>A shelf location and stock barcode.</td></tr>
   <tr><td>Small product QR</td><td>38.1 × 25.4 mm</td><td>A compact product identifier and QR code.</td></tr>
+  <tr><td>Round 2 in</td><td>50.8 × 50.8 mm</td><td>A QR code and product code on a 2 in round sticker. The label opens with <strong>Round label (die cut)</strong> on; see <a href="#round-labels">Round labels</a>.</td></tr>
+  <tr><td>Round rim text</td><td>50.8 × 50.8 mm</td><td>Curved lettering along the top and bottom of a 2 in round sticker; see <a href="#curved-text">Curved text</a>.</td></tr>
 </table>
 <p>Replace sample names, prices, identifiers and code contents before printing. Match the design's dimensions to your actual stock and printer media.</p>
 
@@ -172,15 +175,27 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 
 <h2 id="round-labels">Round labels</h2>
 <p>Round die-cut stickers, such as 2 inch circle thermal labels for shipping and product tags, print like any other stock. The sticker is a circle cut inside a square piece of media; with <strong>Round label (die cut)</strong> on, ThermalPrint prints only the circle and leaves the corners white, so nothing is ironed onto the liner.</p>
+{{figure:designer-round|The Label tab of a round 2 in label, with the Diameter field and Common sizes menu, Round label (die cut) ticked, and the sticker drawn as a circle inside the square canvas|A 2 in round label. The Label tab sets the diameter and turns the die cut on.}}
 <ol>
   <li>Select nothing and open the <strong>Label</strong> tab, then tick <strong>Round label (die cut)</strong>. The canvas becomes square, with the label drawn as a circle inside it. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the change.</li>
-  <li>Set the <strong>Diameter</strong>. Round stock has one measurement, so the Width and Height fields are replaced by it. The <strong>Common sizes</strong> menu has the diameters these rolls are sold in: 2 in (50.8 mm), 2.25 in (57.2 mm), 2.5 in (63.5 mm), 3 in (76.2 mm) and 4 in (101.6 mm).</li>
+  <li>Set the <strong>Diameter</strong>. Round stock has one measurement, so the Width and Height fields are replaced by it. The <strong>Common sizes</strong> menu has the diameters these rolls are sold in: 1 in (25.4 mm), 1.5 in (38.1 mm), 2 in (50.8 mm), 2.25 in (57.2 mm), 2.5 in (63.5 mm), 3 in (76.2 mm), 3.5 in (88.9 mm) and 4 in (101.6 mm).</li>
   <li>Choose the media that matches the loaded roll in <a href="print-center.html">Print Center</a> — normally the same size as the circle — and print one test label before a run.</li>
 </ol>
 <p>Keep text, barcodes, and QR codes inside the circle: the canvas corners outside it are the part that will not print, and a note under the canvas names any object that reaches outside. The circle is centered on the square stock, so media wider than the circle still prints the circle in the middle.</p>
 <p>Round labels behave the same everywhere else in the app: numbered runs, CSV batches, sheets of labels, PDF and PNG exports, and ZPL or TSPL output all keep the circle. <strong>Auto-length</strong> is turned off, because round stock has a fixed length. <strong>Rotated printing</strong> still works, and the circle stays a circle when the label is turned.</p>
 <div class="callout note"><p>Set the resolution in Print Center to the printer's own: most round thermal rolls print on 203 DPI printers. If the driver does not list the circle's size as media, add it in the printer driver, or choose the closest media and check the size note under the canvas before printing.</p></div>
 
+<h2 id="curved-text">Curved text</h2>
+<p>Text can follow an arc instead of a straight line, which is how lettering is set around the rim of a round label. Select a text object and tick <strong>Curve text along an arc</strong> in the properties panel.</p>
+{{figure:designer-curved-text|A round 2 in label with THERMALPRINT curved across the top rim and ROUND LABEL along the bottom, the top text selected, and the Curve text along an arc controls showing Radius 22 mm from -62° to 62°|Curved text on a round label. The selected text object shows its radius and start and end angles.}}
+<table>
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>Radius</td><td>How far the letters sit from the centre of the text box, in millimeters. It is measured to the letter baseline.</td></tr>
+  <tr><td>From</td><td>Where the text starts, in degrees clockwise from the top of the arc.</td></tr>
+  <tr><td>To</td><td>Where the arc ends, in degrees clockwise from the top.</td></tr>
+</table>
+<p>The text is centered between <strong>From</strong> and <strong>To</strong>, and it shrinks automatically when the word is too long for that arc, so the letters never overlap or run past the ends. The text box grows to hold the whole arc when you turn the curve on, and its centre is the centre of the circle.</p>
+<p>Angles run clockwise from twelve o'clock, so <code>-60°</code> to <code>60°</code> puts a word across the top of a circle. To make text along the bottom read normally, run the arc the other way: set <strong>From</strong> to <code>242°</code> and <strong>To</strong> to <code>118°</code>, as the <strong>Round rim text</strong> template does. Curved text is one line per line of the text; each extra line runs on a larger circle. While the curve is on, alignment, wrapping, shrink-to-fit, and italic do not apply, because the text is always centered on its arc. See <a href="objects.html#curved-text">Curved text</a> for the settings in detail.</p>
 <h2>Numbered runs and sheets</h2>
 <ul>
   <li><strong>File → Print a number range…</strong> prints labels numbered by <code>${serial}</code>: choose the <em>First number</em>, the <em>Step</em>, and <em>How many labels</em>. Every label is drawn first, so nothing is sent if one has a problem. Use <code>${serial:4}</code> for zero-padded numbers like <code>0007</code>, and type a prefix before it, such as <code>INV-${serial:4}</code>.</li>

@@ -2,6 +2,7 @@ use crate::symbols::Symbol;
 use crate::{
     design::{
         self, BarcodeKind, DesignObject, Element, LabelDocument, LabelShape, ShapeKind, TextAlign,
+        TextCurve,
     },
     design_render, export,
     layout::Output,
@@ -253,6 +254,9 @@ pub struct Designer {
     drag: Option<Drag>,
     pub status: String,
     pub error: bool,
+    /// Copies of this label to print by hand. One to start; labels printed automatically
+    /// always print one copy, whatever this says.
+    copies: u16,
     job: Option<mpsc::Receiver<anyhow::Result<String>>>,
     batch: Option<BatchState>,
     range: Option<RangeState>,
@@ -336,6 +340,7 @@ impl Designer {
             drag: None,
             status: crate::i18n::tr("Create a label or choose a template").into(),
             error: false,
+            copies: 1,
             job: None,
             batch: None,
             range: None,
@@ -416,6 +421,11 @@ impl Designer {
         if self.doc.objects.iter().any(|object| object.id == id) {
             self.selected = vec![id];
         }
+    }
+    /// Show the Label tab of the properties panel (documentation screenshots only).
+    pub(crate) fn show_label_tab(&mut self) {
+        self.inspector_tab = InspectorTab::Label;
+        self.tab_selection = self.selected.clone();
     }
     /// Open one of the extra windows (documentation screenshots only).
     pub(crate) fn demo_window(&mut self, name: &str) {
@@ -1122,8 +1132,7 @@ impl Designer {
         }
         let doc = self.doc.clone();
         let edge = self.footer_edge_mm(settings);
-        let mut settings = settings.clone();
-        settings.footer = self.footer.clone();
+        let settings = self.print_settings(settings);
         let raw = self.raw_language;
         let path = self.path.clone();
         self.start_job(
@@ -1158,6 +1167,13 @@ impl Designer {
                 Ok(submitted)
             },
         );
+    }
+    /// What printing this label by hand sends: the footer and the Copies box beside Print.
+    fn print_settings(&self, settings: &Settings) -> Settings {
+        let mut settings = settings.clone();
+        settings.footer = self.footer.clone();
+        settings.copies = self.copies.clamp(1, 999);
+        settings
     }
     fn batch_choose(state: &mut BatchState) {
         let Some(path) = rfd::FileDialog::new()
@@ -2130,13 +2146,7 @@ impl Designer {
                             .selected_text(crate::i18n::tr("Common sizes"))
                             .width(140.)
                             .show_ui(ui, |ui| {
-                                for (name, mm) in [
-                                    ("2 in (50.8 mm)", 50.8_f32),
-                                    ("2.25 in (57.2 mm)", 57.15),
-                                    ("2.5 in (63.5 mm)", 63.5),
-                                    ("3 in (76.2 mm)", 76.2),
-                                    ("4 in (101.6 mm)", 101.6),
-                                ] {
+                                for &(name, mm) in design::ROUND_STOCK_MM {
                                     if ui
                                         .selectable_label((diameter - mm).abs() < 0.05, name)
                                         .clicked()
@@ -2260,6 +2270,23 @@ impl Designer {
                     ))
                     .accessible_name(crate::i18n::tr("Grid size in millimeters"));
                 });
+                ui.add_space(6.);
+                ui.separator();
+                ui.horizontal(|ui| {
+                    ui.label(crate::i18n::tr("Copies"));
+                    ui.add(egui::DragValue::new(&mut self.copies).range(1..=999).speed(0.2))
+                        .on_hover_text(crate::i18n::tr(
+                            "How many copies of this label to print. Labels printed automatically always print one copy.",
+                        ))
+                        .accessible_name(crate::i18n::tr("Copies of this label to print"));
+                });
+                ui.label(
+                    RichText::new(crate::i18n::tr(
+                        "How many copies of this label to print. Labels printed automatically always print one copy.",
+                    ))
+                    .small()
+                    .weak(),
+                );
             });
         if self.doc != before {
             self.push_undo(before);
@@ -2525,8 +2552,15 @@ impl Designer {
                 {
                     self.print(settings, printers);
                 }
+                // One row that scrolls sideways rather than wrapping: a wrapped row in this
+                // panel makes it as tall as the window and squeezes out the canvas.
+                let row = ui.spacing().interact_size.y + 8.0;
+                egui::ScrollArea::horizontal()
+                    .id_salt("designer-toolbar-scroll")
+                    .max_height(row)
+                    .show(ui, |ui| {
                 ui.with_layout(
-                    egui::Layout::left_to_right(egui::Align::Center).with_main_wrap(true),
+                    egui::Layout::left_to_right(egui::Align::Center),
                     |ui| {
                 icon_menu(ui, "File", crate::i18n::tr("File"), |ui| {
                     if icon_button(ui, "New document", crate::i18n::tr("New label")).clicked() {
@@ -2747,6 +2781,7 @@ impl Designer {
                 });
                     },
                 );
+                    });
             });
         });
         self.batch_window(&ctx, settings, printers);
@@ -3580,6 +3615,7 @@ impl Designer {
                         .suffix(" pt"),
                 )
                 .accessible_name(crate::i18n::tr("Font size in points"));
+                let curved = o.options.curve.is_some();
                 ui.horizontal_wrapped(|ui| {
                     ui.add_enabled(
                         crate::fonts::has_bold(&o.options.font),
@@ -3588,7 +3624,10 @@ impl Designer {
                     .on_disabled_hover_text(crate::i18n::tr(
                         "This font has no bold style. Choose a bold font instead.",
                     ));
-                    ui.checkbox(&mut o.options.italic, crate::i18n::tr("Italic"));
+                    // Italic leans each glyph on a straight baseline, which a curve has not.
+                    if !curved {
+                        ui.checkbox(&mut o.options.italic, crate::i18n::tr("Italic"));
+                    }
                     ui.checkbox(&mut o.options.inverse, crate::i18n::tr("Inverse"))
                         .on_hover_text(crate::i18n::tr("White letters on a black box"));
                 });
@@ -3676,19 +3715,31 @@ impl Designer {
                         .weak(),
                     );
                 }
-                ui.horizontal(|ui| {
-                    ui.selectable_value(align, TextAlign::Left, crate::i18n::tr("Left"));
-                    ui.selectable_value(align, TextAlign::Center, crate::i18n::tr("Center"));
-                    ui.selectable_value(align, TextAlign::Right, crate::i18n::tr("Right"));
-                });
-                ui.checkbox(&mut o.options.wrap, crate::i18n::tr("Wrap long lines"))
-                    .on_hover_text(crate::i18n::tr(
-                        "Break lines at spaces so they fit the box width",
-                    ));
-                ui.checkbox(&mut o.options.fit, crate::i18n::tr("Shrink to fit the box"))
-                    .on_hover_text(crate::i18n::tr(
-                        "Make the text smaller until all of it fits inside the box",
-                    ));
+                if curved {
+                    // These settings are about a straight line of text; hiding them keeps the
+                    // panel honest and leaves room for the curve controls below.
+                    ui.label(
+                        RichText::new(crate::i18n::tr(
+                            "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+                        ))
+                        .small()
+                        .weak(),
+                    );
+                } else {
+                    ui.horizontal(|ui| {
+                        ui.selectable_value(align, TextAlign::Left, crate::i18n::tr("Left"));
+                        ui.selectable_value(align, TextAlign::Center, crate::i18n::tr("Center"));
+                        ui.selectable_value(align, TextAlign::Right, crate::i18n::tr("Right"));
+                    });
+                    ui.checkbox(&mut o.options.wrap, crate::i18n::tr("Wrap long lines"))
+                        .on_hover_text(crate::i18n::tr(
+                            "Break lines at spaces so they fit the box width",
+                        ));
+                    ui.checkbox(&mut o.options.fit, crate::i18n::tr("Shrink to fit the box"))
+                        .on_hover_text(crate::i18n::tr(
+                            "Make the text smaller until all of it fits inside the box",
+                        ));
+                }
                 ui.horizontal(|ui| {
                     ui.label(crate::i18n::tr("Line spacing"));
                     ui.add(
@@ -3700,6 +3751,68 @@ impl Designer {
                     )
                     .accessible_name(crate::i18n::tr("Line spacing multiplier"));
                 });
+                let mut curve_on = curved;
+                if ui
+                    .checkbox(&mut curve_on, crate::i18n::tr("Curve text along an arc"))
+                    .on_hover_text(crate::i18n::tr(
+                        "Set the letters on a circle, as on the rim of a round label",
+                    ))
+                    .changed()
+                {
+                    o.options.curve = curve_on.then_some(TextCurve::default());
+                }
+                if let Some(curve) = o.options.curve {
+                    let mut edited = curve;
+                    ui.horizontal(|ui| {
+                        ui.label(crate::i18n::tr("Radius"));
+                        ui.add(
+                            egui::DragValue::new(&mut edited.radius_mm)
+                                .range(1.0..=2000.0)
+                                .speed(0.2)
+                                .max_decimals(1)
+                                .suffix(" mm"),
+                        )
+                        .accessible_name(crate::i18n::tr("Radius in millimeters"));
+                    });
+                    ui.horizontal(|ui| {
+                        ui.label(crate::i18n::tr("From"));
+                        ui.add(
+                            egui::DragValue::new(&mut edited.start_deg)
+                                .range(-360.0..=360.0)
+                                .speed(0.5)
+                                .max_decimals(1)
+                                .suffix("°"),
+                        )
+                        .accessible_name(crate::i18n::tr("Start angle in degrees"));
+                        ui.label(crate::i18n::tr("To"));
+                        ui.add(
+                            egui::DragValue::new(&mut edited.end_deg)
+                                .range(-360.0..=360.0)
+                                .speed(0.5)
+                                .max_decimals(1)
+                                .suffix("°"),
+                        )
+                        .accessible_name(crate::i18n::tr("End angle in degrees"));
+                    });
+                    ui.label(
+                        RichText::new(crate::i18n::tr(
+                            "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+                        ))
+                        .small()
+                        .weak(),
+                    );
+                    o.options.curve = Some(edited);
+                    // The arc has to fit in the object's box, so grow the box around its centre
+                    // rather than clipping the letters away.
+                    let needed = edited.radius_mm * 2. + font_pt.max(3.) * 25.4 / 72. * 2.;
+                    if o.width_mm < needed || o.height_mm < needed {
+                        let (cx, cy) = (o.x_mm + o.width_mm / 2., o.y_mm + o.height_mm / 2.);
+                        o.width_mm = o.width_mm.max(needed);
+                        o.height_mm = o.height_mm.max(needed);
+                        o.x_mm = cx - o.width_mm / 2.;
+                        o.y_mm = cy - o.height_mm / 2.;
+                    }
+                }
             }
             Element::Barcode {
                 kind,
@@ -4709,6 +4822,7 @@ pub(crate) fn template_icon(name: &str) -> &'static str {
         "Price and barcode" => "Price and barcode",
         "Shelf barcode" => "Shelf barcode",
         "Small product QR" => "Small product QR",
+        "Round 2 in" => "Add Ellipse",
         _ => "Add Rectangle",
     }
 }
@@ -6441,6 +6555,17 @@ mod document_lifecycle_tests {
     use super::*;
 
     #[test]
+    fn printing_by_hand_uses_the_copies_box_and_one_by_default() {
+        let settings = Settings::default();
+        let mut designer = Designer::new();
+        assert_eq!(designer.print_settings(&settings).copies, 1);
+        designer.copies = 3;
+        assert_eq!(designer.print_settings(&settings).copies, 3);
+        designer.copies = 0;
+        assert_eq!(designer.print_settings(&settings).copies, 1);
+    }
+
+    #[test]
     fn inspector_layer_moves_once_and_disables_the_boundary_action() {
         let ctx = egui::Context::default();
         let mut designer = Designer::new();
@@ -7460,21 +7585,26 @@ mod overlap_footer_symbol_tests {
     struct Harness {
         ctx: egui::Context,
         settings: Settings,
+        size: Vec2,
     }
     impl Harness {
         fn new() -> Self {
+            Self::sized(1400., 2400.)
+        }
+        fn sized(width: f32, height: f32) -> Self {
             let ctx = egui::Context::default();
             ctx.enable_accesskit();
             Self {
                 ctx,
                 settings: Settings::default(),
+                size: Vec2::new(width, height),
             }
         }
         fn frame(&self, designer: &mut Designer, events: Vec<egui::Event>) -> egui::FullOutput {
             let mut output = self.ctx.run_ui(
                 egui::RawInput {
                     events,
-                    screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(1400., 2400.))),
+                    screen_rect: Some(Rect::from_min_size(Pos2::ZERO, self.size)),
                     ..Default::default()
                 },
                 |root| designer.show(root, &self.settings, &[]),
@@ -7786,6 +7916,21 @@ mod overlap_footer_symbol_tests {
         assert!(print.x0 > label.x1, "Print is right of the menus");
         // The properties panel opened on the Object tab for the selection.
         assert_eq!(designer.inspector_tab, InspectorTab::Object);
+    }
+
+    #[test]
+    fn the_toolbar_stays_one_row_on_a_narrow_window() {
+        // A wrapped toolbar row once grew the top panel to the whole window and pushed the
+        // canvas and properties off screen, which translations with longer labels hit first.
+        let harness = Harness::sized(900., 700.);
+        let (mut designer, _, _) = overlapping_design();
+        let output = harness.settle(&mut designer);
+        let print = node(&output, PRINT).unwrap().bounds().unwrap();
+        assert!(print.y1 < 120., "the toolbar grew: Print is at {print:?}");
+        assert!(
+            node(&output, "Object").is_some(),
+            "the properties panel is gone"
+        );
     }
 
     #[test]

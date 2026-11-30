@@ -4,7 +4,7 @@ group: Start here
 summary: Install ThermalPrint, set up your printer, and print your first label.
 -->
 <h2 id="windows-11">Windows 11</h2>
-<p>Install the latest ThermalPrint for Windows 11 x64 from the <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. The Windows version is <strong>free</strong>: no price, no trial, and nothing to unlock, the same as on Linux. ThermalPrint’s source code is MIT-licensed on both platforms. If it has been useful to you, please consider <a href="https://paypal.me/AlexisRios">a donation through PayPal</a> to support its development. The package includes PDFium for PDF import. This guide covers <strong>version 0.21.0</strong>; Store updates become available after Microsoft certification. Check your installed version in <strong>About ThermalPrint</strong>.</p>
+<p>Install the latest ThermalPrint for Windows 11 x64 from the <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. The Windows version is <strong>free</strong>: no price, no trial, and nothing to unlock, the same as on Linux. ThermalPrint’s source code is MIT-licensed on both platforms. If it has been useful to you, please consider <a href="https://paypal.me/AlexisRios">a donation through PayPal</a> to support its development. The package includes PDFium for PDF import. This guide covers <strong>version 0.22.0</strong>; Store updates become available after Microsoft certification. Check your installed version in <strong>About ThermalPrint</strong>.</p>
 <ol>
   <li>Connect your printer and add it in <strong>Settings → Bluetooth &amp; devices → Printers &amp; scanners</strong>. If prompted, install the Windows driver for your printer model.</li>
   <li>Open <strong>ThermalPrint</strong> from the Start menu. In <strong>Print Center</strong>, choose <strong>Set up printer and label stock</strong> and follow its steps. Choose your printer first; use <strong>Refresh printers</strong> if it is missing.</li>
@@ -61,6 +61,7 @@ cargo run --release --locked</code></pre>
   <li><strong>Print the alignment test</strong> if you like (<a href="print-center.html#alignment-and-printer-profiles">details</a>).</li>
 </ol>
 <p>ThermalPrint remembers your printer, media, and other choices, separately for each printer.</p>
+{{figure:home|The Home screen on first launch, with the Create new label and Open existing labels cards above the template grid|Home is the first screen: start a new label, open existing labels, or pick a template.}}
 
 <h2 id="your-first-label">Your first label</h2>
 <p>There are two common ways to begin. Pick the one that matches what you have in front of you.</p>

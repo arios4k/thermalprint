@@ -55,6 +55,28 @@ pub enum LabelShape {
 fn is_rectangle_label(shape: &LabelShape) -> bool {
     *shape == LabelShape::Rectangle
 }
+/// Lettering that follows an arc instead of a straight line, as around the rim of a round
+/// sticker. Angles are degrees clockwise from the top of the arc (twelve o'clock); the text is
+/// centred between them. An `end_deg` below `start_deg` runs the other way, which turns the
+/// letters to read from the outside, as at the bottom of a badge.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct TextCurve {
+    /// Distance from the centre of the text box to the letter baseline, in millimeters.
+    pub radius_mm: f32,
+    /// Where the arc begins, in degrees clockwise from the top.
+    pub start_deg: f32,
+    /// Where the arc ends, in degrees clockwise from the top.
+    pub end_deg: f32,
+}
+impl Default for TextCurve {
+    fn default() -> Self {
+        Self {
+            radius_mm: 20.,
+            start_deg: -60.,
+            end_deg: 60.,
+        }
+    }
+}
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type")]
 pub enum Element {
@@ -151,6 +173,8 @@ pub struct ObjectOptions {
     pub barcode_text_pt: f32,
     /// Barcode: put the readable text above the bars.
     pub text_above: bool,
+    /// Text: follow an arc instead of a straight line. `None` keeps straight text.
+    pub curve: Option<TextCurve>,
     pub qr_level: QrLevel,
     /// QR: a picture shown in the middle of the code, as base64 PNG data. Empty for none.
     pub qr_logo: String,
@@ -174,6 +198,7 @@ impl Default for ObjectOptions {
             invert: false,
             barcode_text_pt: 0.,
             text_above: false,
+            curve: None,
             qr_level: QrLevel::Medium,
             qr_logo: String::new(),
             qr_logo_percent: QR_LOGO_DEFAULT_PERCENT,
@@ -199,6 +224,24 @@ impl ObjectOptions {
         }
         if !self.font.is_empty() && !crate::fonts::is_valid_name(&self.font) {
             bail!("{}", crate::i18n::tr("Invalid font name"));
+        }
+        if let Some(curve) = self.curve {
+            if !curve.radius_mm.is_finite() || !(1.0..=2000.).contains(&curve.radius_mm) {
+                bail!("{}", crate::i18n::tr("Invalid curve radius"));
+            }
+            if !curve.start_deg.is_finite()
+                || !curve.end_deg.is_finite()
+                || curve.start_deg.abs() > 3600.
+                || curve.end_deg.abs() > 3600.
+            {
+                bail!("{}", crate::i18n::tr("Invalid curve angle"));
+            }
+            if (curve.end_deg - curve.start_deg).abs() < 1. {
+                bail!(
+                    "{}",
+                    crate::i18n::tr("The curve needs an arc of at least 1 degree")
+                );
+            }
         }
         if self.qr_logo.len() > QR_LOGO_MAX_BASE64 {
             bail!("{}", crate::i18n::tr("QR logo is too large"));
@@ -259,6 +302,36 @@ pub enum Alignment {
 pub enum Axis {
     Horizontal,
     Vertical,
+}
+
+/// How far a curved text's lettering reaches from the label centre, in millimeters: the arc
+/// itself, plus about one em for the height of the letters.
+fn curved_text_reach(
+    object: &DesignObject,
+    text: &str,
+    font_pt: f32,
+    curve: TextCurve,
+    centre: (f32, f32),
+) -> f32 {
+    let em = font_pt.max(3.) * 25.4 / 72.;
+    let radius = curve.radius_mm;
+    let box_centre = (
+        object.x_mm + object.width_mm / 2.,
+        object.y_mm + object.height_mm / 2.,
+    );
+    let span = (curve.end_deg - curve.start_deg).to_radians().abs();
+    let middle = ((curve.start_deg + curve.end_deg) / 2. + object.rotation).to_radians();
+    // Roughly the width the letters take on the arc, never more than the whole arc.
+    let used = (text.chars().count() as f32 * em * 0.55).min(span * radius);
+    let half = (used / 2. / radius).min(span / 2.);
+    let mut reach: f32 = 0.;
+    for step in 0..=16 {
+        let angle = middle - half + 2. * half * step as f32 / 16.;
+        let x = box_centre.0 + radius * angle.sin();
+        let y = box_centre.1 - radius * angle.cos();
+        reach = reach.max(((x - centre.0).powi(2) + (y - centre.1).powi(2)).sqrt());
+    }
+    reach + em
 }
 
 fn outline(object: &DesignObject) -> (f32, f32, f32, f32) {
@@ -568,6 +641,13 @@ impl LabelDocument {
         self.objects
             .iter()
             .filter(|o| {
+                if let (Element::Text { text, font_pt, .. }, Some(curve)) =
+                    (&o.element, o.options.curve)
+                {
+                    // Curved text fills a box the size of the sticker, so its corners say
+                    // nothing about where the letters are: judge the arc instead.
+                    return curved_text_reach(o, text, *font_pt, curve, (cx, cy)) > radius + 0.05;
+                }
                 let (x0, y0, x1, y1) = outline(o);
                 [(x0, y0), (x1, y0), (x0, y1), (x1, y1)]
                     .iter()
@@ -702,6 +782,20 @@ impl LabelDocument {
         Ok(d)
     }
 }
+/// The diameters round die-cut stock is sold in, as the label and its menu name them. The Label
+/// Designer's size menu and Print Center's output sizes both read this list, so the two can
+/// never offer different sizes. Any other diameter is typed into the Diameter field.
+pub const ROUND_STOCK_MM: &[(&str, f32)] = &[
+    ("1 in (25.4 mm)", 25.4),
+    ("1.5 in (38.1 mm)", 38.1),
+    ("2 in (50.8 mm)", 50.8),
+    ("2.25 in (57.2 mm)", 57.15),
+    ("2.5 in (63.5 mm)", 63.5),
+    ("3 in (76.2 mm)", 76.2),
+    ("3.5 in (88.9 mm)", 88.9),
+    ("4 in (101.6 mm)", 101.6),
+];
+
 #[derive(Clone)]
 pub struct Template {
     pub name: &'static str,
@@ -800,7 +894,38 @@ pub const TEMPLATES: &[Template] = &[
         width_mm: 38.1,
         height_mm: 25.4,
     },
+    Template {
+        name: "Round 2 in",
+        description: "Round product sticker with a QR code",
+        width_mm: 50.8,
+        height_mm: 50.8,
+    },
+    Template {
+        name: "Round rim text",
+        description: "Round sticker with lettering along the rim",
+        width_mm: 50.8,
+        height_mm: 50.8,
+    },
 ];
+/// Add text that follows an arc, in a box the size of the whole label so no letter is clipped.
+fn add_curved_text(d: &mut LabelDocument, body: &str, pt: f32, bold: bool, curve: TextCurve) {
+    let (width_mm, height_mm) = (d.width_mm, d.height_mm);
+    let id = d.add(
+        Element::Text {
+            text: body.to_owned(),
+            font_pt: pt,
+            bold,
+            align: TextAlign::Center,
+        },
+        0.,
+        0.,
+        width_mm,
+        height_mm,
+    );
+    if let Some(object) = d.objects.iter_mut().find(|object| object.id == id) {
+        object.options.curve = Some(curve);
+    }
+}
 pub fn from_template(index: usize) -> LabelDocument {
     let t = &TEMPLATES[index.min(TEMPLATES.len() - 1)];
     let mut d = LabelDocument::blank(t.width_mm, t.height_mm);
@@ -1038,6 +1163,52 @@ pub fn from_template(index: usize) -> LabelDocument {
             );
             d.add(code("BIN-A-01"), 5., 16., 91., 17.);
         }
+        16 => {
+            // Lettering that follows the rim of a 2 in circle sticker.
+            d.set_shape(LabelShape::Circle);
+            add_curved_text(
+                &mut d,
+                "THERMALPRINT",
+                7.5,
+                true,
+                TextCurve {
+                    radius_mm: 22.,
+                    start_deg: -62.,
+                    end_deg: 62.,
+                },
+            );
+            add_curved_text(
+                &mut d,
+                "ROUND LABEL",
+                6.,
+                false,
+                TextCurve {
+                    radius_mm: 22.,
+                    start_deg: 242.,
+                    end_deg: 118.,
+                },
+            );
+        }
+        15 => {
+            // Round die-cut stock: everything outside the 2 in circle prints white.
+            d.set_shape(LabelShape::Circle);
+            d.add(
+                Element::Qr {
+                    data: "https://example.com".into(),
+                },
+                13.4,
+                6.,
+                24.,
+                24.,
+            );
+            d.add(
+                text("SKU-001", 9., false, TextAlign::Center),
+                8.,
+                34.,
+                34.8,
+                6.,
+            );
+        }
         14 => {
             d.add(
                 text(crate::i18n::tr("PRODUCT"), 8., true, TextAlign::Left),
@@ -1105,6 +1276,116 @@ mod tests {
             assert_eq!(d, read);
         }
     }
+    #[test]
+    fn curved_text_saves_loads_and_is_validated() {
+        let doc = from_template(16);
+        assert_eq!(
+            doc.objects
+                .iter()
+                .filter(|object| object.options.curve.is_some())
+                .count(),
+            2,
+            "both rim texts follow an arc"
+        );
+        let saved = serde_json::to_value(&doc).unwrap();
+        let loaded: LabelDocument = serde_json::from_value(saved.clone()).unwrap();
+        assert_eq!(serde_json::to_value(&loaded).unwrap(), saved);
+        // A design saved before curves existed carries no curve and stays straight.
+        let straight = serde_json::json!({
+            "version": 1, "title": "t", "width_mm": 50.8, "height_mm": 50.8,
+            "serial_number": 1, "objects": [{
+                "id": 1, "x_mm": 0.0, "y_mm": 0.0, "width_mm": 50.8, "height_mm": 10.0,
+                "rotation": 0.0, "element": {
+                    "type": "Text", "text": "x", "font_pt": 10.0, "bold": false,
+                    "align": "Center"
+                }, "options": {"fit": true}
+            }], "next_id": 2
+        });
+        let older: LabelDocument = serde_json::from_value(straight).unwrap();
+        assert_eq!(older.objects[0].options.curve, None);
+
+        let mut bad = LabelDocument::blank(50.8, 50.8);
+        bad.add(
+            Element::Text {
+                text: "x".into(),
+                font_pt: 10.,
+                bold: false,
+                align: TextAlign::Center,
+            },
+            0.,
+            0.,
+            50.,
+            50.,
+        );
+        bad.objects[0].options.curve = Some(TextCurve {
+            radius_mm: 0.,
+            ..TextCurve::default()
+        });
+        assert!(bad.validate().is_err(), "a radius of zero is refused");
+        bad.objects[0].options.curve = Some(TextCurve {
+            start_deg: 30.,
+            end_deg: 30.2,
+            ..TextCurve::default()
+        });
+        assert!(
+            bad.validate().is_err(),
+            "an arc under one degree is refused"
+        );
+        bad.objects[0].options.curve = Some(TextCurve::default());
+        bad.validate().unwrap();
+    }
+
+    #[test]
+    fn the_round_stock_list_covers_every_size_these_rolls_are_sold_in() {
+        assert_eq!(ROUND_STOCK_MM.len(), 8);
+        assert_eq!(ROUND_STOCK_MM.first().unwrap().1, 25.4);
+        assert_eq!(ROUND_STOCK_MM.last().unwrap().1, 101.6);
+        for &(name, mm) in ROUND_STOCK_MM {
+            assert!((25.4..=101.6).contains(&mm), "{name}");
+            let mut doc = LabelDocument::blank(mm, mm);
+            doc.set_shape(LabelShape::Circle);
+            doc.validate().unwrap();
+            assert_eq!(doc.circle_mm(), (mm / 2., mm / 2., mm), "{name}");
+        }
+    }
+
+    #[test]
+    fn curved_text_is_judged_by_its_letters_not_its_box() {
+        let doc = from_template(16);
+        assert!(
+            doc.objects_outside_shape().is_empty(),
+            "rim lettering sits inside the circle"
+        );
+        let mut far = from_template(16);
+        for object in &mut far.objects {
+            if let Some(curve) = object.options.curve.as_mut() {
+                curve.radius_mm = 30.;
+            }
+        }
+        assert_eq!(
+            far.objects_outside_shape().len(),
+            2,
+            "an arc that crosses the die cut is still named"
+        );
+    }
+
+    #[test]
+    fn the_round_template_is_a_two_inch_circle_whose_content_stays_inside() {
+        let index = TEMPLATES
+            .iter()
+            .position(|template| template.name == "Round 2 in")
+            .expect("the round template is offered");
+        let doc = from_template(index);
+        assert_eq!(doc.shape, LabelShape::Circle);
+        assert_eq!((doc.width_mm, doc.height_mm), (50.8, 50.8));
+        assert_eq!(doc.circle_mm(), (25.4, 25.4, 50.8));
+        assert!(
+            doc.objects_outside_shape().is_empty(),
+            "template content stays inside the circle"
+        );
+        doc.validate().unwrap();
+    }
+
     #[test]
     fn rejects_nonfinite_geometry() {
         let mut d = LabelDocument::blank(50.8, 25.4);

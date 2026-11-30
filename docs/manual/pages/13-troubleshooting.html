@@ -3,6 +3,7 @@ title: Troubleshooting
 group: Reference
 summary: Fixes for printers that are not listed, labels that print wrong, extra blank labels, and more.
 -->
+{{figure:designer-overlap|A barcode outlined in red because it overlaps another object, with the red Overlap banner above the canvas and Print greyed out|A red banner names an overlapping barcode or QR code, and Print stays off until it is moved.}}
 <p>Find your symptom in the table, or jump to a detailed section below. If nothing here helps, <a href="https://github.com/arios4k/thermalprint/issues">open an issue</a> and include your ThermalPrint version (click it in <em>About</em> to copy it), your package type, and your printer model. Leave out personal addresses and tracking numbers.</p>
 
 <h2>Quick table</h2>
@@ -24,6 +25,7 @@ summary: Fixes for printers that are not listed, labels that print wrong, extra 
   <tr><td>A barcode will not scan</td><td><a href="#barcodes-that-do-not-scan">See below.</a></td></tr>
   <tr><td>Text is missing or cut off in a design</td><td>Text does not wrap. Make the box bigger, use the <kbd>Enter</kbd> key for new lines, or reduce the font size.</td></tr>
   <tr><td>Text is cut off even with a big box</td><td>Tick <strong>Wrap long lines</strong> or <strong>Shrink to fit the box</strong> in the text settings.</td></tr>
+  <tr><td>Curved text is smaller than I typed</td><td>The arc limits the text: widen the span from <strong>From</strong> to <strong>To</strong>, raise the <strong>Radius</strong>, or reduce the text so it fits. See <a href="objects.html#curved-text">Curved text</a>.</td></tr>
   <tr><td>My font is not used on another computer</td><td>A design stores only the font name. Install the same font file there with the <strong>T</strong> button in the text settings.</td></tr>
   <tr><td>Print sheet is gray</td><td>The selected printer does not list the chosen paper. Choose one of the sizes in <strong>Paper</strong>, save the sheet as a PDF and print it from another program, or choose a printer that offers the paper.</td></tr>
   <tr><td>A printer says it did not answer, or is paused or offline</td><td>The printer queue is stuck, switched off, or no longer on the network. ThermalPrint stops waiting after a few seconds and keeps working. Turn the printer on, resume or remove the queue in your system's printer settings, then choose <strong>Refresh printers</strong>.</td></tr>

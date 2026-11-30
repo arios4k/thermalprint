@@ -59,6 +59,8 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 - **Get the size right.** Start at **4 × 6 inches** or any size; ThermalPrint explains printer media and matches the output to it. Wide labels can be designed on their side and rotated 90° when they print.
 - **Print Center in three tabs:** **Printer** with a step-by-step setup assistant, **Label stock** profiles you switch, update, and delete from an always-visible **Active profile** menu, and **Recent prints** with confirmed reprints.
 - **Any paper your printer supports.** Label sizes on thermal printers, and Letter, Legal, A4, and more on office printers.
+- **Round labels too.** Round die-cut stickers, such as 2 inch circle thermal labels, print as a circle inside the square stock: the corners stay white and print nothing, and the diameter is set in one step from 1 in to 4 in, in the sizes these rolls are sold in.
+- **Lettering that follows the rim.** Any text can curve along an arc, with a radius and start and end angles, so words run around the edge of a round label.
 - **Print many at once.** Numbered runs, several labels on one sheet of any paper size, and one label per row of a spreadsheet.
 - **Print or export.** Print to a configured system printer, or save a PDF, PNG, SVG, or raster ZPL or TSPL. Zebra-compatible and TSPL shipping printers can also be sent ZPL or TSPL directly.
 

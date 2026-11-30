@@ -36,7 +36,20 @@ summary: Text, barcodes, QR codes, shapes, and images, with every setting.
   <tr><td><strong>Wrap long lines</strong></td><td>Breaks lines at spaces so they fit the box width. A single word longer than the box is broken as well.</td></tr>
   <tr><td><strong>Shrink to fit the box</strong></td><td>Makes the text smaller, down to 3 pt, until all of it fits inside the box.</td></tr>
   <tr><td><strong>Line spacing</strong></td><td>A multiplier from 0.5 to 3 for the space between lines (1 to start).</td></tr>
+  <tr><td><strong>Curve text along an arc</strong></td><td>Sets the letters on a circle instead of a straight line. See <a href="#curved-text">Curved text</a>.</td></tr>
 </table>
+
+<h3 id="curved-text">Curved text</h3>
+<p>Tick <strong>Curve text along an arc</strong> to set the letters on a circle, which is how lettering runs around the rim of a round label. Three controls appear:</p>
+{{figure:designer-curved-text|A round label with lettering curved along its top and bottom rims and the curve controls in the properties panel|Curved text selected: the box grows to hold the arc, and the panel sets its radius and angles.}}
+<table>
+  <tr><th>Setting</th><th>Meaning</th></tr>
+  <tr><td><strong>Radius</strong></td><td>How far the letters sit from the centre of the text box, in millimeters, measured to the letter baseline.</td></tr>
+  <tr><td><strong>From</strong></td><td>Where the text starts, in degrees clockwise from the top of the arc.</td></tr>
+  <tr><td><strong>To</strong></td><td>Where the arc ends, in degrees clockwise from the top.</td></tr>
+</table>
+<p>The text is centered between <strong>From</strong> and <strong>To</strong> and shrinks when the word is too long for that arc, so letters never overlap or run past the ends. The box grows around its centre to hold the whole arc, so you can drop the text object over the middle of a round label and set the radius to the distance of its rim.</p>
+<p>Angles run clockwise from twelve o'clock, so <code>-60°</code> to <code>60°</code> sets a word across the top of a circle. For lettering along the bottom that still reads normally, run the arc the other way: <strong>From</strong> <code>242°</code> and <strong>To</strong> <code>118°</code>, as the <strong>Round rim text</strong> template does. Each line of a multi-line text runs on its own circle, one font size further out. While the curve is on, <strong>Left</strong> / <strong>Center</strong> / <strong>Right</strong>, <strong>Wrap long lines</strong>, <strong>Shrink to fit the box</strong>, and <strong>Italic</strong> do not apply; <strong>Inverse</strong> works as on straight text. Curved text appears in the preview, in PDF and PNG exports, in Print Center, and on sheets.</p>
 
 <h3 id="fonts">Fonts</h3>
 <p>Select a text object and click its font button (it shows the current font) to open <strong>Choose a font</strong>. Each font's name is drawn in that font, so you can see how it looks, with its plain name on the right. Type in <strong>Search fonts</strong> to narrow the list by name, then click a font to use it; the window closes. <kbd>Esc</kbd> or the window's close button closes it without changing the font. The list has three groups:</p>

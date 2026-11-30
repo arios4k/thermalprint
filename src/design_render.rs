@@ -3,7 +3,7 @@
 use crate::{
     design::{
         BarcodeKind, DesignObject, Element, ImageMode, LabelDocument, LabelShape, ObjectOptions,
-        QrLevel, ShapeKind, TextAlign,
+        QrLevel, ShapeKind, TextAlign, TextCurve,
     },
     layout::Output,
 };
@@ -296,6 +296,108 @@ fn draw_text(
                         put(im, x, y, color);
                     }
                 }
+            }
+            pen += m.advance_width;
+        }
+    }
+    Ok(())
+}
+/// Draw text that follows an arc: every letter sits on the circle `curve.radius_mm` from the
+/// centre of the text box and turns with it, so the word hugs the rim. The text is centred
+/// between the start and end angles and shrinks if it would not fit the arc. Lines of a
+/// multi-line text run on circles further out.
+#[allow(clippy::too_many_arguments)]
+fn draw_curved_text(
+    im: &mut RgbaImage,
+    text: &str,
+    font_pt: f32,
+    bold: bool,
+    dpi: u32,
+    serial: u64,
+    options: &ObjectOptions,
+    curve: &TextCurve,
+) -> Result<()> {
+    let f = crate::fonts::lookup(&options.font, bold).unwrap_or_else(|| font(bold));
+    let expanded = expand(text, serial);
+    let lines: Vec<&str> = expanded.lines().collect();
+    if lines.iter().all(|line| line.trim().is_empty()) {
+        return Ok(());
+    }
+    let radius = curve.radius_mm * dpi as f32 / 25.4;
+    if radius < 1. {
+        bail!(
+            "{}",
+            crate::i18n::tr("The curve radius is too small to print at this resolution")
+        );
+    }
+    let span = (curve.end_deg - curve.start_deg).to_radians();
+    let direction = span.signum();
+    let arc = span.abs() * radius;
+    let spacing = options.line_spacing.clamp(0.5, 3.);
+    let mut px = font_pt * dpi as f32 / 72.;
+    let widest = |px: f32| {
+        lines
+            .iter()
+            .map(|line| advance(f, line, px))
+            .fold(0., f32::max)
+    };
+    let width = widest(px);
+    if width > arc && width > 0. {
+        px = (px * arc / width).max(1.);
+    }
+    let line_height = px * 1.32 * spacing;
+    let middle = ((curve.start_deg + curve.end_deg) / 2.).to_radians();
+    let (cx, cy) = (im.width() as f32 / 2., im.height() as f32 / 2.);
+    if options.inverse {
+        for pixel in im.pixels_mut() {
+            *pixel = black();
+        }
+    }
+    for (row, line) in lines.iter().enumerate() {
+        let row_radius = radius + row as f32 * line_height;
+        let sweep = advance(f, line, px) / row_radius;
+        let start = middle - direction * sweep / 2.;
+        let mut pen = 0.;
+        for c in line.chars() {
+            let (m, bits) = f.rasterize(c, px);
+            if m.width > 0 && m.height > 0 {
+                // Rasterise the letter on its own transparent tile, turn it to the tangent, and
+                // land its advance origin on the arc.
+                let pad = 2u32;
+                let mut tile = RgbaImage::new(m.width as u32 + pad * 2, m.height as u32 + pad * 2);
+                for yy in 0..m.height {
+                    for xx in 0..m.width {
+                        let a = bits[yy * m.width + xx];
+                        if a > 0 {
+                            let colour = if options.inverse {
+                                Rgba([255, 255, 255, a])
+                            } else {
+                                Rgba([0, 0, 0, a])
+                            };
+                            tile.put_pixel(xx as u32 + pad, yy as u32 + pad, colour);
+                        }
+                    }
+                }
+                let angle = start + direction * (pen + m.advance_width / 2.) / row_radius;
+                // Letters on an anticlockwise arc are turned about so they stay readable.
+                let degrees = angle.to_degrees() + if direction < 0. { 180. } else { 0. };
+                let (iw, ih) = (tile.width() as f32, tile.height() as f32);
+                let turned = rotate_layer(tile, degrees)?;
+                let (tw, th) = (turned.width() as f32, turned.height() as f32);
+                let (ax, ay) = (
+                    pad as f32 - m.xmin as f32,
+                    pad as f32 + m.height as f32 + m.ymin as f32,
+                );
+                let (sin, cos) = degrees.to_radians().sin_cos();
+                let (dx, dy) = (ax - iw / 2., ay - ih / 2.);
+                let anchor = (tw / 2. + cos * dx - sin * dy, th / 2. + sin * dx + cos * dy);
+                let point = (cx + row_radius * angle.sin(), cy - row_radius * angle.cos());
+                imageops::overlay(
+                    im,
+                    &turned,
+                    (point.0 - anchor.0).round() as i64,
+                    (point.1 - anchor.1).round() as i64,
+                );
             }
             pen += m.advance_width;
         }
@@ -804,7 +906,12 @@ fn render_object(o: &DesignObject, dpi: u32, serial: u64) -> Result<RgbaImage> {
             font_pt,
             bold,
             align,
-        } => draw_text(&mut im, text, *font_pt, *bold, *align, dpi, serial, options)?,
+        } => match options.curve {
+            Some(curve) => {
+                draw_curved_text(&mut im, text, *font_pt, *bold, dpi, serial, options, &curve)?
+            }
+            None => draw_text(&mut im, text, *font_pt, *bold, *align, dpi, serial, options)?,
+        },
         Element::Barcode {
             kind,
             data,
@@ -1216,6 +1323,160 @@ mod tests {
             let result = render_label(&d, 203);
             assert!(result.is_ok(), "{}: {:?}", d.title, result.err());
         }
+    }
+
+    #[test]
+    fn every_round_stock_size_prints_only_inside_its_circle() {
+        for mm in [25.4_f32, 38.1, 50.8, 57.15, 63.5, 76.2, 88.9, 101.6] {
+            let mut doc = LabelDocument::blank(mm, mm);
+            doc.set_shape(LabelShape::Circle);
+            doc.add(
+                Element::Shape {
+                    kind: ShapeKind::Rectangle,
+                    stroke_mm: 0.4,
+                    filled: true,
+                },
+                0.,
+                0.,
+                mm,
+                mm,
+            );
+            let out = render_label(&doc, 203).unwrap();
+            let (w, h) = (out.image.width(), out.image.height());
+            assert_eq!((out.width_mm, out.height_mm), (mm, mm), "{mm} mm page");
+            assert_eq!(
+                out.image.get_pixel(0, 0),
+                &Rgb([255, 255, 255]),
+                "{mm} mm corner"
+            );
+            assert_eq!(
+                out.image.get_pixel(w - 1, h - 1),
+                &Rgb([255, 255, 255]),
+                "{mm} mm corner"
+            );
+            assert_eq!(
+                out.image.get_pixel(w / 2, h / 2),
+                &Rgb([0, 0, 0]),
+                "{mm} mm centre"
+            );
+        }
+    }
+
+    #[test]
+    fn a_round_label_works_at_any_typed_diameter_and_on_an_oblong_canvas() {
+        // Any diameter the Diameter field accepts, including ones not offered as presets.
+        for mm in [10_f32, 41.3, 120., 200.] {
+            let mut doc = LabelDocument::blank(mm, mm);
+            doc.set_shape(LabelShape::Circle);
+            doc.add(
+                Element::Shape {
+                    kind: ShapeKind::Rectangle,
+                    stroke_mm: 0.4,
+                    filled: true,
+                },
+                0.,
+                0.,
+                mm,
+                mm,
+            );
+            let out = render_label(&doc, 203).unwrap();
+            assert_eq!((out.width_mm, out.height_mm), (mm, mm), "{mm} mm page");
+            assert_eq!(out.image.get_pixel(0, 0), &Rgb([255, 255, 255]));
+            assert_eq!(
+                out.image
+                    .get_pixel(out.image.width() / 2, out.image.height() / 2),
+                &Rgb([0, 0, 0])
+            );
+        }
+        // A hand-edited or older design with an oblong canvas inscribes the circle in the
+        // shorter side and centers it.
+        let mut doc = LabelDocument::blank(80., 50.);
+        doc.set_shape(LabelShape::Circle);
+        doc.width_mm = 80.;
+        doc.height_mm = 50.;
+        assert_eq!(doc.circle_mm(), (40., 25., 50.));
+        doc.add(
+            Element::Shape {
+                kind: ShapeKind::Rectangle,
+                stroke_mm: 0.4,
+                filled: true,
+            },
+            0.,
+            0.,
+            80.,
+            50.,
+        );
+        let out = render_label(&doc, 203).unwrap();
+        assert_eq!(out.image.get_pixel(0, 0), &Rgb([255, 255, 255]));
+        assert_eq!(
+            out.image
+                .get_pixel(out.image.width() / 2, out.image.height() / 2),
+            &Rgb([0, 0, 0])
+        );
+    }
+
+    #[test]
+    fn curved_text_follows_the_rim_of_a_round_label() {
+        let doc = crate::design::from_template(
+            crate::design::TEMPLATES
+                .iter()
+                .position(|template| template.name == "Round rim text")
+                .expect("the rim text template is offered"),
+        );
+        let out = render_label(&doc, 203).unwrap();
+        let (w, h) = (out.image.width() as i32, out.image.height() as i32);
+        let ink = |x: i32, y: i32| out.image.get_pixel(x as u32, y as u32)[0] < 128;
+        let top = |x: i32| (0..h).find(|&y| ink(x, y)).unwrap_or(h);
+        // A few columns at once, so a gap between two letters does not decide the answer.
+        let top_at = |x: i32| (x - 2..=x + 2).map(top).min().unwrap_or(h);
+        // Lettering on the top rim and on the bottom rim.
+        assert!((0..h / 2).any(|y| ink(w / 2, y)), "top rim lettering");
+        assert!((h / 2..h).any(|y| ink(w / 2, y)), "bottom rim lettering");
+        // It follows the arc: the top of the letters drops as the arc turns away from the top.
+        assert!(
+            top_at(w / 2) + 8 < top_at(w / 2 + w / 5),
+            "centre {} vs a fifth of the width out {}",
+            top_at(w / 2),
+            top_at(w / 2 + w / 5)
+        );
+        // The round die cut still whites out the corners of the square stock.
+        assert_eq!(out.image.get_pixel(0, 0), &Rgb([255, 255, 255]));
+    }
+
+    #[test]
+    fn curved_text_shrinks_to_stay_on_its_arc() {
+        let mut doc = LabelDocument::blank(60., 60.);
+        let id = doc.add(
+            Element::Text {
+                text: "ENVIRONMENTALLY".into(),
+                font_pt: 20.,
+                bold: false,
+                align: TextAlign::Center,
+            },
+            0.,
+            0.,
+            60.,
+            60.,
+        );
+        doc.objects
+            .iter_mut()
+            .find(|object| object.id == id)
+            .unwrap()
+            .options
+            .curve = Some(TextCurve {
+            radius_mm: 24.,
+            start_deg: -10.,
+            end_deg: 10.,
+        });
+        let out = render_label(&doc, 203).unwrap();
+        let (w, h) = (out.image.width() as i32, out.image.height() as i32);
+        let ink = |x: i32, y: i32| out.image.get_pixel(x as u32, y as u32)[0] < 128;
+        let band_has_ink = |y0: i32, y1: i32| (y0..y1).any(|y| (0..w).any(|x| ink(x, y)));
+        assert!(band_has_ink(0, h / 2), "the word sits on the top arc");
+        assert!(
+            !band_has_ink(h / 2, h),
+            "a word longer than a 20° arc shrinks instead of wrapping round the circle"
+        );
     }
 
     #[test]

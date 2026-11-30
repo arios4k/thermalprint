@@ -3380,6 +3380,59 @@ const ES: &[(&str, &str)] = &[
         "Diámetro de la etiqueta en milímetros",
     ),
     ("Common sizes", "Tamaños comunes"),
+    ("Round 2 in", "Redonda de 2 pulgadas"),
+    (
+        "Round product sticker with a QR code",
+        "Pegatina redonda de producto con código QR",
+    ),
+    ("Curve text along an arc", "Curvar el texto en un arco"),
+    (
+        "Set the letters on a circle, as on the rim of a round label",
+        "Coloca las letras sobre un círculo, como en el borde de una etiqueta redonda",
+    ),
+    ("Radius", "Radio"),
+    ("Radius in millimeters", "Radio en milímetros"),
+    ("From", "Desde"),
+    ("Start angle in degrees", "Ángulo inicial en grados"),
+    ("To", "Hasta"),
+    ("End angle in degrees", "Ángulo final en grados"),
+    (
+        "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+        "Los ángulos avanzan en sentido horario desde arriba. El texto se centra entre Desde y Hasta y se reduce si no cabe.",
+    ),
+    ("Invalid curve radius", "Radio de curva no válido"),
+    ("Invalid curve angle", "Ángulo de curva no válido"),
+    (
+        "The curve needs an arc of at least 1 degree",
+        "La curva necesita un arco de al menos 1 grado",
+    ),
+    (
+        "The curve radius is too small to print at this resolution",
+        "El radio de la curva es demasiado pequeño para imprimir a esta resolución",
+    ),
+    ("Round rim text", "Texto en el borde"),
+    (
+        "Round sticker with lettering along the rim",
+        "Pegatina redonda con texto en el borde",
+    ),
+    (
+        "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+        "La alineación, el ajuste de línea, la reducción para encajar y la cursiva no se aplican al texto curvo.",
+    ),
+    (
+        "Copies of this label to print",
+        "Copias de esta etiqueta para imprimir",
+    ),
+    (
+        "How many copies of this label to print. Labels printed automatically always print one copy.",
+        "Cuántas copias de esta etiqueta imprimir. Las etiquetas que se imprimen automáticamente siempre imprimen una copia.",
+    ),
+    ("Labels & design", "Etiquetas y diseño"),
+    ("Curved text", "Texto curvo"),
+    (
+        "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
+        "Texto sobre un círculo: un radio y ángulos inicial y final colocan las letras en un arco, como en el borde de una etiqueta redonda.",
+    ),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -6535,6 +6588,59 @@ const DE: &[(&str, &str)] = &[
         "Etikettendurchmesser in Millimetern",
     ),
     ("Common sizes", "Gängige Größen"),
+    ("Round 2 in", "Rund 2 Zoll"),
+    (
+        "Round product sticker with a QR code",
+        "Rundes Produktetikett mit QR-Code",
+    ),
+    ("Curve text along an arc", "Text im Bogen krümmen"),
+    (
+        "Set the letters on a circle, as on the rim of a round label",
+        "Setzt die Buchstaben auf einen Kreis, wie am Rand eines runden Etiketts",
+    ),
+    ("Radius", "Radius"),
+    ("Radius in millimeters", "Radius in Millimetern"),
+    ("From", "Von"),
+    ("Start angle in degrees", "Startwinkel in Grad"),
+    ("To", "Bis"),
+    ("End angle in degrees", "Endwinkel in Grad"),
+    (
+        "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+        "Winkel laufen im Uhrzeigersinn von oben. Der Text wird zwischen Von und Bis zentriert und verkleinert, wenn er nicht passt.",
+    ),
+    ("Invalid curve radius", "Ungültiger Kurvenradius"),
+    ("Invalid curve angle", "Ungültiger Kurvenwinkel"),
+    (
+        "The curve needs an arc of at least 1 degree",
+        "Die Kurve braucht einen Bogen von mindestens 1 Grad",
+    ),
+    (
+        "The curve radius is too small to print at this resolution",
+        "Der Kurvenradius ist zu klein, um in dieser Auflösung zu drucken",
+    ),
+    ("Round rim text", "Text am Rand"),
+    (
+        "Round sticker with lettering along the rim",
+        "Rundes Etikett mit Schrift am Rand",
+    ),
+    (
+        "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+        "Ausrichtung, Umbruch, Verkleinern und Kursiv gelten für gebogenen Text nicht.",
+    ),
+    (
+        "Copies of this label to print",
+        "Kopien dieses Etiketts zum Drucken",
+    ),
+    (
+        "How many copies of this label to print. Labels printed automatically always print one copy.",
+        "Wie viele Kopien dieses Etiketts gedruckt werden. Automatisch gedruckte Etiketten drucken immer eine Kopie.",
+    ),
+    ("Labels & design", "Etiketten & Gestaltung"),
+    ("Curved text", "Gebogener Text"),
+    (
+        "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
+        "Text auf einem Kreis: Radius sowie Start- und Endwinkel legen die Buchstaben auf einen Bogen, wie am Rand eines runden Etiketts.",
+    ),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -9780,6 +9886,59 @@ const FR: &[(&str, &str)] = &[
         "Diamètre de l’étiquette en millimètres",
     ),
     ("Common sizes", "Tailles courantes"),
+    ("Round 2 in", "Ronde 2 pouces"),
+    (
+        "Round product sticker with a QR code",
+        "Autocollant rond de produit avec code QR",
+    ),
+    ("Curve text along an arc", "Courber le texte sur un arc"),
+    (
+        "Set the letters on a circle, as on the rim of a round label",
+        "Place les lettres sur un cercle, comme sur le bord d'une étiquette ronde",
+    ),
+    ("Radius", "Rayon"),
+    ("Radius in millimeters", "Rayon en millimètres"),
+    ("From", "De"),
+    ("Start angle in degrees", "Angle de départ en degrés"),
+    ("To", "À"),
+    ("End angle in degrees", "Angle de fin en degrés"),
+    (
+        "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+        "Les angles tournent dans le sens horaire depuis le haut. Le texte est centré entre De et À et réduit s'il ne tient pas.",
+    ),
+    ("Invalid curve radius", "Rayon de courbe non valide"),
+    ("Invalid curve angle", "Angle de courbe non valide"),
+    (
+        "The curve needs an arc of at least 1 degree",
+        "La courbe a besoin d'un arc d'au moins 1 degré",
+    ),
+    (
+        "The curve radius is too small to print at this resolution",
+        "Le rayon de la courbe est trop petit pour imprimer à cette résolution",
+    ),
+    ("Round rim text", "Texte sur le bord"),
+    (
+        "Round sticker with lettering along the rim",
+        "Autocollant rond avec texte sur le bord",
+    ),
+    (
+        "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+        "L’alignement, le retour à la ligne, la réduction et l'italique ne s'appliquent pas au texte courbe.",
+    ),
+    (
+        "Copies of this label to print",
+        "Copies de cette étiquette à imprimer",
+    ),
+    (
+        "How many copies of this label to print. Labels printed automatically always print one copy.",
+        "Combien de copies de cette étiquette imprimer. Les étiquettes imprimées automatiquement impriment toujours un seul exemplaire.",
+    ),
+    ("Labels & design", "Étiquettes et design"),
+    ("Curved text", "Texte courbe"),
+    (
+        "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
+        "Texte sur un cercle : un rayon et des angles de début et de fin placent les lettres sur un arc, comme sur le bord d’une étiquette ronde.",
+    ),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -12984,6 +13143,59 @@ const PT: &[(&str, &str)] = &[
         "Diâmetro da etiqueta em milímetros",
     ),
     ("Common sizes", "Tamanhos comuns"),
+    ("Round 2 in", "Redonda de 2 polegadas"),
+    (
+        "Round product sticker with a QR code",
+        "Adesivo redondo de produto com código QR",
+    ),
+    ("Curve text along an arc", "Curvar o texto num arco"),
+    (
+        "Set the letters on a circle, as on the rim of a round label",
+        "Coloca as letras num círculo, como na borda de uma etiqueta redonda",
+    ),
+    ("Radius", "Raio"),
+    ("Radius in millimeters", "Raio em milímetros"),
+    ("From", "De"),
+    ("Start angle in degrees", "Ângulo inicial em graus"),
+    ("To", "Até"),
+    ("End angle in degrees", "Ângulo final em graus"),
+    (
+        "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+        "Os ângulos avançam no sentido horário a partir do topo. O texto é centrado entre De e Até e diminui se não couber.",
+    ),
+    ("Invalid curve radius", "Raio de curva inválido"),
+    ("Invalid curve angle", "Ângulo de curva inválido"),
+    (
+        "The curve needs an arc of at least 1 degree",
+        "A curva precisa de um arco de pelo menos 1 grau",
+    ),
+    (
+        "The curve radius is too small to print at this resolution",
+        "O raio da curva é demasiado pequeno para imprimir nesta resolução",
+    ),
+    ("Round rim text", "Texto na borda"),
+    (
+        "Round sticker with lettering along the rim",
+        "Adesivo redondo com texto na borda",
+    ),
+    (
+        "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+        "O alinhamento, a quebra de linha, a redução para caber e o itálico não se aplicam ao texto curvo.",
+    ),
+    (
+        "Copies of this label to print",
+        "Cópias desta etiqueta para imprimir",
+    ),
+    (
+        "How many copies of this label to print. Labels printed automatically always print one copy.",
+        "Quantas cópias desta etiqueta imprimir. As etiquetas impressas automaticamente sempre imprimem uma cópia.",
+    ),
+    ("Labels & design", "Etiquetas e design"),
+    ("Curved text", "Texto curvo"),
+    (
+        "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
+        "Texto sobre um círculo: um raio e ângulos inicial e final colocam as letras num arco, como na borda de uma etiqueta redonda.",
+    ),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -16224,6 +16436,59 @@ const IT: &[(&str, &str)] = &[
         "Diametro dell’etichetta in millimetri",
     ),
     ("Common sizes", "Dimensioni comuni"),
+    ("Round 2 in", "Rotonda da 2 pollici"),
+    (
+        "Round product sticker with a QR code",
+        "Adesivo rotondo per prodotto con codice QR",
+    ),
+    ("Curve text along an arc", "Curva il testo su un arco"),
+    (
+        "Set the letters on a circle, as on the rim of a round label",
+        "Mette le lettere su un cerchio, come sul bordo di un'etichetta rotonda",
+    ),
+    ("Radius", "Raggio"),
+    ("Radius in millimeters", "Raggio in millimetri"),
+    ("From", "Da"),
+    ("Start angle in degrees", "Angolo iniziale in gradi"),
+    ("To", "A"),
+    ("End angle in degrees", "Angolo finale in gradi"),
+    (
+        "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+        "Gli angoli procedono in senso orario dall'alto. Il testo è centrato tra Da e A e si riduce se non entra.",
+    ),
+    ("Invalid curve radius", "Raggio della curva non valido"),
+    ("Invalid curve angle", "Angolo della curva non valido"),
+    (
+        "The curve needs an arc of at least 1 degree",
+        "La curva richiede un arco di almeno 1 grado",
+    ),
+    (
+        "The curve radius is too small to print at this resolution",
+        "Il raggio della curva è troppo piccolo per stampare a questa risoluzione",
+    ),
+    ("Round rim text", "Testo sul bordo"),
+    (
+        "Round sticker with lettering along the rim",
+        "Adesivo rotondo con testo sul bordo",
+    ),
+    (
+        "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+        "Allineamento, ritorno a capo, riduzione e corsivo non si applicano al testo curvo.",
+    ),
+    (
+        "Copies of this label to print",
+        "Copie di questa etichetta da stampare",
+    ),
+    (
+        "How many copies of this label to print. Labels printed automatically always print one copy.",
+        "Quante copie di questa etichetta stampare. Le etichette stampate automaticamente stampano sempre una copia.",
+    ),
+    ("Labels & design", "Etichette e design"),
+    ("Curved text", "Testo curvo"),
+    (
+        "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
+        "Testo su un cerchio: un raggio e angoli iniziale e finale dispongono le lettere su un arco, come sul bordo di un’etichetta rotonda.",
+    ),
 ];
 
 #[cfg(test)]

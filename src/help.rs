@@ -51,6 +51,10 @@ pub const TERMS: &[(&str, &str)] = &[
         "Stock keeping unit: your own identifier for a product or inventory item.",
     ),
     (
+        "Curved text",
+        "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
+    ),
+    (
         "JPEG",
         "A compressed photo format. Compression can blur barcode edges; prefer PDF or PNG when available.",
     ),
@@ -197,6 +201,7 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
                         &["PDF", "PNG", "SVG", "JPEG", "TIFF", "BMP", "WebP"][..],
                     ),
                     ("Barcodes & inventory", &["QR", "EAN", "UPC", "SKU"][..]),
+                    ("Labels & design", &["Curved text"][..]),
                 ] {
                     let matches: Vec<_> = terms
                         .iter()
@@ -228,6 +233,7 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
                             "QR" => "Add QR code",
                             "EAN" | "UPC" => "Add Code 128",
                             "SKU" => "Price tag",
+                            "Curved text" => "Add Ellipse",
                             _ => "Add image / logo...",
                         };
                         egui::Frame::group(ui.style())

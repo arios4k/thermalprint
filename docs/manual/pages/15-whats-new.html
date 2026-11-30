@@ -1,9 +1,25 @@
 <!--
 title: What's new
 group: Reference
-summary: Changes in versions 0.6.0 to 0.21.0, how they work, and where to read more.
+summary: Changes in versions 0.6.0 to 0.22.0, how they work, and where to read more.
 -->
 <p>This page lists what changed recently and links to the full explanation of each tool. Your version is shown in <strong>☰ → About ThermalPrint</strong>.</p>
+
+<h2 id="version-0-22-0">Version 0.22.0</h2>
+<p>Round labels in the circle sizes thermal rolls are sold in, and text that follows the rim.</p>
+<ul>
+  <li><strong>Round die-cut labels.</strong> Print round stickers, such as 2 inch circle thermal labels. The label is the largest circle inside the square stock, and everything outside the circle prints white instead of onto the liner.</li>
+  <li><strong>One size to set.</strong> Tick <strong>Round label (die cut)</strong> on the Label tab and choose the <strong>Diameter</strong>. <strong>Common sizes</strong> offers the diameters these rolls are sold in, from 1 in to 4 in, and any diameter from 1 to 2,000 mm works. See <a href="designer.html#round-labels">Round labels</a>.</li>
+  <li><strong>Nothing outside the circle.</strong> The Designer draws the round stock as a circle, shades the part that will not print, and names any object that reaches outside it. Numbered runs, batches, sheets, PDF and PNG exports, ZPL, and TSPL output all keep the circle.</li>
+  <li><strong>Curved text.</strong> Any text object can follow an arc, with a radius and start and end angles, so lettering can run around the rim of a round label. The new <strong>Round rim text</strong> template shows top and bottom rim text.</li>
+  <li><strong>One-click round labels.</strong> A <strong>Round 2 in</strong> template on Home and in the template menu opens a 2 inch circle sticker with a QR code and a product code, ready to edit.</li>
+  <li><strong>Copies when you print by hand.</strong> A <strong>Copies</strong> box on the Label tab of the Label Designer sets how many copies of the same label to print, 1 to start. Labels that print automatically always print one copy, so an arriving file never becomes a stack. See <a href="designer.html#label-tab">The Label tab</a>.</li>
+  <li><strong>Steady in every language.</strong> The Label Designer toolbar keeps its one row and scrolls sideways when the window is narrow, instead of growing to fill the window; longer Spanish, German, and French button names no longer push the canvas and properties panel out of view.</li>
+  <li><strong>Unchanged for rectangles.</strong> Rectangular labels and designs saved earlier open and print exactly as before.</li>
+</ul>
+<p><a href="print-center.html">Print Center</a> also offers round output sizes from 1 in to 4 in when the printer's driver does not list them. The <a href="settings.html#round-stock-sizes">round stock sizes table</a> lists every diameter and the limits that apply.</p>
+
+{{figure:designer-curved-text|A round 2 in label with curved lettering across its top and bottom rims and the curve controls in the properties panel|Curved text on a round label, new in 0.22.0.}}
 
 <h2 id="version-0-21-0">Version 0.21.0</h2>
 <p>Two offline tools for checking imported labels before printing.</p>
@@ -218,6 +234,7 @@ summary: Changes in versions 0.6.0 to 0.21.0, how they work, and where to read m
 <table>
   <tr><th>Tool</th><th>How it works</th><th>Read more</th></tr>
   <tr><td>Wrap, shrink to fit, line spacing, italic, inverse</td><td>Text settings: wrapping breaks lines at spaces; shrink makes the text smaller until it fits the box; inverse draws white letters on a black box.</td><td><a href="objects.html#text">Text</a></td></tr>
+  <tr><td>Curved text</td><td>Lettering follows an arc instead of a straight line: set the radius and the start and end angles. The text is centered on the arc and shrinks to fit it, which is how words run around the rim of a round label.</td><td><a href="objects.html#curved-text">Curved text</a></td></tr>
   <tr><td>Your own fonts</td><td>The <strong>T</strong> button beside the font list copies a <code>.ttf</code> or <code>.otf</code> file into ThermalPrint. A design stores the font's name only.</td><td><a href="objects.html#text">Text</a></td></tr>
   <tr><td>Image modes</td><td>Original, black and white around a cut-off, or dithered (error diffusion keeps photo shading). Contrast and invert apply first.</td><td><a href="objects.html#images-and-logos">Images and logos</a></td></tr>
   <tr><td>Barcode text and check digits</td><td>Choose the readable text size or put it above the bars. For EAN-13, EAN-8, and UPC-A, enter the digits without the last one and the check digit is added.</td><td><a href="objects.html#barcodes">Barcodes</a></td></tr>

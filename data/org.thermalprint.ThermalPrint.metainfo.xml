@@ -60,6 +60,20 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.22.0" date="2026-11-30">
+      <description>
+        <p>Round die-cut labels, in the circle sizes they are sold in, with text that follows the rim.</p>
+        <ul>
+          <li>Print round stickers such as 2 inch circle thermal labels: the label is a circle inside the square stock, and the corners print white instead of onto the liner.</li>
+          <li>Set the diameter in one step, from 1 in to 4 in in the sizes these rolls are sold in, or type any size from 1 to 2,000 mm.</li>
+          <li>The Label Designer draws round stock as a circle, shades the part that will not print, and names any object that reaches outside it. Numbered runs, batches, sheets, PDF and PNG exports, ZPL, and TSPL keep the circle.</li>
+          <li>Text can follow an arc, with radius and start and end angles, for lettering around the rim of a round label.</li>
+          <li>Round 2 in and Round rim text templates open a 2 inch circle sticker in one click.</li>
+          <li>Print Center offers round output sizes from 1 in to 4 in when the printer's driver does not list them.</li>
+          <li>Rectangular labels and saved designs are unchanged.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.21.0" date="2026-11-28">
       <description>
         <p>New tools for checking imported shipping labels before printing.</p>

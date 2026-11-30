@@ -1,6 +1,6 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
@@ -17,7 +17,7 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 0.21.0\n• Assist Crop suggests a shipping-label region when automatic cropping needs review. It uses a local Tesseract installation with English language data.\n• Check label compares barcodes and QR codes in the original and print-ready images and highlights codes that are missing or unreadable.\n• Both tools run on demand. Automatic printing keeps its existing review rules.",
+      "releaseNotes": "Version 0.22.0\n• Print round die-cut labels, such as 2 inch circle thermal stickers. The label is a circle inside the square stock and the corners print white.\n• Choose 1, 1.5, 2, 2.25, 2.5, 3, 3.5, or 4 in in one step, or type any size.\n• The Designer shows round stock as a circle and names any object that reaches outside it.\n• Text can follow an arc around the rim of a round label, with a radius and start and end angles.\n• Print several copies of a label from the Copies box on the Label tab; labels printed automatically always print one copy.\n• Rectangular labels and saved designs are unchanged.",
       "releaseScreenshots": [
         "docs/store/screenshots/en-us/assist-crop.png",
         "docs/store/screenshots/en-us/label-check.png"
@@ -34,7 +34,7 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 0.21.0\n• El recorte asistido sugiere una zona de la etiqueta de envío cuando el recorte automático requiere revisión. Usa una instalación local de Tesseract con datos en inglés.\n• Comprobar etiqueta compara los códigos de barras y QR del original y de la imagen preparada para imprimir, y resalta los que faltan o no se pueden leer.\n• Ambas herramientas se ejecutan a petición. Se mantienen las reglas de revisión de la impresión automática.",
+      "releaseNotes": "Versión 0.22.0\n• Imprime etiquetas redondas troqueladas, como las pegatinas térmicas circulares de 2 pulgadas. La etiqueta es un círculo dentro del soporte cuadrado y las esquinas se imprimen en blanco.\n• Elige 1, 1,5, 2, 2,25, 2,5, 3, 3,5 o 4 pulgadas en un paso, o escribe cualquier tamaño.\n• El diseñador muestra el soporte redondo como un círculo y nombra los objetos que salen de él.\n• El texto puede seguir un arco por el borde de una etiqueta redonda, con un radio y ángulos inicial y final.\n• Imprime varias copias de una etiqueta desde el cuadro Copias de la pestaña Etiqueta; las etiquetas que se imprimen automáticamente siempre imprimen una copia.\n• Las etiquetas rectangulares y los diseños guardados no cambian.",
       "releaseScreenshots": [
         "docs/store/screenshots/es/assist-crop.png",
         "docs/store/screenshots/es/label-check.png"
@@ -51,7 +51,7 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 0.21.0\n• Die Zuschnitthilfe schlägt einen Bereich für das Versandetikett vor, wenn der automatische Zuschnitt geprüft werden muss. Sie verwendet lokal installiertes Tesseract mit englischen Sprachdaten.\n• Etikett prüfen vergleicht Barcodes und QR-Codes im Original und im Druckbild und markiert fehlende oder unlesbare Codes.\n• Beide Werkzeuge starten auf Anfrage. Für den automatischen Druck gelten die bisherigen Prüfregeln.",
+      "releaseNotes": "Version 0.22.0\n• Runde gestanzte Etiketten drucken, etwa 2-Zoll-Rundetiketten für Thermodrucker. Das Etikett ist ein Kreis im quadratischen Träger, und die Ecken werden weiß gedruckt.\n• 1, 1,5, 2, 2,25, 2,5, 3, 3,5 oder 4 Zoll in einem Schritt wählen, oder eine eigene Größe eingeben.\n• Der Designer zeigt runde Etiketten als Kreis und nennt jedes Objekt, das darüber hinausreicht.\n• Text kann einem Bogen am Rand eines runden Etiketts folgen, mit Radius sowie Start- und Endwinkel.\n• Mehrere Kopien eines Etiketts über das Feld Kopien auf dem Tab Etikett drucken; automatisch gedruckte Etiketten drucken immer eine Kopie.\n• Rechteckige Etiketten und gespeicherte Entwürfe bleiben unverändert.",
       "releaseScreenshots": [
         "docs/store/screenshots/de/assist-crop.png",
         "docs/store/screenshots/de/label-check.png"
@@ -68,7 +68,7 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 0.21.0\n• Le recadrage assisté propose une zone d’étiquette d’expédition lorsque le recadrage automatique doit être vérifié. Il utilise une installation locale de Tesseract avec les données pour l’anglais.\n• Vérifier l’étiquette compare les codes-barres et les codes QR de l’original et de l’image prête à imprimer, et repère les codes manquants ou illisibles.\n• Les deux outils fonctionnent à la demande. Les règles de vérification de l’impression automatique restent en vigueur.",
+      "releaseNotes": "Version 0.22.0\n• Imprimez des étiquettes rondes prédécoupées, comme les autocollants thermiques circulaires de 2 pouces. L’étiquette est un cercle dans le support carré et les coins s’impriment en blanc.\n• Choisissez 1, 1,5, 2, 2,25, 2,5, 3, 3,5 ou 4 pouces en une étape, ou saisissez n’importe quelle taille.\n• Le concepteur affiche le support rond comme un cercle et nomme tout objet qui en dépasse.\n• Le texte peut suivre un arc sur le bord d’une étiquette ronde, avec un rayon et des angles de début et de fin.\n• Imprimez plusieurs copies d’une étiquette depuis la case Copies de l’onglet Étiquette ; les étiquettes imprimées automatiquement impriment toujours un exemplaire.\n• Les étiquettes rectangulaires et les designs enregistrés sont inchangés.",
       "releaseScreenshots": [
         "docs/store/screenshots/fr/assist-crop.png",
         "docs/store/screenshots/fr/label-check.png"
@@ -85,7 +85,7 @@
         "criador rótulos",
         "recortar PDF ZPL"
       ],
-      "releaseNotes": "Versão 0.21.0\n• O recorte assistido sugere uma área da etiqueta de envio quando o recorte automático precisa de revisão. Usa uma instalação local do Tesseract com dados em inglês.\n• Verificar etiqueta compara os códigos de barras e QR do original e da imagem pronta para impressão e destaca os códigos ausentes ou ilegíveis.\n• As duas ferramentas funcionam sob demanda. As regras de revisão da impressão automática continuam em vigor.",
+      "releaseNotes": "Versão 0.22.0\n• Imprima etiquetas redondas cortadas, como os adesivos térmicos circulares de 2 polegadas. A etiqueta é um círculo dentro do suporte quadrado e os cantos são impressos em branco.\n• Escolha 1, 1,5, 2, 2,25, 2,5, 3, 3,5 ou 4 polegadas em um passo, ou digite qualquer tamanho.\n• O designer mostra o suporte redondo como um círculo e nomeia qualquer objeto que ultrapasse.\n• O texto pode seguir um arco na borda de uma etiqueta redonda, com raio e ângulos inicial e final.\n• Imprima várias cópias de uma etiqueta na caixa Cópias da aba Etiqueta; as etiquetas impressas automaticamente sempre imprimem uma cópia.\n• Etiquetas retangulares e designs salvos não mudam.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
@@ -111,7 +111,7 @@
         "inventario magazzino",
         "ritaglia PDF ZPL"
       ],
-      "releaseNotes": "Versione 0.21.0\n• Il ritaglio assistito suggerisce un’area dell’etichetta di spedizione quando il ritaglio automatico richiede una verifica. Usa un’installazione locale di Tesseract con i dati per l’inglese.\n• Controlla etichetta confronta i codici a barre e QR dell’originale e dell’immagine pronta per la stampa ed evidenzia i codici mancanti o illeggibili.\n• Entrambi gli strumenti si attivano su richiesta. Per la stampa automatica continuano a valere le regole di verifica esistenti.",
+      "releaseNotes": "Versione 0.22.0\n• Stampa etichette rotonde fustellate, come gli adesivi termici circolari da 2 pollici. L’etichetta è un cerchio nel supporto quadrato e gli angoli vengono stampati in bianco.\n• Scegli 1, 1,5, 2, 2,25, 2,5, 3, 3,5 o 4 pollici in un passaggio, oppure digita qualsiasi misura.\n• Il designer mostra il supporto rotondo come un cerchio e indica ogni oggetto che ne esce.\n• Il testo può seguire un arco sul bordo di un’etichetta rotonda, con raggio e angoli iniziale e finale.\n• Stampa più copie di un’etichetta dalla casella Copie nella scheda Etichetta; le etichette stampate automaticamente stampano sempre una copia.\n• Le etichette rettangolari e i progetti salvati restano invariati.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",

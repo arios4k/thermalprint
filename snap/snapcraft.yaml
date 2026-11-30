@@ -21,9 +21,10 @@ description: |
 
   Design your own labels
   - Start from a template or a blank label, then add text, addresses, logos, shapes, shipping symbols, real barcodes (including GS1-128 and GS1 Data Matrix), and QR codes.
+  - Design on rectangular or round die-cut stock, with text that can curve along the rim of a round label.
   - Six built-in fonts chosen for labels, or any font on your computer, picked from a list that shows each font as it looks.
   - Design wide labels on their side with rotated printing: they print turned to fit the label stock, with a preview of the printed label.
-  - Position objects precisely with a grid, smart guides, and align, distribute, flip, and lock tools. Wrap or shrink text to fit, and see the printer's unprintable border.
+  - Position objects precisely with a grid, smart guides, and align, distribute, flip, and lock tools. Wrap, shrink, or curve text to fit, and see the printer's unprintable border.
   - Save reusable designs as .thermalprint files and your own templates. Unsaved changes are recovered after an unexpected exit.
 
   Print or export

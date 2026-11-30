@@ -1603,7 +1603,7 @@ impl ThermalPrint {
                 return;
             }
         };
-        let settings = self.settings.clone();
+        let settings = Self::automatic_settings(self.settings.clone());
         let name = job
             .path
             .file_name()
@@ -1645,6 +1645,12 @@ impl ThermalPrint {
                 })
             },
         );
+    }
+    /// Automatic printing sends one copy of each label, whatever Copies says for printing by
+    /// hand, so one arriving file can never turn into a stack of labels.
+    fn automatic_settings(mut settings: Settings) -> Settings {
+        settings.copies = 1;
+        settings
     }
     /// Stop automatic printing after a problem, so one fault does not repeat on every file.
     fn pause_auto(&mut self, reason: String) {
@@ -4310,5 +4316,20 @@ impl eframe::App for ThermalPrint {
     }
     fn save(&mut self, _: &mut dyn eframe::Storage) {
         self.persist();
+    }
+}
+
+#[cfg(test)]
+mod automatic_copy_test {
+    use super::*;
+
+    #[test]
+    fn automatic_printing_always_sends_one_copy() {
+        let settings = Settings {
+            copies: 5,
+            ..Settings::default()
+        };
+        assert_eq!(ThermalPrint::automatic_settings(settings.clone()).copies, 1);
+        assert_eq!(settings.copies, 5);
     }
 }
