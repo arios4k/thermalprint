@@ -1,17 +1,17 @@
 Package: thermalprint
-Version: 0.21.0-1
+Version: 0.22.0-1
 Architecture: amd64
 Homepage: https://github.com/arios4k/thermalprint
 Maintainer: Alexis Rios-Negron <182820807+arios4k@users.noreply.github.com>
-Installed-Size: 38366
+Installed-Size: 38440
 Depends: cups-client, desktop-file-utils, libc6 (>= 2.35), poppler-utils, shared-mime-info
 Priority: optional
 Section: graphics
-Filename: pool/main/t/thermalprint/thermalprint_0.21.0-1_amd64.deb
-Size: 9184064
-SHA256: 642780e938834ee8716c8ada81e00ef51fc55b49963a91026fd4c3db2a7f1a1f
-SHA1: a2858aa6264cdaa0231f87c85761a278ed7492a5
-MD5sum: e179f17a6e82b3a8eb664bddda806277
+Filename: pool/main/t/thermalprint/thermalprint_0.22.0-1_amd64.deb
+Size: 9201712
+SHA256: 3e748210b2791ab8b0e95af797413e7661f7eec46dbb7d5a92380ce8b196fcf0
+SHA1: a5bf51381c844b7f8c26deafecbd29b45ab5d9e7
+MD5sum: 9c42513ffc68b70be7110c7e43c828eb
 Description: Prepare and print shipping labels on Linux thermal printers
  ThermalPrint imports shipping labels, extracts the printable region, and prints
  through CUPS. It also includes a custom thermal label designer with real
