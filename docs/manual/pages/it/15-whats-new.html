@@ -1,0 +1,272 @@
+<!--
+title: Novità
+group: Reference
+summary: Cambiamenti nelle versioni da 0.6.0 a 0.22.1, come funzionano e dove leggere di più.
+-->
+<p>Questa pagina elenca cosa è cambiato di recente e si collega alla spiegazione completa di ciascuno strumento. La tua versione è mostrata in <strong>☰ → Informazioni sulla stampa termica</strong>.</p>
+
+<h2 id="version-0-22-1">Versione 0.22.1</h2>
+<p>Il manuale utente in tutte e sei le lingue dell’app.</p>
+<ul>
+  <li><strong>Un manuale in ogni lingua.</strong> Le stesse 16 pagine, schermate e ricerca sono ora pubblicate in inglese, spagnolo, tedesco, francese, portoghese (Brasile) e italiano.</li>
+  <li><strong>La guida si apre nella tua lingua.</strong> <strong>Guida e manuale</strong> e <kbd>F1</kbd> aprono l’edizione che corrisponde alla lingua del sistema, e un selettore di lingua nella barra superiore passa da una all’altra in ogni pagina.</li>
+  <li><strong>Un ritorno all’inglese.</strong> Ogni edizione tradotta si apre con una breve nota che rimanda al manuale in inglese come riferimento.</li>
+</ul>
+
+<h2 id="version-0-22-0">Versione 0.22.0</h2>
+<p>Le etichette rotonde in rotoli termici di dimensioni circolari vengono vendute in rotoli termici e il testo segue il bordo.</p>
+<ul>
+  <li><strong>Etichette fustellate rotonde.</strong> Stampa adesivi rotondi, come etichette termiche circolari da 2 pollici. L'etichetta è il cerchio più grande all'interno del supporto quadrato e tutto ciò che si trova all'esterno del cerchio viene stampato in bianco invece che sul rivestimento.</li>
+  <li><strong>Una dimensione da impostare.</strong> Seleziona <strong>Etichetta rotonda (fustellata)</strong> nella scheda Etichetta e scegli il <strong>Diametro</strong>. <strong>Le dimensioni comuni</strong> offrono i diametri in cui vengono venduti questi rotoli, da 1 pollice a 4 pollici, e funziona con qualsiasi diametro compreso tra 1 e 2.000 mm. Vedi <a href="designer.html#round-labels">Etichette rotonde</a>.</li>
+  <li><strong>Niente al di fuori del cerchio.</strong> Il Designer disegna il supporto rotondo come un cerchio, ombreggia la parte che non verrà stampata e nomina qualsiasi oggetto che si estende al di fuori di esso. Esecuzioni numerate, batch, fogli, esportazioni PDF e PNG, output ZPL e TSPL mantengono il cerchio.</li>
+  <li><strong>Testo curvo.</strong> Qualsiasi oggetto di testo può seguire un arco, con un raggio e angoli iniziale e finale, quindi i caratteri possono correre attorno al bordo di un'etichetta rotonda. Il nuovo modello <strong>Testo con bordo arrotondato</strong> mostra il testo del bordo superiore e inferiore.</li>
+  <li><strong>Etichette rotonde con un solo clic.</strong> Un modello <strong>Rotondo da 2 pollici</strong> sulla Home e nel menu dei modelli apre un adesivo circolare da 2 pollici con un codice QR e un codice prodotto, pronto per essere modificato.</li>
+  <li><strong>Copie quando si stampa a mano.</strong> Una casella <strong>Copie</strong> nella scheda Etichetta di Designer etichette imposta il numero di copie della stessa etichetta da stampare, 1 per iniziare. Le etichette che vengono stampate automaticamente stampano sempre una copia, quindi un file in arrivo non diventa mai una pila. Vedi <a href="designer.html#label-tab">La scheda Etichetta</a>.</li>
+  <li><strong>Stabile in ogni lingua.</strong> La barra degli strumenti Editor etichette mantiene la sua riga e scorre lateralmente quando la finestra è stretta, invece di crescere per riempire la finestra; I nomi più lunghi dei pulsanti in spagnolo, tedesco e francese non spingono più l'area di disegno e il pannello delle proprietà fuori dalla vista.</li>
+  <li><strong>Un manuale nella tua lingua.</strong> Il manuale dell'utente è pubblicato in inglese, spagnolo, tedesco, francese, portoghese (Brasile) e italiano. <strong>Guida e manuale</strong> e <kbd>F1</kbd> aprono l'edizione che corrisponde alla lingua del tuo sistema e un selettore di lingua su ogni pagina si sposta tra di loro.</li>
+  <li><strong>Invariato per i rettangoli.</strong> Le etichette e i disegni rettangolari salvati in precedenza si aprono e vengono stampati esattamente come prima.</li>
+</ul>
+<p><a href="print-center.html">Centro stampa</a> offre anche formati di output rotondi da 1 pollice a 4 pollici quando il driver della stampante non li elenca. La <a href="settings.html#round-stock-sizes">tabella delle dimensioni dei supporti rotondi</a> elenca tutti i diametri e i limiti applicabili.</p>
+
+{{figure:designer-curved-text|Un'etichetta rotonda da 2 pollici con scritte curve sui bordi superiore e inferiore e controlli della curva nel pannello delle proprietà|Testo curvo su un'etichetta rotonda, novità nella 0.22.0.}}
+
+<h2 id="version-0-21-0">Versione 0.21.0</h2>
+<p>Due strumenti offline per controllare le etichette importate prima della stampa.</p>
+<ul>
+  <li><strong>Ritaglio assistito</strong> suggerisce una regione quando il ritaglio automatico trova diverse aree e necessita di revisione. Rivedi il contorno e regola il ritaglio prima di confermare. Lo Snap include Tesseract. Altri pacchetti utilizzano un'installazione Tesseract locale con dati in lingua inglese.</li>
+  <li><strong>Verifica etichetta</strong> confronta i codici che può leggere nella pagina originale con quelli nell'etichetta preparata. Quando possibile, evidenzia i codici mancanti o illeggibili sull'originale.</li>
+  <li>Entrambi gli strumenti vengono eseguiti quando selezionati e le regole di stampa automatica continuano ad applicarsi. Consulta <a href="import.html#assist-crop">Ritaglio assistito</a> e <a href="import.html#check-label">Controlla etichetta</a>.</li>
+</ul>
+
+<h2 id="version-0-20-0">Versione 0.20.0</h2>
+<p>Due nuove lingue e molto meno inglese rimasto nelle altre.</p>
+<ul>
+  <li><strong>Portoghese e italiano.</strong> ThermalPrint ora segue la lingua di sistema portoghese o italiana. La traduzione portoghese è portoghese brasiliano e viene utilizzata per tutte le impostazioni locali portoghesi. Vedi <a href="workspace.html#language">Lingua</a>.</li>
+  <li><strong>Messaggi nella tua lingua.</strong> I messaggi di stato, gli avvisi e i messaggi di errore sono tradotti in spagnolo, tedesco, francese, portoghese e italiano. Il testo che proviene dal tuo sistema o servizio di stampa, come le risposte CUPS, rimane così come lo scrive quel servizio.</li>
+  <li><strong>Termini di stampa nella tua lingua.</strong> La guida ai <a href="workspace.html#the-main-menu">Termini di stampa</a> e la relativa ricerca funzionano in ogni lingua.</li>
+  <li><strong>Modelli e testo di esempio.</strong> I modelli integrati, i nuovi oggetti di testo e indirizzo e il messaggio a piè di pagina predefinito iniziano nella tua lingua. Il testo del modello si restringe quando necessario per rimanere all'interno della sua casella. Le etichette salvate in precedenza non vengono modificate.</li>
+  <li><strong>Correzioni.</strong> L'assistente di configurazione della stampante spagnolo ora conta i suoi passaggi con la parola giusta e si adattano diverse etichette ritagliate.</li>
+</ul>
+
+<h2 id="version-0-19-1">Versione 0.19.1</h2>
+<p>Una correzione del packaging in modo che possano essere creati i pacchetti Fedora e Copr della versione 0.19. L'app stessa è rimasta invariata rispetto alla versione 0.19.0.</p>
+
+<h2 id="version-0-19-0">Versione 0.19.0</h2>
+<p>Stampa diretta per stampanti di etichette TSPL e l'intera app nella tua lingua.</p>
+<ul>
+  <li><strong>Stampa TSPL.</strong> Molte stampanti per etichette di spedizione 4 × 6 a basso costo, come i modelli Munbyn, iDPRT e TSC, utilizzano TSPL anziché ZPL. Nel Designer etichette, <strong>Esporta</strong> ora sceglie la modalità di stampa delle etichette: tramite il driver della stampante, come ZPL raw o come TSPL raw. Salva anche un file <em>etichetta TSPL</em>. TSPL imposta la dimensione dell'etichetta e mantiene la calibrazione dello spazio della stampante. La stampa batch e le ristampe dalla cronologia di stampa utilizzano lo stesso linguaggio. Vedi <a href="export.html#printing-raw-zpl">Stampa ZPL o TSPL raw</a>.</li>
+  <li><strong>Schermate completamente tradotte.</strong> Spagnolo, tedesco e francese ora coprono le parti che erano ancora in inglese: la coda di importazione e conversione e i suoi passaggi, le modalità di ritaglio e le opzioni di layout; il riepilogo del Centro stampa delle copie, dei supporti di stampa e delle etichette in coda; i suggerimenti sul tipo di stampante; e la barra di stato di Editor etichette.</li>
+</ul>
+
+<h2 id="version-0-18-0">Versione 0.18.0</h2>
+<p>La stampa di Windows ora segue il supporto per etichette selezionato e l'effettiva area stampabile del driver della stampante.</p>
+<ul>
+  <li><strong>Test di allineamento che rispettano i margini della stampante.</strong> Il modello di prova utilizza il supporto selezionato, l'orientamento, i DPI reali della stampante e l'area stampabile del driver Windows. I suoi segni rimangono all'interno dei margini stampabili; il ritaglio autentico ha ancora una spiegazione attuabile.</li>
+  <li><strong>I supporti e l'output rimangono sincronizzati.</strong> La modifica della stampante, delle dimensioni dell'etichetta o dell'orientamento aggiorna le dimensioni corrispondenti dei supporti e della pagina. Windows riceve esplicitamente il formato e l'orientamento della carta selezionati e l'output normale viene adattato al supporto selezionato senza allungare o ritagliare.</li>
+  <li><strong>La stampa in background rimane nel vassoio.</strong> La chiusura della finestra principale mantiene attiva la stampa in background e un successivo errore di stampa non ripristina più la finestra.</li>
+</ul>
+
+<h2 id="version-0-17-0">Versione 0.17.0</h2>
+<p>Configurazione della stampante più semplice, profili supporto facili da usare e tutti i formati carta supportati dalla tua stampante.</p>
+<ul>
+  <li><strong>Un assistente di configurazione passo passo.</strong> Quattro passaggi numerati, Stampante, Formato carta o etichetta, Allineamento e Salva, ciascuno con i propri controlli e una pagina finale che conferma che il profilo è stato salvato ed è ora attivo. Vedi <a href="print-center.html#guided-setup">Assistente per la configurazione della stampante</a>.</li>
+  <li><strong>Profili stock, chiaramente.</strong> Il menu <strong>Profilo attivo</strong> in Centro Stampa e Importa e converti mostra sempre il profilo in uso e passa a un altro in un unico passaggio, su tutte le stampanti. L'etichetta importata e il design in Editor etichette assumono automaticamente la dimensione dell'etichetta del profilo. Aggiorna un profilo dopo averlo modificato, elimina i profili che non ti servono più e conservane quanti desideri per stampante. I profili per altre stampanti non scompaiono più dall'elenco e il salvataggio non può più sostituirne uno silenziosamente. Vedi <a href="print-center.html#stock-profiles">Profili azionari</a>.</li>
+  <li><strong>Qualsiasi formato carta supportato dalla stampante.</strong> Le stampanti per ufficio offrono tutta la carta, inclusi Lettera e Legale, in Centro stampa, Importa e converti, il nuovo <strong>Formato carta stampante</strong> di Editor etichette e <strong>Stampa su un foglio…</strong>. La scelta di una dimensione imposta l'output in modo che corrisponda. Pagine fino alla stampa legale statunitense a 600 DPI.</li>
+  <li><strong>Non è più necessario attendere per una stampante bloccata.</strong> Le stampanti vengono trovate in background e tutte contemporaneamente e ogni chiamata al sistema di stampa ha un limite di tempo. Una stampante in pausa, offline o che non risponde viene elencata con una nota invece di bloccare l'app.</li>
+</ul>
+
+<h2 id="version-0-16-0">Versione 0.16.0</h2>
+<p>Un'interfaccia riprogettata e meglio organizzata. Ogni caratteristica è ancora lì; è raggruppato in modo che ogni schermata mostri ciò di cui hai bisogno per l'attività che hai davanti.</p>
+<ul>
+  <li><strong>Un nuovo look tutto suo.</strong> Un accento verde acqua preso dall'icona dell'app, un carattere pulito dell'interfaccia (Segoe UI su Windows, Inter o Noto Sans su Linux), carte più piatte e un raggio d'angolo coerente. ThermalPrint non imita più lo stile di un desktop.</li>
+  <li><strong>Controlli della finestra adatti al tuo sistema.</strong> Windows dispone dei familiari pulsanti per ridurre al minimo, ingrandire e chiudere, con un pulsante di chiusura rosso; Linux ha piccoli pulsanti arrotondati. I titoli delle finestre e delle schermate ora si trovano a sinistra. Vedi <a href="workspace.html#the-window-at-a-glance">La finestra in sintesi</a>.</li>
+  <li><strong>Un'icona su ogni pulsante</strong>, con il nome scritto accanto, per individuare rapidamente le azioni e distinguerle facilmente.</li>
+  <li><strong>Barra degli strumenti Designer etichette in gruppi.</strong> Documenta, modifica, zoom e i menu Visualizza, Esporta e i nuovi menu <strong>Etichetta</strong>, con solo <strong>Stampa</strong> a destra. <em>Piè di pagina etichetta...</em>, <em>Controlla codici a barre</em> e <em>Area di messa a fuoco</em> sono ora nel menu Etichetta e la percentuale di zoom viene reimpostata al 100% quando si fa clic. Vedi <a href="designer.html#toolbar">La barra degli strumenti</a>.</li>
+  <li><strong>Schede del pannello Proprietà.</strong> <strong>Oggetto</strong>, <strong>Etichetta</strong> e <strong>Piè di pagina</strong> sostituiscono un lungo scorrimento; la scheda Oggetto si apre da sola quando selezioni qualcosa. Vedi <a href="designer.html#the-properties-panel">Il pannello delle proprietà</a>.</li>
+  <li><strong>Una riga di nota sotto la tela.</strong> Viene mostrata la nota più importante; <strong>Altre note</strong> elenca il resto. Vedi <a href="designer.html#notes-under-the-canvas">Note sotto l'area di disegno</a>.</li>
+  <li><strong>Schede Centro stampa:</strong> <strong>Stampante</strong>, <strong>Etichette</strong> e <strong>Stampe recenti</strong>. Vedi <a href="print-center.html">Centro Stampa</a>.</li>
+  <li><strong>Schede Importa e converti:</strong> <strong>Etichetta</strong> per l'etichetta davanti a te e <strong>Automazione</strong> per la stampa in background, la cartella controllata e la stampa automatica. La linea di Osservazione rimane visibile su entrambi. Vedi <a href="import.html#the-sidebar-tabs">La barra laterale</a>.</li>
+  <li><strong>Layout compatto</strong> nel menu principale per schermi piccoli. Vedi <a href="workspace.html#the-main-menu">Il menu principale</a>.</li>
+  <li><strong>Accessibilità.</strong> Un anello di messa a fuoco visibile su ogni controllo, schede annunciate come schede con il loro stato selezionato, un nome per ogni pulsante icona e testo che soddisfa il contrasto WCAG AA in modalità chiaro e scuro, controllato dai test dell'app. Vedi <a href="workspace.html#accessibility">Accessibilità</a>.</li>
+</ul>
+
+<h2 id="version-0-15-0">Versione 0.15.0</h2>
+<ul>
+  <li><strong>Il piè di pagina dell'etichetta è stato spostato nel Designer etichette.</strong> Attivalo, modificalo, allinealo e reimpostalo nella nuova sezione <strong>Piè di pagina</strong> dell'etichetta del pannello delle proprietà oppure premi <strong>Piè di pagina</strong> nella barra degli strumenti del Designer. Centro Stampa non dispone più di controlli a piè di pagina. Vedi <a href="designer.html#label-footer">piè di pagina etichetta</a>.</li>
+  <li><strong>Allineamento del piè di pagina.</strong> Posiziona l'intero piè di pagina, codice QR incluso, a sinistra, al centro o a destra del bordo inferiore. Va solo nello spazio vuoto all'interno dell'area stampabile, la dimensione dell'etichetta non cambia mai e una nota spiega cosa è stato tralasciato quando non si adatta.</li>
+  <li><strong>Le etichette di spedizione importate non ricevono mai un piè di pagina.</strong> Le stampe dirette, le ristampe e la stampa automatica delle etichette importate non contengono testo, codice QR o contenuti promozionali da ThermalPrint e l'impostazione del piè di pagina non ha alcun effetto sul layout, sulla scala o sull'output.</li>
+  <li><strong>Avviso di sovrapposizione.</strong> Non appena un codice a barre o un codice QR si sovrappone a un altro oggetto, un avviso gli assegna un nome e la stampa si disattiva finché gli oggetti non vengono separati. La tela rimane visibile e modificabile, quindi puoi spostare, ridimensionare o riordinare gli oggetti senza annullare. Vedi <a href="designer.html#overlap-warning">Quando un codice si sovrappone a un altro oggetto</a>.</li>
+  <li><strong>Altri simboli di spedizione.</strong> <em>Non impilare</em>, <em>Mantieni il fresco</em>, <em>Tenere al riparo dalla luce solare</em> e <em>Imballo</em> si uniscono al selettore <strong>Simboli e loghi</strong>. Vedi <a href="objects.html#symbols-and-logos">Simboli e loghi</a>.</li>
+</ul>
+
+<h2 id="version-0-14-0">Versione 0.14.0</h2>
+<ul>
+  <li><strong>Piè di pagina dell'etichetta.</strong> Stampa un piccolo messaggio, ad esempio <em>Stampato con ThermalPrint</em>, lungo la parte inferiore di ogni etichetta, preceduto da un codice QR opzionale che rimanda a questo manuale o al tuo sito. Si trova in basso a sinistra, lontano dai codici a barre di tracciamento del corriere. Il piè di pagina è disattivato per impostazione predefinita. Nella versione 0.15.0 il piè di pagina è stato spostato nel Editor etichette e non si applica più alle etichette importate; vedere <a href="designer.html#label-footer">piè di pagina etichetta</a>.</li>
+  <li><strong>Le etichette non vengono mai ridotte per il piè di pagina.</strong> Il piè di pagina viene stampato solo nello spazio vuoto nella parte inferiore di un'etichetta, quindi ogni codice a barre viene stampato esattamente come sarebbe senza di esso. Quando il codice QR non rientra, viene stampato solo il messaggio; quando neanche il messaggio rientra, il piè di pagina viene omesso e una nota ne spiega il motivo. I file esportati non lo includono mai.</li>
+  <li><strong>Ritaglio automatico più accurato.</strong> Una sezione con il proprio codice a barre ora rimane insieme all'etichetta. Le etichette FedEx Ground Economy mantengono la sezione <em>Consegna a</em> USPS inferiore e il codice a barre di tracciamento, mentre le istruzioni stampate, come quelle sulle etichette FedEx Vinted, sono ancora ritagliate. Vedi <a href="import.html">Importazione di etichette</a>.</li>
+  <li><strong>Windows nella pagina del progetto.</strong> La pagina del progetto ora mostra come installare ThermalPrint su Windows 11 da Microsoft Store.</li>
+</ul>
+
+<h2 id="version-0-13-1">Versione 0.13.1</h2>
+<ul>
+  <li><strong>Ripristino della barra di avvio.</strong> Linux riprova quando la barra di stato non è pronta al momento dell'accesso, utilizzando una query di disponibilità compatibile con il rigido confinamento Snap. Windows controlla la registrazione dell'icona di notifica e riprova una registrazione non riuscita. L'avvio in background si nasconde dopo l'inizializzazione del primo frame e del vassoio; un vassoio non disponibile lascia un fallback visibile. L'apertura o l'interazione personale con l'app la mantiene visibile. Vedi <a href="automation.html#background-printing">Stampa in background</a>.</li>
+  <li><strong>Attivazione di accesso ripetuta.</strong> L'avvio di un'altra istanza in background non porta più in primo piano la finestra esistente. L'apertura di un'etichetta salvata la riporta comunque per la revisione.</li>
+  <li><strong>Menu principale.</strong> <strong>Guida e manuale</strong> sostituisce il <em>Manuale dell'utente</em> e un separatore separa <strong>Esci</strong> dalle azioni Guida e Informazioni.</li>
+</ul>
+
+<h2 id="version-0-13-0">Versione 0.13.0</h2>
+<ul>
+  <li><strong>Stampa in background.</strong> I controlli del vassoio opzionali consentono di continuare la visualizzazione delle cartelle e la stampa automatica dopo la chiusura della finestra. L'avvio all'accesso è facoltativo. È richiesto un vassoio da scrivania supportato. Vedi <a href="automation.html">Automazione</a>.</li>
+  <li><strong>Protezione dai duplicati.</strong> La stampa automatica ricorda i contenuti dei file durante download e riavvii rinominati. Gli invii incerti vengono messi in pausa per la revisione. La stampa manuale rimane disponibile quando è prevista un'altra copia.</li>
+  <li><strong>Ristampa dalla cronologia.</strong> Rivedi e conferma un lavoro recente utilizzando le impostazioni della stampante registrate. I documenti di origine modificati o mancanti richiedono una revisione. Vedi <a href="print-center.html">Centro Stampa</a>.</li>
+  <li><strong>Configurazione della stampante e profili delle scorte.</strong> Un assistente guidato aiuta ad abbinare dimensioni, supporti, DPI e allineamento. Salva i profili stock con nome per ciascuna stampante.</li>
+  <li><strong>Controlla i codici a barre.</strong> Convalida il contenuto, le dimensioni e lo spazio libero del codice generato prima della stampa. Controlla una stampa fisica con lo scanner. Vedi <a href="designer.html">Designer etichette</a>.</li>
+  <li><strong>Quattro nuovi modelli.</strong> Flag cavo, Prezzo e codice a barre, Codice a barre scaffale e QR prodotto piccolo hanno icone corrispondenti nel menu dei modelli.</li>
+</ul>
+
+<h2 id="version-0-12-1">Versione 0.12.1</h2>
+<ul>
+  <li><strong>Controlli del livello Designer etichette.</strong> <strong>Avanti</strong> è disabilitato quando l'oggetto selezionato è già in primo piano e <strong>Indietro</strong> è disabilitato quando è già in secondo piano. Ogni mossa richiede un passaggio di annullamento. Redo riapplica la mossa. Vedi <a href="designer.html#the-properties-panel">Il pannello delle proprietà</a>.</li>
+</ul>
+
+<h2 id="version-0-12-0">Versione 0.12.0</h2>
+<ul>
+  <li><strong>Edizione Windows 11 x64.</strong> La prima build di Windows aggiunge la stampa nativa di Windows e include PDFium per l'importazione di PDF. ThermalPrint è disponibile nel <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. Vedi <a href="install.html#windows-11">Configurazione di Windows</a>.</li>
+  <li><strong>Etichette salvate mentre ThermalPrint era chiuso.</strong> La cartella di controllo ignorava tutto ciò che era già presente all'apertura dell'app, quindi un'etichetta scaricata mentre ThermalPrint era chiusa non veniva mai prelevata. Ora ThermalPrint ricorda quando ha controllato l'ultima volta la cartella e quando si apre aggiunge le etichette salvate da allora, con un messaggio che dice quante. Con l'opzione <strong>Stampa etichette automaticamente</strong> attivata, queste vengono stampate come qualsiasi nuova etichetta, ciascuna dopo il conto alla rovescia per l'annullamento. I file che erano già presenti quando hai attivato la visione vengono comunque ignorati. Vedi <a href="automation.html#watching-a-folder">Visualizzazione di una cartella</a>.</li>
+</ul>
+
+<h2 id="version-0-11-1">Versione 0.11.1</h2>
+<ul>
+  <li><strong>Più facile da trovare.</strong> La ricerca di parole come <em>etichetta di spedizione</em>, <em>stampante termica</em>, <em>4x6</em>, <em>codice a barre</em>, <em>ZPL</em> o <em>Vinted</em> ora trova ThermalPrint nel tuo software center e nella ricerca delle app del tuo desktop. Nient'altro cambia nell'app.</li>
+</ul>
+
+<h2 id="version-0-11-0">Versione 0.11.0</h2>
+<ul>
+  <li><strong>Cinque nuovi caratteri integrati.</strong> Condensato, Monospace, Serif, Titolo e Arrotondato si uniscono al carattere predefinito. Vengono forniti con ThermalPrint, quindi un disegno viene stampato allo stesso modo su ogni computer. Vedi <a href="objects.html#fonts">Caratteri</a>.</li>
+  <li><strong>Caratteri del tuo computer.</strong> Il testo dell'etichetta può utilizzare i caratteri installati sul tuo computer, trovati per nome con una casella di ricerca. I caratteri realizzati solo per altri sistemi di scrittura vengono esclusi.</li>
+  <li><strong>Scegli un carattere.</strong> Il pulsante del carattere di un oggetto di testo apre una finestra che mostra il nome di ciascun carattere in quel carattere, si apre con il carattere corrente del testo e si chiude quando ne scegli uno.</li>
+  <li><strong>Il tuo ultimo carattere viene ricordato.</strong> Il nuovo testo inizia con l'ultimo carattere che hai scelto o con il carattere predefinito finché non ne scegli uno. <strong>Grassetto</strong> utilizza il grassetto di un carattere quando ne ha uno.</li>
+</ul>
+
+<h2 id="version-0-10-0">Versione 0.10.0</h2>
+<ul>
+  <li><strong>Stampa ruotata.</strong> Un'impostazione opzionale nell'<strong>Impostazione etichetta</strong> di Editor etichette: seleziona <strong>Ruota di 90° durante la stampa</strong> per progettare un'etichetta larga su un lato, in modo che il testo venga letto dritto mentre lavori e venga ruotato di 90° quando viene stampato per adattarsi allo stock di etichette caricato. Lo dice un banner sopra la tela, una scheda <strong>Come stampata</strong> mostra come l'etichetta esce dalla stampante e <strong>Ruota dall'altra parte</strong> la gira nella direzione opposta. La stampa, le tirature numerate, i lotti, i fogli e ZPL vengono ruotati; Le esportazioni PDF, PNG e SVG non lo sono. Vedi <a href="designer.html#rotated-printing">Stampa ruotata</a>.</li>
+</ul>
+
+<h2 id="version-0-9-2">Versione 0.9.2</h2>
+<ul>
+  <li><strong>0.9.1 per Debian e Ubuntu.</strong> Le modifiche 0.9.1 riportate di seguito non hanno raggiunto il repository APT; 0.9.2 li porta lì. Non cambia nient'altro nell'app. Gli screenshot in questo manuale mostrano la nuova barra del titolo.</li>
+</ul>
+
+<h2 id="version-0-9-1">Versione 0.9.1</h2>
+<ul>
+  <li><strong>Una barra del titolo come le altre app GNOME.</strong> Il nome dell'app e il menu principale (<strong>☰</strong>) si trovano sopra la barra laterale, il nome dell'area in cui ti trovi è centrato sopra l'area di lavoro e i pulsanti della finestra sono piccoli e rotondi. Vedi <a href="workspace.html#the-window-at-a-glance">La finestra in sintesi</a>.</li>
+  <li><strong>Chiaro e scuro seguono il tuo sistema.</strong> La scelta Aspetto è scomparsa dal menu principale: ThermalPrint è sempre chiaro o scuro come il tuo desktop. Vedi <a href="workspace.html#themes">Modalità chiaro e scuro</a>.</li>
+</ul>
+
+<h2 id="version-0-9-0">Versione 0.9.0</h2>
+<ul>
+  <li><strong>Stampa etichette automaticamente.</strong> Una nuova opzione in <strong>Controlla una cartella</strong>, <strong>disattivata per impostazione predefinita e ricordata</strong>, stampa etichette di una sola pagina il cui ritaglio non necessita di revisione da parte quando arrivano nella cartella controllata. Ciascuno attende 5 secondi con un pulsante <strong>Annulla</strong>, un pulsante <strong>Pausa stampa automatica</strong> interrompe tutto, <strong>Il massimo al minuto</strong> limita i burst, <strong>Solo i file con nome</strong> filtra per nome, ogni file viene stampato una volta e un errore mette in pausa la stampa automatica con un messaggio. Alla prima accensione, un avviso spiega il rischio e consiglia una cartella da utilizzare solo per le etichette. Vedere <a href="automation.html#printing-automatically">Stampa automatica delle etichette</a>.</li>
+  <li><strong>L'area stampabile si spiega da sola.</strong> Quando <em>Mostra area stampabile</em> non ha nulla da ombreggiare, una breve nota ne spiega il motivo, ad esempio che il driver della stampante non segnala alcun bordo non stampabile, cosa comune per le stampanti termiche.</li>
+  <li><strong>Margine di sicurezza.</strong> <strong>Visualizza → Margine di sicurezza</strong> (anche in Centro Stampa) mantiene il contenuto a una distanza impostata dal bordo, da 0 a 10 mm, e viene ricordato per ciascuna stampante. È ombreggiato sulla tela e gli oggetti al suo interno sono contrassegnati, anche quando l'autista non segnala alcun bordo. Vedi <a href="designer.html#safe-margin">Margine sicuro</a>. Anche l'ombreggiatura è più forte.</li>
+</ul>
+
+<h2 id="version-0-8-0">Versione 0.8.0</h2>
+<ul>
+  <li><strong>Un logo al centro di un codice QR.</strong> Seleziona un codice QR, premi <strong>Aggiungi logo…</strong> sotto <strong>Logo al centro</strong> e scegli un'immagine o uno dei loghi salvati. Il codice passa alla correzione errori più alta e non è mai inferiore a 37 × 37 quadrati, e la casella trasparente per il logo è limitata al 30% della larghezza del codice, che viene controllata decodificando i codici renderizzati nei test dell'app. Una nota rossa indica quanto deve essere largo il codice in modo che il logo venga scansionato, mentre un codice troppo piccolo per un logo viene rifiutato anziché stampato illeggibile. Vedi <a href="objects.html#a-logo-in-the-middle">Un logo al centro</a>.</li>
+</ul>
+
+<h2 id="version-0-7-2">Versione 0.7.2</h2>
+<ul>
+  <li><strong>L'app si apre sempre su Home.</strong> La versione 0.7.0 passa direttamente a Importa e converti quando una coda salvata era in attesa. Ora Home è sempre la prima e lì viene visualizzata la scheda <strong>Ripristinare l'ultima coda?</strong> con i grandi pulsanti <strong>Ripristina</strong> e <strong>Elimina</strong>. Vedi <a href="import.html#keeping-the-queue-between-sessions">Mantenere la coda tra le sessioni</a>.</li>
+</ul>
+
+<h2 id="version-0-7-1">Versione 0.7.1</h2>
+<ul>
+  <li><strong>Una schermata Home più moderna e più grande.</strong> Le due schede iniziali sono più grandi e sono pulsanti orizzontali, con un pulsante colorato alto e una freccia. I modelli sono grandi riquadri di icone, i documenti recenti sono righe selezionabili e la stampante è un chip di stato in alto a destra. Vedi <a href="workspace.html#the-home-screen">La schermata Home</a>.</li>
+  <li><strong>Un pulsante Stampa accanto all'anteprima.</strong> Una nuova riga sopra l'anteprima ha <strong>precedente/successivo</strong> con un contatore <em>Etichetta 2 di 5</em>, una casella di controllo <strong>Revisionato</strong> e un pulsante verde <strong>Stampa</strong> con l'icona di una stampante, quindi non devi più scorrere fino alla fine della barra laterale. Quando Stampa non è disponibile, selezionala per leggere il motivo. Funziona come <strong>Stampa etichetta</strong> nella barra laterale e <kbd>Ctrl</kbd>+<kbd>P</kbd>. Vedi <a href="import.html#the-preview">L'anteprima</a>.</li>
+</ul>
+
+<h2 id="version-0-7-0">Versione 0.7.0</h2>
+<h3>La cartella controllata</h3>
+<ul>
+  <li><strong>Un indicatore di sorveglianza visibile.</strong> Un punto verde, la parola in sorveglianza e il nome della cartella rimangono nella parte superiore della barra laterale mentre la visione è attiva. Se la cartella non può essere letta, un messaggio rosso spiega il motivo, la visione continua a provare e <strong>Riattiva la visione</strong> riavvia la cartella. Vedi <a href="automation.html#watching-a-folder">Visualizzazione di una cartella</a>.</li>
+  <li><strong>Annulla per elaborato.</strong> Dopo che le etichette sono state spostate, viene offerto un pulsante <strong>Annulla</strong> per 12 secondi e <strong>Aggiungi da elaborato...</strong> ripristina qualsiasi etichetta precedente.</li>
+  <li><strong>Una stampante per le etichette controllate.</strong> Scegli una stampante per le etichette dalla cartella controllata; l'app passa ad essa automaticamente.</li>
+</ul>
+<h3>La coda di stampa</h3>
+<ul>
+  <li><strong>Miniature</strong> per ogni etichetta in coda e <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> per spostarsi tra le etichette. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> stampa l'etichetta corrente e mostra quella successiva. Vedi <a href="import.html#the-print-queue">La coda di stampa</a>.</li>
+  <li><strong>La coda viene ricordata.</strong> Dopo un riavvio o un arresto anomalo puoi <strong>Ripristinare</strong> o <strong>Eliminare</strong>.</li>
+  <li><strong>Continua se un'etichetta non riesce</strong> consente a Stampa tutto di saltare un'etichetta non riuscita e continuare, mentre <strong>Salta revisione per ritagli automatici</strong> rimuove la revisione e attendi layout attendibili.</li>
+  Riepilogo <li><strong>Stampa</strong>: le copie, le dimensioni, la stampante e la risoluzione vengono visualizzate subito prima del pulsante Stampa.</li>
+</ul>
+<h3>Messaggi e guida introduttiva</h3>
+<ul>
+  <li><strong>Messaggi che rimangono.</strong> I risultati e gli errori vengono visualizzati in una finestra di messaggio per alcuni secondi e il pulsante <strong>Messaggi</strong> accanto alla barra di stato elenca gli ultimi 30. Vedi <a href="workspace.html">L'area di lavoro</a>.</li>
+  <li><strong>Preparati a stampare.</strong> I nuovi utenti visualizzano un breve elenco di controllo nella Home finché non vengono scelti una stampante e un supporto.</li>
+  <li><strong>Ogni testo sullo schermo viene tradotto.</strong> Ora un test fallisce se una nuova etichetta non ha una traduzione in spagnolo, tedesco o francese.</li>
+</ul>
+
+<h2 id="version-0-6-3">Versione 0.6.3</h2>
+<ul>
+  <li><strong>Sposta le etichette stampate in una cartella elaborata.</strong> Una nuova casella di controllo sotto Controlla una cartella sposta ogni etichetta stampata dalla cartella controllata in una sottocartella <code>Processed</code> e la toglie dalla coda, quindi mostra l'etichetta successiva. È disattivato per impostazione predefinita. Vedi <a href="automation.html">Automazione</a>.</li>
+  <li><strong>Meno etichette perse.</strong> La cartella esaminata non ignora più un nuovo file che riutilizza il nome di uno importato in precedenza e gestisce cartelle molto grandi.</li>
+</ul>
+
+<h2 id="version-0-6-2">Versione 0.6.2</h2>
+<ul>
+  <li><strong>Anteprime delle etichette salvate nel tuo file manager.</strong> I pacchetti Debian e Fedora ora includono un miniaturatore, quindi un file <code>.thermalprint</code> mostra un'immagine dell'etichetta invece di un'icona generica. Il file manager esegue <code>thermalprint --thumbnail</code> per te; disegna l'etichetta senza aprire una finestra. Le miniature vengono visualizzate dopo l'aggiornamento del pacchetto e il riavvio del file manager. Vedi <a href="install.html#opening-saved-designs-by-double-click">Apertura dei disegni salvati</a>.</li>
+  <li><strong>Correzione dell'icona per lo Snap.</strong> L'<a href="snap.html#saved-designs-and-double-click-opening">assistente alla registrazione</a> ora copia anche l'icona del file nelle cartelle del tema delle icone corrente, correggendo temi come Zorin che mostravano un'icona generica. Eseguilo ancora una volta dopo l'aggiornamento.</li>
+  <li><strong>Funziona con stampanti normali.</strong> La documentazione e le descrizioni del negozio ora dicono che, sebbene ThermalPrint sia realizzato per stampanti termiche, funziona anche con stampanti laser e a getto d'inchiostro (vedi <a href="glossary.html#frequently-asked-questions">le domande frequenti</a>).</li>
+</ul>
+
+<h2 id="version-0-6-1">Versione 0.6.1</h2>
+<ul>
+  <li><strong>Pulsanti Elimina.</strong> I pulsanti Elimina negli elenchi della rubrica, dei loghi e dei modelli ora sono icone del cestino. Ogni pulsante icona ha anche un nome accessibile per gli screen reader.</li>
+  <li><strong>Simboli in modalità scura.</strong> Le anteprime di simboli e logo si trovano su bianco in modo che siano visibili nel tema scuro.</li>
+  <li><strong>Icona file.</strong> I file <code>.thermalprint</code> salvati mostrano l'icona ThermalPrint nei file manager. Gli utenti di Snap eseguono ancora una volta l'<a href="snap.html#saved-designs-and-double-click-opening">assistente alla registrazione</a> dopo l'aggiornamento.</li>
+</ul>
+
+<h2 id="version-0-6-0">Versione 0.6.0</h2>
+<h3>Organizzare e controllare un disegno</h3>
+<table>
+  <tr><th>Strumento</th><th>Come funziona</th><th>Leggi di più</th></tr>
+  <tr><td>Allinea, distribuisci, centra</td><td>Seleziona diversi oggetti con <kbd>Shift</kbd>+clic e utilizza i pulsanti icona nel pannello delle proprietà. Distribuisci rende gli spazi uguali tra tre o più; i due esterni restano fermi.</td><td><a href="designer.html#the-properties-panel">Pannello Proprietà</a></td></tr>
+  <tr><td>Ruota di 90°, capovolgi, blocca</td><td>Pulsanti su un singolo oggetto. Un ribaltamento rispecchia l'oggetto prima che venga ruotato. Un oggetto bloccato non può essere spostato, ridimensionato, ruotato, spostato o eliminato dall'area di disegno.</td><td><a href="objects.html">Oggetti</a></td></tr>
+  <tr><td>Spostamento con i tasti freccia</td><td>I tasti freccia spostano la selezione di 0,1 mm; <kbd>Shift</kbd>+freccia lo sposta di 1 mm.</td><td><a href="workspace.html#keyboard-shortcuts">Scorciatoie</a></td></tr>
+  <tr><td>Guide intelligenti e dimensioni della griglia</td><td>Mentre trascini, l'oggetto si aggancia ai bordi e al centro degli altri oggetti e dell'etichetta; le linee magenta mostrano la corrispondenza. La spaziatura della griglia è impostata nell'impostazione dell'etichetta.</td><td><a href="designer.html#working-on-the-canvas">Lavorare sulla tela</a></td></tr>
+  <tr><td>Area stampabile</td><td>Il bordo non stampabile della stampante, letto dal suo driver, è ombreggiato in giallo e gli oggetti che lo raggiungono sono indicati nella barra di stato.</td><td><a href="designer.html#the-printable-area">L'area stampabile</a></td></tr>
+</table>
+
+<h3>Testo, immagini e codici</h3>
+<table>
+  <tr><th>Strumento</th><th>Come funziona</th><th>Leggi di più</th></tr>
+  <tr><td>A capo automatico, riduci per adattare, interlinea, corsivo, inverso</td><td>Impostazioni del testo: interruzione delle righe negli spazi; restringere rimpicciolisce il testo finché non si adatta alla casella; l'inverso disegna lettere bianche su una scatola nera.</td><td><a href="objects.html#text">Testo</a></td></tr>
+  <tr><td>Testo curvo</td><td>Le lettere seguono un arco anziché una linea retta: imposta il raggio e gli angoli iniziale e finale. Il testo è centrato sull'arco e si restringe per adattarlo, così che le parole corrono attorno al bordo di un'etichetta rotonda.</td><td><a href="objects.html#curved-text">Testo curvo</a></td></tr>
+  <tr><td>I tuoi caratteri</td><td>Il pulsante <strong>T</strong> accanto all'elenco dei caratteri copia un file <code>.ttf</code> o <code>.otf</code> in ThermalPrint. Un disegno memorizza solo il nome del carattere.</td><td><a href="objects.html#text">Testo</a></td></tr>
+  <tr><td>Modalità immagine</td><td>Originale, in bianco e nero attorno a un'area ritagliata o retinata (la diffusione dell'errore mantiene l'ombreggiatura della foto). Contrasto e inversione vengono applicati per primi.</td><td><a href="objects.html#images-and-logos">Immagini e loghi</a></td></tr>
+  <tr><td>Testo del codice a barre e cifre di controllo</td><td>Scegli la dimensione leggibile del testo o mettilo sopra le barre. Per EAN-13, EAN-8 e UPC-A, inserisci le cifre senza l'ultima e verrà aggiunta la cifra di controllo.</td><td><a href="objects.html#barcodes">Codici a barre</a></td></tr>
+  <tr><td>Correzione degli errori QR e creazione di contenuti</td><td>Scegli Basso, Medio, Quartile o Alto e compila un modulo per un sito web, Wi-Fi, scheda di contatto, email o numero di telefono.</td><td><a href="objects.html#qr-codes">Codici QR</a></td></tr>
+  <tr><td>GS1-128, GS1 Data Matrix, supporto SSCC</td><td>Digita dati GS1 come <code>(01)09506000134352(10)LOT7</code>. Ogni identificatore viene controllato e viene aggiunta una cifra di controllo mancante.</td><td><a href="barcodes.html#gs1-barcodes">Codici a barre GS1</a></td></tr>
+  <tr><td>Formati di data e periodici riempiti</td><td><code>${date:%d/%m/%Y}</code> e <code>${serial:4}</code> (ad esempio <code>0007</code>).</td><td><a href="objects.html#dynamic-text-date-and-serial-number">Testo dinamico</a></td></tr>
+</table>
+
+<h3>Stampa</h3>
+<table>
+  <tr><th>Strumento</th><th>Come funziona</th><th>Leggi di più</th></tr>
+  <tr><td>Intervallo di numeri</td><td><strong>File → Stampa un intervallo di numeri…</strong>: primo numero, passo e conteggio. Tutte le etichette vengono disegnate per prime, quindi non viene stampato nulla se una è difettosa.</td><td><a href="designer.html#numbered-runs-and-sheets">Sequenze e fogli numerati</a></td></tr>
+  <tr><td>Etichette su un foglio</td><td><strong>File → Stampa su un foglio…</strong>: una griglia di etichette su formato A4 o Lettera, da stampare o salvare come PDF.</td><td><a href="designer.html#numbered-runs-and-sheets">Sequenze e fogli numerati</a></td></tr>
+  <tr><td>Etichette a lunghezza automatica</td><td>Per rotoli continui: la lunghezza stampata segue l'oggetto più basso più un margine inferiore.</td><td><a href="designer.html#labels-with-no-fixed-length">Etichette senza lunghezza fissa</a></td></tr>
+</table>
+
+<h3>Riutilizzare il tuo lavoro</h3>
+<table>
+  <tr><th>Strumento</th><th>Come funziona</th><th>Leggi di più</th></tr>
+  <tr><td>Salva come modello, galleria modelli</td><td><strong>File → Salva come modello…</strong> memorizza un disegno; la galleria mostra i modelli integrati e salvati come anteprime.</td><td><a href="designer.html#the-template-gallery">Galleria modelli</a></td></tr>
+  <tr><td>Simboli e loghi salvati</td><td>Simboli di spedizione già pronti e immagini che conservi con <strong>Salva come logo</strong>.</td><td><a href="objects.html#symbols-and-logos">Simboli e loghi</a></td></tr>
+  <tr><td>Rubrica</td><td>Salva un oggetto di testo sotto la sua prima riga, quindi aggiungilo a qualsiasi etichetta dalla tavolozza.</td><td><a href="objects.html#address-book">Rubrica</a></td></tr>
+  <tr><td>Copia di ripristino</td><td>Le modifiche non salvate vengono mantenute e riproposte dopo un'uscita imprevista.</td><td><a href="designer.html#if-the-app-closes-unexpectedly">Se l'app si chiude inaspettatamente</a></td></tr>
+</table>
+
+<div class="callout note"><p>Due idee che non sono ancora presenti nell'app: leggere un codice a barre per testarlo e trasformare un'etichetta PDF importata in un design modificabile. ThermalPrint stampa ciò che progetti e ciò che importi, ma non esegue la scansione dei codici a barre e conserva le etichette importate come immagini.</p></div>

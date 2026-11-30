@@ -1,0 +1,113 @@
+<!--
+title: Einstellungen und Datenschutz
+group: Settings and data
+summary: Was ThermalPrint speichert, wo es gespeichert wird, welche integrierten Grenzen es gibt und wie mit Ihren Daten umgegangen wird.
+-->
+<p>ThermalPrint hat kein Einstellungsfenster. Es speichert Ihre Entscheidungen, während Sie sie treffen, in kleinen Textdateien in Ihrem Start-Ordner. Sie können sie jederzeit lesen oder löschen.</p>
+{{figure:print-center-stock|Die Registerkarte „Etikettenmaterial“ des Druckcenters mit der Liste der gespeicherten Profile und der Markierung des aktiven Profils|Gespeicherte Bestandsprofile werden pro Drucker gespeichert; Auch der Aktive bleibt im Gedächtnis.}}
+
+<h2>Woran man sich erinnert</h2>
+<table>
+  <tr><th>Was</th><th>Erinnert?</th></tr>
+  <tr><td>Ausgewählter Drucker, Medium, Auflösung, Größe, DPI, Drehung, Rand, Skalierung, Kopien</td><td>Ja, und für jeden Drucker separat aufbewahrt.</td></tr>
+  <tr><td>Ausrichtungsversätze</td><td>Ja, pro Drucker.</td></tr>
+  <tr><td>Sicherer Rand (0 bis 10 mm)</td><td>Ja, pro Drucker. Standardmäßig deaktiviert (0).</td></tr>
+  <tr><td>Etikettenfußzeile im Etikettendesigner: Nachricht, QR-Code und Ausrichtung</td><td>Ja, bis Sie auf <strong>Fußzeile zurücksetzen</strong> klicken. Standardmäßig deaktiviert. Es gilt nur für von Ihnen entworfene Etiketten. Importierte Labels bekommen es nie.</td></tr>
+  <tr><td>Die Schriftart, die Sie zuletzt für den Text ausgewählt haben</td><td>Ja. Damit beginnt der neue Text.</td></tr>
+  <tr><td>Seitenleiste ein- oder ausgeblendet</td><td>Ja.</td></tr>
+  <tr><td>Überwachen Sie den Ordner und ob er aktiviert ist</td><td>Ja.</td></tr>
+  <tr><td>Gedruckte Etiketten in einen verarbeiteten Ordner verschieben</td><td>Ja. Standardmäßig deaktiviert.</td></tr>
+  <tr><td>Drucker für überwachte Etiketten</td><td>Ja. Standardmäßig aktueller Drucker.</td></tr>
+  <tr><td>Benannte Etikettenmaterialprofile</td><td>Ja. Bis zu 50 Profile, jedes mit eigenem Drucker; Ein Drucker kann mehrere haben. Auch das aktive Profil wird gespeichert.</td></tr>
+  <tr><td>Weiter ausführen, wenn das Fenster geschlossen wird / Beim Anmelden starten</td><td>Ja. Beide sind standardmäßig deaktiviert. Der Hintergrundmodus erfordert eine nutzbare Desktop-Ablage. Startup ist eine separate Opt-in-Einstellung.</td></tr>
+  <tr><td>Automatischer Druckduplikatschutz</td><td>Ja. Bis zu 10.000 Inhaltsdatensätze, einschließlich unsicherer Einreichungen. Diese überleben Neustarts und sind vom Druckverlauf getrennt.</td></tr>
+  <tr><td>Etiketten automatisch drucken, Dateinamenfilter und Anzahl pro Minute</td><td>Ja. <strong>Standardmäßig deaktiviert.</strong> Die erstmalige Warnung wird gespeichert, sobald Sie sie akzeptieren. Das Pausieren wird <em>nicht</em> gespeichert.</td></tr>
+  <tr><td>Überspringen Sie die Überprüfung für automatische Zuschnitte und fahren Sie fort, wenn ein Etikett fehlschlägt</td><td>Ja. Beide sind standardmäßig deaktiviert.</td></tr>
+  <tr><td>Die Checkliste „Vorbereiten zum Drucken auf der Start“</td><td>Endgültig ausgeblendet, sobald Sie auf „Dies ausblenden“ klicken.</td></tr>
+  <tr><td>Aktuelle Dokumente (bis zu 8 Dateispeicherorte)</td><td>Ja.</td></tr>
+  <tr><td>Neueste Ausdrucke (bis zu 50)</td><td>Ja, in einer separaten Datei, mit aufgezeichneten Einstellungen und beibehaltenen Design-Schnappschüssen, sofern verfügbar.</td></tr>
+  <tr><td>Fenstergröße und -position</td><td>Ja.</td></tr>
+  <tr><td>Die Druckwarteschlange in Importieren</td><td>Ja, als Dateispeicherorte, Seiten und Zuschnitte. Beim nächsten Start wählen Sie <strong>Wiederherstellen</strong> oder <strong>Verwerfen</strong>. Überprüfungsstatus werden nicht beibehalten.</td></tr>
+  <tr><td>Neueste Nachrichten</td><td>Nein. Die Liste hinter der Schaltfläche „Nachrichten“ wird beim Beenden gelöscht.</td></tr>
+  <tr><td>Ihre Etikettendesigns</td><td>Nur die <code>.thermalprint</code> Dateien, die Sie selbst speichern, plus eine Wiederherstellungskopie, während Änderungen nicht gespeichert werden.</td></tr>
+  <tr><td>Ihre Vorlagen, Logos, Schriftarten und Ihr Adressbuch</td><td>Ja, in den unten aufgeführten Ordnern.</td></tr>
+</table>
+
+<h2 id="where-your-data-lives">Wo Ihre Daten gespeichert sind</h2>
+<table>
+  <tr><th>Datei</th><th>Hält</th><th>Normale Installation</th><th>Schnapp</th></tr>
+  <tr><td><code>settings.json</code></td><td>Einstellungen und Druckerprofile</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>history.json</code></td><td>Neueste Drucke</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>automatic-prints.json</code></td><td>Inhaltsfingerabdrücke für den automatischen Druck reserviert</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>templates/</code></td><td>Designs, die mit <em>Als Vorlage speichern…</em></td> gespeichert wurden<td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>logos/</code></td><td>Bilder wurden mit <em>Als Logo speichern</em></td> gespeichert<td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>fonts/</code></td><td>Schriftarten, die Sie Textobjekten hinzugefügt haben</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>addresses.json</code></td><td>Das Adressbuch</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>recovery.thermalprint</code></td><td>Eine Kopie nicht gespeicherter Änderungen, die beim Speichern oder Verwerfen entfernt wird</td><td><code>~/.local/share/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint/</code></td></tr>
+  <tr><td><code>app.ron</code></td><td>Fenster- und Schnittstellenstatus</td><td><code>~/.local/share/org.thermalprint.thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint_thermalprint/</code> (Standard-Snap-Instanz)</td></tr>
+</table>
+<p>Um neu zu beginnen, beenden Sie ThermalPrint und löschen Sie diese Dateien. Eine beschädigte oder handbearbeitete Einstellungsdatei wird beim Lesen überprüft: Unmögliche Werte werden korrigiert und eine nicht lesbare Datei wird ignoriert.</p>
+<p>Unter Windows verwenden Konfigurationsdateien <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, Designer-Wiederherstellung verwendet <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> und <code>app.ron</code> verwendet <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. Unter Linux können benutzerdefinierte Werte <code>XDG_CONFIG_HOME</code> und <code>XDG_DATA_HOME</code> die oben gezeigten Pfade ändern.</p>
+<p>Deaktivieren Sie <strong>Beim Anmelden starten</strong>, bevor Sie Einstellungen entfernen, wenn Sie auch den Starteintrag von ThermalPrint entfernen möchten. Wenn der Hintergrundmodus aktiviert ist, wird der Vorgang durch Schließen des Fensters nicht beendet: Wählen Sie <strong>Beenden</strong> aus der App oder dem Taskleistenmenü, bevor Sie die Dateien verwalten.</p>
+<p>Eine beschädigte Duplikatschutzdatei unterbricht den automatischen Druck, anstatt ignoriert zu werden, sodass ein unlesbarer Datensatz nicht stillschweigend Wiederholungsaufträge verursachen kann. Überprüfen Sie frühere Aufträge, bevor Sie <strong>Duplikatschutz löschen…</strong> verwenden. Durch das Löschen des Druckverlaufs werden diese Datensätze nicht gelöscht.</p>
+<div class="callout note"><p>Aktuelle Dokumente und aktuelle Drucke enthalten <strong>Dateinamen und Speicherorte</strong> sowie den Inhalt eines gedruckten Designs. Verwenden Sie <strong>Verlauf löschen</strong> im Druckcenter, bevor Sie Ihren Einstellungsordner freigeben.</p></div>
+
+<h2>Datenschutz</h2>
+<ul>
+  <li><strong>Ihre Etiketten bleiben auf Ihrem Computer.</strong> Dokumente werden lokal verarbeitet. ThermalPrint lädt nichts hoch und stellt keine Verbindung zu einem Marktplatz oder einem Anbieterkonto her.</li>
+  <li>Es gibt <strong>kein Tracking, keine Analyse oder kein Konto</strong>.</li>
+  <li>Die App öffnet Ihren Webbrowser nur, wenn Sie auf einen Link oder die Hilfe-Schaltfläche klicken.</li>
+  <li>Beim Drucken werden die Etiketten an das Druckersystem auf Ihrem Computer (oder an den von Ihnen ausgewählten Netzwerkdrucker) gesendet.</li>
+</ul>
+
+<h2>Eingebaute Grenzwerte</h2>
+<table>
+  <tr><th>Limit</th><th>Wert</th></tr>
+  <tr><td>Größe der importierten Datei</td><td>256 MB</td></tr>
+  <tr><td>Importierte Seiten- oder Bildgröße</td><td>45 Megapixel</td></tr>
+  <tr><td>Ausgabegröße</td><td>45 Megapixel: US Legal bei 600 DPI (verringern Sie die DPI oder Größe für größeres Papier)</td></tr>
+  <tr><td>Etikettengröße</td><td>10 bis 500 mm pro Seite in Importieren; 1 bis 2.000 mm im Designer-Canvas; 1 bis 2.000 mm Durchmesser auf einem runden Etikett</td></tr>
+  <tr><td>Kopien</td><td>1 bis 999</td></tr>
+  <tr><td>Ausrichtungsoffset</td><td>−10 bis +10 mm</td></tr>
+  <tr><td>Batch-CSV</td><td>500 Zeilen, 64 Spalten, 2 MB</td></tr>
+  <tr><td>Barcode- oder QR-Inhalt</td><td>2.048 Zeichen</td></tr>
+  <tr><td>Bild innerhalb eines Designs</td><td>9 MB</td></tr>
+  <tr><td>Logo in einem QR-Code</td><td>Gespeichert mit bis zu 256 Pixeln; Das durchsichtige Feld nimmt 10 % bis 30 % der Breite des Codes ein</td></tr>
+  <tr><td>Objekte in einem Design</td><td>1.000</td></tr>
+  <tr><td>Schriftgröße / Zeilenbreite</td><td>3 bis 300 pt / 0,05 bis 20 mm</td></tr>
+  <tr><td>Ihre eigenen Vorlagen/Logos/Schriftarten</td><td>100 / 60 / 50 (Schriftarten jeweils bis zu 20 MB)</td></tr>
+  <tr><td>Adressbuch</td><td>500 Adressen (Name bis zu 100 Zeichen, Adresse bis zu 600)</td></tr>
+  <tr><td>Nummernbereich</td><td>1 bis 10.000 Etiketten pro Lauf</td></tr>
+  <tr><td>Blatt</td><td>Bis zu 50 Spalten und 50 Zeilen pro Seite, 5.000 Etiketten</td></tr>
+  <tr><td>Textzeilenabstand/unterer Rand (automatische Länge)</td><td>0,5 bis 3 Mal / 0 bis 50 mm</td></tr>
+  <tr><td>Überwachter Ordner</td><td>Dateien bis zu 50 MB; bis zu 20 neue Dateien pro Scheck; alle 2 Sekunden eine Überprüfung</td></tr>
+  <tr><td>Automatisches Drucken</td><td>1 bis 60 Etiketten pro Minute (Standard 10); jeweils ein 5-Sekunden-Countdown; ein Dateinamenfilter mit bis zu 200 Zeichen</td></tr>
+  <tr><td>Automatische Duplikate von Datensätzen/benannten Bestandsprofilen</td><td>10.000 / 50</td></tr>
+  <tr><td>Quellenvalidierung erneut drucken</td><td>Quelldateien bis zu 50 MB. Öffnen Sie größere Dateien zur Überprüfung und drucken Sie sie manuell aus.</td></tr>
+</table>
+<p>Diese Grenzwerte schützen vor versehentlicher Speichererschöpfung. Sie sind keine Sicherheits-Sandbox für nicht vertrauenswürdige Dateien; Öffnen Sie Etiketten nur von Quellen, denen Sie vertrauen.</p>
+
+<h2 id="round-stock-sizes">Runde Lagergrößen</h2>
+<p>Runde Etiketten sind gestanzte Kreise und haben daher ein Maß: den Durchmesser. Aktivieren Sie sie im Etiketten-Designer mit <strong>Rundes Etikett (gestanzt)</strong>; siehe <a href="designer.html#round-labels">Runde Etiketten</a>. <strong>Gemeinsame Größen</strong> auf der Registerkarte <strong>Etikett</strong> zeigt die Durchmesser an, in denen diese Rollen verkauft werden:</p>
+<table>
+  <tr><th>Lager</th><th>Durchmesser</th></tr>
+  <tr><td>1 im Kreis</td><td>25,4 mm</td></tr>
+  <tr><td>1,5 im Kreis</td><td>38,1 mm</td></tr>
+  <tr><td>2 im Kreis</td><td>50,8 mm</td></tr>
+  <tr><td>2,25 im Kreis</td><td>57,2 mm</td></tr>
+  <tr><td>2,5 im Kreis</td><td>63,5 mm</td></tr>
+  <tr><td>3 im Kreis</td><td>76,2 mm</td></tr>
+  <tr><td>3,5 im Kreis</td><td>88,9 mm</td></tr>
+  <tr><td>4 im Kreis</td><td>101,6 mm</td></tr>
+</table>
+<p>Jeder Durchmesser von 1 bis 2.000 mm funktioniert ebenfalls: Geben Sie ihn in <strong>Durchmesser</strong> ein. Das Etikett ist der größte Kreis, den die quadratische Leinwand aufnimmt, sodass die Ecken weiß bedruckt sind und nur der Kreis den Aufkleber erreicht.</p>
+<p><a href="print-center.html">Druckcenter</a> listet <em>Round 2 Zoll</em>, <em>Round 2,5 Zoll</em> und <em>Round 3 Zoll</em> als Ausgabegrößen auf, wenn der Druckertreiber diese Größe selbst nicht anbietet; Die 4 im Kreis ist die gleiche Seite wie <em>4 × 4 Zoll</em>. Ansonsten wählen Sie das zur Rolle passende Medium. Der Hinweis unter der Leinwand gibt an, wann die Etikettengröße und das Druckermedium unterschiedlich sind.</p>
+
+<h2>Umgebungsvariablen</h2>
+<table>
+  <tr><th>Variable</th><th>Effekt</th></tr>
+  <tr><td><code>THERMALPRINT_PDFIUM_DIR</code></td><td>Ordner mit einer benutzerdefinierten PDFium-Bibliothek. Verwenden Sie <code>libpdfium.so</code> unter Linux oder <code>pdfium.dll</code> unter Windows. Das Windows-Paket enthält bereits PDFium.</td></tr>
+  <tr><td><code>CUPS_SERVER</code></td><td>Verwenden Sie unter Linux einen anderen CUPS-Server. Ein Pfad zu einem Socket wird unterstützt. Remote-Server werden nicht zum Lesen von Druckerdetails verwendet.</td></tr>
+  <tr><td><code>RUST_LOG=thermalprint=debug</code></td><td>Diagnosedetails auf dem Terminal ausgeben. Protokolle privat halten; Sie können Dateipfade enthalten.</td></tr>
+  <tr><td><code>LC_ALL</code>, <code>LC_MESSAGES</code>, <code>LANGUAGE</code>, <code>LANG</code></td><td>Legen Sie das Gebietsschema unter Linux fest. Unter Windows liest ThermalPrint Ihre regionalen Windows-Einstellungen. Die Schnittstelle unterstützt Spanisch, Deutsch, Französisch, Portugiesisch, Italienisch und Englisch.</td></tr>
+</table>

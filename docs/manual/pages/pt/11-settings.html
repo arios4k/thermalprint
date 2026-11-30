@@ -1,0 +1,113 @@
+<!--
+title: Ajustes e privacidade
+group: Settings and data
+summary: O que o ThermalPrint lembra, onde está armazenado, os limites integrados e como seus dados são tratados.
+-->
+<p>ThermalPrint não possui janela de configurações. Ele lembra suas escolhas conforme você as faz, em pequenos arquivos de texto em sua pasta pessoal. Você pode lê-los ou excluí-los a qualquer momento.</p>
+{{figure:print-center-stock|A guia Material de etiquetas do Central de impressão, com os perfis salvos listados e o ativo marcado|Os perfis de estoque salvos são lembrados por impressora; o ativo também é lembrado.}}
+
+<h2>O que é lembrado</h2>
+<table>
+  <tr><th>O que</th><th>Lembrado?</th></tr>
+  <tr><td>Impressora selecionada, mídia, resolução, tamanho, DPI, rotação, margem, escala, cópias</td><td>Sim, e mantido separadamente para cada impressora.</td></tr>
+  <tr><td>Deslocamentos de alinhamento</td><td>Sim, por impressora.</td></tr>
+  <tr><td>Margem segura (0 a 10 mm)</td><td>Sim, por impressora. Desativado (0) por padrão.</td></tr>
+  <tr><td>Rodapé da etiqueta no Editor de etiquetas: mensagem, código QR e alinhamento</td><td>Sim, até você pressionar <strong>Redefinir rodapé</strong>. Desativado por padrão. Aplica-se apenas às etiquetas que você cria; rótulos importados nunca entendem.</td></tr>
+  <tr><td>A última fonte que você escolheu para o texto</td><td>Sim. O novo texto começa com ele.</td></tr>
+  <tr><td>Barra lateral recolhida ou expandida</td><td>Sim.</td></tr>
+  <tr><td>Pasta monitorada e se ela está ativada</td><td>Sim.</td></tr>
+  <tr><td>Mover etiquetas impressas para uma pasta Processada</td><td>Sim. Desativado por padrão.</td></tr>
+  <tr><td>Impressora para etiquetas monitoradas</td><td>Sim. Impressora atual por padrão.</td></tr>
+  <tr><td>Perfis de estoque de etiquetas nomeados</td><td>Sim. Até 50 perfis, cada um com sua impressora; uma impressora pode ter várias. O perfil ativo também é lembrado.</td></tr>
+  <tr><td>Continuar executando quando a janela for fechada / Iniciar no login</td><td>Sim. Ambos desativados por padrão. O modo de segundo plano precisa de uma bandeja de área de trabalho utilizável; a inicialização é uma configuração de aceitação separada.</td></tr>
+  <tr><td>Proteção automática contra duplicação de impressão</td><td>Sim. Até 10.000 registros de conteúdo, incluindo envios incertos. Eles sobrevivem às reinicializações e são separados do histórico de impressão.</td></tr>
+  <tr><td>Imprimir etiquetas automaticamente, o filtro de nome de arquivo e o máximo por minuto</td><td>Sim. <strong>Desativado por padrão.</strong> O primeiro aviso será lembrado assim que você aceitá-lo. A pausa <em>não</em> é lembrada.</td></tr>
+  <tr><td>Ignorar revisão para cortes automáticos e continuar se um rótulo falhar</td><td>Sim. Ambos desativados por padrão.</td></tr>
+  <tr><td>A lista de verificação Prepare-se para imprimir na página inicial</td><td>Oculto para sempre quando você pressiona Ocultar isto.</td></tr>
+  <tr><td>Documentos recentes (até 8 locais de arquivo)</td><td>Sim.</td></tr>
+  <tr><td>Impressões recentes (até 50)</td><td>Sim, em um arquivo separado, com configurações gravadas e instantâneos de design retidos, quando disponíveis.</td></tr>
+  <tr><td>Tamanho e posição da janela</td><td>Sim.</td></tr>
+  <tr><td>A fila de impressão em Importar e Converter</td><td>Sim, como locais de arquivos, páginas e cortes. Na próxima inicialização você escolhe <strong>Restaurar</strong> ou <strong>Descartar</strong>. Os estados de revisão não são mantidos.</td></tr>
+  <tr><td>Mensagens recentes</td><td>Não. A lista atrás do botão Mensagens é limpa quando você sai.</td></tr>
+  <tr><td>Os designs das suas etiquetas</td><td>Somente como os arquivos <code>.thermalprint</code> que você mesmo salva, além de uma cópia de recuperação enquanto as alterações não são salvas.</td></tr>
+  <tr><td>Seus modelos, logotipos, fontes e catálogo de endereços</td><td>Sim, nas pastas listadas abaixo.</td></tr>
+</table>
+
+<h2 id="where-your-data-lives">Onde estão seus dados</h2>
+<table>
+  <tr><th>Arquivo</th><th>Retém</th><th>Instalação normal</th><th>Snap</th></tr>
+  <tr><td><code>settings.json</code></td><td>Preferências e perfis de impressora</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>history.json</code></td><td>Impressões recentes</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>automatic-prints.json</code></td><td>Impressões digitais de conteúdo reservadas para impressão automática</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>templates/</code></td><td>Designs salvos com <em>Salvar como modelo…</em></td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>logos/</code></td><td>Imagens salvas com <em>Salvar como logotipo</em></td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>fonts/</code></td><td>Fontes que você adicionou a objetos de texto</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>addresses.json</code></td><td>O catálogo de endereços</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>recovery.thermalprint</code></td><td>Uma cópia das alterações não salvas, removida quando você salva ou descarta</td><td><code>~/.local/share/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint/</code></td></tr>
+  <tr><td><code>app.ron</code></td><td>Estado da janela e da interface</td><td><code>~/.local/share/org.thermalprint.thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint_thermalprint/</code> (instância Snap padrão)</td></tr>
+</table>
+<p>Para começar do zero, saia do ThermalPrint e exclua esses arquivos. Um arquivo de configurações danificado ou editado manualmente é verificado quando é lido: valores impossíveis são corrigidos e um arquivo ilegível é ignorado.</p>
+<p>No Windows, os arquivos de configuração usam <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, a recuperação do designer usa <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> e <code>app.ron</code> usa <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. No Linux, os valores personalizados <code>XDG_CONFIG_HOME</code> e <code>XDG_DATA_HOME</code> podem alterar os caminhos mostrados acima.</p>
+<p>Desative <strong>Iniciar no login</strong> antes de remover as configurações se você também quiser remover a entrada de inicialização do ThermalPrint. Com o modo de segundo plano ativado, fechar a janela não encerra o processo: escolha <strong>Sair</strong> no aplicativo ou no menu da bandeja antes de gerenciar seus arquivos.</p>
+<p>Um arquivo danificado com proteção contra duplicação pausa a impressão automática em vez de ser ignorado, portanto, um registro ilegível não pode causar a repetição silenciosa de trabalhos. Revise trabalhos anteriores antes de usar <strong>Limpar proteção duplicada…</strong>. Limpar o histórico de impressão não apaga esses registros.</p>
+<div class="callout note"><p>Documentos recentes e impressões recentes contêm <strong>nomes e locais de arquivos</strong> e o conteúdo de um design impresso. Use <strong>Limpar histórico</strong> no Central de impressão antes de compartilhar sua pasta de configurações.</p></div>
+
+<h2>Privacidade</h2>
+<ul>
+  <li><strong>Suas etiquetas permanecem no seu computador.</strong> Os documentos são processados localmente. ThermalPrint não carrega nada e não se conecta a nenhum mercado ou conta de operadora.</li>
+  <li>Não há <strong>nenhum rastreamento, análise ou conta</strong>.</li>
+  <li>O aplicativo abre seu navegador somente quando você clica em um link ou no botão Ajuda.</li>
+  <li>Ao imprimir, as etiquetas vão para o sistema de impressão do seu computador (ou para a impressora de rede que você escolheu).</li>
+</ul>
+
+<h2>Limites integrados</h2>
+<table>
+  <tr><th>Limite</th><th>Valor</th></tr>
+  <tr><td>Tamanho do arquivo importado</td><td>256MB</td></tr>
+  <tr><td>Página importada ou tamanho de imagem</td><td>45 megapixels</td></tr>
+  <tr><td>Tamanho de saída</td><td>45 megapixels: Legal nos EUA a 600 DPI (diminua o DPI ou tamanho para papel maior)</td></tr>
+  <tr><td>Tamanho da etiqueta</td><td>10 a 500 mm por lado no Importar e converter; 1 a 2.000 mm na tela Designer; 1 a 2.000 mm de diâmetro em uma etiqueta redonda</td></tr>
+  <tr><td>Cópias</td><td>1 a 999</td></tr>
+  <tr><td>Deslocamento de alinhamento</td><td>−10 a +10 mm</td></tr>
+  <tr><td>CSV em lote</td><td>500 linhas, 64 colunas, 2 MB</td></tr>
+  <tr><td>Código de barras ou conteúdo QR</td><td>2.048 caracteres</td></tr>
+  <tr><td>Imagem dentro de um design</td><td>9MB</td></tr>
+  <tr><td>Logotipo dentro de um código QR</td><td>Armazenado em até 256 pixels; a caixa transparente tem de 10% a 30% da largura do código</td></tr>
+  <tr><td>Objetos em um design</td><td>1.000</td></tr>
+  <tr><td>Tamanho da fonte/largura da linha</td><td>3 a 300 pontos / 0,05 a 20 mm</td></tr>
+  <tr><td>Seus próprios modelos/logotipos/fontes</td><td>100/60/50 (fontes de até 20 MB cada)</td></tr>
+  <tr><td>Catálogo de endereços</td><td>500 endereços (nome com até 100 caracteres, endereço com até 600)</td></tr>
+  <tr><td>Intervalo de números</td><td>1 a 10.000 rótulos por execução</td></tr>
+  <tr><td>Planilha</td><td>Até 50 colunas e 50 linhas por página, 5.000 rótulos</td></tr>
+  <tr><td>Espaçamento entre linhas de texto/margem inferior (comprimento automático)</td><td>0,5 a 3 vezes / 0 a 50 mm</td></tr>
+  <tr><td>Pasta monitorada</td><td>Arquivos de até 50 MB; até 20 novos arquivos por cheque; uma verificação a cada 2 segundos</td></tr>
+  <tr><td>Impressão automática</td><td>1 a 60 rótulos por minuto (padrão 10); uma contagem regressiva de 5 segundos antes de cada um; um filtro de nome de arquivo de até 200 caracteres</td></tr>
+  <tr><td>Registros duplicados automaticamente/perfis de ações nomeados</td><td>10.000/50</td></tr>
+  <tr><td>Reimprimir validação de origem</td><td>Arquivos de origem de até 50 MB. Abra arquivos maiores para revisão e imprima-os manualmente.</td></tr>
+</table>
+<p>Esses limites protegem contra o esgotamento acidental da memória. Eles não são uma área restrita de segurança para arquivos não confiáveis; abra rótulos apenas de fontes em que você confia.</p>
+
+<h2 id="round-stock-sizes">Tamanhos redondos</h2>
+<p>As etiquetas redondas são círculos recortados, portanto têm uma medida: o diâmetro. Ative-os no Editor de etiquetas com <strong>Etiqueta redonda (cortada)</strong>; veja <a href="designer.html#round-labels">Etiquetas redondas</a>. <strong>Tamanhos comuns</strong> na guia <strong>Etiqueta</strong> oferecem os diâmetros em que esses rolos são vendidos:</p>
+<table>
+  <tr><th>Estoque</th><th>Diâmetro</th></tr>
+  <tr><td>1 em círculo</td><td>25,4 mm</td></tr>
+  <tr><td>1,5 em círculo</td><td>38,1 mm</td></tr>
+  <tr><td>2 em círculo</td><td>50,8 mm</td></tr>
+  <tr><td>2,25 em círculo</td><td>57,2 mm</td></tr>
+  <tr><td>2,5 em círculo</td><td>63,5 mm</td></tr>
+  <tr><td>3 em círculo</td><td>76,2 mm</td></tr>
+  <tr><td>3,5 em círculo</td><td>88,9 mm</td></tr>
+  <tr><td>4 em círculo</td><td>101,6 mm</td></tr>
+</table>
+<p>Qualquer diâmetro de 1 a 2.000 mm também funciona: digite-o em <strong>Diâmetro</strong>. A etiqueta é o maior círculo que a tela quadrada contém, então seus cantos são impressos em branco e apenas o círculo alcança o adesivo.</p>
+<p><a href="print-center.html">Central de impressão</a> lista <em>Rodada 2 pol.</em>, <em>Rodada 2,5 pol.</em> e <em>Rodada 3 pol.</em> como tamanhos de saída quando o driver da impressora não oferece esse tamanho; o 4 no círculo é a mesma página que <em>4 × 4 em</em>. Caso contrário, escolha a mídia que corresponda ao rolo. A nota abaixo da tela indica quando o tamanho da etiqueta e a mídia da impressora são diferentes.</p>
+
+<h2>Variáveis de ambiente</h2>
+<table>
+  <tr><th>Variável</th><th>Efeito</th></tr>
+  <tr><td><code>THERMALPRINT_PDFIUM_DIR</code></td><td>Pasta contendo uma biblioteca PDFium personalizada. Use <code>libpdfium.so</code> no Linux ou <code>pdfium.dll</code> no Windows. O pacote Windows já inclui o PDFium.</td></tr>
+  <tr><td><code>CUPS_SERVER</code></td><td>No Linux, use um servidor CUPS diferente. Um caminho para um soquete é suportado. Servidores remotos não são usados ​​para ler detalhes da impressora.</td></tr>
+  <tr><td><code>RUST_LOG=thermalprint=debug</code></td><td>Imprime detalhes de diagnóstico no terminal. Mantenha os registros privados; eles podem incluir caminhos de arquivo.</td></tr>
+  <tr><td><code>LC_ALL</code>, <code>LC_MESSAGES</code>, <code>LANGUAGE</code>, <code>LANG</code></td><td>Defina a localidade no Linux. No Windows, o ThermalPrint lê as configurações regionais do Windows. A interface suporta espanhol, alemão, francês, português, italiano e inglês.</td></tr>
+</table>

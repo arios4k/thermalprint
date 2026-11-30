@@ -1,0 +1,51 @@
+<!--
+title: Exportieren
+group: The app
+summary: Speichern Sie ein fertiges Etikett als PDF, PNG, SVG, ZPL oder TSPL und drucken Sie rohes ZPL oder TSPL auf einem kompatiblen Drucker.
+-->
+<p>Anstatt zu drucken, können Sie ein fertiges Etikett als Datei speichern, um es später zu prüfen, zu archivieren, per E-Mail zu versenden oder auszudrucken. Exporte erfolgen aus derselben Pipeline mit voller Auflösung wie beim Drucken, nicht aus einem Screenshot der Vorschau, und die Originaldatei wird nie geändert.</p>
+{{figure:designer|Der Etiketten-Designer mit dem Menü „Exportieren“ in seiner Symbolleiste neben „Speichern“ und „Ansicht“.|Im Etikettendesigner befindet sich „Exportieren“ in der Symbolleiste.}}
+
+<h2>Wohin exportiert werden soll</h2>
+<table>
+  <tr><th>Bereich</th><th>Wie</th><th>Formate</th></tr>
+  <tr><td>Importieren</td><td><strong>PDF</strong>- und <strong>PNG</strong>-Schaltflächen in Schritt 03.</td><td>PDF, PNG</td></tr>
+  <tr><td>Etiketten-Designer</td><td><strong>Export</strong>-Menü in der Symbolleiste.</td><td>PDF, PNG, SVG, ZPL, TSPL</td></tr>
+  <tr><td>Etikettendesigner, ein Etikettenblatt</td><td><strong>Datei → Auf einem Blatt drucken… → Als PDF speichern</strong>.</td><td>PDF (jedes Papierformat, das der Drucker unterstützt; A4, Letter oder Legal ohne eines)</td></tr>
+</table>
+<p>Der Export funktioniert <em>ohne Drucker</em>. Eine Dateiauswahl fragt nach dem Speicherort und die Datei wird sicher geschrieben: Sie wird unter einem temporären Namen erstellt und erst nach Abschluss an ihren Platz verschoben, sodass bei einem fehlgeschlagenen Export nie eine halbgeschriebene Datei zurückbleibt.</p>
+
+<h2>Die Formate</h2>
+<table>
+  <tr><th>Format</th><th>Was Sie bekommen</th><th>Gut für</th></tr>
+  <tr><td><strong>PDF</strong></td><td>Eine Seite, deren Größe genau Ihrer Etikettengröße entspricht. Die Seite enthält das fertige Etikett als Bild mit der gewählten DPI.</td><td>Archivieren, E-Mailen oder Drucken aus einem anderen Programm.</td></tr>
+  <tr><td><strong>PNG</strong></td><td>Das Etikett als Bild mit der gewählten Auflösung (203, 300 oder 600 DPI), wobei die DPI in der Datei aufgezeichnet wird.</td><td>Vorschauen, Dokumente und andere Software.</td></tr>
+  <tr><td><strong>SVG</strong> (Designs)</td><td>Ein SVG-Dokument mit eingebettetem Etikett als Rasterbild. Die physische Größe bleibt erhalten, es handelt sich jedoch nicht um eine bearbeitbare Vektorgrafik.</td><td>Ein Etikett in einem Seitenlayoutprogramm in der richtigen Größe platzieren.</td></tr>
+  <tr><td><strong>ZPL</strong> (Designs)</td><td>Eine Textdatei mit ZPL II-Befehlen, die die Beschriftung als Bitmap zeichnet.</td><td>Zebra-kompatible Drucker, die Sie ZPL direkt zuführen.</td></tr>
+  <tr><td><strong>TSPL</strong> (Designs)</td><td>Eine Datei mit TSPL-Befehlen, die die Etikettengröße festlegt und das Etikett als Bitmap zeichnet.</td><td>TSPL-Drucker, wie z. B. viele kostengünstige 4 × 6-Versandetikettendrucker, die Sie TSPL direkt zuführen.</td></tr>
+</table>
+<div class="callout note"><p>Bei aktiviertem <a href="designer.html#rotated-printing">gedrehtem Druck</a> werden ZPL und TSPL wie ein Druck um 90° gedreht, sodass sie auf das Etikettenmaterial passen. Bei PDF, PNG und SVG bleibt das Design so, wie es auf der Leinwand aussieht.</p></div>
+<div class="callout note"><p>Da es sich bei Exporten um Bitmaps handelt, kann Text in einer PDF- oder SVG-Datei nicht ausgewählt oder durchsucht werden. Bewahren Sie die Datei <code>.thermalprint</code> auf, wenn Sie das Etikett später bearbeiten möchten. Exporte enthalten niemals die <a href="designer.html#label-footer">Label-Fußzeile</a>; Es wird nur hinzugefügt, wenn ein Design gedruckt wird.</p></div>
+
+<h2 id="printing-raw-zpl">Roh-ZPL oder TSPL drucken</h2>
+<p>Die meisten Drucker werden über ihren normalen Treiber verwendet und ThermalPrint sendet ihnen ein PDF. Einige Etikettendrucker akzeptieren ihre eigene Befehlssprache auch direkt über eine <strong>Raw-Warteschlange</strong>, die den Treiber überspringt. Zebra-kompatible Drucker verwenden <strong>ZPL</strong>. Viele kostengünstige 4 × 6-Versandetikettendrucker verwenden <strong>TSPL</strong>; Schauen Sie in den technischen Daten oder im Handbuch des Druckers nach, um herauszufinden, welcher Drucker geeignet ist.</p>
+<ol>
+  <li><strong>Erstellen Sie eine Rohwarteschlange</strong> für den Drucker in der Druckereinrichtung Ihres Systems (eine Warteschlange, die Daten direkt weiterleitet). Eine normale PDF-Warteschlange funktioniert nicht für den Rohdruck.</li>
+  <li>Öffnen Sie im Etikettendesigner <strong>Exportieren</strong> und wählen Sie <strong>Mit rohem ZPL drucken</strong> oder <strong>Mit rohem TSPL drucken</strong>. <strong>Über den Druckertreiber drucken</strong> schaltet den Raw-Druck wieder aus.</li>
+  <li>Wählen Sie diese Rohwarteschlange im Druckcenter aus und klicken Sie auf <strong>Drucken</strong>.</li>
+</ol>
+<ul>
+  <li>Die Statusleiste erinnert Sie daran, die Druckerkompatibilität und die geladene Etikettengröße zu überprüfen.</li>
+  <li>ZPL und TSPL von ThermalPrint sind eine Bitmap des gesamten Etiketts, sodass Schriftarten und Barcodes genauso aussehen wie in der Vorschau.</li>
+  <li>TSPL legt die Etikettengröße fest, überlässt die Lücken- oder Schwarzmarkierungseinstellung jedoch dem Drucker. Kalibrieren Sie daher zuerst den Drucker für Ihre Etiketten, indem Sie die Vorschubtaste oder sein eigenes Dienstprogramm verwenden.</li>
+  <li>Der Ausrichtungsversatz gilt nicht für den Rohdruck; Passen Sie stattdessen die Position im Design an.</li>
+  <li>Stapeldruck und Nachdrucke aus dem Druckverlauf verwenden dieselbe Sprache, in der das Etikett gesendet wurde.</li>
+</ul>
+<div class="callout warning"><p>Das Senden von ZPL oder TSPL an einen Drucker, der es nicht versteht, kann Seiten mit verstümmelten Zeichen drucken. Verwenden Sie nur eine Rohsprache, die Ihr Drucker unterstützt.</p></div>
+
+<h2>Grenzwerte</h2>
+<ul>
+  <li>Ausgaben mit mehr als 45 Megapixeln werden abgelehnt: US Legal passt bei 600 DPI. Verringern Sie für größeres Papier den DPI-Wert oder die Größe.</li>
+  <li>Eine Beschriftung, die abgeschnitten werden würde, kann erst exportiert werden, wenn Sie das Layout korrigiert haben.</li>
+  <li>Ein Design, bei dem ein Barcode oder QR-Code ein anderes Objekt überlappt, kann ebenfalls nicht exportiert werden. Bewegen Sie die Objekte auseinander. siehe <a href="designer.html#overlap-warning">Wenn ein Code ein anderes Objekt überlappt</a>.</li>
+</ul>

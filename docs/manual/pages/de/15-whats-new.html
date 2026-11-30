@@ -1,0 +1,272 @@
+<!--
+title: Neuigkeiten
+group: Reference
+summary: Änderungen in den Versionen 0.6.0 bis 0.22.1, wie sie funktionieren und wo Sie mehr lesen können.
+-->
+<p>Auf dieser Seite werden die letzten Änderungen aufgeführt und Links zu den vollständigen Erläuterungen zu jedem Tool bereitgestellt. Ihre Version wird unter <strong>☰ → Über ThermalPrint</strong> angezeigt.</p>
+
+<h2 id="version-0-22-1">Version 0.22.1</h2>
+<p>Das Benutzerhandbuch in allen sechs Sprachen der App.</p>
+<ul>
+  <li><strong>Ein Handbuch in jeder Sprache.</strong> Dieselben 16 Seiten, Screenshots und dieselbe Suche erscheinen jetzt auf Englisch, Spanisch, Deutsch, Französisch, Portugiesisch (Brasilien) und Italienisch.</li>
+  <li><strong>Die Hilfe öffnet in Ihrer Sprache.</strong> <strong>Hilfe &amp; Handbuch</strong> und <kbd>F1</kbd> öffnen die Ausgabe, die Ihrer Systemsprache entspricht; über die Sprachauswahl in der oberen Leiste wechseln Sie auf jeder Seite zwischen allen sechs.</li>
+  <li><strong>Ein Weg zurück zum Englischen.</strong> Jede übersetzte Ausgabe beginnt mit einem kurzen Hinweis, der auf das englische Handbuch als Referenz verlinkt.</li>
+</ul>
+
+<h2 id="version-0-22-0">Version 0.22.0</h2>
+<p>Runde Etiketten in den Kreisgrößen, in denen Thermorollen verkauft werden, und Text, der dem Rand folgt.</p>
+<ul>
+  <li><strong>Runde gestanzte Etiketten.</strong> Drucken Sie runde Aufkleber, z. B. 2-Zoll-Kreis-Thermoetiketten. Das Etikett ist der größte Kreis innerhalb des quadratischen Materials, und alles außerhalb des Kreises wird weiß gedruckt und nicht auf das Trägermaterial.</li>
+  <li><strong>Eine Größe zum Festlegen.</strong> Aktivieren Sie <strong>Rundes Etikett (gestanzt)</strong> auf der Registerkarte „Etikett“ und wählen Sie den <strong>Durchmesser</strong>. <strong>Gemeinsame Größen</strong> bietet die Durchmesser, in denen diese Rollen verkauft werden, von 1 Zoll bis 4 Zoll, und jeder Durchmesser von 1 bis 2.000 mm funktioniert. Siehe <a href="designer.html#round-labels">Runde Etiketten</a>.</li>
+  <li><strong>Nichts außerhalb des Kreises.</strong> Der Designer zeichnet das runde Material als Kreis, schattiert den Teil, der nicht gedruckt werden soll, und benennt alle Objekte, die außerhalb des Kreises liegen. Nummerierte Läufe, Stapel, Blätter, PDF- und PNG-Exporte, ZPL- und TSPL-Ausgaben – alle bleiben im Kreis.</li>
+  <li><strong>Gebogener Text.</strong> Jedes Textobjekt kann einem Bogen mit einem Radius sowie einem Anfangs- und Endwinkel folgen, sodass die Beschriftung um den Rand eines runden Etiketts verlaufen kann. Die neue Vorlage <strong>Runder Randtext</strong> zeigt oberen und unteren Randtext an.</li>
+  <li><strong>Runde Etiketten mit einem Klick.</strong> Eine <strong>Runde 2 Zoll</strong>-Vorlage auf der Start und im Vorlagenmenü öffnet einen 2 Zoll großen kreisförmigen Aufkleber mit einem QR-Code und einem Produktcode, der bearbeitet werden kann.</li>
+  <li><strong>Kopien, wenn Sie von Hand drucken.</strong> Ein Feld <strong>Kopien</strong> auf der Registerkarte „Etikett“ des Etikettendesigners legt fest, wie viele Kopien desselben Etiketts gedruckt werden sollen, 1 für den Anfang. Etiketten, die automatisch gedruckt werden, drucken immer eine Kopie aus, sodass eine eingehende Datei nie zu einem Stapel wird. Siehe <a href="designer.html#label-tab">Die Registerkarte „Beschriftung“</a>.</li>
+  <li><strong>Stabil in jeder Sprache.</strong> Die Etiketten-Designer-Symbolleiste behält ihre eine Zeile und scrollt seitwärts, wenn das Fenster schmal ist, anstatt zu wachsen, um das Fenster auszufüllen; Längere spanische, deutsche und französische Schaltflächennamen verschieben die Leinwand und das Eigenschaftenfenster nicht mehr aus der Ansicht.</li>
+  <li><strong>Ein Handbuch in Ihrer Sprache.</strong> Das Benutzerhandbuch wird in Englisch, Spanisch, Deutsch, Französisch, Portugiesisch (Brasilien) und Italienisch veröffentlicht. <strong>Hilfe &amp; Handbuch</strong> und <kbd>F1</kbd> öffnen die Ausgabe, die Ihrer Systemsprache entspricht, und ein Sprachumschalter auf jeder Seite wechselt zwischen ihnen.</li>
+  <li><strong>Unverändert für Rechtecke.</strong> Zuvor gespeicherte rechteckige Etiketten und Designs werden genau wie zuvor geöffnet und gedruckt.</li>
+</ul>
+<p><a href="print-center.html">Druckcenter</a> bietet auch runde Ausgabegrößen von 1 Zoll bis 4 Zoll, wenn der Druckertreiber diese nicht auflistet. In der <a href="settings.html#round-stock-sizes">Tabelle der runden Lagergrößen</a> sind alle Durchmesser und die geltenden Grenzwerte aufgeführt.</p>
+
+{{figure:designer-curved-text|Ein rundes 2-Zoll-Etikett mit geschwungener Beschriftung am oberen und unteren Rand und den Kurvensteuerelementen im Eigenschaftenfenster|Gebogener Text auf einem runden Etikett, neu in 0.22.0.}}
+
+<h2 id="version-0-21-0">Version 0.21.0</h2>
+<p>Zwei Offline-Tools zum Überprüfen importierter Etiketten vor dem Drucken.</p>
+<ul>
+  <li><strong>Assist Crop</strong> schlägt eine Region vor, wenn beim automatischen Zuschneiden mehrere Bereiche gefunden werden, die überprüft werden müssen. Überprüfen Sie den Umriss und passen Sie den Zuschnitt an, bevor Sie ihn bestätigen. Der Snap enthält Tesseract. Andere Pakete verwenden eine lokale Tesseract-Installation mit englischsprachigen Daten.</li>
+  <li><strong>Label prüfen</strong> vergleicht die Codes, die es auf der Originalseite lesen kann, mit denen im vorbereiteten Etikett. Wenn möglich, werden fehlende oder nicht lesbare Codes auf dem Original hervorgehoben.</li>
+  <li>Beide Tools werden bei Auswahl ausgeführt und die automatischen Druckregeln gelten weiterhin. Siehe <a href="import.html#assist-crop">Assist Crop</a> und <a href="import.html#check-label">Etikett prüfen</a>.</li>
+</ul>
+
+<h2 id="version-0-20-0">Version 0.20.0</h2>
+<p>Zwei neue Sprachen und in den anderen ist viel weniger Englisch übrig.</p>
+<ul>
+  <li><strong>Portugiesisch und Italienisch.</strong> ThermalPrint folgt jetzt einer portugiesischen oder italienischen Systemsprache. Die portugiesische Übersetzung ist brasilianisches Portugiesisch und wird für jedes portugiesische Gebietsschema verwendet. Siehe <a href="workspace.html#language">Sprache</a>.</li>
+  <li><strong>Nachrichten in Ihrer Sprache.</strong> Statusmeldungen, Warnungen und Fehlermeldungen werden in Spanisch, Deutsch, Französisch, Portugiesisch und Italienisch übersetzt. Text, der von Ihrem System oder Druckerdienst kommt, wie z. B. CUPS-Antworten, bleibt so, wie dieser Dienst ihn schreibt.</li>
+  <li><strong>Begriffe in Ihrer Sprache drucken.</strong> Der Leitfaden <a href="workspace.html#the-main-menu">Begriffe drucken</a> und seine Suche funktionieren in jeder Sprache.</li>
+  <li><strong>Vorlagen und Beispieltext.</strong> Integrierte Vorlagen, neue Text- und Adressobjekte sowie die Standardfußzeile beginnen in Ihrer Sprache. Der Vorlagentext wird bei Bedarf verkleinert, um im Rahmen zu bleiben. Etiketten, die Sie zuvor gespeichert haben, werden nicht geändert.</li>
+  <li><strong>Korrekturen.</strong> Der spanische Drucker-Setup-Assistent nummeriert seine Schritte jetzt mit dem richtigen Wort, und mehrere abgeschnittene Etiketten passen.</li>
+</ul>
+
+<h2 id="version-0-19-1">Version 0.19.1</h2>
+<p>Eine Paketkorrektur, damit die Fedora- und Copr-Pakete von 0.19 erstellt werden können. Die App selbst ist gegenüber 0.19.0 unverändert.</p>
+
+<h2 id="version-0-19-0">Version 0.19.0</h2>
+<p>Direktes Drucken für TSPL-Etikettendrucker und die gesamte App in Ihrer Sprache.</p>
+<ul>
+  <li><strong>TSPL-Druck.</strong> Viele kostengünstige 4 × 6-Versandetikettendrucker, wie Munbyn-, iDPRT- und TSC-Modelle, verwenden TSPL anstelle von ZPL. Im Etiketten-Designer wählt <strong>Exportieren</strong> jetzt aus, wie Etiketten gedruckt werden: über den Druckertreiber, als Roh-ZPL oder als Roh-TSPL. Außerdem wird eine <em>TSPL-Label</em>-Datei gespeichert. TSPL legt die Etikettengröße fest und behält die druckereigene Abstandskalibrierung bei. Beim Stapeldruck und bei Nachdrucken aus dem Druckverlauf wird dieselbe Sprache verwendet. Siehe <a href="export.html#printing-raw-zpl">Roh-ZPL oder TSPL drucken</a>.</li>
+  <li><strong>Vollständig übersetzte Bildschirme.</strong> Spanisch, Deutsch und Französisch decken jetzt die Teile ab, die noch auf Englisch waren: die Import- und Konvertierungswarteschlange und ihre Schritte, Zuschneidemodi und Layoutoptionen; die Druckcenter-Übersicht über Kopien, Druckmedien und Etiketten in der Warteschlange; Hinweise zum Druckertyp; und die Statusleiste des Etiketten-Designers.</li>
+</ul>
+
+<h2 id="version-0-18-0">Version 0.18.0</h2>
+<p>Windows-Druck folgt nun dem ausgewählten Etikettenmedium und dem tatsächlich druckbaren Bereich des Druckertreibers.</p>
+<ul>
+  <li><strong>Ausrichtungstests unter Berücksichtigung der Druckerränder.</strong> Das Testmuster verwendet das ausgewählte Material, die Ausrichtung, den tatsächlichen DPI-Wert des Druckers und den bebilderbaren Bereich des Windows-Treibers. Seine Markierungen bleiben innerhalb der druckbaren Ränder; Echter Ausschnitt hat immer noch eine umsetzbare Erklärung.</li>
+  <li><strong>Medien und Ausgabe bleiben synchron.</strong> Wenn Sie den Drucker, die Etikettengröße oder die Ausrichtung ändern, werden die passenden Medien- und Seitenabmessungen aktualisiert. Windows empfängt das ausgewählte Papierformat und die ausgewählte Ausrichtung explizit und die normale Ausgabe wird ohne Dehnung oder Zuschneiden an das ausgewählte Medium angepasst.</li>
+  <li><strong>Der Hintergrunddruck bleibt im Fach.</strong> Durch das Schließen des Hauptfensters bleibt der Hintergrunddruck aktiv und ein späterer Druckfehler bringt das Fenster nicht mehr zurück.</li>
+</ul>
+
+<h2 id="version-0-17-0">Version 0.17.0</h2>
+<p>Einfachere Druckereinrichtung, klar zu verwendende Materialprofile und jedes Papierformat, das Ihr Drucker unterstützt.</p>
+<ul>
+  <li><strong>Ein Schritt-für-Schritt-Einrichtungsassistent.</strong> Vier nummerierte Schritte: Drucker, Papier- oder Etikettengröße, Ausrichtung und Speichern, jeweils mit eigenen Steuerelementen und einer Abschlussseite, die bestätigt, dass das Profil gespeichert wurde und jetzt aktiv ist. Siehe <a href="print-center.html#guided-setup">Assistent zur Druckereinrichtung</a>.</li>
+  <li><strong>Bestandsprofile, übersichtlich.</strong> Ein Menü <strong>Aktives Profil</strong> in Druckcenter und Importieren zeigt immer das verwendete Profil an und wechselt in einem Schritt zu einem anderen, druckerübergreifend. Das importierte Etikett und das Design im Etiketten-Designer übernehmen automatisch die Etikettengröße des Profils. Aktualisieren Sie ein Profil, nachdem Sie es geändert haben, löschen Sie Profile, die Sie nicht mehr benötigen, und behalten Sie so viele pro Drucker, wie Sie möchten. Profile für andere Drucker verschwinden nicht mehr aus der Liste und das Speichern kann nicht mehr stillschweigend eines ersetzen. Siehe <a href="print-center.html#stock-profiles">Aktienprofile</a>.</li>
+  <li><strong>Jedes Papierformat, das der Drucker unterstützt.</strong> Bürodrucker bieten ihr gesamtes Papier, einschließlich Letter und Legal, im Druckcenter, Importieren, dem neuen <strong>Druckerpapierformat</strong> des Etikettendesigners und <strong>Auf einem Blatt drucken…</strong> an. Wenn Sie eine Größe auswählen, wird die Ausgabe entsprechend angepasst. Seiten bis zu US-Legaldruck mit 600 DPI.</li>
+  <li><strong>Kein Warten mehr auf einen festsitzenden Drucker.</strong> Drucker werden im Hintergrund und alle auf einmal gefunden, und jeder Aufruf des Drucksystems ist zeitlich begrenzt. Ein Drucker, der angehalten oder offline ist oder nicht antwortet, wird mit einer Notiz aufgelistet, anstatt die App einzufrieren.</li>
+</ul>
+
+<h2 id="version-0-16-0">Version 0.16.0</h2>
+<p>Eine neu gestaltete, besser organisierte Benutzeroberfläche. Alle Funktionen sind noch vorhanden; Es ist so gruppiert, dass auf jedem Bildschirm angezeigt wird, was Sie für die vor Ihnen liegende Aufgabe benötigen.</p>
+<ul>
+  <li><strong>Ein ganz eigener neuer Look.</strong> Ein blaugrüner Akzent, der vom App-Symbol übernommen wurde, eine klare Schriftart für die Benutzeroberfläche (Segoe UI unter Windows, Inter oder Noto Sans unter Linux), flachere Karten und ein einheitlicher Eckenradius. ThermalPrint imitiert nicht mehr den Stil eines Desktops.</li>
+  <li><strong>Fenstersteuerelemente, die zu Ihrem System passen.</strong> Windows verfügt über die bekannten großen Schaltflächen zum Minimieren, Maximieren und Schließen, darunter eine rote Schaltfläche zum Schließen. Linux erhält kleine abgerundete Schaltflächen. Fenster- und Bildschirmtitel befinden sich jetzt auf der linken Seite. Sehen Sie <a href="workspace.html#the-window-at-a-glance">Das Fenster auf einen Blick</a>.</li>
+  <li><strong>Auf jeder Schaltfläche befindet sich ein Symbol</strong>, daneben steht der Name, sodass Aktionen schnell gefunden und leicht unterschieden werden können.</li>
+  <li><strong>Etiketten-Designer-Symbolleiste in Gruppen.</strong> Dokumentieren, Bearbeiten, Zoomen und die Menüs „Ansicht“, „Exportieren“ und „Neues <strong>Etikett</strong>, mit <strong>Drucken</strong> allein auf der rechten Seite. <em>Label-Fußzeile...</em>, <em>Barcodes prüfen</em> und <em>Fokus-Leinwand</em> sind jetzt im Menü „Label“ und der Zoom-Prozentsatz wird beim Klicken auf 100 % zurückgesetzt. Siehe <a href="designer.html#toolbar">Die Symbolleiste</a>.</li>
+  <li><strong>Registerkarten im Bedienfeld „Eigenschaften“.</strong> <strong>Objekt</strong>, <strong>Beschriftung</strong> und <strong>Fußzeile</strong> ersetzen einen langen Bildlauf; Die Registerkarte „Objekt“ öffnet sich von selbst, wenn Sie etwas auswählen. Siehe <a href="designer.html#the-properties-panel">Das Eigenschaftenfenster</a>.</li>
+  <li><strong>Eine Notizzeile unter der Leinwand.</strong> Die wichtigste Notiz wird angezeigt; <strong>Weitere Notizen</strong> listet den Rest auf. Siehe <a href="designer.html#notes-under-the-canvas">Notizen unter der Leinwand</a>.</li>
+  <li><strong>Druckcenter-Registerkarten:</strong> <strong>Drucker</strong>, <strong>Etikettenmaterial</strong> und <strong>Letzte Drucke</strong>. Siehe <a href="print-center.html">Druckcenter</a>.</li>
+  <li><strong>Registerkarten „Importieren und Konvertieren“:</strong> <strong>Etikett</strong> für das Etikett vor Ihnen und <strong>Automatisierung</strong> für den Hintergrunddruck, den Überwachungsordner und den automatischen Druck. Die Watching-Linie bleibt auf beiden sichtbar. Siehe <a href="import.html#the-sidebar-tabs">Die Seitenleiste</a>.</li>
+  <li><strong>Kompaktes Layout</strong> im Hauptmenü für kleine Bildschirme. Siehe <a href="workspace.html#the-main-menu">Das Hauptmenü</a>.</li>
+  <li><strong>Barrierefreiheit.</strong> Ein sichtbarer Fokusring auf jedem Steuerelement, Registerkarten, die als Registerkarten mit ihrem ausgewählten Status angezeigt werden, ein Name für jede Symbolschaltfläche und Text, der im Hell- und Dunkelmodus dem WCAG AA-Kontrast entspricht, überprüft durch die Tests der App. Siehe <a href="workspace.html#accessibility">Barrierefreiheit</a>.</li>
+</ul>
+
+<h2 id="version-0-15-0">Version 0.15.0</h2>
+<ul>
+  <li><strong>Die Etikettenfußzeile wurde in den Etikettendesigner verschoben.</strong> Aktivieren Sie sie, bearbeiten Sie sie, richten Sie sie aus und setzen Sie sie im neuen Abschnitt <strong>Etikettenfuß</strong> des Eigenschaftenfensters zurück oder klicken Sie in der Designer-Symbolleiste auf <strong>Fußzeile</strong>. Druckcenter verfügt nicht mehr über Fußzeilensteuerelemente. Siehe <a href="designer.html#label-footer">Label-Fußzeile</a>.</li>
+  <li><strong>Fußzeilenausrichtung.</strong> Platzieren Sie die gesamte Fußzeile, einschließlich QR-Code, links, in der Mitte oder rechts vom unteren Rand. Es wird nur in den leeren Bereich innerhalb des bedruckbaren Bereichs eingefügt, die Etikettengröße ändert sich nie und ein Hinweis erklärt, was ausgelassen wurde, wenn es nicht hineinpasst.</li>
+  <li><strong>Importierte Versandetiketten erhalten nie eine Fußzeile.</strong> Direktdrucke, Nachdrucke und automatisches Drucken importierter Etiketten enthalten keinen Text, QR-Code oder Werbeinhalt von ThermalPrint, und die Fußzeileneinstellung hat keinen Einfluss auf deren Layout, Skalierung oder Ausgabe.</li>
+  <li><strong>Überlappungswarnung.</strong> Sobald ein Barcode oder QR-Code ein anderes Objekt überlappt, wird es durch eine Warnung benannt und „Drucken“ wird ausgeschaltet, bis die Objekte auseinanderliegen. Die Leinwand bleibt sichtbar und bearbeitbar, sodass Sie die Objekte verschieben, in der Größe ändern oder neu anordnen können, ohne sie rückgängig zu machen. Siehe <a href="designer.html#overlap-warning">Wenn ein Code ein anderes Objekt überlappt</a>.</li>
+  <li><strong>Weitere Versandsymbole.</strong> <em>Nicht stapeln</em>, <em>Kühl aufbewahren</em>, <em>Vor Sonnenlicht schützen</em> und <em>Verpacken</em> schließen sich der Auswahl <strong>Symbole und Logos</strong> an. Siehe <a href="objects.html#symbols-and-logos">Symbole und Logos</a>.</li>
+</ul>
+
+<h2 id="version-0-14-0">Version 0.14.0</h2>
+<ul>
+  <li><strong>Fußzeile des Etiketts.</strong> Drucken Sie unten auf jedem Etikett eine kleine Nachricht, z. B. <em>Gedruckt mit ThermalPrint</em>, mit einem optionalen QR-Code davor, der auf dieses Handbuch oder Ihre eigene Website verweist. Es befindet sich unten links, entfernt von den Tracking-Barcodes des Spediteurs. Die Fußzeile ist standardmäßig deaktiviert. In Version 0.15.0 wurde die Fußzeile in den Etiketten-Designer verschoben und gilt nicht mehr für importierte Etiketten; siehe <a href="designer.html#label-footer">Label-Fußzeile</a>.</li>
+  <li><strong>Etiketten werden für die Fußzeile nie verkleinert.</strong> Die Fußzeile wird nur im leeren Bereich am unteren Rand eines Etiketts gedruckt, sodass jeder Barcode genau so gedruckt wird, wie er es ohne sie tun würde. Wenn der QR-Code nicht passt, wird nur die Nachricht gedruckt; Wenn die Nachricht auch nicht passt, wird die Fußzeile weggelassen und ein Hinweis mit der Begründung angezeigt. Exportierte Dateien enthalten es niemals.</li>
+  <li><strong>Genauerer automatischer Zuschnitt.</strong> Ein Abschnitt mit eigenem Barcode bleibt jetzt beim Etikett. FedEx Ground Economy-Etiketten behalten den unteren USPS-Abschnitt <em>Liefern an</em> und den Sendungsverfolgungs-Barcode, während gedruckte Anweisungen, wie die auf Vinted-FedEx-Etiketten, immer noch abgeschnitten sind. Siehe <a href="import.html">Labels importieren</a>.</li>
+  <li><strong>Windows auf der Projektseite.</strong> Die Projektseite zeigt nun, wie man ThermalPrint unter Windows 11 aus dem Microsoft Store installiert.</li>
+</ul>
+
+<h2 id="version-0-13-1">Version 0.13.1</h2>
+<ul>
+  <li><strong>Wiederherstellung der Startleiste.</strong> Linux versucht es erneut, wenn die Statusleiste bei der Anmeldung nicht bereit ist. Dabei wird eine Bereitschaftsabfrage verwendet, die mit der strikten Snap-Beschränkung kompatibel ist. Windows überprüft die Registrierung des Benachrichtigungssymbols und versucht eine fehlgeschlagene Registrierung erneut. Der Hintergrundstart wird nach der ersten Frame- und Tray-Initialisierung ausgeblendet. Ein nicht verfügbares Fach hinterlässt einen sichtbaren Rückfall. Wenn Sie die App selbst öffnen oder mit ihr interagieren, bleibt sie sichtbar. Siehe <a href="automation.html#background-printing">Hintergrunddruck</a>.</li>
+  <li><strong>Wiederholte Anmeldeaktivierung.</strong> Das Starten einer anderen Hintergrundinstanz bringt das vorhandene Fenster nicht mehr nach vorne. Wenn Sie ein gespeichertes Etikett öffnen, wird es dennoch zur Überprüfung zurückgebracht.</li>
+  <li><strong>Hauptmenü.</strong> <strong>Hilfe &amp; Handbuch</strong> ersetzt <em>Benutzerhandbuch</em>, und ein Trennzeichen platziert <strong>Beenden</strong> neben den Hilfe- und Info-Aktionen.</li>
+</ul>
+
+<h2 id="version-0-13-0">Version 0.13.0</h2>
+<ul>
+  <li><strong>Drucken im Hintergrund.</strong> Mit optionalen Fachsteuerungen können Sie die Ordnerüberwachung und den automatischen Druck auch nach dem Schließen des Fensters fortsetzen. Der Start beim Login ist optional. Es ist ein unterstütztes Desktop-Tablett erforderlich. Siehe <a href="automation.html">Automatisierung</a>.</li>
+  <li><strong>Duplikatschutz.</strong> Beim automatischen Drucken werden Dateiinhalte auch bei umbenannten Downloads und Neustarts gespeichert. Unsichere Einsendungen werden zur Überprüfung pausiert. Der manuelle Druck bleibt verfügbar, wenn eine weitere Kopie beabsichtigt ist.</li>
+  <li><strong>Erneut aus dem Verlauf drucken.</strong> Überprüfen und bestätigen Sie einen kürzlich durchgeführten Auftrag anhand der aufgezeichneten Druckereinstellungen. Geänderte oder fehlende Quelldokumente bedürfen einer Überprüfung. Siehe <a href="print-center.html">Druckcenter</a>.</li>
+  <li><strong>Druckereinrichtung und Materialprofile.</strong> Ein geführter Assistent hilft beim Anpassen von Abmessungen, Medien, DPI und Ausrichtung. Speichern Sie benannte Materialprofile für jeden Drucker.</li>
+  <li><strong>Barcodes prüfen.</strong> Überprüfen Sie den Inhalt, die Größe und den freien Platz des generierten Codes vor dem Drucken. Überprüfen Sie einen physischen Ausdruck mit Ihrem Scanner. Siehe <a href="designer.html">Etiketten-Designer</a>.</li>
+  <li><strong>Vier neue Vorlagen.</strong> Kabelflagge, Preis und Barcode, Regal-Barcode und Kleinprodukt-QR haben passende Symbole im Vorlagenmenü.</li>
+</ul>
+
+<h2 id="version-0-12-1">Version 0.12.1</h2>
+<ul>
+  <li><strong>Etikettendesigner-Ebenensteuerelemente.</strong> <strong>Vorwärts</strong> ist deaktiviert, wenn sich das ausgewählte Objekt bereits im Vordergrund befindet, und <strong>Rückwärts</strong> ist deaktiviert, wenn es sich bereits im Hintergrund befindet. Jede Bewegung erfordert einen Rückgängig-Schritt. Redo wendet die Verschiebung erneut an. Siehe <a href="designer.html#the-properties-panel">Das Eigenschaftenfenster</a>.</li>
+</ul>
+
+<h2 id="version-0-12-0">Version 0.12.0</h2>
+<ul>
+  <li><strong>Windows 11 x64-Edition.</strong> Der erste Windows-Build fügt natives Windows-Drucken hinzu und enthält PDFium für den PDF-Import. ThermalPrint ist im <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a> erhältlich. Siehe <a href="install.html#windows-11">Windows-Setup</a>.</li>
+  <li><strong>Etiketten wurden gespeichert, während ThermalPrint geschlossen war.</strong> Der Überwachungsordner ignorierte früher alles, was sich bereits darin befand, als die App geöffnet wurde, sodass ein Etikett, das heruntergeladen wurde, während ThermalPrint geschlossen war, nie abgerufen wurde. Jetzt merkt sich ThermalPrint, wann es den Ordner zuletzt überprüft hat, und fügt beim Öffnen die seitdem gespeicherten Etiketten hinzu, mit einer Meldung, die angibt, wie viele. Wenn <strong>Etiketten automatisch drucken</strong> aktiviert ist, werden sie jeweils nach dem Countdown zum Abbrechen wie jedes neue Etikett gedruckt. Dateien, die bereits vorhanden waren, als Sie die Wiedergabe aktiviert haben, werden weiterhin ignoriert. Siehe <a href="automation.html#watching-a-folder">Ordner ansehen</a>.</li>
+</ul>
+
+<h2 id="version-0-11-1">Version 0.11.1</h2>
+<ul>
+  <li><strong>Einfacher zu finden.</strong> Wenn Sie nach Wörtern wie <em>Versandetikett</em>, <em>Thermodrucker</em>, <em>4x6</em>, <em>Barcode</em>, <em>ZPL</em> oder <em>Vinted</em> suchen, finden Sie ThermalPrint jetzt in Ihrem Softwarecenter und in der App-Suche Ihres Desktops. Ansonsten ändert sich in der App nichts.</li>
+</ul>
+
+<h2 id="version-0-11-0">Version 0.11.0</h2>
+<ul>
+  <li><strong>Fünf neue integrierte Schriftarten.</strong> Condensed, Monospace, Serif, Headline und Rounded ergänzen die Standardschriftart. Sie werden mit ThermalPrint geliefert, sodass ein Design auf jedem Computer gleich gedruckt wird. Siehe <a href="objects.html#fonts">Schriftarten</a>.</li>
+  <li><strong>Die Schriftarten Ihres Computers.</strong> Etikettentext kann die auf Ihrem Computer installierten Schriftarten verwenden und über ein Suchfeld nach Namen gefunden werden. Schriftarten, die nur für andere Schriftsysteme erstellt wurden, werden weggelassen.</li>
+  <li><strong>Wählen Sie eine Schriftart.</strong> Die Schaltfläche „Schriftart“ eines Textobjekts öffnet ein Fenster, in dem der Name jeder Schriftart in dieser Schriftart angezeigt wird, die aktuelle Schriftart des Textes wird geöffnet und geschlossen, wenn Sie eine auswählen.</li>
+  <li><strong>Ihre letzte Schriftart wird gespeichert.</strong> Neuer Text beginnt mit der Schriftart, die Sie zuletzt ausgewählt haben, oder mit der Standardschriftart, bis Sie eine auswählen. <strong>Fett</strong> verwendet die Fettschrift einer Schriftart, wenn diese vorhanden ist.</li>
+</ul>
+
+<h2 id="version-0-10-0">Version 0.10.0</h2>
+<ul>
+  <li><strong>Gedrehtes Drucken.</strong> Eine optionale Einstellung in der <strong>Etiketteneinrichtung</strong> des Etiketten-Designers: Aktivieren Sie <strong>Beim Drucken um 90° drehen</strong>, um ein breites Etikett auf der Seite zu entwerfen, sodass der Text während der Arbeit gerade gelesen wird, und es beim Drucken um 90° gedreht wird, damit es in das geladene Etikettenmaterial passt. Ein Banner über der Leinwand sagt dies, eine Karte <strong>Wie gedruckt</strong> zeigt, wie das Etikett aus dem Drucker kommt, und <strong>In die andere Richtung drehen</strong> dreht es in die andere Richtung. Drucken, nummerierte Auflagen, Stapel, Blätter und ZPL werden gedreht; PDF-, PNG- und SVG-Exporte sind nicht möglich. Siehe <a href="designer.html#rotated-printing">Gedrehtes Drucken</a>.</li>
+</ul>
+
+<h2 id="version-0-9-2">Version 0.9.2</h2>
+<ul>
+  <li><strong>0.9.1 für Debian und Ubuntu.</strong> Die folgenden 0.9.1-Änderungen haben das APT-Repository nicht erreicht; 0.9.2 bringt sie dorthin. Sonst ändert sich in der App nichts. Die Screenshots in diesem Handbuch zeigen die neue Titelleiste.</li>
+</ul>
+
+<h2 id="version-0-9-1">Version 0.9.1</h2>
+<ul>
+  <li><strong>Eine Titelleiste wie bei anderen GNOME-Apps.</strong> Der App-Name und das Hauptmenü (<strong>☰</strong>) befinden sich über der Seitenleiste, der Name des Bereichs, in dem Sie sich befinden, ist zentriert über dem Arbeitsbereich und die Fensterschaltflächen sind klein und rund. Sehen Sie <a href="workspace.html#the-window-at-a-glance">Das Fenster auf einen Blick</a>.</li>
+  <li><strong>Hell und dunkel folgen Ihrem System.</strong> Die Auswahl „Darstellung“ entfällt im Hauptmenü: ThermalPrint ist immer hell oder dunkel wie Ihr Desktop. Siehe <a href="workspace.html#themes">Hell- und Dunkelmodus</a>.</li>
+</ul>
+
+<h2 id="version-0-9-0">Version 0.9.0</h2>
+<ul>
+  <li><strong>Etiketten automatisch drucken.</strong> Eine neue Option unter <strong>Ordner überwachen</strong>, <strong>standardmäßig deaktiviert und gespeichert</strong>, druckt einseitige Etiketten, deren Zuschnitt nicht selbst überprüft werden muss, wenn sie im Überwachungsordner landen. Jeder wartet 5 Sekunden mit einer Schaltfläche <strong>Abbrechen</strong>, eine Schaltfläche <strong>Auto-Druck anhalten</strong> stoppt alles, <strong>Most pro Minute</strong> begrenzt Bursts, <strong>Nur benannte Dateien</strong> werden nach Namen gefiltert, jede Datei wird einmal gedruckt und bei einem Fehler wird der automatische Druck mit einer Meldung angehalten. Beim ersten Einschalten wird in einer Warnung das Risiko erläutert und ein Ordner empfohlen, der nur für Etiketten verwendet wird. Siehe <a href="automation.html#printing-automatically">Etiketten automatisch drucken</a>.</li>
+  <li><strong>Der druckbare Bereich erklärt sich von selbst.</strong> Wenn <em>Druckbaren Bereich anzeigen</em> nichts zu schattieren hat, wird in einem kurzen Hinweis der Grund dafür angezeigt, z. B. dass der Druckertreiber keinen nicht druckbaren Rand meldet, was bei Thermodruckern üblich ist.</li>
+  <li><strong>Sicherer Rand.</strong> <strong>Ansicht → Sicherer Rand</strong> (auch im Druckcenter) hält den Inhalt in einem festgelegten Abstand von 0 bis 10 mm vom Rand und wird für jeden Drucker gespeichert. Es wird auf der Leinwand schattiert angezeigt und darin enthaltene Objekte werden markiert, auch wenn der Fahrer keinen Rand meldet. Siehe <a href="designer.html#safe-margin">Sicherer Spielraum</a>. Auch die Schattierung ist stärker.</li>
+</ul>
+
+<h2 id="version-0-8-0">Version 0.8.0</h2>
+<ul>
+  <li><strong>Ein Logo in der Mitte eines QR-Codes.</strong> Wählen Sie einen QR-Code aus, klicken Sie unter <strong>Logo in der Mitte</strong> auf <strong>Logo hinzufügen…</strong> und wählen Sie ein Bild oder eines Ihrer gespeicherten Logos aus. Der Code schaltet auf die höchste Fehlerkorrektur um und ist nie kleiner als 37 × 37 Quadrate, und die freie Box für das Logo ist auf 30 % der Codebreite begrenzt, was durch Dekodierung gerenderter Codes in den Tests der App überprüft wird. Ein roter Hinweis gibt an, wie breit der Code sein muss, damit das Logo gescannt wird. Ein Code, der für ein Logo zu klein ist, wird abgelehnt und nicht unlesbar gedruckt. Siehe <a href="objects.html#a-logo-in-the-middle">Ein Logo in der Mitte</a>.</li>
+</ul>
+
+<h2 id="version-0-7-2">Version 0.7.2</h2>
+<ul>
+  <li><strong>Die App wird immer auf der Start geöffnet.</strong> Version 0.7.0 sprang direkt zu „Importieren und Konvertieren“, wenn eine gespeicherte Warteschlange wartete. Jetzt steht die Start immer an erster Stelle und die Karte <strong>Letzte Warteschlange wiederherstellen?</strong> wird dort mit den großen Schaltflächen <strong>Wiederherstellen</strong> und <strong>Verwerfen</strong> angezeigt. Siehe <a href="import.html#keeping-the-queue-between-sessions">Warteschlange zwischen Sitzungen halten</a>.</li>
+</ul>
+
+<h2 id="version-0-7-1">Version 0.7.1</h2>
+<ul>
+  <li><strong>Ein modernerer, größerer Startbildschirm.</strong> Die beiden Startkarten sind größer und bestehen aus durchgehenden Schaltflächen mit einer großen farbigen Schaltfläche und einem Pfeil. Vorlagen sind große Symbolkacheln, aktuelle Dokumente sind anklickbare Zeilen und der Drucker ist ein Statuschip oben rechts. Siehe <a href="workspace.html#the-home-screen">Der Startbildschirm</a>.</li>
+  <li><strong>Eine Schaltfläche „Drucken“ neben der Vorschau.</strong> Eine neue Zeile über der Vorschau enthält <strong>Zurück/Weiter</strong> mit einem Zähler <em>Label 2 von 5</em>, ein Kontrollkästchen <strong>Überprüft</strong> und eine grüne Schaltfläche <strong>Drucken</strong> mit einem Druckersymbol, sodass Sie nicht mehr zum unteren Rand der Seitenleiste scrollen müssen. Wenn „Drucken“ nicht verfügbar ist, zeigen Sie darauf, um zu erfahren, warum. Es funktioniert genauso wie <strong>Etikett drucken</strong> in der Seitenleiste und <kbd>Ctrl</kbd>+<kbd>P</kbd>. Siehe <a href="import.html#the-preview">Die Vorschau</a>.</li>
+</ul>
+
+<h2 id="version-0-7-0">Version 0.7.0</h2>
+<h3>Der Überwachungsordner</h3>
+<ul>
+  <li><strong>Ein sichtbarer Anzeigeindikator.</strong> Ein grüner Punkt, das Wort „Watching“ und der Name des Ordners bleiben oben in der Seitenleiste, während die Wiedergabe aktiviert ist. Wenn der Ordner nicht gelesen werden kann, wird in einer roten Meldung der Grund angezeigt. Die Überwachung wird weiterhin versucht und mit <strong>Überwachung erneut aktivieren</strong> wird sie neu gestartet. Siehe <a href="automation.html#watching-a-folder">Ordner ansehen</a>.</li>
+  <li><strong>Für Verarbeitet rückgängig machen.</strong> Nachdem Beschriftungen verschoben wurden, wird 12 Sekunden lang die Schaltfläche <strong>Rückgängig</strong> angeboten, und <strong>Aus Verarbeitet hinzufügen…</strong> bringt alle älteren Beschriftungen zurück.</li>
+  <li><strong>Ein Drucker für überwachte Etiketten.</strong> Wählen Sie einen Drucker für Etiketten aus dem überwachten Ordner; Die App wechselt automatisch dorthin.</li>
+</ul>
+<h3>Die Druckwarteschlange</h3>
+<ul>
+  <li><strong>Miniaturansichten</strong> für jedes Etikett in der Warteschlange und <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> zum Wechseln zwischen den Etiketten. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> druckt das aktuelle Etikett und zeigt das nächste an. Siehe <a href="import.html#the-print-queue">Die Druckwarteschlange</a>.</li>
+  <li><strong>Die Warteschlange wird gespeichert.</strong> Nach einem Neustart oder Absturz können Sie sie <strong>Wiederherstellen</strong> oder <strong>Verwerfen</strong>.</li>
+  <li><strong>Weitermachen, wenn ein Etikett fehlschlägt</strong> ermöglicht „Alle drucken“, ein fehlgeschlagenes Etikett zu überspringen und fortzufahren, und <strong>Überprüfung für automatisches Zuschneiden überspringen</strong> entfernt die Überprüfungswartezeit für Layouts, denen Sie vertrauen.</li>
+  <li><strong>Wird gedruckt</strong> Zusammenfassung: Die Kopien, Größe, Drucker und Auflösung werden direkt vor der Schaltfläche „Drucken“ angezeigt.</li>
+</ul>
+<h3>Nachrichten und erste Schritte</h3>
+<ul>
+  <li><strong>Nachrichten, die bleiben.</strong> Ergebnisse und Fehler werden einige Sekunden lang in einem Meldungsfeld angezeigt, und die Schaltfläche <strong>Nachrichten</strong> neben der Statusleiste listet die letzten 30 auf. Siehe <a href="workspace.html">Der Arbeitsbereich</a>.</li>
+  <li><strong>Machen Sie sich bereit zum Drucken.</strong> Neue Benutzer sehen auf der Start eine kurze Checkliste, bis ein Drucker und ein Medium ausgewählt sind.</li>
+  <li><strong>Jeder Bildschirmtext wird übersetzt.</strong> Ein Test schlägt jetzt fehl, wenn eine neue Beschriftung keine spanische, deutsche oder französische Übersetzung hat.</li>
+</ul>
+
+<h2 id="version-0-6-3">Version 0.6.3</h2>
+<ul>
+  <li><strong>Gedruckte Etiketten in einen verarbeiteten Ordner verschieben.</strong> Ein neues Kontrollkästchen unter „Ordner überwachen“ verschiebt jedes von Ihnen gedruckte Etikett aus dem überwachten Ordner in einen Unterordner <code>Processed</code>, nimmt es aus der Warteschlange und zeigt dann das nächste Etikett an. Es ist standardmäßig deaktiviert. Siehe <a href="automation.html">Automatisierung</a>.</li>
+  <li><strong>Weniger verpasste Labels.</strong> Der überwachte Ordner ignoriert nicht mehr eine neue Datei, die den Namen einer zuvor importierten Datei wiederverwendet, und kommt auch mit sehr großen Ordnern zurecht.</li>
+</ul>
+
+<h2 id="version-0-6-2">Version 0.6.2</h2>
+<ul>
+  <li><strong>Vorschau der gespeicherten Labels in Ihrem Dateimanager.</strong> Die Debian- und Fedora-Pakete enthalten jetzt eine Miniaturansicht, sodass eine <code>.thermalprint</code>-Datei ein Bild des Labels anstelle eines generischen Symbols anzeigt. Der Dateimanager führt <code>thermalprint --thumbnail</code> für Sie aus; Es zeichnet die Beschriftung, ohne ein Fenster zu öffnen. Miniaturansichten werden angezeigt, nachdem das Paket aktualisiert und der Dateimanager neu gestartet wurde. Siehe <a href="install.html#opening-saved-designs-by-double-click">Gespeicherte Designs öffnen</a>.</li>
+  <li><strong>Icon-Korrektur für den Snap.</strong> Der <a href="snap.html#saved-designs-and-double-click-opening">Registrierungshelfer</a> kopiert jetzt auch das Dateisymbol in die Ordner Ihres aktuellen Icon-Themes, wodurch Themes wie Zorin behoben werden, die ein generisches Symbol anzeigten. Führen Sie es nach dem Update noch einmal aus.</li>
+  <li><strong>Funktioniert mit normalen Druckern.</strong> In der Dokumentation und den Shop-Beschreibungen heißt es nun, dass ThermalPrint zwar für Thermodrucker entwickelt wurde, aber auch mit Laser- und Tintenstrahldruckern funktioniert (siehe <a href="glossary.html#frequently-asked-questions">FAQ</a>).</li>
+</ul>
+
+<h2 id="version-0-6-1">Version 0.6.1</h2>
+<ul>
+  <li><strong>Löschschaltflächen.</strong> Die Löschschaltflächen im Adressbuch, im Logo und in den Vorlagenlisten sind jetzt Papierkorbsymbole. Jede Symbolschaltfläche hat auch einen für Screenreader zugänglichen Namen.</li>
+  <li><strong>Symbole im dunklen Modus.</strong> Symbol- und Logovorschauen werden auf Weiß angezeigt, sodass sie im dunklen Design sichtbar sind.</li>
+  <li><strong>Dateisymbol.</strong> Gespeicherte <code>.thermalprint</code> Dateien zeigen das ThermalPrint-Symbol in Dateimanagern an. Snap-Benutzer führen den <a href="snap.html#saved-designs-and-double-click-opening">Registrierungshelfer</a> nach der Aktualisierung noch einmal aus.</li>
+</ul>
+
+<h2 id="version-0-6-0">Version 0.6.0</h2>
+<h3>Einen Entwurf anordnen und prüfen</h3>
+<table>
+  <tr><th>Werkzeug</th><th>Wie es funktioniert</th><th>Weiterlesen</th></tr>
+  <tr><td>Ausrichten, verteilen, zentrieren</td><td>Wählen Sie mehrere Objekte mit <kbd>Shift</kbd>+Klick aus und verwenden Sie die Symbolschaltflächen im Eigenschaftenfenster. „Verteilen“ sorgt dafür, dass die Lücken drei oder mehr betragen. Die beiden äußeren bleiben an Ort und Stelle.</td><td><a href="designer.html#the-properties-panel">Eigenschaftenfenster</a></td></tr>
+  <tr><td>Um 90° drehen, umdrehen, verriegeln</td><td>Schaltflächen für ein einzelnes Objekt. Beim Umdrehen wird das Objekt gespiegelt, bevor es gedreht wird. Ein gesperrtes Objekt kann nicht verschoben, in der Größe geändert, gedreht, verschoben oder von der Leinwand gelöscht werden.</td><td><a href="objects.html">Objekte</a></td></tr>
+  <tr><td>Stupsen mit der Pfeiltaste</td><td>Pfeiltasten verschieben die Auswahl um 0,1 mm; <kbd>Shift</kbd>+Pfeil verschiebt es um 1 mm.</td><td><a href="workspace.html#keyboard-shortcuts">Verknüpfungen</a></td></tr>
+  <tr><td>Intelligente Hilfslinien und Rastergröße</td><td>Während Sie ziehen, rastet das Objekt an den Kanten und Mittelpunkten anderer Objekte und der Beschriftung ein. Magentafarbene Linien zeigen die Übereinstimmung. Der Rasterabstand wird im Etiketten-Setup festgelegt.</td><td><a href="designer.html#working-on-the-canvas">Arbeiten auf der Leinwand</a></td></tr>
+  <tr><td>Druckbarer Bereich</td><td>Der vom Treiber gelesene nicht druckbare Rand des Druckers ist gelb schattiert und Objekte, die in ihn hineinreichen, werden in der Statusleiste benannt.</td><td><a href="designer.html#the-printable-area">Der druckbare Bereich</a></td></tr>
+</table>
+
+<h3>Text, Bilder und Codes</h3>
+<table>
+  <tr><th>Werkzeug</th><th>Wie es funktioniert</th><th>Weiterlesen</th></tr>
+  <tr><td>Umbrechen, verkleinern, Zeilenabstand, kursiv, invers</td><td>Texteinstellungen: Zeilenumbruch an Leerzeichen; Shrink verkleinert den Text, bis er in das Feld passt. Inverse zeichnet weiße Buchstaben auf ein schwarzes Feld.</td><td><a href="objects.html#text">Text</a></td></tr>
+  <tr><td>Gebogener Text</td><td>Die Beschriftung folgt einem Bogen statt einer geraden Linie: Legen Sie den Radius sowie den Start- und Endwinkel fest. Der Text wird auf dem Bogen zentriert und verkleinert, sodass er hineinpasst, so wie Wörter um den Rand eines runden Etiketts herumlaufen.</td><td><a href="objects.html#curved-text">Gebogener Text</a></td></tr>
+  <tr><td>Ihre eigenen Schriftarten</td><td>Die Schaltfläche <strong>T</strong> neben der Schriftartenliste kopiert eine <code>.ttf</code>- oder <code>.otf</code>-Datei in ThermalPrint. Ein Design speichert nur den Namen der Schriftart.</td><td><a href="objects.html#text">Text</a></td></tr>
+  <tr><td>Bildmodi</td><td>Original, Schwarzweiß um einen Cut-off herum oder gedithert (Fehlerdiffusion sorgt dafür, dass das Foto schattiert bleibt). Zuerst werden Kontrast und Umkehr angewendet.</td><td><a href="objects.html#images-and-logos">Bilder und Logos</a></td></tr>
+  <tr><td>Barcode-Text und Prüfziffern</td><td>Wählen Sie die lesbare Textgröße oder platzieren Sie sie über den Balken. Geben Sie für EAN-13, EAN-8 und UPC-A die Ziffern ohne die letzte ein und die Prüfziffer wird hinzugefügt.</td><td><a href="objects.html#barcodes">Barcodes</a></td></tr>
+  <tr><td>QR-Fehlerkorrektur und Content Builder</td><td>Wählen Sie „Niedrig“, „Mittel“, „Quartil“ oder „Hoch“ und füllen Sie ein Formular für eine Website, WLAN, Kontaktkarte, E-Mail oder Telefonnummer aus.</td><td><a href="objects.html#qr-codes">QR-Codes</a></td></tr>
+  <tr><td>GS1-128, GS1 Data Matrix, SSCC-Helfer</td><td>Geben Sie GS1-Daten wie <code>(01)09506000134352(10)LOT7</code> ein. Jede Kennung wird überprüft und eine fehlende Prüfziffer wird hinzugefügt.</td><td><a href="barcodes.html#gs1-barcodes">GS1-Barcodes</a></td></tr>
+  <tr><td>Datumsformate und gepolsterte Serien</td><td><code>${date:%d/%m/%Y}</code> und <code>${serial:4}</code> (zum Beispiel <code>0007</code>).</td><td><a href="objects.html#dynamic-text-date-and-serial-number">Dynamischer Text</a></td></tr>
+</table>
+
+<h3>Drucken</h3>
+<table>
+  <tr><th>Werkzeug</th><th>Wie es funktioniert</th><th>Weiterlesen</th></tr>
+  <tr><td>Nummernbereich</td><td><strong>Datei → Zahlenbereich drucken…</strong>: erste Zahl, Schritt und Anzahl. Alle Etiketten werden zuerst gezeichnet, sodass nichts gedruckt wird, wenn eines fehlerhaft ist.</td><td><a href="designer.html#numbered-runs-and-sheets">Nummerierte Läufe und Bögen</a></td></tr>
+  <tr><td>Etiketten auf einem Blatt</td><td><strong>Datei → Auf ein Blatt drucken…</strong>: ein Etikettenraster auf A4 oder Letter, zum Drucken oder Speichern als PDF.</td><td><a href="designer.html#numbered-runs-and-sheets">Nummerierte Läufe und Bögen</a></td></tr>
+  <tr><td>Beschriftungen mit automatischer Länge</td><td>Bei Endlosrollen: Die gedruckte Länge richtet sich nach dem untersten Objekt plus einem unteren Rand.</td><td><a href="designer.html#labels-with-no-fixed-length">Etiketten ohne feste Länge</a></td></tr>
+</table>
+
+<h3>Wiederverwendung Ihrer Arbeit</h3>
+<table>
+  <tr><th>Werkzeug</th><th>Wie es funktioniert</th><th>Weiterlesen</th></tr>
+  <tr><td>Als Vorlage speichern, Vorlagengalerie</td><td><strong>Datei → Als Vorlage speichern…</strong> speichert ein Design; In der Galerie werden integrierte und gespeicherte Vorlagen als Vorschau angezeigt.</td><td><a href="designer.html#the-template-gallery">Vorlagengalerie</a></td></tr>
+  <tr><td>Symbole und gespeicherte Logos</td><td>Vorgefertigte Versandsymbole und Bilder, die Sie mit <strong>Als Logo speichern</strong> behalten.</td><td><a href="objects.html#symbols-and-logos">Symbole und Logos</a></td></tr>
+  <tr><td>Adressbuch</td><td>Speichern Sie ein Textobjekt unter seiner ersten Zeile und fügen Sie es dann zu einem beliebigen Etikett aus der Palette hinzu.</td><td><a href="objects.html#address-book">Adressbuch</a></td></tr>
+  <tr><td>Wiederherstellungskopie</td><td>Nicht gespeicherte Änderungen bleiben erhalten und werden nach einem unerwarteten Beenden wieder angeboten.</td><td><a href="designer.html#if-the-app-closes-unexpectedly">Wenn die App unerwartet geschlossen wird</a></td></tr>
+</table>
+
+<div class="callout note"><p>Zwei Ideen, die noch nicht in der App enthalten sind: das Zurücklesen eines Barcodes zum Testen und das Umwandeln eines importierten PDF-Etiketts in ein bearbeitbares Design. ThermalPrint druckt, was Sie entwerfen und was Sie importieren, scannt jedoch keine Barcodes und behält importierte Etiketten als Bilder bei.</p></div>

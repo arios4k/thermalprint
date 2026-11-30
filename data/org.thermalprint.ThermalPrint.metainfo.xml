@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.22.1" date="2026-11-30">
+      <description>
+        <p>The user manual in all six languages the app speaks.</p>
+        <ul>
+          <li>The manual is published in English, Spanish, German, French, Portuguese (Brazil), and Italian.</li>
+          <li>Help &amp; Manual and F1 open the edition for the system language, with a language switcher on every page.</li>
+          <li>Translated editions link back to the English manual as the reference.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.22.0" date="2026-11-30">
       <description>
         <p>Round die-cut labels, in the circle sizes they are sold in, with text that follows the rim.</p>

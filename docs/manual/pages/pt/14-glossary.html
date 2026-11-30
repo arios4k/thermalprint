@@ -1,0 +1,72 @@
+<!--
+title: Glossário e perguntas frequentes
+group: Reference
+summary: Explicações em linguagem simples sobre os termos de impressão e código de barras e perguntas comuns.
+-->
+<p>Os mesmos termos também são explicados dentro do aplicativo: abra o menu principal (<strong>☰</strong>) e escolha <strong>Termos de impressão</strong>.</p>
+{{figure:printing-terms|A janela Termos de impressão com um campo de pesquisa e explicações agrupadas em Impressoras e qualidade, Documentos e imagens e Códigos de barras e inventário|Imprimindo termos no app, com campo de busca.}}
+
+<table>
+  <tr><th>Prazo</th><th>Significado</th></tr>
+  <tr><td><strong>Deslocamento de alinhamento</strong></td><td>Um pequeno deslocamento, em milímetros, que move o conteúdo impresso para corrigir uma impressora que alimenta as etiquetas descentralizadas.</td></tr>
+  <tr><td><strong>Página de banner</strong></td><td>Uma página que alguns sistemas de impressão adicionam antes ou depois de um trabalho. ThermalPrint desliga.</td></tr>
+  <tr><td><strong>Comprimento automático</strong></td><td>Uma configuração de etiqueta para rolos contínuos: o comprimento impresso segue o conteúdo em vez de uma altura fixa.</td></tr>
+  <tr><td><strong>Lote</strong></td><td>Impressão de muitas etiquetas de uma só vez, seja a partir de uma fila de arquivos ou de uma planilha mesclada em um design.</td></tr>
+  <tr><td><strong>Recorte</strong></td><td>Conteúdo que seria cortado na borda do papel. ThermalPrint bloqueia a impressão quando isso acontece.</td></tr>
+  <tr><td><strong>Código 128, Código 39, EAN, UPC, ITF, Codabar</strong></td><td>Tipos de códigos de barras lineares. Consulte a <a href="barcodes.html">referência do código de barras</a>.</td></tr>
+  <tr><td><strong>Confinamento</strong></td><td>A sandbox em que um Snap é executado, o que limita quais arquivos e dispositivos ele pode alcançar.</td></tr>
+  <tr><td><strong>Cópias</strong></td><td>Quantas etiquetas idênticas serão impressas para cada etiqueta.</td></tr>
+  <tr><td><strong>CSV</strong></td><td>Uma tabela de texto simples com valores separados por vírgulas (ou ponto e vírgula ou tabulações). Os programas de planilha exportam-no.</td></tr>
+  <tr><td><strong>COPOS</strong></td><td>O Common UNIX Printing System: o serviço padrão do Linux que gerencia impressoras e trabalhos de impressão. ThermalPrint imprime através dele.</td></tr>
+  <tr><td><strong>Matriz de dados</strong></td><td>Um pequeno código de barras 2D quadrado, ideal para etiquetas minúsculas.</td></tr>
+  <tr><td><strong>Design</strong></td><td>Uma etiqueta que você criou no Editor de etiquetas, salva como um arquivo <code>.thermalprint</code>.</td></tr>
+  <tr><td><strong>DPI</strong></td><td>Pontos por polegada: quantos pontos impressos cabem em uma polegada. As impressoras térmicas comuns têm 203 ou 300 DPI.</td></tr>
+  <tr><td><strong>Motorista</strong></td><td>O software que traduz um trabalho de impressão em comandos que sua impressora entende.</td></tr>
+  <tr><td><strong>FNC1</strong></td><td>Um caractere de controle nos códigos de barras GS1. Marca o início dos dados GS1 e termina um campo de comprimento variável.</td></tr>
+  <tr><td><strong>GS1, identificador de aplicativo (AI)</strong></td><td>O padrão global para códigos de barras da cadeia de suprimentos. Uma IA é o número entre colchetes, como <code>(01)</code> para um número de produto, que indica o que significa o valor depois dele.</td></tr>
+  <tr><td><strong>GTIN</strong></td><td>Número global de item comercial: o número atrás do código de barras de um produto, como EAN-13 ou UPC-A.</td></tr>
+  <tr><td><strong>Rodapé da etiqueta</strong></td><td>Uma pequena mensagem opcional, com um código QR opcional, que o Editor de etiquetas adiciona na parte inferior das etiquetas que você cria quando elas são impressas. Etiquetas importadas nunca recebem uma. Consulte <a href="designer.html#label-footer">Rodapé da etiqueta</a>.</td></tr>
+  <tr><td><strong>Mídia</strong></td><td>O tamanho do papel (aqui, etiqueta) que o driver da impressora oferece, como 4 × 6 pol.</td></tr>
+  <tr><td><strong>Objeto</strong></td><td>Um item em uma etiqueta: uma caixa de texto, código de barras, código QR, forma ou imagem.</td></tr>
+  <tr><td><strong>Espaço reservado</strong></td><td>Um marcador <code>${name}</code> em um design que é substituído por um valor quando o rótulo é desenhado.</td></tr>
+  <tr><td><strong>Portal</strong></td><td>Um serviço de desktop que permite que um aplicativo em sandbox abra ou salve arquivos de sua escolha, como o seletor de arquivos.</td></tr>
+  <tr><td><strong>PPD</strong></td><td>Um arquivo que descreve os recursos de uma impressora e tamanhos de papel para CUPS.</td></tr>
+  <tr><td><strong>Perfil</strong></td><td>As configurações que o ThermalPrint lembra para uma impressora.</td></tr>
+  <tr><td><strong>Código QR</strong></td><td>Um código de barras 2D quadrado que pode conter endereços da web e texto.</td></tr>
+  <tr><td><strong>Zona silenciosa</strong></td><td>A margem em branco ao redor de um código de barras que um leitor precisa para encontrar suas bordas.</td></tr>
+  <tr><td><strong>Fila (fila de impressão)</strong></td><td>A lista de etiquetas aguardando para impressão em Importar e Converter. Além disso, o nome de uma impressora no CUPS.</td></tr>
+  <tr><td><strong>Impressão bruta</strong></td><td>Enviar comandos de impressora diretamente para uma impressora compatível. ZPL e TSPL brutos exigem uma fila CUPS bruta no Linux ou uma fila do Windows que aceite trabalhos RAW.</td></tr>
+  <tr><td><strong>Impressão rotacionada</strong></td><td>Uma opção do Editor de etiquetas: desenhe a etiqueta de lado para que o conteúdo largo fique reto e gire-a 90° na impressão, para caber no material carregado.</td></tr>
+  <tr><td><strong>Número de série</strong></td><td>Um número de contagem impresso com <code>${serial}</code>.</td></tr>
+  <tr><td><strong>SSCC</strong></td><td>Código serial do contêiner de remessa: um número de 18 dígitos que identifica um palete ou pacote.</td></tr>
+  <tr><td><strong>Impressora térmica</strong></td><td>Uma impressora que faz marcas com calor em papel especial, por isso não precisa de tinta ou toner.</td></tr>
+  <tr><td><strong>Limite</strong></td><td>Tornando cada pixel totalmente preto ou branco. Isso pode danificar barras finas de códigos de barras.</td></tr>
+  <tr><td><strong>Pasta processada</strong></td><td>Uma subpasta chamada <code>Processed</code> dentro da pasta monitorada. Quando a opção de correspondência está ativada, as etiquetas impressas são movidas para lá.</td></tr>
+  <tr><td><strong>Pasta monitorada</strong></td><td>Uma pasta ThermalPrint verifica novos arquivos de etiquetas para adicionar à fila.</td></tr>
+  <tr><td><strong>TSPL</strong></td><td>Linguagem de impressora TSC: comandos que muitas impressoras de etiquetas térmicas de baixo custo entendem diretamente.</td></tr>
+  <tr><td><strong>ZPL</strong></td><td>Linguagem de programação Zebra: comandos que algumas impressoras de etiquetas entendem diretamente.</td></tr>
+</table>
+
+<h2>Perguntas frequentes</h2>
+<h3>O ThermalPrint funciona com minha impressora?</h3>
+<p>Se a impressora estiver configurada no CUPS (Linux) ou nas configurações de impressora do Windows, e o driver oferecer o tamanho de papel ou etiqueta, escolha-o na Central de impressão. Para impressoras a laser ou jato de tinta, são oferecidos todos os tamanhos de papel compatíveis, como Carta, Ofício ou A4; você pode imprimir uma etiqueta por página ou usar <strong>Arquivo → Imprimir em uma folha…</strong> para colocar várias etiquetas em uma página. O ZPL bruto exige uma impressora que entenda ZPL e uma fila que aceite trabalhos brutos.</p>
+<h3>É possível imprimir postagem?</h3>
+<p>Não. ThermalPrint prepara e imprime etiquetas. Ele não compra postagem nem cria números de rastreamento e não se conecta a contas de operadoras ou de mercado.</p>
+<h3>Por que a visualização é diferente da minha etiqueta impressa?</h3>
+<p>A visualização mostra exatamente o que é enviado. As diferenças vêm da impressora: sua calibração, escurecimento, margens ou rolo carregado. Use o <a href="print-center.html#alignment-and-printer-profiles">teste de alinhamento</a> e imprima uma etiqueta antes do rolo.</p>
+<h3>É grátis?</h3>
+<p>Sim. ThermalPrint é gratuito no Linux e no Windows, onde a versão da Microsoft Store não tem preço, não tem avaliação e nada para desbloquear. Seu código-fonte é aberto sob licença MIT em ambas as plataformas, criada por Alexis Rios-Negron. Se tiver sido útil para você, considere <a href="https://paypal.me/AlexisRios">uma doação de qualquer valor através do PayPal</a>. Consulte <a href="index.html#support">Suporte ThermalPrint</a> para outras maneiras de ajudar.</p>
+<h3>Posso fazer uma etiqueta contanto que seu conteúdo?</h3>
+<p>Sim: marque <strong>Comprimento automático (rolo contínuo)</strong> na guia <strong>Rótulo</strong> do painel de propriedades. Consulte <a href="designer.html#labels-with-no-fixed-length">Rótulos sem comprimento fixo</a>.</p>
+<h3>Como imprimo 100 etiquetas numeradas?</h3>
+<p>Coloque <code>${serial:4}</code> em um objeto de texto ou código de barras e use <strong>Arquivo → Imprimir um intervalo numérico…</strong>. Consulte <a href="designer.html#numbered-runs-and-sheets">Corridas e folhas numeradas</a>.</p>
+<h3>Como coloco várias etiquetas em uma folha A4?</h3>
+<p>Use <strong>Arquivo → Imprimir em uma folha…</strong>, escolha o papel, como Carta, Ofício ou A4, e pressione <strong>Ajustar o maior número possível</strong>. Você pode imprimi-lo ou salvá-lo como PDF.</p>
+<h3>É possível fazer etiquetas GS1 ou de paletes (SSCC)?</h3>
+<p>Sim, com os tipos de código de barras GS1-128 e GS1 Data Matrix e o auxiliar SSCC. Veja <a href="barcodes.html#gs1-barcodes">códigos de barras GS1</a>.</p>
+<h3>Onde são mantidos meus modelos, logotipos, fontes e endereços?</h3>
+<p>Na pasta de configurações do ThermalPrint; consulte <a href="settings.html#where-your-data-lives">Onde estão seus dados</a>. Copie essas pastas para movê-las para outro computador.</p>
+<h3>O ThermalPrint pode verificar se um código de barras foi lido?</h3>
+<p>Não. Ele verifica se o valor é válido para o tipo e se as barras são largas o suficiente para imprimir, mas não lê o código de barras de volta. Digitalize a primeira etiqueta física.</p>
+<h3>Como altero o idioma?</h3>
+<p>ThermalPrint segue o idioma do seu sistema (espanhol, alemão, francês, português ou italiano; caso contrário, inglês). Altere o idioma do sistema e reinicie o aplicativo.</p>

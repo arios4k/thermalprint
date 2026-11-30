@@ -1,0 +1,44 @@
+<!--
+title: Manuale di ThermalPrint
+group: Start here
+summary: Progetta, prepara e stampa etichette termiche su Linux e Windows 11.
+-->
+<p><strong>ThermalPrint</strong> è un'app desktop per chi stampa etichette di spedizione, cartellini dei prezzi, etichette per scaffali ed adesivi per inventario. I file delle etichette vengono elaborati sul tuo computer. ThermalPrint utilizza CUPS su Linux e lo spooler di stampa di Windows su Windows 11. Puoi anche utilizzare una <strong>stampante laser o a getto d'inchiostro</strong> con formati carta supportati o posizionare diverse etichette su un foglio A4 o Lettera.</p>
+<p>Vedi <a href="install.html#windows-11">Introduzione a Windows 11</a> per la disponibilità in negozio, la configurazione della stampante e la prima stampa. La maggior parte degli screenshot presenti in questo manuale sono stati acquisiti su Linux.</p>
+<p>Questo manuale copre la <strong>versione 0.22.1</strong>, che pubblica il manuale in tutte e sei le lingue dell’app. Vedi <a href="whats-new.html#version-0-22-1">Novità della versione 0.22.1</a> per la panoramica.</p>
+<p>Se manca un controllo, controlla la versione installata in <strong>Informazioni sulla stampa termica</strong> e aggiorna tramite il canale di installazione. Gli aggiornamenti di Microsoft Store vengono visualizzati dopo la certificazione.</p>
+{{figure:home|La schermata iniziale di ThermalPrint con due grandi schede, Crea nuova etichetta e Apri etichette esistenti, sopra una griglia di modelli di etichette|La schermata Home: due modi per iniziare, oltre a modelli già pronti.}}
+<div class="callout note"><p><strong>Nota sulla traduzione.</strong> Questa edizione è tradotta dal manuale in inglese. In caso di dubbio, fa fede la <a href="../index.html">versione in inglese</a>.</p></div>
+<h2 id="how-to-read-this-manual">Come leggere questo manuale</h2>
+<ul>
+<li><strong>Nuovo qui?</strong> Inizia con <a href="install.html">Inizia</a>: installa, configura la tua stampante e stampa la tua prima etichetta.</li>
+<li><strong>Hai un file di etichette di spedizione?</strong> Vai a <a href="import.html">Importa e converti</a>.</li>
+<li><strong>Creare le tue etichette?</strong> Vai a <a href="designer.html">Designer etichette</a> e <a href="objects.html">Oggetti</a>.</li>
+<li><strong>Stampare molte etichette da un foglio di calcolo o da una sequenza numerata?</strong> Consulta la <a href="batch.html">Stampa in serie</a> e le sequenze e i fogli numerati in <a href="designer.html#numbered-runs-and-sheets">Editor etichette</a>.</li>
+<li><strong>Vuoi che le etichette in entrata vengano stampate mentre la finestra è chiusa?</strong> Vedi <a href="automation.html#background-printing">Stampa in background</a>. Per dimensioni di stock ripetute e lavori recenti, vedere <a href="print-center.html#guided-setup">Configurazione della stampante e profili di stock</a> e <a href="print-center.html#reprint">Ristampa dalla cronologia</a>.</li>
+<li><strong>Cerchi un tipo di codice a barre, un'impostazione o un limite?</strong> Consulta il <a href="barcodes.html">riferimento sui codici a barre</a> e <a href="settings.html">Impostazioni e privacy</a>.</li>
+<li><strong>Qualcosa non funziona?</strong> Consulta la <a href="troubleshooting.html">Risoluzione dei problemi</a>.</li>
+<li>Premi <kbd>/</kbd> in qualsiasi punto del manuale per cercarlo.</li>
+</ul>
+<h2 id="the-pages">Le pagine di questo manuale</h2>
+{{pages-table}}
+<h2 id="principles">Principi</h2>
+<ul>
+<li><strong>Open source.</strong> Il codice sorgente di ThermalPrint, incluso il codice Windows, è disponibile con licenza MIT. È gratuito su Linux e Windows, inclusa la versione di Microsoft Store. L'app non ha account, pubblicità o tracciamento. Se ti è stato utile, vedi <a href="#support">Supporto ThermalPrint</a>.</li>
+<li><strong>Privato per progettazione.</strong> Le etichette vengono elaborate sul tuo computer. Le uniche cose che lo lasciano sono il lavoro di stampa che invii alla tua stampante e i link su cui fai clic tu stesso, come questo manuale.</li>
+<li><strong>Utilizza stampanti già configurate sul tuo sistema.</strong> Scegli la tua stampante e il formato del supporto supportato in Centro Stampa.</li>
+<li><strong>Attenzione prima della stampa.</strong> Un'etichetta che verrebbe tagliata viene bloccata, un disegno il cui codice a barre o codice QR si sovrappone a un altro oggetto non verrà stampato e un batch viene controllato riga per riga prima di inviare qualsiasi cosa.</li>
+<li><strong>Accessibile.</strong> Ogni controllo funziona dalla tastiera con un anello di messa a fuoco visibile, ogni pulsante ha un nome per gli screen reader e il testo rispetta il contrasto WCAG AA. Consulta <a href="workspace.html#accessibility">Accessibilità</a> e <a href="workspace.html#keyboard-shortcuts">Scorciatoie da tastiera</a>.</li>
+<li><strong>Nella tua lingua.</strong> L'app segue la lingua del tuo sistema: inglese, spagnolo, tedesco, francese, portoghese (Brasile) e italiano. Questo manuale è pubblicato in tutte e sei le lingue e <strong>F1</strong> apre quella che corrisponde alla lingua del tuo sistema.</li>
+</ul>
+<h2 id="support">Supporta la stampa termica</h2>
+<p>ThermalPrint è gratuito su Linux e Windows, senza prova, pubblicità, account o monitoraggio. È un progetto indipendente e open source, progettato, realizzato e gestito da uno sviluppatore.</p>
+<p>Se ThermalPrint ti ha fatto risparmiare tempo al tavolo da imballaggio, ha aiutato la tua piccola impresa a spedire gli ordini o ha semplicemente reso la stampa di etichette meno complicata, prendi in considerazione la possibilità di sostenerla con una donazione. Qualsiasi importo, grande o piccolo, fa davvero la differenza. Aiuta a portare avanti il progetto, supporta il lavoro di aggiunta di nuove stampanti e formati di etichette e mantiene aggiornate le versioni Windows e Linux.</p>
+<div class="callout note"><p><strong><a href="https://paypal.me/AlexisRios">Fai una donazione con PayPal: paypal.me/AlexisRios</a></strong></p></div>
+<p>Non puoi donare adesso? Puoi comunque aiutare molto: aggiungi a Speciali il progetto su <a href="https://github.com/arios4k/thermalprint">GitHub</a>, parlane con un amico o un altro venditore oppure <a href="https://github.com/arios4k/thermalprint/issues">condividi una segnalazione di bug o un'idea</a>. Grazie per aver utilizzato ThermalPrint!</p>
+<h2 id="getting-help">Ottenere aiuto</h2>
+<ul>
+<li>Nell'app, premi <kbd>F1</kbd> o fai clic sul pulsante <strong>?</strong> nella barra del titolo per aprire questo manuale nella pagina relativa allo schermo in cui ti trovi.</li>
+<li>Trovato un bug o hai un'idea? <a href="https://github.com/arios4k/thermalprint/issues">Apri un problema</a>. Rimuovi gli indirizzi personali e i numeri di tracciabilità da tutto ciò che pubblichi.</li>
+<li>L'autore di ThermalPrint realizza anche altre due app Linux gratuite con manuali nello stesso stile: <a href="https://arios4k.github.io/voltkit/manual/">Voltkit</a> e <a href="https://arios4k.github.io/battery-health-center/">Battery Health Center</a>.</li>
+</ul>

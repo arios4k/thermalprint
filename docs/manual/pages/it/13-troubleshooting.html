@@ -1,0 +1,116 @@
+<!--
+title: Risoluzione dei problemi
+group: Reference
+summary: Correzioni per stampanti non elencate, etichette stampate in modo errato, etichette vuote aggiuntive e altro.
+-->
+{{figure:designer-overlap|Un codice a barre delineato in rosso perché si sovrappone a un altro oggetto, con il banner rosso Sovrapposizione sopra la tela e Stampa disattivato|Un banner rosso indica un codice a barre o un codice QR sovrapposto e Stampa rimane disattivata finché non viene spostata.}}
+<p>Trova il tuo sintomo nella tabella o passa alla sezione dettagliata di seguito. Se nulla aiuta, <a href="https://github.com/arios4k/thermalprint/issues">apri un problema</a> e includi la versione della tua stampante termica (fai clic su <em>Informazioni</em> per copiarla), il tipo di pacchetto e il modello della stampante. Tralascia gli indirizzi personali e i numeri di tracciabilità.</p>
+
+<h2>Tabella rapida</h2>
+<table>
+  <tr><th>Sintomo</th><th>Cosa controllare</th></tr>
+  <tr><td>Nessuna stampante è elencata</td><td><a href="#no-printers-are-listed">Vedi sotto.</a></td></tr>
+  <tr><td>Il pulsante Stampa è grigio</td><td><a href="#the-print-button-is-disabled">Vedi sotto.</a></td></tr>
+  <tr><td>Un PDF non si aprirà</td><td>Prova un altro PDF o chiedi al mittente di riesportare un file crittografato o danneggiato. Il pacchetto Windows include PDFium. I pacchetti Linux includono <code>pdfinfo</code> e <code>pdftoppm</code> di Poppler.</td></tr>
+  <tr><td>La stampa è grigia nel Designer etichette</td><td>Un codice a barre o un codice QR si sovrappone a un altro oggetto. Un banner rosso <strong>Sovrapponi</strong> sopra l'area di disegno gli dà il nome ed è delineato in rosso. Sposta o ridimensiona gli oggetti finché non si toccano più e la stampa si riattiva. Vedi <a href="designer.html#overlap-warning">Quando un codice si sovrappone a un altro oggetto</a>.</td></tr>
+  <tr><td>Il piè di pagina dell'etichetta non è stato stampato o è stato stampato senza il codice QR</td><td>Il piè di pagina va solo nello spazio vuoto nella parte inferiore del disegno, all'interno dell'area stampabile. Una nota nella scheda <strong>Piè di pagina</strong> del pannello delle proprietà e sotto l'area di disegno indica cosa è stato lasciato fuori e perché. Sposta gli oggetti verso l'alto, scegli un altro allineamento o rendi l'etichetta più alta. Vedi <a href="designer.html#label-footer">piè di pagina etichetta</a>.</td></tr>
+  <tr><td>Un'etichetta importata non ha piè di pagina</td><td>Questo è previsto dalla progettazione: il piè di pagina dell'etichetta si applica solo alle etichette create nel Designer etichette. Le etichette di spedizione importate vengono sempre stampate esattamente come sono.</td></tr>
+  <tr><td>Stampa tutto è bloccato</td><td>Seleziona e rivedi ciascuna etichetta nella coda. Ogni voce necessita della propria revisione.</td></tr>
+  <tr><td>L'etichetta è troppo piccola</td><td>Ritaglia prima lo spazio vuoto, quindi confronta <em>Adatta nel foglio</em> e <em>Dimensione reale</em>. Controlla il formato della carta.</td></tr>
+  <tr><td>La stampa è bloccata perché il contenuto verrebbe tagliato dall'area stampabile del driver</td><td>Per un test di allineamento, scegli il supporto caricato corretto e riprova; ThermalPrint mantiene i segni all'interno dell'area stampabile segnalata dal driver. Per un'etichetta normale, riduci la sua scala o sposta il contenuto verso l'interno. Su Windows, verifica inoltre che il formato carta del driver corrisponda al supporto caricato e che il ridimensionamento sia impostato al 100%.</td></tr>
+  <tr><td>I bordi sono tagliati</td><td>Verifica che il supporto della stampante corrisponda alle etichette, prova con un piccolo margine e utilizza l'<a href="print-center.html#alignment-and-printer-profiles">offset di allineamento</a>.</td></tr>
+  <tr><td>Tutto viene spostato da una parte</td><td>Utilizza il <a href="print-center.html#alignment-and-printer-profiles">test di allineamento</a> e l'offset.</td></tr>
+  <tr><td>Etichette vuote aggiuntive o una pagina banner</td><td><a href="#extra-labels-or-banner-pages">Vedi sotto.</a></td></tr>
+  <tr><td>Il lavoro è stato accettato, ma non è stato stampato nulla</td><td>Controlla lo <em>stato del lavoro</em>, l'alimentazione, il cavo o la rete della stampante, il rotolo di etichette e la coda di stampa del sistema.</td></tr>
+  <tr><td>Un codice a barre non verrà scansionato</td><td><a href="#barcodes-that-do-not-scan">Vedi sotto.</a></td></tr>
+  <tr><td>Il testo manca o è tagliato in un disegno</td><td>Il testo non va a capo. Ingrandisci la casella, usa il tasto <kbd>Enter</kbd> per nuove righe o riduci la dimensione del carattere.</td></tr>
+  <tr><td>Il testo viene tagliato anche con un riquadro grande</td><td>Seleziona <strong>Avvolgi righe lunghe</strong> o <strong>Riduci per adattarle alla casella</strong> nelle impostazioni del testo.</td></tr>
+  <tr><td>Il testo curvo è più piccolo di quello che ho digitato</td><td>L'arco limita il testo: allarga l'intervallo da <strong>Da</strong> a <strong>A</strong>, aumenta il <strong>Raggio</strong> o riduci il testo per adattarlo. Vedi <a href="objects.html#curved-text">Testo curvo</a>.</td></tr>
+  <tr><td>Il mio carattere non viene utilizzato su un altro computer</td><td>Un disegno memorizza solo il nome del carattere. Installa lì lo stesso file di caratteri con il pulsante <strong>T</strong> nelle impostazioni del testo.</td></tr>
+  <tr><td>Il foglio di stampa è grigio</td><td>La stampante selezionata non elenca la carta scelta. Scegli uno dei formati in <strong>Carta</strong>, salva il foglio come PDF e stampalo da un altro programma oppure scegli una stampante che offre la carta.</td></tr>
+  <tr><td>Una stampante dice di non aver risposto, di essere in pausa o offline</td><td>La coda della stampante è bloccata, spenta o non è più presente nella rete. ThermalPrint smette di attendere dopo alcuni secondi e continua a funzionare. Accendi la stampante, riprendi o rimuovi la coda nelle impostazioni della stampante del tuo sistema, quindi scegli <strong>Aggiorna stampanti</strong>.</td></tr>
+  <tr><td>Un codice a barre GS1 viene rifiutato</td><td>Leggi il messaggio rosso sotto le impostazioni del codice a barre: una cifra di controllo errata, una data errata o un campo di lunghezza variabile che non è l'ultimo in un GS1 Data Matrix. Consulta la <a href="barcodes.html#gs1-barcodes">sezione GS1</a>.</td></tr>
+  <tr><td>Ho chiuso ThermalPrint per sbaglio</td><td>Con la modalità background abilitata, utilizza l'azione <strong>Apri stampa termica</strong> del vassoio per tornare allo stesso design. Se il processo si interrompe inaspettatamente, riavvialo: le modifiche non salvate vengono riproposte nella parte superiore di Editor etichette. Vedi <a href="designer.html#if-the-app-closes-unexpectedly">la copia di recupero</a>.</td></tr>
+  <tr><td>La chiusura della finestra non interrompe la stampa automatica</td><td>La modalità in background mantiene il processo in esecuzione. Scegli <strong>Esci</strong> nell'app o nel menu della barra delle applicazioni oppure disattiva <strong>Continua a correre quando la finestra è chiusa</strong>. Vedi <a href="automation.html#background-printing">Stampa in background</a>.</td></tr>
+  <tr><td>L'icona nella barra delle applicazioni manca immediatamente dopo l'accesso</td><td>Il vassoio del desktop potrebbe essere ancora in fase di avvio. ThermalPrint riprova automaticamente, quindi non è necessario riavviare ThermalPrint. Se rimane non disponibile, la finestra rimane visibile. Su Linux, controlla il supporto StatusNotifier/AppIndicator del tuo desktop; su Windows, controlla anche l'overflow dell'area di notifica. Vedi <a href="automation.html#background-printing">Stampa in background</a>.</td></tr>
+  <tr><td>Un'etichetta rinominata non è stata stampata automaticamente</td><td>ThermalPrint riconosce i contenuti dei file corrispondenti durante la ridenominazione e il riavvio. Esamina l'etichetta e stampala manualmente per una copia extra intenzionale. Vedi <a href="automation.html#duplicate-protection">Protezione dai duplicati</a>.</td></tr>
+  <tr><td>La ristampa non è disponibile o la fonte è cambiata</td><td>Le voci più vecchie o batch potrebbero non avere una ricetta completa. Apri l'etichetta per la revisione. La ristampa necessita inoltre della stampante registrata e, per le etichette importate, di un file sorgente invariato. Vedi <a href="print-center.html#reprint">Ristampa dalla cronologia</a>.</td></tr>
+  <tr><td><code>.thermalprint</code> file mostrano un'icona generica</td><td>Per i pacchetti Debian e Fedora, aggiorna all'ultima versione (include una miniatura di anteprima che funziona con ogni tema di icone), riavvia il file manager (<code>nautilus -q</code>) e controlla di nuovo. Un file già mostrato potrebbe mantenere la sua vecchia icona per un po'; rinominandolo o riavviando la sessione lo si aggiorna. Per lo Snap, esegui di nuovo <a href="snap.html#saved-designs-and-double-click-opening">l'helper Register-mime</a>: copia l'icona nelle cartelle delle icone dell'utente, inclusa la cartella del tema delle icone corrente, perché temi come Zorin e Adwaita mostrano la propria icona di file generica a meno che la cartella del tema non abbia l'icona. Quindi riavvia il file manager (<code>nautilus -q</code> in un terminale) o esci e accedi.</td></tr>
+  <tr><td>Un'etichetta è scomparsa dalla coda dopo la stampa</td><td>L'opzione <strong>Sposta le etichette stampate in una cartella elaborata</strong> è attiva. L'etichetta è stata stampata e il relativo file si trova nella cartella <code>Processed</code> all'interno della cartella Watch. Deseleziona l'opzione sotto Controlla una cartella per mantenere le etichette stampate in coda.</td></tr>
+  <tr><td>Impossibile leggere la cartella controllata, sto ancora provando · …</td><td>La cartella o la relativa unità non sono al momento disponibili. Niente è perduto: la visione riprende da sola e un messaggio ti avvisa quando la cartella è nuovamente leggibile.</td></tr>
+  <tr><td>L'annullamento non ha fatto nulla</td><td>L'annullamento funziona solo per le etichette ancora in <code>Processed</code>. Se un file è stato spostato nuovamente, eliminato o un nuovo file ora ha il nome originale, viene lasciato intatto. Utilizza invece <strong>Aggiungi da elaborati…</strong>.</td></tr>
+  <tr><td>Stampa tutto, sono state stampate meno etichette del previsto</td><td>Con <strong>Continua se un'etichetta non riesce</strong>, le etichette non riuscite vengono saltate e rimangono in coda. Leggi il messaggio (o apri <strong>Messaggi</strong>) per scoprire il motivo per cui il primo non è riuscito, correggilo e premi di nuovo Stampa tutto. Con l'opzione disattivata, il batch si ferma al primo problema.</td></tr>
+  <tr><td>Il pulsante Stampa tutto stampa le etichette che non ho esaminato</td><td><strong>Salta revisione per ritagli automatici</strong> è attivo. Deselezionalo per rivedere nuovamente ogni etichetta.</td></tr>
+  <tr><td>La cartella controllata si è spenta</td><td>La cartella è stata spostata o non può essere aperta. Sceglilo di nuovo oppure premi <strong>Riattiva la visione</strong>. Nello Snap, vedi <a href="snap.html#folders-and-the-watch-folder">cartelle</a>.</td></tr>
+  <tr><td>F1 o Aiuto non fanno nulla</td><td>ThermalPrint trasmette il collegamento al browser Web predefinito. Verifica che sia impostato o apri direttamente il <a href="index.html">manuale</a>.</td></tr>
+</table>
+
+<h2 id="no-printers-are-listed">Nessuna stampante è elencata</h2>
+<p>Per Windows 11, segui i <a href="#windows-printer-setup">controlli di Windows riportati di seguito</a>. Su Linux:</p>
+<ol>
+  <li>Assicurati che la stampante sia accesa e connessa e che venga visualizzata nelle impostazioni della stampante del desktop.</li>
+  <li>In un terminale, esegui <code>lpstat -p</code>. Se elenca la tua stampante, premi <strong>Aggiorna stampanti</strong> in ThermalPrint.</li>
+  <li>Se <code>lpstat</code> dice che non è possibile connettersi, il servizio CUPS non è in esecuzione. Inizia con <code>sudo systemctl enable --now cups</code>.</li>
+  <li><strong>Scatta:</strong> controlla <code>snap connections thermalprint</code> e vedi <a href="snap.html#if-printing-is-not-connected">Se la stampa non è connessa</a>.</li>
+</ol>
+<p>Puoi comunque esportare file senza stampante; vedere <a href="export.html">Esportazione</a>.</p>
+
+<h2 id="windows-printer-setup">Controlli della stampante e dei supporti Windows</h2>
+<ol>
+  <li>Apri <strong>Impostazioni → Bluetooth e dispositivi → Stampanti e scanner</strong>. Controlla che Windows elenchi la tua stampante. Per le stampanti USB, verificare il cavo e l'alimentazione e provare un'altra porta USB, se necessario.</li>
+  <li>Seleziona la stampante, apri <strong>Proprietà stampante</strong> e stampa una pagina di prova di Windows utilizzando supporto adatto. Se il lavoro si blocca, controlla la coda di stampa di Windows per uno stato offline o di errore.</li>
+  <li>In ThermalPrint, scegli <strong>Aggiorna stampanti</strong> in <strong>Centro stampa</strong>. Se viene visualizzata la stampante ma manca il supporto, configura la dimensione del supporto nelle preferenze di stampa del driver Windows e aggiorna nuovamente.</li>
+  <li>Se il test di Windows ha esito positivo e ThermalPrint continua a non stampare, includi il modello della stampante, il driver e l'esatto messaggio ThermalPrint nel rapporto del problema.</li>
+</ol>
+
+<h2 id="the-print-button-is-disabled">Il pulsante Stampa è disabilitato</h2>
+<p>La stampa ha bisogno di tutto questo. L'avviso di stato nel Centro Stampa ti dice quale manca:</p>
+<ul>
+  <li>Il rendering dell'etichetta è terminato.</li>
+  <li>Un'etichetta con un ritaglio modificato è stata <strong>riesaminata</strong> (<em>ho controllato il ritaglio e i bordi del codice a barre</em>).</li>
+  <li>Viene scelta una <strong>stampante</strong>.</li>
+  <li>Viene scelto un <strong>formato del supporto</strong> offerto dalla stampante. Se il driver non ne offre nessuno, configura la stampante per lo stock di etichette nelle impostazioni della stampante del tuo sistema.</li>
+  <li>Niente viene <strong>ritagliato</strong>: il contenuto si adatta alla carta.</li>
+</ul>
+
+<h2 id="extra-labels-or-banner-pages">Etichette o pagine banner extra</h2>
+<p>Alcuni sistemi di stampa possono stampare un <em>banner</em> o un <em>foglio di lavoro</em> prima e dopo ogni lavoro. Su un rotolo di etichette ogni banner utilizza un'etichetta. ThermalPrint disattiva le pagine banner per ogni lavoro inviato. Se ricevi ancora etichette extra:</p>
+<ul>
+  <li>Verifica se le etichette sono realmente pagine vuote dalle impostazioni della stampante, come l'opzione "rilevamento spazio" o "lunghezza pagina" impostata per una dimensione di etichetta diversa. Esegui la calibrazione della stampante (solitamente un pulsante o una combinazione di pulsanti sulla stampante).</li>
+  <li>Verificare che il supporto della stampante corrisponda alla dimensione dell'etichetta. Una dimensione del supporto più alta dell'etichetta alimenta etichette aggiuntive.</li>
+  <li>Stampa un'etichetta e controlla il lavoro nella coda di stampa del tuo sistema. Se mostra una singola pagina, controlla le impostazioni di alimentazione e la calibrazione della stampante.</li>
+</ul>
+
+<h2 id="barcodes-that-do-not-scan">Codici a barre che non vengono scansionati</h2>
+<ul>
+  <li>Disattiva la <em>soglia in bianco e nero</em> in Importa e converti a meno che non sia realmente necessaria.</li>
+  <li>Verificare che la stampa sia sufficientemente scura: aumentare l'intensità della stampante o l'impostazione della velocità nel proprio driver.</li>
+  <li>Allarga il codice a barre. Le barre sottili sono la causa più frequente.</li>
+  <li>Lascia spazio vuoto su entrambi i lati.</li>
+  <li>Utilizza il tipo giusto per il tuo scanner; vedere il <a href="barcodes.html">riferimento del codice a barre</a>.</li>
+</ul>
+
+<h2>I contenuti appaiono sfocati o frastagliati</h2>
+<p>Imposta <strong>Rendering DPI</strong> alla risoluzione reale della stampante (solitamente 203 o 300). Se hai ingrandito una piccola immagine a bassa risoluzione, ThermalPrint avverte che non è possibile recuperare i dettagli; usa una fonte più grande.</p>
+
+<h2>Messaggi che potresti visualizzare</h2>
+<table>
+  <tr><th>Messaggio</th><th>Significato</th></tr>
+  <tr><td>Stampa bloccata: il contenuto verrebbe tagliato</td><td>L'etichetta non si adatta alla carta. Utilizza Adatta, Ruota, una scala più piccola o un foglio più grande.</td></tr>
+  <tr><td>Seleziona il formato del supporto della stampante pubblicizzato</td><td>Scegli uno dei supporti offerti dalla stampante.</td></tr>
+  <tr><td>La selezione della stampante è cambiata. Aggiorna le stampanti e riprova.</td><td>Premi Aggiorna stampanti e scegli nuovamente la stampante.</td></tr>
+  <tr><td>CUPS ha rifiutato il lavoro: …</td><td>Il sistema della stampante ha rifiutato il lavoro. Il testo dopo i due punti deriva da CUPS e solitamente ne spiega il motivo.</td></tr>
+  <tr><td>L'output è... mm; il supporto della stampante è... mm</td><td>La dimensione dell'etichetta differisce dal supporto. Utilizza <em>Abbina l'output al supporto della stampante</em> o scegli il supporto corrispondente.</td></tr>
+  <tr><td>La stampa non è connessa. In un terminale esegui: sudo snap connect …</td><td>Esegui quel comando. Vedi <a href="snap.html">Utilizzo dello Snap</a>.</td></tr>
+  <tr><td>Un'etichetta non è stata stampata automaticamente</td><td>Leggi il messaggio (o apri <strong>Messaggi</strong>). I soliti motivi: necessita di una revisione, ha diverse pagine, il suo nome non corrisponde a <strong>Solo i file nominati</strong> (questo è silenzioso), la stampa automatica è in pausa o non è stata scelta alcuna stampante o supporto. L'etichetta è in coda, quindi puoi stamparla a mano. Vedi <a href="automation.html#printing-automatically">Stampa automatica delle etichette</a>.</td></tr>
+  <tr><td>La stampa automatica è in pausa · …</td><td>Una stampa non è riuscita o la stampante non è pronta, quindi si è fermata per evitare che il problema si ripeta. Risolvi la causa, quindi premi <strong>Riprendi stampa automatica</strong> accanto alla riga in controllo.</td></tr>
+  <tr><td>La stampa automatica è limitata a N etichette al minuto</td><td>Una serie di file ha raggiunto il limite indicato in <strong>Maggior numero al minuto</strong>. Gli altri stanno solo aspettando; aumenta il limite se vuoi una stampa più veloce.</td></tr>
+  <tr><td>La stampa automatica è ricominciata dopo aver riavviato l'app</td><td>La pausa non viene ricordata. Deseleziona <strong>Stampa etichette automaticamente</strong> per disattivarlo definitivamente.</td></tr>
+  <tr><td>Stampato, ma non è stato possibile spostare un'etichetta in Elaborato · …</td><td>L'etichetta è stata stampata, ma non è stato possibile spostare il file. Verifica di poter scrivere nella cartella controllata. L'etichetta ha già lasciato la coda.</td></tr>
+  <tr><td>La cartella controllata è disattivata · …</td><td>Il motivo segue il punto. Scegli una cartella leggibile.</td></tr>
+</table>
+
+<h2>Ottenere dettagli diagnostici</h2>
+<p>Avvia ThermalPrint da un terminale con registrazione aggiuntiva:</p>
+<pre><code>RUST_LOG=thermalprint=debug thermalprint</code></pre>
+<p>Per lo Snap, usa <code>RUST_LOG=thermalprint=debug snap run thermalprint</code>. I log possono includere percorsi di file, quindi leggili prima di pubblicarli.</p>

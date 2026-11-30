@@ -1,0 +1,159 @@
+<!--
+title: Objetos
+group: The app
+summary: Texto, códigos de barras, códigos QR, formas e imagens, com todas as configurações.
+-->
+<p>Um rótulo é feito de <strong>objetos</strong>. Esta página aborda cada tipo e, em seguida, o que todos eles compartilham: posição, tamanho, rotação e ordem.</p>
+
+<h2>Configurações que cada objeto compartilha</h2>
+<table>
+  <tr><th>Configuração</th><th>Significado</th></tr>
+  <tr><td><strong>X</strong>, <strong>Y</strong></td><td>Distância entre o canto superior esquerdo do objeto e o canto superior esquerdo da etiqueta, em milímetros.</td></tr>
+  <tr><td><strong>W</strong>, <strong>H</strong></td><td>Largura e altura em milímetros.</td></tr>
+  <tr><td><strong>Rotação</strong></td><td>Graus no sentido horário, qualquer valor incluindo frações. Os X e Y de um objeto girado descrevem a caixa que o contém.</td></tr>
+  <tr><td><strong>Avançar</strong> / <strong>Trás</strong></td><td>Mova o objeto para cima ou para baixo em uma camada. Os objetos mais altos na pilha cobrem os que estão abaixo.</td></tr>
+  <tr><td><strong>Girar 90°</strong>, <strong>Inverter horizontalmente</strong>, <strong>Inverter verticalmente</strong></td><td>Um quarto de volta no sentido horário e imagens espelhadas. Os botões giratórios permanecem pressionados enquanto um giro está ativado, e o giro é aplicado antes da rotação.</td></tr>
+  <tr><td><strong>Centralizar no rótulo</strong></td><td>Centra o objeto horizontalmente ou verticalmente no rótulo.</td></tr>
+  <tr><td><strong>Bloquear posição e tamanho</strong></td><td>Protege o objeto de ser movido, redimensionado, girado ou excluído na tela. Suas outras configurações permanecem editáveis somente após você desbloqueá-lo.</td></tr>
+  <tr><td><strong>Duplicar</strong></td><td>Faz uma cópia do objeto (<kbd>Ctrl</kbd>+<kbd>D</kbd>).</td></tr>
+  <tr><td><strong>Excluir</strong></td><td>Remove (<kbd>Delete</kbd>).</td></tr>
+</table>
+<p><strong>Copiar e colar</strong> (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>) funciona em um ou vários objetos selecionados. Tudo pode ser desfeito com <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+
+<h2>Texto</h2>
+{{figure:designer-text|O Editor de etiquetas com um objeto de texto de endereço selecionado e suas configurações de texto no painel de propriedades|Um objeto de texto selecionado. O painel mostra seu texto, tamanho, negrito e alinhamento.}}
+<p>Clique na ferramenta <strong>T</strong> para adicionar uma caixa de texto que diz <em>Seu texto</em>. Edite-o no painel de propriedades. A ferramenta <strong>endereço</strong> adiciona um bloco de três linhas pronto para nome, rua e cidade.</p>
+<table>
+  <tr><th>Configuração</th><th>Significado</th></tr>
+  <tr><td><strong>Caixa de texto do objeto</strong></td><td>O texto. Pode ter diversas linhas; pressione <kbd>Enter</kbd> para uma nova linha.</td></tr>
+  <tr><td>Tamanho da fonte</td><td>Em pontos, de 3 a 300. Números maiores tornam as letras mais altas.</td></tr>
+  <tr><td><strong>Negrito</strong></td><td>Letras mais pesadas. Bom para impressão térmica, que pode deixar textos finos esmaecidos.</td></tr>
+  <tr><td><strong>Itálico</strong></td><td>Letras inclinadas.</td></tr>
+  <tr><td><strong>Inverso</strong></td><td>Letras brancas em uma caixa preta que preenche o objeto.</td></tr>
+  <tr><td><strong>Fonte</strong></td><td>A lista possui três grupos. Consulte <a href="#fonts">Fontes</a>.</td></tr>
+  <tr><td><strong>Esquerda</strong> / <strong>Centro</strong> / <strong>Direita</strong></td><td>Alinhamento dentro da caixa.</td></tr>
+  <tr><td><strong>Salvar no catálogo de endereços</strong></td><td>Mantém o texto, nomeado após sua primeira linha. Consulte <a href="objects.html#address-book">Catálogo de endereços</a> abaixo.</td></tr>
+  <tr><td><strong>Envolver linhas longas</strong></td><td>Quebra as linhas nos espaços para que caibam na largura da caixa. Uma única palavra maior que a caixa também será quebrada.</td></tr>
+  <tr><td><strong>Encolher para caber na caixa</strong></td><td>Torna o texto menor, em até 3 pontos, até que tudo caiba dentro da caixa.</td></tr>
+  <tr><td><strong>Espaçamento entre linhas</strong></td><td>Um multiplicador de 0,5 a 3 para o espaço entre as linhas (1 para começar).</td></tr>
+  <tr><td><strong>Curvar o texto ao longo de um arco</strong></td><td>Define as letras em um círculo em vez de em uma linha reta. Consulte <a href="#curved-text">Texto curvo</a>.</td></tr>
+</table>
+
+<h3 id="curved-text">Texto curvo</h3>
+<p>Marque <strong>Curvar texto ao longo de um arco</strong> para definir as letras em um círculo, que é como as letras contornam a borda de uma etiqueta redonda. Três controles aparecem:</p>
+{{figure:designer-curved-text|Uma etiqueta redonda com letras curvadas ao longo das bordas superior e inferior e os controles de curva no painel de propriedades|Texto curvo selecionado: a caixa cresce para conter o arco e o painel define seu raio e ângulos.}}
+<table>
+  <tr><th>Configuração</th><th>Significado</th></tr>
+  <tr><td><strong>Raio</strong></td><td>A distância entre as letras do centro da caixa de texto, em milímetros, medida até a linha de base da letra.</td></tr>
+  <tr><td><strong>De</strong></td><td>Onde o texto começa, em graus no sentido horário a partir do topo do arco.</td></tr>
+  <tr><td><strong>Para</strong></td><td>Onde o arco termina, em graus no sentido horário a partir do topo.</td></tr>
+</table>
+<p>O texto é centralizado entre <strong>De</strong> e <strong>Para</strong> e diminui quando a palavra é muito longa para esse arco, para que as letras nunca se sobreponham ou ultrapassem as extremidades. A caixa cresce em torno de seu centro para conter todo o arco, para que você possa soltar o objeto de texto no meio de uma etiqueta redonda e definir o raio de acordo com a distância de sua borda.</p>
+<p>Os ângulos seguem no sentido horário a partir das doze horas, então <code>-60°</code> a <code>60°</code> definem uma palavra no topo de um círculo. Para letras na parte inferior que ainda são lidas normalmente, execute o arco no sentido oposto: <strong>De</strong> <code>242°</code> e <strong>Para</strong> <code>118°</code>, como faz o modelo <strong>Texto de borda redonda</strong>. Cada linha de um texto multilinha segue seu próprio círculo, com um tamanho de fonte mais distante. Enquanto a curva estiver ativada, <strong>Esquerda</strong> / <strong>Centro</strong> / <strong>Direita</strong>, <strong>Envolver linhas longas</strong>, <strong>Reduzir para caber na caixa</strong> e <strong>Itálico</strong> não se aplicam; <strong>Inverso</strong> funciona como em texto simples. O texto curvo aparece na visualização, nas exportações de PDF e PNG, no Central de impressão e em planilhas.</p>
+
+<h3 id="fonts">Fontes</h3>
+<p>Selecione um objeto de texto e clique no botão de fonte (ele mostra a fonte atual) para abrir <strong>Escolher uma fonte</strong>. O nome de cada fonte é desenhado nessa fonte, para que você possa ver como fica, com seu nome simples à direita. Digite <strong>Pesquisar fontes</strong> para restringir a lista por nome e clique em uma fonte para usá-la; a janela fecha. <kbd>Esc</kbd> ou o botão Fechar da janela fecha-a sem alterar a fonte. A lista tem três grupos:</p>
+{{figure:designer-fonts|A janela Escolha uma fonte com uma caixa de pesquisa e o nome de cada fonte desenhado nessa fonte: as fontes integradas e as fontes neste computador|Escolha uma fonte: cada nome é desenhado em sua própria fonte.}}
+<table>
+  <tr><th>Grupo</th><th>Fontes</th><th>Em outro computador</th></tr>
+  <tr><td><strong>Integrado</strong></td><td><strong>Padrão (DejaVu Sans)</strong> e cinco fontes escolhidas para etiquetas: <strong>Condensada</strong> (cabe mais texto em uma linha, para endereços longos e nomes de produtos), <strong>Monoespaçada</strong> (todos os caracteres têm a mesma largura, para SKUs, números de pedidos e números de série), <strong>Serif</strong> (um visual clássico para etiquetas de nome, potes e presentes), <strong>Título</strong> (alto e pesado, para palavras como FRÁGIL ou VENDA) e <strong>Arredondado</strong> (um visual amigável para etiquetas de preço).</td><td>Eles vêm com ThermalPrint, então um design é impresso da mesma forma em todos os computadores.</td></tr>
+  <tr><td><strong>Suas fontes</strong></td><td>Fontes que você adicionou com o botão <strong>T</strong> próximo à lista, de um arquivo <code>.ttf</code> ou <code>.otf</code>. Eles são copiados para a pasta <code>fonts</code> do ThermalPrint.</td><td>Adicione o mesmo arquivo de fonte também.</td></tr>
+  <tr><td><strong>Neste computador</strong></td><td>As fontes instaladas no seu computador. Digite <strong>Pesquisar fontes</strong> para encontrar uma por nome.</td><td>Instale a mesma fonte lá também.</td></tr>
+</table>
+<p><strong>O novo texto usa a fonte que você escolheu por último.</strong> O ThermalPrint lembra a última fonte que você escolheu (mesmo depois de fechá-la) e novos textos, endereços e entradas do catálogo de endereços começam com ela; até você escolher um, que é <strong>Default (DejaVu Sans)</strong>. Se essa fonte não estiver mais instalada, o novo texto usará a fonte padrão. A janela de fontes sempre abre na fonte atual do texto, destacada, para que você possa ver o que está em uso e escolher uma vizinha.</p>
+<p>Um design armazena apenas o <em>nome</em> da fonte. Quando uma fonte de <em>Suas fontes</em> ou <em>Neste computador</em> é escolhida, uma nota abaixo da lista lembra que outro computador precisa dela instalada. Se a fonte de um design estiver faltando, a fonte padrão será usada e uma nota informará isso.</p>
+<p><strong>Negrito</strong> funciona com a fonte padrão, com Condensada, Monoespaçada e Serif, e com uma fonte de computador cuja família tenha o estilo Negrito. Título e Arredondado têm o mesmo peso; para suas próprias fontes, adicione um arquivo em negrito.</p>
+<div class="callout note"><p>Algumas fontes instaladas podem alterar seu peso ou largura (fontes variáveis). ThermalPrint os desenha em seu estilo padrão, então cada um é listado uma vez. Coleções de fontes (<code>.ttc</code>), fontes bitmap e fontes criadas apenas para outros sistemas de escrita (como árabe ou tailandês, que não possuem letras latinas) não são listadas.</p></div>
+<p>A menos que você marque <strong>Quebrar linhas longas</strong>, o texto <strong>não quebra</strong>: cada linha permanece em uma linha, então pressione <kbd>Enter</kbd> onde deseja uma nova linha. Qualquer coisa que ultrapasse a caixa é cortada em sua borda, então aumente a caixa, marque <strong>Reduzir para caber na caixa</strong> ou diminua o texto se as letras desaparecerem. As fontes integradas vêm com o ThermalPrint, portanto o texto nelas tem a mesma aparência em todos os computadores; uma fonte de <em>Suas fontes</em> ou <em>Neste computador</em> também deve ser instalada onde quer que o design seja impresso.</p>
+
+<h3 id="dynamic-text-date-and-serial-number">Texto dinâmico: data e número de série</h3>
+<p>Duas palavras especiais são substituídas quando a etiqueta é desenhada, em texto, códigos de barras e códigos QR:</p>
+<table>
+  <tr><th>Escreva isto</th><th>Impresso como</th></tr>
+  <tr><td><code>${date}</code></td><td>Data de hoje, como <code>2026-11-07</code>.</td></tr>
+  <tr><td><code>${date:%d/%m/%Y}</code></td><td>A data de hoje no formato que você escolher, como <code>07/11/2026</code>. Os códigos são os habituais <code>%Y</code> ano, <code>%m</code> mês, <code>%d</code> dia, <code>%H</code> hora, <code>%M</code> minuto. Um formato que não é válido é deixado como está escrito.</td></tr>
+  <tr><td><code>${serial}</code></td><td>O número de série da guia <strong>Rótulo</strong> → <strong>Variável serial</strong> (1 para começar). Em um <a href="batch.html">lote</a>, ele conta um para cada linha.</td></tr>
+  <tr><td><code>${serial:4}</code></td><td>O número de série preenchido com zeros até 4 dígitos, como <code>0007</code>. A largura pode ser de 1 a 12.</td></tr>
+</table>
+<p>Por exemplo, um código de barras com o valor <code>INV-${serial}</code> codifica <code>INV-1</code>. A dica acima da caixa de texto lembra: <em>${date} e ${serial} são dinâmicos</em>. Palavras em lote, como <code>${Name}</code>, são abordadas em <a href="batch.html">Impressão em lote</a>.</p>
+
+<h2 id="address-book">Catálogo de endereços</h2>
+<p>A ferramenta catálogo de endereços na paleta (o cartão com uma pessoa) lista os endereços que você salvou. Clique em um para adicioná-lo ao rótulo como um bloco de texto; o botão de lixeira ao lado dele o remove. Para adicionar um, selecione um objeto de texto e pressione <strong>Salvar na agenda</strong>; ele recebe o nome de sua primeira linha e salvar o mesmo nome novamente o substitui. O livro contém até 500 endereços e é armazenado em <code>addresses.json</code> (veja <a href="settings.html#where-your-data-lives">Onde estão seus dados</a>).</p>
+
+<h2>Códigos de barras</h2>
+<p>Clique na ferramenta de código de barras, digite o valor em <strong>Insira o código ou referência real do produto</strong> e escolha o tipo no menu suspenso. Passar o mouse sobre um tipo explica isso.</p>
+<ul>
+  <li><strong>Mostrar valor abaixo das barras</strong> imprime o texto legível abaixo das barras.</li>
+  <li>Deixe o objeto largo o suficiente: se as barras forem muito finas para serem impressas na resolução selecionada, você verá <em>O código de barras é muito estreito</em>. Amplie o objeto ou use um valor mais curto.</li>
+  <li>Valores com mais de 2.048 caracteres são recusados.</li>
+  <li><strong>Tamanho do texto</strong> define o tamanho do texto legível sob as barras, em pontos; <em>Auto</em> escolhe aquele que se ajusta. <strong>O texto acima das barras</strong> move-o para o topo.</li>
+  <li>Para EAN-13, EAN-8 e UPC-A, insira os dígitos sem o último e o ThermalPrint calcula o dígito de verificação; uma dica mostra o número completo que será impresso.</li>
+</ul>
+<p>Os tipos suportados, o que cada um aceita e quando usá-los estão na <a href="barcodes.html">referência de código de barras</a>, incluindo <strong>GS1-128</strong> e <strong>GS1 Data Matrix</strong> para etiquetas logísticas.</p>
+
+<h2>Códigos QR</h2>
+<p>A ferramenta QR adiciona um código QR quadrado. Digite o conteúdo em <strong>conteúdo QR</strong>; pode ser um endereço da web, texto simples ou várias linhas. O <strong>nível de correção de erros QR</strong> escolhe quanto dano o código sobrevive: Baixo, Médio, Quartil ou Alto. Mais correções tornam o código mais denso, portanto, mantenha o padrão, a menos que o rótulo fique desgastado. Mantenha o objeto quadrado e com pelo menos 20 mm de largura para uma digitalização confiável. Se o objeto for muito pequeno para a quantidade de dados, você verá <em>O código QR é muito pequeno; ampliar o objeto</em>. Para colocar seu logotipo no meio do código, consulte <a href="#a-logo-in-the-middle">Um logotipo no meio</a>.</p>
+
+<h3 id="a-logo-in-the-middle">Um logotipo no meio</h3>
+{{figure:designer-qr-logo|Um código QR na tela da etiqueta com um logotipo redondo no centro e o logotipo na seção central do painel de propriedades|Um código QR com um logotipo no meio. A correção de erros fica bloqueada em Alta enquanto o logotipo é usado.}}
+<p>Muitos códigos QR trazem um pequeno logotipo no centro. Selecione um código QR e use o <strong>Logotipo no centro</strong> no painel de propriedades:</p>
+<table>
+  <tr><th>Controle</th><th>O que faz</th></tr>
+  <tr><td><strong>Adicionar logotipo…</strong> / <strong>Alterar logotipo…</strong></td><td>Escolha uma imagem PNG, JPEG, WebP ou BMP. Imagens grandes são reduzidas para no máximo 256 pixels no lado maior antes de serem armazenadas no design, para que seu arquivo <code>.thermalprint</code> permaneça pequeno.</td></tr>
+  <tr><td><strong>Escolha um logotipo salvo</strong></td><td>Escolha um de seus próprios logotipos em <em>Símbolos e logotipos</em> (consulte <a href="designer.html">O Designer de Etiquetas</a>). Aparece quando você salvou pelo menos um.</td></tr>
+  <tr><td><strong>Remover logotipo</strong></td><td>Retira o logotipo. O código volta ao normal; a correção de erros permanece em Alta até que você a altere.</td></tr>
+  <tr><td><strong>Tamanho do logotipo</strong></td><td>A parcela da largura do código que é liberada para o logotipo, de 10% até o limite. A imagem fica dentro desta caixa transparente com uma borda branca de um módulo, para que a imagem escura nunca toque nos quadrados do código.</td></tr>
+  <tr><td>Estilo preto e branco, <strong>Corte</strong>, <strong>Inverter preto e branco</strong></td><td>As mesmas opções de uma imagem (veja <a href="#images-and-logos">Imagens e logotipos</a>). Um novo logotipo começa como <em>Preto e branco</em>, que é impresso com mais nitidez em uma impressora térmica.</td></tr>
+</table>
+<h4>Como o tamanho é mantido seguro</h4>
+<p>Um logotipo esconde alguns quadrados do código. Um código QR carrega dados extras para que ainda possam ser lidos quando alguns quadrados são perdidos, e o ThermalPrint garante que um código com logotipo permaneça legível:</p>
+<ul>
+  <li><strong>A correção de erro mais alta é usada.</strong> Enquanto um logotipo está ativado, o nível é definido como Alto (30%) e a caixa de nível fica esmaecida.</li>
+  <li><strong>O código nunca é pequeno demais.</strong> Com um logotipo, o código tem pelo menos 37 × 37 quadrados (versão 5), mesmo para conteúdos muito curtos, como algumas letras. Isso também mantém o logotipo longe dos três grandes quadrados de canto e das linhas de tempo que um scanner usa para encontrar e medir o código.</li>
+  <li><strong>A caixa do logotipo tem um limite de tamanho.</strong> Ela pode ter no máximo <strong>30%</strong> da largura do código, que é cerca de 9% de sua área. O limite é verificado nos testes do próprio aplicativo por meio da leitura de códigos renderizados com um decodificador QR, usando os logotipos mais difíceis (preto sólido, ruído, tabuleiro de xadrez), diferentes quantidades de conteúdo e diferentes tamanhos de impressão. Os códigos ainda são lidos quando o logotipo é 8 pontos maior que o limite, então o limite deixa uma margem para impressão borrada e câmeras de telefone comuns. Pedir mais do que o limite sempre dá o limite.</li>
+  <li><strong>O código precisa ser impresso grande o suficiente.</strong> Um código com logotipo precisa de quadrados de pelo menos cerca de 0,4 mm. Quando o objeto QR é mais estreito que isso, uma nota vermelha abaixo do controle de tamanho indica a largura necessária. Se o objeto for tão pequeno que um quadrado fique com menos de três pontos impressos, a etiqueta não é desenhada e você vê <em>O código QR é pequeno demais para um logotipo; aumente o objeto ou remova o logotipo</em>, em vez de imprimir um código que pode não ser lido.</li>
+</ul>
+<div class="callout note"><p>Mesmo com essas proteções, <strong>digitalize uma etiqueta impressa com seu telefone</strong> antes de imprimir um rolo inteiro. Impressoras, etiquetas e câmeras são diferentes.</p></div>
+<h3>Construindo o conteúdo</h3>
+<p>Abra <strong>Construir o conteúdo</strong> na caixa de conteúdo QR para preenchê-lo a partir de um formulário em vez de digitar você mesmo a sintaxe especial. Escolha o tipo, preencha os campos e clique em <strong>Usar este conteúdo</strong>; um campo que não funciona é relatado em vermelho.</p>
+<table>
+  <tr><th>Gentil</th><th>Campos</th><th>Armazenado como</th></tr>
+  <tr><td><strong>Site</strong></td><td>Endereço da Web. <code>https://</code> é adicionado quando falta; apenas http e https são aceitos.</td><td>O endereço.</td></tr>
+  <tr><td><strong>Wi-Fi</strong></td><td>Nome da rede, senha, WPA/WEP/sem senha, rede oculta.</td><td>Um código de login <code>WIFI:</code> que os telefones oferecem para participar.</td></tr>
+  <tr><td><strong>Cartão de contato</strong></td><td>Nome, organização, telefone, e-mail, site, endereço.</td><td>Um vCard que os telefones oferecem para salvar.</td></tr>
+  <tr><td><strong>E-mail</strong></td><td>Endereço, assunto, mensagem.</td><td>Um link <code>mailto:</code>.</td></tr>
+  <tr><td><strong>Número de telefone</strong></td><td>O número.</td><td>Um link <code>tel:</code>.</td></tr>
+</table>
+
+<h2>Formas</h2>
+<table>
+  <tr><th>Forma</th><th>Usar</th></tr>
+  <tr><td>Retângulo, elipse</td><td>Caixas, molduras e destaques. Marque <strong>Preenchido</strong> para obter uma forma preta sólida.</td></tr>
+  <tr><td>Linha</td><td>Uma linha reta atravessando sua caixa.</td></tr>
+  <tr><td>Divisórias horizontais e verticais</td><td>Regras finas que separam seções de um rótulo.</td></tr>
+</table>
+<p>A largura do traço é definida em milímetros (0,05 a 20 mm). As impressoras térmicas imprimem apenas em preto, portanto, use um traço de pelo menos 0,3 mm para que as linhas sejam impressas com nitidez.</p>
+
+<h2>Imagens e logotipos</h2>
+<p>A ferramenta de imagem permite escolher um arquivo PNG, JPEG, TIFF, BMP ou WebP (até 9 MB). A imagem é <em>incorporada</em> no design, então você pode mover o design para outro computador sem o arquivo original. Redimensione o objeto para caber; a imagem mantém suas proporções dentro da caixa. As imagens coloridas são impressas em preto e branco em uma impressora térmica, então um logotipo de alto contraste fica melhor.</p>
+{{figure:designer-image|Uma imagem selecionada no Editor de etiquetas com as configurações de modo de imagem, contraste e inversão no painel de propriedades|Opções de imagem. A tela mostra o resultado do modo escolhido.}}
+<table>
+  <tr><th>Configuração</th><th>Significado</th></tr>
+  <tr><td><strong>Original / Preto e branco / Pontilhado</strong></td><td><em>Original</em> deixa a conversão para o driver da impressora. <em>Preto e branco</em> torna cada pixel preto ou branco ao redor do <strong>Cut-off</strong>. <em>Dithered</em> usa difusão de erros, que mantém o sombreamento nas fotos.</td></tr>
+  <tr><td><strong>Contraste</strong></td><td>De −100% a 100%. Aplicado antes da conversão.</td></tr>
+  <tr><td><strong>Corte</strong></td><td>Somente para preto e branco: pixels mais escuros que o preto desta impressão.</td></tr>
+  <tr><td><strong>Inverter preto e branco</strong></td><td>Troca preto e branco. As áreas transparentes permanecem transparentes.</td></tr>
+  <tr><td><strong>Redefinir ajustes de imagem</strong></td><td>Retorna todos os itens acima aos seus padrões.</td></tr>
+</table>
+
+<h3 id="symbols-and-logos">Símbolos e logotipos</h3>
+<p>A ferramenta triângulo de advertência na paleta (<strong>Símbolos e logotipos</strong>) adiciona símbolos de remessa prontos como imagens: <em>Frágil</em>, <em>Este lado para cima</em>, <em>Manter seco</em>, <em>Reciclagem</em>, <em>Perigo</em>, <em>Não empilhar</em>, <em>Manter fresco</em>, <em>Manter fora de luz solar</em> e <em>Pacote</em>. Eles são desenhados em preto e impressos com nitidez em qualquer tamanho. Como qualquer imagem, você pode redimensioná-las e elas serão salvas, impressas e exportadas com a etiqueta. Em <strong>Seus logotipos</strong> estão as imagens que você manteve: selecione uma imagem e pressione <strong>Salvar como logotipo</strong>, e ela se juntará à lista para cada etiqueta futura (elas são armazenadas como arquivos PNG em uma pasta <code>logos</code>, até 60). O botão de lixeira ao lado do logotipo o remove.</p>
+
+<h2>Dicas de layout</h2>
+<ul>
+  <li>Deixe pelo menos 2 mm entre os objetos e a borda da etiqueta; muitas impressoras não conseguem imprimir até a borda.</li>
+  <li>Use <em>Mostrar grade</em>, <em>Ajustar à grade</em> e <em>Guias inteligentes</em> para alinhar as coisas rapidamente e as teclas de seta para ajustes finos.</li>
+  <li>Bloqueie as partes de um design que não devem ser movidas, como um logotipo.</li>
+  <li>Use <strong>Exibir → Tela de foco</strong> (ele oculta os painéis) para ver o rótulo maior enquanto você o organiza.</li>
+  <li>Selecione vários objetos com <kbd>Shift</kbd>+clique e pressione <kbd>Ctrl</kbd>+<kbd>C</kbd> e <kbd>Ctrl</kbd>+<kbd>V</kbd> para copiar um grupo inteiro.</li>
+</ul>

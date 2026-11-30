@@ -1,0 +1,106 @@
+<!--
+title: Centro stampa
+group: The app
+summary: Configura una stampante, salva i profili dei supporti di etichette, correggi l'allineamento e rivedi o ristampa i lavori recenti.
+-->
+<p><strong>Centro stampa</strong> è il luogo in cui comunichi a ThermalPrint la tua stampante. Di solito lo imposti una volta. La stessa stampante, supporto e opzioni vengono quindi utilizzati sia da Importa e converti che da Editor etichette.</p>
+<p>Centro Stampa ha tre schede:</p>
+<table>
+  <tr><th>Scheda</th><th>Cosa contiene</th></tr>
+  <tr><td><strong>Stampante</strong></td><td>L'impostazione guidata della stampante, la stampante e i supporti, le impostazioni di output, l'allineamento, l'anteprima dello stock di etichette, la coda e la diagnostica. Qui è dove inizi.</td></tr>
+  <tr><td><strong>Supporto di etichette</strong></td><td>Tutti i profili stock salvati, per ogni stampante: caricane, aggiornane o eliminane uno oppure salva la configurazione corrente come nuova. Vedi <a href="#stock-profiles">Profili azionari</a>.</td></tr>
+  <tr><td><strong>Stampe recenti</strong></td><td>Le tue ultime 50 stampe, da riaprire o ristampare. Vedi <a href="#recent-prints">Stampe recenti</a>.</td></tr>
+</table>
+<p>Una volta salvato un profilo stock, sopra le schede e nelle impostazioni di stampa Importa e converti si trova il menu <strong>Profilo attivo</strong>. Mostra sempre quale profilo è in uso, passa a un altro in un solo passaggio, anche a uno per una stampante diversa, e dice <em>Modificato da quando è stato caricato</em> con un pulsante <strong>Aggiorna profilo</strong> quando da allora hai modificato le impostazioni. Vedi <a href="#stock-profiles">Profili azionari</a>.</p>
+
+{{figure:print-center-annotated|Centro Stampa nella scheda Stampante, con le schede Stampante, Stock di etichette e Stampe recenti, l'impostazione assistita, stampante e supporto, impostazioni di output, anteprima dello stock di etichette e diagnostica|La scheda Stampante di Centro Stampa. Le schermate mostrano Linux; Windows utilizza il proprio spooler di stampa nativo.}}
+
+<h2 id="printer-and-media">Stampante e supporti</h2>
+<p>ThermalPrint stampa tramite <strong>CUPS</strong> su Linux e lo <strong>spooler di stampa di Windows</strong> su Windows 11. Aggiungi prima la stampante nelle impostazioni della stampante del tuo sistema. Su Windows, configurare lo stock di etichette nel driver della stampante in modo che ThermalPrint possa elencarne le dimensioni. Vedi <a href="install.html#windows-11">Configurazione di Windows</a>.</p>
+<table>
+  <tr><th>Impostazioni</th><th>Cosa significa</th></tr>
+  <tr><td><strong>Coda stampante</strong></td><td>Le stampanti riconosciute dal tuo sistema. La riga seguente mostra un suggerimento ottimale come <em>Probabile stampante termica per etichette</em>. Si basa sul nome e sui media ed è solo un suggerimento. Una stampante in pausa, offline o che non risponde mostra una nota che lo informa.</td></tr>
+  <tr><td><strong>Formato carta o etichetta</strong></td><td>Tutte le dimensioni supportate dalla stampante. Una stampante termica elenca le dimensioni delle etichette, ad esempio <em>4 × 6 pollici</em>; una stampante laser o a getto d'inchiostro da ufficio elenca tutta la carta, ad esempio <em>Lettera</em>, <em>Legale</em>, <em>A4</em> e i formati foto. Scegliendone uno si impostano anche la larghezza e l'altezza dell'output in modo che corrispondano. La modifica delle dimensioni o dell'orientamento dell'output seleziona automaticamente il supporto corrispondente o le dimensioni personalizzate quando il driver le supporta.</td></tr>
+  <tr><td><strong>Risoluzione avanzata dei driver</strong></td><td>Una scelta di risoluzione opzionale se la stampante ne offre una. Lascialo su <em>Driver predefinito</em> a meno che tu non abbia un motivo.</td></tr>
+  <tr><td><strong>Aggiorna stampanti</strong></td><td>Cerca nuovamente le stampanti dopo aver aggiunto o acceso una stampante. Funziona in background, così puoi continuare a lavorare. Una stampante che non risponde entro pochi secondi viene comunque elencata con una nota, quindi una coda di stampante bloccata non fa mai attendere l'app.</td></tr>
+</table>
+<div class="callout note"><p><strong>Perché i supporti sono importanti.</strong> I supporti comunicano al driver della stampante quanto è grande l'etichetta, quindi non si restringe, ruota o aggiunge margini. ThermalPrint mantiene le dimensioni e l'orientamento dell'output corrispondenti al supporto selezionato e invia esplicitamente le impostazioni della pagina al driver Windows.</p></div>
+
+<h2>Impostazioni di output</h2>
+<table>
+  <tr><th>Impostazioni</th><th>Cosa fa</th></tr>
+  <tr><td><strong>Copie</strong></td><td>Quante etichette stampare quando si stampa a mano (da 1 a 999). Le etichette stampate automaticamente stampano sempre una copia, qualunque cosa dica. Nel Designer etichette la casella <strong>Copie</strong> nella scheda Etichetta imposta il conteggio per quell'etichetta.</td></tr>
+  <tr><td><strong>Rendering DPI</strong></td><td>La nitidezza con cui viene disegnata l'etichetta: 203 (tipica per stampanti 4 × 6), 300 o 600. Utilizza la risoluzione reale della tua stampante. Le pagine fino alla versione Legale USA hanno una risoluzione di 600 DPI; per carta più grande come A3, scegli 300.</td></tr>
+  <tr><td><strong>Dimensione dell'etichetta di output</strong></td><td>Prima le dimensioni proprie della stampante selezionata, poi le dimensioni comuni delle etichette (4 × 6 pollici, 4 × 4 pollici, 2 × 1 pollici, 100 × 150 mm, Lettera, Legale, A4 e supporti rotondi da 1 pollice a 4 pollici) oppure la tua <strong>Larghezza</strong> e <strong>Altezza</strong> in millimetri. Scegliendo uno dei formati della stampante viene selezionata anche quella carta.</td></tr>
+  <tr><td><strong>Scambia verticale/orizzontale</strong></td><td>Scambia larghezza e altezza.</td></tr>
+</table>
+
+<h2>Etichetta stock e coda</h2>
+<p>La scheda <strong>Etichetta</strong> disegna la forma e le dimensioni dell'etichetta, con DPI, copie e supporto della stampante. La scheda <strong>Coda e diagnostica</strong> mostra:</p>
+<ul>
+  <li><strong>Un avviso di stato</strong> che indica cosa fare dopo: <em>Aggiungi un'etichetta</em>, <em>Controlla il ritaglio</em>, <em>Scegli una stampante</em>, <em>Scegli il supporto della stampante</em>, <em>La dimensione dell'etichetta è diversa dal supporto della stampante</em>, <em>Verifica lo stock caricato</em> o <em>Pronta per l'invio</em>.</li>
+  <li>Quante etichette importate sono in coda, con <strong>Apri coda di importazione</strong> per saltare lì.</li>
+  <li><strong>Stato lavoro</strong> controlla la coda di stampa del sistema. Quando un lavoro viene accettato, controllare l'output fisico per confermare che sia stato stampato correttamente.</li>
+</ul>
+
+<h2 id="alignment-and-printer-profiles">Profili di allineamento e stampante</h2>
+<h3>Ogni stampante ricorda le proprie impostazioni</h3>
+<p>Se utilizzi più di una stampante, ad esempio una stampante per spedizioni 4 × 6 e una piccola stampante per cartellini dei prezzi, ThermalPrint ricorda <strong>supporto, risoluzione, DPI, dimensione dell'etichetta, copie e allineamento</strong> separatamente per ciascuna. Cambia stampante nella <strong>coda stampanti</strong> e le impostazioni corrette verranno ripristinate automaticamente. Una stampante che non hai mai utilizzato si avvia pulita. Non è necessario alcun pulsante "salva".</p>
+
+<h3>Margine sicuro per una stampante che ritaglia i bordi</h3>
+<p>In <strong>Allineamento</strong>, <strong>Margine di sicurezza</strong> imposta la distanza tra i disegni e il bordo dell'etichetta, da 0 a 10 mm. Viene ricordato per ciascuna stampante. In Editor etichette, la tela ombreggia il bordo e nomina qualsiasi oggetto al suo interno, anche quando il driver della stampante non segnala alcun bordo non stampabile. Vedi <a href="designer.html#safe-margin">Margine sicuro</a>.</p>
+
+<h3>Riparare una stampante che stampa fuori centro</h3>
+<p>Alcune stampanti alimentano le etichette leggermente su un lato, quindi il contenuto viene spostato o il bordo viene tagliato. L'<strong>offset di allineamento</strong> sposta tutto di una piccola quantità per correggere questo problema.</p>
+<ol>
+  <li><strong>Stampa l'etichetta di prova.</strong> Premi <strong>Stampa test di allineamento</strong>. Stampa un'etichetta righello, anche se Copie è impostato su un valore più alto, con un bordo sottile ad almeno 1 mm da ciascun bordo (più all'interno quando il driver Windows segnala un margine non stampabile), una croce al centro e segni di spunta ogni 5 mm.</li>
+  <li><strong>Misura.</strong> Su un'etichetta allineata correttamente il bordo è alla stessa distanza da ciascun bordo. Misura quanto è spostato.</li>
+  <li><strong>Inserisci la correzione.</strong> Imposta <strong>Orizzontale</strong> e <strong>Verticale</strong> in millimetri (il positivo sposta il contenuto a destra e in basso, il negativo lo sposta a sinistra e in alto). L'intervallo è compreso tra −10 e +10 mm.</li>
+  <li><strong>Stampa di nuovo il test</strong> e regola finché il bordo non risulta uniforme.</li>
+</ol>
+{{image:alignment-test|The alignment test label: a thin border with tick marks every five millimeters and a cross at the center|The alignment test label, as printed. The border stays inside the printer's printable area.}}
+<p><strong>Reimposta offset</strong> riporta entrambi i valori a zero. L'offset si applica solo alle etichette stampate; I file PDF, PNG, SVG, ZPL e TSPL esportati non vengono mai spostati. Inoltre, non si applica alla stampa ZPL o TSPL raw.</p>
+<div class="callout tip"><p>Se l'intera immagine è troppo piccola o i bordi sono tagliati nella stessa misura tutt'intorno, la causa è solitamente la <em>dimensione del supporto</em>, non l'allineamento. Controlla prima che il supporto della stampante corrisponda alle etichette.</p></div>
+
+<div class="callout note" id="label-footer"><p><strong>Cerchi il piè di pagina dell'etichetta?</strong> Dalla versione 0.15.0 è impostato nel Editor etichette e si applica solo alle etichette progettate lì. Le etichette di spedizione importate non ricevono mai un piè di pagina. Vedi <a href="designer.html#label-footer">piè di pagina dell'etichetta</a>.</p></div>
+
+<h2 id="recent-prints">Stampe recenti</h2>
+<p>Le esecuzioni dei lotti e gli intervalli di numeri vengono registrati una volta, con il conteggio nel titolo, ad esempio <em>Etichetta cliente · lotto da 50</em> o <em>Etichetta scaffale · numeri 20</em>; riaprendone uno si apre il design originale, non una singola etichetta numerata.</p>
+<p>Ogni etichetta stampata viene aggiunta alla scheda <strong>Stampe recenti</strong> di Centro Stampa, con la data e l'ora, la stampante e le copie. L'app conserva fino a 50 voci. Cerca per nome etichetta o stampante; <strong>Cancella</strong> accanto al campo di ricerca cancella la ricerca, mentre <strong>Cancella cronologia</strong> rimuove le voci.</p>
+{{figure:print-history|Stampe recenti, con campo di ricerca, pulsanti Apri e Ristampa e supporti registrati, dimensioni, DPI e copie|Cerca i lavori recenti e scegli Apri per revisione o Ristampa per un lavoro ripetuto confermato.}}
+<ul>
+  <li>Premi <strong>Apri</strong> per ripristinare l'etichetta. Un <strong>disegno</strong> si riapre nel Designer Etichetta come una copia non salvata esattamente come è stata stampata; un'<strong>etichetta importata</strong> ritorna nella coda in Importa e converti.</li>
+  <li><strong>Non viene stampato nulla quando premi Apri.</strong> Controlla l'etichetta, quindi premi Stampa tu stesso.</li>
+  <li>Se il file originale è stato spostato o eliminato, ti viene chiesto di aggiungerlo nuovamente.</li>
+  <li><strong>Cancella cronologia</strong> rimuove l'elenco.</li>
+</ul>
+<p>Una stampa batch viene elencata una volta, come <em>Nome disegno · lotto di N</em>. Per ulteriori informazioni, consulta <a href="automation.html">Visualizzazione e cronologia delle cartelle</a>.</p>
+
+
+<h2 id="guided-setup">Assistente per la configurazione della stampante</h2>
+<p>La scheda <strong>Impostazione guidata stampante</strong> si trova nella parte superiore della scheda <strong>Stampante</strong>. Scegli <strong>Configura stampante e stock di etichette</strong> per iniziare. Ha quattro passaggi numerati, mostrati nella parte superiore in modo da sapere sempre dove ti trovi e ogni passaggio ha i propri controlli:</p>
+<ol>
+  <li><strong>Stampante.</strong> Scegli la stampante su cui stamperai. Utilizza <strong>Aggiorna stampanti</strong> se manca.</li>
+  <li><strong>Formato carta o etichetta.</strong> Scegli il formato caricato nella stampante, tra tutti i formati supportati: formati etichetta su una stampante termica o qualsiasi tipo di carta come Lettera, Legale o A4 su una stampante da ufficio. Seguono la larghezza e l'altezza; controlla l'orientamento e il DPI.</li>
+  <li><strong>Allineamento</strong> (facoltativo). Premi <strong>Stampa un'etichetta di prova</strong>, confronta il bordo da 1 mm con i bordi e regola <strong>Orizzontale</strong> e <strong>Verticale</strong>. Le stampanti da ufficio raramente ne hanno bisogno.</li>
+  <li><strong>Salva.</strong> Dai un nome alla configurazione, ad esempio <em>Etichette di spedizione 4 × 6</em> o <em>Carta da lettera</em>, e scegli <strong>Salva profilo stock</strong>.</li>
+</ol>
+<p>L'assistente termina con una pagina <strong> ✔ Profilo stock salvato </strong> che nomina il profilo e cosa contiene e conferma che ora è il profilo attivo. Scegli <strong>Fine</strong> per chiuderlo oppure <strong>Imposta altro</strong> per ricominciare con un'altra stampante o carta. <strong>Indietro</strong> torna al passaggio precedente e <strong>Chiudi assistente</strong> si ferma in qualsiasi momento senza salvare; le tue impostazioni attuali rimangono in uso.</p>
+{{figure:printer-setup|Assistente di configurazione della stampante nel passaggio relativo al formato carta o etichetta, con i passaggi numerati nella parte superiore|L'assistente dispone di quattro passaggi numerati, ciascuno con i propri controlli. Questo esempio mostra una stampante 4 × 6 immaginaria.}}
+
+<h2 id="stock-profiles">Profili azionari</h2>
+<p>Un profilo supporto ricorda una stampante insieme al formato della carta o dell'etichetta, alla risoluzione del driver, ai DPI, alle copie, agli offset e al margine di sicurezza. I profili semplificano lo spostamento tra stampanti o tra tipi di carta sulla stessa stampante: una stampante può avere tutti i profili che desideri, ad esempio <em>etichette 4 × 6</em> e <em>carta da lettere</em> sulla stessa stampante da ufficio.</p>
+<ul>
+  <li><strong>Vedi quale è attivo.</strong> Il menu <strong>Profilo attivo</strong> sopra le schede Centro Stampa e in Importa e converti, assegna il nome al profilo in uso. Nella scheda <strong>Supporto etichette</strong>, il profilo attivo è contrassegnato come <strong>→ Attivo</strong>.</li>
+  <li><strong>Cambia.</strong> Scegli un altro profilo dal menu <strong>Profilo attivo</strong> oppure scegli <strong>Carica</strong> accanto ad esso nella scheda <strong>Supporto etichette</strong>. Se appartiene a un'altra stampante, ThermalPrint passa anche a quella stampante. La dimensione dell'etichetta segue ovunque: un'etichetta importata viene ridisegnata alla nuova dimensione e il disegno aperto nel Designer etichette viene ridimensionato per corrispondere (Ctrl+Z nel Designer ripristina la dimensione precedente). Il <strong>Caricamento</strong> non è disponibile mentre la stampante del profilo non è connessa.</li>
+  <li><strong>Aggiorna.</strong> Dopo aver modificato le impostazioni del profilo attivo, viene visualizzato <em>Modificato da quando è stato caricato</em>. Scegli <strong>Aggiorna profilo</strong> per salvare le modifiche al suo interno.</li>
+  <li><strong>Salvane uno nuovo.</strong> In <strong>Salva la configurazione corrente come nuovo profilo</strong>, inserisci un nome e scegli <strong>Salva profilo stock</strong>. La riga sopra mostra esattamente cosa verrà salvato. Una riga verde <strong> ✔ Salvato e attivo</strong> lo conferma. Se la stampante ha già un profilo con quel nome, il pulsante dice <strong>Sostituisci profilo stock</strong> e un avviso lo dice.</li>
+  <li><strong>Elimina.</strong> Scegli <strong>Elimina</strong> accanto a un profilo e conferma.</li>
+</ul>
+{{figure:print-center-stock|La scheda Supporto etichette con tre profili salvati, uno contrassegnato come Attivo con Aggiorna profilo ed Elimina, gli altri con Carica ed Elimina e un modulo per salvare l'impostazione corrente come nuovo profilo|Il menu Profilo attivo sopra le schede e la scheda Supporto etichette. Vengono elencati i profili per ogni stampante; la stampante dell'ufficio fittizia qui non è connessa, quindi il suo profilo non può essere caricato.}}
+<p>Vengono conservati fino a 50 profili. Se il file delle impostazioni non può essere letto, ThermalPrint ne conserva una copia accanto all'originale, denominata <code>settings.json.unreadable-…</code>, invece di sovrascrivere i tuoi profili.</p>
+
+<h2 id="reprint">Ristampa dalla cronologia</h2>
+<p>Nella scheda <strong>Stampe recenti</strong>, cerca per nome dell'etichetta o stampante. Le nuove voci registrano il ritaglio, la pagina, le impostazioni di stampa e il design modificabile quando sono abbastanza piccoli da poter essere conservati. <strong>Ristampa…</strong> mostra le impostazioni registrate e chiede prima di inviare un altro lavoro. Un file di origine modificato o mancante richiede l'apertura per la revisione. Le etichette spostate in <strong>Elaborate</strong> mantengono il collegamento alla cronologia. Le voci più vecchie possono ancora essere aperte per la revisione.</p>
+{{figure:history-reprint|Conferma dell'etichetta di ristampa che mostra la stampante registrata, le copie, le dimensioni, i DPI e il supporto, con azioni Annulla e Ristampa|Ristampa invia un nuovo lavoro solo dopo la conferma. Annulla non invia nulla.}}
+<p>La stampante registrata deve essere ancora disponibile. Un'istantanea del disegno salvata può essere ristampata anche se il file originale è scomparso; le etichette importate necessitano del file sorgente invariato. <strong>Ristampa...</strong> è disabilitato per le voci senza una ricetta completa, comprese le voci più vecchie e le esecuzioni batch o numerate. Utilizza invece <strong>Apri</strong> e rivedi i lavori. Le ristampe confermate vengono aggiunte alla cronologia. La cancellazione della cronologia non reimposta la protezione dai duplicati di stampa automatica.</p>

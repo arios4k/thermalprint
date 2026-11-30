@@ -1,0 +1,72 @@
+<!--
+title: Barcode-Referenz
+group: Reference
+summary: Die elf Barcode-Typen plus QR-Codes: Was jeder akzeptiert und wie man sie scannt.
+-->
+<p>ThermalPrint zeichnet echte Barcodes, keine Bilder davon. Wählen Sie den Typ aus, den Ihr Scanner, Geschäft oder Spediteur erwartet. Wenn Sie sich nicht sicher sind, ist <strong>Code 128</strong> die sicherste Wahl für allgemeine Zwecke.</p>
+
+{{image:barcode-types|A sheet showing a sample of each barcode type: Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, ITF, Codabar, and Data Matrix|One sample of each type, drawn by ThermalPrint at 300 DPI.}}
+
+<h2>Auswahl eines Typs</h2>
+<table>
+  <tr><th>Typ</th><th>Akzeptiert</th><th>Typische Verwendung</th></tr>
+  <tr><td><strong>Code 128</strong></td><td>Buchstaben, Ziffern und Satzzeichen: alle druckbaren ASCII-Zeichen (Leerzeichen bis <code>~</code>).</td><td>Produktreferenzen, SKUs, Versand, Lagerbestand. Kompakt und flexibel.</td></tr>
+  <tr><td><strong>Code 39</strong></td><td>Großbuchstaben A–Z, Ziffern 0–9 und <code>- . space $ / + %</code>.</td><td>Industrie- und Regierungsetiketten, Asset-Tags. Leicht zu lesen, aber breit.</td></tr>
+  <tr><td><strong>Code 93</strong></td><td>Die gleichen Zeichen wie Code 39.</td><td>Eine dichtere Alternative zu Code 39.</td></tr>
+  <tr><td><strong>EAN-13</strong></td><td>12 Ziffern (die Prüfziffer wird für Sie hinzugefügt) oder 13 Ziffern mit einer korrekten Prüfziffer.</td><td>Einzelhandelsprodukte außerhalb Nordamerikas.</td></tr>
+  <tr><td><strong>EAN-8</strong></td><td>7 Ziffern oder 8 Ziffern mit korrekter Prüfziffer.</td><td>Einzelhandelsprodukte sind zu klein für EAN-13.</td></tr>
+  <tr><td><strong>UPC-A</strong></td><td>11 oder 12 Ziffern.</td><td>Einzelhandelsprodukte in Nordamerika.</td></tr>
+  <tr><td><strong>ITF</strong> (Interleaved 2 of 5)</td><td>Nur Ziffern, in einer <strong>geraden</strong> Zahl.</td><td>Versandkartons und Lagerkartons.</td></tr>
+  <tr><td><strong>Codabar</strong></td><td>Beginnt und endet mit A, B, C oder D; Ziffern und <code>- $ : / . +</code> dazwischen.</td><td>Bibliotheken, Blutbanken, einige Paketsysteme.</td></tr>
+  <tr><td><strong>Datenmatrix</strong></td><td>Beliebiger Text.</td><td>Sehr kleine Teile und Etiketten; ein quadratisches 2D-Symbol.</td></tr>
+  <tr><td><strong>GS1-128</strong></td><td>GS1-Daten werden mit der Kennung in Klammern geschrieben, z. B. <code>(01)09506000134352(10)LOT7</code>.</td><td>Paletten-, Karton- und Paketetiketten in Logistik- und Einzelhandelslieferketten.</td></tr>
+  <tr><td><strong>GS1-Datenmatrix</strong></td><td>Die gleichen GS1-Daten, mit einem beliebigen Chargen- oder Serienfeld am Ende.</td><td>Kleine Etiketten, die eine Produktnummer und eine Charge oder Seriennummer tragen.</td></tr>
+  <tr><td><strong>QR-Code</strong></td><td>Beliebiger Text, bis zu 2.048 Zeichen.</td><td>Webadressen, Kontaktdaten, längere Daten.</td></tr>
+</table>
+<div class="callout note"><p>Einige Typen überprüfen sich selbst. Wenn Sie einem EAN-13 oder EAN-8 seine Prüfziffer geben und diese falsch ist, lehnt ThermalPrint sie ab, anstatt einen Barcode zu drucken, der nicht gescannt werden kann. Geben Sie 12 (oder 7) Ziffern ein und die richtige Prüfziffer wird hinzugefügt.</p></div>
+
+<h2>GS1-Barcodes</h2>
+<p>GS1-Etiketten enthalten <em>Elemente</em>: eine Anwendungskennung (AI) in Klammern, gefolgt von ihrem Wert. ThermalPrint prüft jeden einzelnen Code vor dem Drucken, sodass ein Tippfehler gemeldet wird und nicht zu einem Barcode wird, der nicht gescannt werden kann.</p>
+{{figure:designer-gs1|Ein im Etikettendesigner ausgewählter GS1-128-Barcode mit den Daten (01)0950600013435(10)LOT7 und dem Text, als der gedruckt wird|Ein GS1-128-Barcode. Eine Zeile unter den Einstellungen zeigt genau an, was gedruckt wird, mit hinzugefügter Prüfziffer.}}
+<table>
+  <tr><th>KI</th><th>Bedeutung</th><th>Wert</th></tr>
+  <tr><td><code>(00)</code></td><td>SSCC, eine Paletten- oder Paketnummer</td><td>18 Ziffern oder 17 und die Prüfziffer wird hinzugefügt</td></tr>
+  <tr><td><code>(01)</code>, <code>(02)</code></td><td>Produktnummer (GTIN)</td><td>14 Ziffern oder 13 und die Prüfziffer wird hinzugefügt</td></tr>
+  <tr><td><code>(10)</code>, <code>(21)</code></td><td>Charge oder Charge, Seriennummer</td><td>Bis zu 20 Buchstaben, Ziffern oder Symbole; keine Leerzeichen</td></tr>
+  <tr><td><code>(11)</code>, <code>(13)</code>, <code>(15)</code>, <code>(17)</code></td><td>Produktion, Verpackung, Mindesthaltbarkeitsdatum und Verfallsdatum</td><td>6 Ziffern als JJMMTT</td></tr>
+  <tr><td><code>(20)</code>, <code>(30)</code>, <code>(37)</code></td><td>Variante, Anzahl, Anzahl der Einheiten</td><td>Ziffern</td></tr>
+  <tr><td><code>(310n)</code> bis <code>(316n)</code>, <code>(320n)</code> bis <code>(325n)</code></td><td>Gewichte, Längen und andere Maße mit n Dezimalstellen</td><td>6 Ziffern</td></tr>
+  <tr><td><code>(240)</code>, <code>(241)</code>, <code>(242)</code>, <code>(400)</code>, <code>(401)</code>, <code>(410)</code> bis <code>(415)</code>, <code>(420)</code></td><td>Zusätzliche Produkt- und Bestellnummern, Standorte (GLN) und Postleitzahl</td><td>Wie im Standard definiert</td></tr>
+</table>
+<p>Andere Identifikatoren werden abgelehnt. In einem GS1-128-Barcode wird ein Feld variabler Länge, dem ein weiteres folgt, für Sie durch das FNC1-Steuerzeichen getrennt. In einer GS1-Datenmatrix ist dieses Trennzeichen nicht verfügbar, also <strong>setzen Sie das eine Feld mit variabler Länge (Batch oder Seriell) ans Ende</strong>; ThermalPrint teilt Ihnen mit, wenn Sie dies nicht tun.</p>
+<p>Der <strong>SSCC-Helfer</strong> unter den Barcode-Einstellungen erstellt eine Paletten- oder Paketnummer: Geben Sie die Nebenstellennummer (0 bis 9), Ihr GS1-Firmenpräfix (6 bis 12 Ziffern) und eine Seriennummer ein. Es füllt die Seriennummer mit Nullen auf, fügt die Prüfziffer hinzu und füllt den Barcode mit <code>(00)</code> und der Nummer.</p>
+
+<h2>Fehlermeldungen und was sie bedeuten</h2>
+<table>
+  <tr><th>Nachricht</th><th>Beheben</th></tr>
+  <tr><td>Barcode-Daten sind leer</td><td>Geben Sie einen Wert ein.</td></tr>
+  <tr><td>Code 128 akzeptiert derzeit druckbares ASCII</td><td>Entfernen Sie Akzent- oder Sonderbuchstaben oder verwenden Sie einen QR-Code oder eine Datenmatrix, die jeden Text akzeptiert.</td></tr>
+  <tr><td>EAN-8 erfordert 7 Ziffern oder 8 einschließlich der Prüfziffer</td><td>Verwenden Sie nur Ziffern mit der richtigen Anzahl.</td></tr>
+  <tr><td>UPC-A erfordert 11 oder 12 Ziffern</td><td>Verwenden Sie nur Ziffern mit der richtigen Anzahl.</td></tr>
+  <tr><td>ITF erfordert eine gerade Anzahl von Ziffern</td><td>Fügen Sie eine führende Null hinzu, wenn Sie eine gerade Anzahl benötigen.</td></tr>
+  <tr><td>Codabar muss mit A, B, C oder D beginnen und enden …</td><td>Rahmen Sie den Wert ein, zum Beispiel <code>A12345B</code>.</td></tr>
+  <tr><td>Barcode ist bei N DPI zu schmal. Erweitern Sie es oder verwenden Sie einen kürzeren Wert.</td><td>Machen Sie das Objekt breiter oder den Wert kürzer. Jeder Balken benötigt mindestens zwei gedruckte Punkte.</td></tr>
+  <tr><td>Datenmatrix ist zu klein; Vergrößern Sie das Objekt oder verwenden Sie kürzere Daten</td><td>Machen Sie die Box größer. Halten Sie es ungefähr quadratisch.</td></tr>
+  <tr><td>QR-Code ist zu klein; Vergrößern Sie das Objekt</td><td>Machen Sie die Box größer.</td></tr>
+  <tr><td>QR-Code ist zu klein für ein Logo; Vergrößern Sie das Objekt oder entfernen Sie das Logo</td><td>Ein Code mit einem Logo benötigt Quadrate mit mindestens drei gedruckten Punkten. Vergrößern Sie das QR-Objekt oder entfernen Sie das Logo. Siehe <a href="objects.html#a-logo-in-the-middle">Ein Logo in der Mitte</a>.</td></tr>
+  <tr><td>Das QR-Logo konnte nicht gelesen werden</td><td>Das im Design gespeicherte Bild ist beschädigt. Klicken Sie auf <strong>Logo ändern…</strong> und wählen Sie es erneut aus.</td></tr>
+  <tr><td>(01) hat eine falsche Prüfziffer</td><td>Korrigieren Sie die letzte Ziffer oder lassen Sie sie weg und sie wird hinzugefügt.</td></tr>
+  <tr><td>Platzieren Sie in einer GS1-Datenmatrix das Feld mit variabler Länge … an letzter Stelle</td><td>Ordnen Sie die Elemente neu an oder verwenden Sie GS1-128.</td></tr>
+  <tr><td>Barcode-Daten sind zu lang</td><td>Das Limit beträgt 2.048 Zeichen.</td></tr>
+</table>
+
+<h2>Barcodes scannen lassen</h2>
+<ul>
+  <li><strong>Lassen Sie Ruhe.</strong> Lassen Sie auf jeder Seite eines Barcodes einen freien Rand von mindestens einigen Millimetern. Text oder Linien, die die Balken berühren, können das Lesen durch einen Scanner verhindern.</li>
+  <li><strong>Drucken Sie groß genug.</strong> Dünne Balken sind die übliche Ursache für fehlgeschlagene Scans. Bevorzugen Sie breitere Objekte und drucken Sie mit der tatsächlichen DPI Ihres Druckers (üblich sind 203 DPI).</li>
+  <li><strong>Lassen Sie es schwarz-weiß.</strong> Vermeiden Sie graue Füllungen hinter oder innerhalb eines Barcodes.</li>
+  <li><strong>Testen Sie ein echtes Etikett.</strong> Scannen Sie das erste Etikett mit Ihrem Telefon oder einem Scanner. ThermalPrint liest einen Barcode nicht zurück, um ihn zu testen, und es kann keine Barcodes in importierten Etiketten lesen.</li>
+  <li><strong>Ein Logo in einem QR-Code benötigt einen größeren Code.</strong> Halten Sie das Logo bei oder unter dem neben dem Größenregler angezeigten Grenzwert und stellen Sie sicher, dass der Code mindestens die Breite hat, die in der roten Notiz angegeben ist. Testen Sie zunächst ein gedrucktes Etikett mit Ihrem Telefon.</li>
+  <li><strong>Datenmatrix und QR müssen quadratisch sein.</strong> Ein Symbol wird als Quadrat in der Mitte seines Feldes gezeichnet; Eine sehr breite Box verschwendet Platz.</li>
+</ul>
+<p>Sie können die Platzhalter <code>${date}</code>, <code>${serial}</code> und (im Stapel) <code>${Column}</code> in jedem Barcode-Wert verwenden. Siehe <a href="objects.html#dynamic-text-date-and-serial-number">Dynamischer Text</a> und <a href="batch.html">Stapeldruck</a>.</p>

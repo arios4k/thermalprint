@@ -1,0 +1,54 @@
+<!--
+title: Das Snap-Paket verwenden
+group: Settings and data
+summary: Drucken, überwachte Ordner, Hintergrundstart, gespeicherte Designs und die privaten Daten des Snaps.
+-->
+<p>Der Snap läuft in einer geschützten Sandbox („strikte Eingrenzung“). Das schützt Ihr System und bedeutet, dass einige Dinge etwas anders funktionieren als die APT- und Fedora-Pakete.</p>
+{{figure:import-background|Die Registerkarte „Automatisierung“ von „Importieren und Konvertieren“ mit Einstellungen für Hintergrunddruck und „Überwachen eines Ordners“.|Überwachte Ordner und Hintergrunddruck werden wie in jedem Paket in Importieren eingestellt.}}
+
+<h2>Was ohne Setup funktioniert</h2>
+<ul>
+  <li>Drucken über die Druckverbindung, die mit der Snap Store-Installation geliefert wird.</li>
+  <li>Dateien in Ihrem <strong>Start-Ordner</strong> lesen und speichern (einschließlich Dokumente, Downloads und Desktop).</li>
+  <li>Öffnen Sie Dateien, die Sie in der Dateiauswahl auswählen, wo immer sie sich befinden.</li>
+  <li>Das Systemdesign, der Dunkelmodus und Ihre Systemsprache.</li>
+</ul>
+<p>Um zu sehen, was verbunden ist, führen Sie <code>snap connections thermalprint</code> aus.</p>
+
+<h2>Wenn das Drucken nicht verbunden ist</h2>
+<p>Normalerweise erfolgt die Druckverbindung automatisch. Wenn dies nicht der Fall ist (z. B. bei einem Paket, das Sie manuell installiert haben), teilt Ihnen ThermalPrint dies in der Statusleiste und im Druckcenter mit dem genauen Befehl mit:</p>
+<pre><code>sudo snap connect thermalprint:cups cups:cups</code></pre>
+<p>Wenn der <code>cups</code> Snap fehlt, installieren Sie ihn zuerst mit <code>sudo snap install cups</code>.</p>
+
+<h2>Speichern auf USB-Laufwerken und anderen Datenträgern</h2>
+<p>Der Snap kann keine Wechseldatenträger sehen, bis Sie dies zulassen. Dies ist optional und nur erforderlich, wenn Sie Dateien direkt auf einem externen Speicher speichern oder öffnen möchten:</p>
+<pre><code>sudo snap connect thermalprint:removable-media</code></pre>
+
+<h2 id="saved-designs-and-double-click-opening">Designs gespeichert und per Doppelklick geöffnet</h2>
+<p>A Snap kann keinen neuen Dateityp auf Ihrem Desktop registrieren. Wenn Sie nur den Snap installiert haben (kein APT- oder Fedora-Paket), führen Sie dies <strong>einmal von einem normalen Terminal</strong> aus, nicht aus dem Snap heraus, um <code>.thermalprint</code>-Dateien in ThermalPrint zu öffnen, wenn Sie darauf doppelklicken:</p>
+<pre><code>/snap/thermalprint/current/usr/share/doc/thermalprint/register-mime.sh</code></pre>
+<p>Der Helfer kopiert das Dateisymbol auch in Ihre Benutzersymbolordner, einschließlich des Ordners Ihres aktuellen Symbolthemas, sodass es von Themen wie Zorin angezeigt wird. Starten Sie anschließend Ihren Dateimanager neu (<code>nautilus -q</code>). Ein Snap kann keinen Vorschau-Thumbnailer installieren, daher wird bei Nur-Snap-Installationen das Symbol und kein Bild des Labels angezeigt. Es beansprucht nur <code>.thermalprint</code> Dateien, niemals PDFs, Bilder oder andere JSON-Dateien. Es benötigt <code>shared-mime-info</code> und <code>xdg-utils</code>, was die meisten Desktops bereits haben. Das Skript weigert sich, ausgeführt zu werden, wenn es innerhalb des Snaps gestartet wird.</p>
+
+<h2 id="folders-and-the-watch-folder">Ordner und der überwachte Ordner</h2>
+<table>
+  <tr><th>Ordner</th><th>Funktioniert im Handumdrehen?</th></tr>
+  <tr><td>Ihr Start-Ordner und normale Unterordner (Downloads, Dokumente)</td><td>Ja.</td></tr>
+  <tr><td>Ein in der Dateiauswahl ausgewählter Ordner</td><td>Ja.</td></tr>
+  <tr><td>Versteckte Ordner (die mit einem Punkt beginnen, z. B. <code>~/.cache</code>)</td><td>Nein. Der Snap kann sie nicht lesen.</td></tr>
+  <tr><td>Andere Datenträger, <code>/media</code>, <code>/mnt</code></td><td>Erst nachdem <code>removable-media</code> angeschlossen ist.</td></tr>
+</table>
+<p>Wenn Sie einen Ordner auswählen, den der Snap nicht lesen kann, wird im Abschnitt <a href="automation.html#watching-a-folder">Ordner ansehen</a> ein Hinweis angezeigt, der erklärt, warum, und das Ansehen bleibt ausgeschaltet.</p>
+
+<h2 id="background-and-startup">Drucken und Starten im Hintergrund</h2>
+<p>Das Snap-Paket unterstützt das gleiche optionale <a href="automation.html#background-printing">Drucken im Hintergrund</a>, die gleiche Tray-Steuerung und den gleichen Start bei der Anmeldung wie das native Linux-Paket. Öffnen Sie <strong>Importieren → Automatisierung → Drucken im Hintergrund</strong>, aktivieren Sie <strong>Weiterlaufen, wenn das Fenster geschlossen ist</strong> und optional <strong>Bei der Anmeldung starten</strong>.</p>
+<p>Ihr Desktop muss einen StatusNotifier/AppIndicator-Tray-Host bereitstellen. Ist dies nicht der Fall, lässt ThermalPrint sein Fenster sichtbar und erklärt, dass die Fachunterstützung fehlt. Der Snap deklariert den standardmäßigen <code>unity7</code>-Fachanschluss; Überprüfen Sie es mit <code>snap connections thermalprint</code>, wenn der Desktop über eine Taskleistenunterstützung verfügt, das Symbol jedoch nicht verfügbar ist. Der Computer muss aktiv und angemeldet sein und der überwachte Ordner muss innerhalb der Sperre zugänglich bleiben.</p>
+<p>Durch das Schließen des Fensters bleibt derselbe Prozess am Laufen; Wenn Sie <strong>Beenden</strong> wählen, wird es beendet. Beim Anmeldestart wird dieselbe App im Hintergrund gestartet, anstatt einen Systemdienst zu installieren. Durch Deaktivieren der Hintergrundoption wird der Starteintrag deaktiviert. Doppelte Datensätze, Aktienprofile und der Verlauf bleiben in den privaten Daten des Snaps und bleiben von nativen Installationen getrennt.</p>
+
+<h2>Öffnen dieses Handbuchs und der Weblinks</h2>
+<p>Die Schaltfläche „Hilfe“ öffnet das Handbuch in Ihrem Standard-Webbrowser. Dabei wird die Netzwerkberechtigung von Snap nur dazu verwendet, den Link an Ihren Browser weiterzuleiten; ThermalPrint lädt selbst nichts herunter.</p>
+
+<h2>Wo der Snap Ihre Daten speichert</h2>
+<p>Einstellungen, Druckerprofile, Druckverlauf sowie Ihre eigenen Vorlagen, Logos, Schriftarten und Ihr Adressbuch werden im Snap-eigenen Ordner gespeichert, sodass sie nicht mit den Daten einer Nicht-Snap-Installation vermischt werden. Einstellungen, die in einer Nicht-Snap-Installation vorgenommen wurden, werden nicht kopiert. Die Pfade finden Sie unter <a href="settings.html#where-your-data-lives">Einstellungen und Datenschutz</a>.</p>
+
+<h2>Snap-Kanäle</h2>
+<p>Die Store-Version verfolgt den <code>stable</code>-Kanal und aktualisiert sich im Hintergrund. Um zu einer früheren Version zurückzukehren, führen Sie <code>sudo snap revert thermalprint</code> aus.</p>

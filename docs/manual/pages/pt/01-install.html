@@ -1,0 +1,100 @@
+<!--
+title: Primeiros passos
+group: Start here
+summary: Instale o ThermalPrint, configure sua impressora e imprima sua primeira etiqueta.
+-->
+<h2 id="windows-11">Windows 11</h2>
+<p>Instale o ThermalPrint mais recente para Windows 11 x64 da <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. A versão para Windows é <strong>gratuita</strong>: sem preço, sem avaliação e sem nada para desbloquear, assim como no Linux. O código-fonte do ThermalPrint é licenciado pelo MIT em ambas as plataformas. Se tiver sido útil para você, considere <a href="https://paypal.me/AlexisRios">uma doação através do PayPal</a> para apoiar seu desenvolvimento. O pacote inclui PDFium para importação de PDF. Este guia cobre a <strong>versão 0.22.1</strong>; As atualizações da loja ficam disponíveis após a certificação da Microsoft. Verifique a versão instalada em <strong>Sobre o ThermalPrint</strong>.</p>
+<ol>
+  <li>Conecte sua impressora e adicione-a em <strong>Configurações → Bluetooth e dispositivos → Impressoras e scanners</strong>. Se solicitado, instale o driver do Windows para o modelo da sua impressora.</li>
+  <li>Abra <strong>ThermalPrint</strong> no menu Iniciar. No <strong>Central de impressão</strong>, escolha <strong>Configurar impressora e estoque de etiquetas</strong> e siga as etapas. Escolha sua impressora primeiro; use <strong>Atualizar impressoras</strong> se estiver faltando.</li>
+  <li>Escolha o tamanho do papel ou da etiqueta que corresponda ao seu material, como <strong>4 × 6 pol.</strong> ou <strong>Carta</strong> em uma impressora de escritório. Se o tamanho estiver faltando, configure-o nas preferências de impressão do driver da impressora e atualize a lista.</li>
+  <li>Imprima uma etiqueta e verifique seu tamanho e legibilidade do código de barras antes de iniciar um lote ou ativar a impressão automática.</li>
+</ol>
+<p>Consulte <a href="troubleshooting.html#windows-printer-setup">Solução de problemas da impressora no Windows</a> se a impressora ou mídia estiver faltando.</p>
+<p>Para continuar observando as etiquetas após fechar a janela, abra <strong>Importar e converter → Automação → Impressão em segundo plano</strong> e ative <strong>Continuar executando quando a janela for fechada</strong>. Em seguida, ative opcionalmente <strong>Iniciar no login</strong>. A edição Store usa uma tarefa de inicialização do Windows; o menu da bandeja permite reabrir, pausar ou sair do aplicativo. Consulte <a href="automation.html#background-printing">Imprimindo com a janela fechada</a> para obter a configuração completa.</p>
+
+<h2>Pacotes Linux</h2>
+<p>ThermalPrint é gratuito no Linux e está disponível para Debian e Ubuntu (APT), Fedora (Copr), como Snap e a partir do código-fonte. Os pacotes incluem o aplicativo, um inicializador de desktop, ícones, ferramentas de cliente CUPS e utilitários Poppler PDF.</p>
+
+<h3>Antes de começar no Linux</h3>
+<ul>
+  <li>Você precisa de um desktop Linux com X11 ou Wayland.</li>
+  <li>Adicione sua impressora de etiquetas nas configurações de impressora do seu desktop (ou na página da web do CUPS) <em>antes</em> de imprimir. ThermalPrint usa as impressoras que seu sistema já conhece. Não instala drivers. Uma impressora a laser ou jato de tinta normal funciona da mesma maneira: adicione-a e escolha o tamanho do papel (como A4 ou Carta) no Centro de Impressão.</li>
+  <li>Os pacotes são para computadores Intel/AMD de 64 bits (amd64/x86_64).</li>
+</ul>
+
+<h2>Debian e Ubuntu (APT)</h2>
+<p>O repositório APT assinado serve pacotes amd64. Execute estes comandos uma vez:</p>
+<pre><code>sudo apt update
+sudo apt install curl
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://arios4k.github.io/thermalprint/key.asc | sudo tee /etc/apt/keyrings/thermalprint.asc &gt;/dev/null
+echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/thermalprint.asc] https://arios4k.github.io/thermalprint/ stable main' | sudo tee /etc/apt/sources.list.d/thermalprint.list &gt;/dev/null
+sudo apt update
+sudo apt install thermalprint</code></pre>
+<p>Depois disso, <code>sudo apt update &amp;&amp; sudo apt upgrade</code> mantém o ThermalPrint atualizado. Para instalar um arquivo <code>.deb</code> baixado, use <code>sudo apt install ./thermalprint_*.deb</code> para que suas dependências também sejam instaladas.</p>
+
+<h2>Fedora (Copr)</h2>
+<p>Para Fedora 44 e 45 em x86_64, ative o repositório Copr da comunidade uma vez:</p>
+<pre><code>sudo dnf install dnf5-plugins
+sudo dnf copr enable arios/thermalprint
+sudo dnf install thermalprint</code></pre>
+<p>As atualizações chegam por meio de atualizações normais do DNF. Copr é um repositório da comunidade e é separado dos pacotes oficiais do Fedora. Você também pode baixar os RPMs da <a href="https://github.com/arios4k/thermalprint/releases/latest">versão mais recente</a>.</p>
+
+<h2>Snap</h2>
+<pre><code>sudo snap install thermalprint</code></pre>
+<p>Os pacotes Snap são atualizados automaticamente. A impressão se conecta automaticamente; caso contrário, o ThermalPrint mostra o comando exato a ser executado. Extras opcionais, como salvar em unidades USB, são abordados em <a href="snap.html">Usando o Snap</a>.</p>
+
+<h2>Do código-fonte no Linux</h2>
+<p>Você precisa do Rust 1.96 ou mais recente, de um conjunto de ferramentas C/C++ e das bibliotecas de desenvolvimento habituais do Linux.</p>
+<pre><code>git clone https://github.com/arios4k/thermalprint.git
+cd thermalprint
+cargo run --release --locked</code></pre>
+<p>PDFium é opcional. Para usar sua própria cópia, defina <code>THERMALPRINT_PDFIUM_DIR</code> para a pasta que contém <code>libpdfium.so</code>. Sem ele, o ThermalPrint renderiza PDFs com <code>pdfinfo</code> e <code>pdftoppm</code> do Poppler, que os pacotes instalam para você.</p>
+
+<h2>Primeiro lançamento</h2>
+<ol>
+  <li><strong>Abra ThermalPrint</strong> no menu de aplicativos (ou execute <code>thermalprint</code> em um terminal).</li>
+  <li><strong>Abra o Centro de Impressão</strong> e escolha sua impressora. Se a lista estiver vazia, pressione <strong>Atualizar impressoras</strong> e consulte <a href="troubleshooting.html">Solução de problemas</a>.</li>
+  <li><strong>Escolha a mídia</strong> que corresponde aos rótulos que você carregou, por exemplo <strong>4 × 6 pol.</strong>.</li>
+  <li><strong>Imprima o teste de alinhamento</strong> se desejar (<a href="print-center.html#alignment-and-printer-profiles">detalhes</a>).</li>
+</ol>
+<p>O ThermalPrint lembra sua impressora, mídia e outras opções, separadamente para cada impressora.</p>
+{{figure:home|A tela inicial na primeira inicialização, com os cartões Criar nova etiqueta e Abrir etiquetas existentes acima da grade do modelo|A página inicial é a primeira tela: inicie um novo rótulo, abra rótulos existentes ou escolha um modelo.}}
+
+<h2 id="your-first-label">Seu primeiro rótulo</h2>
+<p>Existem duas maneiras comuns de começar. Escolha aquele que corresponde ao que você tem à sua frente.</p>
+
+<h3>A. Você tem um arquivo de etiqueta de envio</h3>
+<ol>
+  <li><strong>Abra o rótulo.</strong> Arraste o PDF ou a imagem para a janela, pressione <kbd>Ctrl</kbd>+<kbd>O</kbd> ou escolha <strong>Adicionar rótulos…</strong> em <strong>Importar e converter</strong>.</li>
+  <li><strong>Verifique o recorte.</strong> ThermalPrint propõe a área da etiqueta. Observe a visualização da <strong>etiqueta térmica</strong> e marque <strong>Verifiquei as bordas do corte e do código de barras</strong> quando estiver certo.</li>
+  <li><strong>Escolha o papel.</strong> Escolha <strong>4 × 6 pol.</strong> (ou o tamanho do material), sua impressora e a mídia correspondente.</li>
+  <li><strong>Imprimir.</strong> Pressione <strong>Imprimir etiqueta</strong> ou <kbd>Ctrl</kbd>+<kbd>P</kbd>.</li>
+</ol>
+<p>O passo a passo completo está em <a href="import.html">Importar e Converter</a>.</p>
+
+<h3>B. Você quer fazer uma etiqueta</h3>
+<ol>
+  <li><strong>Abra o Editor de etiquetas</strong> e escolha um modelo na tela inicial, em <strong>Arquivo → Galeria de modelos…</strong> (com visualizações) ou comece com uma etiqueta em branco.</li>
+  <li><strong>Edite os objetos.</strong> Clique no texto para alterá-lo, arraste os itens para onde quiser e use o painel à direita para ver os tamanhos exatos.</li>
+  <li><strong>Escolha sua impressora</strong> no <strong>Central de impressão</strong> para que o tamanho da etiqueta corresponda ao seu estoque.</li>
+  <li><strong>Pressione Imprimir.</strong> Salve o design (<kbd>Ctrl</kbd>+<kbd>S</kbd>) se for usá-lo novamente.</li>
+</ol>
+<p>Consulte <a href="designer.html">Editor de etiquetas</a> e <a href="objects.html">Objetos</a> para ver tudo o que você pode adicionar e <a href="whats-new.html">Novidades</a> para ver as ferramentas mais recentes.</p>
+<div class="callout tip"><p><strong>Imprima primeiro uma etiqueta de teste.</strong> Um envio bem-sucedido significa que o sistema da impressora aceitou o trabalho. Isso não prova que um código de barras seja lido. Sempre verifique a primeira etiqueta física antes de imprimir um rolo.</p></div>
+
+<h2 id="opening-saved-designs-by-double-click">Abrir designs salvos clicando duas vezes</h2>
+<p>No Windows, a instalação do MSIX registra o tipo de arquivo <code>.thermalprint</code>. Se o File Explorer perguntar qual aplicativo usar, selecione <strong>ThermalPrint</strong> em <strong>Abrir com</strong>. Ao executar uma compilação de desenvolvimento extraída, abra o design dentro do ThermalPrint.</p>
+<p>Os pacotes Debian e Fedora registram arquivos <code>.thermalprint</code> como designs de etiquetas ThermalPrint, então clicar duas vezes em um deles o abre diretamente no Editor de etiquetas, e os gerenciadores de arquivos mostram uma pequena imagem de visualização da etiqueta. As miniaturas precisam de um gerenciador de arquivos que suporte miniaturas, como Files (Nautilus), Nemo ou Caja; reinicie-o após instalar ou atualizar. PDFs e imagens são abertos em Importar e Converter. Os usuários do Snap podem habilitar isso com um comando único; consulte <a href="snap.html#saved-designs-and-double-click-opening">Usando o Snap</a>.</p>
+
+<h2>Desinstalando</h2>
+<table>
+  <tr><th>Instalado com</th><th>Remover com</th></tr>
+  <tr><td>Microsoft Store</td><td><strong>Configurações → Aplicativos → Aplicativos instalados → ThermalPrint → Desinstalar</strong></td></tr>
+  <tr><td>APT</td><td><code>sudo apt remove thermalprint</code></td></tr>
+  <tr><td>Fedora</td><td><code>sudo dnf remove thermalprint</code></td></tr>
+  <tr><td>Snap</td><td><code>sudo snap remove thermalprint</code> (adicione <code>--purge</code> para excluir também os dados salvos)</td></tr>
+</table>
+<p>Suas preferências são pequenos arquivos em sua pasta pessoal; consulte <a href="settings.html#where-your-data-lives">Configurações e privacidade</a> se quiser removê-los.</p>

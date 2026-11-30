@@ -1,0 +1,271 @@
+<!--
+title: Etikettendesigner
+group: The app
+summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten auf einer Leinwand, die genau zu Ihrem Bestand passt.
+-->
+<p>Der <strong>Etikettendesigner</strong> ist für Etiketten gedacht, die Sie selbst erstellen: Regaletiketten, Preisschilder, Inventaraufkleber, Rücksendeadressenetiketten, Versandetiketten und mehr. Die Leinwand hat genau die Größe Ihres Etiketts, gemessen in Millimetern. Sie sehen also genau das, was der Drucker erhält.</p>
+
+{{figure:designer-annotated|Der Etiketten-Designer mit Symbolleiste, Elementpalette, Leinwand, Eigenschaftenfenster, Statusleiste und Seitenleiste|Der aktuelle Etikettendesigner, dargestellt mit einem fiktiven Versandetikett.}}
+
+<h2>Ein Etikett starten</h2>
+<ul>
+  <li><strong>Leer:</strong> wählen Sie <strong>Datei → Neues Etikett</strong> oder <strong>Neues Etikett erstellen</strong> auf der Start. Ein leeres Etikett ist 101,6 × 152,4 mm (4 × 6 Zoll) groß.</li>
+  <li><strong>Aus einer Vorlage:</strong> Wählen Sie eine auf dem Startbildschirm aus oder öffnen Sie das Vorlagenmenü (das letzte Symbol in der Elementpalette). Vorlagen sind gewöhnliche Etiketten, die Sie frei ändern können. Sie werden als <em>nicht gespeichert</em> geöffnet. Speichern Sie sie daher unter Ihrem eigenen Namen, um Ihre Änderungen beizubehalten. Designs, die Sie mit <strong>Datei → Als Vorlage speichern…</strong> gespeichert haben, werden im selben Menü unter <em>Ihre Vorlagen</em> aufgeführt (siehe unten).</li>
+  <li><strong>Aus einem gespeicherten Design:</strong> drücken Sie <strong>Öffnen</strong>, legen Sie eine <code>.thermalprint</code>-Datei im Fenster ab oder doppelklicken Sie in Ihrem Dateimanager auf eine Datei.</li>
+</ul>
+
+<h2 id="label-tab">Label-Einstellungen</h2>
+<p>Öffnen Sie die Registerkarte <strong>Label</strong> im Eigenschaftenfenster. Dies ist die Registerkarte, die angezeigt wird, wenn nichts ausgewählt ist. Klicken Sie auf einen leeren Teil der Leinwand, um alles abzuwählen.</p>
+<table>
+  <tr><th>Feld</th><th>Bedeutung</th></tr>
+  <tr><td><strong>Name des Labels</strong></td><td>Der Titel des Designs. Es wird beim Speichern und in Ihren letzten Ausdrucken verwendet.</td></tr>
+  <tr><td><strong>Druckerpapierformat</strong></td><td>Jedes Papier- und Etikettenformat, das der ausgewählte Drucker unterstützt, z. B. 4 x 6 Zoll auf einem Etikettendrucker oder Letter und Legal auf einem Bürodrucker. Wenn Sie eines auswählen, wird das Etikett auf dieses Format eingestellt und das gleiche Papier im Druckcenter ausgewählt. <em>Benutzerdefinierte Größe</em> wird angezeigt, wenn die Beschriftung mit keiner davon übereinstimmt. Strg+Z macht die Änderung rückgängig.</td></tr>
+  <tr><td><strong>Breite</strong> und <strong>Höhe</strong></td><td>Die Etikettengröße in Millimetern. Auf einem runden Etikett gibt es stattdessen ein Feld: <strong>Durchmesser</strong>. Wenn Sie die Option <strong>Beim Drucken um 90° drehen</strong> aktivieren, wird die von Ihnen gestaltete Leinwand auf die Seite gedreht.</td></tr>
+  <tr><td><strong>Rundes Etikett (gestanzt)</strong></td><td>Optional, los geht’s. Macht den bedruckten Bereich zum größten Kreis, den die Leinwand einnimmt, und lässt die Ecken des quadratischen Materials weiß. Siehe <a href="#round-labels">Runde Etiketten</a>.</td></tr>
+  <tr><td><strong>Beim Drucken um 90° drehen</strong></td><td>Optional, los geht’s. Entwerfen Sie ein breites Etikett auf der Seite, sodass der Text gerade zu lesen ist, und drucken Sie es um 90° gedreht aus, damit es auf das geladene Etikettenmaterial passt. Siehe <a href="designer.html#rotated-printing">Gedrehtes Drucken</a>. Wenn es aktiviert ist, wird <strong>In die andere Richtung drehen</strong> angezeigt.</td></tr>
+  <tr><td><strong>Serielle Variable</strong></td><td>Die Startzahl für <code>${serial}</code>. Siehe <a href="objects.html#dynamic-text-date-and-serial-number">Dynamischer Text</a>. Davon beginnen der Nummernkreis und die Blattfenster.</td></tr>
+  <tr><td><strong>Automatische Länge (kontinuierliche Rolle)</strong></td><td>Drucken Sie nur so lange, wie der Inhalt es benötigt. Siehe <a href="designer.html#labels-with-no-fixed-length">Etiketten ohne feste Länge</a>. Wenn es aktiviert ist, werden <strong>Unterer Rand</strong> und eine <strong>Gedruckte Länge</strong> angezeigt. Es ist nicht mit gedrehtem Druck verfügbar.</td></tr>
+  <tr><td><strong>Rastergröße</strong></td><td>Der Abstand des Führungsgitters in Millimetern (0,5 bis 50; 5 zu Beginn).</td></tr>
+  <tr><td><strong>Kopien</strong></td><td>Wie viele Kopien dieses Etiketts Drucken auf einmal sendet (1 bis 999; 1 für den Anfang). Sie wird nicht im Design gespeichert und gilt nicht für nummerierte Auflagen, Chargen oder Blätter, die über eigene Zählungen verfügen. Automatisch gedruckte Etiketten drucken immer eine Kopie.</td></tr>
+</table>
+<p>Wenn die Etikettengröße nicht mit dem Medium des ausgewählten Druckers übereinstimmt, wird dies in der Notizzeile unter der Leinwand angezeigt und die Option <strong>Etikett an Druckermedium anpassen</strong> angezeigt. Mit dieser Schaltfläche wird die Größe der Leinwand an das Druckmaterial angepasst, ohne Ihre Objekte zu verschieben oder deren Größe zu ändern. Mit <kbd>Ctrl</kbd>+<kbd>Z</kbd> wird dies rückgängig gemacht. Wenn ein kleineres Etikett beabsichtigt ist, wählen Sie stattdessen passende Medien im <a href="print-center.html">Druckcenter</a>.</p>
+
+<h2 id="toolbar">Die Symbolleiste</h2>
+<p>Jede Symbolleistenschaltfläche hat ein Symbol und einen Namen. Die Schaltflächen sind von links nach rechts gruppiert und <strong>Drucken</strong> steht eigenständig am rechten Ende, sodass sich die Hauptaktion immer an der gleichen Stelle befindet. Wenn das Fenster für jede Schaltfläche zu schmal ist, wird die Zeile seitlich gescrollt und nicht umbrochen, sodass die Leinwand ihren Platz behält. Wie viele Kopien Drucken sendet, wird auf der <a href="#label-tab">Registerkarte „Etikett“</a> festgelegt.</p>
+<table>
+  <tr><th>Gruppe</th><th>Kontrolle</th><th>Was es tut</th></tr>
+  <tr><td rowspan="3">Dokument</td><td><strong>Datei</strong></td><td>Ein Menü mit:
+    <ul>
+      <li><em>Neues Etikett</em>: Starten Sie ein leeres Etikett. Wenn das aktuelle Design nicht gespeicherte Änderungen aufweist, werden Sie zuerst gefragt.</li>
+      <li><em>Speichern unter...</em>: Speichern Sie das Design unter einem neuen Dateinamen.</li>
+      <li><em>Als Vorlage speichern…</em>: Behalten Sie das Design in Ihrem Vorlagenmenü bei, benannt nach dem Etikett. Siehe <a href="#your-own-templates">Ihre eigenen Vorlagen</a>.</li>
+      <li><em>Vorlagengalerie…</em>: Durchsuchen Sie die integrierten und Ihre eigenen Vorlagen mit Vorschau. Siehe <a href="#the-template-gallery">Die Vorlagengalerie</a>.</li>
+      <li><em>Auf einem Blatt drucken…</em>: Platzieren Sie mehrere Etiketten auf einer Seite eines beliebigen Papierformats, das der Drucker unterstützt.</li>
+      <li><em>Nummernbereich drucken…</em>: Drucken Sie Etiketten, die mit <code>${serial}</code> nummeriert sind, mit einem Anfang, einem Schritt und einer Anzahl. Siehe <a href="#numbered-runs-and-sheets">Nummerierte Läufe und Bögen</a>.</li>
+      <li><em>Stapeldruck aus CSV…</em>: Drucken Sie ein Etikett pro Zeile einer Tabelle und füllen Sie dabei <code>${column}</code> Platzhalter aus. Siehe <a href="batch.html">Stapeldruck</a>.</li>
+    </ul></td></tr>
+  <tr><td><strong>Öffnen</strong></td><td>Öffnen Sie ein gespeichertes Etikettendesign.</td></tr>
+  <tr><td><strong>Speichern</strong></td><td>Speichern Sie das Design (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Ein Design, das nie gespeichert wurde, fragt nach einem Dateinamen.</td></tr>
+  <tr><td>Bearbeiten</td><td>Rückgängig machen/Wiederherstellen</td><td>Die letzte Änderung rückgängig machen (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) oder wiederherstellen (<kbd>Ctrl</kbd>+<kbd>Y</kbd>). Jede Schaltfläche ist ausgegraut, wenn nichts rückgängig gemacht oder wiederhergestellt werden kann.</td></tr>
+  <tr><td rowspan="3">Zoom</td><td>Herauszoomen / Vergrößern</td><td>Zoom von 25 % auf 500 %. Ziehen Sie zum Schwenken mit der <strong>mittleren Maustaste</strong>.</td></tr>
+  <tr><td>Der Zoom-Prozentsatz</td><td>Zeigt den aktuellen Zoom; Klicken Sie darauf, um zu 100 % zurückzukehren.</td></tr>
+  <tr><td>Anpassungsvorschau</td><td>Passen Sie das Etikett zu 100 % an die Leinwand an und setzen Sie das Schwenken zurück.</td></tr>
+  <tr><td rowspan="3">Menüs</td><td><strong>Ansicht</strong></td><td>Ein Menü mit:
+    <ul>
+      <li><em>Raster anzeigen</em>: Zeichnen Sie das Hilfsraster. Legen Sie den Abstand mit <em>Rastergröße</em> auf der <a href="#label-tab">Registerkarte „Beschriftung“</a> fest.</li>
+      <li><em>Am Raster ausrichten</em>: Verschieben und Ändern der Größe in Schritten von einem Fünftel der Rastergröße.</li>
+      <li><em>Intelligente Hilfslinien</em>: Beim Ziehen an den Kanten und Mittelpunkten anderer Objekte ausrichten.</li>
+      <li><em>Druckbaren Bereich anzeigen</em>: Schattieren Sie den Rand, den Ihr Drucker nicht bedrucken kann, sowie Ihren sicheren Rand. Siehe <a href="#the-printable-area">Der druckbare Bereich</a>.</li>
+      <li><em>Sicherer Abstand</em>: Halten Sie den Inhalt so weit vom Rand des Etiketts entfernt, in Millimetern. Es wird auf der Leinwand schattiert angezeigt und Objekte darin werden markiert, auch wenn der Druckertreiber keinen nicht druckbaren Rand meldet. Es wird für jeden Drucker gespeichert.</li>
+      <li><em>Eigenschaftenfenster</em>: Zeigt das Eigenschaftenfenster auf der rechten Seite an oder verbirgt es.</li>
+      <li><em>Fokus-Leinwand</em>: Blenden Sie das Navigations- und Eigenschaftenfeld aus, um der Leinwand mehr Platz zu geben.</li>
+    </ul></td></tr>
+  <tr><td><strong>Exportieren</strong></td><td>Speichern Sie das Design als <em>PDF-Dokument</em>, <em>PNG-Bild</em>, <em>SVG-Vektor</em>, <em>ZPL-Label</em> oder <em>TSPL-Label</em>. Das Menü wählt auch aus, wie Etiketten gedruckt werden: über den Druckertreiber oder als Roh-ZPL oder Roh-TSPL für Drucker, die sie verstehen. Siehe <a href="export.html">Exportieren</a>. Exporte enthalten niemals die Etikettenfußzeile.</td></tr>
+  <tr><td><strong>Bezeichnung</strong></td><td>Ein Menü mit:
+    <ul>
+      <li><em>Label-Fußzeile…</em>: Öffnen Sie die Registerkarte <strong>Fußzeile</strong> des Eigenschaftenfensters und zeigen Sie das Fenster an, wenn es ausgeblendet ist. Das Element lautet <em>Label footer (on)…</em>, während die Fußzeile aktiviert ist. Siehe <a href="#label-footer">Label-Fußzeile</a>.</li>
+      <li><em>Barcodes prüfen</em>: Überprüfen Sie jeden Barcode und QR-Code auf gültigen Inhalt, Größe bei der ausgewählten DPI, Freiraum, Überlappung und Beschneidung und melden Sie das Ergebnis unter der Leinwand. Siehe <a href="#code-preflight">Barcodes und QR-Codes prüfen</a>.</li>
+      <li><em>Fokus-Leinwand</em>: derselbe Schalter wie im Menü „Ansicht“.</li>
+    </ul></td></tr>
+  <tr><td>Hauptaktion</td><td><strong>Drucken</strong></td><td>Drucken Sie das Etikett auf dem im <a href="print-center.html">Druckcenter</a> ausgewählten Drucker und Medium oder senden Sie Roh-ZPL oder TSPL, wenn eines davon im Exportmenü ausgewählt wird. Der Druck ist ausgegraut, wenn ein Barcode oder QR-Code ein anderes Objekt überlappt, und schaltet sich von selbst wieder ein, sobald sie voneinander entfernt sind. Siehe <a href="#overlap-warning">Wenn ein Code ein anderes Objekt überlappt</a>. Wie viele Kopien gesendet werden, wird auf der Registerkarte <a href="#label-tab">Label</a> eingestellt.</td></tr>
+</table>
+
+<h2>Die Elementpalette</h2>
+<p>In der Spalte mit Symbolen auf der linken Seite werden Objekte hinzugefügt. Klicken Sie auf eines und das neue Objekt erscheint auf der Leinwand, ist ausgewählt und kann bearbeitet werden.</p>
+<table>
+  <tr><th>Symbol (von oben nach unten)</th><th>Fügt hinzu</th></tr>
+  <tr><td>T</td><td>Ein Textfeld.</td></tr>
+  <tr><td>Adresskarte</td><td>Ein mehrzeiliger Textblock, der als Adresse vorab ausgefüllt ist.</td></tr>
+  <tr><td>Barcode</td><td>Ein Barcode (Code 128 zu Beginn; ändern Sie den Typ in den Eigenschaften).</td></tr>
+  <tr><td>QR</td><td>Ein QR-Code.</td></tr>
+  <tr><td>Rechteck, Ellipse, Linie</td><td>Grundformen.</td></tr>
+  <tr><td>Zwei Trennsymbole</td><td>Eine horizontale oder vertikale Trennlinie.</td></tr>
+  <tr><td>Bild</td><td>Ein Bild oder Logo aus einer Datei.</td></tr>
+  <tr><td>Adressbuch (Karte mit einer Person)</td><td>Ein Menü mit gespeicherten Adressen zum Hinzufügen als Text. Siehe <a href="objects.html#address-book">Adressbuch</a>.</td></tr>
+  <tr><td>Warndreieck</td><td>Versandsymbole und Ihre gespeicherten Logos. Siehe <a href="objects.html#symbols-and-logos">Symbole und Logos</a>.</td></tr>
+  <tr><td>Letztes Symbol</td><td>Das Vorlagenmenü.</td></tr>
+</table>
+<p>Jeder Objekttyp hat seinen eigenen Seitenabschnitt in <a href="objects.html">Objekte</a>. Jede Paletten- und Eigenschaftenschaltfläche ist ein Symbol mit einem zugänglichen Namen: Bewegen Sie den Mauszeiger darüber, um den Namen zu lesen, und Screenreader sagen denselben Text an.</p>
+
+<h2>Arbeiten auf der Leinwand</h2>
+<ul>
+  <li><strong>Auswählen:</strong> Klicken Sie auf ein Objekt. <kbd>Shift</kbd>+Klick fügt Objekte zur Auswahl hinzu oder entfernt sie. Klicken Sie auf eine leere Stelle, um die Auswahl aufzuheben.</li>
+  <li><strong>Verschieben:</strong> Ziehen Sie das Objekt.</li>
+  <li><strong>Größe ändern:</strong> Ziehen Sie den <strong>quadratischen Griff</strong> in der unteren rechten Ecke. Die Größe ändert sich entlang der eigenen Richtung des Objekts, auch wenn es gedreht wird.</li>
+  <li><strong>Drehen:</strong> Ziehen Sie den <strong>runden Griff</strong> über dem Objekt. Halten Sie <kbd>Shift</kbd> gedrückt, um in 15°-Schritten einzurasten. Um einen genauen Winkel zu erhalten, geben Sie ihn in <strong>Rotation</strong> ein; Bruchgrade wie 23,5° arbeiten.</li>
+  <li><strong>Raster und Einrasten:</strong> aktivieren Sie <em>Raster anzeigen</em>, um ein Hilfsraster anzuzeigen, und <em>Am Raster einrasten</em>, damit die Bewegung darauf landet. Registerkarte <strong>Beschriftung</strong> → <strong>Rastergröße</strong> legt den Abstand in Millimetern fest (zu Beginn 5 mm); Schnappbewegungen in Fünftelschritten.</li>
+  <li><strong>Intelligente Hilfslinien:</strong> Wenn <em>Ansicht → Intelligente Hilfslinien</em> aktiviert ist, rastet ein gezogenes Objekt an den Kanten und Mittelpunkten der anderen Objekte sowie in der Mitte des Etiketts ein und magentafarbene Linien zeigen an, womit es ausgerichtet ist.</li>
+  <li><strong>Mit der Tastatur verschieben:</strong> Die Pfeiltasten verschieben die Auswahl um 0,1 mm und <kbd>Shift</kbd>+Pfeil um 1 mm.</li>
+  <li><strong>Sperren:</strong> Aktivieren Sie <strong>Position und Größe sperren</strong>, um ein Objekt zu schützen. Ein gesperrtes Objekt kann nicht gezogen, in der Größe geändert, gedreht, verschoben oder von der Leinwand gelöscht werden, bis Sie es entsperren.</li>
+</ul>
+<p>Die Linie über der Leinwand erinnert Sie daran: <em>Ziehen zum Verschieben · Quadrat zum Ändern der Größe · Kreis zum Drehen · Verschiebung: 15°</em>.</p>
+{{figure:rotation|Ein QR-Code, der mit seinem Drehgriff um 23,5 Grad auf der Etikettenfläche gedreht wurde|Ein Objekt frei drehen. Das Feld „Rotation“ akzeptiert exakte und gebrochene Winkel.}}
+
+<h2 id="the-properties-panel">Das Eigenschaftenfenster</h2>
+<p>Das Bedienfeld auf der rechten Seite verfügt über drei Registerkarten, sodass Sie nur die Einstellungen für das sehen, woran Sie gerade arbeiten:</p>
+<table>
+  <tr><th>Tab</th><th>Was es enthält</th></tr>
+  <tr><td><strong>Objekt</strong></td><td>Die Einstellungen des ausgewählten Objekts. Es öffnet sich von selbst, wenn Sie etwas auswählen.</td></tr>
+  <tr><td><strong>Bezeichnung</strong></td><td>Name, Größe, gedrehter Druck, Seriennummer, automatische Länge und Raster des Etiketts. Siehe <a href="#label-tab">Label-Einstellungen</a>.</td></tr>
+  <tr><td><strong>Fußzeile</strong></td><td>Die optionale Etikettenfußzeile. Siehe <a href="#label-footer">Label-Fußzeile</a>.</td></tr>
+</table>
+<p>Wenn ein Objekt ausgewählt ist, wird auf der Registerkarte <strong>Objekt</strong> Folgendes angezeigt:</p>
+<ul>
+  <li>Eine <strong>Objekt</strong>-Liste, um zu jedem Objekt zu springen, auch zu Objekten, die hinter anderen verborgen sind.</li>
+  <li><strong>X</strong>, <strong>Y</strong>, <strong>W</strong>, <strong>H</strong> und <strong>Rotation</strong>: genaue Position und Größe in Millimetern.</li>
+  <li>Inhaltseinstellungen für diesen Objekttyp (Text, Barcode-Wert und -Typ, QR-Inhalt, Strich).</li>
+  <li><strong>Vorwärts</strong> und <strong>Rückwärts</strong>, um zu ändern, welches Objekt oben liegt, <strong>Duplizieren</strong> und <strong>Löschen</strong>.</li>
+</ul>
+<p>Wenn mehrere Objekte ausgewählt sind, werden im Bedienfeld die Anzahl und die Werkzeuge zum Anordnen angezeigt. Blenden Sie das Panel mit <em>Ansicht → Eigenschaftenpanel</em> aus.</p>
+{{figure:designer-arrange|Vier im Etiketten-Designer ausgewählte Textobjekte mit den Schaltflächen „Ausrichten“, „Gleichmäßig verteilen“ und „Auf Etikett zentrieren“ im Eigenschaftenfenster|Mehrere Objekte ausgewählt. Das Panel bietet Ausrichtung, gleichmäßige Abstände, Zentrierung, Sperren und Löschen.}}
+<table>
+  <tr><th>Werkzeug</th><th>Was es tut</th></tr>
+  <tr><td><strong>Ausrichten</strong>: links, mittig, rechts, oben, in der Mitte, unten</td><td>Richtet die ausgewählten Objekte aneinander aus.</td></tr>
+  <tr><td><strong>Gleichmäßig verteilen</strong>: horizontal, vertikal</td><td>Stellt sicher, dass die Lücken zwischen drei oder mehr Objekten gleich sind. Die beiden äußersten Objekte bleiben, wo sie sind.</td></tr>
+  <tr><td><strong>Auf Etikett zentrieren</strong></td><td>Zentriert die Auswahl als Gruppe horizontal oder vertikal auf dem Etikett. Ein einzelnes Objekt verfügt über dieselben Schaltflächen.</td></tr>
+  <tr><td><strong>Alle sperren</strong> / <strong>Alle entsperren</strong></td><td>Sperrt oder entsperrt jedes ausgewählte Objekt.</td></tr>
+  <tr><td><strong>Ausgewählte löschen</strong></td><td>Löscht die nicht gesperrten Objekte in der Auswahl.</td></tr>
+</table>
+<p>Bei diesen Werkzeugen handelt es sich um Symbolschaltflächen: Bewegen Sie den Mauszeiger über eines, um seinen Namen anzuzeigen, und Screenreader sagen denselben Namen an. Gesperrte Objekte werden von jedem einzelnen übersprungen. Ein einzelnes Objekt verfügt außerdem über die Funktionen <strong>Um 90° drehen</strong> (eine Vierteldrehung im Uhrzeigersinn) und <strong>Horizontal spiegeln</strong> / <strong>Vertikal spiegeln</strong>, die es spiegeln, bevor es gedreht wird.</p>
+
+<h2 id="notes-under-the-canvas">Notizen unter der Leinwand</h2>
+<p>In der Leiste unter der Leinwand werden Name, Größe, Zoom und Objektanzahl des Etiketts sowie die neueste Statusmeldung angezeigt. Darunter wird in einer Zeile der wichtigste Hinweis zum Design angezeigt, beispielsweise ein Objekt im nicht druckbaren Rand des Druckers, eine Etikettengröße, die nicht zum Druckermedium passt, oder eine ausgelassene Fußzeile. Warnungen stehen an erster Stelle, in Bernstein mit einem Warnschild; Informationen folgen in Grau mit einem <em>i</em>. Wenn weitere Notizen vorhanden sind, werden diese mit <strong>Mehr Notizen (N)</strong> alle aufgelistet und mit <strong>Andere Notizen ausblenden</strong> wieder ausgeblendet. Direkt darunter werden Schaltflächen zum Korrigieren einer Notiz angezeigt, z. B. <strong>Etikett an Druckermedium anpassen</strong>.</p>
+
+<h2>Speichern und die Eingabeaufforderung für nicht gespeicherte Änderungen</h2>
+<p>Designs werden als <code>.thermalprint</code>-Dateien gespeichert. Sie sind bearbeitbar, versioniert und enthalten eingebettete Bilder, sodass ein Design eine einzelne Datei ist, die Sie kopieren oder per E-Mail versenden können. In der Statusleiste wird <em>Nicht gespeichert</em> angezeigt, wenn Änderungen vorliegen.</p>
+<p>Immer wenn eine Aktion Ihr aktuelles Design ersetzen würde (Neu, Öffnen, Auswählen einer Vorlage, ein früherer Druck oder Schließen der App), fragt ThermalPrint zuerst:</p>
+{{figure:save-changes|Das Dialogfeld „Änderungen speichern“ mit den Schaltflächen „Abbrechen“, „Verwerfen“ und „Speichern“ und einem Feld für den Bezeichnungsnamen|Die Änderungen speichern? prompt. Abbrechen funktioniert weiterhin; Verwerfen verwirft die Änderungen; Save behält sie.}}
+<p>Wenn das Speichern fehlschlägt oder Sie die Dateiauswahl abbrechen, bleibt Ihr Design geöffnet und unverändert.</p>
+
+<h2>Die Vorlagengalerie</h2>
+<p><strong>Datei → Vorlagengalerie…</strong> zeigt jede integrierte Vorlage und jede von Ihnen gespeicherte Vorlage als kleine Vorschau mit einem Suchfeld an. Klicken Sie auf eine Karte, um sie als nicht gespeicherte Kopie zu öffnen. Mit der Schaltfläche „Papierkorb“ unter einer Ihrer eigenen Vorlagen wird diese entfernt.</p>
+{{figure:designer-gallery|Das Fenster „Vorlagengalerie“ mit Vorschauen der integrierten Vorlagen|Die Vorlagengalerie. Es werden mehrere Vorschauen gleichzeitig angezeigt, sodass das Fenster sofort geöffnet wird.}}
+<p>Das Symbol <strong>Etikettenvorlage auswählen</strong> der Elementpalette öffnet die gleichen integrierten Layouts wie ein kompaktes Menü. Es umfasst <strong>Kabelflagge</strong>, <strong>Preis und Barcode</strong>, <strong>Regalbarcode</strong> und <strong>Kleines Produkt-QR</strong>, jeweils mit einem passenden Symbol. Wenn Sie eine Vorlage auswählen, werden Sie vor dem Ersetzen Ihres Etiketts nach nicht gespeicherten Änderungen gefragt.</p>
+{{figure:designer-templates|Das Vorlagenmenü mit allen siebzehn integrierten Vorlagen, jeweils mit einem passenden Symbol|Nutzen Sie das Vorlagenmenü für eine schnelle Auswahl oder die Galerie für größere Vorschauen.}}
+<table>
+  <tr><th>Vorlage</th><th>Startgröße</th><th>Verwenden Sie es für</th></tr>
+  <tr><td>Kabelflagge</td><td>76,2 × 25,4 mm</td><td>Wiederholte Kabelkennzeichnungen, getrennt durch eine Faltlinie.</td></tr>
+  <tr><td>Preis und Barcode</td><td>76,2 × 50,8 mm</td><td>Ein Produktname und ein Preis mit einem Lagerbestands-Barcode.</td></tr>
+  <tr><td>Regalbarcode</td><td>101,6 × 38,1 mm</td><td>Ein Regalstandort und ein Lagerbestands-Barcode.</td></tr>
+  <tr><td>Kleiner Produkt-QR</td><td>38,1 × 25,4 mm</td><td>Eine kompakte Produktkennung und ein QR-Code.</td></tr>
+  <tr><td>Runde 2 in</td><td>50,8 × 50,8 mm</td><td>Ein QR-Code und ein Produktcode auf einem runden 2-Zoll-Aufkleber. Das Etikett wird mit <strong>Rundem Etikett (gestanzt)</strong> geöffnet. siehe <a href="#round-labels">Runde Etiketten</a>.</td></tr>
+  <tr><td>Runder Randtext</td><td>50,8 × 50,8 mm</td><td>Gebogener Schriftzug oben und unten auf einem runden 2-Zoll-Aufkleber; siehe <a href="#curved-text">Gebogener Text</a>.</td></tr>
+</table>
+<p>Ersetzen Sie Beispielnamen, Preise, Kennungen und Codeinhalte vor dem Drucken. Passen Sie die Abmessungen des Designs an Ihr tatsächliches Material und Ihre Druckermedien an.</p>
+
+<h2>Ihre eigenen Vorlagen</h2>
+<p>Wenn Sie ein Design wiederverwenden, wählen Sie <strong>Datei → Als Vorlage speichern…</strong>. Das Design wird im Ordner <code>templates</code> im Einstellungsordner von ThermalPrint gespeichert, benannt nach dem Etikett, und erscheint unter <em>Ihre Vorlagen</em> im Vorlagenmenü neben den integrierten Vorlagen. Wenn Sie eine davon auswählen, wird eine nicht gespeicherte Kopie geöffnet, sodass sich die Vorlage selbst nie ändert. Wenn Sie eine Vorlage unter einem bereits verwendeten Namen speichern, wird sie ersetzt und über die Papierkorbschaltfläche neben einer Vorlage entfernt. Sie können bis zu 100 behalten.</p>
+
+<h2 id="rotated-printing">Gedrehtes Drucken</h2>
+<p>Etiketten werden normalerweise so gestaltet, wie sie aus dem Drucker kommen: Ein 4 x 6 Zoll großes Etikett ist hoch, 101,6 mm breit und 152,4 mm lang. Manche Etiketten sind dazu gedacht, seitlich gelesen zu werden, mit breiten Inhalten wie einer langen Adresse, einem großen Barcode oder einem Produktnamen auf der langen Seite. Mit dem <strong>gedrehten Druck</strong> können Sie ein solches Etikett auf der Seite entwerfen, sodass der Text während der Arbeit gerade gelesen wird, und es beim Drucken um 90° drehen, sodass es immer noch auf das Etikettenmaterial passt, so wie es eingelegt ist. Es ist optional und kann sofort gestartet werden. Etiketten ohne sie werden genau wie entworfen gedruckt.</p>
+<ol>
+  <li>Wählen Sie nichts aus (klicken Sie auf einen leeren Teil der Leinwand) und öffnen Sie die Registerkarte <strong>Beschriftung</strong> im Eigenschaftenfenster.</li>
+  <li>Aktivieren Sie <strong>Beim Drucken um 90° drehen</strong>. Die Leinwand dreht sich auf die Seite: Ein 4 × 6-Etikett wird 152,4 mm breit und 101,6 mm hoch. Der Etikettenbestand ändert sich nicht und die Objekte behalten ihre Position, sodass Sie sie möglicherweise verschieben möchten. <kbd>Ctrl</kbd>+<kbd>Z</kbd> macht die Änderung rückgängig.</li>
+  <li>Entwerfen Sie das Etikett. Ein blaues Banner <strong>Gedrehter Druck</strong> oben auf der Leinwand erinnert Sie daran, dass das Etikett beim Drucken gedreht wird, und gibt die Größe an, in der es gedruckt wird.</li>
+  <li>Überprüfen Sie die Karte <strong>Wie gedruckt</strong> in der unteren rechten Ecke der Leinwand. Es zeigt das Etikett so, wie es aus dem Drucker kommt. Zum Starten wird das Etikett im Uhrzeigersinn gedreht; Wenn es für Sie in die falsche Richtung zeigt, aktivieren Sie <strong>In die andere Richtung drehen</strong>.</li>
+  <li>Drucken Sie wie gewohnt. Ein Hinweis über den Drucksteuerelementen besagt, dass „Drucken“ das Etikett um 90° dreht, damit es passt.</li>
+</ol>
+{{figure:designer-rotated|Der Etiketten-Designer mit gedrehtem Druck auf: einem breiten Etikett auf der Leinwand, dem Banner „Gedrehter Druck“ darüber, der Option „Beim Drucken um 90° drehen“ auf der Registerkarte „Etikett“ und der Karte „Wie gedruckt“, auf der das Etikett aufrecht gedreht ist|Gedrehter Druck: Das Etikett ist auf der Seite gestaltet, auf dem Banner steht, dass es beim Drucken gedreht wird, und die Karte im gedruckten Zustand in der Ecke zeigt, wie sie aus dem Drucker kommt.}}
+<p>Rotation gilt überall dort, wo das Etikett zum Drucker gelangt: <strong>Drucken</strong>, nummerierte Auflagen, Tabellenstapel, <strong>Drucken auf einem Blatt</strong>, ZPL und TSPL. Bei der Größenprüfung anhand des Druckermediums, dem nicht druckbaren Rand des Druckers und dem Ausrichtungsversatz wird das gedruckte Etikett verwendet, sodass der schattierte Rand auf der Leinwand an den tatsächlich betroffenen Kanten erscheint. <strong>PDF</strong>-, <strong>PNG</strong>- und <strong>SVG</strong>-Exporte bleiben so, wie Sie sie entworfen haben. Die Einstellung wird in der Datei <code>.thermalprint</code> gespeichert. <strong>Automatische Länge</strong> ist beim gedrehten Drucken nicht verfügbar.</p>
+<div class="callout tip"><p>Wenn Sie ein Etikett in der Größe Ihres auf die Seite gedrehten Materials erstellt haben, beispielsweise 152,4 × 101,6 mm, während der Drucker Medien im Format 4 × 6 Zoll verwendet, wird in der Größenwarnung unter der Leinwand die Option <strong>Gedrehtes Drucken verwenden</strong> angezeigt. Es behält Ihr Design so wie es ist und dreht es beim Drucken.</p></div>
+<p>Rotiertes Drucken ist nur im Etikettendesigner möglich. Um ein heruntergeladenes PDF oder Bild umzuwandeln, verwenden Sie <strong>Rotation</strong> in <a href="import.html">Importieren und Konvertieren</a>.</p>
+
+<h2 id="labels-with-no-fixed-length">Etiketten ohne feste Länge</h2>
+<p>Auf einer Endlosrolle sollte das Etikett so lang sein wie sein Inhalt. Aktivieren Sie auf der Registerkarte <strong>Etikett</strong> das Kontrollkästchen <strong>Auto-Länge (Endlosrolle)</strong>: Die gedruckte Länge entspricht der untersten Kante eines beliebigen Objekts plus dem <strong>Unteren Rand</strong> (2 mm zum Anfang), und die Statusleiste und die <em>Gedruckte Länge</em> zeigen das Ergebnis an. Verwenden Sie es mit <em>benutzerdefinierten</em> Medien im <a href="print-center.html">Druckcenter</a>. Die Leinwand behält die Höhe bei, die Sie für die Bearbeitung festgelegt haben.</p>
+
+<h2 id="round-labels">Runde Etiketten</h2>
+<p>Runde gestanzte Aufkleber, wie z. B. 2-Zoll-Kreis-Thermoetiketten für Versand- und Produktetiketten, lassen sich wie jedes andere Material drucken. Der Aufkleber ist ein Kreis, der in ein quadratisches Stück Medium geschnitten ist. Wenn <strong>Rundes Etikett (gestanzt)</strong> aktiviert ist, druckt ThermalPrint nur den Kreis und lässt die Ecken weiß, sodass nichts auf das Trägermaterial gebügelt wird.</p>
+{{figure:designer-round|Die Registerkarte „Beschriftung“ eines runden 2-Zoll-Etiketts mit dem Feld „Durchmesser“ und dem Menü „Gemeinsame Größen“, aktiviertem „Rundem Etikett (gestanzt)“ und gezeichnetem Aufkleber als Kreis innerhalb der quadratischen Leinwand|Ein rundes 2-Zoll-Etikett. Auf der Registerkarte „Beschriftung“ wird der Durchmesser festgelegt und der Stanzvorgang aktiviert.}}
+<ol>
+  <li>Wählen Sie nichts aus und öffnen Sie die Registerkarte <strong>Etikett</strong>. Aktivieren Sie dann <strong>Rundes Etikett (gestanzt)</strong>. Die Leinwand wird quadratisch und die Beschriftung wird darin als Kreis gezeichnet. <kbd>Ctrl</kbd>+<kbd>Z</kbd> macht die Änderung rückgängig.</li>
+  <li>Stellen Sie den <strong>Durchmesser</strong> ein. Rundmaterial hat ein Maß, daher werden die Felder „Breite“ und „Höhe“ durch dieses ersetzt. Das Menü <strong>Gemeinsame Größen</strong> enthält die Durchmesser, in denen diese Rollen verkauft werden: 1 Zoll (25,4 mm), 1,5 Zoll (38,1 mm), 2 Zoll (50,8 mm), 2,25 Zoll (57,2 mm), 2,5 Zoll (63,5 mm), 3 Zoll (76,2 mm), 3,5 Zoll (88,9 mm) und 4 Zoll (101,6 mm).</li>
+  <li>Wählen Sie im <a href="print-center.html">Druckcenter</a> das Medium aus, das zur geladenen Rolle passt – normalerweise in der gleichen Größe wie der Kreis – und drucken Sie vor einem Durchgang ein Testetikett.</li>
+</ol>
+<p>Behalten Sie Text, Barcodes und QR-Codes innerhalb des Kreises: Die Ecken der Leinwand außerhalb des Kreises sind der Teil, der nicht gedruckt wird, und eine Notiz unter der Leinwand benennt alle Objekte, die nach außen reichen. Der Kreis ist auf dem quadratischen Material zentriert, sodass bei Medien, die breiter als der Kreis sind, der Kreis immer noch in der Mitte gedruckt wird.</p>
+<p>Runde Etiketten verhalten sich überall in der App gleich: nummerierte Läufe, CSV-Stapel, Etikettenbögen, PDF- und PNG-Exporte sowie ZPL- oder TSPL-Ausgaben behalten alle den Kreis bei. <strong>Automatische Länge</strong> ist deaktiviert, da Rundmaterial eine feste Länge hat. <strong>Gedrehtes Drucken</strong> funktioniert weiterhin und der Kreis bleibt ein Kreis, wenn das Etikett gedreht wird.</p>
+<div class="callout note"><p>Stellen Sie die Auflösung im Druckcenter auf die des Druckers ein: Die meisten runden Thermorollen drucken auf 203-DPI-Druckern. Wenn der Treiber die Größe des Kreises nicht als Medium auflistet, fügen Sie es im Druckertreiber hinzu oder wählen Sie das nächstgelegene Medium aus und überprüfen Sie vor dem Drucken den Größenhinweis unter der Leinwand.</p></div>
+
+<h2 id="curved-text">Gebogener Text</h2>
+<p>Text kann einem Bogen statt einer geraden Linie folgen; so wird Schrift rund um den Rand eines runden Etiketts gesetzt. Wählen Sie ein Textobjekt aus und aktivieren Sie im Eigenschaftenbereich <strong>Text entlang eines Bogens krümmen</strong>.</p>
+{{figure:designer-curved-text|Ein rundes 2-Zoll-Etikett mit THERMALPRINT-Kurve über den oberen Rand und RUNDES ETIKETT am unteren Rand, wobei der obere Text ausgewählt ist und der Kurventext entlang eines Bogens den Radius 22 mm von -62° bis 62° anzeigt|Gebogener Text auf einem runden Etikett. Das ausgewählte Textobjekt zeigt seinen Radius sowie Anfangs- und Endwinkel.}}
+<table>
+  <tr><th>Kontrolle</th><th>Was es tut</th></tr>
+  <tr><td>Radius</td><td>Wie weit die Buchstaben von der Mitte des Textfelds entfernt sind, in Millimetern. Es wird bis zur Buchstabengrundlinie gemessen.</td></tr>
+  <tr><td>Von</td><td>Wo der Text beginnt, in Grad im Uhrzeigersinn vom oberen Ende des Bogens.</td></tr>
+  <tr><td>An</td><td>Wo der Bogen endet, in Grad im Uhrzeigersinn von oben.</td></tr>
+</table>
+<p>Der Text wird zwischen <strong>Von</strong> und <strong>Bis</strong> zentriert und automatisch verkleinert, wenn das Wort für diesen Bogen zu lang ist, sodass sich die Buchstaben nie überlappen oder über die Enden hinausgehen. Das Textfeld vergrößert sich, um den gesamten Bogen aufzunehmen, wenn Sie die Kurve aktivieren, und sein Mittelpunkt ist der Mittelpunkt des Kreises.</p>
+<p>Winkel verlaufen im Uhrzeigersinn von zwölf Uhr, sodass bei <code>-60°</code> bis <code>60°</code> ein Wort oben auf einem Kreis platziert wird. Damit der Text am unteren Rand normal lesbar ist, führen Sie den Bogen in die andere Richtung: Stellen Sie <strong>Von</strong> auf <code>242°</code> und <strong>Bis</strong> auf <code>118°</code> ein, wie es bei der Vorlage <strong>Runder Randtext</strong> der Fall ist. Gebogener Text besteht aus einer Zeile pro Textzeile. Jede zusätzliche Linie verläuft auf einem größeren Kreis. Während die Kurve aktiviert ist, sind Ausrichtung, Umbruch, Verkleinern und Kursivschrift nicht anwendbar, da der Text immer auf seinem Bogen zentriert ist. Einzelheiten zu den Einstellungen finden Sie unter <a href="objects.html#curved-text">Gebogener Text</a>.</p>
+<h2>Nummerierte Läufe und Blätter</h2>
+<ul>
+  <li><strong>Datei → Nummernbereich drucken…</strong> druckt Etiketten mit der Nummerierung <code>${serial}</code>: Wählen Sie die <em>Erste Zahl</em>, den <em>Schritt</em> und <em>Wie viele Etiketten</em>. Jedes Etikett wird zuerst gezeichnet, sodass nichts gesendet wird, wenn ein Problem auftritt. Verwenden Sie <code>${serial:4}</code> für mit Nullen aufgefüllte Zahlen wie <code>0007</code> und geben Sie davor ein Präfix ein, z. B. <code>INV-${serial:4}</code>.</li>
+  <li><strong>Datei → Auf ein Blatt drucken…</strong> platziert Kopien des Etiketts auf einer Seite für einen Bürodrucker oder auf einem Blatt mit Klebeetiketten. <strong>Papier</strong> listet alle Formate auf, die der ausgewählte Drucker unterstützt, z. B. Letter, Legal oder A4; Ohne Drucker bietet es A4, Letter und Legal. Wählen Sie Spalten, Zeilen, Rand und Lücke oder klicken Sie auf <strong>So viele wie möglich anpassen</strong>; Ein kleines Diagramm zeigt den Aufbau. <code>${serial}</code> zählt von einem Etikett zum nächsten. Seiten werden mit der von Ihnen gewählten Auflösung gezeichnet (zu Beginn 300 DPI; 203, 300 oder 600 werden angeboten) und der gesamte Durchlauf wird gezeichnet, bevor etwas gesendet wird. <strong>Als PDF speichern</strong> funktioniert immer (bei mehr als einer Seite werden die Dateien mit <code>-1</code>, <code>-2</code> usw. nummeriert); Für <strong>Druckblatt</strong> ist ein Drucker erforderlich, der das Papier auflistet. Mehr Beschriftungen als hineinpassen ergeben mehr Seiten.</li>
+</ul>
+{{figure:designer-sheet|Das Fenster „Auf einem Blatt drucken“ mit Spalten, Zeilen, Rand, Lücke und einem Diagramm der Seite|Das Blattfenster. Die blauen Zellen sind die Etiketten, die gedruckt werden.}}
+{{figure:designer-range|Das Fenster „Nummernbereich drucken“ mit erster Nummer, Schritt und Anzahl|Das Nummernkreisfenster.}}
+
+<h2>Wenn die App unerwartet geschlossen wird</h2>
+<p>Während ein Design nicht gespeicherte Änderungen aufweist, speichert ThermalPrint einige Sekunden nach jeder Bearbeitung eine Wiederherstellungskopie. Wenn die App unerwartet beendet wird, wird beim nächsten Start über der Symbolleiste <em>Es wurden nicht gespeicherte Änderungen aus Ihrer letzten Sitzung gefunden</em> angezeigt: <strong>Wiederherstellen</strong> öffnet sie als nicht gespeicherte Kopie erneut und <strong>Verwerfen</strong> löscht sie. Durch das absichtliche Speichern oder Verwerfen einer Änderung wird die Kopie entfernt.</p>
+
+<h2>Der druckbare Bereich</h2>
+<p>Die meisten Drucker können nicht bis zum Rand des Mediums drucken. ThermalPrint liest den <em>bildbaren Bereich</em> jedes Papierformats aus der Treiberbeschreibung des Druckers (seiner PPD-Datei) und berechnet den Rand auf jeder Seite. Wenn die Etikettengröße mit dem Medium des ausgewählten Druckers übereinstimmt und der Treiber einen Rand meldet, schattiert die Leinwand diesen Rand bernsteinfarben und die Notizzeile unter der Leinwand benennt alle Objekte, die hineinragen, da dieser Teil möglicherweise abgeschnitten wird. Schalten Sie die Schattierung mit <em>Ansicht → Druckbaren Bereich anzeigen</em> aus.</p>
+<h3 id="when-nothing-is-shaded">Wenn nichts schattiert ist</h3>
+<p>Viele Thermodrucker teilen dem Treiber mit, dass das <em>gesamte</em> Etikett druckbar ist, sodass kein Rand zum Schattieren vorhanden ist. Das ist normal und wird von der App so angezeigt: Während <em>Druckbaren Bereich anzeigen</em> aktiviert und ein Drucker ausgewählt ist, zeigt eine kurze graue Linie unter der Leinwand den Grund an. Wenn Sie auf den Menüeintrag <em>Druckbaren Bereich anzeigen</em> zeigen, wird derselbe Grund angezeigt. Die möglichen Gründe sind:</p>
+<table>
+  <tr><th>Nachricht</th><th>Was zu tun ist</th></tr>
+  <tr><td>Wählen Sie einen Drucker im Druckcenter …</td><td>Wählen Sie einen Drucker. (Diese Zeile erscheint nur, wenn ein Drucker ausgewählt ist, daher wird sie im Menühinweis angezeigt.)</td></tr>
+  <tr><td>Druckmedien im Druckcenter auswählen …</td><td>Wählen Sie das Papierformat aus, das Ihr Drucker eingelegt hat.</td></tr>
+  <tr><td>Wählen Sie Medien aus, die der Größe dieses Etiketts entsprechen …</td><td>Die Leinwandgröße muss innerhalb eines halben Millimeters mit dem ausgewählten Medium übereinstimmen. Verwenden Sie <strong>Etikett an Druckermedium anpassen</strong> unter der Leinwand oder wählen Sie ein anderes Medium aus.</td></tr>
+  <tr><td>Der Druckertreiber meldet keinen nicht druckbaren Rand für dieses Medium …</td><td>Der Treiber sagt, dass alles druckbar ist. Wenn Ihr Drucker immer noch die Kanten abschneidet, stellen Sie einen sicheren Rand ein (unten).</td></tr>
+</table>
+<h3 id="safe-margin">Sicherer Spielraum</h3>
+{{figure:designer-safe-margin|Der Etikettendesigner mit einem schattierten Sicherheitsrand von zwei Millimetern um das Etikett und einer Warnung, dass ein Gegenstand hineingreift|Ein schattierter Sicherheitsrand von 2 mm um das Etikett herum. Die Warnung benennt den Gegenstand, der hineingreift.}}
+<p>Verwenden Sie <strong>Ansicht → Sicherer Rand</strong>, um den Inhalt in einem festgelegten Abstand vom Rand zu halten, unabhängig davon, was der Treiber sagt. Legen Sie den Wert in Millimetern fest, von 0 bis 10. Die Leinwand färbt den Rand bernsteinfarben und die Notizzeile unter der Leinwand benennt jedes Objekt, das hineinragt. Wenn der Fahrer auch einen Rand meldet, verwendet jede Seite den größeren Wert. Der sichere Spielraum wird <strong>für jeden Drucker</strong> gespeichert, sodass ein kleiner Preisschilddrucker und ein 4 × 6-Drucker jeweils einen eigenen haben können. Sie können es auch im <a href="print-center.html#alignment-and-printer-profiles">Druckcenter unter Ausrichtung</a> festlegen. Lassen Sie den Wert auf 0, um ihn auszuschalten. Ein guter Ausgangspunkt für einen Drucker, der seine Kanten abschneidet, ist 2 mm; Drucken Sie ein Testetikett aus und passen Sie es an.</p>
+{{figure:designer-printable|Der Etikettendesigner mit schattiertem, nicht druckbarem Rand des Druckers und einer Warnung unter der Leinwand vor einem Objekt, das hineinragt|Der schattierte Rand ist der Teil, der vom Drucker nicht gedruckt werden kann. Die Warnung listet den Gegenstand auf, der hineingreift.}}
+
+<h2 id="label-footer">Label-Fußzeile</h2>
+<p>Die optionale <strong>Etikettenfußzeile</strong> fügt am unteren Rand der Etiketten, die Sie hier entwerfen, beim Drucken eine kleine Textzeile hinzu, z. B. <em>Mit ThermalPrint gedruckt</em> oder den Namen Ihres Shops. Sie können vor der Nachricht einen kleinen QR-Code hinzufügen, beispielsweise einen Link zu Ihrer Website. Es ist ausgeschaltet, bis Sie es einschalten.</p>
+<div class="callout important"><p><strong>Nur für von Ihnen entworfene Etiketten.</strong> Die Fußzeile wird zu Etikettendesigner-Drucken, Stapeln, Nummernkreisen, gedruckten Bögen und Nachdrucken von Designs hinzugefügt. Importierte Versandetiketten erhalten nie eine Fußzeile, keinen Text oder QR-Code von ThermalPrint, unabhängig davon, ob Sie sie direkt drucken, erneut drucken oder automatisch drucken. Die Fußzeileneinstellung hat keinen Einfluss auf deren Layout, Skalierung oder Ausgabe.</p></div>
+{{figure:designer-footer|Die Registerkarte „Fußzeile“ des Etiketten-Designer-Eigenschaftenfensters mit der Erklärung „Fußzeilennachricht drucken“, der Nachricht, „QR-Code vor der Nachricht hinzufügen“, dem QR-Code-Link, den Schaltflächen „Linke Ausrichtung“, „Mitte“ und „Rechts“ und „Fußzeile zurücksetzen“.|Die Steuerelemente für die Etikettenfußzeile, wobei der QR-Code aktiviert und rechtsbündig ausgerichtet ist. Auf der Leinwand wird die Fußzeile angezeigt, in der sie gedruckt wird.}}
+<ol>
+  <li>Wählen Sie <strong>Beschriftung → Fußzeile beschriften…</strong> in der Symbolleiste oder öffnen Sie die Registerkarte <strong>Fußzeile</strong> im Eigenschaftenfenster.</li>
+  <li>Aktivieren Sie <strong>Fußzeilennachricht drucken</strong> und geben Sie Ihre <strong>Nachricht</strong> mit bis zu 80 Zeichen ein.</li>
+  <li>Um einen QR-Code hinzuzufügen, aktivieren Sie <strong>QR-Code vor der Nachricht hinzufügen</strong> und geben Sie einen Link oder Text mit bis zu 200 Zeichen ein. Es beginnt mit einem Link zu dieser Bedienungsanleitung. Der QR-Code wird nur mit einer Nachricht gedruckt.</li>
+  <li>Wählen Sie unter <strong>Ausrichtung</strong> <strong>Links</strong>, <strong>Mitte</strong> oder <strong>Rechts</strong> aus. Die gesamte Fußzeile, einschließlich des QR-Codes, wird an diesen Teil des unteren Randes verschoben. Wählen Sie eine Seite, auf der Ihr Design Leerraum lässt.</li>
+  <li>Überprüfen Sie die Leinwand: Sie zeigt die Fußzeile genau dort an, wo sie gedruckt wird. Drucken Sie ein Etikett aus und scannen Sie den QR-Code mit Ihrem Telefon, bevor Sie einen Stapel drucken.</li>
+</ol>
+<div class="callout tip"><p><strong>Ihr Etikett ändert nie die Größe der Fußzeile.</strong> Die Fußzeile wird nur in den leeren Bereich am unteren Rand des Etiketts eingefügt, innerhalb des bedruckbaren Bereichs: mindestens 1,5 mm von den Rändern oder mehr, wenn Ihr sicherer Rand oder der nicht druckbare Rand des Druckers größer ist. Durch das Ein- oder Ausschalten bleiben die Etikettenabmessungen und der bedruckbare Bereich unverändert.</p></div>
+<p>Wenn die Fußzeile nicht passt, wird sie weggelassen, anstatt Ihr Design zu verdecken, und ein Hinweis auf der Registerkarte „Fußzeile“ und unter der Leinwand zeigt an, was ausgelassen wurde und warum:</p>
+<ul>
+  <li><strong>Der QR-Code wird weggelassen</strong> und die Nachricht wird trotzdem gedruckt, wenn Platz für die Nachricht, aber nicht für den QR-Code vorhanden ist oder wenn der QR-Code mehr als etwa ein Achtel der Höhe eines kurzen Etiketts einnehmen würde.</li>
+  <li><strong>Die gesamte Fußzeile wird weggelassen</strong>, wenn sich ein Teil Ihres Designs in der gewählten Ausrichtung an dem Platz befindet, den es benötigt. Verschieben Sie Objekte nach oben, wählen Sie eine andere Ausrichtung oder schalten Sie die Fußzeile aus.</li>
+  <li><strong>Die gesamte Fußzeile wird weggelassen</strong>, wenn das Etikett zu klein dafür innerhalb des druckbaren Bereichs ist.</li>
+</ul>
+<p>Die Fußzeile bleibt klein: Die Nachricht ist etwa 2 mm hoch und lange Nachrichten werden entsprechend gekürzt. Der QR-Code verwendet Module mit einer Breite von mindestens 0,25 mm und den für Scanner erforderlichen weißen Rand. Ihre Fußzeileneinstellungen werden gespeichert und bleiben zwischen den Sitzungen erhalten. <strong>Fußzeile zurücksetzen</strong> schaltet die Fußzeile aus und stellt die Standardnachricht, den Standardlink und die Standardausrichtung wieder her. Exportierte PDF-, PNG-, SVG- und ZPL-Dateien enthalten niemals die Fußzeile.</p>
+
+<h2>Drucken aus dem Designer</h2>
+<p>Wählen Sie Ihren Drucker und Ihr Medium im <a href="print-center.html">Druckcenter</a> aus und klicken Sie dann in der Symbolleiste auf <strong>Drucken</strong>. Das Design wird mit der Auflösung des Druckers (203, 300 oder 600 DPI) gezeichnet und als einseitiges PDF gesendet. Wenn ein Etikett etwas enthält, das nicht gezeichnet werden kann, beispielsweise einen ungültigen Barcode-Wert, wird der Druck mit einer Meldung angehalten, die das Problem nennt. Von Ihnen gedruckte Designs werden im Druckcenter unter <em>Letzte Drucke</em> aufgeführt, sodass Sie sie später erneut öffnen können.</p>
+<div class="callout note"><p>Für viele verschiedene Etiketten aus einem Design verwenden Sie <strong>Datei → Stapeldruck aus CSV…</strong>. Informationen zum direkten ZPL- oder TSPL-Druck finden Sie unter <a href="export.html#printing-raw-zpl">Exportieren</a>.</p></div>
+
+{{figure:designer-de|Der Etikettendesigner wird auf Deutsch angezeigt|Der Etikettendesigner folgt Ihrer Systemsprache. Dies ist derselbe Bildschirm auf Deutsch.}}
+
+<h2 id="overlap-warning">Wenn ein Code ein anderes Objekt überlappt</h2>
+<p>Bei einem Barcode oder QR-Code müssen die Balken und der Leerraum um ihn herum intakt sein, damit er gescannt werden kann. Sobald ein Barcode oder QR-Code ein anderes Objekt überlappt, warnt Sie der Etikettendesigner, bevor Sie auf Drucken drücken:</p>
+<ul>
+  <li>Ein rotes <strong>Overlap</strong>-Banner über der Leinwand benennt die betroffenen Codes, und jeder einzelne ist auf der Leinwand rot umrandet.</li>
+  <li><strong>Drucken</strong> ist deaktiviert, während die Überlappung bestehen bleibt, zusammen mit dem Drucken eines Stapels, eines Nummernbereichs oder eines Blatts. Es schaltet sich von selbst wieder ein, sobald die Codes auseinanderliegen. Sie müssen nicht Strg+Z drücken.</li>
+  <li>Die Leinwand bleibt sichtbar und bearbeitbar. Wählen Sie die Objekte wie gewohnt aus, verschieben Sie sie, ändern Sie ihre Größe oder ordnen Sie sie neu an, bis die Warnung verschwindet.</li>
+</ul>
+{{figure:designer-overlap|Im Etiketten-Designer wurde ein Rechteck über einen Barcode gelegt, mit dem roten Overlap-Banner über der Leinwand, dem Barcode rot umrandet und Drucken deaktiviert|Ein überlappender Code wird rot umrandet und „Drucken“ ist deaktiviert, bis die Objekte auseinanderliegen.}}
+<p>Ein Code benötigt seinen eigenen Platz, auch wenn er sich im Vordergrund befindet. Verschieben Sie daher die Objekte oder ändern Sie ihre Größe, bis sie sich nicht mehr berühren. Die Ebenenschaltflächen <strong>Vorwärts</strong> und <strong>Rückwärts</strong> funktionieren weiterhin, während die Warnung angezeigt wird, und Objekte, die keine Codes sind, können sich frei überlappen, sodass die absichtliche Schichtung beibehalten wird. Jeder Druckpfad überprüft das Design beim Drucken erneut, sodass niemals ein beschädigter Code an den Drucker gesendet wird.</p>
+
+<h2 id="code-preflight">Überprüfung von Barcodes und QR-Codes</h2>
+<p><strong>Barcodes prüfen</strong> prüft den generierten Codeinhalt, die Abmessungen bei der ausgewählten DPI, den freien Raum, die Überlappung mit anderen Objekten und das Beschneiden von Papierkanten. Ungültige oder verdeckte Codes blockieren ebenfalls das Drucken. siehe <a href="#overlap-warning">Wenn ein Code ein anderes Objekt überlappt</a>. Testen Sie den physischen Ausdruck mit Ihrem Scanner, um den Drucker, das Material und die Scanbedingungen zu überprüfen.</p>
+{{figure:designer-code-check|Kleine Produkt-QR-Vorlage im Etiketten-Designer mit der Symbolleistenaktion „Barcodes prüfen“ und einem erfolgreichen Preflight-Bericht unter der Leinwand|Die Überprüfung von Barcodes meldet Inhalt, Größe und Freiraumergebnisse bei der ausgewählten DPI. Es ersetzt nicht das Testen eines physischen Ausdrucks.}}
+<ol>
+  <li>Wählen Sie im Druckcenter die gewünschte Drucker-DPI aus und geben Sie den endgültigen Barcode oder die QR-Daten ein.</li>
+  <li>Wählen Sie <strong>Barcodes prüfen</strong> in der Designer-Symbolleiste.</li>
+  <li>Wenn ein Code ungültig oder zu klein ist, korrigieren Sie seinen Inhalt oder vergrößern Sie das Objekt. Wenn ein anderes Objekt es verdeckt, bewegen Sie die Objekte auseinander und bewahren Sie den umgebenden freien Raum.</li>
+  <li>Bewahren Sie den vollständigen Code auf dem Etikett auf, überprüfen Sie ihn noch einmal und scannen Sie einen physischen Testdruck, bevor Sie einen Stapel starten.</li>
+</ol>
+<p>Die Prüfung gilt für generierte Barcode- und QR-Objekte. Ein Barcode, der Teil eines importierten Fotos oder einer PDF-Datei ist, wird von dieser Designer-Prüfung nicht dekodiert; Überprüfen Sie den Ausschnitt und scannen Sie separat einen Testdruck.</p>

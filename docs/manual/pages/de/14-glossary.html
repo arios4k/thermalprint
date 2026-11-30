@@ -1,0 +1,72 @@
+<!--
+title: Glossar und FAQ
+group: Reference
+summary: Erklärungen in einfacher Sprache zu den Druck- und Barcode-Begriffen sowie häufig gestellte Fragen.
+-->
+<p>Die gleichen Begriffe werden auch in der App erklärt: Öffnen Sie das Hauptmenü (<strong>☰</strong>) und wählen Sie <strong>Begriffe drucken</strong>.</p>
+{{figure:printing-terms|Das Fenster „Druckbegriffe“ mit einem Suchfeld und Erläuterungen, gruppiert unter „Drucker und Qualität“, „Dokumente und Bilder“ und „Barcodes und Inventar“.|Ausdrucken von Begriffen in der App, mit Suchfeld.}}
+
+<table>
+  <tr><th>Begriff</th><th>Bedeutung</th></tr>
+  <tr><td><strong>Ausrichtungsoffset</strong></td><td>Eine kleine Verschiebung in Millimetern, die den gedruckten Inhalt verschiebt, um einen Drucker zu korrigieren, der Etiketten außermittig einzieht.</td></tr>
+  <tr><td><strong>Bannerseite</strong></td><td>Eine Seite, die einige Drucksysteme vor oder nach einem Auftrag hinzufügen. ThermalPrint schaltet es aus.</td></tr>
+  <tr><td><strong>Auto-Länge</strong></td><td>Eine Etiketteneinstellung für Endlosrollen: Die gedruckte Länge richtet sich nach dem Inhalt und nicht nach einer festen Höhe.</td></tr>
+  <tr><td><strong>Stapel</strong></td><td>Drucken vieler Etiketten auf einmal, entweder aus einer Dateiwarteschlange oder aus einer in einem Design zusammengeführten Tabelle.</td></tr>
+  <tr><td><strong>Ausschneiden</strong></td><td>Inhalte, die am Papierrand abgeschnitten würden. ThermalPrint blockiert das Drucken, wenn es passiert.</td></tr>
+  <tr><td><strong>Code 128, Code 39, EAN, UPC, ITF, Codabar</strong></td><td>Lineare Barcodetypen. Siehe <a href="barcodes.html">Barcode-Referenz</a>.</td></tr>
+  <tr><td><strong>Einsperrung</strong></td><td>Die Sandbox, in der ein Snap ausgeführt wird, begrenzt die Anzahl der Dateien und Geräte, die er erreichen kann.</td></tr>
+  <tr><td><strong>Kopien</strong></td><td>Wie viele identische Etiketten für jedes Etikett gedruckt werden sollen.</td></tr>
+  <tr><td><strong>CSV</strong></td><td>Eine reine Texttabelle mit durch Kommas (oder Semikolons oder Tabulatoren) getrennten Werten. Tabellenkalkulationsprogramme exportieren es.</td></tr>
+  <tr><td><strong>TASSEN</strong></td><td>Das Common UNIX Printing System: der Standard-Linux-Dienst, der Drucker und Druckaufträge verwaltet. ThermalPrint druckt hindurch.</td></tr>
+  <tr><td><strong>Datenmatrix</strong></td><td>Ein kleiner quadratischer 2D-Barcode, gut für kleine Etiketten.</td></tr>
+  <tr><td><strong>Design</strong></td><td>Ein Etikett, das Sie im Etiketten-Designer erstellt und als <code>.thermalprint</code>-Datei gespeichert haben.</td></tr>
+  <tr><td><strong>DPI</strong></td><td>Punkte pro Zoll: Wie viele gedruckte Punkte passen in einen Zoll? Gängige Thermodrucker haben 203 oder 300 DPI.</td></tr>
+  <tr><td><strong>Treiber</strong></td><td>Die Software, die einen Druckauftrag in Befehle übersetzt, die Ihr Drucker versteht.</td></tr>
+  <tr><td><strong>FNC1</strong></td><td>Ein Steuerzeichen in GS1-Barcodes. Es markiert den Anfang der GS1-Daten und beendet ein Feld variabler Länge.</td></tr>
+  <tr><td><strong>GS1, Anwendungsidentifikator (AI)</strong></td><td>Der globale Standard für Lieferketten-Barcodes. Ein AI ist die Zahl in Klammern, z. B. <code>(01)</code> für eine Produktnummer, die angibt, was der Wert danach bedeutet.</td></tr>
+  <tr><td><strong>GTIN</strong></td><td>Global Trade Item Number: die Nummer hinter einem Produktbarcode wie EAN-13 oder UPC-A.</td></tr>
+  <tr><td><strong>Label-Fußzeile</strong></td><td>Eine optionale kleine Nachricht mit einem optionalen QR-Code, die der Etikettendesigner beim Drucken am unteren Rand der von Ihnen gestalteten Etiketten hinzufügt. Importierte Etiketten bekommen nie eines. Siehe <a href="designer.html#label-footer">Label-Fußzeile</a>.</td></tr>
+  <tr><td><strong>Medien</strong></td><td>Das vom Druckertreiber angebotene Papierformat (hier Etikett), z. B. 4 × 6 Zoll.</td></tr>
+  <tr><td><strong>Objekt</strong></td><td>Ein Element auf einem Etikett: ein Textfeld, ein Barcode, ein QR-Code, eine Form oder ein Bild.</td></tr>
+  <tr><td><strong>Platzhalter</strong></td><td>Eine <code>${name}</code>-Markierung in einem Design, die beim Zeichnen des Etiketts durch einen Wert ersetzt wird.</td></tr>
+  <tr><td><strong>Portal</strong></td><td>Ein Desktop-Dienst, der es einer Sandbox-App ermöglicht, von Ihnen ausgewählte Dateien zu öffnen oder zu speichern, z. B. die Dateiauswahl.</td></tr>
+  <tr><td><strong>PPD</strong></td><td>Eine Datei, die die Funktionen und Papierformate eines Druckers in CUPS beschreibt.</td></tr>
+  <tr><td><strong>Profil</strong></td><td>Die Einstellungen, die ThermalPrint für einen Drucker speichert.</td></tr>
+  <tr><td><strong>QR-Code</strong></td><td>Ein quadratischer 2D-Barcode, der Webadressen und Text enthalten kann.</td></tr>
+  <tr><td><strong>Ruhezone</strong></td><td>Der leere Rand um einen Barcode, den ein Scanner benötigt, um seine Kanten zu finden.</td></tr>
+  <tr><td><strong>Warteschlange (Druckwarteschlange)</strong></td><td>Die Liste der Etiketten, die in Importieren auf den Druck warten. Außerdem ein Druckername in CUPS.</td></tr>
+  <tr><td><strong>Rohdruck</strong></td><td>Druckerbefehle direkt an einen kompatiblen Drucker senden. Raw ZPL und TSPL erfordern eine Raw-CUPS-Warteschlange unter Linux oder eine Windows-Warteschlange, die RAW-Jobs akzeptiert.</td></tr>
+  <tr><td><strong>Gedrehtes Drucken</strong></td><td>Eine Etikettendesigner-Option: Entwerfen Sie ein Etikett auf der Seite, sodass der breite Inhalt gerade gelesen werden kann, und drehen Sie es beim Drucken um 90°, damit es in das geladene Etikettenmaterial passt.</td></tr>
+  <tr><td><strong>Seriennummer</strong></td><td>Eine mit <code>${serial}</code> gedruckte Zählzahl.</td></tr>
+  <tr><td><strong>SSCC</strong></td><td>Serieller Versandbehältercode: eine 18-stellige Nummer, die eine Palette oder ein Paket identifiziert.</td></tr>
+  <tr><td><strong>Thermodrucker</strong></td><td>Ein Drucker, der durch Hitze Markierungen auf Spezialpapier erzeugt und daher weder Tinte noch Toner benötigt.</td></tr>
+  <tr><td><strong>Schwellenwert</strong></td><td>Jedes Pixel wird vollständig schwarz oder weiß. Es kann dünne Barcode-Bars beschädigen.</td></tr>
+  <tr><td><strong>Verarbeiteter Ordner</strong></td><td>Ein Unterordner namens <code>Processed</code> im Überwachungsordner. Wenn die Matching-Option aktiviert ist, werden gedruckte Etiketten dorthin verschoben.</td></tr>
+  <tr><td><strong>Ordner überwachen</strong></td><td>Ein Ordner, in dem ThermalPrint nach neuen Etikettendateien sucht, die zur Warteschlange hinzugefügt werden sollen.</td></tr>
+  <tr><td><strong>TSPL</strong></td><td>TSC-Druckersprache: Befehle, die viele kostengünstige Thermoetikettendrucker direkt verstehen.</td></tr>
+  <tr><td><strong>ZPL</strong></td><td>Zebra-Programmiersprache: Befehle, die einige Etikettendrucker direkt verstehen.</td></tr>
+</table>
+
+<h2>Häufig gestellte Fragen</h2>
+<h3>Funktioniert ThermalPrint mit meinem Drucker?</h3>
+<p>Wenn Ihr Drucker in CUPS unter Linux oder in den Windows-Druckereinstellungen konfiguriert ist und der Treiber Ihr Papier- oder Etikettenformat anbietet, wählen Sie es im Druckcenter aus. Für Laser- oder Tintenstrahldrucker wird jedes vom Drucker unterstützte Papierformat angeboten, z. B. Letter, Legal oder A4; Sie können ein Etikett pro Seite drucken oder <strong>Datei → Auf ein Blatt drucken…</strong> verwenden, um mehrere Etiketten auf einer Seite anzubringen. Raw ZPL benötigt einen Drucker, der ZPL versteht, und eine Warteschlange, die Raw-Jobs akzeptiert.</p>
+<h3>Kann es Porto drucken?</h3>
+<p>Nein. ThermalPrint bereitet Etiketten vor und druckt sie. Es wird kein Porto gekauft, es werden keine Sendungsverfolgungsnummern erstellt und es wird keine Verbindung zu Anbieter- oder Marktplatzkonten hergestellt.</p>
+<h3>Warum unterscheidet sich die Vorschau von meinem gedruckten Etikett?</h3>
+<p>Die Vorschau zeigt genau, was gesendet wird. Unterschiede ergeben sich aus dem Drucker: seiner Kalibrierung, der Dunkelheit, den Rändern oder der eingelegten Rolle. Verwenden Sie den <a href="print-center.html#alignment-and-printer-profiles">Ausrichtungstest</a> und drucken Sie ein Etikett vor einer Rolle.</p>
+<h3>Ist es kostenlos?</h3>
+<p>Ja. ThermalPrint ist unter Linux und Windows kostenlos, während die Microsoft Store-Version keinen Preis, keine Testversion und nichts zum Freischalten hat. Der Quellcode ist unter der MIT-Lizenz auf beiden Plattformen offen und wurde von Alexis Rios-Negron erstellt. Wenn es für Sie nützlich war, denken Sie bitte über eine <a href="https://paypal.me/AlexisRios">Spende in beliebiger Höhe über PayPal</a> nach. Weitere Möglichkeiten zur Unterstützung finden Sie unter <a href="index.html#support">ThermalPrint unterstützen</a>.</p>
+<h3>Kann ich ein Etikett erstellen, das so lang ist wie sein Inhalt?</h3>
+<p>Ja: Aktivieren Sie <strong>Automatische Länge (kontinuierliche Rolle)</strong> auf der Registerkarte <strong>Beschriftung</strong> des Eigenschaftenfensters. Siehe <a href="designer.html#labels-with-no-fixed-length">Etiketten ohne feste Länge</a>.</p>
+<h3>Wie drucke ich 100 nummerierte Etiketten?</h3>
+<p>Geben Sie <code>${serial:4}</code> in ein Text- oder Barcodeobjekt ein und verwenden Sie dann <strong>Datei → Nummernbereich drucken…</strong>. Siehe <a href="designer.html#numbered-runs-and-sheets">Nummerierte Läufe und Bögen</a>.</p>
+<h3>Wie bringe ich mehrere Etiketten auf ein A4-Blatt?</h3>
+<p>Verwenden Sie <strong>Datei → Auf ein Blatt drucken…</strong>, wählen Sie das Papier aus, z. B. Letter, Legal oder A4, und klicken Sie auf <strong>So viele wie möglich anpassen</strong>. Sie können es ausdrucken oder als PDF speichern.</p>
+<h3>Kann es GS1- oder Palettenetiketten (SSCC) erstellen?</h3>
+<p>Ja, mit den Barcodetypen GS1-128 und GS1 Data Matrix und dem SSCC-Helfer. Siehe <a href="barcodes.html#gs1-barcodes">GS1-Barcodes</a>.</p>
+<h3>Wo werden meine Vorlagen, Logos, Schriftarten und Adressen gespeichert?</h3>
+<p>Im Einstellungsordner von ThermalPrint; siehe <a href="settings.html#where-your-data-lives">Wo Ihre Daten gespeichert sind</a>. Kopieren Sie diese Ordner, um sie auf einen anderen Computer zu verschieben.</p>
+<h3>Kann ThermalPrint überprüfen, ob ein Barcode gescannt wird?</h3>
+<p>Nein. Es prüft, ob der Wert für den Typ gültig ist und ob die Balken breit genug zum Drucken sind, liest den Barcode jedoch nicht zurück. Scannen Sie das erste physische Etikett.</p>
+<h3>Wie ändere ich die Sprache?</h3>
+<p>ThermalPrint folgt Ihrer Systemsprache (Spanisch, Deutsch, Französisch, Portugiesisch oder Italienisch; ansonsten Englisch). Ändern Sie Ihre Systemsprache und starten Sie die App neu.</p>

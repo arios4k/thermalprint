@@ -1,0 +1,271 @@
+<!--
+title: Diseñador de etiquetas
+group: The app
+summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que coincida exactamente con su material.
+-->
+<p>El <strong>Diseñador de etiquetas</strong> es para etiquetas que usted mismo hace: etiquetas de estantería, etiquetas de precio, pegatinas de inventario, etiquetas de dirección de remitente, etiquetas de envío y más. El lienzo tiene el tamaño exacto de tu etiqueta, medido en milímetros, por lo que lo que ves es lo que obtiene la impresora.</p>
+
+{{figure:designer-annotated|Diseñador de etiquetas, con su barra de herramientas, paleta de elementos, lienzo, panel de propiedades, barra de estado y barra lateral|El Diseñador de etiquetas actual, mostrado con una etiqueta de envío ficticia.}}
+
+<h2>Iniciar una etiqueta</h2>
+<ul>
+  <li><strong>En blanco:</strong> elija <strong>Archivo → Nueva etiqueta</strong> o <strong>Crear nueva etiqueta</strong> en Inicio. Una etiqueta en blanco mide 101,6 × 152,4 mm (4 × 6 pulgadas).</li>
+  <li><strong>Desde una plantilla:</strong> elija una en la pantalla de inicio o abra el menú de plantilla (el último icono en la paleta de elementos). Las plantillas son etiquetas ordinarias que puedes cambiar libremente. Se abren como <em>no guardados</em>, así que guárdelos con su propio nombre para conservar sus ediciones. Los diseños que guardó con <strong>Archivo → Guardar como plantilla…</strong> se enumeran en <em>Sus plantillas</em> en el mismo menú (ver más abajo).</li>
+  <li><strong>Desde un diseño guardado:</strong> presione <strong>Abrir</strong>, suelte un archivo <code>.thermalprint</code> en la ventana o haga doble clic en uno en su administrador de archivos.</li>
+</ul>
+
+<h2 id="label-tab">Configuración de etiquetas</h2>
+<p>Abra la pestaña <strong>Etiqueta</strong> del panel de propiedades. Es la pestaña que está a la vista cuando no hay nada seleccionado; haz clic en una parte vacía del lienzo para anular la selección de todo.</p>
+<table>
+  <tr><th>Campo</th><th>Significado</th></tr>
+  <tr><td><strong>Nombre de la etiqueta</strong></td><td>El título del diseño. Se utiliza cuando guarda y en sus impresiones recientes.</td></tr>
+  <tr><td><strong>Tamaño del papel de la impresora</strong></td><td>Cada tamaño de papel y etiqueta que admite la impresora seleccionada, como 4 × 6 pulgadas en una impresora de etiquetas o Carta y Legal en una impresora de oficina. Al elegir uno, se establece la etiqueta en ese tamaño y se selecciona el mismo papel en el Centro de impresión. <em>Tamaño personalizado</em> se muestra cuando la etiqueta no coincide con ninguno de ellos. Ctrl+Z deshace el cambio.</td></tr>
+  <tr><td><strong>Ancho</strong> y <strong>Alto</strong></td><td>El tamaño de la etiqueta en milímetros. En una etiqueta redonda hay un campo, <strong>Diámetro</strong>. Con <strong>Girar 90° al imprimir</strong>, son el lienzo tal como lo diseñas, volteado de lado.</td></tr>
+  <tr><td><strong>Etiqueta redonda (troquelada)</strong></td><td>Opcional, listo para comenzar. Hace que el área impresa sea el círculo más grande que sostiene el lienzo y deja las esquinas del cuadrado en blanco. Ver <a href="#round-labels">Etiquetas redondas</a>.</td></tr>
+  <tr><td><strong>Girar 90° al imprimir</strong></td><td>Opcional, listo para comenzar. Diseñe una etiqueta ancha de lado para que el texto se lea recto e imprímala girada 90° para que se ajuste al material de etiquetas cargado. Consulte <a href="designer.html#rotated-printing">Impresión rotada</a>. Cuando está activado, aparece <strong>Girar hacia el otro lado</strong>.</td></tr>
+  <tr><td><strong>Variable de serie</strong></td><td>El número inicial de <code>${serial}</code>. Ver <a href="objects.html#dynamic-text-date-and-serial-number">Texto dinámico</a>. El rango de números y las ventanas de hojas comienzan desde allí.</td></tr>
+  <tr><td><strong>Longitud automática (rollo continuo)</strong></td><td>Imprima sólo durante el tiempo que el contenido lo necesite. Ver <a href="designer.html#labels-with-no-fixed-length">Etiquetas sin longitud fija</a>. Cuando está activado, aparecen <strong>Margen inferior</strong> y una lectura de <strong>Longitud impresa</strong>. No está disponible con impresión rotada.</td></tr>
+  <tr><td><strong>Tamaño de cuadrícula</strong></td><td>El espaciado de la rejilla guía en milímetros (0,5 a 50; 5 para empezar).</td></tr>
+  <tr><td><strong>Copias</strong></td><td>Cuántas copias de esta etiqueta Imprimir envía de una sola vez (1 a 999; 1 para comenzar). No se guarda en el diseño y no se aplica a tiradas, lotes u hojas numeradas, que tienen sus propios conteos. Las etiquetas impresas automáticamente siempre imprimen una copia.</td></tr>
+</table>
+<p>Si el tamaño de la etiqueta no coincide con el medio de la impresora seleccionada, la línea de nota debajo del lienzo lo indica y ofrece <strong>Hacer coincidir la etiqueta con el medio de la impresora</strong>. Ese botón cambia el tamaño del lienzo al material de la impresora sin mover ni cambiar el tamaño de los objetos, y <kbd>Ctrl</kbd>+<kbd>Z</kbd> lo deshace. Si desea utilizar una etiqueta más pequeña, elija el material correspondiente en el <a href="print-center.html">Centro de impresión</a>.</p>
+
+<h2 id="toolbar">La barra de herramientas</h2>
+<p>Cada botón de la barra de herramientas tiene un icono y un nombre. Los botones están agrupados de izquierda a derecha y <strong>Imprimir</strong> se encuentra solo en el extremo derecho, por lo que la acción principal siempre está en el mismo lugar. Si la ventana es demasiado estrecha para cada botón, la fila se desplaza hacia los lados en lugar de ajustarse, por lo que el lienzo mantiene su espacio. El número de copias que envía Imprimir se establece en la <a href="#label-tab">pestaña Etiqueta</a>.</p>
+<table>
+  <tr><th>Grupo</th><th>Control</th><th>Qué hace</th></tr>
+  <tr><td rowspan="3">Documento</td><td><strong>Archivo</strong></td><td>Un menú con:
+    <ul>
+      <li><em>Nueva etiqueta</em>: inicia una etiqueta vacía. Si el diseño actual tiene cambios no guardados, se le preguntará primero.</li>
+      <li><em>Guardar como…</em>: guarda el diseño con un nuevo nombre de archivo.</li>
+      <li><em>Guardar como plantilla…</em>: mantiene el diseño en el menú Plantillas, con el nombre de la etiqueta. Consulta <a href="#your-own-templates">Tus propias plantillas</a>.</li>
+      <li><em>Galería de plantillas…</em>: explore las plantillas integradas y las suyas propias, con vistas previas. Ver <a href="#the-template-gallery">La galería de plantillas</a>.</li>
+      <li><em>Imprimir en una hoja…</em>: coloque varias etiquetas en una página de cualquier tamaño de papel que admita la impresora.</li>
+      <li><em>Imprimir un rango de números…</em>: imprime etiquetas numeradas por <code>${serial}</code> con un inicio, un paso y un conteo. Ver <a href="#numbered-runs-and-sheets">Tiradas y hojas numeradas</a>.</li>
+      <li><em>Impresión por lotes desde CSV…</em>: imprima una etiqueta por fila de una hoja de cálculo, llenando <code>${column}</code> marcadores de posición. Consulte <a href="batch.html">Impresión por lotes</a>.</li>
+    </ul></td></tr>
+  <tr><td><strong>Abrir</strong></td><td>Abrir un diseño de etiqueta guardado.</td></tr>
+  <tr><td><strong>Guardar</strong></td><td>Guarde el diseño (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Un diseño que nunca se guardó solicita un nombre de archivo.</td></tr>
+  <tr><td>Editar</td><td>Deshacer/Rehacer</td><td>Deshacer (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) o rehacer (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) el último cambio. Cada botón aparece atenuado cuando no hay nada que deshacer o rehacer.</td></tr>
+  <tr><td rowspan="3">Acercar</td><td>Alejar / Acercar</td><td>Ampliar del 25 % al 500 %. Arrastre con el <strong>botón central del ratón</strong> para realizar una panorámica.</td></tr>
+  <tr><td>El porcentaje de zoom</td><td>Muestra el zoom actual; haga clic en él para volver al 100 %.</td></tr>
+  <tr><td>Vista previa de ajuste</td><td>Ajuste la etiqueta al lienzo al 100 % y restablezca la panorámica.</td></tr>
+  <tr><td rowspan="3">Menús</td><td><strong>Ver</strong></td><td>Un menú con:
+    <ul>
+      <li><em>Mostrar cuadrícula</em>: dibuja la cuadrícula guía. Establezca su espaciado con <em>Tamaño de cuadrícula</em> en la <a href="#label-tab">pestaña Etiqueta</a>.</li>
+      <li><em>Ajustar a la cuadrícula</em>: mueve y cambia el tamaño en pasos de una quinta parte del tamaño de la cuadrícula.</li>
+      <li><em>Guías inteligentes</em>: ajuste los bordes y centros de otros objetos mientras los arrastra.</li>
+      <li><em>Mostrar área imprimible</em>: sombrea el borde en el que tu impresora no puede imprimir, más tu margen seguro. Consulte <a href="#the-printable-area">El área imprimible</a>.</li>
+      <li><em>Margen seguro</em>: mantenga el contenido a esta distancia del borde de la etiqueta, en milímetros. Está sombreado en el lienzo y los objetos que contiene están marcados, incluso cuando el controlador de la impresora informa que no hay bordes no imprimibles. Se recuerda para cada impresora.</li>
+      <li><em>Panel de propiedades</em>: muestra u oculta el panel de propiedades a la derecha.</li>
+      <li><em>Centrar el lienzo</em>: oculta el panel de navegación y propiedades para darle más espacio al lienzo.</li>
+    </ul></td></tr>
+  <tr><td><strong>Exportar</strong></td><td>Guarde el diseño como un <em>documento PDF</em>, <em>imagen PNG</em>, <em>vector SVG</em>, <em>etiqueta ZPL</em> o <em>etiqueta TSPL</em>. El menú también elige cómo se imprimen las etiquetas: a través del controlador de la impresora, o como ZPL sin formato o TSPL sin formato para impresoras que las comprendan. Consulte <a href="export.html">Exportar</a>. Las exportaciones nunca incluyen el pie de página de la etiqueta.</td></tr>
+  <tr><td><strong>Etiqueta</strong></td><td>Un menú con:
+    <ul>
+      <li><em>Pie de página de etiqueta…</em>: abre la pestaña <strong>Pie de página</strong> del panel de propiedades, mostrando el panel si está oculto. El elemento dice <em>Pie de página de etiqueta (activado)…</em> mientras el pie de página está activado. Consulte <a href="#label-footer">Pie de página de etiqueta</a>.</li>
+      <li><em>Verificar códigos de barras</em>: verifique cada código de barras y código QR para ver si tiene contenido válido, el tamaño en el DPI seleccionado, limpia el espacio, la superposición y el recorte, e informa el resultado debajo del lienzo. Consulte <a href="#code-preflight">Comprobación de códigos de barras y códigos QR</a>.</li>
+      <li><em>Lienzo de enfoque</em>: el mismo interruptor que en el menú Ver.</li>
+    </ul></td></tr>
+  <tr><td>Acción principal</td><td><strong>Imprimir</strong></td><td>Imprima la etiqueta en la impresora y el medio elegido en el <a href="print-center.html">Centro de impresión</a>, o envíe ZPL o TSPL sin formato cuando se elija uno de ellos en el menú Exportar. La impresión aparece atenuada cuando un código de barras o un código QR se superpone a otro objeto y se vuelve a encender por sí solo una vez que se separan. Consulte <a href="#overlap-warning">Cuando un código se superpone a otro objeto</a>. La cantidad de copias que envía se establece en la <a href="#label-tab">pestaña Etiqueta</a>.</td></tr>
+</table>
+
+<h2>La paleta de elementos</h2>
+<p>La columna de iconos de la izquierda agrega objetos. Haga clic en uno y el nuevo objeto aparecerá en el lienzo, seleccionado y listo para editar.</p>
+<table>
+  <tr><th>Icono (de arriba a abajo)</th><th>Agrega</th></tr>
+  <tr><td>T</td><td>Un cuadro de texto.</td></tr>
+  <tr><td>Tarjeta de dirección</td><td>Un bloque de texto de varias líneas precargado como una dirección.</td></tr>
+  <tr><td>Código de barras</td><td>Un código de barras (Código 128 para comenzar; cambie el tipo en las propiedades).</td></tr>
+  <tr><td>QR</td><td>Un código QR.</td></tr>
+  <tr><td>Rectángulo, elipse, línea</td><td>Formas básicas.</td></tr>
+  <tr><td>Dos iconos divisores</td><td>Una línea divisoria horizontal o vertical.</td></tr>
+  <tr><td>Imagen</td><td>Una imagen o logotipo de un archivo.</td></tr>
+  <tr><td>Libreta de direcciones (tarjeta con una persona)</td><td>Un menú de direcciones guardadas para agregar como texto. Consulte <a href="objects.html#address-book">Libreta de direcciones</a>.</td></tr>
+  <tr><td>Triángulo de advertencia</td><td>Símbolos de envío y sus logotipos guardados. Consulte <a href="objects.html#symbols-and-logos">Símbolos y logotipos</a>.</td></tr>
+  <tr><td>Último icono</td><td>El menú de plantilla.</td></tr>
+</table>
+<p>Cada tipo de objeto tiene su propia sección de página en <a href="objects.html">Objetos</a>. Cada paleta y botón de propiedades es un ícono con un nombre accesible: coloque el cursor sobre él para leer el nombre y los lectores de pantalla anunciarán el mismo texto.</p>
+
+<h2>Trabajando en el lienzo</h2>
+<ul>
+  <li><strong>Seleccionar:</strong> haga clic en un objeto. <kbd>Shift</kbd>+clic agrega o elimina objetos de la selección. Haga clic en un lugar vacío para anular la selección.</li>
+  <li><strong>Mover:</strong> arrastra el objeto.</li>
+  <li><strong>Cambiar tamaño:</strong> arrastre el <strong>controlador cuadrado</strong> en la esquina inferior derecha. Cambia de tamaño según la dirección del objeto, incluso cuando se gira.</li>
+  <li><strong>Girar:</strong> arrastre el <strong>controlador redondo</strong> sobre el objeto. Mantenga presionado <kbd>Shift</kbd> para saltar a pasos de 15°. Para obtener un ángulo exacto, escríbalo en <strong>Rotación</strong>; grados fraccionarios como trabajo de 23,5°.</li>
+  <li><strong>Cuadrícula y ajuste:</strong> activa <em>Mostrar cuadrícula</em> para ver una cuadrícula guía y <em>Ajustar a cuadrícula</em> para que el movimiento aterrice en ella. La pestaña <strong>Etiqueta</strong> → <strong>Tamaño de cuadrícula</strong> establece el espaciado en milímetros (5 mm para comenzar); el chasquido se mueve en pasos de una quinta parte.</li>
+  <li><strong>Guías inteligentes:</strong> con <em>Ver → Guías inteligentes</em> activado, un objeto arrastrado se ajusta a los bordes y centros de los otros objetos y al centro de la etiqueta, y las líneas magenta muestran con qué se alineó.</li>
+  <li><strong>Empujar con el teclado:</strong> las teclas de flecha mueven la selección 0,1 mm y <kbd>Shift</kbd>+flecha 1 mm.</li>
+  <li><strong>Bloquear:</strong> marque <strong>Bloquear posición y tamaño</strong> para proteger un objeto. Un objeto bloqueado no se puede arrastrar, cambiar de tamaño, rotar, empujar ni eliminar del lienzo hasta que lo desbloquees.</li>
+</ul>
+<p>La línea sobre el lienzo te recuerda: <em>Arrastra para mover · cuadrado para cambiar el tamaño · círculo para rotar · Mayús: 15°</em>.</p>
+{{figure:rotation|Un código QR girado 23,5 grados en el lienzo de la etiqueta, con su asa de rotación|Girar un objeto libremente. El campo Rotación acepta ángulos exactos y fraccionarios.}}
+
+<h2 id="the-properties-panel">El panel de propiedades</h2>
+<p>El panel de la derecha tiene tres pestañas, por lo que solo verás la configuración de aquello en lo que estás trabajando:</p>
+<table>
+  <tr><th>Pestaña</th><th>Qué contiene</th></tr>
+  <tr><td><strong>Objeto</strong></td><td>La configuración del objeto seleccionado. Se abre solo cuando seleccionas algo.</td></tr>
+  <tr><td><strong>Etiqueta</strong></td><td>El nombre, el tamaño, la impresión rotada, el número de serie, la longitud automática y la cuadrícula de la etiqueta. Consulte <a href="#label-tab">Configuración de etiquetas</a>.</td></tr>
+  <tr><td><strong>Pie de página</strong></td><td>El pie de página de la etiqueta opcional. Consulte <a href="#label-footer">Pie de página de etiqueta</a>.</td></tr>
+</table>
+<p>Con un objeto seleccionado, la pestaña <strong>Objeto</strong> muestra:</p>
+<ul>
+  <li>Una lista de <strong>objetos</strong> para saltar a cualquier objeto, incluidos los que están ocultos detrás de otros.</li>
+  <li><strong>X</strong>, <strong>Y</strong>, <strong>W</strong>, <strong>H</strong> y <strong>Rotación</strong>: posición exacta y tamaño en milímetros.</li>
+  <li>Configuración de contenido para ese tipo de objeto (texto, valor y tipo de código de barras, contenido QR, trazo).</li>
+  <li><strong>Adelante</strong> y <strong>Atrás</strong> para cambiar qué objeto está en la parte superior, <strong>Duplicar</strong> y <strong>Eliminar</strong>.</li>
+</ul>
+<p>Con varios objetos seleccionados, el panel muestra el recuento y las herramientas para organizarlos. Oculte el panel con <em>Ver → Panel de propiedades</em>.</p>
+{{figure:designer-arrange|Cuatro objetos de texto seleccionados en el Diseñador de etiquetas, con los botones Alinear, Distribuir uniformemente y Centrar en la etiqueta en el panel de propiedades|Varios objetos seleccionados. El panel ofrece alineación, espaciado uniforme, centrado, bloqueo y eliminación.}}
+<table>
+  <tr><th>Herramienta</th><th>Qué hace</th></tr>
+  <tr><td><strong>Alinear</strong>: izquierda, centro, derecha, arriba, medio, abajo</td><td>Alinea los objetos seleccionados entre sí.</td></tr>
+  <tr><td><strong>Distribuir uniformemente</strong>: horizontalmente, verticalmente</td><td>Igualiza los espacios entre tres o más objetos. Los dos objetos más externos permanecen donde están.</td></tr>
+  <tr><td><strong>Centrar en la etiqueta</strong></td><td>Centra la selección como un grupo en la etiqueta, horizontal o verticalmente. Un solo objeto tiene los mismos botones.</td></tr>
+  <tr><td><strong>Bloquear todo</strong> / <strong>Desbloquear todo</strong></td><td>Bloquea o desbloquea cada objeto seleccionado.</td></tr>
+  <tr><td><strong>Eliminar seleccionados</strong></td><td>Elimina los objetos desbloqueados en la selección.</td></tr>
+</table>
+<p>Estas herramientas son botones de íconos: coloque el cursor sobre uno para ver su nombre y los lectores de pantalla anunciarán el mismo nombre. Cada uno de ellos omite los objetos bloqueados. Un solo objeto también tiene <strong>Girar 90°</strong> (un cuarto de vuelta en el sentido de las agujas del reloj) y <strong>Voltear horizontalmente</strong> / <strong>Voltear verticalmente</strong>, que lo reflejan antes de girarlo.</p>
+
+<h2 id="notes-under-the-canvas">Notas bajo el lienzo</h2>
+<p>La barra debajo del lienzo muestra el nombre, el tamaño, el zoom y el recuento de objetos de la etiqueta, luego el último mensaje de estado. Debajo, una línea muestra la nota más importante sobre el diseño, como un objeto en el borde no imprimible de la impresora, un tamaño de etiqueta que no coincide con el medio de la impresora o un pie de página que se omitió. Las advertencias son lo primero, en color ámbar con una señal de advertencia; La información sigue en gris con una <em>i</em>. Cuando hay más notas, <strong>Más notas (N)</strong> las enumera todas y <strong>Ocultar otras notas</strong> las vuelve a plegar. Los botones que corrigen una nota, como <strong>Hacer coincidir la etiqueta con el soporte de la impresora</strong>, aparecen justo debajo de ella.</p>
+
+<h2>Guardado y mensaje de cambios no guardados</h2>
+<p>Los diseños se guardan como archivos <code>.thermalprint</code>. Son editables, versionados e incluyen imágenes incrustadas, por lo que un diseño es un único archivo que puede copiar o enviar por correo electrónico. La barra de estado muestra <em>No guardado</em> cuando hay cambios.</p>
+<p>Siempre que una acción reemplace su diseño actual (Nuevo, Abrir, elegir una plantilla, una impresión anterior o cerrar la aplicación), ThermalPrint pregunta primero:</p>
+{{figure:save-changes|El cuadro de diálogo Guardar cambios con los botones Cancelar, Descartar y Guardar y un campo de nombre de etiqueta|¿El guardado cambia? inmediato. Cancelar sigue funcionando; Descartar descarta los cambios; Guardar los guarda.}}
+<p>Si falla al guardar o cancelas el selector de archivos, tu diseño permanece abierto y sin cambios.</p>
+
+<h2>La galería de plantillas</h2>
+<p><strong>Archivo → Galería de plantillas…</strong> muestra cada plantilla integrada y cada plantilla que guardó como una pequeña vista previa, con un cuadro de búsqueda. Haga clic en una tarjeta para abrirla como una copia no guardada; el botón de papelera debajo de una de tus propias plantillas lo elimina.</p>
+{{figure:designer-gallery|La ventana de la galería de plantillas con vistas previas de las plantillas integradas.|La galería de plantillas. Las vistas previas aparecen unas pocas a la vez, por lo que la ventana se abre al mismo tiempo.}}
+<p>El icono <strong>Elegir una plantilla de etiqueta</strong> de la paleta de elementos abre los mismos diseños integrados que un menú compacto. Incluye <strong>indicador de cable</strong>, <strong>precio y código de barras</strong>, <strong>código de barras de estante</strong> y <strong>QR de producto pequeño</strong>, cada uno con un icono correspondiente. Al elegir una plantilla, se le preguntará sobre los cambios no guardados antes de reemplazar su etiqueta.</p>
+{{figure:designer-templates|El menú de plantillas con las diecisiete plantillas integradas, cada una con un icono correspondiente|Utilice el menú de plantillas para realizar una elección rápida o la galería para obtener vistas previas más grandes.}}
+<table>
+  <tr><th>Plantilla</th><th>Tamaño inicial</th><th>Úselo para</th></tr>
+  <tr><td>Bandera de cable</td><td>76,2 × 25,4 mm</td><td>Identificadores de cable repetidos separados por una línea de plegado.</td></tr>
+  <tr><td>Precio y código de barras</td><td>76,2 × 50,8 mm</td><td>Un nombre de producto y precio con un código de barras de material.</td></tr>
+  <tr><td>Código de barras del estante</td><td>101,6 × 38,1 mm</td><td>Una ubicación en el estante y un código de barras de existencias.</td></tr>
+  <tr><td>QR de producto pequeño</td><td>38,1 × 25,4 mm</td><td>Un identificador de producto compacto y un código QR.</td></tr>
+  <tr><td>Ronda 2 en</td><td>50,8 × 50,8 mm</td><td>Un código QR y un código de producto en una pegatina redonda de 2 pulgadas. La etiqueta se abre con <strong>Etiqueta redonda (troquelada)</strong> activada; consulte <a href="#round-labels">Etiquetas redondas</a>.</td></tr>
+  <tr><td>Texto de borde redondo</td><td>50,8 × 50,8 mm</td><td>Letras curvas a lo largo de la parte superior e inferior de una pegatina redonda de 2 pulgadas; consulte <a href="#curved-text">Texto curvo</a>.</td></tr>
+</table>
+<p>Reemplace los nombres de las muestras, los precios, los identificadores y el contenido del código antes de imprimir. Haga coincidir las dimensiones del diseño con el material y el material de impresión reales.</p>
+
+<h2>Tus propias plantillas</h2>
+<p>Cuando reutilices un diseño, elige <strong>Archivo → Guardar como plantilla…</strong>. El diseño se almacena en una carpeta <code>templates</code> dentro de la carpeta de configuración de ThermalPrint, que lleva el nombre de la etiqueta, y aparece en <em>Tus plantillas</em> en el menú de plantillas junto a las integradas. Al elegir uno, se abre una copia no guardada, por lo que la plantilla en sí nunca cambia. Guardar una plantilla con un nombre que ya usó la reemplaza y el botón de papelera al lado de la plantilla la elimina. Puedes quedarte con hasta 100.</p>
+
+<h2 id="rotated-printing">Impresión rotada</h2>
+<p>Las etiquetas generalmente se diseñan tal como salen de la impresora: una etiqueta de 4 × 6 pulgadas tiene un diseño alto, 101,6 mm de ancho y 152,4 mm de largo. Algunas etiquetas están diseñadas para leerse de lado, con contenido amplio, como una dirección larga, un código de barras grande o el nombre de un producto en el lado largo. La <strong>impresión rotada</strong> le permite diseñar una etiqueta de lado, de modo que el texto se lea recto mientras trabaja, y la gira 90° cuando se imprime para que aún se ajuste al material de etiquetas tal como está cargada. Es opcional y está listo para empezar; las etiquetas sin él se imprimen exactamente como se diseñaron.</p>
+<ol>
+  <li>No seleccione nada (haga clic en una parte vacía del lienzo) y abra la pestaña <strong>Etiqueta</strong> del panel de propiedades.</li>
+  <li>Marque <strong>Girar 90° al imprimir</strong>. El lienzo gira de lado: una etiqueta de 4 × 6 pasa a tener 152,4 mm de ancho y 101,6 mm de alto. El material de etiquetas no cambia y los objetos mantienen sus posiciones, por lo que es posible que desee moverlos. <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshace el cambio.</li>
+  <li>Diseñar la etiqueta. Un cartel azul de <strong>Impresión rotada</strong> en la parte superior del lienzo le recuerda que la etiqueta se gira cuando se imprime y le indica el tamaño en el que se imprime.</li>
+  <li>Consulta la tarjeta <strong>Tal como está impreso</strong> en la esquina inferior derecha del lienzo. Muestra la etiqueta tal como sale de la impresora. La etiqueta se gira en el sentido de las agujas del reloj para comenzar; Si mira en la dirección equivocada, marque <strong>Girar en la otra dirección</strong>.</li>
+  <li>Imprima como de costumbre. Una nota encima de los controles de impresión dice que Imprimir gira la etiqueta 90° para que encaje.</li>
+</ol>
+{{figure:designer-rotated|El Diseñador de etiquetas con impresión rotada en: una etiqueta ancha en el lienzo, el banner de impresión rotada encima, Girar 90° al imprimir marcado en la pestaña Etiqueta y la tarjeta Como impresa que muestra la etiqueta en posición vertical.|Impresión rotada: la etiqueta está diseñada de lado, el banner dice que se gira cuando se imprime y la tarjeta Como impresa en la esquina muestra cómo sale de la impresora.}}
+<p>La rotación se aplica en todos los lugares donde la etiqueta va a la impresora: <strong>Impresión</strong>, tiradas numeradas, lotes de hojas de cálculo, <strong>Impresión en una hoja</strong>, ZPL y TSPL. La verificación del tamaño con respecto al medio de la impresora, el borde no imprimible de la impresora y el desplazamiento de alineación utilizan la etiqueta impresa, por lo que el borde sombreado en el lienzo aparece en los bordes que realmente se ven afectados. Las exportaciones <strong>PDF</strong>, <strong>PNG</strong> y <strong>SVG</strong> permanecen tal como las diseñó. La configuración se guarda en el archivo <code>.thermalprint</code>. La <strong>longitud automática</strong> no está disponible con la impresión rotada.</p>
+<div class="callout tip"><p>Si hizo una etiqueta del tamaño de su papel volteada de lado, por ejemplo 152,4 × 101,6 mm mientras la impresora tiene soportes de 4 × 6 pulgadas, la advertencia de tamaño debajo del lienzo ofrece <strong>Usar impresión rotada</strong>. Mantiene su diseño tal como está y lo rota cuando se imprime.</p></div>
+<p>La impresión rotada solo se realiza en Diseñador de etiquetas. Para convertir un PDF o una imagen descargados, utilice <strong>Rotación</strong> en <a href="import.html">Importar y convertir</a>.</p>
+
+<h2 id="labels-with-no-fixed-length">Etiquetas sin longitud fija</h2>
+<p>En un rollo continuo la etiqueta debe ser tan larga como su contenido. En la pestaña <strong>Etiqueta</strong>, marque <strong>Longitud automática (rollo continuo)</strong>: la longitud impresa se convierte en el borde inferior de cualquier objeto más el <strong>margen inferior</strong> (2 mm para comenzar), y la barra de estado y <em>Longitud impresa</em> muestran el resultado. Úselo con medios <em>personalizados</em> en el <a href="print-center.html">Centro de impresión</a>. El lienzo mantiene la altura que estableciste para editar.</p>
+
+<h2 id="round-labels">Etiquetas redondas</h2>
+<p>Los adhesivos troquelados redondos, como las etiquetas térmicas circulares de 2 pulgadas para envíos y etiquetas de productos, se imprimen como cualquier otro material. La pegatina es un círculo cortado dentro de un trozo cuadrado de material; con la <strong>Etiqueta redonda (troquelada)</strong> activada, ThermalPrint imprime solo el círculo y deja las esquinas blancas, por lo que no se plancha nada sobre el soporte.</p>
+{{figure:designer-round|La pestaña Etiqueta de una etiqueta redonda de 2 pulgadas, con el campo Diámetro y el menú Tamaños comunes, Etiqueta redonda (troquelada) marcada y la pegatina dibujada como un círculo dentro del lienzo cuadrado.|Una etiqueta redonda de 2 pulgadas. La pestaña Etiqueta establece el diámetro y activa el troquelado.}}
+<ol>
+  <li>No seleccione nada y abra la pestaña <strong>Etiqueta</strong> y luego marque <strong>Etiqueta redonda (troquelada)</strong>. El lienzo se vuelve cuadrado, con la etiqueta dibujada como un círculo en su interior. <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshace el cambio.</li>
+  <li>Establezca el <strong>Diámetro</strong>. El material redondo tiene una medida, por lo que los campos Ancho y Alto se reemplazan por ella. El menú <strong>Tamaños comunes</strong> tiene los diámetros en los que se venden estos rollos: 1 pulgada (25,4 mm), 1,5 pulgadas (38,1 mm), 2 pulgadas (50,8 mm), 2,25 pulgadas (57,2 mm), 2,5 pulgadas (63,5 mm), 3 pulgadas (76,2 mm), 3,5 pulgadas (88,9 mm) y 4 pulgadas (101,6 mm).</li>
+  <li>Elija el medio que coincida con el rollo cargado en el <a href="print-center.html">Centro de impresión</a> (normalmente del mismo tamaño que el círculo) e imprima una etiqueta de prueba antes de realizar la tirada.</li>
+</ol>
+<p>Mantenga el texto, los códigos de barras y los códigos QR dentro del círculo: las esquinas del lienzo fuera de él son la parte que no se imprimirá, y una nota debajo del lienzo nombra cualquier objeto que llegue al exterior. El círculo está centrado en el material cuadrado, por lo que los medios más anchos que el círculo aún imprimen el círculo en el medio.</p>
+<p>Las etiquetas redondas se comportan igual en el resto de la aplicación: ejecuciones numeradas, lotes CSV, hojas de etiquetas, exportaciones PDF y PNG y salidas ZPL o TSPL mantienen el círculo. La <strong>longitud automática</strong> está desactivada porque el material redondo tiene una longitud fija. La <strong>impresión rotada</strong> todavía funciona y el círculo sigue siendo un círculo cuando se gira la etiqueta.</p>
+<div class="callout note"><p>Establezca la resolución en el Centro de impresión según la de la impresora: la mayoría de los rollos térmicos redondos imprimen en impresoras de 203 DPI. Si el controlador no incluye el tamaño del círculo como medio, agréguelo en el controlador de la impresora o elija el medio más cercano y verifique la nota de tamaño debajo del lienzo antes de imprimir.</p></div>
+
+<h2 id="curved-text">Texto curvo</h2>
+<p>El texto puede seguir un arco en lugar de una línea recta, que es como se colocan las letras alrededor del borde de una etiqueta redonda. Seleccione un objeto de texto y marque <strong>Curvar texto a lo largo de un arco</strong> en el panel de propiedades.</p>
+{{figure:designer-curved-text|Una etiqueta redonda de 2 pulgadas con IMPRESIÓN TÉRMICA curvada en el borde superior y ETIQUETA REDONDA en la parte inferior, el texto superior seleccionado y el texto Curva a lo largo de un arco que muestra un radio de 22 mm de -62° a 62°|Texto curvo en una etiqueta redonda. El objeto de texto seleccionado muestra su radio y sus ángulos inicial y final.}}
+<table>
+  <tr><th>Control</th><th>Qué hace</th></tr>
+  <tr><td>Radio</td><td>A qué distancia se encuentran las letras del centro del cuadro de texto, en milímetros. Se mide hasta la letra de referencia.</td></tr>
+  <tr><td>Desde</td><td>Donde comienza el texto, en grados en el sentido de las agujas del reloj desde la parte superior del arco.</td></tr>
+  <tr><td>Para</td><td>Donde termina el arco, en grados en el sentido de las agujas del reloj desde arriba.</td></tr>
+</table>
+<p>El texto está centrado entre <strong>Desde</strong> y <strong>Hasta</strong> y se reduce automáticamente cuando la palabra es demasiado larga para ese arco, por lo que las letras nunca se superponen ni pasan de los extremos. El cuadro de texto crece para contener todo el arco cuando activas la curva, y su centro es el centro del círculo.</p>
+<p>Los ángulos van en el sentido de las agujas del reloj desde las doce en punto, por lo que <code>-60°</code> a <code>60°</code> coloca una palabra en la parte superior de un círculo. Para que el texto en la parte inferior se lea normalmente, ejecute el arco en la otra dirección: establezca <strong>Desde</strong> en <code>242°</code> y <strong>Hasta</strong> en <code>118°</code>, como lo hace la plantilla <strong>Texto de borde redondo</strong>. El texto curvo es una línea por línea del texto; cada línea adicional corre en un círculo más grande. Mientras la curva está activada, la alineación, el ajuste, la reducción para ajustar y la cursiva no se aplican porque el texto siempre está centrado en su arco. Consulte <a href="objects.html#curved-text">Texto curvo</a> para conocer la configuración en detalle.</p>
+<h2>Tiradas y hojas numeradas</h2>
+<ul>
+  <li><strong>Archivo → Imprimir un rango de números…</strong> imprime etiquetas numeradas por <code>${serial}</code>: elija el <em>Primer número</em>, el <em>Paso</em> y <em>Cuántas etiquetas</em>. Cada etiqueta se dibuja primero, por lo que no se envía nada si uno tiene un problema. Utilice <code>${serial:4}</code> para números rellenos con ceros como <code>0007</code> y escriba un prefijo antes, como <code>INV-${serial:4}</code>.</li>
+  <li><strong>Archivo → Imprimir en una hoja…</strong> coloca copias de la etiqueta en una página para una impresora de oficina o una hoja de etiquetas adhesivas. <strong>Papel</strong> enumera todos los tamaños que admite la impresora seleccionada, como Carta, Legal o A4; sin impresora, ofrece A4, Carta y Legal. Elija columnas, filas, márgenes y espacios, o presione <strong>Ajustar tantos como sea posible</strong>; un pequeño diagrama muestra el diseño. <code>${serial}</code> cuenta de una etiqueta a la siguiente. Las páginas se dibujan con la resolución que usted elija (300 DPI para comenzar; se ofrecen 203, 300 o 600) y se dibuja toda la tirada antes de enviar algo. <strong>Guardar como PDF</strong> siempre funciona (con más de una página, los archivos se numeran <code>-1</code>, <code>-2</code>, etc.); <strong>Imprimir hoja</strong> necesita una impresora que enumere el papel. Más etiquetas de las que caben generan más páginas.</li>
+</ul>
+{{figure:designer-sheet|La ventana Imprimir en una hoja con columnas, filas, márgenes, espacios y un diagrama de la página|La ventana de la hoja. Las celdas azules son las etiquetas que se imprimirán.}}
+{{figure:designer-range|La ventana Imprimir un rango de números con el primer número, paso y conteo|La ventana de rango de números.}}
+
+<h2>Si la aplicación se cierra inesperadamente</h2>
+<p>Si bien un diseño tiene cambios no guardados, ThermalPrint mantiene una copia de recuperación unos segundos después de cada edición. Si la aplicación finaliza inesperadamente, el próximo inicio muestra <em>Se encontraron cambios no guardados de su última sesión</em> encima de la barra de herramientas: <strong>Restaurar</strong> la vuelve a abrir como una copia no guardada y <strong>Descartar</strong> la elimina. Al guardar o descartar un cambio intencionalmente, se elimina la copia.</p>
+
+<h2>El área imprimible</h2>
+<p>La mayoría de las impresoras no pueden imprimir hasta el borde del material. ThermalPrint lee el <em>área de imagen</em> de cada tamaño de papel a partir de la descripción del controlador de la impresora (su archivo PPD) y calcula el margen en cada lado. Cuando el tamaño de la etiqueta coincide con el medio de la impresora seleccionada y el controlador informa un margen, el lienzo sombrea ese borde en ámbar y la línea de nota debajo del lienzo nombra cualquier objeto que llegue a él, porque esa parte puede estar cortada. Desactive el sombreado con <em>Ver → Mostrar área imprimible</em>.</p>
+<h3 id="when-nothing-is-shaded">Cuando no hay nada sombreado</h3>
+<p>Muchas impresoras térmicas le dicen al conductor que la etiqueta <em>completa</em> se puede imprimir, por lo que no hay ningún borde que sombrear. Eso es normal, y la aplicación lo dice: mientras <em>Mostrar área imprimible</em> está activado y hay una impresora seleccionada, una línea gris corta debajo del lienzo indica el motivo. Apuntar a la entrada del menú <em>Mostrar área imprimible</em> muestra el mismo motivo. Las posibles razones son:</p>
+<table>
+  <tr><th>Mensaje</th><th>Qué hacer</th></tr>
+  <tr><td>Elija una impresora en el Centro de impresión...</td><td>Elija una impresora. (Esta línea solo aparece cuando se selecciona una impresora, por lo que se muestra en la sugerencia del menú).</td></tr>
+  <tr><td>Seleccione el medio de impresión en el Centro de impresión...</td><td>Elija el tamaño de papel que ha cargado su impresora.</td></tr>
+  <tr><td>Elija el medio que coincida con el tamaño de esta etiqueta...</td><td>El tamaño del lienzo debe coincidir con el medio seleccionado dentro de medio milímetro. Utilice <strong>Hacer coincidir la etiqueta con el material de la impresora</strong> debajo del lienzo o elija otros medios.</td></tr>
+  <tr><td>El controlador de la impresora informa que no hay bordes no imprimibles para este medio...</td><td>El controlador dice que todo se puede imprimir. Si su impresora aún corta los bordes, establezca un margen seguro (a continuación).</td></tr>
+</table>
+<h3 id="safe-margin">Margen seguro</h3>
+{{figure:designer-safe-margin|El Diseñador de etiquetas con un margen seguro de dos milímetros sombreado alrededor de la etiqueta y una advertencia de que un objeto alcanza su interior|Un margen seguro de 2 mm sombreado alrededor de la etiqueta. La advertencia nombra el objeto que llega hasta ella.}}
+<p>Utilice <strong>Ver → Margen seguro</strong> para mantener el contenido a una distancia determinada del borde, independientemente de lo que diga el controlador. Configúrelo en milímetros, de 0 a 10. El lienzo se torna en tonos ámbar, y la línea de nota debajo del lienzo nombra cualquier objeto que llegue a él. Cuando el conductor también informa un borde, cada lado usa el que sea más grande. El margen de seguridad se recuerda <strong>para cada impresora</strong>, por lo que una impresora pequeña de precio y una impresora 4×6 pueden tener cada una el suyo. También puede configurarlo en <a href="print-center.html#alignment-and-printer-profiles">Centro de impresión, en Alineación</a>. Déjelo en 0 para apagarlo. Un buen punto de partida para una impresora que recorta sus bordes es 2 mm; Imprima una etiqueta de prueba y ajústela.</p>
+{{figure:designer-printable|El Diseñador de etiquetas con el borde no imprimible de la impresora sombreado y una advertencia debajo del lienzo sobre un objeto que lo alcanza|El borde sombreado es la parte que la impresora no puede imprimir. La advertencia enumera el objeto que llega hasta ella.}}
+
+<h2 id="label-footer">Pie de etiqueta</h2>
+<p>El <strong>pie de página de etiqueta</strong> opcional agrega una pequeña línea de texto, como <em>Impreso con ThermalPrint</em> o el nombre de su tienda, en la parte inferior de las etiquetas que diseña aquí cuando las imprime. Puedes añadir un pequeño código QR antes del mensaje, por ejemplo un enlace a tu sitio web. Está apagado hasta que lo enciendes.</p>
+<div class="callout important"><p><strong>Solo para etiquetas que usted diseñe.</strong> El pie de página se agrega a las impresiones, lotes, rangos de números, hojas impresas y reimpresiones de diseños de Diseñador de etiquetas. Las etiquetas de envío importadas nunca reciben un pie de página, texto o código QR de ThermalPrint, ya sea que las imprima directamente, las reimprima o las imprima automáticamente. La configuración del pie de página no tiene ningún efecto en su diseño, escala o salida.</p></div>
+{{figure:designer-footer|La pestaña Pie de página del panel de propiedades de Diseñador de etiquetas, con la explicación, Imprimir un mensaje de pie de página, el mensaje, Agregar un código QR antes del mensaje, el enlace del código QR, los botones de alineación izquierda, central y derecha, y Restablecer pie de página.|Los controles del pie de página de la etiqueta, con el código QR activado y alineado a la derecha. El lienzo muestra el pie de página donde se imprimirá.}}
+<ol>
+  <li>Elija <strong>Etiqueta → Pie de página de etiqueta...</strong> en la barra de herramientas o abra la pestaña <strong>Pie de página</strong> del panel de propiedades.</li>
+  <li>Activa <strong>Imprimir un mensaje de pie de página</strong> y escribe tu <strong>Mensaje</strong>, hasta 80 caracteres.</li>
+  <li>Para agregar un código QR, active <strong>Agregar un código QR antes del mensaje</strong> e ingrese un enlace o texto, de hasta 200 caracteres. Comienza con un enlace a este manual de usuario. El código QR se imprime únicamente con un mensaje.</li>
+  <li>En <strong>Alineación</strong>, elija <strong>Izquierda</strong>, <strong>Centro</strong> o <strong>Derecha</strong>. Todo el pie de página, incluido el código QR, se mueve a esa parte del borde inferior. Elige un lado donde tu diseño deje espacios en blanco.</li>
+  <li>Compruebe el lienzo: muestra el pie de página exactamente donde se imprimirá. Imprima una etiqueta y escanee el código QR con su teléfono antes de imprimir un lote.</li>
+</ol>
+<div class="callout tip"><p><strong>Su etiqueta nunca cambia de tamaño para el pie de página.</strong> El pie de página solo va al espacio en blanco en la parte inferior de la etiqueta, dentro del área imprimible: al menos 1,5 mm desde los bordes, o más cuando su margen seguro o el borde no imprimible de la impresora es mayor. Al activarlo o desactivarlo, las dimensiones de la etiqueta y el área imprimible no cambian.</p></div>
+<p>Si el pie de página no encaja, se omite en lugar de cubrir su diseño, y una nota en la pestaña Pie de página y debajo del lienzo dice lo que se omitió y por qué:</p>
+<ul>
+  <li><strong>El código QR se omite</strong> y el mensaje aún se imprime cuando hay espacio para el mensaje pero no para el código QR, o cuando el código QR ocuparía más de aproximadamente un octavo de la altura de una etiqueta corta.</li>
+  <li><strong>Todo el pie de página se omite</strong> cuando parte de su diseño está en el espacio que necesita en la alineación elegida. Mueva los objetos hacia arriba, elija otra alineación o desactive el pie de página.</li>
+  <li><strong>Todo el pie de página se omite</strong> cuando la etiqueta es demasiado pequeña para estar dentro del área imprimible.</li>
+</ul>
+<p>El pie de página sigue siendo pequeño: el mensaje mide aproximadamente 2 mm de alto y los mensajes largos se acortan para que quepan. El código QR utiliza módulos de al menos 0,25 mm de ancho y los escáneres de bordes blancos completos que necesitan. La configuración de su pie de página se guarda y permanece entre sesiones. <strong>Restablecer pie de página</strong> desactiva el pie de página y restaura el mensaje, el enlace y la alineación predeterminados. Los archivos PDF, PNG, SVG y ZPL exportados nunca incluyen el pie de página.</p>
+
+<h2>Impresión desde el Diseñador</h2>
+<p>Elija su impresora y soporte en el <a href="print-center.html">Centro de impresión</a> y luego presione <strong>Imprimir</strong> en la barra de herramientas. El diseño se dibuja con la resolución de la impresora (203, 300 o 600 DPI) y se envía como un PDF de una página. Si una etiqueta contiene algo que no se puede dibujar, como un valor de código de barras que no es válido, la impresión se detiene con un mensaje que indica el problema. Los diseños que imprime aparecen en <em>Impresiones recientes</em> en el Centro de impresión para que pueda volver a abrirlos más tarde.</p>
+<div class="callout note"><p>Para muchas etiquetas diferentes de un diseño, utilice <strong>Archivo → Impresión por lotes desde CSV…</strong>. Para impresión directa ZPL o TSPL, consulte <a href="export.html#printing-raw-zpl">Exportación</a>.</p></div>
+
+{{figure:designer-de|El Diseñador de etiquetas en alemán|Diseñador de etiquetas sigue el idioma de su sistema. Esta es la misma pantalla en alemán.}}
+
+<h2 id="overlap-warning">Cuando un código se superpone a otro objeto</h2>
+<p>Un código de barras o un código QR necesita que sus barras y el espacio en blanco a su alrededor estén intactos para poder escanearse. Tan pronto como un código de barras o un código QR se superpone a otro objeto, Diseñador de etiquetas le avisa antes de presionar Imprimir:</p>
+<ul>
+  <li>Un cartel rojo <strong>Superposición</strong> encima del lienzo nombra los códigos afectados y cada uno está delineado en rojo en el lienzo.</li>
+  <li><strong>Imprimir</strong> está desactivada mientras permanece la superposición, además de imprimir un lote, un rango de números o una hoja. Se vuelve a encender solo una vez que los códigos se separan. No es necesario presionar Ctrl+Z.</li>
+  <li>El lienzo permanece visible y editable. Seleccione, mueva, cambie el tamaño o reordene los objetos como de costumbre hasta que desaparezca la advertencia.</li>
+</ul>
+{{figure:designer-overlap|Un rectángulo colocado sobre un código de barras en Diseñador de etiquetas, con el banner rojo de Superposición sobre el lienzo, el código de barras delineado en rojo e Imprimir desactivado.|Un código superpuesto se delinea en rojo y la impresión está desactivada hasta que los objetos se separan.}}
+<p>Un código necesita su propio espacio incluso cuando está al frente, así que mueva o cambie el tamaño de los objetos hasta que ya no se toquen. Los botones de capa <strong>Adelante</strong> y <strong>Atrás</strong> siguen funcionando mientras se muestra la advertencia, y los objetos que no son códigos pueden superponerse libremente, por lo que se mantienen las capas intencionales. Cada ruta de impresión comprueba el diseño nuevamente cuando se imprime, por lo que nunca se envía un código dañado a la impresora.</p>
+
+<h2 id="code-preflight">Comprobación de códigos de barras y códigos QR</h2>
+<p><strong>Verificar códigos de barras</strong> verifica el contenido del código generado, las dimensiones en el DPI seleccionado, el espacio libre, la superposición con otros objetos y el recorte del borde del papel. Los códigos no válidos u oscurecidos también bloquean la impresión; consulte <a href="#overlap-warning">Cuando un código se superpone a otro objeto</a>. Pruebe la impresión física con su escáner para comprobar la impresora, el material y las condiciones de escaneo.</p>
+{{figure:designer-code-check|Plantilla QR de producto pequeño en Diseñador de etiquetas con la acción de la barra de herramientas Verificar códigos de barras y un informe de verificación previa exitoso debajo del lienzo|Verifique el contenido de los informes de códigos de barras, el tamaño y los resultados de espacio libre en el DPI seleccionado. No reemplaza la prueba de una impresión física.}}
+<ol>
+  <li>Seleccione el DPI de la impresora deseada en el Centro de impresión e ingrese el código de barras final o los datos QR.</li>
+  <li>Elija <strong>Comprobar códigos de barras</strong> en la barra de herramientas del Diseñador.</li>
+  <li>Si un código no es válido o es demasiado pequeño, corrija su contenido o amplíe el objeto. Si otro objeto lo oscurece, sepárelos y conserve el espacio libre que lo rodea.</li>
+  <li>Conserve el código completo dentro de la etiqueta, compruébelo nuevamente y escanee una impresión de prueba física antes de comenzar un lote.</li>
+</ol>
+<p>La verificación se aplica a los códigos de barras generados y a los objetos QR. Esta verificación del Diseñador no decodifica un código de barras que forma parte de una fotografía o un PDF importado; inspeccione su recorte y escanee una impresión de prueba por separado.</p>

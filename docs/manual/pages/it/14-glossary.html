@@ -1,0 +1,72 @@
+<!--
+title: Glossario e domande frequenti
+group: Reference
+summary: Spiegazioni in linguaggio semplice dei termini relativi alla stampa e ai codici a barre e domande comuni.
+-->
+<p>Gli stessi termini sono spiegati anche all'interno dell'app: apri il menu principale (<strong>☰</strong>) e scegli <strong>Stampa termini</strong>.</p>
+{{figure:printing-terms|La finestra Termini di stampa con un campo di ricerca e spiegazioni raggruppate in Stampanti e qualità, Documenti e immagini e Codici a barre e inventario|Stampa dei termini nell'app, con un campo di ricerca.}}
+
+<table>
+  <tr><th>Termine</th><th>Significato</th></tr>
+  <tr><td><strong>Offset allineamento</strong></td><td>Un piccolo spostamento, in millimetri, che sposta il contenuto stampato per correggere una stampante che alimenta le etichette fuori centro.</td></tr>
+  <tr><td><strong>Pagina banner</strong></td><td>Una pagina che alcuni sistemi di stampa aggiungono prima o dopo un lavoro. ThermalPrint lo spegne.</td></tr>
+  <tr><td><strong>Lunghezza automatica</strong></td><td>Un'impostazione dell'etichetta per rotoli continui: la lunghezza stampata segue il contenuto anziché un'altezza fissa.</td></tr>
+  <tr><td><strong>Lotto</strong></td><td>Stampa di molte etichette in una volta sola, da una coda di file o da un foglio di calcolo unito in un disegno.</td></tr>
+  <tr><td><strong>Ritaglio</strong></td><td>Contenuto che verrebbe tagliato sul bordo della carta. ThermalPrint blocca la stampa quando ciò accade.</td></tr>
+  <tr><td><strong>Codice 128, Codice 39, EAN, UPC, ITF, Codabar</strong></td><td>Tipi di codici a barre lineari. Consulta il <a href="barcodes.html">riferimento ai codici a barre</a>.</td></tr>
+  <tr><td><strong>Confinamento</strong></td><td>La sandbox in cui viene eseguito uno Snap, che limita i file e i dispositivi che può raggiungere.</td></tr>
+  <tr><td><strong>Copie</strong></td><td>Quante etichette identiche stampare per ciascuna etichetta.</td></tr>
+  <tr><td><strong>CSV</strong></td><td>Una tabella di testo semplice con valori separati da virgole (o punto e virgola o tabulazioni). I programmi per fogli di calcolo lo esportano.</td></tr>
+  <tr><td><strong>TAZZE</strong></td><td>Il Common UNIX Printing System: il servizio Linux standard che gestisce stampanti e lavori di stampa. ThermalPrint stampa attraverso di esso.</td></tr>
+  <tr><td><strong>Matrice di dati</strong></td><td>Un piccolo codice a barre 2D quadrato, ottimo per etichette di piccole dimensioni.</td></tr>
+  <tr><td><strong>Design</strong></td><td>Un'etichetta creata in Editor etichette, salvata come file <code>.thermalprint</code>.</td></tr>
+  <tr><td><strong>DPI</strong></td><td>Punti per pollice: quanti punti stampati rientrano in un pollice. Le stampanti termiche comuni sono 203 o 300 DPI.</td></tr>
+  <tr><td><strong>Driver</strong></td><td>Il software che traduce un lavoro di stampa in comandi comprensibili alla tua stampante.</td></tr>
+  <tr><td><strong>FNC1</strong></td><td>Un carattere di controllo nei codici a barre GS1. Segna l'inizio dei dati GS1 e termina un campo di lunghezza variabile.</td></tr>
+  <tr><td><strong>GS1, identificatore dell'applicazione (AI)</strong></td><td>Lo standard globale per i codici a barre della catena di fornitura. Un AI è il numero tra parentesi, ad esempio <code>(01)</code> per il numero di un prodotto, che indica il significato del valore successivo.</td></tr>
+  <tr><td><strong>GTIN</strong></td><td>Global Trade Item Number: il numero dietro il codice a barre di un prodotto come EAN-13 o UPC-A.</td></tr>
+  <tr><td><strong>Piè di pagina dell'etichetta</strong></td><td>Un piccolo messaggio opzionale, con un codice QR opzionale, che il progettista di etichette aggiunge lungo la parte inferiore delle etichette progettate quando vengono stampate. Le etichette importate non ne ricevono mai una. Vedi <a href="designer.html#label-footer">piè di pagina etichetta</a>.</td></tr>
+  <tr><td><strong>Media</strong></td><td>Il formato della carta (qui, etichetta) offerto dal driver della stampante, ad esempio 4 × 6 pollici.</td></tr>
+  <tr><td><strong>Oggetto</strong></td><td>Un elemento su un'etichetta: una casella di testo, un codice a barre, un codice QR, una forma o un'immagine.</td></tr>
+  <tr><td><strong>Segnaposto</strong></td><td>Un indicatore <code>${name}</code> in un disegno che viene sostituito con un valore quando viene disegnata l'etichetta.</td></tr>
+  <tr><td><strong>Portale</strong></td><td>Un servizio desktop che consente a un'app sandbox di aprire o salvare i file scelti da te, come il selettore file.</td></tr>
+  <tr><td><strong>PPD</strong></td><td>Un file che descrive a CUPS le caratteristiche di una stampante e le dimensioni della carta.</td></tr>
+  <tr><td><strong>Profilo</strong></td><td>Le impostazioni che ThermalPrint ricorda per una stampante.</td></tr>
+  <tr><td><strong>Codice QR</strong></td><td>Un codice a barre 2D quadrato che può contenere indirizzi web e testo.</td></tr>
+  <tr><td><strong>Zona tranquilla</strong></td><td>Il margine vuoto attorno a un codice a barre di cui uno scanner ha bisogno per trovarne i bordi.</td></tr>
+  <tr><td><strong>Coda (coda di stampa)</strong></td><td>L'elenco delle etichette in attesa di essere stampate in Importa e converti. Inoltre, il nome di una stampante in CUPS.</td></tr>
+  <tr><td><strong>Stampa grezza</strong></td><td>Invio di comandi stampante direttamente a una stampante compatibile. ZPL e TSPL non elaborati richiedono una coda CUPS non elaborata su Linux o una coda Windows che accetta lavori RAW.</td></tr>
+  <tr><td><strong>Stampa ruotata</strong></td><td>Un'opzione di Editor etichette: progetta un'etichetta su un lato in modo che il contenuto ampio si legga diritto e ruotala di 90° quando viene stampata in modo che si adatti allo stock di etichette caricato.</td></tr>
+  <tr><td><strong>Numero di serie</strong></td><td>Un numero di conteggio stampato con <code>${serial}</code>.</td></tr>
+  <tr><td><strong>SSCC</strong></td><td>Codice seriale del contenitore di spedizione: un numero di 18 cifre che identifica un pallet o un pacco.</td></tr>
+  <tr><td><strong>Stampante termica</strong></td><td>Una stampante che traccia segni con il calore su carta speciale, quindi non necessita di inchiostro o toner.</td></tr>
+  <tr><td><strong>Soglia</strong></td><td>Trasformando ogni pixel completamente in bianco o nero. Può danneggiare le barre sottili dei codici a barre.</td></tr>
+  <tr><td><strong>Cartella elaborata</strong></td><td>Una sottocartella denominata <code>Processed</code> all'interno della cartella controllata. Quando l'opzione di corrispondenza è attiva, le etichette stampate vengono spostate lì.</td></tr>
+  <tr><td><strong>Cartella esaminata</strong></td><td>Una cartella ThermalPrint controlla la presenza di nuovi file di etichette da aggiungere alla coda.</td></tr>
+  <tr><td><strong>TSPL</strong></td><td>Linguaggio stampante TSC: comandi che molte stampanti termiche per etichette a basso costo comprendono direttamente.</td></tr>
+  <tr><td><strong>ZPL</strong></td><td>Linguaggio di programmazione Zebra: comandi che alcune stampanti di etichette comprendono direttamente.</td></tr>
+</table>
+
+<h2>Domande frequenti</h2>
+<h3>La stampa termica funziona con la mia stampante?</h3>
+<p>Se la tua stampante è configurata in CUPS su Linux o nelle impostazioni della stampante Windows e il driver offre il formato della carta o dell'etichetta, selezionalo nel Centro Stampa. Per le stampanti laser o a getto d'inchiostro, viene offerto ogni formato carta supportato dalla stampante, come Lettera, Legale o A4; puoi stampare un'etichetta per pagina oppure utilizzare <strong>File → Stampa su un foglio…</strong> per inserire più etichette su una pagina. ZPL Raw necessita di una stampante che comprenda ZPL e di una coda che accetti lavori Raw.</p>
+<h3>È possibile stampare le spese di spedizione?</h3>
+<p>No. ThermalPrint prepara e stampa le etichette. Non acquista spese di spedizione, non crea numeri di tracciabilità e non si collega agli account del corriere o del marketplace.</p>
+<h3>Perché l'anteprima è diversa dall'etichetta stampata?</h3>
+<p>L'anteprima mostra esattamente ciò che viene inviato. Le differenze derivano dalla stampante: calibrazione, intensità, margini o rotolo caricato. Utilizza il <a href="print-center.html#alignment-and-printer-profiles">test di allineamento</a> e stampa un'etichetta prima di un rotolo.</p>
+<h3>È gratuito?</h3>
+<p>Sì. ThermalPrint è gratuito su Linux e Windows, dove la versione di Microsoft Store non ha prezzo, né prova né nulla da sbloccare. Il suo codice sorgente è aperto sotto la licenza MIT su entrambe le piattaforme, creato da Alexis Rios-Negron. Se ti è stato utile valuta la possibilità di <a href="https://paypal.me/AlexisRios">una donazione di qualsiasi importo tramite PayPal</a>. Vedi <a href="index.html#support">Supporto ThermalPrint</a> per altri modi di aiutarti.</p>
+<h3>Posso creare un'etichetta lunga quanto il suo contenuto?</h3>
+<p>Sì: seleziona <strong>Lunghezza automatica (rotolo continuo)</strong> nella scheda <strong>Etichetta</strong> del pannello delle proprietà. Vedi <a href="designer.html#labels-with-no-fixed-length">Etichette senza lunghezza fissa</a>.</p>
+<h3>Come faccio a stampare 100 etichette numerate?</h3>
+<p>Inserisci <code>${serial:4}</code> in un oggetto di testo o codice a barre, quindi utilizza <strong>File → Stampa un intervallo di numeri…</strong>. Vedi <a href="designer.html#numbered-runs-and-sheets">Sequenze e fogli numerati</a>.</p>
+<h3>Come posso inserire più etichette su un foglio A4?</h3>
+<p>Utilizza <strong>File → Stampa su un foglio…</strong>, scegli la carta, come Lettera, Legale o A4, e premi <strong>Adatta il maggior numero possibile</strong>. Puoi stamparlo o salvarlo come PDF.</p>
+<h3>Può realizzare etichette GS1 o per pallet (SSCC)?</h3>
+<p>Sì, con i tipi di codici a barre GS1-128 e GS1 Data Matrix e l'helper SSCC. Vedi <a href="barcodes.html#gs1-barcodes">codici a barre GS1</a>.</p>
+<h3>Dove sono conservati i miei modelli, loghi, caratteri e indirizzi?</h3>
+<p>Nella cartella delle impostazioni di ThermalPrint; vedi <a href="settings.html#where-your-data-lives">Dove risiedono i tuoi dati</a>. Copia quelle cartelle per spostarle su un altro computer.</p>
+<h3>ThermalPrint può verificare la scansione di un codice a barre?</h3>
+<p>No. Verifica che il valore sia valido per il tipo e che le barre siano sufficientemente larghe per essere stampate, ma non rilegge il codice a barre. Scansiona la prima etichetta fisica.</p>
+<h3>Come posso cambiare la lingua?</h3>
+<p>ThermalPrint segue la lingua del tuo sistema (spagnolo, tedesco, francese, portoghese o italiano; altrimenti inglese). Cambia la lingua del sistema e riavvia l'app.</p>

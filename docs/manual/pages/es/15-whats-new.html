@@ -1,0 +1,272 @@
+<!--
+title: Novedades
+group: Reference
+summary: Cambios en las versiones 0.6.0 a 0.22.1, cómo funcionan y dónde leer más.
+-->
+<p>Esta página enumera los cambios recientes y enlaza con la explicación completa de cada herramienta. Su versión se muestra en <strong>☰ → Acerca de ThermalPrint</strong>.</p>
+
+<h2 id="version-0-22-1">Versión 0.22.1</h2>
+<p>El manual de usuario en los seis idiomas que habla la aplicación.</p>
+<ul>
+  <li><strong>Un manual en cada idioma.</strong> Las mismas 16 páginas, capturas de pantalla y búsqueda se publican ahora en inglés, español, alemán, francés, portugués (Brasil) e italiano.</li>
+  <li><strong>La ayuda se abre en su idioma.</strong> <strong>Ayuda y manual</strong> y <kbd>F1</kbd> abren la edición que coincide con el idioma de su sistema, y un selector de idioma en la barra superior permite cambiar entre los seis en cualquier página.</li>
+  <li><strong>Un enlace de vuelta al inglés.</strong> Cada edición traducida se abre con una breve nota que enlaza al manual en inglés como referencia.</li>
+</ul>
+
+<h2 id="version-0-22-0">Versión 0.22.0</h2>
+<p>Etiquetas redondas en los tamaños circulares en los que se venden los rollos térmicos y texto que sigue el borde.</p>
+<ul>
+  <li><strong>Etiquetas troqueladas redondas.</strong> Imprima pegatinas redondas, como etiquetas térmicas circulares de 2 pulgadas. La etiqueta es el círculo más grande dentro del papel cuadrado y todo lo que está fuera del círculo se imprime en blanco en lugar de en el soporte.</li>
+  <li><strong>Un tamaño para configurar.</strong> Marque <strong>Etiqueta redonda (troquelada)</strong> en la pestaña Etiqueta y elija el <strong>Diámetro</strong>. <strong>Tamaños comunes</strong> ofrece los diámetros en los que se venden estos rollos, de 1 a 4 pulgadas, y funciona cualquier diámetro de 1 a 2000 mm. Ver <a href="designer.html#round-labels">Etiquetas redondas</a>.</li>
+  <li><strong>Nada fuera del círculo.</strong> El diseñador dibuja el material redondo como un círculo, sombrea la parte que no se imprimirá y nombra cualquier objeto que sobresalga de él. Ejecuciones numeradas, lotes, hojas, exportaciones de PDF y PNG, salidas ZPL y TSPL mantienen el círculo.</li>
+  <li><strong>Texto curvo.</strong> Cualquier objeto de texto puede seguir un arco, con un radio y ángulos inicial y final, por lo que las letras pueden correr alrededor del borde de una etiqueta redonda. La nueva plantilla <strong>Texto de borde redondo</strong> muestra el texto del borde superior e inferior.</li>
+  <li><strong>Etiquetas redondas con un solo clic.</strong> Una plantilla <strong>Ronda 2 en</strong> en Inicio y en el menú de plantillas abre una pegatina circular de 2 pulgadas con un código QR y un código de producto, listo para editar.</li>
+  <li><strong>Copias cuando imprime a mano.</strong> Un cuadro <strong>Copias</strong> en la pestaña Etiqueta del Diseñador de etiquetas establece cuántas copias de la misma etiqueta se imprimirán, 1 para comenzar. Las etiquetas que se imprimen automáticamente siempre imprimen una copia, por lo que un archivo que llega nunca se convierte en una pila. Consulte <a href="designer.html#label-tab">La pestaña Etiqueta</a>.</li>
+  <li><strong>Estable en todos los idiomas.</strong> La barra de herramientas del Diseñador de etiquetas mantiene su única fila y se desplaza hacia los lados cuando la ventana es estrecha, en lugar de crecer para llenar la ventana; Los nombres de botones más largos en español, alemán y francés ya no ocultan el lienzo y el panel de propiedades.</li>
+  <li><strong>Un manual en su idioma.</strong> El manual de usuario está publicado en inglés, español, alemán, francés, portugués (Brasil) e italiano. <strong>Ayuda y manual</strong> y <kbd>F1</kbd> abren la edición que coincida con el idioma de tu sistema, y un selector de idioma en cada página se mueve entre ellas.</li>
+  <li><strong>Sin cambios para los rectángulos.</strong> Las etiquetas y diseños rectangulares guardados anteriormente se abren y se imprimen exactamente como antes.</li>
+</ul>
+<p><a href="print-center.html">Centro de impresión</a> también ofrece tamaños de salida redondos de 1 a 4 pulgadas cuando el controlador de la impresora no los incluye. La <a href="settings.html#round-stock-sizes">tabla de tamaños de piezas redondas</a> enumera todos los diámetros y los límites que se aplican.</p>
+
+{{figure:designer-curved-text|Una etiqueta redonda de 2 pulgadas con letras curvas en los bordes superior e inferior y los controles de curva en el panel de propiedades.|Texto curvo en una etiqueta redonda, nuevo en 0.22.0.}}
+
+<h2 id="version-0-21-0">Versión 0.21.0</h2>
+<p>Dos herramientas sin conexión para comprobar etiquetas importadas antes de imprimir.</p>
+<ul>
+  <li><strong>Assist Crop</strong> sugiere una región cuando el recorte automático encuentra varias áreas y necesita revisión. Revise el contorno y ajuste el recorte antes de confirmar. El Snap incluye Tesseract. Otros paquetes utilizan una instalación local de Tesseract con datos en inglés.</li>
+  <li><strong>Verificar etiqueta</strong> compara los códigos que puede leer en la página original con los de la etiqueta preparada. Cuando es posible, resalta los códigos faltantes o ilegibles en el original.</li>
+  <li>Ambas herramientas se ejecutan cuando se seleccionan y las reglas de impresión automática continúan aplicándose. Consulte <a href="import.html#assist-crop">Ayudar al recorte</a> y <a href="import.html#check-label">Revisar etiqueta</a>.</li>
+</ul>
+
+<h2 id="version-0-20-0">Versión 0.20.0</h2>
+<p>Dos nuevos idiomas, y mucho menos inglés en los demás.</p>
+<ul>
+  <li><strong>Portugués e italiano.</strong> ThermalPrint ahora sigue un idioma del sistema portugués o italiano. La traducción al portugués es portugués brasileño y se utiliza para todas las localidades portuguesas. Consulte <a href="workspace.html#language">Idioma</a>.</li>
+  <li><strong>Mensajes en tu idioma.</strong> Los mensajes de estado, advertencias y mensajes de error se traducen al español, alemán, francés, portugués e italiano. El texto que proviene de su sistema o servicio de impresora, como las respuestas de CUPS, permanece tal como lo escribe ese servicio.</li>
+  <li><strong>Impresión de términos en su idioma.</strong> La guía de <a href="workspace.html#the-main-menu">Impresión de términos</a> y su función de búsqueda en todos los idiomas.</li>
+  <li><strong>Plantillas y texto de muestra.</strong> Las plantillas integradas, los nuevos objetos de texto y dirección y el mensaje de pie de página predeterminado comienzan en su idioma. El texto de la plantilla se reduce cuando es necesario para permanecer dentro de su cuadro. Las etiquetas que guardó anteriormente no se modifican.</li>
+  <li><strong>Correcciones.</strong> El asistente de configuración de la impresora en español ahora numera sus pasos con la palabra correcta y varias etiquetas recortadas encajan.</li>
+</ul>
+
+<h2 id="version-0-19-1">Versión 0.19.1</h2>
+<p>Una solución de empaquetado para que se puedan compilar los paquetes Fedora y Copr de 0.19. La aplicación en sí no ha cambiado desde la versión 0.19.0.</p>
+
+<h2 id="version-0-19-0">Versión 0.19.0</h2>
+<p>Impresión directa para impresoras de etiquetas TSPL, y toda la app en tu idioma.</p>
+<ul>
+  <li><strong>Impresión TSPL.</strong> Muchas impresoras de etiquetas de envío 4 × 6 de bajo costo, como los modelos Munbyn, iDPRT y TSC, utilizan TSPL en lugar de ZPL. En Diseñador de etiquetas, <strong>Exportar</strong> ahora elige cómo se imprimen las etiquetas: a través del controlador de impresora, como ZPL sin formato o como TSPL sin formato. También guarda un archivo <em>etiqueta TSPL</em>. TSPL establece el tamaño de la etiqueta y mantiene la calibración de espacios de la impresora. La impresión por lotes y las reimpresiones del historial de impresión utilizan el mismo idioma. Consulte <a href="export.html#printing-raw-zpl">Impresión de ZPL o TSPL sin formato</a>.</li>
+  <li><strong>Pantallas completamente traducidas.</strong> El español, el alemán y el francés ahora cubren las partes que todavía estaban en inglés: la cola Importar y convertir y sus pasos, modos de recorte y opciones de diseño; el resumen del Centro de impresión de copias, medios de impresión y etiquetas en cola; las sugerencias del tipo de impresora; y la barra de estado de Diseñador de etiquetas.</li>
+</ul>
+
+<h2 id="version-0-18-0">Versión 0.18.0</h2>
+<p>La impresión de Windows ahora sigue el medio de etiqueta seleccionado y el área imprimible real del controlador de la impresora.</p>
+<ul>
+  <li><strong>Pruebas de alineación que respetan los márgenes de la impresora.</strong> El patrón de prueba utiliza el papel seleccionado, la orientación, los DPI reales de la impresora y el área de imagen del controlador de Windows. Sus marcas quedan dentro de los márgenes imprimibles; El recorte genuino todavía tiene una explicación práctica.</li>
+  <li><strong>Los medios y la salida permanecen sincronizados.</strong> Al cambiar la impresora, el tamaño de la etiqueta o la orientación se actualizan los medios coincidentes y las dimensiones de la página. Windows recibe explícitamente el tamaño y la orientación del papel seleccionado, y la salida normal se ajusta al medio seleccionado sin estirarlo ni recortarlo.</li>
+  <li><strong>La impresión en segundo plano permanece en la bandeja.</strong> Al cerrar la ventana principal, la impresión en segundo plano se mantiene activa y un error de impresión posterior ya no vuelve a abrir la ventana.</li>
+</ul>
+
+<h2 id="version-0-17-0">Versión 0.17.0</h2>
+<p>Configuración de la impresora más sencilla, perfiles de papel fáciles de usar y todos los tamaños de papel que admite su impresora.</p>
+<ul>
+  <li><strong>Un asistente de configuración paso a paso.</strong> Cuatro pasos numerados, Impresora, Tamaño de papel o etiqueta, Alineación y Guardar, cada uno con sus propios controles y una página de finalización que confirma que el perfil se guardó y ahora está activo. Consulte <a href="print-center.html#guided-setup">Asistente de configuración de la impresora</a>.</li>
+  <li><strong>Perfiles de material, claramente.</strong> Un menú <strong>Perfil activo</strong> en Centro de impresión e Importar y convertir siempre muestra el perfil en uso y cambia a otro en un solo paso, en todas las impresoras. La etiqueta importada y el diseño en Diseñador de etiquetas toman el tamaño de etiqueta del perfil automáticamente. Actualice un perfil después de cambiarlo, elimine los perfiles que ya no necesita y conserve tantos por impresora como desee. Los perfiles de otras impresoras ya no desaparecen de la lista y guardarlos ya no puede reemplazar uno silenciosamente. Ver <a href="print-center.html#stock-profiles">Perfiles de acciones</a>.</li>
+  <li><strong>Cualquier tamaño de papel que admita la impresora.</strong> Las impresoras de oficina ofrecen todo su papel, incluidos Carta y Legal, en Centro de impresión, Importar y convertir, el nuevo <strong>tamaño de papel de impresora</strong> de Diseñador de etiquetas e <strong>Imprimir en una hoja…</strong>. Elegir un tamaño configura la salida para que coincida. Impresión de páginas hasta Legal de EE. UU. a 600 ppp.</li>
+  <li><strong>No más esperas por una impresora atascada.</strong> Las impresoras se encuentran en segundo plano y todas a la vez, y cada llamada al sistema de impresión tiene un límite de tiempo. Una impresora que está en pausa, fuera de línea o que no responde aparece con una nota en lugar de congelar la aplicación.</li>
+</ul>
+
+<h2 id="version-0-16-0">Versión 0.16.0</h2>
+<p>Una interfaz rediseñada y mejor organizada. Todas las características siguen ahí; está agrupado para que cada pantalla muestre lo que necesita para la tarea que tiene delante.</p>
+<ul>
+  <li><strong>Una nueva apariencia propia.</strong> Un acento verde azulado tomado del ícono de la aplicación, una fuente de interfaz limpia (Segoe UI en Windows, Inter o Noto Sans en Linux), tarjetas más planas y un radio de esquina consistente. ThermalPrint ya no imita el estilo de un escritorio.</li>
+  <li><strong>Controles de ventana que se adaptan a su sistema.</strong> Windows tiene sus familiares botones anchos de minimizar, maximizar y cerrar, con un botón rojo de cierre; Linux tiene pequeños botones redondeados. Los títulos de ventanas y pantallas ahora se encuentran a la izquierda. Vea <a href="workspace.html#the-window-at-a-glance">La ventana de un vistazo</a>.</li>
+  <li><strong>Un ícono en cada botón</strong>, con su nombre escrito al lado, para que las acciones sean rápidas de encontrar y fáciles de diferenciar.</li>
+  <li><strong>Barra de herramientas del Diseñador de etiquetas en grupos.</strong> Documente, edite, haga zoom y los menús Ver, Exportar y <strong>Etiqueta</strong> nueva, con <strong>Imprimir</strong> solo a la derecha. <em>Pie de página de etiqueta...</em>, <em>Comprobar códigos de barras</em> y <em>Lienzo de enfoque</em> ahora están en el menú Etiqueta y el porcentaje de zoom se restablece al 100 % al hacer clic. Consulte <a href="designer.html#toolbar">La barra de herramientas</a>.</li>
+  <li><strong>Pestañas del panel Propiedades.</strong> <strong>Objeto</strong>, <strong>Etiqueta</strong> y <strong>Pie de página</strong> reemplazan un desplazamiento largo; la pestaña Objeto se abre sola cuando seleccionas algo. Consulte <a href="designer.html#the-properties-panel">El panel de propiedades</a>.</li>
+  <li><strong>Una línea de nota debajo del lienzo.</strong> Se muestra la nota más importante; <strong>Más notas</strong> enumera el resto. Consulte <a href="designer.html#notes-under-the-canvas">Notas debajo del lienzo</a>.</li>
+  <li><strong>Pestañas del Centro de impresión:</strong> <strong>Impresora</strong>, <strong>Material de etiquetas</strong> e <strong>Impresiones recientes</strong>. Consulte el <a href="print-center.html">Centro de impresión</a>.</li>
+  <li><strong>Pestañas Importar y Convertir:</strong> <strong>Etiqueta</strong> para la etiqueta que está frente a usted y <strong>Automatización</strong> para la impresión en segundo plano, la carpeta de vigilancia y la impresión automática. La línea de observación permanece visible en ambos. Consulte <a href="import.html#the-sidebar-tabs">La barra lateral</a>.</li>
+  <li><strong>Diseño compacto</strong> en el menú principal para pantallas pequeñas. Ver <a href="workspace.html#the-main-menu">El menú principal</a>.</li>
+  <li><strong>Accesibilidad.</strong> Un anillo de enfoque visible en cada control, pestañas anunciadas como pestañas con su estado seleccionado, un nombre para cada botón de ícono y texto que cumple con el contraste WCAG AA en modo claro y oscuro, verificado por las pruebas de la aplicación. Consulte <a href="workspace.html#accessibility">Accesibilidad</a>.</li>
+</ul>
+
+<h2 id="version-0-15-0">Versión 0.15.0</h2>
+<ul>
+  <li><strong>El pie de página de la etiqueta se movió al Diseñador de etiquetas.</strong> Actívelo, edítelo, alinéelo y restablezcalo en la nueva sección <strong>Pie de página</strong> del panel de propiedades, o presione <strong>Pie de página</strong> en la barra de herramientas del Diseñador. Centro de impresión ya no tiene controles de pie de página. Consulte <a href="designer.html#label-footer">Pie de página de etiqueta</a>.</li>
+  <li><strong>Alineación del pie de página.</strong> Coloque todo el pie de página, incluido el código QR, a la izquierda, al centro o a la derecha del borde inferior. Solo va al espacio en blanco dentro del área imprimible, el tamaño de la etiqueta nunca cambia y una nota explica lo que se omitió cuando no encaja.</li>
+  <li><strong>Las etiquetas de envío importadas nunca tienen un pie de página.</strong> Las impresiones directas, las reimpresiones y la impresión automática de etiquetas importadas no incluyen texto, código QR ni contenido promocional de ThermalPrint, y la configuración del pie de página no tiene ningún efecto en su diseño, escala o salida.</li>
+  <li><strong>Advertencia de superposición.</strong> Tan pronto como un código de barras o un código QR se superpone a otro objeto, una advertencia lo nombra y la impresión se desactiva hasta que los objetos se separan. El lienzo permanece visible y editable, por lo que puedes mover, cambiar el tamaño o reordenar los objetos sin deshacerlos. Consulte <a href="designer.html#overlap-warning">Cuando un código se superpone a otro objeto</a>.</li>
+  <li><strong>Más símbolos de envío.</strong> <em>No apilar</em>, <em>Mantener fresco</em>, <em>Mantener fuera de la luz solar</em> y <em>Paquete</em> se unen al selector de <strong>Símbolos y logotipos</strong>. Consulte <a href="objects.html#symbols-and-logos">Símbolos y logotipos</a>.</li>
+</ul>
+
+<h2 id="version-0-14-0">Versión 0.14.0</h2>
+<ul>
+  <li><strong>Pie de página de etiqueta.</strong> Imprima un pequeño mensaje, como <em>Impreso con ThermalPrint</em>, en la parte inferior de cada etiqueta, con un código QR opcional antes que enlace a este manual o a su propio sitio. Se encuentra en la parte inferior izquierda, lejos de los códigos de barras de seguimiento del operador. El pie de página está desactivado de forma predeterminada. En la versión 0.15.0, el pie de página se trasladó al Diseñador de etiquetas y ya no se aplica a las etiquetas importadas; consulte <a href="designer.html#label-footer">Pie de página de etiqueta</a>.</li>
+  <li><strong>Las etiquetas nunca se reducen para el pie de página.</strong> El pie de página se imprime solo en el espacio en blanco en la parte inferior de la etiqueta, por lo que cada código de barras se imprime exactamente como lo haría sin él. Cuando el código QR no cabe, sólo se imprime el mensaje; cuando el mensaje tampoco encaja, el pie de página se omite y una nota dice el motivo. Los archivos exportados nunca lo incluyen.</li>
+  <li><strong>Recorte automático más preciso.</strong> Una sección con su propio código de barras ahora permanece con la etiqueta. Las etiquetas de FedEx Ground Economy mantienen su sección inferior de USPS <em>Entregar a</em> y el código de barras de seguimiento, mientras que las instrucciones impresas, como las de las etiquetas de Vinted FedEx, todavía están recortadas. Consulte <a href="import.html">Importación de etiquetas</a>.</li>
+  <li><strong>Windows en la página del proyecto.</strong> La página del proyecto ahora muestra cómo instalar ThermalPrint en Windows 11 desde Microsoft Store.</li>
+</ul>
+
+<h2 id="version-0-13-1">Versión 0.13.1</h2>
+<ul>
+  <li><strong>Recuperación de la bandeja de inicio.</strong> Linux vuelve a intentarlo cuando su bandeja de estado no está lista al iniciar sesión, utilizando una consulta de preparación compatible con el estricto confinamiento de Snap. Windows comprueba el registro del icono de notificación y vuelve a intentar un registro fallido. El inicio en segundo plano se oculta después de la inicialización del primer marco y bandeja; una bandeja no disponible deja una reserva visible. Abrir o interactuar con la aplicación usted mismo la mantiene visible. Consulte <a href="automation.html#background-printing">Impresión en segundo plano</a>.</li>
+  <li><strong>Activación de inicio de sesión repetida.</strong> Al iniciar otra instancia en segundo plano ya no se muestra la ventana existente. Al abrir una etiqueta guardada, ésta vuelve a aparecer para su revisión.</li>
+  <li><strong>Menú principal.</strong> <strong>Ayuda y manual</strong> reemplaza a <em>Manual de usuario</em> y un separador coloca <strong>Salir</strong> aparte de las acciones de ayuda y Acerca de.</li>
+</ul>
+
+<h2 id="version-0-13-0">Versión 0.13.0</h2>
+<ul>
+  <li><strong>Impresión en segundo plano.</strong> Los controles de bandeja opcionales permiten que la visualización de carpetas y la impresión automática continúen después de cerrar la ventana. El inicio al iniciar sesión es opcional. Se requiere una bandeja de escritorio compatible. Consulte <a href="automation.html">Automatización</a>.</li>
+  <li><strong>Protección duplicada.</strong> La impresión automática recuerda el contenido del archivo en descargas y reinicios con nombres renombrados. Los envíos inciertos se pausan para su revisión. La impresión manual sigue estando disponible cuando se desea realizar otra copia.</li>
+  <li><strong>Reimprimir desde el historial.</strong> Revise y confirme un trabajo reciente utilizando la configuración de impresora registrada. Los documentos originales modificados o faltantes requieren revisión. Consulte el <a href="print-center.html">Centro de impresión</a>.</li>
+  <li><strong>Configuración de la impresora y perfiles de papel.</strong> Un asistente guiado ayuda a hacer coincidir las dimensiones, los medios, los DPI y la alineación. Guarde perfiles de papel con nombre para cada impresora.</li>
+  <li><strong>Comprueba los códigos de barras.</strong> Valida el contenido y el tamaño del código generado y limpia el espacio antes de imprimir. Verifique una impresión física con su escáner. Consulte <a href="designer.html">Diseñador de etiquetas</a>.</li>
+  <li><strong>Cuatro plantillas nuevas.</strong> Bandera de cable, Precio y código de barras, Código de barras de estantería y QR de producto pequeño tienen iconos coincidentes en el menú de plantillas.</li>
+</ul>
+
+<h2 id="version-0-12-1">Versión 0.12.1</h2>
+<ul>
+  <li><strong>Controles de capa de Diseñador de etiquetas.</strong> <strong>Adelante</strong> está deshabilitado cuando el objeto seleccionado ya está en el frente, y <strong>Hacia atrás</strong> está deshabilitado cuando ya está en la parte posterior. Cada movimiento requiere un paso de deshacer. Rehacer vuelve a aplicar el movimiento. Consulte <a href="designer.html#the-properties-panel">El panel de propiedades</a>.</li>
+</ul>
+
+<h2 id="version-0-12-0">Versión 0.12.0</h2>
+<ul>
+  <li><strong>Edición Windows 11 x64.</strong> La primera versión de Windows agrega impresión nativa de Windows e incluye PDFium para la importación de PDF. ThermalPrint está disponible en <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. Consulte <a href="install.html#windows-11">Configuración de Windows</a>.</li>
+  <li><strong>Etiquetas guardadas mientras ThermalPrint estaba cerrada.</strong> La carpeta de vigilancia solía ignorar todo lo que ya había en ella cuando se abría la aplicación, por lo que una etiqueta descargada mientras ThermalPrint estaba cerrada nunca se recogía. Ahora ThermalPrint recuerda cuándo revisó la carpeta por última vez y, cuando la abre, agrega las etiquetas guardadas desde entonces, con un mensaje que dice cuántas. Con <strong>Imprimir etiquetas automáticamente</strong> activada, se imprimen como cualquier etiqueta nueva, cada una después de la cuenta regresiva Cancelar. Los archivos que ya estaban ahí cuando activaste la visualización aún se ignoran. Consulte <a href="automation.html#watching-a-folder">Visualización de una carpeta</a>.</li>
+</ul>
+
+<h2 id="version-0-11-1">Versión 0.11.1</h2>
+<ul>
+  <li><strong>Más fácil de encontrar.</strong> La búsqueda de palabras como <em>etiqueta de envío</em>, <em>impresora térmica</em>, <em>4x6</em>, <em>código de barras</em>, <em>ZPL</em> o <em>Vinted</em> ahora encuentra ThermalPrint en su centro de software y en la búsqueda de aplicaciones de su escritorio. Nada más cambia en la aplicación.</li>
+</ul>
+
+<h2 id="version-0-11-0">Versión 0.11.0</h2>
+<ul>
+  <li><strong>Cinco nuevas fuentes integradas.</strong> Condensada, Monoespaciada, Serif, Titular y Redondeada se unen a la fuente predeterminada. Vienen con ThermalPrint, por lo que un diseño se imprime igual en todas las computadoras. Consulte <a href="objects.html#fonts">Fuentes</a>.</li>
+  <li><strong>Fuentes de tu computadora.</strong> El texto de la etiqueta puede usar las fuentes instaladas en tu computadora, que se encuentran por nombre con un cuadro de búsqueda. Se excluyen las fuentes creadas únicamente para otros sistemas de escritura.</li>
+  <li><strong>Elige una fuente.</strong> El botón de fuente de un objeto de texto abre una ventana que muestra el nombre de cada fuente en esa fuente, se abre en la fuente actual del texto y se cierra cuando eliges una.</li>
+  <li><strong>Se recuerda tu última fuente.</strong> El texto nuevo comienza con la última fuente que elegiste o la fuente predeterminada hasta que elijas una. <strong>Bold</strong> utiliza la negrita de una fuente cuando la tiene.</li>
+</ul>
+
+<h2 id="version-0-10-0">Versión 0.10.0</h2>
+<ul>
+  <li><strong>Impresión rotada.</strong> Una configuración opcional en la <strong>Configuración de etiquetas</strong> del Diseñador de etiquetas: marque <strong>Girar 90° al imprimir</strong> para diseñar una etiqueta ancha de lado, de modo que el texto se lea recto mientras trabaja y se gire 90° cuando se imprime para ajustarse al material de etiquetas cargado. Un cartel sobre el lienzo lo dice, una tarjeta <strong>Tal como está impresa</strong> muestra cómo sale la etiqueta de la impresora y <strong>Girar hacia el otro lado</strong> la gira en la otra dirección. Se rotan la impresión, tiradas numeradas, lotes, pliegos y ZPL; Las exportaciones de PDF, PNG y SVG no lo son. Consulte <a href="designer.html#rotated-printing">Impresión rotada</a>.</li>
+</ul>
+
+<h2 id="version-0-9-2">Versión 0.9.2</h2>
+<ul>
+  <li><strong>0.9.1 para Debian y Ubuntu.</strong> Los cambios 0.9.1 siguientes no llegaron al repositorio de APT; 0.9.2 los lleva allí. Nada más cambia en la aplicación. Las capturas de pantalla de este manual muestran la nueva barra de título.</li>
+</ul>
+
+<h2 id="version-0-9-1">Versión 0.9.1</h2>
+<ul>
+  <li><strong>Una barra de título como otras aplicaciones de GNOME.</strong> El nombre de la aplicación y el menú principal (<strong>☰</strong>) se encuentran encima de la barra lateral, el nombre del área en la que se encuentra está centrado sobre el espacio de trabajo y los botones de la ventana son pequeños y redondos. Vea <a href="workspace.html#the-window-at-a-glance">La ventana de un vistazo</a>.</li>
+  <li><strong>La luz y la oscuridad siguen a tu sistema.</strong> La opción Apariencia desapareció del menú principal: ThermalPrint siempre es clara u oscura como tu escritorio. Consulte <a href="workspace.html#themes">Modo claro y oscuro</a>.</li>
+</ul>
+
+<h2 id="version-0-9-0">Versión 0.9.0</h2>
+<ul>
+  <li><strong>Imprimir etiquetas automáticamente.</strong> Una nueva opción en <strong>Observar una carpeta</strong>, <strong>desactivada de forma predeterminada y recordada</strong>, imprime etiquetas de una sola página cuyo recorte no necesita revisión por sí mismos cuando llegan a la carpeta de supervisión. Cada uno espera 5 segundos con un botón <strong>Cancelar</strong>, un botón <strong>Pausar impresión automática</strong> detiene todo, <strong>La mayoría por minuto</strong> limita las ráfagas, <strong>Solo los archivos con nombre</strong> se filtran por nombre, cada archivo se imprime una vez y una falla detiene la impresión automática con un mensaje. La primera vez que lo enciende, una advertencia explica el riesgo y recomienda una carpeta utilizada solo para etiquetas. Consulte <a href="automation.html#printing-automatically">Imprimir etiquetas automáticamente</a>.</li>
+  <li><strong>El área imprimible se explica por sí sola.</strong> Cuando <em>Mostrar área imprimible</em> no tiene nada que sombrear, una breve nota explica el motivo, por ejemplo, que el controlador de la impresora no informa que no hay bordes no imprimibles, lo cual es común en las impresoras térmicas.</li>
+  <li><strong>Margen seguro.</strong> <strong>Ver → Margen seguro</strong> (también en el Centro de impresión) mantiene el contenido a una distancia establecida desde el borde, de 0 a 10 mm, y se recuerda para cada impresora. Está sombreado en la lona y los objetos que se encuentran en su interior están marcados, incluso cuando el conductor informa que no hay fronteras. Consulte <a href="designer.html#safe-margin">Margen seguro</a>. El sombreado también es más intenso.</li>
+</ul>
+
+<h2 id="version-0-8-0">Versión 0.8.0</h2>
+<ul>
+  <li><strong>Un logotipo en medio de un código QR.</strong> Seleccione un código QR, presione <strong>Agregar logotipo…</strong> en <strong>Logotipo en el centro</strong> y elija una imagen o uno de sus logotipos guardados. El código cambia a la corrección de errores más alta y nunca es menor que 37 × 37 cuadrados, y el cuadro transparente para el logotipo está limitado al 30 % del ancho del código, lo cual se verifica decodificando los códigos renderizados en las pruebas de la aplicación. Una nota roja indica el ancho que debe tener el código para que el logotipo se escanee, y un código que es demasiado pequeño para un logotipo se rechaza en lugar de imprimirse de forma ilegible. Ver <a href="objects.html#a-logo-in-the-middle">Un logotipo en el medio</a>.</li>
+</ul>
+
+<h2 id="version-0-7-2">Versión 0.7.2</h2>
+<ul>
+  <li><strong>La aplicación siempre se abre en Inicio.</strong> La versión 0.7.0 saltó directamente a Importar y convertir cuando una cola guardada estaba esperando. Ahora Inicio siempre está primero y la tarjeta <strong>¿Restaurar tu última cola?</strong> aparece allí con botones grandes <strong>Restaurar</strong> y <strong>Descartar</strong>. Consulte <a href="import.html#keeping-the-queue-between-sessions">Mantener la cola entre sesiones</a>.</li>
+</ul>
+
+<h2 id="version-0-7-1">Versión 0.7.1</h2>
+<ul>
+  <li><strong>Una pantalla de inicio más grande y moderna.</strong> Las dos tarjetas de inicio son más grandes y son botones en toda su extensión, con un botón alto de color y una flecha. Las plantillas son mosaicos de íconos grandes, los documentos recientes son filas en las que se puede hacer clic y la impresora es un chip de estado en la parte superior derecha. Consulte <a href="workspace.html#the-home-screen">La pantalla de inicio</a>.</li>
+  <li><strong>Un botón Imprimir al lado de la vista previa.</strong> Una nueva fila encima de la vista previa tiene <strong>anterior/siguiente</strong> con un contador <em>Etiqueta 2 de 5</em>, una casilla de verificación <strong>Revisado</strong> y un botón verde <strong>Imprimir</strong> con un icono de impresora, por lo que ya no tendrá que desplazarse hasta la parte inferior de la barra lateral. Cuando Imprimir no esté disponible, apúntelo para leer el motivo. Hace lo mismo que <strong>Imprimir etiqueta</strong> en la barra lateral y <kbd>Ctrl</kbd>+<kbd>P</kbd>. Ver <a href="import.html#the-preview">La vista previa</a>.</li>
+</ul>
+
+<h2 id="version-0-7-0">Versión 0.7.0</h2>
+<h3>La carpeta de vigilancia</h3>
+<ul>
+  <li><strong>Un indicador de observación visible.</strong> Un punto verde, la palabra Observando y el nombre de la carpeta permanecen en la parte superior de la barra lateral mientras la observación está activada. Si no se puede leer la carpeta, aparece un mensaje rojo que indica el motivo, la visualización continúa intentándolo y <strong>Volver a activar la visualización</strong> la reinicia. Consulte <a href="automation.html#watching-a-folder">Visualización de una carpeta</a>.</li>
+  <li><strong>Deshacer para procesado.</strong> Después de mover las etiquetas, se ofrece un botón <strong>Deshacer</strong> durante 12 segundos y <strong>Agregar desde procesado…</strong> recupera cualquier etiqueta anterior.</li>
+  <li><strong>Una impresora para etiquetas vigiladas.</strong> Elija una impresora para etiquetas de la carpeta de vigilancia; la aplicación cambia automáticamente.</li>
+</ul>
+<h3>La cola de impresión</h3>
+<ul>
+  <li><strong>Miniaturas</strong> para cada etiqueta en cola y <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> para moverse entre etiquetas. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> imprime la etiqueta actual y muestra la siguiente. Consulte <a href="import.html#the-print-queue">La cola de impresión</a>.</li>
+  <li><strong>La cola se recuerda.</strong> Después de un reinicio o un fallo, puedes <strong>restaurar</strong> o <strong>descartarla</strong>.</li>
+  <li><strong>Continuar si falla una etiqueta</strong> permite que Imprimir todo omita una etiqueta fallida y continúe, y <strong>Omitir revisión para recortes automáticos</strong> elimina la espera de revisión de los diseños en los que confía.</li>
+  <li><strong>Se imprimirá</strong> resumen: las copias, el tamaño, la impresora y la resolución se muestran justo antes del botón Imprimir.</li>
+</ul>
+<h3>Mensajes y primeros pasos</h3>
+<ul>
+  <li><strong>Mensajes que permanecen.</strong> Los resultados y errores aparecen en un cuadro de mensaje durante unos segundos, y el botón <strong>Mensajes</strong> al lado de la barra de estado enumera los últimos 30. Consulte <a href="workspace.html">El espacio de trabajo</a>.</li>
+  <li><strong>Prepárate para imprimir.</strong> Los nuevos usuarios ven una breve lista de verificación en Inicio hasta que eligen una impresora y un soporte.</li>
+  <li><strong>Se traduce cada texto de la pantalla.</strong> Ahora una prueba falla si una nueva etiqueta no tiene traducción al español, alemán o francés.</li>
+</ul>
+
+<h2 id="version-0-6-3">Versión 0.6.3</h2>
+<ul>
+  <li><strong>Mover etiquetas impresas a una carpeta Procesada.</strong> Una nueva casilla de verificación en Vigilar una carpeta mueve cada etiqueta que imprime desde la carpeta de vigilancia a una subcarpeta <code>Processed</code> y la saca de la cola, luego muestra la siguiente etiqueta. Está desactivado de forma predeterminada. Consulte <a href="automation.html">Automatización</a>.</li>
+  <li><strong>Menos etiquetas omitidas.</strong> La carpeta de inspección ya no ignora un archivo nuevo que reutiliza el nombre de uno que importó anteriormente y soporta carpetas muy grandes.</li>
+</ul>
+
+<h2 id="version-0-6-2">Versión 0.6.2</h2>
+<ul>
+  <li><strong>Vistas previas de etiquetas guardadas en su administrador de archivos.</strong> Los paquetes Debian y Fedora ahora incluyen una miniatura, por lo que un archivo <code>.thermalprint</code> muestra una imagen de la etiqueta en lugar de un ícono genérico. El administrador de archivos ejecuta <code>thermalprint --thumbnail</code> por usted; Dibuja la etiqueta sin abrir una ventana. Las miniaturas aparecen después de actualizar el paquete y reiniciar el administrador de archivos. Consulte <a href="install.html#opening-saved-designs-by-double-click">Abrir diseños guardados</a>.</li>
+  <li><strong>Corrección de íconos para Snap.</strong> El <a href="snap.html#saved-designs-and-double-click-opening">ayudante de registro</a> ahora también copia el ícono del archivo en las carpetas de su tema de ícono actual, lo que corrige temas como Zorin que mostraba un ícono genérico. Ejecútelo una vez más después de la actualización.</li>
+  <li><strong>Funciona con impresoras normales.</strong> La documentación y las descripciones de la tienda ahora dicen que, aunque ThermalPrint está hecho para impresoras térmicas, también funciona con impresoras láser y de inyección de tinta (consulte <a href="glossary.html#frequently-asked-questions">las preguntas frecuentes</a>).</li>
+</ul>
+
+<h2 id="version-0-6-1">Versión 0.6.1</h2>
+<ul>
+  <li><strong>Botones de eliminación.</strong> Los botones de eliminación en la agenda de direcciones, el logotipo y las listas de plantillas ahora son íconos de papelera. Cada botón de icono también tiene un nombre accesible para lectores de pantalla.</li>
+  <li><strong>Símbolos en modo oscuro.</strong> Las vistas previas de símbolos y logotipos se ubican en blanco para que sean visibles en el tema oscuro.</li>
+  <li><strong>Icono de archivo.</strong> Los <code>.thermalprint</code> archivos guardados muestran el icono de ThermalPrint en los administradores de archivos. Los usuarios de Snap ejecutan el <a href="snap.html#saved-designs-and-double-click-opening">asistente de registro</a> una vez más después de la actualización.</li>
+</ul>
+
+<h2 id="version-0-6-0">Versión 0.6.0</h2>
+<h3>Organizar y comprobar un diseño</h3>
+<table>
+  <tr><th>Herramienta</th><th>Cómo funciona</th><th>Leer más</th></tr>
+  <tr><td>Alinear, distribuir, centrar</td><td>Seleccione varios objetos con <kbd>Shift</kbd>+clic y use los botones de iconos en el panel de propiedades. Distribuir iguala los espacios entre tres o más; los dos exteriores se quedan quietos.</td><td><a href="designer.html#the-properties-panel">Panel de propiedades</a></td></tr>
+  <tr><td>Girar 90°, girar, bloquear</td><td>Botones en un solo objeto. Un giro refleja el objeto antes de girarlo. Un objeto bloqueado no se puede mover, cambiar de tamaño, rotar, empujar ni eliminar del lienzo.</td><td><a href="objects.html">Objetos</a></td></tr>
+  <tr><td>Empujar con las teclas de flecha</td><td>Las teclas de flecha mueven la selección 0,1 mm; La flecha <kbd>Shift</kbd>+lo mueve 1 mm.</td><td><a href="workspace.html#keyboard-shortcuts">Atajos</a></td></tr>
+  <tr><td>Guías inteligentes y tamaño de cuadrícula</td><td>Mientras arrastra, el objeto se ajusta a los bordes y centros de otros objetos y a la etiqueta; Las líneas magentas muestran la coincidencia. El espaciado de la cuadrícula se establece en Configuración de etiquetas.</td><td><a href="designer.html#working-on-the-canvas">Trabajando en el lienzo</a></td></tr>
+  <tr><td>Área imprimible</td><td>El borde no imprimible de la impresora, leído desde su controlador, está sombreado en ámbar y los objetos que llegan a él se nombran en la barra de estado.</td><td><a href="designer.html#the-printable-area">El área imprimible</a></td></tr>
+</table>
+
+<h3>Texto, imágenes y códigos</h3>
+<table>
+  <tr><th>Herramienta</th><th>Cómo funciona</th><th>Leer más</th></tr>
+  <tr><td>Ajustar, reducir para ajustar, interlineado, cursiva, inverso</td><td>Configuración de texto: ajustar líneas de corte en espacios; reducir hace que el texto sea más pequeño hasta que se ajuste al cuadro; inverse dibuja letras blancas en un cuadro negro.</td><td><a href="objects.html#text">Texto</a></td></tr>
+  <tr><td>Texto curvo</td><td>Las letras siguen un arco en lugar de una línea recta: establezca el radio y los ángulos inicial y final. El texto se centra en el arco y se reduce para ajustarse a él, que es como las palabras corren alrededor del borde de una etiqueta redonda.</td><td><a href="objects.html#curved-text">Texto curvo</a></td></tr>
+  <tr><td>Tus propias fuentes</td><td>El botón <strong>T</strong> al lado de la lista de fuentes copia un archivo <code>.ttf</code> o <code>.otf</code> en ThermalPrint. Un diseño almacena únicamente el nombre de la fuente.</td><td><a href="objects.html#text">Texto</a></td></tr>
+  <tr><td>Modos de imagen</td><td>Original, blanco y negro alrededor de un corte o difuminado (la difusión del error mantiene el sombreado de la foto). El contraste y la inversión se aplican primero.</td><td><a href="objects.html#images-and-logos">Imágenes y logotipos</a></td></tr>
+  <tr><td>Texto de código de barras y dígitos de control</td><td>Elija el tamaño del texto legible o colóquelo encima de las barras. Para EAN-13, EAN-8 y UPC-A, ingrese los dígitos sin el último y se agregará el dígito de control.</td><td><a href="objects.html#barcodes">Códigos de barras</a></td></tr>
+  <tr><td>Corrección de errores QR y creador de contenido</td><td>Elija Bajo, Medio, Cuartil o Alto y complete un formulario para un sitio web, Wi-Fi, tarjeta de contacto, correo electrónico o número de teléfono.</td><td><a href="objects.html#qr-codes">códigos QR</a></td></tr>
+  <tr><td>GS1-128, GS1 Data Matrix, ayudante de SSCC</td><td>Escriba datos GS1 como <code>(01)09506000134352(10)LOT7</code>. Cada identificador se verifica y se agrega el dígito de control que falta.</td><td><a href="barcodes.html#gs1-barcodes">códigos de barras GS1</a></td></tr>
+  <tr><td>Formatos de fecha y publicaciones seriadas rellenadas</td><td><code>${date:%d/%m/%Y}</code> y <code>${serial:4}</code> (por ejemplo <code>0007</code>).</td><td><a href="objects.html#dynamic-text-date-and-serial-number">Texto dinámico</a></td></tr>
+</table>
+
+<h3>Impresión</h3>
+<table>
+  <tr><th>Herramienta</th><th>Cómo funciona</th><th>Leer más</th></tr>
+  <tr><td>Rango de números</td><td><strong>Archivo → Imprimir un rango de números…</strong>: primer número, paso y conteo. Todas las etiquetas se dibujan primero, por lo que no se imprime nada si una es mala.</td><td><a href="designer.html#numbered-runs-and-sheets">Tiradas y hojas numeradas</a></td></tr>
+  <tr><td>Etiquetas en una hoja</td><td><strong>Archivo → Imprimir en una hoja…</strong>: una cuadrícula de etiquetas en A4 o Carta, para imprimir o guardar como PDF.</td><td><a href="designer.html#numbered-runs-and-sheets">Tiradas y hojas numeradas</a></td></tr>
+  <tr><td>Etiquetas de longitud automática</td><td>Para rollos continuos: la longitud impresa sigue el objeto más bajo más un margen inferior.</td><td><a href="designer.html#labels-with-no-fixed-length">Etiquetas sin longitud fija</a></td></tr>
+</table>
+
+<h3>Reutilizando tu trabajo</h3>
+<table>
+  <tr><th>Herramienta</th><th>Cómo funciona</th><th>Leer más</th></tr>
+  <tr><td>Guardar como plantilla, galería de plantillas</td><td><strong>Archivo → Guardar como plantilla…</strong> almacena un diseño; la galería muestra plantillas integradas y guardadas como vistas previas.</td><td><a href="designer.html#the-template-gallery">Galería de plantillas</a></td></tr>
+  <tr><td>Símbolos y logotipos guardados</td><td>Símbolos de envío listos para usar e imágenes que conservas con <strong>Guardar como logotipo</strong>.</td><td><a href="objects.html#symbols-and-logos">Símbolos y logotipos</a></td></tr>
+  <tr><td>Libreta de direcciones</td><td>Guarde un objeto de texto debajo de su primera línea y luego agréguelo a cualquier etiqueta de la paleta.</td><td><a href="objects.html#address-book">Libreta de direcciones</a></td></tr>
+  <tr><td>Copia de recuperación</td><td>Los cambios no guardados se conservan y se devuelven después de una salida inesperada.</td><td><a href="designer.html#if-the-app-closes-unexpectedly">Si la aplicación se cierra inesperadamente</a></td></tr>
+</table>
+
+<div class="callout note"><p>Dos ideas que aún no están en la aplicación: leer un código de barras para probarlo y convertir una etiqueta PDF importada en un diseño editable. ThermalPrint imprime lo que diseñas y lo que importas, pero no escanea códigos de barras y mantiene las etiquetas importadas como imágenes.</p></div>

@@ -1,0 +1,116 @@
+<!--
+title: Fehlerbehebung
+group: Reference
+summary: Korrekturen für nicht aufgeführte Drucker, falsch gedruckte Etiketten, zusätzliche leere Etiketten und mehr.
+-->
+{{figure:designer-overlap|Ein rot umrandeter Barcode, weil er ein anderes Objekt überlappt, wobei das rote Overlap-Banner über der Leinwand und „Drucken“ ausgegraut sind|Ein rotes Banner benennt einen überlappenden Barcode oder QR-Code und „Drucken“ bleibt ausgeschaltet, bis es verschoben wird.}}
+<p>Suchen Sie Ihr Symptom in der Tabelle oder springen Sie zu einem detaillierten Abschnitt weiter unten. Wenn hier nichts hilft, <a href="https://github.com/arios4k/thermalprint/issues">öffnen Sie ein Problem</a> und geben Sie Ihre ThermalPrint-Version (klicken Sie in <em>Info</em> darauf, um sie zu kopieren), Ihren Pakettyp und Ihr Druckermodell an. Lassen Sie persönliche Adressen und Sendungsverfolgungsnummern weg.</p>
+
+<h2>Schnelltabelle</h2>
+<table>
+  <tr><th>Symptom</th><th>Was zu überprüfen ist</th></tr>
+  <tr><td>Es sind keine Drucker aufgeführt</td><td><a href="#no-printers-are-listed">Siehe unten.</a></td></tr>
+  <tr><td>Die Schaltfläche „Drucken“ ist grau</td><td><a href="#the-print-button-is-disabled">Siehe unten.</a></td></tr>
+  <tr><td>Eine PDF-Datei lässt sich nicht öffnen</td><td>Versuchen Sie es mit einem anderen PDF oder bitten Sie den Absender, eine verschlüsselte oder beschädigte Datei erneut zu exportieren. Das Windows-Paket bündelt PDFium. Zu den Linux-Paketen gehören Popplers <code>pdfinfo</code> und <code>pdftoppm</code>.</td></tr>
+  <tr><td>Druck ist im Etikettendesigner grau</td><td>Ein Barcode oder QR-Code überlappt ein anderes Objekt. Ein rotes <strong>Overlap</strong>-Banner über der Leinwand gibt ihm einen Namen und ist rot umrandet. Verschieben Sie die Objekte oder ändern Sie ihre Größe, bis sie sich nicht mehr berühren, und „Drucken“ wird wieder aktiviert. Siehe <a href="designer.html#overlap-warning">Wenn ein Code ein anderes Objekt überlappt</a>.</td></tr>
+  <tr><td>Die Etikettenfußzeile wurde nicht oder ohne QR-Code gedruckt</td><td>Die Fußzeile wird nur in den leeren Bereich am unteren Rand eines Designs, innerhalb des druckbaren Bereichs, eingefügt. Ein Hinweis auf der Registerkarte <strong>Fußzeile</strong> des Eigenschaftenfensters und unter der Leinwand gibt an, was ausgelassen wurde und warum. Verschieben Sie Objekte nach oben, wählen Sie eine andere Ausrichtung oder erhöhen Sie die Beschriftung. Siehe <a href="designer.html#label-footer">Label-Fußzeile</a>.</td></tr>
+  <tr><td>Ein importiertes Etikett hat keine Fußzeile</td><td>Das ist beabsichtigt: Die Etikettenfußzeile gilt nur für Etiketten, die Sie im Etiketten-Designer erstellen. Importierte Versandetiketten werden immer genau so gedruckt, wie sie sind.</td></tr>
+  <tr><td>Alles drucken ist blockiert</td><td>Wählen Sie jedes Etikett in der Warteschlange aus und überprüfen Sie es. Jeder Eintrag benötigt eine eigene Rezension.</td></tr>
+  <tr><td>Das Etikett ist zu klein</td><td>Schneiden Sie zuerst den leeren Raum weg und vergleichen Sie dann <em>In Papiergröße</em> und <em>Tatsächliche Größe</em>. Überprüfen Sie das Papierformat.</td></tr>
+  <tr><td>Das Drucken ist blockiert, da der Inhalt durch den druckbaren Bereich des Treibers abgeschnitten würde.</td><td>Wählen Sie für einen Ausrichtungstest das richtige geladene Medium aus und versuchen Sie es erneut. ThermalPrint behält seine Markierungen innerhalb des vom Treiber gemeldeten druckbaren Bereichs. Reduzieren Sie bei einem normalen Etikett den Maßstab oder verschieben Sie den Inhalt nach innen. Vergewissern Sie sich unter Windows außerdem, dass das Papierformat des Treibers mit dem eingelegten Material übereinstimmt und dass die Skalierung auf 100 % eingestellt ist.</td></tr>
+  <tr><td>Kanten werden abgeschnitten</td><td>Überprüfen Sie, ob das Druckermedium mit den Etiketten übereinstimmt, versuchen Sie es mit einem kleinen Rand und verwenden Sie den <a href="print-center.html#alignment-and-printer-profiles">Ausrichtungsversatz</a>.</td></tr>
+  <tr><td>Alles wird auf eine Seite verschoben</td><td>Verwenden Sie den <a href="print-center.html#alignment-and-printer-profiles">Ausrichtungstest</a> und den Offset.</td></tr>
+  <tr><td>Zusätzliche leere Etiketten oder eine Bannerseite</td><td><a href="#extra-labels-or-banner-pages">Siehe unten.</a></td></tr>
+  <tr><td>Der Auftrag wurde angenommen, aber nichts gedruckt</td><td>Überprüfen Sie den <em>Auftragsstatus</em>, die Stromversorgung des Druckers, das Kabel oder Netzwerk, die Etikettenrolle und die Systemdruckwarteschlange.</td></tr>
+  <tr><td>Ein Barcode wird nicht gescannt</td><td><a href="#barcodes-that-do-not-scan">Siehe unten.</a></td></tr>
+  <tr><td>Text fehlt oder ist in einem Design abgeschnitten</td><td>Text wird nicht umbrochen. Vergrößern Sie das Feld, verwenden Sie die Taste <kbd>Enter</kbd> für neue Zeilen oder verringern Sie die Schriftgröße.</td></tr>
+  <tr><td>Text wird auch bei einem großen Kästchen abgeschnitten</td><td>Aktivieren Sie in den Texteinstellungen <strong>Lange Zeilen umbrechen</strong> oder <strong>Auf Größe des Rahmens verkleinern</strong>.</td></tr>
+  <tr><td>Gebogener Text ist kleiner als ich eingegeben habe</td><td>Der Bogen begrenzt den Text: Erweitern Sie die Spanne von <strong>Von</strong> bis <strong>Bis</strong>, erhöhen Sie den <strong>Radius</strong> oder verkleinern Sie den Text, damit er passt. Siehe <a href="objects.html#curved-text">Gebogener Text</a>.</td></tr>
+  <tr><td>Meine Schriftart wird nicht auf einem anderen Computer verwendet</td><td>Ein Design speichert nur den Schriftnamen. Installieren Sie dort die gleiche Schriftartdatei mit der Schaltfläche <strong>T</strong> in den Texteinstellungen.</td></tr>
+  <tr><td>Druckblatt ist grau</td><td>Der ausgewählte Drucker listet das ausgewählte Papier nicht auf. Wählen Sie unter <strong>Papier</strong> eines der Formate aus, speichern Sie das Blatt als PDF und drucken Sie es aus einem anderen Programm aus oder wählen Sie einen Drucker, der das Papier anbietet.</td></tr>
+  <tr><td>Ein Drucker meldet, dass er nicht geantwortet hat, angehalten oder offline ist</td><td>Die Druckerwarteschlange steckt fest, ist ausgeschaltet oder nicht mehr im Netzwerk. ThermalPrint hört nach einigen Sekunden auf zu warten und arbeitet weiter. Schalten Sie den Drucker ein, setzen Sie die Warteschlange in den Druckereinstellungen Ihres Systems fort oder entfernen Sie sie und wählen Sie dann <strong>Drucker aktualisieren</strong>.</td></tr>
+  <tr><td>Ein GS1-Barcode wird abgelehnt</td><td>Lesen Sie die rote Meldung unter den Barcode-Einstellungen: eine falsche Prüfziffer, ein falsches Datum oder ein Feld variabler Länge, das nicht an letzter Stelle in einer GS1-Datenmatrix steht. Siehe den <a href="barcodes.html#gs1-barcodes">GS1-Abschnitt</a>.</td></tr>
+  <tr><td>Ich habe ThermalPrint versehentlich geschlossen</td><td>Verwenden Sie bei aktiviertem Hintergrundmodus die Aktion <strong>Thermaldruck öffnen</strong> des Fachs, um zum gleichen Design zurückzukehren. Wenn der Vorgang unerwartet gestoppt wurde, starten Sie ihn erneut: Nicht gespeicherte Änderungen werden oben im Etikettendesigner wieder angeboten. Siehe <a href="designer.html#if-the-app-closes-unexpectedly">die Wiederherstellungskopie</a>.</td></tr>
+  <tr><td>Das Schließen des Fensters stoppt nicht den automatischen Druck</td><td>Der Hintergrundmodus hält den Prozess am Laufen. Wählen Sie im App- oder Taskleistenmenü die Option <strong>Beenden</strong> oder deaktivieren Sie <strong>Weiter ausführen, wenn das Fenster geschlossen wird</strong>. Siehe <a href="automation.html#background-printing">Hintergrunddruck</a>.</td></tr>
+  <tr><td>Das Taskleistensymbol fehlt unmittelbar nach der Anmeldung</td><td>Die Desktop-Taskleiste startet möglicherweise noch. ThermalPrint versucht automatisch erneut, sodass ein Neustart von ThermalPrint nicht erforderlich ist. Wenn es weiterhin nicht verfügbar ist, bleibt das Fenster sichtbar. Überprüfen Sie unter Linux die StatusNotifier/AppIndicator-Unterstützung Ihres Desktops. Überprüfen Sie unter Windows auch den Überlauf im Benachrichtigungsbereich. Siehe <a href="automation.html#background-printing">Hintergrunddruck</a>.</td></tr>
+  <tr><td>Ein umbenanntes Etikett wurde nicht automatisch gedruckt</td><td>ThermalPrint erkennt übereinstimmende Dateiinhalte bei Umbenennungen und Neustarts. Überprüfen Sie das Etikett und drucken Sie es manuell aus, um eine zusätzliche Kopie zu erhalten. Siehe <a href="automation.html#duplicate-protection">Duplikatschutz</a>.</td></tr>
+  <tr><td>Der Nachdruck ist nicht verfügbar oder die Quelle wurde geändert</td><td>Ältere Einträge oder Chargeneinträge enthalten möglicherweise kein vollständiges Rezept. Öffnen Sie das Etikett zur Überprüfung. Für den Nachdruck ist außerdem der angegebene Drucker und bei importierten Etiketten eine unveränderte Quelldatei erforderlich. Siehe <a href="print-center.html#reprint">Nachdruck aus der Geschichte</a>.</td></tr>
+  <tr><td><code>.thermalprint</code> Dateien zeigen ein generisches Symbol</td><td>Aktualisieren Sie für die Debian- und Fedora-Pakete auf die neueste Version (sie enthält eine Vorschau-Miniaturansicht, die mit jedem Symboldesign funktioniert), starten Sie den Dateimanager neu (<code>nautilus -q</code>) und schauen Sie noch einmal nach. Eine bereits angezeigte Datei behält möglicherweise für eine Weile ihr altes Symbol. Durch Umbenennen oder Neustarten der Sitzung wird es aktualisiert. Führen Sie für den Snap <a href="snap.html#saved-designs-and-double-click-opening">den Register-Mime-Helfer</a> erneut aus: Er kopiert das Symbol in Ihre Benutzersymbolordner, einschließlich des Ordners Ihres aktuellen Symbolthemas, da Themen wie Zorin und Adwaita ihr eigenes generisches Dateisymbol anzeigen, es sei denn, der Themenordner verfügt über das Symbol. Starten Sie dann den Dateimanager neu (<code>nautilus -q</code> in einem Terminal) oder melden Sie sich ab und wieder an.</td></tr>
+  <tr><td>Ein Etikett ist nach dem Drucken aus der Warteschlange verschwunden</td><td>Die Option <strong>Gedruckte Etiketten in einen verarbeiteten Ordner verschieben</strong> ist aktiviert. Das Etikett wurde gedruckt und seine Datei befindet sich im Ordner <code>Processed</code> in Ihrem Überwachungsordner. Deaktivieren Sie die Option unter „Ordner überwachen, um gedruckte Etiketten in der Warteschlange zu behalten“.</td></tr>
+  <tr><td>Der Überwachungsordner kann nicht gelesen werden, ich versuche es immer noch · …</td><td>Der Ordner oder sein Laufwerk ist derzeit nicht verfügbar. Es geht nichts verloren: Die Wiedergabe wird automatisch fortgesetzt und eine Meldung informiert Sie, wenn der Ordner wieder lesbar ist.</td></tr>
+  <tr><td>Rückgängig hat nichts bewirkt</td><td>Rückgängig machen funktioniert nur für Etiketten, die sich noch in <code>Processed</code> befinden. Wurde eine Datei erneut verschoben, gelöscht oder hat eine neue Datei nun den ursprünglichen Namen, bleibt sie bestehen. Verwenden Sie stattdessen <strong>Aus verarbeiteten hinzufügen…</strong>.</td></tr>
+  <tr><td>Beim Drucken wurden weniger Etiketten gedruckt als erwartet</td><td>Wenn <strong>Weitermachen, wenn ein Label fehlschlägt</strong> aktiviert ist, werden fehlgeschlagene Labels übersprungen und bleiben in der Warteschlange. Lesen Sie die Nachricht (oder öffnen Sie <strong>Nachrichten</strong>), um herauszufinden, warum die erste Nachricht fehlgeschlagen ist, beheben Sie das Problem und klicken Sie erneut auf „Alle drucken“. Wenn die Option deaktiviert ist, stoppt der Stapel beim ersten Problem.</td></tr>
+  <tr><td>Mit der Schaltfläche „Alle drucken“ werden Etiketten gedruckt, die ich nicht überprüft habe</td><td><strong>Überprüfung für automatische Zuschnitte überspringen</strong> ist aktiviert. Deaktivieren Sie das Häkchen, um jedes Etikett erneut zu überprüfen.</td></tr>
+  <tr><td>Der Überwachungsordner hat sich selbst ausgeschaltet</td><td>Der Ordner wurde verschoben oder kann nicht geöffnet werden. Wählen Sie es erneut aus oder klicken Sie auf <strong>Wieder einschalten</strong>. Im Snap siehe <a href="snap.html#folders-and-the-watch-folder">Ordner</a>.</td></tr>
+  <tr><td>F1 oder Hilfe bewirkt nichts</td><td>ThermalPrint übergibt den Link an Ihren Standard-Webbrowser. Überprüfen Sie, ob eines eingestellt ist, oder öffnen Sie direkt das <a href="index.html">Handbuch</a>.</td></tr>
+</table>
+
+<h2 id="no-printers-are-listed">Es sind keine Drucker aufgeführt</h2>
+<p>Befolgen Sie für Windows 11 die <a href="#windows-printer-setup">Windows-Prüfungen unten</a>. Unter Linux:</p>
+<ol>
+  <li>Stellen Sie sicher, dass der Drucker eingeschaltet und angeschlossen ist und dass er in den Druckereinstellungen Ihres Desktops angezeigt wird.</li>
+  <li>Führen Sie in einem Terminal <code>lpstat -p</code> aus. Wenn Ihr Drucker aufgeführt ist, klicken Sie in ThermalPrint auf <strong>Drucker aktualisieren</strong>.</li>
+  <li>Wenn <code>lpstat</code> meldet, dass keine Verbindung hergestellt werden kann, wird der CUPS-Dienst nicht ausgeführt. Beginnen Sie mit <code>sudo systemctl enable --now cups</code>.</li>
+  <li><strong>Snap:</strong> überprüfen Sie <code>snap connections thermalprint</code> und sehen Sie, <a href="snap.html#if-printing-is-not-connected">Wenn der Druck nicht angeschlossen ist</a>.</li>
+</ol>
+<p>Sie können Dateien auch ohne Drucker exportieren. siehe <a href="export.html">Exportieren</a>.</p>
+
+<h2 id="windows-printer-setup">Windows-Drucker- und Medienprüfungen</h2>
+<ol>
+  <li>Öffnen Sie <strong>Einstellungen → Bluetooth und Geräte → Drucker und Scanner</strong>. Überprüfen Sie, ob Windows Ihren Drucker auflistet. Überprüfen Sie bei USB-Druckern das Kabel und die Stromversorgung und probieren Sie bei Bedarf einen anderen USB-Anschluss aus.</li>
+  <li>Wählen Sie den Drucker aus, öffnen Sie die <strong>Druckereigenschaften</strong> und drucken Sie eine Windows-Testseite mit geeignetem Material. Wenn dieser Auftrag anhält, überprüfen Sie die Windows-Druckwarteschlange auf einen Offline- oder Fehlerstatus.</li>
+  <li>Wählen Sie in ThermalPrint im <strong>Druckcenter</strong> die Option <strong>Drucker aktualisieren</strong> aus. Wenn der Drucker angezeigt wird, aber das Medium fehlt, konfigurieren Sie die Materialgröße in den Druckeinstellungen des Windows-Treibers und aktualisieren Sie sie erneut.</li>
+  <li>Wenn der Windows-Test erfolgreich ist und ThermalPrint immer noch nicht drucken kann, geben Sie in Ihrem Problembericht das Druckermodell, den Treiber und die genaue ThermalPrint-Meldung an.</li>
+</ol>
+
+<h2 id="the-print-button-is-disabled">Die Schaltfläche „Drucken“ ist deaktiviert</h2>
+<p>Drucken braucht all das. Der Statushinweis im Druckcenter sagt Ihnen, welches fehlt:</p>
+<ul>
+  <li>Das Etikett wurde vollständig gerendert.</li>
+  <li>Ein Etikett mit einem geänderten Zuschnitt wurde <strong>überprüft</strong> (<em>Ich habe den Zuschnitt und die Barcode-Kanten überprüft</em>).</li>
+  <li>Ein <strong>Drucker</strong> wird ausgewählt.</li>
+  <li>Eine vom Drucker angebotene <strong>Mediengröße</strong> wird ausgewählt. Wenn der Treiber keine Option bietet, richten Sie den Drucker in den Druckereinstellungen Ihres Systems für Etikettenmaterial ein.</li>
+  <li>Nichts ist <strong>abgeschnitten</strong>: Der Inhalt passt zum Papier.</li>
+</ul>
+
+<h2 id="extra-labels-or-banner-pages">Zusätzliche Labels oder Bannerseiten</h2>
+<p>Einige Druckersysteme können vor und nach jedem Auftrag ein <em>Banner</em> oder <em>Auftragsblatt</em> drucken. Auf einer Etikettenrolle verbraucht jedes Banner ein Etikett. ThermalPrint schaltet Bannerseiten für jeden gesendeten Auftrag aus. Wenn Sie immer noch zusätzliche Labels erhalten:</p>
+<ul>
+  <li>Überprüfen Sie anhand der Einstellungen des Druckers, ob es sich bei den Etiketten tatsächlich um leere Seiten handelt, z. B. durch die Einstellung der Option „Lückenerkennung“ oder „Seitenlänge“ für eine andere Etikettengröße. Führen Sie die Kalibrierung des Druckers durch (normalerweise eine Taste oder eine Tastenkombination am Drucker).</li>
+  <li>Überprüfen Sie, ob das Druckermedium mit der Etikettengröße übereinstimmt. Ein größeres Medienformat als das Etikett führt zu zusätzlichen Etiketten.</li>
+  <li>Drucken Sie ein Etikett und überprüfen Sie den Auftrag in der Druckwarteschlange Ihres Systems. Wenn nur eine Seite angezeigt wird, überprüfen Sie die Einzugseinstellungen und die Kalibrierung des Druckers.</li>
+</ul>
+
+<h2 id="barcodes-that-do-not-scan">Barcodes, die nicht gescannt werden</h2>
+<ul>
+  <li>Deaktivieren Sie den <em>Schwarzweiß-Schwellenwert</em> in Import &amp; Konvertieren, es sei denn, Sie benötigen ihn wirklich.</li>
+  <li>Überprüfen Sie, ob der Druck dunkel genug ist: Erhöhen Sie die Schwärzung oder die Geschwindigkeitseinstellung des Druckers im eigenen Treiber.</li>
+  <li>Erweitern Sie den Barcode. Die häufigste Ursache sind dünne Stäbe.</li>
+  <li>Lassen Sie auf beiden Seiten freien Platz.</li>
+  <li>Verwenden Sie den richtigen Typ für Ihren Scanner. siehe <a href="barcodes.html">Barcode-Referenz</a>.</li>
+</ul>
+
+<h2>Inhalte sehen verschwommen oder gezackt aus</h2>
+<p>Stellen Sie <strong>Rendering DPI</strong> auf die tatsächliche Auflösung des Druckers ein (normalerweise 203 oder 300). Wenn Sie ein kleines Bild mit niedriger Auflösung vergrößert haben, warnt ThermalPrint, dass Details nicht wiederhergestellt werden können; Verwenden Sie eine größere Quelle.</p>
+
+<h2>Nachrichten, die Sie möglicherweise sehen</h2>
+<table>
+  <tr><th>Nachricht</th><th>Bedeutung</th></tr>
+  <tr><td>Drucken blockiert: Inhalt würde abgeschnitten</td><td>Das Etikett passt nicht auf das Papier. Verwenden Sie „Einpassen“, „Rotieren“, einen kleineren Maßstab oder ein größeres Papier.</td></tr>
+  <tr><td>Wählen Sie eine angekündigte Druckermediengröße aus</td><td>Wählen Sie eine der vom Drucker angebotenen Medien aus.</td></tr>
+  <tr><td>Druckerauswahl hat sich geändert. Aktualisieren Sie die Drucker und versuchen Sie es erneut.</td><td>Drücken Sie auf „Drucker aktualisieren“ und wählen Sie den Drucker erneut aus.</td></tr>
+  <tr><td>CUPS hat den Job abgelehnt: …</td><td>Das Druckersystem hat den Auftrag abgelehnt. Der Text nach dem Doppelpunkt stammt von CUPS und sagt normalerweise warum.</td></tr>
+  <tr><td>Ausgabe ist … mm; Druckermedium ist … mm</td><td>Die Etikettengröße unterscheidet sich vom Medium. Verwenden Sie <em>Ausgabe an Druckermedien anpassen</em> oder wählen Sie passende Medien aus.</td></tr>
+  <tr><td>Drucken ist nicht verbunden. Führen Sie in einem Terminal Folgendes aus: sudo snap connect …</td><td>Führen Sie diesen Befehl aus. Siehe <a href="snap.html">Verwenden des Snap</a>.</td></tr>
+  <tr><td>Ein Etikett wurde nicht automatisch gedruckt</td><td>Lesen Sie die Nachricht (oder öffnen Sie <strong>Nachrichten</strong>). Die üblichen Gründe: Es muss überprüft werden, es hat mehrere Seiten, sein Name stimmt nicht mit <strong>Nur benannte Dateien</strong> überein (diese ist stumm), der automatische Druck ist angehalten oder es wurde kein Drucker oder Medium ausgewählt. Das Etikett befindet sich in der Warteschlange, sodass Sie es manuell ausdrucken können. Siehe <a href="automation.html#printing-automatically">Etiketten automatisch drucken</a>.</td></tr>
+  <tr><td>Automatisches Drucken wird angehalten · …</td><td>Ein Druck ist fehlgeschlagen oder der Drucker ist nicht bereit. Daher wurde er angehalten, um eine Wiederholung des Problems zu vermeiden. Beheben Sie die Ursache und klicken Sie dann auf <strong>Auto-Druck fortsetzen</strong> neben der Zeile „Beobachten“.</td></tr>
+  <tr><td>Der automatische Druck ist auf N Etiketten pro Minute beschränkt</td><td>Eine Reihe von Dateien hat das Limit unter <strong>Meistens pro Minute</strong> erreicht. Der Rest wartet nur; Erhöhen Sie das Limit, wenn Sie schneller drucken möchten.</td></tr>
+  <tr><td>Der automatische Druck wurde erneut gestartet, nachdem ich die App neu gestartet habe</td><td>Pause wird nicht gespeichert. Deaktivieren Sie <strong>Etiketten automatisch drucken</strong>, um die Funktion endgültig zu deaktivieren.</td></tr>
+  <tr><td>Gedruckt, aber ein Etikett konnte nicht in „Verarbeitet · …“ verschoben werden.</td><td>Das Etikett wurde gedruckt, aber seine Datei konnte nicht verschoben werden. Überprüfen Sie, ob Sie in den Überwachungsordner schreiben können. Das Etikett hat die Warteschlange bereits verlassen.</td></tr>
+  <tr><td>Überwachter Ordner ist deaktiviert · …</td><td>Der Grund folgt dem Punkt. Wählen Sie einen lesbaren Ordner.</td></tr>
+</table>
+
+<h2>Diagnosedetails abrufen</h2>
+<p>Starten Sie ThermalPrint von einem Terminal mit zusätzlicher Protokollierung:</p>
+<pre><code>RUST_LOG=thermalprint=debug thermalprint</code></pre>
+<p>Für den Snap verwenden Sie <code>RUST_LOG=thermalprint=debug snap run thermalprint</code>. Protokolle können Dateipfade enthalten. Lesen Sie diese daher vor dem Posten.</p>

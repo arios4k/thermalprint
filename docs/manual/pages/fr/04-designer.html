@@ -1,0 +1,271 @@
+<!--
+title: Concepteur d’étiquettes
+group: The app
+summary: Créez, modifiez, enregistrez et imprimez vos propres étiquettes sur une toile qui correspond exactement à votre stock.
+-->
+<p>Le <strong>Concepteur d’étiquettes</strong> est destiné aux étiquettes que vous créez vous-même : étiquettes d'étagère, étiquettes de prix, autocollants d'inventaire, étiquettes d'adresse de retour, étiquettes d'expédition, etc. La toile correspond à la taille exacte de votre étiquette, mesurée en millimètres. Ce que vous voyez correspond donc à ce que l'imprimante obtient.</p>
+
+{{figure:designer-annotated|Le Concepteur d’étiquettes, avec sa barre d'outils, sa palette d'éléments, son canevas, son panneau de propriétés, sa barre d'état et sa barre latérale|Le concepteur d'étiquettes actuel, affiché avec une étiquette d'expédition fictive.}}
+
+<h2>Créer une étiquette</h2>
+<ul>
+  <li><strong>Vierge</strong> : choisissez <strong>Fichier → Nouvelle étiquette</strong> ou <strong>Créer une nouvelle étiquette</strong> dans la page d'accueil. Une étiquette vierge mesure 101,6 × 152,4 mm (4 × 6 pouces).</li>
+  <li><strong>À partir d'un modèle</strong> : sélectionnez-en un sur l'écran d'accueil ou ouvrez le menu des modèles (la dernière icône de la palette d'éléments). Les modèles sont des étiquettes ordinaires que vous pouvez modifier librement. Ils s'ouvrent comme <em>non enregistrés</em>, alors enregistrez-les sous votre propre nom pour conserver vos modifications. Les conceptions que vous avez enregistrées avec <strong>Fichier → Enregistrer en tant que modèle…</strong> sont répertoriées sous <em>Vos modèles</em> dans le même menu (voir ci-dessous).</li>
+  <li><strong>À partir d'un dessin enregistré :</strong> appuyez sur <strong>Ouvrir</strong>, déposez un fichier <code>.thermalprint</code> dans la fenêtre ou double-cliquez sur un fichier dans votre gestionnaire de fichiers.</li>
+</ul>
+
+<h2 id="label-tab">Paramètres des étiquettes</h2>
+<p>Ouvrez l'onglet <strong>Étiquette</strong> du panneau des propriétés. C'est l'onglet visible lorsque rien n'est sélectionné ; cliquez sur une partie vide du canevas pour tout désélectionner.</p>
+<table>
+  <tr><th>Champ</th><th>Signification</th></tr>
+  <tr><td><strong>Nom de l'étiquette</strong></td><td>Le titre du design. Il est utilisé lors de votre sauvegarde et dans vos impressions récentes.</td></tr>
+  <tr><td><strong>Format du papier de l'imprimante</strong></td><td>Tous les formats de papier et d'étiquette pris en charge par l'imprimante sélectionnée, par exemple 4 × 6 pouces sur une imprimante d'étiquettes ou Lettre et Légal sur une imprimante de bureau. En choisir une définit l'étiquette sur cette taille et sélectionne le même papier dans le Centre d’impression. <em>Taille personnalisée</em> s'affiche lorsque l'étiquette ne correspond à aucune d'entre elles. Ctrl+Z annule la modification.</td></tr>
+  <tr><td><strong>Largeur</strong> et <strong>Hauteur</strong></td><td>La taille de l'étiquette en millimètres. Sur une étiquette ronde, il y a un champ à la place, <strong>Diamètre</strong>. Avec <strong>Rotation de 90° lors de l'impression</strong>, ils constituent la toile telle que vous la concevez, tournée sur le côté.</td></tr>
+  <tr><td><strong>Étiquette ronde (découpée)</strong></td><td>Facultatif, désactivé pour commencer. Fait de la zone imprimée le plus grand cercle que la toile contient et laisse les coins du carré blancs. Voir les <a href="#round-labels">Étiquettes rondes</a>.</td></tr>
+  <tr><td><strong>Rotation de 90° lors de l'impression</strong></td><td>Facultatif, désactivé pour commencer. Concevez une large étiquette sur le côté pour que le texte soit lu droit et imprimez-la en la faisant pivoter de 90° pour l'adapter au stock d'étiquettes chargé. Voir <a href="designer.html#rotated-printing">Impression avec rotation</a>. Lorsqu'il est activé, <strong>Faire pivoter dans l'autre sens</strong> apparaît.</td></tr>
+  <tr><td><strong>Variable série</strong></td><td>Le numéro de départ pour <code>${serial}</code>. Voir <a href="objects.html#dynamic-text-date-and-serial-number">Texte dynamique</a>. La plage de numéros et les fenêtres de feuille partent de là.</td></tr>
+  <tr><td><strong>Longueur automatique (rouleau continu)</strong></td><td>Imprimez uniquement aussi longtemps que le contenu le nécessite. Voir les <a href="designer.html#labels-with-no-fixed-length">Étiquettes sans longueur fixe</a>. Lorsqu'il est activé, la <strong>Marge inférieure</strong> et une lecture de la <strong>Longueur imprimée</strong> apparaissent. Il n'est pas disponible avec l'impression pivotée.</td></tr>
+  <tr><td><strong>Taille de la grille</strong></td><td>L'espacement de la grille de guidage en millimètres (0,5 à 50 ; 5 pour commencer).</td></tr>
+  <tr><td><strong>Copies</strong></td><td>Combien de copies de cette étiquette Imprimer envoie en une seule fois (1 à 999 ; 1 pour commencer). Il n'est pas enregistré dans la conception et ne s'applique pas aux tirages, lots ou feuilles numérotés, qui ont leurs propres comptes. Les étiquettes imprimées automatiquement impriment toujours une copie.</td></tr>
+</table>
+<p>Si la taille de l'étiquette ne correspond pas au support de l'imprimante sélectionnée, la ligne de note sous le canevas l'indique et propose <strong>Faire correspondre l'étiquette au support de l'imprimante</strong>. Ce bouton redimensionne la toile selon le stock de l'imprimante sans déplacer ni redimensionner vos objets, et <kbd>Ctrl</kbd>+<kbd>Z</kbd> l'annule. Si une étiquette plus petite est intentionnelle, choisissez plutôt le support correspondant dans le <a href="print-center.html">Centre d’impression</a>.</p>
+
+<h2 id="toolbar">La barre d'outils</h2>
+<p>Chaque bouton de la barre d'outils possède une icône et un nom. Les boutons sont regroupés de gauche à droite et <strong>Imprimer</strong> est autonome à l'extrémité droite, de sorte que l'action principale est toujours au même endroit. Si la fenêtre est trop étroite pour chaque bouton, la ligne défile latéralement plutôt que de s'enrouler, de sorte que le canevas conserve son espace. Le nombre de copies que l'impression envoie est défini dans l'<a href="#label-tab">onglet Étiquette</a>.</p>
+<table>
+  <tr><th>Groupe</th><th>Contrôle</th><th>Ce qu'il fait</th></tr>
+  <tr><td rowspan="3">Document</td><td><strong>Fichier</strong></td><td>Un menu avec :
+    <ul>
+      <li><em>Nouvelle étiquette</em> : démarre une étiquette vide. Si la conception actuelle comporte des modifications non enregistrées, vous êtes d'abord invité à le faire.</li>
+      <li><em>Enregistrer sous…</em> : enregistrez le design sous un nouveau nom de fichier.</li>
+      <li><em>Enregistrer en tant que modèle…</em> : conservez le design dans votre menu Modèles, nommé d'après l'étiquette. Voir <a href="#your-own-templates">Vos propres modèles</a>.</li>
+      <li><em>Galerie de modèles…</em> : parcourez les modèles intégrés et les vôtres, avec des aperçus. Consultez la <a href="#the-template-gallery">La galerie de modèles</a>.</li>
+      <li><em>Imprimer sur une feuille…</em> : placez plusieurs étiquettes sur une page de n'importe quel format de papier pris en charge par l'imprimante.</li>
+      <li><em>Imprimer une plage de numéros…</em> : imprimez des étiquettes numérotées par <code>${serial}</code> avec un début, une étape et un nombre. Voir <a href="#numbered-runs-and-sheets">Traits et feuilles numérotés</a>.</li>
+      <li><em>Impression par lots à partir d'un CSV…</em> : imprimez une étiquette par ligne d'une feuille de calcul, en remplissant <code>${column}</code> espaces réservés. Voir <a href="batch.html">Impression par lots</a>.</li>
+    </ul></td></tr>
+  <tr><td><strong>Ouvrir</strong></td><td>Ouvrez un modèle d'étiquette enregistré.</td></tr>
+  <tr><td><strong>Enregistrer</strong></td><td>Enregistrez le dessin (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Une conception qui n'a jamais été enregistrée demande un nom de fichier.</td></tr>
+  <tr><td>Modifier</td><td>Annuler/Rétablir</td><td>Annuler (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) ou refaire (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) la dernière modification. Chaque bouton est grisé lorsqu'il n'y a rien à annuler ou à refaire.</td></tr>
+  <tr><td rowspan="3">Zoom</td><td>Zoom arrière/Zoom avant</td><td>Zoom de 25 % à 500 %. Faites glisser avec le <strong>bouton central de la souris</strong> pour effectuer un panoramique.</td></tr>
+  <tr><td>Le pourcentage de zoom</td><td>Affiche le zoom actuel ; cliquez dessus pour revenir à 100 %.</td></tr>
+  <tr><td>Aperçu de l'ajustement</td><td>Ajustez l'étiquette au canevas à 100 % et réinitialisez le panoramique.</td></tr>
+  <tr><td rowspan="3">Menus</td><td><strong>Afficher</strong></td><td>Un menu avec :
+    <ul>
+      <li><em>Afficher la grille</em> : dessinez la grille de guidage. Définissez son espacement avec <em>Taille de la grille</em> dans l'<a href="#label-tab">onglet Étiquette</a>.</li>
+      <li><em>Aligner sur la grille</em> : déplacez et redimensionnez par étapes d'un cinquième de la taille de la grille.</li>
+      <li><em>Guides intelligents</em> : accrochez-vous aux bords et aux centres des autres objets tout en les faisant glisser.</li>
+      <li><em>Afficher la zone imprimable</em> : ombrez la bordure sur laquelle votre imprimante ne peut pas imprimer, ainsi que votre marge de sécurité. Voir <a href="#the-printable-area">La zone imprimable</a>.</li>
+      <li><em>Marge de sécurité</em> : gardez le contenu aussi loin du bord de l'étiquette, en millimètres. Il est ombré sur la toile et les objets qu'il contient sont marqués, même lorsque le pilote de l'imprimante ne signale aucune bordure non imprimable. Il est mémorisé pour chaque imprimante.</li>
+      <li><em>Panneau Propriétés</em> : affiche ou masque le panneau Propriétés à droite.</li>
+      <li><em>Canevas de focus</em> : masquez le panneau de navigation et de propriétés pour donner plus d'espace au canevas.</li>
+    </ul></td></tr>
+  <tr><td><strong>Exporter</strong></td><td>Enregistrez le design en tant que <em>document PDF</em>, <em>image PNG</em>, <em>vecteur SVG</em>, <em>étiquette ZPL</em> ou <em>étiquette TSPL</em>. Le menu choisit également le mode d'impression des étiquettes : via le pilote d'imprimante, ou en tant que ZPL brut ou TSPL brut pour les imprimantes qui les comprennent. Voir <a href="export.html">Exportation</a>. Les exportations n'incluent jamais le pied de page de l'étiquette.</td></tr>
+  <tr><td><strong>Étiquette</strong></td><td>Un menu avec :
+    <ul>
+      <li><em>Pied de page de l'étiquette…</em> : ouvrez l'onglet <strong>Pied de page</strong> du panneau des propriétés, affichant le panneau s'il est masqué. L'élément indique <em>Pied de page d'étiquette (activé)…</em> lorsque le pied de page est activé. Voir le <a href="#label-footer">Pied de page de l'étiquette</a>.</li>
+      <li><em>Vérifier les codes-barres</em> : vérifiez chaque code-barres et code QR pour le contenu valide, la taille au DPI sélectionné, l'espace libre, le chevauchement et l'écrêtage, et signalez le résultat sous le canevas. Voir <a href="#code-preflight">Vérification des codes-barres et des codes QR</a>.</li>
+      <li><em>Canevas de focus</em> : le même commutateur que dans le menu Affichage.</li>
+    </ul></td></tr>
+  <tr><td>Action principale</td><td><strong>Imprimer</strong></td><td>Imprimez l'étiquette sur l'imprimante et le support choisis dans le <a href="print-center.html">Centre d’impression</a>, ou envoyez du ZPL ou du TSPL brut lorsque l'un d'entre eux est choisi dans le menu Exporter. L'impression est grisée lorsqu'un code-barres ou un code QR chevauche un autre objet, et se rallume tout seul une fois séparés. Voir <a href="#overlap-warning">Quand un code chevauche un autre objet</a>. Le nombre de copies envoyées est défini dans l'<a href="#label-tab">onglet Libellé</a>.</td></tr>
+</table>
+
+<h2>La palette d'éléments</h2>
+<p>La colonne d'icônes à gauche ajoute des objets. Cliquez sur un et le nouvel objet apparaît sur le canevas, sélectionné, prêt à être modifié.</p>
+<table>
+  <tr><th>Icône (de haut en bas)</th><th>Ajoute</th></tr>
+  <tr><td>T</td><td>Une zone de texte.</td></tr>
+  <tr><td>Carte d'adresse</td><td>Un bloc de texte multiligne pré-rempli comme adresse.</td></tr>
+  <tr><td>Code-barres</td><td>Un code barre (Code 128 pour commencer ; changez le type dans les propriétés).</td></tr>
+  <tr><td>QR</td><td>Un code QR.</td></tr>
+  <tr><td>Rectangle, ellipse, ligne</td><td>Formes de base.</td></tr>
+  <tr><td>Deux icônes de séparation</td><td>Une ligne de séparation horizontale ou verticale.</td></tr>
+  <tr><td>Image</td><td>Une image ou un logo à partir d'un fichier.</td></tr>
+  <tr><td>Carnet d'adresses (carte avec une personne)</td><td>Un menu d'adresses enregistrées à ajouter sous forme de texte. Voir le <a href="objects.html#address-book">Carnet d'adresses</a>.</td></tr>
+  <tr><td>Triangle de signalisation</td><td>Symboles d'expédition et vos logos enregistrés. Voir les <a href="objects.html#symbols-and-logos">Symboles et logos</a>.</td></tr>
+  <tr><td>Dernière icône</td><td>Le menu des modèles.</td></tr>
+</table>
+<p>Chaque type d'objet possède sa propre section de page dans <a href="objects.html">Objets</a>. Chaque palette et bouton de propriétés est une icône avec un nom accessible : passez la souris dessus pour lire le nom, et les lecteurs d'écran annoncent le même texte.</p>
+
+<h2>Travailler sur la toile</h2>
+<ul>
+  <li><strong>Sélectionner</strong> : cliquez sur un objet. <kbd>Shift</kbd>+clic ajoute ou supprime des objets de la sélection. Cliquez sur un emplacement vide pour désélectionner.</li>
+  <li><strong>Déplacer</strong> : faites glisser l'objet.</li>
+  <li><strong>Redimensionner</strong> : faites glisser la <strong>poignée carrée</strong> dans le coin inférieur droit. Il se redimensionne dans la direction de l'objet, même lorsqu'il est pivoté.</li>
+  <li><strong>Rotation</strong> : faites glisser la <strong>poignée ronde</strong> au-dessus de l'objet. Maintenez <kbd>Shift</kbd> pour effectuer un pas de 15°. Pour un angle exact, saisissez-le dans <strong>Rotation</strong> ; degrés fractionnaires tels que 23,5° de travail.</li>
+  <li><strong>Grille et capture</strong> : activez <em>Afficher la grille</em> pour voir une grille de guidage et <em>Aligner sur la grille</em> pour que le mouvement atterrisse dessus. Onglet <strong>Étiquette</strong> → <strong>Taille de la grille</strong> définit l'espacement en millimètres (5 mm pour commencer) ; l'accrochage se déplace par étapes d'un cinquième.</li>
+  <li><strong>Guides intelligents</strong> : lorsque <em>Affichage → Guides intelligents</em> est activé, un objet déplacé s'accroche aux bords et aux centres des autres objets ainsi qu'au centre de l'étiquette, et les lignes magenta montrent sur quoi il s'aligne.</li>
+  <li><strong>Nudge avec le clavier :</strong> les touches fléchées déplacent la sélection de 0,1 mm, et <kbd>Shift</kbd>+flèche de 1 mm.</li>
+  <li><strong>Verrouillage</strong> : cochez <strong>Position et taille du verrouillage</strong> pour protéger un objet. Un objet verrouillé ne peut pas être déplacé, redimensionné, pivoté, déplacé ou supprimé du canevas tant que vous ne l'avez pas déverrouillé.</li>
+</ul>
+<p>La ligne au-dessus du canevas vous rappelle : <em>Faites glisser pour déplacer · Carré pour redimensionner · Cercle pour faire pivoter · Maj : 15°</em>.</p>
+{{figure:rotation|Un QR code pivoté à 23,5 degrés sur le canevas de l'étiquette, avec sa poignée de rotation|Faire pivoter librement un objet. Le champ Rotation accepte les angles exacts et fractionnaires.}}
+
+<h2 id="the-properties-panel">Le panneau des propriétés</h2>
+<p>Le panneau de droite comporte trois onglets. Vous voyez donc uniquement les paramètres correspondant à ce sur quoi vous travaillez :</p>
+<table>
+  <tr><th>Onglet</th><th>Ce qu'il contient</th></tr>
+  <tr><td><strong>Objet</strong></td><td>Les paramètres de l'objet sélectionné. Il s'ouvre tout seul lorsque vous sélectionnez quelque chose.</td></tr>
+  <tr><td><strong>Étiquette</strong></td><td>Le nom de l'étiquette, sa taille, l'impression pivotée, le numéro de série, la longueur automatique et la grille. Voir les <a href="#label-tab">Paramètres des étiquettes</a>.</td></tr>
+  <tr><td><strong>Pied de page</strong></td><td>Le pied de page facultatif de l’étiquette. Voir le <a href="#label-footer">Pied de page de l'étiquette</a>.</td></tr>
+</table>
+<p>Avec un objet sélectionné, l'onglet <strong>Objet</strong> affiche :</p>
+<ul>
+  <li>Une liste <strong>d'objets</strong> pour accéder à n'importe quel objet, y compris ceux cachés derrière d'autres.</li>
+  <li><strong>X</strong>, <strong>Y</strong>, <strong>W</strong>, <strong>H</strong> et <strong>Rotation</strong> : position et taille exactes en millimètres.</li>
+  <li>Paramètres de contenu pour ce type d'objet (texte, valeur et type de code-barres, contenu QR, trait).</li>
+  <li><strong>Avant</strong> et <strong>Arrière</strong> pour modifier l'objet qui se trouve en haut, <strong>Dupliquer</strong> et <strong>Supprimer</strong>.</li>
+</ul>
+<p>Avec plusieurs objets sélectionnés, le panneau affiche le nombre et les outils pour les organiser. Masquez le panneau avec <em>Affichage → Panneau Propriétés</em>.</p>
+{{figure:designer-arrange|Quatre objets texte sélectionnés dans le Concepteur d’étiquettes, avec les boutons Aligner, Répartir uniformément et Centrer sur l'étiquette dans le panneau des propriétés|Plusieurs objets sélectionnés. Le panneau offre un alignement, un espacement régulier, un centrage, un verrouillage et une suppression.}}
+<table>
+  <tr><th>Outil</th><th>Ce qu'il fait</th></tr>
+  <tr><td><strong>Aligner</strong> : gauche, centre, droite, haut, milieu, bas</td><td>Aligne les objets sélectionnés les uns avec les autres.</td></tr>
+  <tr><td><strong>Répartir uniformément</strong> : horizontalement, verticalement</td><td>Rend égal les écarts entre trois objets ou plus. Les deux objets les plus à l'extérieur restent là où ils sont.</td></tr>
+  <tr><td><strong>Centrer sur l'étiquette</strong></td><td>Centre la sélection en groupe sur l'étiquette, horizontalement ou verticalement. Un seul objet a les mêmes boutons.</td></tr>
+  <tr><td><strong>Tout verrouiller</strong> / <strong>Tout déverrouiller</strong></td><td>Verrouille ou déverrouille chaque objet sélectionné.</td></tr>
+  <tr><td><strong>Supprimer la sélection</strong></td><td>Supprime les objets déverrouillés de la sélection.</td></tr>
+</table>
+<p>Ces outils sont des boutons d'icône : survolez-en un pour voir son nom, et les lecteurs d'écran annoncent le même nom. Les objets verrouillés sont ignorés par chacun d'entre eux. Un seul objet possède également les fonctions <strong>Rotation de 90 °</strong> (un quart de tour dans le sens des aiguilles d'une montre) et <strong>Retournement horizontal</strong> / <strong>Retournement vertical</strong>, qui le reflètent avant sa rotation.</p>
+
+<h2 id="notes-under-the-canvas">Notes sous la toile</h2>
+<p>La barre sous le canevas affiche le nom, la taille, le zoom et le nombre d'objets de l'étiquette, puis le dernier message d'état. En dessous, une ligne affiche la note la plus importante concernant le design, comme un objet dans la bordure non imprimable de l'imprimante, une taille d'étiquette qui ne correspond pas au support de l'imprimante ou un pied de page qui a été omis. Les avertissements viennent en premier, en orange avec un panneau d'avertissement ; les informations suivent en gris avec un <em>i</em>. Lorsqu'il y a plus de notes, <strong>Plus de notes (N)</strong> les répertorie toutes et <strong>Masquer les autres notes</strong> les replie à nouveau. Les boutons qui corrigent une note, tels que <strong>Faire correspondre l'étiquette au support de l'imprimante</strong>, apparaissent juste en dessous.</p>
+
+<h2>Enregistrement et invite de modifications non enregistrées</h2>
+<p>Les conceptions sont enregistrées sous forme de fichiers <code>.thermalprint</code>. Ils sont modifiables, versionnés et incluent des images intégrées. Une conception est donc un fichier unique que vous pouvez copier ou envoyer par courrier électronique. La barre d'état affiche <em>Non enregistré</em> lorsqu'il y a des modifications.</p>
+<p>Chaque fois qu'une action doit remplacer votre conception actuelle (Nouveau, Ouvrir, choisir un modèle, une impression antérieure ou fermer l'application), ThermalPrint demande d'abord :</p>
+{{figure:save-changes|La boîte de dialogue Enregistrer les modifications avec les boutons Annuler, Abandonner et Enregistrer et un champ de nom d'étiquette|Les changements de sauvegarde ? rapide. Annuler continue de fonctionner ; Jeter rejette les modifications ; Enregistrer les conserve.}}
+<p>Si une sauvegarde échoue ou si vous annulez le sélecteur de fichiers, votre conception reste ouverte et inchangée.</p>
+
+<h2>La galerie de modèles</h2>
+<p><strong>Fichier → Galerie de modèles…</strong> affiche tous les modèles intégrés et tous les modèles que vous avez enregistrés sous forme d'un petit aperçu, avec un champ de recherche. Cliquez sur une carte pour l'ouvrir en tant que copie non enregistrée ; le bouton Corbeille sous l'un de vos propres modèles le supprime.</p>
+{{figure:designer-gallery|La fenêtre de la galerie de modèles avec des aperçus des modèles intégrés|La galerie de modèles. Les aperçus apparaissent plusieurs à la fois afin que la fenêtre s'ouvre en même temps.}}
+<p>L'icône <strong>Choisir un modèle d'étiquette</strong> de la palette d'éléments ouvre les mêmes mises en page intégrées qu'un menu compact. Il comprend un <strong>indicateur de câble</strong>, un <strong>prix et code-barres</strong>, un <strong>code-barres d'étagère</strong> et un <strong>QR pour petits produits</strong>, chacun étant accompagné d'une icône correspondante. Le choix d'un modèle pose des questions sur les modifications non enregistrées avant de remplacer votre étiquette.</p>
+{{figure:designer-templates|Le menu des modèles avec les dix-sept modèles intégrés, chacun avec une icône correspondante|Utilisez le menu des modèles pour un choix rapide ou la galerie pour des aperçus plus grands.}}
+<table>
+  <tr><th>Modèle</th><th>Taille de départ</th><th>Utilisez-le pour</th></tr>
+  <tr><td>Drapeau de câble</td><td>76,2 × 25,4 mm</td><td>Identificateurs de câbles répétés séparés par une ligne de pliage.</td></tr>
+  <tr><td>Prix et code-barres</td><td>76,2 × 50,8 mm</td><td>Un nom et un prix du produit avec un code-barres de stock.</td></tr>
+  <tr><td>Code-barres de l'étagère</td><td>101,6 × 38,1 mm</td><td>Un emplacement en rayon et un code-barres de stock.</td></tr>
+  <tr><td>QR pour petits produits</td><td>38,1 × 25,4 mm</td><td>Un identifiant de produit compact et un code QR.</td></tr>
+  <tr><td>2ème tour en</td><td>50,8 × 50,8 mm</td><td>Un code QR et un code produit sur un autocollant rond de 2 pouces. L'étiquette s'ouvre avec <strong>Étiquette ronde (découpée)</strong> dessus ; voir les <a href="#round-labels">Étiquettes rondes</a>.</td></tr>
+  <tr><td>Texte du bord rond</td><td>50,8 × 50,8 mm</td><td>Lettrage incurvé en haut et en bas d'un autocollant rond de 2 pouces ; voir <a href="#curved-text">Texte incurvé</a>.</td></tr>
+</table>
+<p>Remplacez les noms des échantillons, les prix, les identifiants et le contenu du code avant l'impression. Faites correspondre les dimensions du design à votre stock réel et à votre support d'impression.</p>
+
+<h2>Vos propres modèles</h2>
+<p>Lorsque vous réutilisez un design, choisissez <strong>Fichier → Enregistrer en tant que modèle…</strong>. Le design est stocké dans un dossier <code>templates</code> à l'intérieur du dossier des paramètres de ThermalPrint, nommé d'après l'étiquette, et apparaît sous <em>Vos modèles</em> dans le menu des modèles à côté de ceux intégrés. En choisir un ouvre une copie non enregistrée, de sorte que le modèle lui-même ne change jamais. L'enregistrement d'un modèle sous un nom que vous avez déjà utilisé le remplace et le bouton Corbeille à côté d'un modèle le supprime. Vous pouvez en conserver jusqu'à 100.</p>
+
+<h2 id="rotated-printing">Impression pivotée</h2>
+<p>Les étiquettes sont généralement conçues telles qu'elles sortent de l'imprimante : une étiquette de 4 × 6 pouces est conçue en hauteur, avec une largeur de 101,6 mm et une longueur de 152,4 mm. Certaines étiquettes sont destinées à être lues latéralement, avec un contenu large tel qu'une longue adresse, un gros code-barres ou un nom de produit sur le côté long. L'<strong>impression avec rotation</strong> vous permet de concevoir une telle étiquette sur le côté, de sorte que le texte soit lu droit pendant que vous travaillez, et de le faire pivoter de 90 ° lors de l'impression afin qu'il s'adapte toujours au support d'étiquettes tel qu'il est chargé. C’est facultatif et c’est parti pour démarrer ; les étiquettes sans elle s'impriment exactement comme prévu.</p>
+<ol>
+  <li>Ne sélectionnez rien (cliquez sur une partie vide du canevas) et ouvrez l'onglet <strong>Étiquette</strong> du panneau des propriétés.</li>
+  <li>Cochez <strong>Faire pivoter de 90 ° lors de l'impression</strong>. La toile se retourne sur le côté : une étiquette 4×6 devient 152,4 mm de large et 101,6 mm de haut. Le stock d'étiquettes ne change pas et les objets conservent leur position. Vous souhaiterez donc peut-être les déplacer. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule la modification.</li>
+  <li>Concevez l'étiquette. Une bannière bleue <strong>Impression pivotée</strong> en haut de la toile vous rappelle que l'étiquette est pivotée lors de son impression et indique la taille sur laquelle elle s'imprime.</li>
+  <li>Vérifiez la fiche <strong>Tel qu'imprimé</strong> dans le coin inférieur droit de la toile. Il montre l'étiquette telle qu'elle sort de l'imprimante. L'étiquette est tournée dans le sens des aiguilles d'une montre pour commencer ; s'il est orienté dans le mauvais sens pour vous, cochez <strong>Faire pivoter dans l'autre sens</strong>.</li>
+  <li>Imprimez comme d'habitude. Une note au-dessus des commandes d'impression indique que Imprimer fait pivoter l'étiquette de 90 ° pour l'ajuster.</li>
+</ol>
+{{figure:designer-rotated|Le Concepteur d’étiquettes avec impression tournée sur : une étiquette large sur la toile, la bannière d'impression Rotation au-dessus, Rotation 90° lors de l'impression cochée sur l'onglet Étiquette, et la carte Comme imprimée montrant l'étiquette tournée à la verticale.|Impression avec rotation : l'étiquette est conçue sur le côté, la bannière indique qu'elle est tournée lors de l'impression et la carte telle qu'imprimée dans le coin montre comment elle sort de l'imprimante.}}
+<p>La rotation s'applique partout où l'étiquette est envoyée à l'imprimante : <strong>Impression</strong>, tirages numérotés, lots de feuilles de calcul, <strong>Impression sur une feuille</strong>, ZPL et TSPL. La vérification de la taille par rapport au support de l'imprimante, la bordure non imprimable de l'imprimante et le décalage d'alignement utilisent tous l'étiquette imprimée, de sorte que la bordure ombrée sur la toile apparaisse sur les bords réellement affectés. Les exportations <strong>PDF</strong>, <strong>PNG</strong> et <strong>SVG</strong> restent telles que vous les avez conçues. Le réglage est enregistré dans le fichier <code>.thermalprint</code>. La <strong>longueur automatique</strong> n'est pas disponible avec l'impression avec rotation.</p>
+<div class="callout tip"><p>Si vous avez créé une étiquette de la taille de votre stock retournée sur le côté, par exemple 152,4 × 101,6 mm alors que l'imprimante dispose d'un support de 4 × 6 pouces, l'avertissement de taille sous la toile propose <strong>Utiliser l'impression avec rotation</strong>. Il conserve votre design tel quel et le fait pivoter lors de l'impression.</p></div>
+<p>L'impression avec rotation s'effectue uniquement dans Concepteur d’étiquettes. Pour transformer un PDF ou une image téléchargée, utilisez la <strong>Rotation</strong> dans <a href="import.html">Importer et convertir</a>.</p>
+
+<h2 id="labels-with-no-fixed-length">Étiquettes sans longueur fixe</h2>
+<p>Sur un rouleau continu, l'étiquette doit être aussi longue que son contenu. Dans l'onglet <strong>Étiquette</strong>, cochez <strong>Longueur automatique (rouleau continu)</strong> : la longueur imprimée devient le bord le plus bas de tout objet plus la <strong>Marge inférieure</strong> (2 mm pour commencer), et la barre d'état et la <em>Longueur imprimée</em> affichent le résultat. Utilisez-le avec des supports <em>personnalisés</em> dans le <a href="print-center.html">Centre d’impression</a>. Le canevas conserve la hauteur que vous avez définie pour l'édition.</p>
+
+<h2 id="round-labels">Étiquettes rondes</h2>
+<p>Les autocollants ronds découpés, tels que les étiquettes thermiques circulaires de 2 pouces pour les étiquettes d'expédition et de produits, s'impriment comme n'importe quel autre papier. L'autocollant est un cercle découpé à l'intérieur d'un support carré ; avec <strong>Étiquette ronde (découpée)</strong>, ThermalPrint imprime uniquement le cercle et laisse les coins blancs, donc rien n'est repassé sur la doublure.</p>
+{{figure:designer-round|L'onglet Étiquette d'une étiquette ronde de 2 pouces, avec le champ Diamètre et le menu Tailles communes, l'étiquette ronde (découpée) cochée et l'autocollant dessiné sous forme de cercle à l'intérieur de la toile carrée.|Une étiquette ronde de 2 pouces. L'onglet Étiquette définit le diamètre et active la découpe.}}
+<ol>
+  <li>Ne sélectionnez rien et ouvrez l'onglet <strong>Étiquette</strong>, puis cochez <strong>Étiquette ronde (découpée)</strong>. La toile devient carrée, avec l'étiquette dessinée sous forme de cercle à l'intérieur. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule la modification.</li>
+  <li>Définissez le <strong>Diamètre</strong>. Le stock rond a une mesure, donc les champs Largeur et Hauteur sont remplacés par celle-ci. Le menu <strong>Tailles courantes</strong> présente les diamètres dans lesquels ces rouleaux sont vendus : 1 po (25,4 mm), 1,5 po (38,1 mm), 2 po (50,8 mm), 2,25 po (57,2 mm), 2,5 po (63,5 mm), 3 po (76,2 mm), 3,5 po (88,9 mm) et 4 po (101,6 mm).</li>
+  <li>Choisissez le support qui correspond au rouleau chargé dans le <a href="print-center.html">Centre d’impression</a> (normalement de la même taille que le cercle) et imprimez une étiquette de test avant un tirage.</li>
+</ol>
+<p>Conservez le texte, les codes-barres et les codes QR à l'intérieur du cercle : les coins de la toile à l'extérieur sont la partie qui ne s'imprimera pas, et une note sous la toile nomme tout objet qui dépasse. Le cercle est centré sur le support carré, donc les supports plus larges que le cercle impriment toujours le cercle du milieu.</p>
+<p>Les étiquettes rondes se comportent de la même manière partout ailleurs dans l'application : les tirages numérotés, les lots CSV, les feuilles d'étiquettes, les exportations PDF et PNG et les sorties ZPL ou TSPL conservent tous le cercle. La <strong>longueur automatique</strong> est désactivée, car le matériau rond a une longueur fixe. L'<strong>impression avec rotation</strong> fonctionne toujours et le cercle reste un cercle lorsque l'étiquette est tournée.</p>
+<div class="callout note"><p>Définissez la résolution dans Centre d’impression sur celle de l'imprimante : la plupart des rouleaux thermiques ronds impriment sur des imprimantes 203 DPI. Si le pilote ne répertorie pas la taille du cercle comme support, ajoutez-le dans le pilote d'imprimante ou choisissez le support le plus proche et vérifiez la note de taille sous la toile avant d'imprimer.</p></div>
+
+<h2 id="curved-text">Texte incurvé</h2>
+<p>Le texte peut suivre un arc au lieu d'une ligne droite, ce qui correspond à la manière dont le lettrage est placé autour du bord d'une étiquette ronde. Sélectionnez un objet texte et cochez <strong>Courber le texte le long d'un arc</strong> dans le panneau des propriétés.</p>
+{{figure:designer-curved-text|Une étiquette ronde de 2 pouces avec THERMALPRINT incurvée sur le bord supérieur et ROUND LABEL en bas, le texte supérieur sélectionné et le texte de courbe le long d'un arc de contrôle indiquant un rayon de 22 mm de -62° à 62°.|Texte incurvé sur une étiquette ronde. L'objet texte sélectionné affiche son rayon ainsi que ses angles de début et de fin.}}
+<table>
+  <tr><th>Contrôle</th><th>Ce qu'il fait</th></tr>
+  <tr><td>Rayon</td><td>À quelle distance les lettres se trouvent du centre de la zone de texte, en millimètres. Il est mesuré par rapport à la ligne de base de la lettre.</td></tr>
+  <tr><td>De</td><td>Où commence le texte, en degrés dans le sens des aiguilles d'une montre à partir du haut de l'arc.</td></tr>
+  <tr><td>À</td><td>Où se termine l'arc, en degrés dans le sens des aiguilles d'une montre à partir du haut.</td></tr>
+</table>
+<p>Le texte est centré entre <strong>De</strong> et <strong>À</strong>, et il se rétrécit automatiquement lorsque le mot est trop long pour cet arc, de sorte que les lettres ne se chevauchent jamais et ne dépassent jamais les extrémités. La zone de texte s'agrandit pour contenir tout l'arc lorsque vous activez la courbe, et son centre est le centre du cercle.</p>
+<p>Les angles s'étendent dans le sens des aiguilles d'une montre à partir de midi, donc <code>-60°</code> à <code>60°</code> place un mot en haut d'un cercle. Pour que le texte en bas soit lu normalement, exécutez l'arc dans l'autre sens : définissez <strong>De</strong> sur <code>242°</code> et <strong>À</strong> sur <code>118°</code>, comme le fait le modèle <strong>Texte à bord rond</strong>. Le texte incurvé correspond à une ligne par ligne du texte ; chaque ligne supplémentaire s'étend sur un cercle plus grand. Lorsque la courbe est activée, l'alignement, le retour à la ligne, l'ajustement et l'italique ne s'appliquent pas, car le texte est toujours centré sur son arc. Voir <a href="objects.html#curved-text">Texte incurvé</a> pour les paramètres en détail.</p>
+<h2>Tirages et feuilles numérotés</h2>
+<ul>
+  <li><strong>Fichier → Imprimer une plage de numéros…</strong> imprime les étiquettes numérotées par <code>${serial}</code> : choisissez le <em>Premier numéro</em>, l'<em>Étape</em> et le <em>Combien d'étiquettes</em>. Chaque étiquette est dessinée en premier, donc rien n'est envoyé en cas de problème. Utilisez <code>${serial:4}</code> pour les nombres complétés par des zéros comme <code>0007</code> et saisissez un préfixe devant, tel que <code>INV-${serial:4}</code>.</li>
+  <li><strong>Fichier → Imprimer sur une feuille…</strong> place des copies de l'étiquette sur une page pour une imprimante de bureau ou sur une feuille d'étiquettes autocollantes. <strong>Papier</strong> répertorie tous les formats pris en charge par l'imprimante sélectionnée, tels que Lettre, Légal ou A4 ; sans imprimante, il propose A4, Letter et Legal. Choisissez les colonnes, les lignes, la marge et l'espace, ou appuyez sur <strong>Ajuster autant que possible</strong> ; un petit schéma montre la disposition. <code>${serial}</code> compte d'une étiquette à l'autre. Les pages sont dessinées à la résolution que vous choisissez (300 DPI pour commencer ; 203, 300 ou 600 sont proposés), et l'ensemble du tirage est dessiné avant que quoi que ce soit ne soit envoyé. <strong>Enregistrer au format PDF</strong> fonctionne toujours (avec plus d'une page, les fichiers sont numérotés <code>-1</code>, <code>-2</code>, etc.) ; La <strong>feuille d'impression</strong> nécessite une imprimante qui répertorie le papier. Plus d'étiquettes qu'il n'en faut, plus de pages sont créées.</li>
+</ul>
+{{figure:designer-sheet|La fenêtre Imprimer sur une feuille avec des colonnes, des lignes, une marge, un espace et un diagramme de la page|La fenêtre de la feuille. Les cellules bleues sont les étiquettes qui seront imprimées.}}
+{{figure:designer-range|La fenêtre Imprimer une plage de numéros avec le premier nombre, l'étape et le nombre|La fenêtre de tranche de numéros.}}
+
+<h2>Si l'application se ferme de manière inattendue</h2>
+<p>Même si une conception comporte des modifications non enregistrées, ThermalPrint conserve une copie de récupération quelques secondes après chaque modification. Si l'application se termine de manière inattendue, le prochain démarrage affiche <em>Des modifications non enregistrées de votre dernière session ont été trouvées</em> au-dessus de la barre d'outils : <strong>Restaurer</strong> la rouvre en tant que copie non enregistrée et <strong>Annuler</strong> la supprime. Enregistrer ou ignorer volontairement une modification supprime la copie.</p>
+
+<h2>La zone imprimable</h2>
+<p>La plupart des imprimantes ne peuvent pas imprimer jusqu'au bord du support. ThermalPrint lit la <em>zone imageable</em> de chaque format de papier à partir de la description du pilote de l'imprimante (son fichier PPD) et calcule la marge de chaque côté. Lorsque la taille de l'étiquette correspond au support de l'imprimante sélectionnée et que le pilote signale une marge, la toile est teintée en orange et la ligne de note sous la toile nomme tout objet qui y pénètre, car cette partie peut être coupée. Désactivez l'ombrage avec <em>Affichage → Afficher la zone imprimable</em>.</p>
+<h3 id="when-nothing-is-shaded">Quand rien n'est ombré</h3>
+<p>De nombreuses imprimantes thermiques indiquent au conducteur que l'étiquette <em>entière</em> est imprimable, il n'y a donc pas de bordure à ombrer. C'est normal, et l'application le dit : lorsque <em>Afficher la zone imprimable</em> est activé et qu'une imprimante est sélectionnée, une courte ligne grise sous le canevas en indique la raison. Pointer sur l'entrée de menu <em>Afficher la zone imprimable</em> affiche la même raison. Les raisons possibles sont :</p>
+<table>
+  <tr><th>Message</th><th>Que faire</th></tr>
+  <tr><td>Choisissez une imprimante dans le Centre d’impression…</td><td>Choisissez une imprimante. (Cette ligne n'apparaît que lorsqu'une imprimante est sélectionnée, elle est donc affichée dans l'astuce du menu.)</td></tr>
+  <tr><td>Sélectionner le support d'imprimante dans le Centre d’impression…</td><td>Choisissez le format de papier chargé par votre imprimante.</td></tr>
+  <tr><td>Choisissez le support qui correspond à la taille de cette étiquette…</td><td>La taille du canevas doit correspondre au support sélectionné à un demi-millimètre près. Utilisez <strong>Faire correspondre l'étiquette au support de l'imprimante</strong> sous la toile ou choisissez un autre support.</td></tr>
+  <tr><td>Le pilote de l'imprimante ne signale aucune bordure non imprimable pour ce support…</td><td>Le pilote dit que tout est imprimable. Si votre imprimante coupe toujours les bords, définissez une marge de sécurité (ci-dessous).</td></tr>
+</table>
+<h3 id="safe-margin">Marge de sécurité</h3>
+{{figure:designer-safe-margin|Le Concepteur d’étiquettes avec une marge de sécurité de deux millimètres ombrée autour de l'étiquette et un avertissement indiquant qu'un objet y pénètre|Une marge de sécurité de 2 mm ombrée autour de l'étiquette. L'avertissement nomme l'objet qui y pénètre.}}
+<p>Utilisez <strong>Affichage → Marge de sécurité</strong> pour maintenir le contenu à une distance définie du bord, quoi que dise le pilote. Définissez-le en millimètres, de 0 à 10. La toile est teintée d'ambre et la ligne de note sous la toile nomme tout objet qui y pénètre. Lorsque le conducteur signale également une bordure, chaque côté utilise celle qui est la plus grande. La marge de sécurité est mémorisée <strong>pour chaque imprimante</strong>, donc une petite imprimante d'étiquettes de prix et une imprimante 4 × 6 peuvent chacune avoir la leur. Vous pouvez également le définir dans le <a href="print-center.html#alignment-and-printer-profiles">Centre d’impression, sous Alignement</a>. Laissez-le à 0 pour l'éteindre. Un bon point de départ pour une imprimante qui coupe ses bords est de 2 mm ; imprimez une étiquette de test et ajustez.</p>
+{{figure:designer-printable|Le concepteur d'étiquettes avec la bordure non imprimable de l'imprimante ombrée et un avertissement sous la toile concernant un objet qui y pénètre|La bordure ombrée est la partie que l'imprimante ne peut pas imprimer. L'avertissement répertorie l'objet qui y pénètre.}}
+
+<h2 id="label-footer">Pied de page de l'étiquette</h2>
+<p>Le <strong>pied de page d'étiquette</strong> facultatif ajoute une petite ligne de texte, telle que <em>Imprimé avec ThermalPrint</em> ou le nom de votre boutique, au bas des étiquettes que vous concevez ici lorsque vous les imprimez. Vous pouvez ajouter un petit QR code avant le message, par exemple un lien vers votre site internet. Il est éteint jusqu'à ce que vous l'allumiez.</p>
+<div class="callout important"><p><strong>Uniquement pour les étiquettes que vous concevez.</strong> Le pied de page est ajouté aux impressions, lots, plages de numéros, feuilles imprimées et réimpressions de modèles de Concepteur d’étiquettes. Les étiquettes d'expédition importées ne reçoivent jamais de pied de page, de texte ou de code QR de ThermalPrint, que vous les imprimiez directement, que vous les réimprimiez ou que vous les imprimiez automatiquement. Le paramètre de pied de page n'a aucun effet sur leur mise en page, leur échelle ou leur sortie.</p></div>
+{{figure:designer-footer|L'onglet Pied de page du panneau des propriétés de Concepteur d’étiquettes, avec l'explication Imprimer un message de pied de page, le message Ajouter un code QR avant le message, le lien du code QR, les boutons d'alignement Gauche, Centre et Droit et Réinitialiser le pied de page.|Contrôles de pied de page Étiquette, avec le code QR activé et aligné à droite. Le canevas montre le pied de page où il sera imprimé.}}
+<ol>
+  <li>Choisissez <strong>Étiquette → Pied de page de l'étiquette…</strong> dans la barre d'outils ou ouvrez l'onglet <strong>Pied de page</strong> du panneau des propriétés.</li>
+  <li>Activez <strong>Imprimer un message de pied de page</strong> et saisissez votre <strong>Message</strong> (jusqu'à 80 caractères).</li>
+  <li>Pour ajouter un code QR, activez <strong>Ajouter un code QR avant le message</strong> et saisissez un lien ou un texte de 200 caractères maximum. Cela commence par un lien vers ce manuel d’utilisation. Le code QR s'imprime uniquement avec un message.</li>
+  <li>Sous <strong>Alignement</strong>, choisissez <strong>Gauche</strong>, <strong>Centre</strong> ou <strong>Droite</strong>. L'ensemble du pied de page, code QR inclus, se déplace vers cette partie du bord inférieur. Choisissez un côté où votre design laisse un espace vide.</li>
+  <li>Vérifiez le canevas : il montre le pied de page exactement à l'endroit où il sera imprimé. Imprimez une étiquette et scannez le code QR avec votre téléphone avant d'imprimer un lot.</li>
+</ol>
+<div class="callout tip"><p><strong>Votre étiquette ne change jamais de taille pour le pied de page.</strong> Le pied de page ne rentre que dans l'espace vide au bas de l'étiquette, à l'intérieur de la zone imprimable : à au moins 1,5 mm des bords, ou plus lorsque votre marge de sécurité ou la bordure non imprimable de l'imprimante est plus grande. L'activer ou le désactiver laisse les dimensions de l'étiquette et la zone imprimable inchangées.</p></div>
+<p>Si le pied de page ne rentre pas, il est laissé de côté plutôt que de recouvrir votre design, et une note sur l'onglet Pied de page et sous le canevas indique ce qui a été laissé de côté et pourquoi :</p>
+<ul>
+  <li><strong>Le code QR est omis</strong> et le message s'imprime quand même lorsqu'il y a de la place pour le message mais pas le code QR, ou lorsque le code QR prendrait plus d'un huitième de la hauteur d'une courte étiquette.</li>
+  <li><strong>L'intégralité du pied de page est laissée de côté</strong> lorsqu'une partie de votre conception se trouve dans l'espace dont elle a besoin selon l'alignement choisi. Déplacez les objets vers le haut, choisissez un autre alignement ou désactivez le pied de page.</li>
+  <li><strong>L'ensemble du pied de page est laissé de côté</strong> lorsque l'étiquette est trop petite pour être insérée dans la zone imprimable.</li>
+</ul>
+<p>Le pied de page reste petit : le message mesure environ 2 mm de haut et les messages longs sont raccourcis pour s'adapter. Le code QR utilise des modules d'au moins 0,25 mm de large et les scanners à bordure blanche complète ont besoin. Vos paramètres de pied de page sont enregistrés et restent conservés entre les sessions. <strong>Réinitialiser le pied de page</strong> désactive le pied de page et rétablit le message, le lien et l'alignement par défaut. Les fichiers PDF, PNG, SVG et ZPL exportés n'incluent jamais le pied de page.</p>
+
+<h2>Impression depuis le Designer</h2>
+<p>Choisissez votre imprimante et votre support dans le <a href="print-center.html">Centre d’impression</a>, puis appuyez sur <strong>Imprimer</strong> dans la barre d'outils. Le design est dessiné à la résolution de l’imprimante (203, 300 ou 600 DPI) et envoyé sous forme de PDF d’une page. Si une étiquette contient quelque chose qui ne peut pas être dessiné, comme une valeur de code-barres non valide, l'impression s'arrête avec un message décrivant le problème. Les motifs que vous imprimez sont répertoriés sous <em>Impressions récentes</em> dans le Centre d’impression afin que vous puissiez les rouvrir plus tard.</p>
+<div class="callout note"><p>Pour de nombreuses étiquettes différentes d'un même modèle, utilisez <strong>Fichier → Impression par lots à partir d'un CSV…</strong>. Pour l'impression directe ZPL ou TSPL, voir <a href="export.html#printing-raw-zpl">Exportation</a>.</p></div>
+
+{{figure:designer-de|Le Concepteur d’étiquettes présenté en allemand|Le Concepteur d’étiquettes suit la langue de votre système. C'est le même écran en allemand.}}
+
+<h2 id="overlap-warning">Quand un code chevauche un autre objet</h2>
+<p>Un code-barres ou un code QR a besoin que ses barres et l'espace blanc qui l'entoure soient intacts pour être scanné. Dès qu'un code-barres ou un code QR chevauche un autre objet, le Concepteur d’étiquettes vous avertit avant d'appuyer sur Imprimer :</p>
+<ul>
+  <li>Une bannière <strong>Chevauchement</strong> rouge au-dessus du canevas nomme les codes concernés, et chacun est entouré en rouge sur le canevas.</li>
+  L'<li><strong>Impression</strong> est désactivée tandis que le chevauchement demeure, ainsi que l'impression d'un lot, d'une plage de numéros ou d'une feuille. Il se rallume tout seul dès que les codes s'écartent. Vous n'avez pas besoin d'appuyer sur Ctrl+Z.</li>
+  <li>Le canevas reste visible et modifiable. Sélectionnez, déplacez, redimensionnez ou réorganisez les objets comme d'habitude jusqu'à ce que l'avertissement disparaisse.</li>
+</ul>
+{{figure:designer-overlap|Un rectangle déposé sur un code-barres dans Concepteur d’étiquettes, avec la bannière de chevauchement rouge au-dessus du canevas, le code-barres entouré en rouge et l'impression désactivée.|Un code superposé est entouré de rouge et l'impression est désactivée jusqu'à ce que les objets soient séparés.}}
+<p>Un code a besoin de son propre espace même lorsqu'il est devant, alors déplacez ou redimensionnez les objets jusqu'à ce qu'ils ne se touchent plus. Les boutons de calque <strong>Avant</strong> et <strong>Arrière</strong> continuent de fonctionner pendant que l'avertissement s'affiche, et les objets qui ne sont pas des codes peuvent se chevaucher librement, de sorte que la superposition intentionnelle est conservée. Chaque chemin d'impression vérifie à nouveau le design lors de l'impression, de sorte qu'un code endommagé n'est jamais envoyé à l'imprimante.</p>
+
+<h2 id="code-preflight">Vérification des codes-barres et des codes QR</h2>
+<p><strong>Vérifier les codes-barres</strong> vérifie le contenu du code généré, les dimensions au DPI sélectionné, l'espace libre, le chevauchement avec d'autres objets et les coupures de papier. Les codes invalides ou masqués bloquent également l'impression ; voir <a href="#overlap-warning">Quand un code chevauche un autre objet</a>. Testez l'impression physique avec votre scanner pour vérifier l'état de l'imprimante, du stock et de la numérisation.</p>
+{{figure:designer-code-check|Modèle QR de petit produit dans Concepteur d’étiquettes avec l'action de la barre d'outils Vérifier les codes-barres et un rapport de contrôle en amont réussi sous le canevas|Vérifiez le contenu, la taille et les résultats de l'espace libre des rapports de codes-barres au DPI sélectionné. Cela ne remplace pas le test d’une impression physique.}}
+<ol>
+  <li>Sélectionnez le DPI de l'imprimante souhaité dans le Centre d’impression et saisissez le code-barres final ou les données QR.</li>
+  <li>Choisissez <strong>Vérifier les codes-barres</strong> dans la barre d'outils du concepteur.</li>
+  <li>Si un code n'est pas valide ou est trop petit, corrigez son contenu ou agrandissez l'objet. Si un autre objet l'obscurcit, écartez les objets et préservez l'espace dégagé qui l'entoure.</li>
+  <li>Conservez le code complet à l'intérieur de l'étiquette, vérifiez à nouveau et numérisez un test d'impression physique avant de démarrer un lot.</li>
+</ol>
+<p>Le contrôle s'applique aux codes-barres et aux objets QR générés. Un code-barres faisant partie d'une photo ou d'un PDF importé n'est pas décodé par cette vérification Designer ; inspectez son recadrage et numérisez un test d'impression séparément.</p>

@@ -1,0 +1,131 @@
+<!--
+title: Importa e converti
+group: The app
+summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il risultato e stampane una o più in ordine.
+-->
+<p><strong>Importa e converti</strong> trasforma un'etichetta scaricata in qualcosa che la tua stampante termica può stampare nella giusta dimensione. Il file di etichette aperto non viene mai modificato; ThermalPrint funziona su una copia in memoria.</p>
+<p><strong>Da dove provengono le etichette.</strong> La maggior parte delle persone importa il PDF che un marketplace o un corriere fornisce dopo una vendita: ad esempio un'etichetta prepagata da <strong>Vinted</strong>, <strong>eBay</strong>, <strong>Etsy</strong>, <strong>Poshmark</strong>, <strong>Depop</strong> o <strong>Mercari</strong>, un'etichetta acquistata da <strong>USPS</strong>, <strong>UPS</strong>, <strong>FedEx</strong> o <strong>DHL</strong> oppure un servizio di spedizione come <strong>Pirate Ship</strong>, <strong>Shopify Shipping</strong> o <strong>Amazon</strong>. Questi file sono spesso costituiti da un'intera pagina A4 o Letter con l'etichetta in un angolo, seguita da istruzioni, una ricevuta o un documento di trasporto. ThermalPrint trova l'etichetta e ritaglia il resto. Gli esempi in questo manuale utilizzano questi nomi solo per descrivere la provenienza delle etichette; ThermalPrint non è collegata o approvata da nessuna di queste società e non acquista spese di spedizione.</p>
+
+{{figure:import-annotated|Importa e converti con Aggiungi etichette, controlli delle cartelle esaminate, coda di stampa, passaggi di preparazione e anteprima delle etichette|La schermata corrente di importazione e conversione. La sezione della cartella di controllo contiene anche i controlli in background opzionali.}}
+
+<h2 id="the-sidebar-tabs">La barra laterale: Etichetta e Automazione</h2>
+<p>La barra laterale a sinistra ha due schede, quindi i controlli per l'etichetta davanti a te non sono mescolati con impostazioni che cambi raramente:</p>
+<table>
+  <tr><th>Scheda</th><th>Cosa contiene</th></tr>
+  <tr><td><strong>Etichetta</strong></td><td>La coda di stampa, quindi i tre passaggi per l'etichetta corrente: <strong>01 Estrai</strong>, <strong>02 Carta e layout</strong> e <strong>03 Stampa ed esporta</strong>. Qui è dove lavori.</td></tr>
+  <tr><td><strong>Automazione</strong></td><td><strong>Stampa in background</strong>, <strong>Guarda una cartella</strong> e <strong>Stampa etichette automaticamente</strong>. Li hai impostati una volta. Vedi <a href="automation.html">Cartella di controllo e cronologia</a>.</td></tr>
+</table>
+<p><strong>Aggiungi etichette...</strong> rimane sopra le schede e, mentre una cartella viene controllata, la linea verde <strong>Sorveglia</strong> e il relativo pulsante <strong>Pausa stampa automatica</strong> rimangono visibili su entrambe le schede, quindi la stampa automatica non è mai fuori vista.</p>
+
+<h2>Aggiunta di etichette</h2>
+<p>Puoi aggiungere etichette in tre modi:</p>
+<ul>
+  <li>Premi <strong>Aggiungi etichette…</strong> o <kbd>Ctrl</kbd>+<kbd>O</kbd> e scegli uno o più file. <kbd>Alt</kbd>+<kbd>←</kbd> e <kbd>Alt</kbd>+<kbd>→</kbd> si spostano tra le etichette in coda.</li>
+  <li>Trascina i file dal tuo file manager nella finestra.</li>
+  <li>Imposta una <a href="automation.html#watching-a-folder">cartella di controllo</a> nella scheda <strong>Automazione</strong> in modo che i nuovi download vengano visualizzati da soli. Selezionare <strong>Sposta etichette stampate in una cartella elaborata</strong> per fare in modo che ciascuna etichetta stampata lasci la coda e venga spostata in una sottocartella <code>Processed</code>.</li>
+</ul>
+<p><strong>File supportati:</strong> PDF, PNG, JPEG, TIFF, BMP e WebP. Ogni pagina di un PDF multipagina diventa una voce a sé stante nella coda. I file possono avere una dimensione massima di 256 MB e 45 megapixel. Se un PDF è crittografato o danneggiato, esportalo nuovamente dal luogo in cui lo hai ricevuto.</p>
+
+<h2>La coda di stampa</h2>
+<p>Tutto ciò che aggiungi si unisce alla <strong>coda di stampa</strong>. La coda mostra <em>Etichetta 1 di 3</em> con i pulsanti Precedente e Successivo, una striscia di piccole <strong>miniature</strong> e un elenco di <strong>Etichette in coda</strong>.</p>
+<p>La striscia di miniature viene visualizzata quando sono presenti due o più etichette. Fai clic su una miniatura per mostrare l'etichetta; quello selezionato viene evidenziato e passando il mouse viene visualizzata la sua posizione e il nome del file. Un'etichetta riceve la sua immagine la prima volta che viene mostrata, quindi fino ad allora il suo pulsante mostra il suo numero. I contatori, le miniature e i pulsanti Precedente e Successivo seguono sempre la coda, anche dopo che un'etichetta è stata stampata e rimossa.</p>
+<table>
+  <tr><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td>Precedente/successivo</td><td>Spostati tra le etichette nella coda.</td></tr>
+  <tr><td>Sposta su/sposta giù</td><td>Cambia l'ordine di stampa.</td></tr>
+  <tr><td>Rimuovi (cestino)</td><td>Toglie l'etichetta selezionata dalla coda. Il file stesso non viene eliminato.</td></tr>
+  <tr><td><strong>Stampa tutte le N etichette in ordine</strong></td><td>Invia tutte le etichette alla stampante, una dopo l'altra, in ordine di coda. Vedi <a href="#printing-several-labels">sotto</a>.</td></tr>
+  <tr><td>Etichette stampate (con <strong>Sposta etichette stampate in una cartella elaborata</strong> attivata)</td><td>Dopo la stampa, l'etichetta lascia la coda, il suo file si sposta nella cartella <code>Processed</code> all'interno della cartella controllata e viene visualizzata l'etichetta successiva. I contatori seguono. Vedi <a href="automation.html#watching-a-folder">Visualizzazione di una cartella</a>.</td></tr>
+  <tr><td><strong>Casella</strong> della pagina</td><td>Per un PDF multipagina, passa a un'altra pagina.</td></tr>
+</table>
+<p>Ogni etichetta ricorda il proprio ritaglio, modalità di estrazione e stato di revisione. I <em>nomi dei file</em> recenti vengono ricordati, così puoi riaprire i file da Home.</p>
+<h3>Mantenere la coda tra le sessioni</h3>
+{{figure:home-restore|La schermata iniziale con una scheda Ripristina l'ultima coda che mostra i pulsanti Ripristina e Scarta sopra le due schede iniziali|Il messaggio su Home quando le etichette vengono lasciate in coda.}}
+<p>La coda viene salvata mentre lavori. Se esci o l'app si chiude inaspettatamente con le etichette ancora in coda, l'app si avvia comunque su <strong>Home</strong> e viene visualizzata una scheda <strong>Ripristinare l'ultima coda?</strong> sopra le due schede di avvio (lo stesso messaggio viene visualizzato anche nella parte superiore della barra laterale Importa e converti finché non scegli). <strong>Ripristina</strong> apre Importa e converti, rimette le etichette con i relativi ritagli e mostra la prima; <strong>Scarta</strong> li dimentica. Le etichette ripristinate devono essere riviste nuovamente prima della stampa (a meno che non sia attivo <strong>Ignora revisione per ritagli automatici</strong>) e i file che sono stati spostati o eliminati da allora vengono esclusi. Fino alla tua scelta, la coda salvata viene mantenuta e non sovrascritta.</p>
+<h3>Opzioni per Stampa tutto</h3>
+<table>
+  <tr><th>Opzione</th><th>Cosa fa</th></tr>
+  <tr><td><strong>Salta la revisione per i ritagli automatici</strong></td><td>Disattivato per impostazione predefinita. Quando questa opzione è attiva, le etichette che aggiungi da quel momento in poi vengono conteggiate come revisionate, quindi <strong>Stampa tutto</strong> non aspetta che tu controlli ogni ritaglio. Utilizzalo solo per le etichette di cui ti fidi, ad esempio le stesse etichette del marketplace o dello stesso corriere ogni giorno (ad esempio una pila di etichette Vinted o eBay che hanno sempre lo stesso aspetto). Controllare prima manualmente un'etichetta da una nuova fonte. Le etichette già in coda mantengono lo stato di revisione e puoi comunque rivedere manualmente qualsiasi etichetta. Il pulsante Stampa rimane comunque disabilitato se un'etichetta viene ritagliata.</td></tr>
+  <tr><td><strong>Continua se un'etichetta fallisce</strong></td><td>Disattivato per impostazione predefinita. Quando è attivata, un'etichetta non riuscita (un file che non può più essere letto, un errore di layout o un errore della stampante) viene ignorata e il resto viene comunque stampato. Le etichette saltate rimangono nella coda e il messaggio elenca quante non sono riuscite e perché la prima ha fallito. Questo è adatto a una giornata impegnativa di ordini sul mercato, in cui un file danneggiato, come un'etichetta USPS o UPS scaduta che non può essere aperta, non dovrebbe sostenere gli altri venti.</td></tr>
+</table>
+
+<h2>Passaggio 01: estrazione</h2>
+<p>La maggior parte dei PDF dell'operatore ha un'etichetta più istruzioni, una ricevuta o molto spazio vuoto. <strong>Estrai</strong> sceglie quale parte stampare.</p>
+<h3>Automatico</h3>
+<p>ThermalPrint cerca il contenuto stampato e propone un ritaglio con un piccolo bordo di sicurezza. Quando una regione sembra un'etichetta e un'altra sembra un blocco di istruzioni, mantiene l'etichetta e rilascia le istruzioni. Una regione che porta il proprio codice a barre viene sempre mantenuta insieme all'etichetta, mai trattata come istruzioni: ad esempio, la sezione <em>Consegna a</em> USPS inferiore di un'etichetta FedEx Ground Economy. Quando ogni regione appartiene all'etichetta, la pagina viene semplicemente ritagliata e non necessita di revisione. Se più regioni sembrano ugualmente probabili, mantiene l'intera pagina fino alla tua scelta. Un pulsante <strong>Coda tutte le N regioni rilevate</strong> trasforma ciascuna regione in una propria voce di coda, utile per un foglio che contiene diverse etichette. Automatico è l'analisi del layout, non un riconoscimento specifico del corriere: esaminalo sempre.</p>
+<h3 id="check-label">Controlla etichetta</h3>
+{{figure:label-check|Il risultato dell'etichetta di controllo mostra un contorno arancione attorno a un codice QR all'esterno del ritaglio attivo|L'etichetta di controllo confronta le immagini originali e preparate e mostra la posizione di un codice QR mancante.}}
+<p>Scegli <strong>Controlla etichetta</strong> accanto all'anteprima per confrontare i valori del codice a barre e del QR della pagina originale con l'etichetta preparata, al suo DPI configurato e con qualsiasi dimensione nota del supporto della stampante e offset di allineamento applicati. Il risultato mostra quanti valori distinti corrispondono. I codici mancanti o illeggibili sono contrassegnati in arancione sull'originale, quando la loro posizione è disponibile. Anche i codici ritagliati intenzionalmente, ad esempio un codice su un documento di trasporto, possono apparire come mancanti.</p>
+<p>Se non è possibile leggere alcun codice sulla pagina originale, il controllo non può verificare l'etichetta. Il controllo viene eseguito localmente quando richiesto. Una corrispondenza digitale necessita ancora di una scansione di prova fisica per confermare che una stampante e uno scanner funzionino con lo stock scelto.</p>
+
+<h3 id="assist-crop">Ritaglio assistito</h3>
+{{figure:assist-crop|Assist Crop viene visualizzato sotto le regioni rilevate nel pannello Estrai|Assist Crop is available when automatic cropping finds several regions that need review.}}
+<p>Quando <strong>Automatico</strong> trova diverse regioni e richiede la revisione, seleziona <strong>Ritaglio assistito</strong> per cercare il testo di spedizione in inglese come <em>Spedisci a</em> e <em>Tracciamento</em>. Il contorno blu mostra un suggerimento sulla pagina originale. Scegli <strong>Utilizza ritaglio suggerito</strong> per regolarlo in modalità manuale oppure ignora il suggerimento per mantenere il ritaglio corrente. Controlla le informazioni di spedizione e i bordi del codice a barre prima di contrassegnare l'etichetta come revisionata.</p>
+<p>Assist Crop utilizza Tesseract sul tuo computer. Lo Snap lo include. Per altre installazioni, installa Tesseract con i suoi dati in lingua inglese e rendi disponibile il comando <code>tesseract</code> sul tuo PATH, quindi riavvia ThermalPrint. Se il testo non è chiaro o più regioni corrispondono, scegli una regione o ritaglia manualmente. Il ritaglio assistito viene eseguito solo quando selezionato. Le etichette monitorate che necessitano di revisione del ritaglio attendono ancora in coda.</p>
+
+<h3>Manuale</h3>
+<p>Passa a <strong>Originale/ritaglia</strong> nell'anteprima. <strong>Trascina</strong> sulla pagina per disegnare un ritaglio, <strong>trascina al suo interno</strong> per spostarla e <strong>trascina un angolo</strong> per ridimensionarla. Il ritaglio è descritto nella pagina originale, prima di qualsiasi rotazione. <strong>Ripristina l'intera pagina</strong> ricomincia da capo.</p>
+<h3>Pagina intera</h3>
+<p>Stampa l'intera pagina. Usalo quando il file è già un'etichetta o quando i bordi non sono chiari.</p>
+<h3>Revisione del ritaglio</h3>
+<p>Quando un ritaglio lascia qualcosa, ThermalPrint ti chiede di confermarlo prima di poter stampare. Controlla l'indirizzo, il numero di tracciabilità, i contrassegni del corriere e il margine vuoto (la <em>zona silenziosa</em>) attorno a ciascun codice a barre, quindi seleziona <strong>Ho controllato i bordi del ritaglio e del codice a barre</strong> (o <strong>Rivisto</strong> sopra l'anteprima). <strong>Stampa tutto</strong> richiede la revisione di ogni voce della coda.</p>
+
+<h2>Passaggio 02: carta e layout</h2>
+<table>
+  <tr><th>Impostazioni</th><th>Cosa fa</th></tr>
+  <tr><td>Preimpostazioni dimensioni</td><td><strong>4 × 6 pollici</strong>, <strong>4 × 4 pollici</strong>, <strong>2 × 1 pollici</strong> e <strong>100 × 150 mm</strong>. 4 × 6 pollici è l'etichetta di spedizione standard.</td></tr>
+  <tr><td><strong>W</strong> e <strong>H</strong></td><td>Una larghezza e un'altezza personalizzate in millimetri (da 10 a 500).</td></tr>
+  <tr><td><strong>Scambia verticale/orizzontale</strong></td><td>Inverte larghezza e altezza.</td></tr>
+  <tr><td><strong>Ruota</strong></td><td>Ruota l'etichetta di 0°, 90°, 180° o 270°. Usalo quando la stampante alimenta le etichette lateralmente.</td></tr>
+  <tr><td><strong>Si adatta alla carta</strong></td><td>Ridimensiona il ritaglio per riempire l'area stampabile mantenendone le proporzioni. La solita scelta.</td></tr>
+  <tr><td><strong>Dimensioni reali</strong></td><td>Utilizza la dimensione fisica reale della fonte. Le immagini senza una dimensione affidabile vengono trattate come 300 DPI.</td></tr>
+  <tr><td><strong>Scala personalizzata</strong></td><td>Una percentuale dal 10% al 400% della dimensione effettiva.</td></tr>
+  <tr><td><strong>Margine</strong></td><td>Spazio vuoto attorno all'etichetta, da 0 a 20 mm.</td></tr>
+  <tr><td><strong>Soglia in bianco e nero</strong></td><td>Rende ogni pixel completamente nero o completamente bianco. Disattivato per impostazione predefinita perché può danneggiare le barre sottili dei codici a barre. Accendilo solo se viene stampata leggermente un'etichetta grigia e prova il codice a barre.</td></tr>
+</table>
+<div class="callout warning"><p><strong>Bloccato apposta.</strong> Se il contenuto viene tagliato (ritagliato) alla dimensione scelta, la stampa e l'esportazione vengono bloccate e un avviso ne spiega il motivo. Utilizza <strong>Adatta al foglio</strong>, ruota, riduci la scala o scegli un foglio più grande.</p></div>
+<p>ThermalPrint avvisa anche quando l'etichetta è molto ridotta (il testo piccolo e le barre dei codici a barre possono diventare illeggibili) o quando i pixel a bassa risoluzione vengono ingranditi. L'ingrandimento non può ripristinare i dettagli che non sono nel file.</p>
+
+<h2>Passaggio 03: stampa ed esporta</h2>
+<ol>
+  <li>Scegli la <strong>stampante</strong>. Un breve suggerimento sotto dice se assomiglia a una stampante per etichette. Questa è un'ipotesi migliore in base al nome e ai media, non una garanzia.</li>
+  <li>Scegli il <strong>formato del supporto</strong> pubblicizzato dalla stampante, corrispondente allo stock caricato. Consulta il <a href="print-center.html#printer-and-media">Centro stampa</a> per sapere come funzionano i contenuti multimediali.</li>
+  <li>Facoltativamente, apri <strong>Risoluzione driver avanzata</strong> per scegliere una risoluzione offerta dalla tua stampante.</li>
+  <li>Imposta il numero di <strong>copie</strong>.</li>
+  <li>Controlla la riga sotto il messaggio di disponibilità, ad esempio <em>Stampa: 1 × 101,6 × 152,4 mm · Nome stampante · 203 dpi</em>. Mostra esattamente cosa verrà inviato, quindi è facile individuare un numero di copie, un formato o una stampante errati.</li>
+  <li>Premi <strong>Stampa etichetta</strong> nella parte inferiore della barra laterale oppure il pulsante verde <strong>Stampa</strong> sopra l'anteprima oppure <kbd>Ctrl</kbd>+<kbd>P</kbd>. Usa <kbd>Ctrl</kbd>+<kbd>Enter</kbd> per stampare e passare all'etichetta successiva nella coda.</li>
+</ol>
+<p>Non sei sicuro della carta o dell'allineamento? Caricare carta comune e stampare prima il <strong>test di allineamento</strong>; vedere <a href="print-center.html#alignment-and-printer-profiles">Profili di allineamento e stampante</a>. Il messaggio di disponibilità sopra il pulsante Stampa (<em>Pronto per l'invio</em> o un avviso sulle dimensioni del supporto) viene visualizzato prima che venga inviato qualsiasi cosa.</p>
+<p>Se l'etichetta proviene dalla cartella controllata e <strong>Sposta etichette stampate in una cartella elaborata</strong> è selezionata, una stampa riuscita sposta anche il file in <code>Processed</code> e mostra l'etichetta successiva. Le etichette aggiunte manualmente da altre cartelle rimangono dove sono.</p>
+<p>I pulsanti <strong>PDF</strong> e <strong>PNG</strong> salvano invece l'etichetta finita come file; vedere <a href="export.html">Esportazione</a>. <strong>Lo stato del lavoro</strong> chiede al sistema della stampante cosa sta aspettando.</p>
+<div class="callout note"><p>Il pulsante Stampa rimane disabilitato finché non viene eseguito il rendering dell'etichetta, viene rivisto il ritaglio, vengono scelti una stampante e un supporto corrispondente e non viene ritagliato nulla. La barra di stato e l'avviso nel Centro stampa indicano cosa manca ancora.</p></div>
+
+<h2>L'anteprima</h2>
+<p>Il lato destro mostra l'etichetta in due modi. Utilizza i pulsanti in alto:</p>
+<ul>
+  <li><strong>Originale/ritaglia</strong> mostra l'intera pagina sorgente e il tuo ritaglio, per il disegno e la regolazione.</li>
+  <li><strong>L'etichetta termica</strong> mostra il risultato finale alla risoluzione di stampa, esattamente come verrà inviato.</li>
+  <li>I pulsanti Zoom e <strong>Adatta</strong> modificano le dimensioni dell'anteprima.</li>
+</ul>
+<p>Sotto questi pulsanti, una seconda riga mantiene le azioni quotidiane accanto all'etichetta, quindi non è necessario scorrere la barra laterale per trovarle:</p>
+<table>
+  <tr><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td>Precedente/successivo, con <em>Etichetta 2 di 5</em></td><td>Spostati nella coda. Appaiono quando sono presenti due o più etichette e corrispondono ai pulsanti nella barra laterale e <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>.</td></tr>
+  <tr><td><strong>Revisionato</strong></td><td>Lo stesso controllo che <em>ho controllato i bordi del ritaglio e del codice a barre</em> nel passaggio 01. Selezionalo dopo aver osservato il ritaglio; il pulsante Stampa rimane disabilitato finché non lo fai (a meno che non sia attivato <strong>Salta revisione per ritagli automatici</strong>).</td></tr>
+  <tr><td><strong>Stampa</strong> (verde, con l'icona della stampante)</td><td>Stampa l'etichetta corrente, esattamente come <strong>Stampa etichetta</strong> nella barra laterale e <kbd>Ctrl</kbd>+<kbd>P</kbd>. Anche se non è disponibile, selezionalo per leggere il motivo: ad esempio <em>Segna Rivisto dopo aver controllato il ritaglio</em>, <em>Scegli una stampante</em>, <em>Scegli il supporto della stampante</em>, <em>L'etichetta verrebbe ritagliata</em> o <em>L'anteprima è ancora in fase di preparazione</em>.</td></tr>
+</table>
+<p>La riga viene visualizzata una volta aperta un'etichetta. <strong>Stampa tutto</strong> rimane nella barra laterale, accanto alla coda, apposta: stampare tutte le etichette con un clic è facile da fare per sbaglio, quindi non è sulla barra degli strumenti.</p>
+
+<h2 id="printing-several-labels">Stampa di più etichette</h2>
+<p>Aggiungi tutti i file, rivedi ciascuno di essi, quindi premi <strong>Stampa tutte le N etichette in ordine</strong>. Le etichette vengono inviate una dopo l'altra in ordine di coda. A meno che non sia selezionata l'opzione <strong>Continua se un'etichetta non riesce</strong>, il batch <strong>si ferma al primo problema</strong> (un file che non può più essere letto, un errore di layout o un errore della stampante) e indica quanti ne sono stati inviati. Con questa opzione attivata, solo le etichette non riuscite vengono saltate e rimangono in coda. Stampa tutto utilizza la stampante selezionata quando lo si preme. Formato carta, risoluzione, rotazione, margini, scala, copie, stampante e supporto sono condivisi dall'intero batch.</p>
+<div class="callout note"><p>L'ordine di invio non è una promessa sulla stampa fisica. Utilizza <strong>Stato lavoro</strong> e guarda la stampante per verificare cosa è uscito.</p></div>
+<p>Se desideri stampare molti valori <em>diversi</em> su <em>un</em> disegno, ad esempio un elenco di clienti, utilizza invece la <a href="batch.html">stampa in batch da CSV</a>.</p>
+
+<h2>Suggerimenti per codici a barre efficaci</h2>
+<ul>
+  <li>Lascia un margine chiaro (zona tranquilla) su entrambi i lati di ogni codice a barre.</li>
+  <li>Mantieni disattivata la soglia a meno che non ne abbia bisogno.</li>
+  <li>Preferisci <strong>Adatta alla carta</strong> su una fonte che ha già le dimensioni di un'etichetta.</li>
+  <li>Scansiona un'etichetta di prova con il telefono o lo scanner prima di stampare un rotolo. ThermalPrint non legge i codici a barre importati né misura la qualità di stampa.</li>
+</ul>
+

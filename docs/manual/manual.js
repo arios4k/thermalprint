@@ -1,6 +1,8 @@
 // Search over search.json and the mobile menu. No external requests.
 (function () {
   var q = document.getElementById('q'), box = document.getElementById('results'), data = null;
+  var script = document.currentScript, source = (script && script.getAttribute('data-search')) || 'search.json';
+  var noMatch = (script && script.getAttribute('data-empty')) || 'No page matches “{query}”.';
   var menu = document.querySelector('.menu'), find = document.querySelector('.find'), top = document.querySelector('.top');
   function setNav(open) {
     document.body.classList.toggle('nav-open', open);
@@ -25,7 +27,7 @@
   layout();
   function load(cb) {
     if (data) return cb();
-    fetch('search.json').then(function (r) { return r.json(); }).then(function (d) { data = d; cb(); });
+    fetch(source).then(function (r) { return r.json(); }).then(function (d) { data = d; cb(); });
   }
   function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function run() {
@@ -46,7 +48,7 @@
     hits.sort(function (a, b) { return b.score - a.score; });
     box.innerHTML = hits.length ? hits.slice(0, 12).map(function (h) {
       return '<a href="' + h.p.url + '"><strong>' + esc(h.p.title) + '</strong> <small>' + esc(h.p.group) + '</small><span>' + esc(h.snip) + '…</span></a>';
-    }).join('') : '<p>No page matches “' + esc(q.value) + '”.</p>';
+    }).join('') : '<p>' + esc(noMatch.replace('{query}', q.value)) + '</p>';
     box.hidden = false;
     layout();
   }

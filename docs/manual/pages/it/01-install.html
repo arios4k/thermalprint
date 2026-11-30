@@ -1,0 +1,100 @@
+<!--
+title: Per iniziare
+group: Start here
+summary: Installa ThermalPrint, configura la tua stampante e stampa la tua prima etichetta.
+-->
+<h2 id="windows-11">Windows 11</h2>
+<p>Installa la versione più recente di ThermalPrint per Windows 11 x64 da <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. La versione Windows è <strong>gratuita</strong>: nessun prezzo, nessuna prova e niente da sbloccare, come su Linux. Il codice sorgente di ThermalPrint ha la licenza MIT su entrambe le piattaforme. Se ti è stato utile, considera <a href="https://paypal.me/AlexisRios">una donazione tramite PayPal</a> per sostenerne lo sviluppo. Il pacchetto include PDFium per l'importazione di PDF. Questa guida riguarda la <strong>versione 0.22.1</strong>; Gli aggiornamenti dello Store diventano disponibili dopo la certificazione Microsoft. Controlla la versione installata in <strong>Informazioni sulla stampa termica</strong>.</p>
+<ol>
+  <li>Collega la tua stampante e aggiungila in <strong>Impostazioni → Bluetooth e dispositivi → Stampanti e scanner</strong>. Se richiesto, installa il driver Windows per il tuo modello di stampante.</li>
+  <li>Apri <strong>ThermalPrint</strong> dal menu Start. In <strong>Centro stampa</strong>, seleziona <strong>Configura stampante ed etichette</strong> e segui i passaggi. Scegli prima la tua stampante; utilizzare <strong>Aggiorna stampanti</strong> se manca.</li>
+  <li>Scegli il formato della carta o dell'etichetta che corrisponde al tuo stock, ad esempio <strong>4 × 6 pollici</strong> o <strong>Lettera</strong> su una stampante da ufficio. Se manca la dimensione, configurala nelle preferenze di stampa del driver della stampante, quindi aggiorna l'elenco.</li>
+  <li>Stampa un'etichetta e verificane le dimensioni e la leggibilità del codice a barre prima di avviare un batch o abilitare la stampa automatica.</li>
+</ol>
+<p>Consulta la <a href="troubleshooting.html#windows-printer-setup">Risoluzione dei problemi della stampante Windows</a> se manca la stampante o il supporto.</p>
+<p>Per continuare a controllare le etichette dopo aver chiuso la finestra, apri <strong>Importa e converti → Automazione → Stampa in background</strong> e attiva <strong>Continua a eseguire quando la finestra è chiusa</strong>. Quindi, facoltativamente, attiva <strong>Inizia all'accesso</strong>. L'edizione Store utilizza un'attività di avvio di Windows; il menu della barra delle applicazioni ti consente di riaprire, mettere in pausa o chiudere l'app. Vedi <a href="automation.html#background-printing">Stampa con la finestra chiusa</a> per la configurazione completa.</p>
+
+<h2>Pacchetti Linux</h2>
+<p>ThermalPrint è gratuito su Linux e disponibile per Debian e Ubuntu (APT), Fedora (Copr), come Snap e dal sorgente. I pacchetti includono l'app, un launcher per desktop, icone, strumenti client CUPS e utilità Poppler PDF.</p>
+
+<h3>Prima di iniziare su Linux</h3>
+<ul>
+  <li>Hai bisogno di un desktop Linux con X11 o Wayland.</li>
+  <li>Aggiungi la tua stampante per etichette alle impostazioni della stampante del tuo desktop (o alla pagina web di CUPS) <em>prima</em> di stampare. ThermalPrint utilizza le stampanti già conosciute dal tuo sistema. Non installa i driver. Una normale stampante laser o a getto d'inchiostro funziona allo stesso modo: aggiungila, quindi scegli il formato carta (ad esempio A4 o Lettera) in Centro Stampa.</li>
+  <li>I pacchetti sono per computer Intel/AMD a 64 bit (amd64/x86_64).</li>
+</ul>
+
+<h2>Debian e Ubuntu (APT)</h2>
+<p>Il repository APT firmato serve pacchetti amd64. Esegui questi comandi una volta:</p>
+<pre><code>sudo apt update
+sudo apt install curl
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://arios4k.github.io/thermalprint/key.asc | sudo tee /etc/apt/keyrings/thermalprint.asc &gt;/dev/null
+echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/thermalprint.asc] https://arios4k.github.io/thermalprint/ stable main' | sudo tee /etc/apt/sources.list.d/thermalprint.list &gt;/dev/null
+sudo apt update
+sudo apt install thermalprint</code></pre>
+<p>Successivamente, <code>sudo apt update &amp;&amp; sudo apt upgrade</code> mantiene ThermalPrint corrente. Per installare invece un file <code>.deb</code> scaricato, utilizza <code>sudo apt install ./thermalprint_*.deb</code> in modo che vengano installate anche le sue dipendenze.</p>
+
+<h2>Fedora (Copr)</h2>
+<p>Per Fedora 44 e 45 su x86_64, abilitare una volta il repository Copr della comunità:</p>
+<pre><code>sudo dnf install dnf5-plugins
+sudo dnf copr enable arios/thermalprint
+sudo dnf install thermalprint</code></pre>
+<p>Gli aggiornamenti arrivano tramite normali aggiornamenti DNF. Copr è un repository della comunità ed è separato dai pacchetti ufficiali di Fedora. Puoi anche scaricare gli RPM dall'<a href="https://github.com/arios4k/thermalprint/releases/latest">ultima versione</a>.</p>
+
+<h2>Scatta</h2>
+<pre><code>sudo snap install thermalprint</code></pre>
+<p>I pacchetti Snap si aggiornano da soli. La stampa si connette automaticamente; in caso contrario, ThermalPrint mostra il comando esatto da eseguire. Gli extra facoltativi, come il salvataggio su unità USB, sono trattati in <a href="snap.html">Utilizzo di Snap</a>.</p>
+
+<h2>Dal sorgente su Linux</h2>
+<p>Hai bisogno di Rust 1.96 o successivo, una toolchain C/C++ e le solite librerie di sviluppo Linux.</p>
+<pre><code>git clone https://github.com/arios4k/thermalprint.git
+cd thermalprint
+cargo run --release --locked</code></pre>
+<p>PDFium è facoltativo. Per utilizzare la tua copia, imposta <code>THERMALPRINT_PDFIUM_DIR</code> sulla cartella che contiene <code>libpdfium.so</code>. Senza di esso, ThermalPrint esegue il rendering dei PDF con <code>pdfinfo</code> e <code>pdftoppm</code> di Poppler, che i pacchetti installano per te.</p>
+
+<h2>Primo avvio</h2>
+<ol>
+  <li><strong>Apri ThermalPrint</strong> dal menu delle applicazioni (o esegui <code>thermalprint</code> in un terminale).</li>
+  <li><strong>Apri Centro Stampa</strong> e scegli la tua stampante. Se l'elenco è vuoto, premi <strong>Aggiorna stampanti</strong>, quindi consulta la <a href="troubleshooting.html">Risoluzione dei problemi</a>.</li>
+  <li><strong>Scegli il supporto</strong> che corrisponde alle etichette caricate, ad esempio <strong>4 × 6 pollici</strong>.</li>
+  <li><strong>Se preferisci, stampa il test di allineamento</strong> (<a href="print-center.html#alignment-and-printer-profiles">dettagli</a>).</li>
+</ol>
+<p>ThermalPrint ricorda la stampante, i supporti e altre scelte, separatamente per ciascuna stampante.</p>
+{{figure:home|La schermata Home al primo avvio, con le schede Crea nuova etichetta e Apri etichette esistenti sopra la griglia dei modelli|La Home è la prima schermata: avvia una nuova etichetta, apri le etichette esistenti o scegli un modello.}}
+
+<h2 id="your-first-label">La tua prima etichetta</h2>
+<p>Esistono due modi comuni per iniziare. Scegli quello che corrisponde a ciò che hai di fronte.</p>
+
+<h3>A. Hai un file di etichette di spedizione</h3>
+<ol>
+  <li><strong>Apri l'etichetta.</strong> Trascina il PDF o l'immagine nella finestra, premi <kbd>Ctrl</kbd>+<kbd>O</kbd> o scegli <strong>Aggiungi etichette…</strong> in <strong>Importa e converti</strong>.</li>
+  <li><strong>Controlla il ritaglio.</strong> ThermalPrint propone l'area dell'etichetta. Guarda l'anteprima dell'<strong>etichetta termica</strong> e seleziona <strong>Ho controllato i bordi del ritaglio e del codice a barre</strong> quando sembra corretto.</li>
+  <li><strong>Scegli la carta.</strong> Scegli <strong>4 × 6 pollici</strong> (o il formato standard), la tua stampante e il supporto corrispondente.</li>
+  <li><strong>Stampa.</strong> Premi <strong>Stampa etichetta</strong> o <kbd>Ctrl</kbd>+<kbd>P</kbd>.</li>
+</ol>
+<p>La procedura dettagliata completa è disponibile in <a href="import.html">Importa e converti</a>.</p>
+
+<h3>B. Vuoi creare un'etichetta</h3>
+<ol>
+  <li><strong>Apri Designer etichette</strong> e scegli un modello nella schermata Home, in <strong>File → Galleria modelli…</strong> (con anteprime) oppure inizia con un'etichetta vuota.</li>
+  <li><strong>Modifica gli oggetti.</strong> Fai clic sul testo per modificarlo, trascina gli oggetti dove desideri e utilizza il pannello a destra per le dimensioni esatte.</li>
+  <li><strong>Scegli la tua stampante</strong> nel <strong>Centro stampa</strong> in modo che le dimensioni dell'etichetta corrispondano al tuo stock.</li>
+  <li><strong>Premi Stampa.</strong> Salva il disegno (<kbd>Ctrl</kbd>+<kbd>S</kbd>) se lo utilizzerai di nuovo.</li>
+</ol>
+<p>Vedi <a href="designer.html">Editor etichette</a> e <a href="objects.html">Oggetti</a> per tutto ciò che puoi aggiungere e <a href="whats-new.html">Novità</a> per gli strumenti più recenti.</p>
+<div class="callout tip"><p><strong>Stampa prima un'etichetta di prova.</strong> Un invio riuscito significa che il sistema della stampante ha accettato il lavoro. Ciò non dimostra che un codice a barre venga scansionato. Controlla sempre la prima etichetta fisica prima di stampare un rotolo.</p></div>
+
+<h2 id="opening-saved-designs-by-double-click">Apertura dei disegni salvati facendo doppio clic</h2>
+<p>Su Windows, l'installazione di MSIX registra il tipo di file <code>.thermalprint</code>. Se Esplora file chiede quale app utilizzare, seleziona <strong>Stampa termica</strong> in <strong>Apri con</strong>. Quando esegui una build di sviluppo estratta, apri il progetto da ThermalPrint.</p>
+<p>I pacchetti Debian e Fedora registrano <code>.thermalprint</code> file come design di etichette ThermalPrint, quindi facendo doppio clic su uno di essi si apre direttamente nel Editor etichette e i file manager mostrano una piccola immagine di anteprima dell'etichetta. Le miniature necessitano di un file manager che supporti i riproduttori di miniature, come Files (Nautilus), Nemo o Caja; riavviarlo dopo l'installazione o l'aggiornamento. I PDF e le immagini si aprono in Importa e converti. Gli utenti Snap possono abilitarlo con un comando una tantum; vedi <a href="snap.html#saved-designs-and-double-click-opening">Utilizzo dello Snap</a>.</p>
+
+<h2>Disinstallazione</h2>
+<table>
+  <tr><th>Installato con</th><th>Rimuovi con</th></tr>
+  <tr><td>Microsoft Store</td><td><strong>Impostazioni → App → App installate → Stampa termica → Disinstalla</strong></td></tr>
+  <tr><td>APT</td><td><code>sudo apt remove thermalprint</code></td></tr>
+  <tr><td>Fedora</td><td><code>sudo dnf remove thermalprint</code></td></tr>
+  <tr><td>Scatta</td><td><code>sudo snap remove thermalprint</code> (aggiungi <code>--purge</code> per eliminare anche i dati salvati)</td></tr>
+</table>
+<p>Le tue preferenze sono piccoli file nella tua cartella Inizio; vedi <a href="settings.html#where-your-data-lives">Impostazioni e privacy</a> se desideri rimuoverli.</p>

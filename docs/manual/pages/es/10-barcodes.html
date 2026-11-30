@@ -1,0 +1,72 @@
+<!--
+title: Referencia de códigos de barras
+group: Reference
+summary: Los once tipos de códigos de barras más códigos QR: qué acepta cada uno y cómo hacerlos escanear.
+-->
+<p>ThermalPrint dibuja códigos de barras reales, no imágenes de ellos. Elija el tipo que espera su escáner, tienda o operador. Si no está seguro, el <strong>Código 128</strong> es la opción de uso general más segura.</p>
+
+{{image:barcode-types|A sheet showing a sample of each barcode type: Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, ITF, Codabar, and Data Matrix|One sample of each type, drawn by ThermalPrint at 300 DPI.}}
+
+<h2>Elegir un tipo</h2>
+<table>
+  <tr><th>Tipo</th><th>Acepta</th><th>Uso típico</th></tr>
+  <tr><td><strong>Código 128</strong></td><td>Letras, dígitos y puntuación: cualquier carácter ASCII imprimible (espacio hasta <code>~</code>).</td><td>Referencias de productos, SKU, envíos, inventario. Compacto y flexible.</td></tr>
+  <tr><td><strong>Código 39</strong></td><td>Letras mayúsculas de la A a la Z, dígitos del 0 al 9 y <code>- . space $ / + %</code>.</td><td>Etiquetas industriales y gubernamentales, etiquetas de activos. Fácil de leer pero amplio.</td></tr>
+  <tr><td><strong>Código 93</strong></td><td>Los mismos caracteres que el Código 39.</td><td>Una alternativa más densa al Código 39.</td></tr>
+  <tr><td><strong>EAN-13</strong></td><td>12 dígitos (el dígito de control se agrega por usted), o 13 dígitos con un dígito de control correcto.</td><td>Productos minoristas fuera de Norteamérica.</td></tr>
+  <tr><td><strong>EAN-8</strong></td><td>7 dígitos u 8 dígitos con un dígito de control correcto.</td><td>Productos minoristas demasiado pequeños para EAN-13.</td></tr>
+  <tr><td><strong>UPC-A</strong></td><td>11 o 12 dígitos.</td><td>Productos minoristas en Norteamérica.</td></tr>
+  <tr><td><strong>ITF</strong> (Intercalado 2 de 5)</td><td>Solo dígitos, en un número <strong>par</strong>.</td><td>Cartones de envío y cajas de almacén.</td></tr>
+  <tr><td><strong>Codabar</strong></td><td>Comienza y termina con A, B, C o D; dígitos y <code>- $ : / . +</code> en el medio.</td><td>Bibliotecas, bancos de sangre, algunos sistemas de paquetería.</td></tr>
+  <tr><td><strong>Matriz de datos</strong></td><td>Cualquier texto.</td><td>Piezas y etiquetas muy pequeñas; un símbolo cuadrado 2D.</td></tr>
+  <tr><td><strong>GS1-128</strong></td><td>Datos GS1 escritos con el identificador entre paréntesis, como por ejemplo <code>(01)09506000134352(10)LOT7</code>.</td><td>Etiquetas de palés, cajas y paquetes en logística y cadenas de suministro minorista.</td></tr>
+  <tr><td><strong>Matriz de datos GS1</strong></td><td>Los mismos datos GS1, con cualquier campo de lote o serie al final.</td><td>Etiquetas pequeñas que llevan un número de producto y un lote o serie.</td></tr>
+  <tr><td><strong>Código QR</strong></td><td>Cualquier texto, hasta 2048 caracteres.</td><td>Direcciones web, datos de contacto, datos más extensos.</td></tr>
+</table>
+<div class="callout note"><p>Algunos tipos se comprueban solos. Si le da a un EAN-13 o EAN-8 su dígito de control y es incorrecto, ThermalPrint lo rechaza en lugar de imprimir un código de barras que no se escaneará. Introduzca 12 (o 7) dígitos y se agregará el dígito de control correcto.</p></div>
+
+<h2>Códigos de barras GS1</h2>
+<p>Las etiquetas GS1 llevan <em>elementos</em>: un identificador de aplicación (AI) entre paréntesis seguido de su valor. ThermalPrint verifica cada uno antes de imprimir, por lo que se informa un error tipográfico en lugar de convertirse en un código de barras que no se escanea.</p>
+{{figure:designer-gs1|Un código de barras GS1-128 seleccionado en el Diseñador de etiquetas con los datos (01)0950600013435(10)LOT7 y el texto que imprime como|Un código de barras GS1-128. Una línea debajo de la configuración muestra exactamente lo que se imprimirá, con el dígito de control agregado.}}
+<table>
+  <tr><th>IA</th><th>Significado</th><th>Valor</th></tr>
+  <tr><td><code>(00)</code></td><td>SSCC, un número de palet o paquete</td><td>18 dígitos, o 17 y se agrega el dígito de control</td></tr>
+  <tr><td><code>(01)</code>, <code>(02)</code></td><td>Número de producto (GTIN)</td><td>14 dígitos, o 13 y se agrega el dígito de control</td></tr>
+  <tr><td><code>(10)</code>, <code>(21)</code></td><td>Lote o lote, número de serie</td><td>Hasta 20 letras, dígitos o símbolos; sin espacios</td></tr>
+  <tr><td><code>(11)</code>, <code>(13)</code>, <code>(15)</code>, <code>(17)</code></td><td>Fechas de producción, envasado, consumo preferente y caducidad</td><td>6 dígitos como AAMMDD</td></tr>
+  <tr><td><code>(20)</code>, <code>(30)</code>, <code>(37)</code></td><td>Variante, recuento, número de unidades</td><td>Dígitos</td></tr>
+  <tr><td><code>(310n)</code> a <code>(316n)</code>, <code>(320n)</code> a <code>(325n)</code></td><td>Pesos, longitudes y otras medidas con n decimales</td><td>6 dígitos</td></tr>
+  <tr><td><code>(240)</code>, <code>(241)</code>, <code>(242)</code>, <code>(400)</code>, <code>(401)</code>, <code>(410)</code> a <code>(415)</code>, <code>(420)</code></td><td>Números de productos y pedidos adicionales, ubicaciones (GLN) y códigos postales</td><td>Según lo define la norma</td></tr>
+</table>
+<p>Se rechazan otros identificadores. En un código de barras GS1-128, un campo de longitud variable seguido de otro se separa con el carácter de control FNC1. En un GS1 Data Matrix este separador no está disponible, por lo tanto <strong>ponga el campo de longitud variable (lote o serie) al final</strong>; ThermalPrint le avisará si no es así.</p>
+<p>El <strong>ayudante SSCC</strong> en la configuración del código de barras crea un número de palé o paquete: ingrese el dígito de extensión (0 a 9), el prefijo de su empresa GS1 (6 a 12 dígitos) y una referencia de serie. Rellena la serie con ceros, agrega el dígito de control y llena el código de barras con <code>(00)</code> y el número.</p>
+
+<h2>Mensajes de error y su significado</h2>
+<table>
+  <tr><th>Mensaje</th><th>Reparar</th></tr>
+  <tr><td>Los datos del código de barras están vacíos</td><td>Escriba un valor.</td></tr>
+  <tr><td>El código 128 actualmente acepta ASCII imprimible</td><td>Elimine letras acentuadas o especiales, o utilice un código QR o Data Matrix, que aceptan cualquier texto.</td></tr>
+  <tr><td>EAN-8 requiere 7 dígitos u 8, incluido el dígito de control</td><td>Utilice sólo dígitos, con el conteo correcto.</td></tr>
+  <tr><td>UPC-A requiere 11 o 12 dígitos</td><td>Utilice sólo dígitos, con el conteo correcto.</td></tr>
+  <tr><td>ITF requiere un número par de dígitos</td><td>Agregue un cero a la izquierda si necesita un conteo par.</td></tr>
+  <tr><td>Codabar debe comenzar y terminar con A, B, C o D…</td><td>Enmarque el valor, por ejemplo <code>A12345B</code>.</td></tr>
+  <tr><td>El código de barras es demasiado estrecho en N DPI. Amplíelo o utilice un valor más corto.</td><td>Amplia el objeto o acorta el valor. Cada barra necesita al menos dos puntos impresos.</td></tr>
+  <tr><td>Data Matrix es demasiado pequeña; ampliar el objeto o utilizar datos más cortos</td><td>Agranda el cuadro. Mantenlo aproximadamente cuadrado.</td></tr>
+  <tr><td>El código QR es demasiado pequeño; ampliar el objeto</td><td>Agranda la caja.</td></tr>
+  <tr><td>El código QR es demasiado pequeño para un logotipo; ampliar el objeto o eliminar el logo</td><td>Un código con un logotipo necesita cuadrados de al menos tres puntos impresos. Agrande el objeto QR o quítele el logotipo. Ver <a href="objects.html#a-logo-in-the-middle">Un logotipo en el medio</a>.</td></tr>
+  <tr><td>No se pudo leer el logotipo QR</td><td>La imagen almacenada en el diseño está dañada. Pulsa <strong>Cambiar logotipo…</strong> y selecciónalo nuevamente.</td></tr>
+  <tr><td>(01) tiene un dígito de control incorrecto</td><td>Corrige el último dígito o déjalo omitido y se agrega.</td></tr>
+  <tr><td>En un GS1 Data Matrix, coloque el campo de longitud variable... al final</td><td>Reordene los elementos o utilice GS1-128.</td></tr>
+  <tr><td>Los datos del código de barras son demasiado largos</td><td>El límite es 2048 caracteres.</td></tr>
+</table>
+
+<h2>Hacer escaneo de códigos de barras</h2>
+<ul>
+  <li><strong>Deje un espacio tranquilo.</strong> Mantenga un margen en blanco de al menos unos pocos milímetros a cada lado del código de barras. El texto o las líneas que tocan las barras pueden impedir que un escáner lo lea.</li>
+  <li><strong>Imprime lo suficientemente grande.</strong> Las barras delgadas son la causa habitual de escaneos fallidos. Prefiere objetos más anchos e imprime con el DPI real de tu impresora (203 DPI es común).</li>
+  <li><strong>Manténgalo en blanco y negro.</strong> Evite los rellenos grises detrás o dentro de un código de barras.</li>
+  <li><strong>Pruebe una etiqueta real.</strong> Escanee la primera etiqueta con su teléfono o un escáner. ThermalPrint no lee un código de barras para probarlo y no puede leer códigos de barras en etiquetas importadas.</li>
+  <li><strong>Un logotipo en un código QR necesita un código más grande.</strong> Mantenga el logotipo en o por debajo del límite que se muestra junto al control deslizante de tamaño y haga que el código tenga al menos el ancho que solicita la nota roja. Primero prueba una etiqueta impresa con tu teléfono.</li>
+  <li><strong>Data Matrix y QR deben ser cuadrados.</strong> Un símbolo se dibuja como un cuadrado en el medio de su cuadro; una caja muy ancha desperdicia espacio.</li>
+</ul>
+<p>Puede utilizar los marcadores de posición <code>${date}</code>, <code>${serial}</code> y (en un lote) <code>${Column}</code> dentro de cualquier valor de código de barras. Consulte <a href="objects.html#dynamic-text-date-and-serial-number">Texto dinámico</a> e <a href="batch.html">Impresión por lotes</a>.</p>

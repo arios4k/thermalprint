@@ -1,0 +1,271 @@
+<!--
+title: Editor etichette
+group: The app
+summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisponde esattamente al tuo stock.
+-->
+<p>Il <strong>Designer etichette</strong> è pensato per le etichette che crei tu stesso: etichette per scaffali, cartellini dei prezzi, adesivi per l'inventario, etichette per l'indirizzo del mittente, etichette di spedizione e altro ancora. La tela ha le dimensioni esatte della tua etichetta, misurate in millimetri, quindi quello che vedi è ciò che ottiene la stampante.</p>
+
+{{figure:designer-annotated|Il Designer etichette, con la sua barra degli strumenti, tavolozza degli elementi, tela, pannello delle proprietà, barra di stato e barra laterale|L'attuale Editor etichette, mostrato con un'etichetta di spedizione fittizia.}}
+
+<h2>Inizio di un'etichetta</h2>
+<ul>
+  <li><strong>Vuoto:</strong> scegli <strong>File → Nuova etichetta</strong> o <strong>Crea nuova etichetta</strong> nella Home. Un'etichetta vuota misura 101,6 × 152,4 mm (4 × 6 pollici).</li>
+  <li><strong>Da un modello:</strong> scegline uno nella schermata Home o apri il menu dei modelli (l'ultima icona nella tavolozza degli elementi). I modelli sono etichette ordinarie che puoi modificare liberamente. Si aprono come <em>non salvati</em>, quindi salvali con il tuo nome per mantenere le modifiche. I design salvati con <strong>File → Salva come modello…</strong> sono elencati in <em>I tuoi modelli</em> nello stesso menu (vedi sotto).</li>
+  <li><strong>Da un disegno salvato:</strong> premi <strong>Apri</strong>, rilascia un file <code>.thermalprint</code> nella finestra o fai doppio clic su uno nel file manager.</li>
+</ul>
+
+<h2 id="label-tab">Impostazioni etichetta</h2>
+<p>Apri la scheda <strong>Etichetta</strong> del pannello delle proprietà. È la scheda visualizzata quando non è selezionato nulla; fai clic su una parte vuota dell'area di disegno per deselezionare tutto.</p>
+<table>
+  <tr><th>Campo</th><th>Significato</th></tr>
+  <tr><td><strong>Nome dell'etichetta</strong></td><td>Il titolo del disegno. Viene utilizzato quando salvi e nelle tue stampe recenti.</td></tr>
+  <tr><td><strong>Formato carta stampante</strong></td><td>Tutti i formati di carta ed etichetta supportati dalla stampante selezionata, ad esempio 4 × 6 pollici su una stampante per etichette o Letter e Legal su una stampante da ufficio. Scegliendone uno si imposta l'etichetta su quella dimensione e si seleziona la stessa carta in Centro Stampa. <em>Dimensione personalizzata</em> viene visualizzata quando l'etichetta non corrisponde a nessuna di esse. Ctrl+Z annulla la modifica.</td></tr>
+  <tr><td><strong>Larghezza</strong> e <strong>Altezza</strong></td><td>La dimensione dell'etichetta in millimetri. Su un'etichetta rotonda c'è invece un campo, <strong>Diametro</strong>. Con <strong>Ruota di 90° durante la stampa</strong>, la tela sarà come la disegni, girata su un lato.</td></tr>
+  <tr><td><strong>Etichetta rotonda (fustellata)</strong></td><td>Facoltativo, iniziamo. Rende l'area stampata il cerchio più grande contenuto nella tela e lascia bianchi gli angoli del supporto quadrato. Vedi <a href="#round-labels">Etichette rotonde</a>.</td></tr>
+  <tr><td><strong>Ruota di 90° durante la stampa</strong></td><td>Facoltativo, iniziamo. Progetta un'etichetta larga su un lato in modo che il testo sia letto dritto e stampala ruotata di 90° per adattarla al supporto di etichette caricato. Vedi <a href="designer.html#rotated-printing">Stampa ruotata</a>. Quando è acceso, viene visualizzato <strong>Ruota nell'altro senso</strong>.</td></tr>
+  <tr><td><strong>Variabile seriale</strong></td><td>Il numero iniziale di <code>${serial}</code>. Vedi <a href="objects.html#dynamic-text-date-and-serial-number">Testo dinamico</a>. Da lì iniziano l'intervallo di numeri e le finestre dei fogli.</td></tr>
+  <tr><td><strong>Lunghezza automatica (rotolo continuo)</strong></td><td>Stampa solo per il tempo necessario al contenuto. Vedi <a href="designer.html#labels-with-no-fixed-length">Etichette senza lunghezza fissa</a>. Quando è attivo, vengono visualizzati il ​​<strong>margine inferiore</strong> e la lettura della <strong>lunghezza stampata</strong>. Non è disponibile con la stampa ruotata.</td></tr>
+  <tr><td><strong>Dimensione della griglia</strong></td><td>La spaziatura della griglia guida in millimetri (da 0,5 a 50; 5 per iniziare).</td></tr>
+  <tr><td><strong>Copie</strong></td><td>Quante copie di questa etichetta Stampa invia in una volta (da 1 a 999; 1 per iniziare). Non viene salvato nel progetto e non si applica a sequenze, lotti o fogli numerati, che hanno i propri conteggi. Le etichette stampate automaticamente stampano sempre una copia.</td></tr>
+</table>
+<p>Se la dimensione dell'etichetta non corrisponde al supporto della stampante selezionata, la riga della nota sotto l'area di disegno lo indica e offre <strong>Abbina etichetta al supporto della stampante</strong>. Questo pulsante ridimensiona la tela in base allo stock della stampante senza spostare o ridimensionare gli oggetti e <kbd>Ctrl</kbd>+<kbd>Z</kbd> lo annulla. Se desideri un'etichetta più piccola, scegli invece il supporto corrispondente nel <a href="print-center.html">Centro Stampa</a>.</p>
+
+<h2 id="toolbar">La barra degli strumenti</h2>
+<p>Ogni pulsante della barra degli strumenti ha un'icona e un nome. I pulsanti sono raggruppati da sinistra a destra e <strong>Stampa</strong> si trova da solo all'estremità destra, quindi l'azione principale è sempre nello stesso posto. Se la finestra è troppo stretta per ogni pulsante, la riga scorre lateralmente anziché avvolgersi, quindi l'area di disegno mantiene il suo spazio. Il numero di copie inviate tramite stampa viene impostato nella <a href="#label-tab">scheda Etichetta</a>.</p>
+<table>
+  <tr><th>Gruppo</th><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td rowspan="3">Documento</td><td><strong>File</strong></td><td>Un menu con:
+    <ul>
+      <li><em>Nuova etichetta</em>: inizia con un'etichetta vuota. Se il progetto corrente presenta modifiche non salvate, ti verrà chiesto prima.</li>
+      <li><em>Salva con nome...</em>: salva il disegno con un nuovo nome di file.</li>
+      <li><em>Salva come modello…</em>: mantieni il design nel menu Modelli, che prende il nome dall'etichetta. Vedi <a href="#your-own-templates">I tuoi modelli</a>.</li>
+      <li><em>Galleria modelli…</em>: sfoglia i modelli integrati e i tuoi, con anteprime. Vedi <a href="#the-template-gallery">La galleria dei modelli</a>.</li>
+      <li><em>Stampa su un foglio...</em>: posiziona più etichette su una pagina di qualsiasi formato carta supportato dalla stampante.</li>
+      <li><em>Stampa un intervallo di numeri...</em>: stampa le etichette numerate da <code>${serial}</code> con inizio, passo e conteggio. Vedi <a href="#numbered-runs-and-sheets">Sequenze e fogli numerati</a>.</li>
+      <li><em>Stampa in serie da CSV...</em>: stampa un'etichetta per riga di un foglio di calcolo, riempiendo <code>${column}</code> segnaposto. Vedi <a href="batch.html">Stampa in serie</a>.</li>
+    </ul></td></tr>
+  <tr><td><strong>Apri</strong></td><td>Apri un progetto di etichetta salvato.</td></tr>
+  <tr><td><strong>Salva</strong></td><td>Salvare il disegno (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Un disegno che non è mai stato salvato richiede un nome file.</td></tr>
+  <tr><td>Modifica</td><td>Annulla/Ripeti</td><td>Annulla (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) o ripristina (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) l'ultima modifica. Ogni pulsante è disattivato quando non c'è nulla da annullare o ripetere.</td></tr>
+  <tr><td rowspan="3">Zoom</td><td>Riduci/Ingrandisci</td><td>Zoom dal 25% al ​​500%. Trascina con il <strong>pulsante centrale del mouse</strong> per eseguire la panoramica.</td></tr>
+  <tr><td>La percentuale di zoom</td><td>Mostra lo zoom corrente; fai clic per tornare al 100%.</td></tr>
+  <tr><td>Anteprima di adattamento</td><td>Adatta l'etichetta alla tela al 100% e ripristina la panoramica.</td></tr>
+  <tr><td rowspan="3">Menu</td><td><strong>Visualizza</strong></td><td>Un menu con:
+    <ul>
+      <li><em>Mostra griglia</em>: disegna la griglia guida. Imposta la spaziatura con <em>Dimensione griglia</em> nella <a href="#label-tab">scheda Etichetta</a>.</li>
+      <li><em>Allinea alla griglia</em>: sposta e ridimensiona in passaggi di un quinto della dimensione della griglia.</li>
+      <li><em>Guide intelligenti</em>: aggancia ai bordi e ai centri di altri oggetti durante il trascinamento.</li>
+      <li><em>Mostra area stampabile</em>: ombreggia il bordo su cui la stampante non può stampare, più il margine di sicurezza. Vedi <a href="#the-printable-area">L'area stampabile</a>.</li>
+      <li><em>Margine di sicurezza</em>: mantieni il contenuto così lontano dal bordo dell'etichetta, in millimetri. È ombreggiato sulla tela e gli oggetti al suo interno sono contrassegnati, anche quando il driver della stampante non segnala alcun bordo non stampabile. Viene ricordato per ogni stampante.</li>
+      <li><em>Pannello delle proprietà</em>: mostra o nasconde il pannello delle proprietà a destra.</li>
+      <li><em>Tela centrale</em>: nascondi il pannello di navigazione e delle proprietà per dare più spazio alla tela.</li>
+    </ul></td></tr>
+  <tr><td><strong>Esporta</strong></td><td>Salva il disegno come <em>documento PDF</em>, <em>immagine PNG</em>, <em>vettore SVG</em>, <em>etichetta ZPL</em> o <em>etichetta TSPL</em>. Il menu sceglie anche la modalità di stampa delle etichette: tramite il driver della stampante o come ZPL raw o TSPL raw per le stampanti che le comprendono. Vedi <a href="export.html">Esportazione</a>. Le esportazioni non includono mai il piè di pagina dell'etichetta.</td></tr>
+  <tr><td><strong>Etichetta</strong></td><td>Un menu con:
+    <ul>
+      <li><em>Piè di pagina etichetta...</em>: apre la scheda <strong>Piè di pagina</strong> del pannello delle proprietà, mostrando il pannello se è nascosto. L'elemento riporta <em>Piè di pagina etichetta (attivo)…</em> mentre il piè di pagina è attivo. Vedi <a href="#label-footer">piè di pagina etichetta</a>.</li>
+      <li><em>Controlla codici a barre</em>: controlla ogni codice a barre e codice QR per verificare la validità del contenuto, le dimensioni al DPI selezionato, lo spazio libero, la sovrapposizione e il ritaglio e riporta il risultato sotto l'area di disegno. Vedi <a href="#code-preflight">Controllo dei codici a barre e dei codici QR</a>.</li>
+      <li><em>Area di messa a fuoco</em>: lo stesso interruttore del menu Visualizza.</li>
+    </ul></td></tr>
+  <tr><td>Azione principale</td><td><strong>Stampa</strong></td><td>Stampa l'etichetta sulla stampante e sul supporto scelto in <a href="print-center.html">Centro stampa</a> oppure invia ZPL o TSPL non elaborato quando uno di essi viene scelto nel menu Esporta. La stampa viene disattivata quando un codice a barre o un codice QR si sovrappone a un altro oggetto e si riattiva da sola una volta separati. Vedi <a href="#overlap-warning">Quando un codice si sovrappone a un altro oggetto</a>. Il numero di copie inviate viene impostato nella <a href="#label-tab">scheda Etichetta</a>.</td></tr>
+</table>
+
+<h2>La tavolozza degli elementi</h2>
+<p>La colonna di icone a sinistra aggiunge oggetti. Fai clic su uno e il nuovo oggetto appare sulla tela, selezionato, pronto per essere modificato.</p>
+<table>
+  <tr><th>Icona (dall'alto in basso)</th><th>Aggiunge</th></tr>
+  <tr><td>T</td><td>Una casella di testo.</td></tr>
+  <tr><td>Scheda indirizzo</td><td>Un blocco di testo su più righe precompilato come indirizzo.</td></tr>
+  <tr><td>Codice a barre</td><td>Un codice a barre (Codice 128 per iniziare; cambia il tipo nelle proprietà).</td></tr>
+  <tr><td>QR</td><td>Un codice QR.</td></tr>
+  <tr><td>Rettangolo, ellisse, linea</td><td>Forme di base.</td></tr>
+  <tr><td>Due icone divisorie</td><td>Una linea di divisione orizzontale o verticale.</td></tr>
+  <tr><td>Immagine</td><td>Un'immagine o un logo da un file.</td></tr>
+  <tr><td>Rubrica (scheda con una persona)</td><td>Un menu di indirizzi salvati da aggiungere come testo. Vedi <a href="objects.html#address-book">Rubrica</a>.</td></tr>
+  <tr><td>Triangolo di avvertenza</td><td>Simboli di spedizione e loghi salvati. Vedi <a href="objects.html#symbols-and-logos">Simboli e loghi</a>.</td></tr>
+  <tr><td>Ultima icona</td><td>Il menu dei modelli.</td></tr>
+</table>
+<p>Ogni tipo di oggetto ha la propria sezione di pagina in <a href="objects.html">Oggetti</a>. Ogni tavolozza e pulsante delle proprietà è un'icona con un nome accessibile: passa il mouse sopra per leggere il nome e le utilità per la lettura dello schermo annunciano lo stesso testo.</p>
+
+<h2>Lavorare sulla tela</h2>
+<ul>
+  <li><strong>Seleziona:</strong> fai clic su un oggetto. <kbd>Shift</kbd>+clic aggiunge o rimuove oggetti dalla selezione. Fai clic su un punto vuoto per deselezionare.</li>
+  <li><strong>Sposta:</strong> trascina l'oggetto.</li>
+  <li><strong>Ridimensiona:</strong> trascina la <strong>maniglia quadrata</strong> nell'angolo in basso a destra. Si ridimensiona lungo la direzione dell'oggetto, anche quando viene ruotato.</li>
+  <li><strong>Ruota:</strong> trascina la <strong>maniglia rotonda</strong> sopra l'oggetto. Tieni premuto <kbd>Shift</kbd> per passare a incrementi di 15°. Per un angolo esatto, digitalo in <strong>Rotazione</strong>; gradi frazionari come 23,5° funzionano.</li>
+  <li><strong>Griglia e aggancio:</strong> attiva <em>Mostra griglia</em> per visualizzare una griglia guida e <em>Aggancia alla griglia</em> per far sì che il movimento si fermi su di essa. Scheda <strong>Etichetta</strong> → <strong>Dimensione griglia</strong> imposta la spaziatura in millimetri (5 mm per iniziare); lo scatto si muove in passi di un quinto.</li>
+  <li><strong>Guide intelligenti:</strong> con <em>Visualizza → Guide intelligenti</em> attiva, un oggetto trascinato si aggancia ai bordi e ai centri degli altri oggetti e al centro dell'etichetta e le linee magenta mostrano ciò con cui è allineato.</li>
+  <li><strong>Sposta con la tastiera:</strong> i tasti freccia spostano la selezione di 0,1 mm e <kbd>Shift</kbd>+freccia di 1 mm.</li>
+  <li><strong>Blocca:</strong> seleziona <strong>Blocca posizione e dimensioni</strong> per proteggere un oggetto. Un oggetto bloccato non può essere trascinato, ridimensionato, ruotato, spostato o eliminato dall'area di disegno finché non lo sblocchi.</li>
+</ul>
+<p>La linea sopra la tela ti ricorda: <em>Trascina per spostare · quadrato per ridimensionare · cerchio per ruotare · Maiusc: 15°</em>.</p>
+{{figure:rotation|Un codice QR ruotato di 23,5 gradi sulla tela dell'etichetta, con la relativa maniglia di rotazione|Ruotare liberamente un oggetto. Il campo Rotazione accetta angoli esatti e frazionari.}}
+
+<h2 id="the-properties-panel">Il pannello delle proprietà</h2>
+<p>Il pannello a destra ha tre schede, quindi vedi solo le impostazioni per ciò su cui stai lavorando:</p>
+<table>
+  <tr><th>Scheda</th><th>Cosa contiene</th></tr>
+  <tr><td><strong>Oggetto</strong></td><td>Le impostazioni dell'oggetto selezionato. Si apre da solo quando selezioni qualcosa.</td></tr>
+  <tr><td><strong>Etichetta</strong></td><td>Nome, dimensioni, stampa ruotata, numero di serie, lunghezza automatica e griglia dell'etichetta. Vedi <a href="#label-tab">Impostazioni etichetta</a>.</td></tr>
+  <tr><td><strong>Piè di pagina</strong></td><td>Il piè di pagina dell'etichetta opzionale. Vedi <a href="#label-footer">piè di pagina etichetta</a>.</td></tr>
+</table>
+<p>Con un oggetto selezionato, la scheda <strong>Oggetto</strong> mostra:</p>
+<ul>
+  <li>Un elenco <strong>di</strong> oggetti per passare a qualsiasi oggetto, compresi quelli nascosti dietro altri.</li>
+  <li><strong>X</strong>, <strong>Y</strong>, <strong>W</strong>, <strong>H</strong> e <strong>Rotazione</strong>: posizione e dimensione esatta in millimetri.</li>
+  <li>Impostazioni del contenuto per quel tipo di oggetto (testo, valore e tipo del codice a barre, contenuto QR, tratto).</li>
+  <li><strong>Avanti</strong> e <strong>Indietro</strong> per cambiare l'oggetto in primo piano, <strong>Duplica</strong> ed <strong>Elimina</strong>.</li>
+</ul>
+<p>Con diversi oggetti selezionati, il pannello mostra il conteggio e gli strumenti per disporli. Nascondi il pannello con <em>Visualizza → Pannello Proprietà</em>.</p>
+{{figure:designer-arrange|Quattro oggetti di testo selezionati in Designer etichette, con i pulsanti Allinea, Distribuisci uniformemente e Centra sull'etichetta nel pannello delle proprietà|Diversi oggetti selezionati. Il pannello offre allineamento, spaziatura uniforme, centratura, blocco ed eliminazione.}}
+<table>
+  <tr><th>Strumento</th><th>Cosa fa</th></tr>
+  <tr><td><strong>Allinea</strong>: sinistra, centro, destra, alto, centro, basso</td><td>Allinea tra loro gli oggetti selezionati.</td></tr>
+  <tr><td><strong>Distribuisci uniformemente</strong>: orizzontalmente, verticalmente</td><td>Rende uguali gli spazi tra tre o più oggetti. I due oggetti più esterni rimangono dove sono.</td></tr>
+  <tr><td><strong>Centra sull'etichetta</strong></td><td>Centra la selezione come gruppo sull'etichetta, orizzontalmente o verticalmente. Un singolo oggetto ha gli stessi pulsanti.</td></tr>
+  <tr><td><strong>Blocca tutto</strong> / <strong>Sblocca tutto</strong></td><td>Blocca o sblocca ogni oggetto selezionato.</td></tr>
+  <tr><td><strong>Elimina selezionato</strong></td><td>Elimina gli oggetti sbloccati nella selezione.</td></tr>
+</table>
+<p>Questi strumenti sono pulsanti icona: passa il mouse sopra uno per vederne il nome e gli screen reader annunciano lo stesso nome. Gli oggetti bloccati vengono saltati da ognuno di essi. Un singolo oggetto ha anche <strong>Ruota di 90°</strong> (un quarto di giro in senso orario) e <strong>Capovolgi orizzontalmente</strong> / <strong>Capovolgi verticalmente</strong>, che lo rispecchiano prima che venga ruotato.</p>
+
+<h2 id="notes-under-the-canvas">Note sotto la tela</h2>
+<p>La barra sotto l'area di disegno mostra il nome dell'etichetta, le dimensioni, lo zoom e il numero di oggetti, quindi l'ultimo messaggio di stato. Sotto, una riga mostra la nota più importante sul design, ad esempio un oggetto nel bordo non stampabile della stampante, una dimensione dell'etichetta che non corrisponde al supporto della stampante o un piè di pagina che è stato tralasciato. Gli avvertimenti vengono prima, in giallo con un segnale di avvertimento; le informazioni seguono in grigio con una <em>i</em>. Quando ci sono più note, <strong>Altre note (N)</strong> le elenca tutte e <strong>Nascondi altre note</strong> le ripiega nuovamente. I pulsanti che correggono una nota, ad esempio <strong>Abbina l'etichetta al supporto della stampante</strong>, vengono visualizzati proprio sotto di essa.</p>
+
+<h2>Richiesta di salvataggio e modifiche non salvate</h2>
+<p>I disegni vengono salvati come file <code>.thermalprint</code>. Sono modificabili, con versione e includono immagini incorporate, quindi un disegno è un singolo file che puoi copiare o inviare tramite email. La barra di stato mostra <em>Non salvato</em> quando sono presenti modifiche.</p>
+<p>Ogni volta che un'azione sostituisce il design corrente (Nuovo, Apri, scelta di un modello, una stampa precedente o chiusura dell'app), ThermalPrint chiede prima:</p>
+{{figure:save-changes|La finestra di dialogo Salva modifiche con i pulsanti Annulla, Elimina e Salva e un campo per il nome dell'etichetta|Il salvataggio cambia? richiesta. Annulla continua a funzionare; Scarta elimina le modifiche; Salva li mantiene.}}
+<p>Se un salvataggio fallisce o annulli la selezione file, il tuo progetto rimane aperto e invariato.</p>
+
+<h2>La galleria dei modelli</h2>
+<p><strong>File → Galleria modelli…</strong> mostra ogni modello integrato e ogni modello salvato come piccola anteprima, con una casella di ricerca. Fai clic su una scheda per aprirla come copia non salvata; il pulsante del cestino sotto uno dei tuoi modelli lo rimuove.</p>
+{{figure:designer-gallery|La finestra della Galleria modelli con le anteprime dei modelli integrati|La galleria dei modelli. Le anteprime vengono visualizzate alcune alla volta, quindi la finestra si apre contemporaneamente.}}
+<p>L'icona <strong>Scegli un modello di etichetta</strong> della tavolozza degli elementi apre gli stessi layout integrati come un menu compatto. Include <strong>Bandiera via cavo</strong>, <strong>Prezzo e codice a barre</strong>, <strong>Codice a barre scaffale</strong> e <strong>QR per piccoli prodotti</strong>, ciascuno con un'icona corrispondente. La scelta di un modello richiede informazioni sulle modifiche non salvate prima di sostituire l'etichetta.</p>
+{{figure:designer-templates|Il menu dei modelli con tutti i diciassette modelli incorporati, ciascuno con un'icona corrispondente|Utilizza il menu dei modelli per una scelta rapida o la galleria per anteprime più grandi.}}
+<table>
+  <tr><th>Modello</th><th>Dimensione iniziale</th><th>Usalo per</th></tr>
+  <tr><td>Bandiera via cavo</td><td>76,2 × 25,4 mm</td><td>Identificatori di cavo ripetuti separati da una linea di piegatura.</td></tr>
+  <tr><td>Prezzo e codice a barre</td><td>76,2 × 50,8 mm</td><td>Un nome di prodotto e un prezzo con un codice a barre di stock.</td></tr>
+  <tr><td>Codice a barre scaffale</td><td>101,6 × 38,1 mm</td><td>Una posizione sullo scaffale e un codice a barre dello stock.</td></tr>
+  <tr><td>QR di piccoli prodotti</td><td>38,1 × 25,4 mm</td><td>Un identificatore di prodotto compatto e un codice QR.</td></tr>
+  <tr><td>Secondo turno</td><td>50,8 × 50,8 mm</td><td>Un codice QR e un codice prodotto su un adesivo rotondo da 2 pollici. L'etichetta si apre con <strong>Etichetta rotonda (fustellata)</strong> accesa; vedi <a href="#round-labels">Etichette rotonde</a>.</td></tr>
+  <tr><td>Testo con bordo arrotondato</td><td>50,8 × 50,8 mm</td><td>Caratteri curvi lungo la parte superiore e inferiore di un adesivo rotondo da 2 pollici; vedi <a href="#curved-text">Testo curvo</a>.</td></tr>
+</table>
+<p>Sostituisci i nomi dei campioni, i prezzi, gli identificatori e il contenuto del codice prima della stampa. Abbina le dimensioni del disegno allo stock effettivo e al supporto della stampante.</p>
+
+<h2>I tuoi modelli</h2>
+<p>Quando riutilizzi un disegno, scegli <strong>File → Salva come modello…</strong>. Il disegno è memorizzato in una cartella <code>templates</code> all'interno della cartella delle impostazioni di ThermalPrint, che prende il nome dall'etichetta, e appare sotto <em>I tuoi modelli</em> nel menu dei modelli accanto a quelli integrati. Scegliendone uno si apre una copia non salvata, quindi il modello stesso non cambia mai. Salvare un modello con un nome già utilizzato lo sostituisce e il pulsante del cestino accanto a un modello lo rimuove. Puoi conservarne fino a 100.</p>
+
+<h2 id="rotated-printing">Stampa ruotata</h2>
+<p>Le etichette sono generalmente progettate nel modo in cui escono dalla stampante: un'etichetta da 4 × 6 pollici è progettata in altezza, larga 101,6 mm e lunga 152,4 mm. Alcune etichette sono pensate per essere lette lateralmente, con contenuti ampi come un indirizzo lungo, un grande codice a barre o il nome di un prodotto sul lato lungo. La <strong>stampa ruotata</strong> ti consente di progettare un'etichetta di questo tipo su un lato, in modo che il testo venga letto dritto mentre lavori, e di ruotarla di 90° quando viene stampata in modo che si adatti ancora allo stock di etichette nel modo in cui è caricato. È facoltativo e inizia subito; le etichette senza di essa vengono stampate esattamente come progettate.</p>
+<ol>
+  <li>Seleziona nulla (fai clic su una parte vuota dell'area di disegno) e apri la scheda <strong>Etichetta</strong> del pannello delle proprietà.</li>
+  <li>Seleziona <strong>Ruota di 90° durante la stampa</strong>. La tela si gira su un fianco: un'etichetta 4×6 diventa larga 152,4 mm e alta 101,6 mm. Lo stock di etichette non cambia e gli oggetti mantengono la loro posizione, quindi potresti volerli spostare. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annulla la modifica.</li>
+  <li>Progetta l'etichetta. Un banner blu <strong>Stampa ruotata</strong> nella parte superiore della tela ricorda che l'etichetta viene ruotata durante la stampa e indica la dimensione su cui viene stampata.</li>
+  <li>Controlla la scheda <strong>Come stampato</strong> nell'angolo in basso a destra della tela. Mostra l'etichetta così come esce dalla stampante. L'etichetta viene ruotata in senso orario per iniziare; se è rivolto nella direzione sbagliata, seleziona <strong>Ruota dall'altra parte</strong>.</li>
+  <li>Stampa come al solito. Una nota sopra i controlli di stampa dice che Stampa ruota l'etichetta di 90° per adattarla.</li>
+</ol>
+{{figure:designer-rotated|Il Editor etichette con stampa ruotata su: un'etichetta larga sulla tela, il banner con stampa ruotata sopra di esso, Ruota di 90° durante la stampa selezionato sulla scheda Etichetta e la scheda Come stampata che mostra l'etichetta rivolta in posizione verticale|Stampa ruotata: l'etichetta è disegnata su un lato, il banner dice che viene ruotata quando viene stampata e la scheda Come stampata nell'angolo mostra come esce dalla stampante.}}
+<p>La rotazione si applica ovunque l'etichetta arrivi alla stampante: <strong>Stampa</strong>, tirature numerate, batch di fogli di calcolo, <strong>Stampa su un foglio</strong>, ZPL e TSPL. Il controllo delle dimensioni rispetto al supporto della stampante, il bordo non stampabile della stampante e l'offset dell'allineamento utilizzano tutti l'etichetta stampata, quindi il bordo ombreggiato sulla tela appare sui bordi effettivamente interessati. Le esportazioni <strong>PDF</strong>, <strong>PNG</strong> e <strong>SVG</strong> rimangono come le hai progettate. L'impostazione viene salvata nel file <code>.thermalprint</code>. La <strong>lunghezza automatica</strong> non è disponibile con la stampa ruotata.</p>
+<div class="callout tip"><p>Se hai creato un'etichetta delle dimensioni del tuo stock ruotata su un lato, ad esempio 152,4 × 101,6 mm mentre la stampante ha supporti da 4 × 6 pollici, l'avviso sulle dimensioni sotto la tela offre <strong>Utilizza stampa ruotata</strong>. Mantiene il tuo disegno così com'è e lo ruota quando viene stampato.</p></div>
+<p>La stampa ruotata è disponibile solo in Editor etichette. Per trasformare un PDF o un'immagine scaricata, utilizza la <strong>Rotazione</strong> in <a href="import.html">Importa e converti</a>.</p>
+
+<h2 id="labels-with-no-fixed-length">Etichette senza lunghezza fissa</h2>
+<p>Su un rotolo continuo l'etichetta dovrebbe essere lunga quanto il suo contenuto. Nella scheda <strong>Etichetta</strong> seleziona <strong>Lunghezza automatica (rotolo continuo)</strong>: la lunghezza stampata diventa il bordo più basso di qualsiasi oggetto più il <strong>Margine inferiore</strong> (2 mm per iniziare), e la barra di stato e <em>Lunghezza stampata</em> mostrano il risultato. Utilizzalo con supporti <em>personalizzati</em> nel <a href="print-center.html">Centro stampa</a>. La tela mantiene l'altezza impostata per la modifica.</p>
+
+<h2 id="round-labels">Etichette rotonde</h2>
+<p>Gli adesivi rotondi fustellati, come le etichette termiche circolari da 2 pollici per le etichette di spedizione e di prodotto, vengono stampati come qualsiasi altro stock. L'adesivo è un cerchio tagliato all'interno di un supporto quadrato; con <strong>Etichetta rotonda (fustellata)</strong> attiva, ThermalPrint stampa solo il cerchio e lascia gli angoli bianchi, quindi non viene stirato nulla sul rivestimento.</p>
+{{figure:designer-round|La scheda Etichetta di un'etichetta rotonda da 2 pollici, con il campo Diametro e il menu Dimensioni comuni, Etichetta rotonda (fustellata) selezionata e l'adesivo disegnato come un cerchio all'interno della tela quadrata|Un'etichetta rotonda da 2 pollici. La scheda Etichetta imposta il diametro e attiva la fustella.}}
+<ol>
+  <li>Non selezionare nulla e aprire la scheda <strong>Etichetta</strong>, quindi selezionare <strong>Etichetta rotonda (fustellata)</strong>. La tela diventa quadrata, con l'etichetta disegnata come un cerchio al suo interno. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annulla la modifica.</li>
+  <li>Imposta il <strong>Diametro</strong>. Il grezzo rotondo ha una misura, quindi i campi Larghezza e Altezza vengono sostituiti da essa. Il menu <strong>Dimensioni comuni</strong> contiene i diametri in cui vengono venduti questi rotoli: 1 pollice (25,4 mm), 1,5 pollici (38,1 mm), 2 pollici (50,8 mm), 2,25 pollici (57,2 mm), 2,5 pollici (63,5 mm), 3 pollici (76,2 mm), 3,5 pollici (88,9 mm) e 4 pollici (101,6 mm).</li>
+  <li>Scegli il supporto che corrisponde al rotolo caricato nel <a href="print-center.html">Centro stampa</a> (normalmente della stessa dimensione del cerchio) e stampa un'etichetta di prova prima di una tiratura.</li>
+</ol>
+<p>Mantieni testo, codici a barre e codici QR all'interno del cerchio: gli angoli della tela all'esterno sono la parte che non verrà stampata e una nota sotto la tela nomina qualsiasi oggetto che arriva all'esterno. Il cerchio è centrato sul supporto quadrato, quindi i supporti più larghi del cerchio stampano comunque il cerchio al centro.</p>
+<p>Le etichette rotonde si comportano allo stesso modo in qualsiasi altro punto dell'app: esecuzioni numerate, batch CSV, fogli di etichette, esportazioni PDF e PNG e output ZPL o TSPL mantengono tutti il cerchio. La <strong>lunghezza automatica</strong> è disattivata perché il materiale rotondo ha una lunghezza fissa. La <strong>stampa ruotata</strong> funziona ancora e il cerchio rimane tale quando l'etichetta viene girata.</p>
+<div class="callout note"><p>Imposta la risoluzione nel Centro Stampa su quella della stampante: la maggior parte dei rotoli termici rotondi stampa su stampanti a 203 DPI. Se il driver non elenca la dimensione del cerchio come supporto, aggiungilo nel driver della stampante oppure scegli il supporto più vicino e controlla la nota sulle dimensioni sotto l'area di disegno prima di stampare.</p></div>
+
+<h2 id="curved-text">Testo curvo</h2>
+<p>Il testo può seguire un arco anziché una linea retta, ovvero il modo in cui i caratteri sono disposti attorno al bordo di un'etichetta rotonda. Seleziona un oggetto di testo e seleziona <strong>Curva testo lungo un arco</strong> nel pannello delle proprietà.</p>
+{{figure:designer-curved-text|Un'etichetta rotonda da 2 pollici con STAMPA TERMICA curva sul bordo superiore ed ETICHETTA ROTONDO lungo il fondo, il testo superiore selezionato e i controlli del testo Curva lungo un arco che mostrano Raggio 22 mm da -62° a 62°|Testo curvo su un'etichetta rotonda. L'oggetto di testo selezionato mostra il suo raggio e gli angoli iniziale e finale.}}
+<table>
+  <tr><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td>Raggio</td><td>Quanto distano le lettere dal centro della casella di testo, in millimetri. Viene misurato rispetto alla linea di base della lettera.</td></tr>
+  <tr><td>Da</td><td>Dove inizia il testo, in gradi in senso orario dalla parte superiore dell'arco.</td></tr>
+  <tr><td>A</td><td>Dove termina l'arco, in gradi in senso orario dall'alto.</td></tr>
+</table>
+<p>Il testo è centrato tra <strong>Da</strong> e <strong>A</strong> e si restringe automaticamente quando la parola è troppo lunga per quell'arco, quindi le lettere non si sovrappongono mai né superano le estremità. La casella di testo si allarga per contenere l'intero arco quando attivi la curva e il suo centro è il centro del cerchio.</p>
+<p>Gli angoli vanno in senso orario dalle ore dodici, quindi da <code>-60°</code> a <code>60°</code> inserisce una parola nella parte superiore di un cerchio. Per fare in modo che il testo lungo la parte inferiore venga letto normalmente, esegui l'arco nella direzione opposta: imposta <strong>Da</strong> a <code>242°</code> e <strong>A</strong> a <code>118°</code>, come fa il modello <strong>Testo con bordo arrotondato</strong>. Il testo curvo è una riga per riga di testo; ogni linea in più corre su un cerchio più grande. Mentre la curva è attiva, l'allineamento, il ritorno a capo, la riduzione per adattare e il corsivo non vengono applicati, perché il testo è sempre centrato sul suo arco. Vedi <a href="objects.html#curved-text">Testo curvo</a> per le impostazioni in dettaglio.</p>
+<h2>Sequenze e fogli numerati</h2>
+<ul>
+  <li><strong>File → Stampa un intervallo di numeri…</strong> stampa le etichette numerate da <code>${serial}</code>: scegli il <em>Primo numero</em>, il <em>Passaggio</em> e <em>Quante etichette</em>. Ogni etichetta viene disegnata per prima, quindi non viene inviato nulla in caso di problemi. Utilizza <code>${serial:4}</code> per i numeri con riempimento zero come <code>0007</code> e digita un prefisso prima, come <code>INV-${serial:4}</code>.</li>
+  <li><strong>File → Stampa su un foglio…</strong> posiziona le copie dell'etichetta su una pagina per una stampante da ufficio o su un foglio di etichette adesive. <strong>Carta</strong> elenca tutti i formati supportati dalla stampante selezionata, ad esempio Lettera, Legale o A4; senza stampante offre A4, Lettera e Legale. Scegli colonne, righe, margine e spazio oppure premi <strong>Adatta il maggior numero possibile</strong>; un piccolo diagramma mostra il layout. <code>${serial}</code> conta da un'etichetta all'altra. Le pagine vengono disegnate alla risoluzione scelta (300 DPI per iniziare; sono offerti 203, 300 o 600) e l'intera tiratura viene disegnata prima che venga inviato qualsiasi cosa. <strong>Salva come PDF</strong> funziona sempre (con più di una pagina, i file sono numerati <code>-1</code>, <code>-2</code> e così via); <strong>Stampa foglio</strong> necessita di una stampante che elenchi la carta. Più etichette di quelle adatte creano più pagine.</li>
+</ul>
+{{figure:designer-sheet|La finestra Stampa su un foglio con colonne, righe, margine, spazio e un diagramma della pagina|La finestra del foglio. Le celle blu sono le etichette che verranno stampate.}}
+{{figure:designer-range|La finestra Stampa un intervallo di numeri con il primo numero, il passo e il conteggio|La finestra dell'intervallo di numeri.}}
+
+<h2>Se l'app si chiude inaspettatamente</h2>
+<p>Sebbene un progetto presenti modifiche non salvate, ThermalPrint conserva una copia di ripristino alcuni secondi dopo ogni modifica. Se l'app si chiude inaspettatamente, all'avvio successivo viene visualizzato <em>Sono state trovate modifiche non salvate dell'ultima sessione</em> sopra la barra degli strumenti: <strong>Ripristina</strong> la riapre come copia non salvata e <strong>Ignora</strong> la elimina. Salvare o scartare di proposito una modifica rimuove la copia.</p>
+
+<h2>L'area stampabile</h2>
+<p>La maggior parte delle stampanti non è in grado di stampare fino al bordo del supporto. ThermalPrint legge l'<em>area stampabile</em> di ciascun formato carta dalla descrizione del driver della stampante (il suo file PPD) ed elabora il margine su ogni lato. Quando la dimensione dell'etichetta corrisponde al supporto della stampante selezionata e il driver segnala un margine, la tela sfuma il bordo in ambra e la linea della nota sotto la tela nomina qualsiasi oggetto che la raggiunge, perché quella parte potrebbe essere tagliata. Disattiva l'ombreggiatura con <em>Visualizza → Mostra area stampabile</em>.</p>
+<h3 id="when-nothing-is-shaded">Quando nulla è in ombra</h3>
+<p>Molte stampanti termiche comunicano al conducente che <em>l'intera</em> etichetta è stampabile, quindi non c'è alcun bordo da ombreggiare. Questo è normale e l'app lo dice: mentre <em>Mostra area stampabile</em> è attivo ed è selezionata una stampante, una breve linea grigia sotto l'area di disegno ne spiega il motivo. Se si seleziona la voce di menu <em>Mostra area stampabile</em> viene visualizzato lo stesso motivo. Le possibili ragioni sono:</p>
+<table>
+  <tr><th>Messaggio</th><th>Cosa fare</th></tr>
+  <tr><td>Scegli una stampante nel Centro Stampa...</td><td>Scegli una stampante. (Questa riga appare solo quando è selezionata una stampante, quindi è mostrata nel menu suggerimento.)</td></tr>
+  <tr><td>Seleziona il supporto della stampante in Centro Stampa...</td><td>Scegli il formato carta caricato dalla tua stampante.</td></tr>
+  <tr><td>Scegli il supporto che corrisponde alle dimensioni di questa etichetta...</td><td>La dimensione della tela deve corrispondere al supporto selezionato entro mezzo millimetro. Utilizza <strong>Abbina l'etichetta al supporto della stampante</strong> sotto l'area di disegno o scegli altri supporti.</td></tr>
+  <tr><td>Il driver della stampante non segnala alcun bordo non stampabile per questo supporto...</td><td>L'autista dice che è tutto stampabile. Se la tua stampante taglia ancora i bordi, imposta un margine di sicurezza (sotto).</td></tr>
+</table>
+<h3 id="safe-margin">Margine sicuro</h3>
+{{figure:designer-safe-margin|Il Editor etichette con un margine di sicurezza di due millimetri ombreggiato attorno all'etichetta e un avviso che un oggetto vi entra|Un margine di sicurezza di 2 mm ombreggiato attorno all'etichetta. L'avviso nomina l'oggetto che lo raggiunge.}}
+<p>Utilizza <strong>Visualizza → Margine di sicurezza</strong> per mantenere il contenuto a una determinata distanza dal bordo, qualunque cosa dica il conducente. Impostalo in millimetri, da 0 a 10. La tela sfuma il bordo in ambra e la linea della nota sotto la tela nomina qualsiasi oggetto che la raggiunge. Laddove il conducente segnala anche un bordo, ciascuna parte utilizza quello più grande. Il margine di sicurezza viene ricordato <strong>per ciascuna stampante</strong>, quindi una piccola stampante con cartellino del prezzo e una stampante 4 × 6 possono avere ciascuna la propria. Puoi anche impostarlo nel <a href="print-center.html#alignment-and-printer-profiles">Centro Stampa, sotto Allineamento</a>. Lasciarlo a 0 per spegnerlo. Un buon punto di partenza per una stampante che ritaglia i bordi è 2 mm; stampare un'etichetta di prova e regolare.</p>
+{{figure:designer-printable|Il Editor etichette con il bordo non stampabile della stampante ombreggiato e un avviso sotto la tela relativo a un oggetto che vi entra|Il bordo ombreggiato è la parte che la stampante non può stampare. L'avviso elenca l'oggetto che lo raggiunge.}}
+
+<h2 id="label-footer">Piè di pagina etichetta</h2>
+<p>Il <strong>piè di pagina etichetta</strong> facoltativo aggiunge una piccola riga di testo, ad esempio <em>Stampato con stampa termica</em> o il nome del tuo negozio, lungo la parte inferiore delle etichette progettate qui quando le stampi. Puoi aggiungere un piccolo codice QR prima del messaggio, ad esempio un collegamento al tuo sito web. È spento finché non lo accendi.</p>
+<div class="callout important"><p><strong>Solo per le etichette progettate da te.</strong> Il piè di pagina viene aggiunto alle stampe, ai lotti, agli intervalli di numeri, ai fogli stampati e alle ristampe di progetti di Editor etichette. Le etichette di spedizione importate non ricevono mai piè di pagina, testo o codice QR da ThermalPrint, sia che le stampi direttamente, le ristampi o le stampi automaticamente. L'impostazione del piè di pagina non ha alcun effetto sul layout, sulla scala o sull'output.</p></div>
+{{figure:designer-footer|La scheda Piè di pagina del pannello delle proprietà di Editor etichette, con la spiegazione, Stampa un messaggio a piè di pagina, il messaggio, Aggiungi un codice QR prima del messaggio, il collegamento del codice QR, i pulsanti di allineamento a sinistra, al centro e a destra e Reimposta piè di pagina|I controlli a piè di pagina dell'etichetta, con il codice QR attivato e allineato a destra. La tela mostra il piè di pagina in cui verrà stampata.}}
+<ol>
+  <li>Scegli <strong>Etichetta → Piè di pagina etichetta…</strong> nella barra degli strumenti o apri la scheda <strong>Piè di pagina</strong> del pannello delle proprietà.</li>
+  <li>Attiva <strong>Stampa un messaggio a piè di pagina</strong> e digita il tuo <strong>Messaggio</strong>, fino a 80 caratteri.</li>
+  <li>Per aggiungere un codice QR, attiva <strong>Aggiungi un codice QR prima del messaggio</strong> e inserisci un collegamento o un testo, fino a 200 caratteri. Inizia con un collegamento a questo manuale utente. Il codice QR viene stampato solo con un messaggio.</li>
+  <li>In <strong>Allineamento</strong>, scegli <strong>Sinistra</strong>, <strong>Centro</strong> o <strong>Destra</strong>. L'intero piè di pagina, codice QR incluso, si sposta in quella parte del bordo inferiore. Scegli un lato in cui il tuo design lascia uno spazio vuoto.</li>
+  <li>Controlla la tela: mostra il piè di pagina esattamente dove verrà stampato. Stampa un'etichetta e scansiona il codice QR con il tuo telefono prima di stampare un lotto.</li>
+</ol>
+<div class="callout tip"><p><strong>La tua etichetta non cambia mai dimensione per il piè di pagina.</strong> Il piè di pagina va solo nello spazio vuoto nella parte inferiore dell'etichetta, all'interno dell'area stampabile: almeno 1,5 mm dai bordi o più quando il margine di sicurezza o il bordo non stampabile della stampante è più grande. L'attivazione o la disattivazione lasciano invariate le dimensioni dell'etichetta e l'area stampabile.</p></div>
+<p>Se il piè di pagina non si adatta, viene lasciato fuori anziché coprire il disegno e una nota nella scheda Piè di pagina e sotto l'area di disegno indica cosa è stato lasciato fuori e perché:</p>
+<ul>
+  <li><strong>Il codice QR viene tralasciato</strong> e il messaggio viene comunque stampato quando c'è spazio per il messaggio ma non per il codice QR o quando il codice QR richiederebbe più di un ottavo dell'altezza di un'etichetta corta.</li>
+  <li><strong>L'intero piè di pagina viene tralasciato</strong> quando parte del tuo disegno si trova nello spazio di cui ha bisogno nell'allineamento scelto. Sposta gli oggetti verso l'alto, scegli un altro allineamento o disattiva il piè di pagina.</li>
+  <li><strong>L'intero piè di pagina viene escluso</strong> quando l'etichetta è troppo piccola per poter essere inserita nell'area stampabile.</li>
+</ul>
+<p>Il piè di pagina rimane piccolo: il messaggio è alto circa 2 mm e i messaggi lunghi vengono abbreviati per adattarli. Il codice QR utilizza moduli larghi almeno 0,25 mm e richiede lo scanner con bordo completamente bianco. Le impostazioni del piè di pagina vengono salvate e rimangono attive tra una sessione e l'altra. <strong>Reimposta piè di pagina</strong> disattiva il piè di pagina e ripristina il messaggio, il collegamento e l'allineamento predefiniti. I file PDF, PNG, SVG e ZPL esportati non includono mai il piè di pagina.</p>
+
+<h2>Stampa dal Designer</h2>
+<p>Scegli la stampante e il supporto nel <a href="print-center.html">Centro stampa</a>, quindi premi <strong>Stampa</strong> nella barra degli strumenti. Il disegno viene disegnato alla risoluzione della stampante (203, 300 o 600 DPI) e inviato come PDF di una pagina. Se un'etichetta contiene qualcosa che non può essere disegnato, ad esempio un valore di codice a barre non valido, la stampa si interrompe con un messaggio che descrive il problema. I progetti stampati sono elencati in <em>Stampe recenti</em> nel Centro Stampa in modo da poterli riaprire in un secondo momento.</p>
+<div class="callout note"><p>Per molte etichette diverse da un unico design, utilizza <strong>File → Stampa batch da CSV…</strong>. Per la stampa diretta ZPL o TSPL, consulta <a href="export.html#printing-raw-zpl">Esportazione</a>.</p></div>
+
+{{figure:designer-de|Il Editor etichette mostrato in tedesco|Il Editor etichette segue la lingua del sistema. Questa è la stessa schermata in tedesco.}}
+
+<h2 id="overlap-warning">Quando un codice si sovrappone a un altro oggetto</h2>
+<p>Per poter essere scansionato, un codice a barre o un codice QR necessita che le barre e lo spazio bianco attorno siano intatti. Non appena un codice a barre o un codice QR si sovrappone a un altro oggetto, Editor etichette ti avvisa, prima di premere Stampa:</p>
+<ul>
+  <li>Un banner rosso <strong>Sovrapposto</strong> sopra l'area di disegno nomina i codici interessati e ciascuno di essi è delineato in rosso sull'area di disegno.</li>
+  La <li><strong>stampa</strong> viene disattivata mentre rimane la sovrapposizione, insieme alla stampa di un batch, di un intervallo di numeri o di un foglio. Si riaccende da solo non appena i codici vengono separati. Non è necessario premere Ctrl+Z.</li>
+  <li>La tela rimane visibile e modificabile. Seleziona, sposta, ridimensiona o riordina gli oggetti come al solito finché l'avviso non scompare.</li>
+</ul>
+{{figure:designer-overlap|Un rettangolo rilasciato sopra un codice a barre nel Designer etichette, con il banner rosso di sovrapposizione sopra l'area di disegno, il codice a barre delineato in rosso e la stampa disattivata|Un codice sovrapposto è delineato in rosso e la stampa è disattivata finché gli oggetti non vengono separati.}}
+<p>Un codice ha bisogno di un proprio spazio anche quando è davanti, quindi sposta o ridimensiona gli oggetti finché non si toccano più. I pulsanti dei livelli <strong>Avanti</strong> e <strong>Indietro</strong> continuano a funzionare mentre viene visualizzato l'avviso e gli oggetti che non sono codici possono sovrapporsi liberamente, quindi viene mantenuta la stratificazione intenzionale. Ogni percorso di stampa controlla nuovamente il disegno quando viene stampato, quindi un codice danneggiato non viene mai inviato alla stampante.</p>
+
+<h2 id="code-preflight">Controllo di codici a barre e codici QR</h2>
+<p><strong>Controlla codici a barre</strong> controlla il contenuto del codice generato, le dimensioni al DPI selezionato, lo spazio libero, la sovrapposizione con altri oggetti e il ritaglio del bordo della carta. Anche i codici non validi o oscurati bloccano la stampa; vedi <a href="#overlap-warning">Quando un codice si sovrappone a un altro oggetto</a>. Testa la stampa fisica con lo scanner per verificare le condizioni della stampante, dello stock e della scansione.</p>
+{{figure:designer-code-check|Modello QR per piccoli prodotti nel Designer etichette con l'azione Controlla codici a barre sulla barra degli strumenti e un rapporto di preflight riuscito sotto l'area di disegno|Controlla i codici a barre riporta il contenuto, le dimensioni e i risultati dello spazio libero al DPI selezionato. Non sostituisce il test di una stampa fisica.}}
+<ol>
+  <li>Seleziona il DPI della stampante desiderata nel Centro Stampa e inserisci il codice a barre finale o i dati QR.</li>
+  <li>Scegli <strong>Controlla codici a barre</strong> nella barra degli strumenti Designer.</li>
+  <li>Se un codice non è valido o è troppo piccolo, correggine il contenuto o ingrandisci l'oggetto. Se un altro oggetto lo oscura, allontana gli oggetti e preserva lo spazio libero circostante.</li>
+  <li>Conserva il codice completo all'interno dell'etichetta, controlla di nuovo ed esegui la scansione di una stampa di prova fisica prima di avviare un batch.</li>
+</ol>
+<p>Il controllo si applica al codice a barre generato e agli oggetti QR. Un codice a barre che fa parte di una foto o di un PDF importato non viene decodificato da questo controllo di Designer; controllane il ritaglio ed esegui la scansione di una stampa di prova separatamente.</p>

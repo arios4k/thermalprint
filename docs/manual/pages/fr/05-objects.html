@@ -1,0 +1,159 @@
+<!--
+title: Objets
+group: The app
+summary: Texte, codes-barres, codes QR, formes et images, avec chaque paramètre.
+-->
+<p>Une étiquette est composée d'<strong>objets</strong>. Cette page couvre chaque type, puis les éléments qu'ils partagent tous : la position, la taille, la rotation et l'ordre.</p>
+
+<h2>Paramètres partagés par chaque objet</h2>
+<table>
+  <tr><th>Paramètre</th><th>Signification</th></tr>
+  <tr><td><strong>X</strong>, <strong>Y</strong></td><td>Distance entre le coin supérieur gauche de l'objet et le coin supérieur gauche de l'étiquette, en millimètres.</td></tr>
+  <tr><td><strong>W</strong>, <strong>H</strong></td><td>Largeur et hauteur en millimètres.</td></tr>
+  <tr><td><strong>Rotation</strong></td><td>Degrés dans le sens des aiguilles d'une montre, toute valeur, y compris les fractions. Les X et Y d'un objet pivoté décrivent la boîte qui le contient.</td></tr>
+  <tr><td><strong>Avant</strong> / <strong>Arrière</strong></td><td>Déplacez l'objet vers le haut ou vers le bas d'un calque. Les objets situés plus haut dans la pile couvrent ceux en dessous.</td></tr>
+  <tr><td><strong>Rotation de 90 °</strong>, <strong>Retournement horizontal</strong>, <strong>Retournement vertical</strong></td><td>Un quart de tour dans le sens des aiguilles d'une montre et des images miroir. Les boutons de retournement restent enfoncés pendant qu'un retournement est activé et le retournement est appliqué avant la rotation.</td></tr>
+  <tr><td><strong>Centrer sur l'étiquette</strong></td><td>Centre l'objet horizontalement ou verticalement sur l'étiquette.</td></tr>
+  <tr><td><strong>Position et taille du verrouillage</strong></td><td>Protège l'objet contre le déplacement, le redimensionnement, la rotation ou la suppression sur le canevas. Ses autres paramètres restent modifiables uniquement après l'avoir déverrouillé.</td></tr>
+  <tr><td><strong>Dupliquer</strong></td><td>Fait une copie de l'objet (<kbd>Ctrl</kbd>+<kbd>D</kbd>).</td></tr>
+  <tr><td><strong>Supprimer</strong></td><td>Le supprime (<kbd>Delete</kbd>).</td></tr>
+</table>
+<p><strong>Copier-coller</strong> (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>) travaillez sur un ou plusieurs objets sélectionnés. Tout peut être annulé avec <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+
+<h2>Texte</h2>
+{{figure:designer-text|Le Concepteur d’étiquettes avec un objet texte d'adresse sélectionné et ses paramètres de texte dans le panneau des propriétés|Un objet texte sélectionné. Le panneau affiche son texte, sa taille, son gras et son alignement.}}
+<p>Cliquez sur l'outil <strong>T</strong> pour ajouter une zone de texte indiquant <em>Votre texte</em>. Modifiez-le dans le panneau des propriétés. L'outil <strong>adresse</strong> ajoute un bloc de trois lignes prêt pour un nom, une rue et une ville.</p>
+<table>
+  <tr><th>Paramètre</th><th>Signification</th></tr>
+  <tr><td><strong>Zone de texte d'objet</strong></td><td>Le texte. Il peut comporter plusieurs lignes ; appuyez sur <kbd>Enter</kbd> pour une nouvelle ligne.</td></tr>
+  <tr><td>Taille de la police</td><td>En points, de 3 à 300. Des nombres plus grands donnent des lettres plus grandes.</td></tr>
+  <tr><td><strong>Gras</strong></td><td>Des lettres plus lourdes. Idéal pour l'impression thermique, qui peut rendre le texte fin pâle.</td></tr>
+  <tr><td><strong>Italique</strong></td><td>Lettres inclinées.</td></tr>
+  <tr><td><strong>Inverse</strong></td><td>Lettres blanches sur une boîte noire qui remplit l'objet.</td></tr>
+  <tr><td><strong>Police</strong></td><td>La liste comporte trois groupes. Voir <a href="#fonts">Polices</a>.</td></tr>
+  <tr><td><strong>Gauche</strong> / <strong>Centre</strong> / <strong>Droite</strong></td><td>Alignement à l'intérieur de la boîte.</td></tr>
+  <tr><td><strong>Enregistrer dans le carnet d'adresses</strong></td><td>Conserve le texte, nommé d'après sa première ligne. Voir le <a href="objects.html#address-book">Carnet d'adresses</a> ci-dessous.</td></tr>
+  <tr><td><strong>Enrouler les lignes longues</strong></td><td>Cupère les lignes au niveau des espaces pour qu'elles s'adaptent à la largeur de la boîte. Un seul mot plus long que la boîte est également cassé.</td></tr>
+  <tr><td><strong>Rétrécir pour s'adapter à la boîte</strong></td><td>Rend le texte plus petit, jusqu'à 3 pts, jusqu'à ce qu'il rentre entièrement dans la boîte.</td></tr>
+  <tr><td><strong>Espacement des lignes</strong></td><td>Un multiplicateur de 0,5 à 3 pour l'espace entre les lignes (1 pour commencer).</td></tr>
+  <tr><td><strong>Courber le texte le long d'un arc</strong></td><td>Place les lettres sur un cercle au lieu d'une ligne droite. Voir <a href="#curved-text">Texte incurvé</a>.</td></tr>
+</table>
+
+<h3 id="curved-text">Texte incurvé</h3>
+<p>Cochez <strong>Courber le texte le long d'un arc</strong> pour placer les lettres sur un cercle, ce qui correspond à la façon dont le lettrage s'étend sur le bord d'une étiquette ronde. Trois contrôles apparaissent :</p>
+{{figure:designer-curved-text|Une étiquette ronde avec des lettres incurvées le long de ses bords supérieur et inférieur et les commandes de courbe dans le panneau des propriétés|Texte incurvé sélectionné : la boîte s'agrandit pour contenir l'arc et le panneau définit son rayon et ses angles.}}
+<table>
+  <tr><th>Paramètre</th><th>Signification</th></tr>
+  <tr><td><strong>Rayon</strong></td><td>La distance entre les lettres et le centre de la zone de texte, en millimètres, mesurée par rapport à la ligne de base de la lettre.</td></tr>
+  <tr><td><strong>De</strong></td><td>Où commence le texte, en degrés dans le sens des aiguilles d'une montre à partir du haut de l'arc.</td></tr>
+  <tr><td><strong>À</strong></td><td>Où se termine l'arc, en degrés dans le sens des aiguilles d'une montre à partir du haut.</td></tr>
+</table>
+<p>Le texte est centré entre <strong>De</strong> et <strong>À</strong> et se rétrécit lorsque le mot est trop long pour cet arc, de sorte que les lettres ne se chevauchent jamais et ne dépassent jamais les extrémités. La boîte s'agrandit autour de son centre pour contenir tout l'arc, vous pouvez donc déposer l'objet texte au milieu d'une étiquette ronde et définir le rayon sur la distance de son bord.</p>
+<p>Les angles s'étendent dans le sens des aiguilles d'une montre à partir de midi, donc <code>-60°</code> à <code>60°</code> place un mot en haut d'un cercle. Pour un lettrage en bas qui se lit toujours normalement, tracez l'arc dans l'autre sens : <strong>De</strong> <code>242°</code> et <strong>À</strong> <code>118°</code>, comme le fait le modèle <strong>Texte à bord rond</strong>. Chaque ligne d'un texte multiligne s'étend sur son propre cercle, une taille de police plus loin. Lorsque la courbe est activée, <strong>Gauche</strong> / <strong>Centre</strong> / <strong>Droite</strong>, <strong>Enrouler les lignes longues</strong>, <strong>Réduire pour s'adapter à la boîte</strong> et <strong>Italique</strong> ne s'appliquent pas ; <strong>Inverse</strong> fonctionne comme sur du texte simple. Le texte incurvé apparaît dans l'aperçu, dans les exportations PDF et PNG, dans le Centre d’impression et sur les feuilles.</p>
+
+<h3 id="fonts">Polices</h3>
+<p>Sélectionnez un objet texte et cliquez sur son bouton de police (il affiche la police actuelle) pour ouvrir <strong>Choisir une police</strong>. Le nom de chaque police est dessiné dans cette police, vous pouvez donc voir à quoi elle ressemble, avec son nom simple à droite. Tapez <strong>Rechercher les polices</strong> pour affiner la liste par nom, puis cliquez sur une police pour l'utiliser ; la fenêtre se ferme. <kbd>Esc</kbd> ou le bouton de fermeture de la fenêtre la ferme sans changer la police. La liste comprend trois groupes :</p>
+{{figure:designer-fonts|La fenêtre Choisir une police avec un champ de recherche et le nom de chaque police dessiné dans cette police : les polices intégrées et les polices sur cet ordinateur|Choisissez une police : chaque nom est dessiné dans sa propre police.}}
+<table>
+  <tr><th>Groupe</th><th>Polices</th><th>Sur un autre ordinateur</th></tr>
+  <tr><td><strong>Intégré</strong></td><td><strong>Par défaut (DejaVu Sans)</strong> et cinq polices choisies pour les étiquettes : <strong>Condensed</strong> (peut contenir plus de texte sur une ligne, pour les adresses longues et les noms de produits), <strong>Monospace</strong> (chaque caractère a la même largeur, pour les SKU, les numéros de commande et les numéros de série), <strong>Serif</strong> (un look classique pour les étiquettes de nom, les pots et les cadeaux), <strong>Headline</strong> (grand et lourd, pour des mots comme FRAGILE ou SALE) et <strong>Arrondi</strong> (un look convivial pour les étiquettes de prix).</td><td>Ils sont livrés avec ThermalPrint, donc un dessin s'imprime de la même manière sur chaque ordinateur.</td></tr>
+  <tr><td><strong>Vos polices</strong></td><td>Polices que vous avez ajoutées avec le bouton <strong>T</strong> à côté de la liste, à partir d'un fichier <code>.ttf</code> ou <code>.otf</code>. Ils sont copiés dans le dossier <code>fonts</code> de ThermalPrint.</td><td>Ajoutez-y également le même fichier de police.</td></tr>
+  <tr><td><strong>Sur cet ordinateur</strong></td><td>Les polices installées sur votre ordinateur. Tapez <strong>Rechercher les polices</strong> pour en trouver une par son nom.</td><td>Installez-y également la même police.</td></tr>
+</table>
+<p><strong>Le nouveau texte utilise la police que vous avez choisie en dernier.</strong> ThermalPrint se souvient de la dernière police que vous avez sélectionnée (même après l'avoir fermée), et les nouveaux textes, adresses et entrées du carnet d'adresses commencent par elle ; jusqu'à ce que vous en choisissiez un, c'est-à-dire <strong>Par défaut (DejaVu Sans)</strong>. Si cette police n'est plus installée, le nouveau texte utilise la police par défaut. La fenêtre de police s'ouvre toujours sur la police actuelle du texte, en surbrillance, afin que vous puissiez voir ce qui est utilisé et choisir un voisin.</p>
+<p>Un design stocke uniquement le <em>nom</em> de la police. Lorsqu'une police de <em>Vos polices</em> ou <em>Sur cet ordinateur</em> est choisie, une note sous la liste vous rappelle qu'un autre ordinateur doit l'installer. Si la police d'un design est manquante, la police par défaut est utilisée et une note l'indique.</p>
+<p><strong>Bold</strong> fonctionne avec la police par défaut, avec Condensed, Monospace et Serif, ainsi qu'avec une police informatique dont la famille a un style Bols. Le titre et l'arrondi ont un poids ; pour vos propres polices, ajoutez un fichier en gras.</p>
+<div class="callout note"><p>Certaines polices installées peuvent modifier leur poids ou leur largeur (polices variables). ThermalPrint les dessine dans leur style standard, chacun est donc répertorié une fois. Les collections de polices (<code>.ttc</code>), les polices bitmap et les polices créées uniquement pour d'autres systèmes d'écriture (tels que l'arabe ou le thaï, qui n'ont pas de lettres latines) ne sont pas répertoriées.</p></div>
+<p>À moins que vous ne cochiez <strong>Renvoyer à la ligne les longues lignes</strong>, le texte <strong>ne s'enroule pas</strong> : chaque ligne reste sur une seule ligne, appuyez donc sur <kbd>Enter</kbd> à l'endroit où vous souhaitez insérer une nouvelle ligne. Tout ce qui dépasse de la boîte est coupé sur son bord, alors agrandissez la boîte, cochez <strong>Réduire pour l'adapter à la boîte</strong> ou réduisez la taille du texte si les lettres disparaissent. Les polices intégrées sont fournies avec ThermalPrint, de sorte que le texte qu'elles contiennent est le même sur chaque ordinateur ; une police de <em>Vos polices</em> ou <em>Sur cet ordinateur</em> doit également être installée partout où le dessin est imprimé.</p>
+
+<h3 id="dynamic-text-date-and-serial-number">Texte dynamique : date et numéro de série</h3>
+<p>Deux mots spéciaux sont remplacés lorsque l'étiquette est dessinée, dans le texte, les codes-barres et les codes QR :</p>
+<table>
+  <tr><th>Écrivez ceci</th><th>Imprimé comme</th></tr>
+  <tr><td><code>${date}</code></td><td>La date d'aujourd'hui, comme le 27.</td></tr>
+  <tr><td><code>${date:%d/%m/%Y}</code></td><td>Date du jour dans un format de votre choix, comme <code>07/11/2026</code>. Les codes sont les habituels <code>%Y</code> année, <code>%m</code> mois, <code>%d</code> jour, <code>%H</code> heure, <code>%M</code> minute. Un format non valide est laissé tel qu'écrit.</td></tr>
+  <tr><td><code>${serial}</code></td><td>Le numéro de série de l'onglet <strong>Étiquette</strong> → <strong>Variable de série</strong> (1 pour commencer). Dans un <a href="batch.html">lot</a>, il compte par unité pour chaque ligne.</td></tr>
+  <tr><td><code>${serial:4}</code></td><td>Le numéro de série complété par des zéros à 4 chiffres, comme <code>0007</code>. La largeur peut être comprise entre 1 et 12.</td></tr>
+</table>
+<p>Par exemple, un code-barres avec la valeur <code>INV-${serial}</code> code <code>INV-1</code>. L'indice au-dessus de la zone de texte vous le rappelle : <em>${date} et ${serial} sont dynamiques</em>. Les mots d'un lot, tels que <code>${Name}</code>, sont traités dans l'<a href="batch.html">Impression par lots</a>.</p>
+
+<h2 id="address-book">Carnet d'adresses</h2>
+<p>L'outil Carnet d'adresses dans la palette (la carte avec une personne) répertorie les adresses que vous avez enregistrées. Cliquez sur l'un d'entre eux pour l'ajouter à l'étiquette sous forme de bloc de texte ; le bouton poubelle à côté le supprime. Pour en ajouter un, sélectionnez un objet texte et appuyez sur <strong>Enregistrer dans le carnet d'adresses</strong> ; il porte le nom de sa première ligne et enregistrer à nouveau le même nom le remplace. Le livre contient jusqu'à 500 adresses et est stocké dans <code>addresses.json</code> (voir <a href="settings.html#where-your-data-lives">Où se trouvent vos données</a>).</p>
+
+<h2>Codes-barres</h2>
+<p>Cliquez sur l'outil Code-barres, saisissez la valeur dans <strong>Entrez votre véritable code produit ou référence</strong>, puis choisissez le type dans la liste déroulante. Le fait de survoler un type l'explique.</p>
+<ul>
+  <li><strong>Afficher la valeur sous les barres</strong> imprime le texte lisible sous les barres.</li>
+  <li>Rendre l'objet suffisamment large : si les barres sont trop fines pour être imprimées à la résolution sélectionnée, vous voyez <em>Le code-barres est trop étroit</em>. Élargissez l'objet ou utilisez une valeur plus courte.</li>
+  <li>Les valeurs de plus de 2 048 caractères sont refusées.</li>
+  <li><strong>Taille du texte</strong> définit la taille du texte lisible sous les barres, en points ; <em>Auto</em> en sélectionne un qui vous convient. <strong>Le texte au-dessus des barres</strong> le déplace vers le haut.</li>
+  <li>Pour EAN-13, EAN-8 et UPC-A, saisissez les chiffres sans le dernier et ThermalPrint calcule le chiffre de contrôle ; un indice montre le numéro complet qui sera imprimé.</li>
+</ul>
+<p>Les types pris en charge, ce que chacun accepte et quand les utiliser se trouvent dans la <a href="barcodes.html">Référence des codes-barres</a>, y compris <strong>GS1-128</strong> et <strong>GS1 Data Matrix</strong> pour les étiquettes logistiques.</p>
+
+<h2>Codes QR</h2>
+<p>L'outil QR ajoute un code QR carré. Tapez le contenu dans <strong>Contenu QR</strong> ; il peut s'agir d'une adresse Web, de texte brut ou de plusieurs lignes. Le <strong>niveau de correction des erreurs QR</strong> choisit le degré de dommage auquel le code survit : faible, moyen, quartile ou élevé. Plus de correction donne un code plus dense, alors conservez la valeur par défaut à moins que l'étiquette ne soit éraflée. Gardez l'objet carré et d'au moins environ 20 mm de large pour une numérisation fiable. Si l'objet est trop petit pour la quantité de données, vous voyez <em>Le code QR est trop petit ; agrandir l'objet</em>. Pour mettre votre logo au milieu du code, voir <a href="#a-logo-in-the-middle">Un logo au milieu</a>.</p>
+
+<h3 id="a-logo-in-the-middle">Un logo au milieu</h3>
+{{figure:designer-qr-logo|Un code QR sur le canevas de l'étiquette avec un logo rond en son centre et le logo dans la section centrale du panneau des propriétés|Un code QR avec un logo au milieu. La correction d'erreur est verrouillée sur Élevé pendant l'utilisation du logo.}}
+<p>De nombreux codes QR portent un petit logo au centre. Sélectionnez un code QR et utilisez le <strong>Logo au centre</strong> dans le panneau des propriétés :</p>
+<table>
+  <tr><th>Contrôle</th><th>Ce qu'il fait</th></tr>
+  <tr><td><strong>Ajouter un logo…</strong> / <strong>Changer le logo…</strong></td><td>Choisissez une image PNG, JPEG, WebP ou BMP. Les grandes images sont réduites à 256 pixels maximum sur le côté le plus long avant d'être stockées dans le design, de sorte que votre fichier <code>.thermalprint</code> reste petit.</td></tr>
+  <tr><td><strong>Choisissez un logo enregistré</strong></td><td>Choisissez l'un de vos propres logos dans <em>Symboles et logos</em> (voir <a href="designer.html">Le concepteur d'étiquettes</a>). Il apparaît lorsque vous en avez enregistré au moins un.</td></tr>
+  <tr><td><strong>Supprimer le logo</strong></td><td>Enlève le logo. Le code revient à la normale ; la correction d'erreur reste élevée jusqu'à ce que vous la modifiiez.</td></tr>
+  <tr><td><strong>Taille du logo</strong></td><td>La part de la largeur du code qui est libérée pour le logo, de 10 % jusqu'à la limite. L'image se trouve à l'intérieur de cette boîte transparente avec une bordure blanche d'un module, de sorte que l'image sombre ne touche jamais les carrés du code.</td></tr>
+  <tr><td>Style noir et blanc, <strong>Cut-off</strong>, <strong>Inverser le noir et blanc</strong></td><td>Les mêmes choix que pour une image (voir <a href="#images-and-logos">Images et logos</a>). Un nouveau logo commence par <em>Noir et blanc</em>, qui s'imprime de manière plus nette sur une imprimante thermique.</td></tr>
+</table>
+<h4>Comment la taille est conservée en sécurité</h4>
+<p>Un logo cache certains carrés du code. Un code QR contient des données supplémentaires afin qu'il puisse toujours être lu lorsque certains carrés sont perdus, et ThermalPrint s'assure qu'un code avec un logo reste lisible :</p>
+<ul>
+  <li><strong>La correction d'erreur la plus élevée est utilisée.</strong> Lorsqu'un logo est affiché, le niveau est défini sur Élevé (30 %) et la case de niveau est grisée.</li>
+  <li><strong>Le code n'est jamais trop petit.</strong> Avec un logo, le code fait au moins 37 × 37 carrés (version 5), même pour des contenus très courts comme quelques lettres. Cela permet également de dégager le logo des trois grands carrés d'angle et des lignes de synchronisation qu'un scanner utilise pour trouver et mesurer le code.</li>
+  <li><strong>La zone du logo a une taille limite.</strong> Elle ne peut pas dépasser <strong>30 %</strong> de la largeur du code, soit environ 9 % de sa surface. La limite est vérifiée dans les propres tests de l'application en lisant les codes rendus avec un décodeur QR, en utilisant les logos les plus durs (noir uni, bruit, damier), différentes quantités de contenu et différentes tailles d'impression. Les codes sont toujours lus lorsque le logo est 8 points plus grand que la limite, de sorte que la limite laisse une marge pour l'impression floue et les appareils photo des téléphones ordinaires. Demander plus que la limite donne toujours la limite.</li>
+  <li><strong>Le code doit être imprimé suffisamment grand.</strong> Un code avec un logo nécessite des carrés d'au moins environ 0,4 mm. Lorsque votre objet QR est plus étroit que cela, une note rouge sous le curseur de taille vous indique la largeur à atteindre. Si l'objet est si petit qu'un carré se trouve sous trois points imprimés, l'étiquette n'est pas dessinée et vous voyez <em>Le code QR est trop petit pour un logo ; agrandissez l'objet ou supprimez le logo</em>, au lieu d'imprimer un code qui pourrait ne pas être scanné.</li>
+</ul>
+<div class="callout note"><p>Même avec ces mesures de protection, <strong>scannez une étiquette imprimée avec votre téléphone</strong> avant d'imprimer un rouleau entier. Les imprimantes, les étiquettes et les caméras diffèrent.</p></div>
+<h3>Créer le contenu</h3>
+<p>Ouvrez <strong>Créez le contenu</strong> sous la zone de contenu QR pour le remplir à partir d'un formulaire au lieu de saisir vous-même la syntaxe spéciale. Choisissez le type, remplissez les champs et appuyez sur <strong>Utiliser ce contenu</strong> ; un champ qui ne peut pas fonctionner est signalé en rouge.</p>
+<table>
+  <tr><th>Gentil</th><th>Champs</th><th>Stocké sous</th></tr>
+  <tr><td><strong>Site Web</strong></td><td>Adresse Web. <code>https://</code> est ajouté lorsqu'il est manquant ; seuls http et https sont acceptés.</td><td>L'adresse.</td></tr>
+  <tr><td><strong>Wi-Fi</strong></td><td>Nom du réseau, mot de passe, WPA / WEP / pas de mot de passe, réseau caché.</td><td>Un code de connexion <code>WIFI:</code> que les téléphones proposent de rejoindre.</td></tr>
+  <tr><td><strong>Carte de contact</strong></td><td>Nom, organisation, téléphone, adresse e-mail, site Web, adresse.</td><td>Une vCard que les téléphones proposent de sauvegarder.</td></tr>
+  <tr><td><strong>E-mail</strong></td><td>Adresse, objet, message.</td><td>Un lien <code>mailto:</code>.</td></tr>
+  <tr><td><strong>Numéro de téléphone</strong></td><td>Le numéro.</td><td>Un lien <code>tel:</code>.</td></tr>
+</table>
+
+<h2>Formes</h2>
+<table>
+  <tr><th>Forme</th><th>Utiliser</th></tr>
+  <tr><td>Rectangle, ellipse</td><td>Boîtes, cadres et surlignages. Cochez <strong>Rempli</strong> pour obtenir une forme noire unie.</td></tr>
+  <tr><td>Ligne</td><td>Une ligne droite traversant sa boîte.</td></tr>
+  <tr><td>Diviseurs horizontaux et verticaux</td><td>Règles fines qui séparent les sections d'une étiquette.</td></tr>
+</table>
+<p>La largeur du trait est définie en millimètres (0,05 à 20 mm). Les imprimantes thermiques impriment uniquement en noir, utilisez donc un trait d'au moins 0,3 mm pour que les lignes s'impriment de manière nette.</p>
+
+<h2>Images et logos</h2>
+<p>L'outil Image vous permet de choisir un fichier PNG, JPEG, TIFF, BMP ou WebP (jusqu'à 9 Mo). L'image est <em>incorporée</em> dans le dessin, vous pouvez donc déplacer le dessin vers un autre ordinateur sans le fichier d'origine. Redimensionnez l'objet pour l'adapter ; l'image garde ses proportions à l'intérieur de la boîte. Les images couleur s'impriment en noir et blanc sur une imprimante thermique, un logo très contrasté est donc plus esthétique.</p>
+{{figure:designer-image|Une image sélectionnée dans Concepteur d’étiquettes avec les paramètres de mode d'image, de contraste et d'inversion dans le panneau des propriétés.|Options d'images. Le canevas affiche le résultat du mode choisi.}}
+<table>
+  <tr><th>Paramètre</th><th>Signification</th></tr>
+  <tr><td><strong>Original / Noir et blanc / Tramé</strong></td><td><em>Original</em> laisse la conversion au pilote d'imprimante. <em>Noir et blanc</em> rend chaque pixel noir ou blanc autour du <strong>Cut-off</strong>. <em>Dithered</em> utilise la diffusion d'erreurs, qui maintient les ombres sur les photos.</td></tr>
+  <tr><td><strong>Contraste</strong></td><td>De −100 % à 100 %. Appliqué avant la conversion.</td></tr>
+  <tr><td><strong>Seuil</strong></td><td>Uniquement pour le noir et blanc : pixels plus foncés que ce noir d'impression.</td></tr>
+  <tr><td><strong>Inverser le noir et le blanc</strong></td><td>Échange le noir et le blanc. Les zones transparentes restent transparentes.</td></tr>
+  <tr><td><strong>Réinitialiser les ajustements de l'image</strong></td><td>Rétablit tous les éléments ci-dessus à leurs valeurs par défaut.</td></tr>
+</table>
+
+<h3 id="symbols-and-logos">Symboles et logos</h3>
+<p>L'outil triangle d'avertissement dans la palette (<strong>Symboles et logos</strong>) ajoute des symboles d'expédition prêts à l'emploi sous forme d'images : <em>Fragile</em>, <em>Ce côté vers le haut</em>, <em>Garder au sec</em>, <em>Recyclage</em>, <em>Danger</em>, <em>Ne pas empiler</em>, <em>Garder au frais</em>, <em>Garder hors de lumière du soleil</em> et <em>Package</em>. Ils sont dessinés en noir et s’impriment de manière nette à n’importe quelle taille. Comme n'importe quelle image, vous pouvez les redimensionner et elles sont enregistrées, imprimées et exportées avec l'étiquette. Sous <strong>Vos ​​logos</strong> se trouvent les images que vous avez conservées : sélectionnez une image et appuyez sur <strong>Enregistrer sous logo</strong>, et elle rejoint la liste pour chaque future étiquette (elles sont stockées sous forme de fichiers PNG dans un dossier <code>logos</code>, jusqu'à 60). Le bouton Corbeille à côté d'un logo le supprime.</p>
+
+<h2>Conseils de mise en page</h2>
+<ul>
+  <li>Laissez au moins 2 mm entre les objets et le bord de l'étiquette ; de nombreuses imprimantes ne peuvent pas imprimer jusqu'au bord.</li>
+  <li>Utilisez <em>Afficher la grille</em>, <em>Aligner sur la grille</em> et <em>Guides intelligents</em> pour aligner rapidement les éléments, ainsi que les touches fléchées pour effectuer des ajustements précis.</li>
+  <li>Verrouillez les parties d'un design qui ne doivent pas bouger, comme un logo.</li>
+  <li>Utilisez <strong>Affichage → Focus sur le canevas</strong> (cela masque les panneaux) pour agrandir l'étiquette pendant que vous l'organisez.</li>
+  <li>Sélectionnez plusieurs objets avec <kbd>Shift</kbd>+clic et appuyez sur <kbd>Ctrl</kbd>+<kbd>C</kbd> et <kbd>Ctrl</kbd>+<kbd>V</kbd> pour copier un groupe entier.</li>
+</ul>

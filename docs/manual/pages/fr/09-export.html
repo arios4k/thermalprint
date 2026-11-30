@@ -1,0 +1,51 @@
+<!--
+title: Exporter
+group: The app
+summary: Enregistrez une étiquette finie au format PDF, PNG, SVG, ZPL ou TSPL et imprimez du ZPL ou du TSPL brut sur une imprimante compatible.
+-->
+<p>Au lieu d'imprimer, vous pouvez enregistrer une étiquette terminée sous forme de fichier pour l'inspecter, l'archiver, l'envoyer par courrier électronique ou l'imprimer plus tard. Les exportations proviennent du même pipeline haute résolution que l'impression, et non d'une capture d'écran de l'aperçu, et le fichier original n'est jamais modifié.</p>
+{{figure:designer|Le Concepteur d’étiquettes avec le menu Exporter dans sa barre d'outils, à côté de Enregistrer et Afficher|Dans Concepteur d’étiquettes, Exporter se trouve dans la barre d'outils.}}
+
+<h2>Où exporter</h2>
+<table>
+  <tr><th>Zone</th><th>Comment</th><th>Formats</th></tr>
+  <tr><td>Importer et convertir</td>Boutons <td><strong>PDF</strong> et <strong>PNG</strong> à l'étape 03.</td><td>PDF, PNG</td></tr>
+  <tr><td>Concepteur d’étiquettes</td>Menu <td><strong>Exporter</strong> dans la barre d'outils.</td><td>PDF, PNG, SVG, ZPL, TSPL</td></tr>
+  <tr><td>Concepteur d’étiquettes, une feuille d'étiquettes</td><td><strong>Fichier → Imprimer sur une feuille… → Enregistrer au format PDF</strong>.</td><td>PDF (tout format de papier pris en charge par l'imprimante ; A4, Lettre ou Légal sans format)</td></tr>
+</table>
+<p>Exporter des œuvres <em>sans imprimante</em>. Un sélecteur de fichier demande où enregistrer, et le fichier est écrit en toute sécurité : il est créé sous un nom temporaire et mis en place uniquement une fois terminé, de sorte qu'un échec d'exportation ne laisse jamais un fichier à moitié écrit.</p>
+
+<h2>Les formats</h2>
+<table>
+  <tr><th>Formater</th><th>Ce que vous obtenez</th><th>Bon pour</th></tr>
+  <tr><td><strong>PDF</strong></td><td>Une page dont la taille correspond exactement à la taille de votre étiquette. La page contient l'étiquette terminée sous forme d'image au DPI choisi.</td><td>Archiver, envoyer par courrier électronique ou imprimer à partir d'un autre programme.</td></tr>
+  <tr><td><strong>PNG</strong></td><td>L'étiquette sous forme d'image à la résolution choisie (203, 300 ou 600 DPI), avec le DPI enregistré dans le fichier.</td><td>Aperçus, documents et autres logiciels.</td></tr>
+  <tr><td><strong>SVG</strong> (dessins)</td><td>Un document SVG avec l'étiquette intégrée sous forme d'image raster. Il conserve sa taille physique, mais il ne s'agit pas d'une illustration vectorielle modifiable.</td><td>Placer une étiquette dans un programme de mise en page à la bonne taille.</td></tr>
+  <tr><td><strong>ZPL</strong> (conceptions)</td><td>Un fichier texte de commandes ZPL II qui dessine l'étiquette sous forme de bitmap.</td><td>Imprimantes compatibles Zebra que vous alimentez directement en ZPL.</td></tr>
+  <tr><td><strong>TSPL</strong> (conceptions)</td><td>Un fichier de commandes TSPL qui définit la taille de l'étiquette et dessine l'étiquette sous forme de bitmap.</td><td>Imprimantes TSPL, telles que de nombreuses imprimantes d'étiquettes d'expédition 4 × 6 à faible coût, que vous alimentez directement TSPL.</td></tr>
+</table>
+<div class="callout note"><p>Avec l'<a href="designer.html#rotated-printing">impression pivotée</a> activée, ZPL et TSPL pivotent de 90° comme une impression, ils s'adaptent donc au stock d'étiquettes. Les PDF, PNG et SVG conservent le design tel qu'il apparaît sur la toile.</p></div>
+<div class="callout note"><p>Étant donné que les exportations sont des bitmaps, le texte d'un PDF ou d'un SVG ne peut pas être sélectionné ou recherché. Conservez le fichier <code>.thermalprint</code> si vous souhaitez modifier l'étiquette ultérieurement. Les exportations n'incluent jamais le <a href="designer.html#label-footer">pied de page d'étiquette</a> ; il est ajouté uniquement lors de l'impression d'un dessin.</p></div>
+
+<h2 id="printing-raw-zpl">Impression de ZPL ou TSPL bruts</h2>
+<p>La plupart des imprimantes sont utilisées via leur pilote normal et ThermalPrint leur envoie un PDF. Certaines imprimantes d'étiquettes acceptent également leur propre langage de commande directement via une <strong>file d'attente brute</strong>, qui ignore le pilote. Les imprimantes compatibles Zebra utilisent <strong>ZPL</strong>. De nombreuses imprimantes d'étiquettes d'expédition 4 × 6 à faible coût utilisent <strong>TSPL</strong> ; vérifiez les spécifications ou le manuel de l'imprimante pour savoir de quoi il s'agit.</p>
+<ol>
+  <li><strong>Créez une file d'attente brute</strong> pour l'imprimante dans la configuration de l'imprimante de votre système (une file d'attente qui transmet les données directement). Une file d'attente PDF normale ne fonctionnera pas pour l'impression brute.</li>
+  <li>Dans Concepteur d’étiquettes, ouvrez <strong>Exporter</strong> et choisissez <strong>Imprimer à l'aide de ZPL brut</strong> ou <strong>Imprimer à l'aide de TSPL brut</strong>. <strong>L'impression via le pilote d'imprimante</strong> désactive à nouveau l'impression brute.</li>
+  <li>Choisissez cette file d'attente brute dans le Centre d’impression et appuyez sur <strong>Imprimer</strong>.</li>
+</ol>
+<ul>
+  <li>La barre d'état vous rappelle de vérifier la compatibilité de l'imprimante et la taille de l'étiquette chargée.</li>
+  <li>ZPL et TSPL de ThermalPrint sont un bitmap de l'intégralité de l'étiquette, de sorte que les polices et les codes-barres ressemblent exactement à l'aperçu.</li>
+  <li>TSPL définit la taille de l'étiquette mais laisse le paramètre d'espacement ou de marque noire à l'imprimante. Calibrez donc d'abord l'imprimante pour vos étiquettes, à l'aide de son bouton d'alimentation ou de son propre utilitaire.</li>
+  <li>Le décalage d'alignement ne s'applique pas à l'impression brute ; ajustez plutôt la position dans la conception.</li>
+  <li>L'impression par lots et les réimpressions à partir de l'historique des impressions utilisent la même langue dans laquelle l'étiquette a été envoyée.</li>
+</ul>
+<div class="callout warning"><p>Envoyer du ZPL ou du TSPL à une imprimante qui ne le comprend pas peut imprimer des pages de caractères tronqués. Utilisez uniquement un langage brut pris en charge par votre imprimante.</p></div>
+
+<h2>Limites</h2>
+<ul>
+  <li>Les sorties supérieures à 45 mégapixels sont refusées : la résolution légale aux États-Unis est de 600 DPI. Pour du papier plus grand, réduisez le DPI ou le format.</li>
+  <li>Une étiquette qui serait tronquée ne peut pas être exportée tant que vous n'avez pas corrigé la mise en page.</li>
+  <li>Une conception dans laquelle un code-barres ou un code QR chevauche un autre objet ne peut pas non plus être exportée. Écartez les objets ; voir <a href="designer.html#overlap-warning">Quand un code chevauche un autre objet</a>.</li>
+</ul>

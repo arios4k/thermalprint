@@ -1,0 +1,131 @@
+<!--
+title: Importer et convertir
+group: The app
+summary: Ouvrez les étiquettes PDF et images, recadrez les instructions, vérifiez le résultat et imprimez-en une ou plusieurs dans l'ordre.
+-->
+<p><strong>Importer et convertir</strong> transforme une étiquette téléchargée en quelque chose que votre imprimante thermique peut imprimer à la bonne taille. Le fichier d'étiquettes que vous ouvrez n'est jamais modifié ; ThermalPrint fonctionne sur une copie en mémoire.</p>
+<p><strong>D'où viennent les étiquettes.</strong> La plupart des gens importent le PDF qu'une place de marché ou un transporteur leur donne après une vente : par exemple une étiquette prépayée de <strong>Vinted</strong>, <strong>eBay</strong>, <strong>Etsy</strong>, <strong>Poshmark</strong>, <strong>Depop</strong> ou <strong>Mercari</strong>, une étiquette achetée chez <strong>USPS</strong>, <strong>UPS</strong>, <strong>FedEx</strong> ou <strong>DHL</strong>, ou celui d'un service d'expédition tel que <strong>Pirate Ship</strong>, <strong>Shopify Shipping</strong> ou <strong>Amazon</strong>. Ces fichiers sont souvent une page A4 ou Lettre complète avec l'étiquette dans un coin, suivie d'instructions, d'un reçu ou d'un bon de livraison. ThermalPrint trouve l'étiquette et recadre le reste. Les exemples de ce manuel utilisent ces noms uniquement pour décrire l'origine des étiquettes ; ThermalPrint n'est connecté ni approuvé par aucune de ces sociétés, et n'achète pas de frais de port.</p>
+
+{{figure:import-annotated|Importez et convertissez avec Ajouter des étiquettes, les contrôles du dossier de surveillance, la file d'attente d'impression, les étapes de préparation et l'aperçu des étiquettes|L’écran actuel d’importation et de conversion. Sa section de dossier de surveillance contient également les contrôles d'arrière-plan facultatifs.}}
+
+<h2 id="the-sidebar-tabs">La barre latérale : Étiquette et automatisation</h2>
+<p>La barre latérale de gauche comporte deux onglets, de sorte que les commandes du libellé devant vous ne sont pas mélangées avec des paramètres que vous modifiez rarement :</p>
+<table>
+  <tr><th>Onglet</th><th>Ce qu'il contient</th></tr>
+  <tr><td><strong>Étiquette</strong></td><td>La file d'attente d'impression, puis les trois étapes pour l'étiquette actuelle : <strong>01 Extraire</strong>, <strong>02 Papier et mise en page</strong> et <strong>03 Imprimer et exporter</strong>. C'est ici que vous travaillez.</td></tr>
+  <tr><td><strong>Automatisation</strong></td><td><strong>Impression en arrière-plan</strong>, <strong>Surveiller un dossier</strong> et <strong>Imprimer automatiquement les étiquettes</strong>. Vous les configurez une fois. Consultez le <a href="automation.html">Dossier de surveillance et historique</a>.</td></tr>
+</table>
+<p><strong>Ajouter des étiquettes…</strong> reste au-dessus des onglets, et pendant qu'un dossier est surveillé, la ligne verte <strong>Surveillance</strong> et son bouton <strong>Pause de l'impression automatique</strong> restent visibles sur les deux onglets, de sorte que l'impression automatique n'est jamais hors de vue.</p>
+
+<h2>Ajout d'étiquettes</h2>
+<p>Vous pouvez ajouter des libellés de trois manières :</p>
+<ul>
+  <li>Appuyez sur <strong>Ajouter des étiquettes…</strong> ou <kbd>Ctrl</kbd>+<kbd>O</kbd> et choisissez un ou plusieurs fichiers. <kbd>Alt</kbd>+<kbd>←</kbd> et <kbd>Alt</kbd>+<kbd>→</kbd> se déplacent entre les étiquettes en file d'attente.</li>
+  <li>Faites glisser les fichiers de votre gestionnaire de fichiers vers la fenêtre.</li>
+  <li>Configurez un <a href="automation.html#watching-a-folder">dossier de surveillance</a> dans l'onglet <strong>Automatisation</strong> afin que les nouveaux téléchargements apparaissent d'eux-mêmes. Cochez <strong>Déplacer les étiquettes imprimées vers un dossier Traité</strong> pour que chaque étiquette imprimée quitte la file d'attente et se déplace vers un sous-dossier <code>Processed</code>.</li>
+</ul>
+<p><strong>Fichiers pris en charge :</strong> PDF, PNG, JPEG, TIFF, BMP et WebP. Chaque page d'un PDF de plusieurs pages devient sa propre entrée dans la file d'attente. Les fichiers peuvent atteindre 256 Mo et 45 mégapixels. Si un PDF est crypté ou endommagé, exportez-le à nouveau depuis l'endroit où vous l'avez obtenu.</p>
+
+<h2>La file d'attente d'impression</h2>
+<p>Tout ce que vous ajoutez rejoint la <strong>file d'attente d'impression</strong>. La file d'attente affiche l'<em>Étiquette 1 sur 3</em> avec les boutons précédent et suivant, une bande de petites <strong>vignettes</strong> et une liste de <strong>Étiquettes en file d'attente</strong>.</p>
+<p>La bande de miniatures apparaît lorsqu'il y a deux étiquettes ou plus. Cliquez sur une vignette pour afficher cette étiquette ; celui sélectionné est mis en surbrillance et le survol affiche sa position et le nom du fichier. Une étiquette obtient sa photo la première fois qu'elle est affichée, donc en attendant, son bouton affiche son numéro. Les compteurs, les vignettes et les boutons Précédent et Suivant suivent toujours la file d'attente, y compris après l'impression et la suppression d'une étiquette.</p>
+<table>
+  <tr><th>Contrôle</th><th>Ce qu'il fait</th></tr>
+  <tr><td>Précédent / suivant</td><td>Se déplacer entre les étiquettes dans la file d'attente.</td></tr>
+  <tr><td>Monter / Descendre</td><td>Modifiez l'ordre d'impression.</td></tr>
+  <tr><td>Supprimer (corbeille)</td><td>Retirer l'étiquette sélectionnée de la file d'attente. Le fichier lui-même n'est pas supprimé.</td></tr>
+  <tr><td><strong>Imprimer toutes les N étiquettes dans l'ordre</strong></td><td>Envoyez chaque étiquette à l'imprimante, l'une après l'autre, dans l'ordre de la file d'attente. Voir <a href="#printing-several-labels">ci-dessous</a>.</td></tr>
+  <tr><td>Étiquettes imprimées (avec <strong>Déplacer les étiquettes imprimées vers un dossier Traité</strong> activé)</td><td>Après l'impression, l'étiquette quitte la file d'attente, son fichier est déplacé vers le dossier <code>Processed</code> à l'intérieur de votre dossier de surveillance et l'étiquette suivante s'affiche. Les compteurs suivent. Voir <a href="automation.html#watching-a-folder">Surveillance d'un dossier</a>.</td></tr>
+  <tr><td><strong>Zone de page</strong></td><td>Pour un PDF de plusieurs pages, passez à une autre page.</td></tr>
+</table>
+<p>Chaque étiquette mémorise son propre recadrage, son mode d'extraction et son état de révision. Les <em>noms de fichiers</em> récents sont mémorisés afin que vous puissiez rouvrir les fichiers depuis l'accueil.</p>
+<h3>Garder la file d'attente entre les sessions</h3>
+{{figure:home-restore|L'écran d'accueil avec une carte Restaurer votre dernière file d'attente affichant les boutons Restaurer et Supprimer au-dessus des deux cartes de démarrage|L'invite sur Accueil lorsque des étiquettes ont été laissées dans la file d'attente.}}
+<p>La file d'attente est enregistrée au fur et à mesure que vous travaillez. Si vous quittez ou si l'application se ferme de manière inattendue avec des étiquettes toujours dans la file d'attente, l'application démarre toujours sur <strong>Accueil</strong> et une carte <strong>Restaurer votre dernière file d'attente ?</strong> apparaît au-dessus des deux cartes de démarrage (la même invite s'affiche également en haut de la barre latérale Importer et convertir jusqu'à ce que vous choisissiez). <strong>Restore</strong> ouvre Importer et convertir, remet les étiquettes avec leurs recadrages et affiche la première ; <strong>Rejeter</strong> les oublie. Les étiquettes restaurées doivent être révisées à nouveau avant l'impression (sauf si l'option <strong>Ignorer la révision pour les recadrages automatiques</strong>) est activée), et les fichiers qui ont été déplacés ou supprimés depuis sont laissés de côté. Jusqu'à ce que vous choisissiez, la file d'attente enregistrée est conservée et n'est pas écrasée.</p>
+<h3>Options pour tout imprimer</h3>
+<table>
+  <tr><th>Option</th><th>Ce qu'il fait</th></tr>
+  <tr><td><strong>Ignorer l'examen pour les recadrages automatiques</strong></td><td>Désactivé par défaut. Lorsque cette option est activée, les étiquettes que vous ajoutez à partir de ce moment-là comptent comme révisées, donc <strong>Tout imprimer</strong> n'attend pas que vous vérifiiez chaque recadrage. Utilisez-le uniquement pour les étiquettes dont vous faites confiance, comme les étiquettes du même marché ou du même transporteur chaque jour (par exemple une pile d'étiquettes Vinted ou eBay qui se ressemblent toujours). Vérifiez d'abord manuellement une étiquette provenant d'une nouvelle source. Les étiquettes déjà dans la file d’attente conservent leur état de révision et vous pouvez toujours réviser n’importe quelle étiquette manuellement. Le bouton Imprimer reste toujours désactivé si une étiquette est tronquée.</td></tr>
+  <tr><td><strong>Continuez si une étiquette échoue</strong></td><td>Désactivé par défaut. Lorsque cette option est activée, une étiquette qui échoue (un fichier qui ne peut plus être lu, une erreur de mise en page ou une erreur d'imprimante) est ignorée et le reste est toujours imprimé. Les étiquettes ignorées restent dans la file d'attente et le message indique combien d'entre elles ont échoué et pourquoi la première a échoué. Cela convient à une journée chargée de commandes sur le marché, où un mauvais fichier, comme une étiquette USPS ou UPS expirée qui ne peut pas être ouverte, ne devrait pas retenir les vingt autres.</td></tr>
+</table>
+
+<h2>Étape 01 : Extraire</h2>
+<p>La plupart des PDF de transporteur comportent une étiquette ainsi que des instructions, un reçu ou beaucoup d'espace vide. <strong>Extraire</strong> choisit la partie à imprimer.</p>
+<h3>Automatique</h3>
+<p>ThermalPrint recherche le contenu imprimé et propose un recadrage avec une petite bordure de sécurité. Lorsqu'une région ressemble à une étiquette et qu'une autre ressemble à un bloc d'instructions, elle conserve l'étiquette et supprime les instructions. Une région qui porte son propre code-barres est toujours conservée avec l'étiquette, jamais traitée comme des instructions : par exemple, la section inférieure USPS <em>Livrer à</em> d'une étiquette FedEx Ground Economy. Lorsque chaque région appartient à l'étiquette, la page est simplement coupée et ne nécessite aucune révision. Si plusieurs régions semblent également probables, la page entière est conservée jusqu'à ce que vous choisissiez. Un bouton <strong>Mettre en file d'attente toutes les N régions détectées</strong> transforme chaque région en sa propre entrée de file d'attente, utile pour une feuille contenant plusieurs étiquettes. L'analyse de la disposition est automatique, et non un outil de reconnaissance spécifique à un opérateur : examinez-le toujours.</p>
+<h3 id="check-label">Vérifier l'étiquette</h3>
+{{figure:label-check|Le résultat de la vérification de l'étiquette affiche un contour orange autour d'un code QR en dehors du recadrage actif.|L'étiquette de vérification compare les images originales et préparées et indique l'emplacement d'un code QR manquant.}}
+<p>Choisissez <strong>Vérifier l'étiquette</strong> à côté de l'aperçu pour comparer les valeurs du code-barres et du QR de la page d'origine avec l'étiquette préparée, à son DPI configuré et avec toute taille de support d'imprimante connue et tous les décalages d'alignement appliqués. Le résultat montre combien de valeurs distinctes correspondent. Les codes manquants ou illisibles sont marqués en orange sur l'original, lorsque leurs emplacements sont disponibles. Les codes intentionnellement tronqués, comme un code sur un bon de livraison, peuvent également apparaître comme manquants.</p>
+<p>Si aucun code ne peut être lu sur la page d'origine, le chèque ne peut pas vérifier l'étiquette. Le contrôle s'exécute localement sur demande. Une correspondance numérique nécessite toujours un test physique pour confirmer qu'une imprimante et un scanner fonctionnent avec le support choisi.</p>
+
+<h3 id="assist-crop">Aider au recadrage</h3>
+{{figure:assist-crop|Assist Crop apparaît sous les régions détectées dans le panneau Extraire|Assist Crop est disponible lorsque le recadrage automatique trouve plusieurs régions qui doivent être examinées.}}
+<p>Lorsque <strong>Automatique</strong> trouve plusieurs régions et demande un examen, sélectionnez <strong>Assist Crop</strong> pour rechercher le texte d'expédition en anglais tel que <em>Ship To</em> et <em>Suivi</em>. Le contour bleu montre une suggestion sur la page originale. Choisissez <strong>Utiliser le recadrage suggéré</strong> pour l'ajuster en mode manuel, ou ignorez la suggestion pour conserver votre recadrage actuel. Vérifiez les informations d'expédition et les bords du code-barres avant de marquer l'étiquette examinée.</p>
+<p>Assist Crop utilise Tesseract sur votre ordinateur. Le Snap l’inclut. Pour les autres installations, installez Tesseract avec ses données en langue anglaise et rendez la commande <code>tesseract</code> disponible sur votre PATH, puis redémarrez ThermalPrint. Si le texte n'est pas clair ou si plusieurs régions correspondent, choisissez une région ou recadrez-la manuellement. Assist Crop ne s’exécute que lorsqu’il est sélectionné. Les étiquettes surveillées qui nécessitent une révision des recadrages attendent toujours dans la file d'attente.</p>
+
+<h3>Manuel</h3>
+<p>Passez à <strong>Original / Recadrage</strong> dans l'aperçu. <strong>Faites glisser</strong> sur la page pour dessiner un recadrage, <strong>faites glisser à l'intérieur</strong> pour la déplacer et <strong>faites glisser un coin</strong> pour la redimensionner. Le recadrage est décrit sur la page originale, avant toute rotation. <strong>Réinitialiser la page entière</strong> recommence.</p>
+<h3>Pleine page</h3>
+<p>Imprime la page entière. Utilisez-le lorsque le fichier est déjà une étiquette ou lorsque les bords ne sont pas clairs.</p>
+<h3>Vérification de la récolte</h3>
+<p>Lorsqu'un recadrage laisse quelque chose de côté, ThermalPrint vous demande de le confirmer avant de pouvoir imprimer. Vérifiez l'adresse, le numéro de suivi, les marques du transporteur et la marge vide (la <em>zone silencieuse</em>) autour de chaque code-barres, puis cochez <strong>J'ai vérifié les bords du recadrage et du code-barres</strong> (ou <strong>Révisé</strong> au-dessus de l'aperçu). <strong>Tout imprimer</strong> nécessite que chaque entrée de file d'attente soit examinée.</p>
+
+<h2>Étape 02 : Papier et mise en page</h2>
+<table>
+  <tr><th>Paramètre</th><th>Ce qu'il fait</th></tr>
+  <tr><td>Tailles prédéfinies</td><td><strong>4 × 6 po</strong>, <strong>4 × 4 po</strong>, <strong>2 × 1 po</strong> et <strong>100 × 150 mm</strong>. 4 × 6 pouces est l'étiquette d'expédition standard.</td></tr>
+  <tr><td><strong>W</strong> et <strong>H</strong></td><td>Une largeur et une hauteur personnalisées en millimètres (10 à 500).</td></tr>
+  <tr><td><strong>Permuter portrait/paysage</strong></td><td>Permute la largeur et la hauteur.</td></tr>
+  <tr><td><strong>Rotation</strong></td><td>Tourne l'étiquette de 0°, 90°, 180° ou 270°. Utilisez-le lorsque votre imprimante entraîne les étiquettes latéralement.</td></tr>
+  <tr><td><strong>Tient dans le papier</strong></td><td>Ajuste le recadrage pour remplir la zone imprimable tout en conservant ses proportions. Le choix habituel.</td></tr>
+  <tr><td><strong>Taille réelle</strong></td><td>Utilise la taille physique réelle de la source. Les images sans taille fiable sont traitées comme 300 DPI.</td></tr>
+  <tr><td><strong>Échelle personnalisée</strong></td><td>Un pourcentage de 10 % à 400 % de la taille réelle.</td></tr>
+  <tr><td><strong>Marge</strong></td><td>Espace vide autour de l'étiquette, 0 à 20 mm.</td></tr>
+  <tr><td><strong>Seuil noir et blanc</strong></td><td>Rend chaque pixel entièrement noir ou entièrement blanc. Désactivé par défaut car cela peut endommager les fines barres de codes-barres. Activez-le uniquement si une étiquette grise s'imprime faiblement et testez le code-barres.</td></tr>
+</table>
+<div class="callout warning"><p><strong>Bloqué volontairement.</strong> Si le contenu devait être coupé (tronqué) à la taille choisie, l'impression et l'exportation sont bloquées et un avertissement explique pourquoi. Utilisez <strong>Ajuster dans le papier</strong>, faites pivoter, réduisez l'échelle ou choisissez un papier plus grand.</p></div>
+<p>ThermalPrint avertit également lorsque l'étiquette est considérablement réduite (les petites barres de texte et de code-barres peuvent devenir illisibles) ou lorsque les pixels de basse résolution sont agrandis. L'agrandissement ne peut pas restaurer les détails qui ne sont pas dans le fichier.</p>
+
+<h2>Étape 03 : Imprimer et exporter</h2>
+<ol>
+  <li>Choisissez l'<strong>imprimante</strong>. Un petit indice en dessous indique si cela ressemble à une imprimante d'étiquettes. Il s'agit d'une estimation basée sur le nom et les médias, et non d'une garantie.</li>
+  <li>Choisissez le <strong>format de support</strong> annoncé par l'imprimante, correspondant au support que vous avez chargé. Consultez le <a href="print-center.html#printer-and-media">Centre d’impression</a> pour savoir comment fonctionne le support.</li>
+  <li>Vous pouvez éventuellement ouvrir la <strong>Résolution avancée du pilote</strong> pour sélectionner une résolution proposée par votre imprimante.</li>
+  <li>Définissez le nombre de <strong>Copies</strong>.</li>
+  <li>Vérifiez la ligne sous le message de disponibilité, par exemple <em>Imprimera : 1 × 101,6 × 152,4 mm · Nom de l'imprimante · 203 dpi</em>. Il montre exactement ce qui sera envoyé, de sorte qu'un mauvais nombre de copies, un mauvais format ou une mauvaise imprimante soit facile à repérer.</li>
+  <li>Appuyez sur <strong>Imprimer l'étiquette</strong> en bas de la barre latérale, ou sur le bouton vert <strong>Imprimer</strong> au-dessus de l'aperçu, ou sur <kbd>Ctrl</kbd>+<kbd>P</kbd>. Utilisez <kbd>Ctrl</kbd>+<kbd>Enter</kbd> pour imprimer et passer à l'étiquette suivante dans la file d'attente.</li>
+</ol>
+<p>Vous n'êtes pas sûr du papier ou de l'alignement ? Chargez du papier ordinaire et imprimez d'abord le <strong>test d'alignement</strong> ; voir les <a href="print-center.html#alignment-and-printer-profiles">Profils d'alignement et d'imprimante</a>. Le message de préparation au-dessus du bouton Imprimer (<em>Prêt à soumettre</em> ou un avertissement concernant la taille du support) apparaît avant l'envoi de quoi que ce soit.</p>
+<p>Si l'étiquette provient de votre dossier de surveillance et que <strong>Déplacer les étiquettes imprimées vers un dossier Traité</strong> est coché, une impression réussie déplace également le fichier dans <code>Processed</code> et affiche l'étiquette suivante. Les étiquettes que vous avez ajoutées manuellement à partir d'autres dossiers restent là où elles se trouvent.</p>
+<p>Les boutons <strong>PDF</strong> et <strong>PNG</strong> enregistrent l'étiquette terminée sous forme de fichier ; voir <a href="export.html">Exportation</a>. L'<strong>État de la tâche</strong> demande au système d'impression ce qui est en attente.</p>
+<div class="callout note"><p>Le bouton Imprimer reste désactivé jusqu'à ce que l'étiquette soit rendue, que le recadrage soit vérifié, qu'une imprimante et le support correspondant soient choisis et que rien ne soit coupé. La barre d'état et l'avis dans le Centre d’impression indiquent ce qui manque encore.</p></div>
+
+<h2>L'aperçu</h2>
+<p>Le côté droit affiche l'étiquette de deux manières. Utilisez les boutons en haut :</p>
+<ul>
+  <li><strong>Original/Recadrage</strong> affiche l'intégralité de la page source et votre recadrage, pour le dessin et l'ajustement.</li>
+  L'<li><strong>Étiquette thermique</strong> affiche le résultat final à la résolution d'impression, exactement tel qu'il sera envoyé.</li>
+  <li>Les boutons de zoom et <strong>Ajuster</strong> modifient la taille de l'aperçu.</li>
+</ul>
+<p>Sous ces boutons, une deuxième ligne conserve les actions quotidiennes à côté de l'étiquette, vous n'avez donc pas besoin de faire défiler la barre latérale pour les trouver :</p>
+<table>
+  <tr><th>Contrôle</th><th>Ce qu'il fait</th></tr>
+  <tr><td>Précédent/suivant, avec <em>Étiquette 2 sur 5</em></td><td>Parcourir la file d'attente. Ils apparaissent lorsqu'il y a deux étiquettes ou plus et correspondent aux boutons de la barre latérale et <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>.</td></tr>
+  <tr><td><strong>Révisé</strong></td><td>La même vérification que <em>j'ai vérifié les bords du recadrage et du code-barres</em> à l'étape 01. Cochez-la une fois que vous avez regardé le recadrage ; le bouton Imprimer reste désactivé jusqu'à ce que vous le fassiez (sauf si <strong>Ignorer la révision des recadrages automatiques</strong> est activé).</td></tr>
+  <tr><td><strong>Imprimer</strong> (vert, avec une icône d'imprimante)</td><td>Imprime l'étiquette actuelle, exactement comme <strong>Imprimer l'étiquette</strong> dans la barre latérale et <kbd>Ctrl</kbd>+<kbd>P</kbd>. Bien qu'il ne soit pas disponible, pointez dessus pour comprendre pourquoi : par exemple <em>Cochez Révisé une fois que vous avez vérifié le recadrage</em>, <em>Choisissez une imprimante</em>, <em>Choisissez le support de l'imprimante</em>, <em>L'étiquette serait coupée</em> ou <em>L'aperçu est toujours en cours de préparation</em>.</td></tr>
+</table>
+<p>La ligne apparaît une fois qu'une étiquette est ouverte. <strong>Tout imprimer</strong> reste volontairement dans la barre latérale, à côté de la file d'attente : l'impression de chaque étiquette en un seul clic est facile à faire par accident, elle ne se trouve donc pas dans la barre d'outils.</p>
+
+<h2 id="printing-several-labels">Impression de plusieurs étiquettes</h2>
+<p>Ajoutez tous les fichiers, examinez chacun d'eux, puis appuyez sur <strong>Imprimer les N étiquettes dans l'ordre</strong>. Les étiquettes sont soumises les unes après les autres dans l'ordre de la file d'attente. A moins que <strong>Continuer si une étiquette échoue</strong> soit cochée, le lot <strong>s'arrête au premier problème</strong> (un fichier qui ne peut plus être lu, une erreur de mise en page ou une erreur d'imprimante) et vous indique combien ont été envoyés. Avec cette option activée, seules les étiquettes ayant échoué sont ignorées et restent dans la file d'attente. Imprimer tout utilise l'imprimante sélectionnée lorsque vous appuyez dessus. Le format du papier, la résolution, la rotation, les marges, l'échelle, les copies, l'imprimante et le support sont partagés par l'ensemble du lot.</p>
+<div class="callout note"><p>L'ordre de soumission n'est pas une promesse concernant l'impression physique. Utilisez <strong>Statut de la tâche</strong> et examinez l'imprimante pour confirmer ce qui est sorti.</p></div>
+<p>Si vous souhaitez imprimer plusieurs valeurs <em>différentes</em> sur <em>un seul</em> design, comme une liste de clients, utilisez plutôt l'<a href="batch.html">Impression par lots à partir d'un fichier CSV</a>.</p>
+
+<h2>Conseils pour de bons codes-barres</h2>
+<ul>
+  <li>Laissez une marge claire (zone silencieuse) des deux côtés de chaque code-barres.</li>
+  <li>Continuez le seuil à moins que vous en ayez besoin.</li>
+  <li>Préférez <strong>Ajuster dans le papier</strong> sur une source déjà au format d'une étiquette.</li>
+  <li>Scannez une étiquette test avec votre téléphone ou votre scanner avant d'imprimer un rouleau. ThermalPrint ne lit pas les codes-barres importés et ne mesure pas la qualité d'impression.</li>
+</ul>
+

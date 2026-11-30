@@ -89,17 +89,21 @@ pub fn translate(language: Resolved, text: &str) -> &str {
     table.get(text).copied().unwrap_or(text)
 }
 
-/// The text in the active language, or unchanged English when there is no translation.
-pub fn tr(text: &str) -> &str {
-    let language = match ACTIVE.load(Ordering::Relaxed) {
+/// The language the interface is using now.
+pub fn active() -> Resolved {
+    match ACTIVE.load(Ordering::Relaxed) {
         1 => Resolved::Spanish,
         2 => Resolved::German,
         3 => Resolved::French,
         4 => Resolved::Portuguese,
         5 => Resolved::Italian,
         _ => Resolved::English,
-    };
-    translate(language, text)
+    }
+}
+
+/// The text in the active language, or unchanged English when there is no translation.
+pub fn tr(text: &str) -> &str {
+    translate(active(), text)
 }
 
 /// Translate a template, then put each value where its `{name}` placeholder is. Values are

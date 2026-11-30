@@ -1,0 +1,131 @@
+<!--
+title: Importieren
+group: The app
+summary: Öffnen Sie PDF- und Bildetiketten, schneiden Sie Anweisungen weg, überprüfen Sie das Ergebnis und drucken Sie eines oder mehrere der Reihe nach aus.
+-->
+<p><strong>Importieren und Konvertieren</strong> verwandelt ein heruntergeladenes Etikett in etwas, das Ihr Thermodrucker in der richtigen Größe drucken kann. Die von Ihnen geöffnete Etikettendatei wird nie geändert; ThermalPrint bearbeitet eine Kopie im Speicher.</p>
+<p><strong>Woher Etiketten kommen.</strong> Die meisten Leute importieren das PDF, das ihnen ein Marktplatz oder ein Anbieter nach einem Verkauf gibt: zum Beispiel ein vorbezahltes Etikett von <strong>Vinted</strong>, <strong>eBay</strong>, <strong>Etsy</strong>, <strong>Poshmark</strong>, <strong>Depop</strong> oder <strong>Mercari</strong>, ein von <strong>USPS</strong> gekauftes Etikett. <strong>UPS</strong>, <strong>FedEx</strong> oder <strong>DHL</strong> oder eines von einem Versanddienstleister wie <strong>Pirate Ship</strong>, <strong>Shopify Shipping</strong> oder <strong>Amazon</strong>. Bei diesen Dateien handelt es sich häufig um eine vollständige A4- oder Letter-Seite mit dem Etikett in einer Ecke, gefolgt von Anweisungen, einer Quittung oder einem Lieferschein. ThermalPrint findet das Etikett und schneidet den Rest ab. In den Beispielen in diesem Handbuch werden diese Namen nur zur Beschreibung der Herkunft der Etiketten verwendet. ThermalPrint ist mit keinem dieser Unternehmen verbunden oder wird von diesen unterstützt und kauft kein Porto.</p>
+
+{{figure:import-annotated|Importieren und Konvertieren mit Etiketten hinzufügen, Ordnerüberwachungssteuerung, Druckwarteschlange, Vorbereitungsschritten und Etikettenvorschau|Der aktuelle Bildschirm „Importieren und Konvertieren“. Der Abschnitt „Überwachter Ordner“ enthält auch die optionalen Hintergrundsteuerelemente.}}
+
+<h2 id="the-sidebar-tabs">Die Seitenleiste: Beschriftung und Automatisierung</h2>
+<p>Die Seitenleiste auf der linken Seite verfügt über zwei Registerkarten, sodass die Steuerelemente für die Beschriftung vor Ihnen nicht mit Einstellungen vermischt werden, die Sie selten ändern:</p>
+<table>
+  <tr><th>Tab</th><th>Was es enthält</th></tr>
+  <tr><td><strong>Bezeichnung</strong></td><td>Die Druckwarteschlange, dann die drei Schritte für das aktuelle Etikett: <strong>01 Extrahieren</strong>, <strong>02 Papier &amp; Layout</strong> und <strong>03 Drucken &amp; Exportieren</strong>. Hier arbeiten Sie.</td></tr>
+  <tr><td><strong>Automatisierung</strong></td><td><strong>Hintergrunddruck</strong>, <strong>Ordner ansehen</strong> und <strong>Etiketten automatisch drucken</strong>. Diese richten Sie einmalig ein. Siehe <a href="automation.html">Überwachter Ordner und Verlauf</a>.</td></tr>
+</table>
+<p><strong>Beschriftungen hinzufügen...</strong> bleibt über den Registerkarten, und während ein Ordner überwacht wird, bleiben die grüne Zeile <strong>Beobachten</strong> und die Schaltfläche <strong>Auto-Druck anhalten</strong> auf beiden Registerkarten sichtbar, sodass das automatische Drucken nie außer Sicht bleibt.</p>
+
+<h2>Beschriftungen hinzufügen</h2>
+<p>Sie können Beschriftungen auf drei Arten hinzufügen:</p>
+<ul>
+  <li>Drücken Sie <strong>Labels hinzufügen…</strong> oder <kbd>Ctrl</kbd>+<kbd>O</kbd> und wählen Sie eine oder mehrere Dateien aus. <kbd>Alt</kbd>+<kbd>←</kbd> und <kbd>Alt</kbd>+<kbd>→</kbd> bewegen sich zwischen den Etiketten in der Warteschlange.</li>
+  <li>Ziehen Sie Dateien aus Ihrem Dateimanager in das Fenster.</li>
+  <li>Richten Sie auf der Registerkarte <strong>Automatisierung</strong> einen <a href="automation.html#watching-a-folder">überwachten Ordner</a> ein, damit neue Downloads von selbst erscheinen. Aktivieren Sie dort <strong>Gedruckte Etiketten in einen Ordner „Verarbeitet“ verschieben</strong>, damit jedes gedruckte Etikett die Warteschlange verlässt und in einen Unterordner <code>Verarbeitet</code> wandert.</li>
+</ul>
+<p><strong>Unterstützte Dateien:</strong> PDF, PNG, JPEG, TIFF, BMP und WebP. Jede Seite einer mehrseitigen PDF-Datei wird zu einem eigenen Eintrag in der Warteschlange. Dateien können bis zu 256 MB und 45 Megapixel groß sein. Wenn eine PDF-Datei verschlüsselt oder beschädigt ist, exportieren Sie sie erneut von dem Ort, an dem Sie sie erhalten haben.</p>
+
+<h2>Die Druckwarteschlange</h2>
+<p>Alles, was Sie hinzufügen, wird in die <strong>Druckwarteschlange</strong> aufgenommen. Die Warteschlange zeigt <em>Label 1 von 3</em> mit den Schaltflächen „Zurück“ und „Weiter“, einen Streifen kleiner <strong>Miniaturansichten</strong> und eine Liste <strong>Beschriftungen in der Warteschlange</strong>.</p>
+<p>Der Miniaturbildstreifen erscheint, wenn zwei oder mehr Etiketten vorhanden sind. Klicken Sie auf eine Miniaturansicht, um diese Beschriftung anzuzeigen. Die ausgewählte Datei wird hervorgehoben und beim Bewegen des Mauszeigers werden ihre Position und der Dateiname angezeigt. Eine Beschriftung erhält ihr Bild, wenn sie zum ersten Mal angezeigt wird. Bis dahin wird auf der Schaltfläche ihre Nummer angezeigt. Die Zähler, Miniaturansichten und die Schaltflächen „Zurück“ und „Weiter“ folgen immer der Warteschlange, auch nachdem ein Etikett gedruckt und entfernt wurde.</p>
+<table>
+  <tr><th>Kontrolle</th><th>Was es tut</th></tr>
+  <tr><td>Vorheriges / Nächstes</td><td>Zwischen Labels in der Warteschlange wechseln.</td></tr>
+  <tr><td>Nach oben / nach unten bewegen</td><td>Ändern Sie die Druckreihenfolge.</td></tr>
+  <tr><td>Entfernen (Papierkorb)</td><td>Nehmen Sie das ausgewählte Etikett aus der Warteschlange. Die Datei selbst wird nicht gelöscht.</td></tr>
+  <tr><td><strong>Alle N Etiketten der Reihe nach drucken</strong></td><td>Senden Sie jedes Etikett nacheinander in der Reihenfolge der Warteschlange an den Drucker. Siehe <a href="#printing-several-labels">unten</a>.</td></tr>
+  <tr><td>Gedruckte Etiketten (mit aktivierter Option <strong>Gedruckte Etiketten in einen verarbeiteten Ordner verschieben</strong>)</td><td>Nach dem Drucken verlässt das Etikett die Warteschlange, seine Datei wird in den Ordner <code>Processed</code> in Ihrem Überwachungsordner verschoben und das nächste Etikett wird angezeigt. Die Zähler folgen mit. Siehe <a href="automation.html#watching-a-folder">Ordner ansehen</a>.</td></tr>
+  <tr><td><strong>Seite</strong>-Feld</td><td>Springen Sie bei einem mehrseitigen PDF zu einer anderen Seite.</td></tr>
+</table>
+<p>Jedes Etikett merkt sich seinen eigenen Zuschnitt, Extraktionsmodus und Überprüfungsstatus. Aktuelle <em>Dateinamen</em> werden gespeichert, sodass Sie Dateien von der Start aus erneut öffnen können.</p>
+<h3>Die Warteschlange zwischen den Sitzungen halten</h3>
+{{figure:home-restore|Der Startbildschirm mit der Karte „Letzte Warteschlange wiederherstellen“ und den Schaltflächen „Wiederherstellen“ und „Verwerfen“ über den beiden Startkarten|Die Eingabeaufforderung auf der Start, wenn Etiketten in der Warteschlange verblieben sind.}}
+<p>Die Warteschlange wird während Ihrer Arbeit gespeichert. Wenn Sie die App beenden oder unerwartet geschlossen werden, während sich noch Etiketten in der Warteschlange befinden, wird die App weiterhin auf der <strong>Start</strong> gestartet und über den beiden Startkarten wird die Karte <strong>Letzte Warteschlange wiederherstellen?</strong> angezeigt (die gleiche Eingabeaufforderung wird auch oben in der Seitenleiste „Importieren und Konvertieren“ angezeigt, bis Sie sie auswählen). <strong>Wiederherstellen</strong> öffnet „Importieren &amp; Konvertieren“, fügt die Etiketten mit ihren Zuschnitten zurück und zeigt das erste an; <strong>Verwerfen</strong> vergisst sie. Wiederhergestellte Etiketten müssen vor dem Drucken erneut überprüft werden (es sei denn, <strong>Überprüfung für automatisches Zuschneiden überspringen</strong> ist aktiviert). Dateien, die seitdem verschoben oder gelöscht wurden, werden weggelassen. Bis Sie dies auswählen, bleibt die gespeicherte Warteschlange erhalten und wird nicht überschrieben.</p>
+<h3>Optionen für „Alles drucken“</h3>
+<table>
+  <tr><th>Option</th><th>Was es tut</th></tr>
+  <tr><td><strong>Überprüfung für automatische Zuschnitte überspringen</strong></td><td>Standardmäßig deaktiviert. Wenn diese Option aktiviert ist, gelten die Etiketten, die Sie von da an hinzufügen, als überprüft, sodass <strong>Alles drucken</strong> nicht darauf wartet, dass Sie jede Zuschnitt überprüfen. Verwenden Sie es nur für Etiketten, deren Layout Sie vertrauen, z. B. die Etiketten desselben Marktplatzes oder Anbieters jeden Tag (z. B. ein Stapel Vinted- oder eBay-Etiketten, die immer gleich aussehen). Überprüfen Sie zunächst ein Etikett einer neuen Quelle manuell. Etiketten, die sich bereits in der Warteschlange befinden, behalten ihren Überprüfungsstatus und Sie können jedes Etikett weiterhin manuell überprüfen. Die Schaltfläche „Drucken“ bleibt weiterhin deaktiviert, wenn ein Etikett abgeschnitten würde.</td></tr>
+  <tr><td><strong>Weitermachen, wenn ein Label fehlschlägt</strong></td><td>Standardmäßig deaktiviert. Wenn diese Option aktiviert ist, wird ein fehlerhaftes Etikett (eine Datei, die nicht mehr gelesen werden kann, ein Layoutfehler oder ein Druckerfehler) übersprungen und der Rest wird trotzdem gedruckt. Übersprungene Labels bleiben in der Warteschlange und die Meldung listet auf, wie viele fehlgeschlagen sind und warum das erste fehlgeschlagen ist. Dies eignet sich für einen arbeitsreichen Tag mit Marktplatzbestellungen, an dem eine fehlerhafte Datei, z. B. ein abgelaufenes USPS- oder UPS-Etikett, das nicht geöffnet werden kann, die anderen zwanzig nicht aufhalten sollte.</td></tr>
+</table>
+
+<h2>Schritt 01: Extrahieren</h2>
+<p>Die meisten Transport-PDFs enthalten ein Etikett mit Anweisungen, eine Quittung oder viel Leerraum. <strong>Extrahieren</strong> wählt aus, welcher Teil gedruckt werden soll.</p>
+<h3>Automatisch</h3>
+<p>ThermalPrint sucht nach gedruckten Inhalten und schlägt einen Zuschnitt mit einem kleinen Sicherheitsrand vor. Wenn ein Bereich wie eine Beschriftung und ein anderer wie ein Anweisungsblock aussieht, behält er die Beschriftung bei und löscht die Anweisungen. Eine Region, die ihren eigenen Barcode trägt, wird immer zusammen mit dem Etikett aufbewahrt und niemals als Anweisung behandelt: zum Beispiel der untere USPS-Abschnitt <em>Liefern an</em> eines FedEx Ground Economy-Etiketts. Wenn jede Region zum Label gehört, wird die Seite einfach beschnitten und muss nicht überprüft werden. Wenn mehrere Regionen gleich wahrscheinlich erscheinen, wird die gesamte Seite beibehalten, bis Sie eine Auswahl treffen. Mit der Schaltfläche <strong>Alle N erkannten Regionen in die Warteschlange stellen</strong> wird jede Region zu einem eigenen Warteschlangeneintrag, was für ein Blatt nützlich ist, das mehrere Etiketten enthält. Bei „Automatisch“ handelt es sich um eine Layout-Analyse, nicht um eine anbieterspezifische Erkennung: Überprüfen Sie sie immer.</p>
+<h3 id="check-label">Etikett prüfen</h3>
+{{figure:label-check|Das Ergebnis „Label prüfen“ zeigt einen orangefarbenen Umriss um einen QR-Code außerhalb des aktiven Zuschnitts|Das Prüfetikett vergleicht das Original mit den vorbereiteten Bildern und zeigt die Position eines fehlenden QR-Codes an.}}
+<p>Wählen Sie neben der Vorschau die Option <strong>Etikett prüfen</strong> aus, um die Barcode- und QR-Werte der Originalseite mit dem vorbereiteten Etikett bei konfigurierter DPI und allen bekannten Druckermediengrößen und angewendeten Ausrichtungsversätzen zu vergleichen. Das Ergebnis zeigt, wie viele unterschiedliche Werte übereinstimmten. Fehlende oder nicht lesbare Codes werden auf dem Original orange markiert, sofern deren Standort verfügbar ist. Auch absichtlich ausgeschnittene Codes, beispielsweise auf einem Lieferschein, können als fehlend angezeigt werden.</p>
+<p>Wenn auf der Originalseite kein Code gelesen werden kann, kann die Prüfung das Etikett nicht verifizieren. Die Prüfung wird auf Anforderung lokal ausgeführt. Bei einem digitalen Abgleich ist noch ein physischer Testscan erforderlich, um zu bestätigen, dass ein Drucker und ein Scanner mit dem ausgewählten Material funktionieren.</p>
+
+<h3 id="assist-crop">Zuschneiden unterstützen</h3>
+{{figure:assist-crop|Unter den erkannten Bereichen im Bedienfeld „Extrahieren“ wird „Assist Crop“ angezeigt|Assist Crop ist verfügbar, wenn beim automatischen Zuschneiden mehrere Bereiche gefunden werden, die überprüft werden müssen.}}
+<p>Wenn <strong>Automatic</strong> mehrere Regionen findet und um Überprüfung bittet, wählen Sie <strong>Assist Crop</strong> aus, um nach englischen Versandtexten wie <em>Ship To</em> und <em>Tracking</em> zu suchen. Die blaue Umrandung zeigt einen Vorschlag auf der Originalseite. Wählen Sie <strong>Vorgeschlagenen Zuschnitt verwenden</strong>, um ihn im manuellen Modus anzupassen, oder verwerfen Sie den Vorschlag, um Ihren aktuellen Zuschnitt beizubehalten. Überprüfen Sie die Versandinformationen und Barcode-Ränder, bevor Sie das Etikett als überprüft markieren.</p>
+<p>Assist Crop verwendet Tesseract auf Ihrem Computer. Der Snap beinhaltet es. Installieren Sie für andere Installationen Tesseract mit seinen englischsprachigen Daten, stellen Sie den Befehl <code>tesseract</code> in Ihrem PATH zur Verfügung und starten Sie dann ThermalPrint neu. Wenn der Text unklar ist oder mehrere Regionen übereinstimmen, wählen Sie eine Region aus oder schneiden Sie sie manuell zu. „Assist Crop“ wird nur ausgeführt, wenn es ausgewählt ist. Beobachtete Labels, die eine Zuschnittsüberprüfung benötigen, warten immer noch in der Warteschlange.</p>
+
+<h3>Handbuch</h3>
+<p>Wechseln Sie in der Vorschau zu <strong>Original / Zuschneiden</strong>. <strong>Ziehen</strong> Sie auf der Seite, um einen Ausschnitt zu zeichnen, <strong>ziehen Sie hinein</strong>, um ihn zu verschieben, und <strong>ziehen Sie an einer Ecke</strong>, um die Größe zu ändern. Der Zuschnitt wird auf der Originalseite vor jeder Drehung beschrieben. <strong>Auf gesamte Seite zurücksetzen</strong> beginnt von vorne.</p>
+<h3>Ganze Seite</h3>
+<p>Druckt die gesamte Seite. Verwenden Sie es, wenn es sich bei der Datei bereits um ein Etikett handelt oder wenn die Kanten unklar sind.</p>
+<h3>Überprüfung der Zuschnitt</h3>
+<p>Wenn bei einem Ausschnitt etwas ausgelassen wird, werden Sie von ThermalPrint aufgefordert, dies zu bestätigen, bevor Sie drucken können. Überprüfen Sie die Adresse, die Sendungsverfolgungsnummer, die Spediteurmarkierungen und den leeren Rand (die <em>Ruhezone</em>) um jeden Barcode und aktivieren Sie dann <strong>Ich habe den Zuschnitt und die Barcodekanten überprüft</strong> (oder <strong>Überprüft</strong> über der Vorschau). Bei <strong>Alles drucken</strong> muss jeder Warteschlangeneintrag überprüft werden.</p>
+
+<h2>Schritt 02: Papier und Layout</h2>
+<table>
+  <tr><th>Einstellung</th><th>Was es tut</th></tr>
+  <tr><td>Größenvoreinstellungen</td><td><strong>4 × 6 Zoll</strong>, <strong>4 × 4 Zoll</strong>, <strong>2 × 1 Zoll</strong> und <strong>100 × 150 mm</strong>. 4 × 6 Zoll ist das Standard-Versandetikett.</td></tr>
+  <tr><td><strong>W</strong> und <strong>H</strong></td><td>Eine benutzerdefinierte Breite und Höhe in Millimetern (10 bis 500).</td></tr>
+  <tr><td><strong>Hochformat / Querformat tauschen</strong></td><td>Vertauscht Breite und Höhe.</td></tr>
+  <tr><td><strong>Drehen</strong></td><td>Dreht das Etikett um 0°, 90°, 180° oder 270°. Verwenden Sie es, wenn Ihr Drucker Etiketten seitlich einzieht.</td></tr>
+  <tr><td><strong>Ins Papier passen</strong></td><td>Skaliert den Zuschnitt so, dass er den druckbaren Bereich ausfüllt und dabei seine Proportionen beibehält. Die übliche Wahl.</td></tr>
+  <tr><td><strong>Tatsächliche Größe</strong></td><td>Verwendet die tatsächliche physische Größe der Quelle. Bilder ohne zuverlässige Größe werden als 300 DPI behandelt.</td></tr>
+  <tr><td><strong>Benutzerdefinierte Skala</strong></td><td>Ein Prozentsatz von 10 % bis 400 % der tatsächlichen Größe.</td></tr>
+  <tr><td><strong>Marge</strong></td><td>Leerraum um das Etikett herum, 0 bis 20 mm.</td></tr>
+  <tr><td><strong>Schwarz-Weiß-Schwellenwert</strong></td><td>Macht jedes Pixel vollständig schwarz oder vollständig weiß. Standardmäßig deaktiviert, da dadurch dünne Barcode-Bars beschädigt werden können. Schalten Sie es nur ein, wenn ein graues Etikett schwach gedruckt wird, und testen Sie den Barcode.</td></tr>
+</table>
+<div class="callout warning"><p><strong>Absichtlich blockiert.</strong> Wenn der Inhalt in der gewählten Größe abgeschnitten (beschnitten) würde, werden Drucken und Exportieren blockiert und eine Warnung erklärt den Grund dafür. Verwenden Sie <strong>An das Papier anpassen</strong>, drehen Sie es, verkleinern Sie den Maßstab oder wählen Sie größeres Papier.</p></div>
+<p>ThermalPrint warnt auch, wenn das Etikett stark verkleinert wird (kleiner Text und Barcode-Balken können unleserlich werden) oder wenn Pixel mit niedriger Auflösung vergrößert werden. Durch die Vergrößerung können keine Details wiederhergestellt werden, die nicht in der Datei enthalten sind.</p>
+
+<h2>Schritt 03: Drucken und exportieren</h2>
+<ol>
+  <li>Wählen Sie den <strong>Drucker</strong>. Ein kurzer Hinweis darunter verrät, ob es sich um einen Etikettendrucker handelt. Dies ist eine beste Vermutung anhand des Namens und der Medien, keine Garantie.</li>
+  <li>Wählen Sie das vom Drucker angegebene <strong>Medienformat</strong> entsprechend dem von Ihnen eingelegten Material. Informationen zur Funktionsweise von Medien finden Sie im <a href="print-center.html#printer-and-media">Druckcenter</a>.</li>
+  <li>Öffnen Sie optional <strong>Erweiterte Treiberauflösung</strong>, um eine Auflösung auszuwählen, die Ihr Drucker bietet.</li>
+  <li>Legen Sie die Anzahl der <strong>Kopien</strong> fest.</li>
+  <li>Überprüfen Sie die Zeile unter der Bereitschaftsmeldung, zum Beispiel <em>Wird gedruckt: 1 × 101,6 × 152,4 mm · Druckername · 203 dpi</em>. Es zeigt genau an, was gesendet wird, sodass eine falsche Kopienanzahl, ein falsches Format oder ein falscher Drucker leicht erkannt werden kann.</li>
+  <li>Klicken Sie unten in der Seitenleiste auf <strong>Etikett drucken</strong> oder auf die grüne Schaltfläche <strong>Drucken</strong> über der Vorschau oder auf <kbd>Ctrl</kbd>+<kbd>P</kbd>. Verwenden Sie <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, um zu drucken und mit dem nächsten Etikett in der Warteschlange fortzufahren.</li>
+</ol>
+<p>Sie sind sich bezüglich des Papiers oder der Ausrichtung nicht sicher? Legen Sie Normalpapier ein und drucken Sie zunächst den <strong>Ausrichtungstest</strong> aus; siehe <a href="print-center.html#alignment-and-printer-profiles">Ausrichtung und Druckerprofile</a>. Die Bereitschaftsmeldung über der Schaltfläche „Drucken“ (<em>Bereit zum Senden</em> oder eine Warnung zur Mediengröße) wird angezeigt, bevor etwas gesendet wird.</p>
+<p>Wenn das Etikett aus Ihrem Überwachungsordner stammt und <strong>Gedruckte Etiketten in einen verarbeiteten Ordner verschieben</strong> aktiviert ist, verschiebt ein erfolgreicher Druck die Datei auch in <code>Processed</code> und zeigt das nächste Etikett an. Beschriftungen, die Sie manuell aus anderen Ordnern hinzugefügt haben, bleiben dort, wo sie sind.</p>
+<p>Die Schaltflächen <strong>PDF</strong> und <strong>PNG</strong> speichern stattdessen das fertige Etikett als Datei; siehe <a href="export.html">Exportieren</a>. <strong>Auftragsstatus</strong> fragt das Druckersystem, was wartet.</p>
+<div class="callout note"><p>Die Schaltfläche „Drucken“ bleibt deaktiviert, bis das Etikett gerendert wurde, der Zuschnitt überprüft wurde, ein Drucker und passende Medien ausgewählt wurden und nichts abgeschnitten wurde. Die Statusleiste und der Hinweis im Druckcenter sagen, was noch fehlt.</p></div>
+
+<h2>Die Vorschau</h2>
+<p>Die rechte Seite zeigt die Beschriftung auf zwei Arten. Verwenden Sie die Schaltflächen oben:</p>
+<ul>
+  <li><strong>Original / Zuschnitt</strong> zeigt die gesamte Quellseite und Ihren Zuschnitt zum Zeichnen und Anpassen.</li>
+  <li><strong>Thermoetikett</strong> zeigt das Endergebnis in Druckauflösung genau so an, wie es versendet wird.</li>
+  <li>Die Zoom-Schaltflächen und <strong>Anpassen</strong> ändern die Vorschaugröße.</li>
+</ul>
+<p>Unter diesen Schaltflächen werden in einer zweiten Zeile die alltäglichen Aktionen neben der Beschriftung angezeigt, sodass Sie nicht durch die Seitenleiste scrollen müssen, um sie zu finden:</p>
+<table>
+  <tr><th>Kontrolle</th><th>Was es tut</th></tr>
+  <tr><td>Vorheriges / Nächstes, mit <em>Label 2 von 5</em></td><td>Bewegen Sie sich durch die Warteschlange. Sie erscheinen, wenn zwei oder mehr Beschriftungen vorhanden sind, und entsprechen den Schaltflächen in der Seitenleiste und <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>.</td></tr>
+  <tr><td><strong>Überprüft</strong></td><td>Die gleiche Prüfung wie <em>Ich habe den Zuschnitt und die Barcode-Kanten überprüft</em> in Schritt 01. Aktivieren Sie diese Option, sobald Sie sich den Zuschnitt angesehen haben. Die Schaltfläche „Drucken“ bleibt deaktiviert, bis Sie dies tun (es sei denn, <strong>Überprüfung für automatisches Zuschneiden überspringen</strong> ist aktiviert).</td></tr>
+  <tr><td><strong>Drucken</strong> (grün, mit einem Druckersymbol)</td><td>Druckt das aktuelle Etikett, genau wie <strong>Etikett drucken</strong> in der Seitenleiste und <kbd>Ctrl</kbd>+<kbd>P</kbd>. Während es nicht verfügbar ist, zeigen Sie darauf, um den Grund zu lesen: zum Beispiel <em>Klicken Sie auf „Überprüft“, sobald Sie den Zuschnitt überprüft haben</em>, <em>Wählen Sie einen Drucker</em>, <em>Wählen Sie das Druckermedium</em>, <em>Das Etikett würde abgeschnitten</em> oder <em>Die Vorschau wird noch vorbereitet</em>.</td></tr>
+</table>
+<p>Die Zeile erscheint, sobald ein Etikett geöffnet ist. <strong>Alle drucken</strong> bleibt mit Absicht in der Seitenleiste neben der Warteschlange: Das Drucken jedes Etiketts mit einem Klick kann leicht aus Versehen erfolgen und befindet sich daher nicht in der Symbolleiste.</p>
+
+<h2 id="printing-several-labels">Mehrere Etiketten drucken</h2>
+<p>Fügen Sie alle Dateien hinzu, prüfen Sie jede einzeln und drücken Sie dann <strong>Alle N Etiketten der Reihe nach drucken</strong>. Die Etiketten werden nacheinander in der Reihenfolge der Warteschlange gesendet. Wenn <strong>Weitermachen, wenn ein Etikett fehlschlägt</strong> nicht aktiviert ist, <strong>bricht der Stapel beim ersten Problem ab</strong> (eine Datei, die nicht mehr gelesen werden kann, ein Layoutfehler oder ein Druckerfehler) und nennt Ihnen die Anzahl der gesendeten Etiketten. Mit dieser Option werden nur die fehlgeschlagenen Etiketten übersprungen und bleiben in der Warteschlange. „Alle drucken“ verwendet den Drucker, der beim Drücken ausgewählt ist. Papierformat, Auflösung, Drehung, Ränder, Skalierung, Kopien, Drucker und Medium gelten für den gesamten Stapel.</p>
+<div class="callout note"><p>Die Einreichungsreihenfolge ist kein Versprechen für den physischen Druck. Verwenden Sie <strong>Auftragsstatus</strong> und sehen Sie sich den Drucker an, um zu bestätigen, was ausgegeben wurde.</p></div>
+<p>Wenn Sie viele <em>verschiedene</em> Werte in <em>einem</em> Design drucken möchten, beispielsweise eine Kundenliste, verwenden Sie stattdessen <a href="batch.html">Stapeldruck aus CSV</a>.</p>
+
+<h2>Tipps für gute Barcodes</h2>
+<ul>
+  <li>Lassen Sie auf beiden Seiten jedes Barcodes einen klaren Rand (Ruhezone).</li>
+  <li>Deaktivieren Sie die Schwellenwerte, es sei denn, Sie benötigen sie.</li>
+  <li>Bevorzugen Sie <strong>In Papierformat</strong> auf einer Quelle, die bereits Etikettengröße hat.</li>
+  <li>Scannen Sie ein Testetikett mit Ihrem Telefon oder Scanner, bevor Sie eine Rolle drucken. ThermalPrint liest keine importierten Barcodes und misst die Druckqualität nicht.</li>
+</ul>
+

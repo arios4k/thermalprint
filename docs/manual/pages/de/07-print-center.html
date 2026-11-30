@@ -1,0 +1,106 @@
+<!--
+title: Druckcenter
+group: The app
+summary: Richten Sie einen Drucker ein, speichern Sie Etikettenmaterialprofile, korrigieren Sie die Ausrichtung und überprüfen Sie aktuelle Aufträge oder drucken Sie sie erneut.
+-->
+Im <p><strong>Druckcenter</strong> informieren Sie ThermalPrint über Ihren Drucker. Normalerweise richten Sie es einmal ein. Derselbe Drucker, dasselbe Medium und dieselben Optionen werden dann sowohl von Importieren als auch vom Etikettendesigner verwendet.</p>
+<p>Druckcenter verfügt über drei Registerkarten:</p>
+<table>
+  <tr><th>Tab</th><th>Was es enthält</th></tr>
+  <tr><td><strong>Drucker</strong></td><td>Der Drucker-Setup-Assistent, der Drucker und die Medien, Ausgabeeinstellungen, Ausrichtung, die Vorschau des Etikettenmaterials sowie die Warteschlange und Diagnose. Hier beginnen Sie.</td></tr>
+  <tr><td><strong>Etikettenmaterial</strong></td><td>Alle Ihre gespeicherten Bestandsprofile für jeden Drucker: Laden, aktualisieren oder löschen Sie eines oder speichern Sie das aktuelle Setup als neues. Siehe <a href="#stock-profiles">Aktienprofile</a>.</td></tr>
+  <tr><td><strong>Neueste Drucke</strong></td><td>Ihre letzten 50 Ausdrucke, zum erneuten Öffnen oder erneuten Drucken. Siehe <a href="#recent-prints">Neueste Drucke</a>.</td></tr>
+</table>
+<p>Sobald Sie ein Materialprofil gespeichert haben, steht über den Registerkarten und in den Druckeinstellungen von <strong>Importieren</strong> ein Menü <strong>Aktives Profil</strong>. Es zeigt immer, welches Profil verwendet wird, wechselt in einem Schritt zu einem anderen – auch zu einem für einen anderen Drucker – und meldet <em>Seit dem Laden geändert</em> mit der Schaltfläche <strong>Profil aktualisieren</strong>, wenn Sie die Einstellungen seither angepasst haben. Siehe <a href="#stock-profiles">Materialprofile</a>.</p>
+
+{{figure:print-center-annotated|Druckcenter auf der Registerkarte „Drucker“ mit den Registerkarten „Drucker“, „Etikettenmaterial“ und „Letzte Drucke“, dem Einrichtungsassistenten, Drucker und Medien, Ausgabeeinstellungen, Etikettenmaterialvorschau und Diagnose|Die Registerkarte „Drucker“ im Druckcenter. Screenshots zeigen Linux; Windows verwendet seinen nativen Druckspooler.}}
+
+<h2 id="printer-and-media">Drucker und Medien</h2>
+<p>ThermalPrint druckt über <strong>CUPS</strong> unter Linux und den <strong>Windows-Druckspooler</strong> unter Windows 11. Fügen Sie den Drucker zuerst in den Druckereinstellungen Ihres Systems hinzu. Konfigurieren Sie unter Windows das Etikettenmaterial im Druckertreiber, damit ThermalPrint dessen Abmessungen auflisten kann. Siehe <a href="install.html#windows-11">Windows-Setup</a>.</p>
+<table>
+  <tr><th>Einstellung</th><th>Was es bedeutet</th></tr>
+  <tr><td><strong>Druckerwarteschlange</strong></td><td>Die Drucker, die Ihr System kennt. Die folgende Zeile zeigt einen Best-Effort-Hinweis, z. B. <em>Wahrscheinlich Thermoetikettendrucker</em>. Es basiert auf dem Namen und dem Medium und dient nur als Hinweis. Ein Drucker, der angehalten oder offline ist oder nicht antwortet, zeigt einen entsprechenden Hinweis an.</td></tr>
+  <tr><td><strong>Papier- oder Etikettengröße</strong></td><td>Jede Größe, die der Drucker unterstützt. Ein Thermodrucker listet seine Etikettengrößen auf, z. B. <em>4 × 6 Zoll</em>; Ein Büro-Laser- oder Tintenstrahldrucker listet sein gesamtes Papier auf, z. B. <em>Letter</em>, <em>Legal</em>, <em>A4</em> und Fotoformate. Wenn Sie eines auswählen, werden auch die Breite und Höhe der Ausgabe entsprechend angepasst. Durch Ändern der Ausgabegröße oder -ausrichtung werden automatisch passende Medien oder benutzerdefinierte Abmessungen ausgewählt, wenn der Treiber diese unterstützt.</td></tr>
+  <tr><td><strong>Erweiterte Treiberauflösung</strong></td><td>Eine optionale Auflösungsauswahl, sofern der Drucker eine bietet. Belassen Sie es auf <em>Treiberstandard</em>, es sei denn, Sie haben einen Grund.</td></tr>
+  <tr><td><strong>Drucker aktualisieren</strong></td><td>Sucht erneut nach Druckern, nachdem Sie einen Drucker hinzugefügt oder aktiviert haben. Dies läuft im Hintergrund, sodass Sie weiterarbeiten können. Ein Drucker, der nicht innerhalb weniger Sekunden antwortet, wird trotzdem mit einer Notiz aufgeführt, sodass eine festsitzende Druckerwarteschlange die App nie warten lässt.</td></tr>
+</table>
+<div class="callout note"><p><strong>Warum Medien wichtig sind.</strong> Das Medium teilt dem Druckertreiber mit, wie groß das Etikett ist, sodass es nicht schrumpft, sich dreht oder Ränder hinzufügt. ThermalPrint passt die Ausgabeabmessungen und -ausrichtung an das ausgewählte Medium an und sendet die Seiteneinstellungen explizit an den Windows-Treiber.</p></div>
+
+<h2>Ausgabeeinstellungen</h2>
+<table>
+  <tr><th>Einstellung</th><th>Was es tut</th></tr>
+  <tr><td><strong>Kopien</strong></td><td>Wie viele von jedem Etikett gedruckt werden sollen, wenn Sie manuell drucken (1 bis 999). Automatisch gedruckte Etiketten drucken immer eine Kopie, unabhängig davon, was hier steht. Im Etiketten-Designer legt das Feld <strong>Kopien</strong> auf der Registerkarte „Etikett“ die Anzahl für dieses Etikett fest.</td></tr>
+  <tr><td><strong>DPI rendern</strong></td><td>Die Schärfe, mit der das Etikett gezeichnet wird: 203 (typisch für 4 × 6-Drucker), 300 oder 600. Verwenden Sie die tatsächliche Auflösung Ihres Druckers. Seiten bis zu US-Legal passen bei 600 DPI; Wählen Sie für größeres Papier wie A3 300.</td></tr>
+  <tr><td><strong>Größe des Ausgabeetiketts</strong></td><td>Zuerst die eigenen Größen des ausgewählten Druckers, dann gängige Etikettengrößen (4 × 6 Zoll, 4 × 4 Zoll, 2 × 1 Zoll, 100 × 150 mm, Letter, Legal, A4 und rundes Papier von 1 Zoll bis 4 Zoll) oder Ihre eigene <strong>Breite</strong> und <strong>Höhe</strong> in Millimetern. Wenn Sie eines der Druckerformate auswählen, wird auch dieses Papier ausgewählt.</td></tr>
+  <tr><td><strong>Hochformat / Querformat tauschen</strong></td><td>Tauscht Breite und Höhe.</td></tr>
+</table>
+
+<h2>Bestand und Warteschlange kennzeichnen</h2>
+<p>Auf der <strong>Etikettenvorrat</strong>-Karte sind die Form und Größe Ihres Etiketts, die DPI, die Kopien und die Druckmedien angegeben. Auf der Karte <strong>Warteschlange &amp; Diagnose</strong> wird Folgendes angezeigt:</p>
+<ul>
+  <li><strong>Eine Statusmeldung</strong>, die angibt, was als Nächstes zu tun ist: <em>Etikett hinzufügen</em>, <em>Zuschnitt überprüfen</em>, <em>Drucker auswählen</em>, <em>Druckermedium auswählen</em>, <em>Etikettengröße weicht vom Druckermedium ab</em>, <em>Eingelegtes Material überprüfen</em> oder <em>Bereit zum Senden</em>.</li>
+  <li>Wie viele importierte Labels befinden sich in der Warteschlange, mit <strong>Importwarteschlange öffnen</strong>, um dorthin zu springen.</li>
+  <li><strong>Auftragsstatus</strong> überprüft die Systemdruckwarteschlange. Wenn ein Auftrag angenommen wird, überprüfen Sie die physische Ausgabe, um sicherzustellen, dass er korrekt gedruckt wurde.</li>
+</ul>
+
+<h2 id="alignment-and-printer-profiles">Ausrichtung und Druckerprofile</h2>
+<h3>Jeder Drucker merkt sich seine eigenen Einstellungen</h3>
+<p>Wenn Sie mehr als einen Drucker verwenden, beispielsweise einen 4×6-Versanddrucker und einen kleinen Preisschilddrucker, merkt sich ThermalPrint die <strong>Medien, Auflösung, DPI, Etikettengröße, Kopien und Ausrichtung</strong> für jeden separat. Wechseln Sie die Drucker in der <strong>Druckerwarteschlange</strong> und die richtigen Einstellungen werden automatisch wiederhergestellt. Ein Drucker, den Sie noch nie benutzt haben, startet sauber. Es ist keine Schaltfläche „Speichern“ erforderlich.</p>
+
+<h3>Sicherer Rand für einen Drucker, der seine Kanten abschneidet</h3>
+<p>Unter <strong>Ausrichtung</strong> legt <strong>Sicherer Rand</strong> fest, wie weit Designs vom Rand des Etiketts entfernt bleiben sollen, von 0 bis 10 mm. Es wird für jeden Drucker gespeichert. Im Etiketten-Designer schattiert die Leinwand diesen Rand und benennt alle darin enthaltenen Objekte, auch wenn der Druckertreiber keinen nicht druckbaren Rand meldet. Siehe <a href="designer.html#safe-margin">Sicherer Spielraum</a>.</p>
+
+<h3>Reparatur eines Druckers, der außermittig druckt</h3>
+<p>Einige Drucker führen Etiketten ein wenig zur Seite, sodass der Inhalt verschoben wird oder die Kante abgeschnitten wird. Der <strong>Ausrichtungsversatz</strong> verschiebt alles um einen kleinen Betrag, um dies zu korrigieren.</p>
+<ol>
+  <li><strong>Drucken Sie das Testetikett.</strong> Drücken Sie <strong>Ausrichtungstest drucken</strong>. Es druckt ein Linealetikett, auch wenn „Kopien“ höher eingestellt ist, mit einem dünnen Rand, der mindestens 1 mm von jeder Kante entfernt ist (weiter innen, wenn der Windows-Treiber einen nicht druckbaren Rand meldet), einem Kreuz in der Mitte und Häkchen alle 5 mm.</li>
+  <li><strong>Maßen.</strong> Bei einem korrekt ausgerichteten Etikett hat der Rand von jeder Kante den gleichen Abstand. Messen Sie, wie weit es verschoben ist.</li>
+  <li><strong>Geben Sie die Korrektur ein.</strong> Legen Sie <strong>Horizontal</strong> und <strong>Vertikal</strong> in Millimetern fest (positiv bewegt den Inhalt nach rechts und unten, negativ bewegt ihn nach links und oben). Der Bereich liegt zwischen −10 und +10 mm.</li>
+  <li><strong>Drucken Sie den Test erneut</strong> und passen Sie ihn an, bis der Rand gleichmäßig ist.</li>
+</ol>
+{{image:alignment-test|The alignment test label: a thin border with tick marks every five millimeters and a cross at the center|The alignment test label, as printed. The border stays inside the printer's printable area.}}
+<p><strong>Offset zurücksetzen</strong> setzt beide Werte auf Null zurück. Der Versatz gilt nur für gedruckte Etiketten; Exportierte PDF-, PNG-, SVG-, ZPL- und TSPL-Dateien werden niemals verschoben. Es gilt auch nicht für den Roh-ZPL- oder TSPL-Druck.</p>
+<div class="callout tip"><p>Wenn das gesamte Bild zu klein ist oder die Kanten rundherum um den gleichen Betrag abgeschnitten sind, liegt die Ursache normalerweise an der <em>Mediengröße</em> und nicht an der Ausrichtung. Überprüfen Sie zunächst, ob das Druckermedium Ihren Etiketten entspricht.</p></div>
+
+<div class="callout note" id="label-footer"><p><strong>Suchen Sie nach der Etikettenfußzeile?</strong> Seit Version 0.15.0 wird sie im Etiketten-Designer festgelegt und gilt nur für Etiketten, die Sie dort entwerfen. Importierte Versandetiketten erhalten nie eine Fußzeile. Siehe <a href="designer.html#label-footer">Label-Fußzeile</a>.</p></div>
+
+<h2 id="recent-prints">Neueste Ausdrucke</h2>
+<p>Chargenläufe und Nummernkreise werden einmal erfasst, mit der Anzahl im Titel, zum Beispiel <em>Kundenetikett · Charge von 50</em> oder <em>Regaletikett · Nummern 20</em>; Beim erneuten Öffnen wird das ursprüngliche Design geöffnet, kein einzelnes nummeriertes Etikett.</p>
+<p>Jedes Etikett, das Sie drucken, wird der Registerkarte <strong>Letzte Ausdrucke</strong> des Druckcenters hinzugefügt, mit Datum und Uhrzeit, Drucker und Kopien. Die App speichert bis zu 50 Einträge. Suche nach Etikettenname oder Drucker; Mit <strong>Löschen</strong> neben dem Suchfeld wird die Suche gelöscht, während mit <strong>Verlauf löschen</strong> die Einträge entfernt werden.</p>
+{{figure:print-history|Aktuelle Drucke mit einem Suchfeld, den Schaltflächen „Öffnen“ und „Neu drucken“ sowie aufgezeichneten Medien, Abmessungen, DPI und Kopien|Suchen Sie nach aktuellen Aufträgen und wählen Sie „Zur Überprüfung öffnen“ oder „Erneut drucken“ für einen bestätigten Wiederholungsauftrag.}}
+<ul>
+  <li>Drücken Sie <strong>Öffnen</strong>, um das Etikett wiederherzustellen. Ein <strong>Entwurf</strong> wird im Etiketten-Designer als nicht gespeicherte Kopie genau so wieder geöffnet, wie er gedruckt wurde; Ein <strong>importiertes Etikett</strong> kehrt in die Warteschlange in „Importieren und Konvertieren“ zurück.</li>
+  <li><strong>Es wird nichts gedruckt, wenn Sie auf „Öffnen“ klicken.</strong> Sie überprüfen das Etikett und drücken dann auf „Selbst drucken“.</li>
+  <li>Wenn die Originaldatei verschoben oder gelöscht wurde, werden Sie aufgefordert, sie erneut hinzuzufügen.</li>
+  <li><strong>Verlauf löschen</strong> entfernt die Liste.</li>
+</ul>
+<p>Ein Stapeldruck wird einmal aufgeführt, als <em>Designname · Stapel von N</em>. Weitere Informationen finden Sie unter <a href="automation.html">Ordnerüberwachung und Verlauf</a>.</p>
+
+
+<h2 id="guided-setup">Assistent zur Druckereinrichtung</h2>
+<p>Die Karte <strong>Drucker-Setup-Assistent</strong> befindet sich oben auf der Registerkarte <strong>Drucker</strong>. Wählen Sie zum Starten <strong>Drucker und Etikettenmaterial einrichten</strong>. Es verfügt über vier nummerierte Schritte, die oben angezeigt werden, damit Sie immer wissen, wo Sie sich befinden, und jeder Schritt verfügt über eigene Steuerelemente:</p>
+<ol>
+  <li><strong>Drucker.</strong> Wählen Sie den Drucker aus, auf dem Sie drucken möchten. Verwenden Sie <strong>Drucker aktualisieren</strong>, wenn es fehlt.</li>
+  <li><strong>Papier- oder Etikettengröße.</strong> Wählen Sie das im Drucker eingelegte Format aus allen unterstützten Größen: Etikettengrößen auf einem Thermodrucker oder jedes Papier wie Letter, Legal oder A4 auf einem Bürodrucker. Die Breite und Höhe folgen; Überprüfen Sie die Ausrichtung und DPI.</li>
+  <li><strong>Ausrichtung</strong> (optional). Drücken Sie auf <strong>Ein Testetikett drucken</strong>, vergleichen Sie den 1-mm-Rand mit den Kanten und passen Sie <strong>Horizontal</strong> und <strong>Vertikal</strong> an. Bürodrucker benötigen dies selten.</li>
+  <li><strong>Speichern.</strong> Geben Sie der Einrichtung einen Namen, z. B. <em>4 × 6-Versandetiketten</em> oder <em>Briefpapier</em>, und wählen Sie <strong>Lagerprofil speichern</strong>.</li>
+</ol>
+<p>Der Assistent endet mit einer Seite <strong> ✔ Bestandsprofil gespeichert</strong>, auf der das Profil und seine Inhalte benannt werden und bestätigt wird, dass es sich nun um das aktive Profil handelt. Wählen Sie <strong>Fertig stellen</strong>, um es zu schließen, oder <strong>Neues einrichten</strong>, um es für einen anderen Drucker oder ein anderes Papier erneut zu starten. <strong>Zurück</strong> kehrt zu einem früheren Schritt zurück und der <strong>Schließassistent</strong> stoppt jederzeit ohne zu speichern; Ihre aktuellen Einstellungen bleiben bestehen.</p>
+{{figure:printer-setup|Drucker-Setup-Assistent im Schritt „Papier- oder Etikettengröße“ mit den nummerierten Schritten oben|Der Assistent verfügt über vier nummerierte Schritte mit jeweils eigenen Bedienelementen. Dieses Beispiel zeigt einen fiktiven 4×6-Drucker.}}
+
+<h2 id="stock-profiles">Aktienprofile</h2>
+<p>Ein Materialprofil speichert einen Drucker zusammen mit seiner Papier- oder Etikettengröße, Treiberauflösung, DPI, Kopien, Versätzen und sicherem Rand. Profile ermöglichen einen schnellen Wechsel zwischen Druckern oder zwischen Papierarten auf demselben Drucker: Ein Drucker kann beliebig viele Profile haben, z. B. <em>4 × 6-Etiketten</em> und <em>Briefpapier</em> auf demselben Bürodrucker.</p>
+<ul>
+  <li><strong>Sehen Sie, welches aktiv ist.</strong> Das Menü <strong>Aktives Profil</strong> über den Druckcenter-Registerkarten und unter „Importieren und Konvertieren“ benennt das verwendete Profil. Auf der Registerkarte <strong>Etikettenbestand</strong> ist das aktive Profil mit <strong>● Aktiv</strong> markiert.</li>
+  <li><strong>Wechseln.</strong> Wählen Sie ein anderes Profil aus dem Menü <strong>Aktives Profil</strong> oder wählen Sie <strong>Laden</strong> daneben auf der Registerkarte <strong>Etikettenbestand</strong>. Wenn es zu einem anderen Drucker gehört, wechselt ThermalPrint auch zu diesem Drucker. Die Etikettengröße folgt überall: Ein importiertes Etikett wird in der neuen Größe neu gezeichnet und die Größe des im Etiketten-Designer geöffneten Designs wird angepasst (Strg+Z im Designer stellt die alte Größe wieder her). <strong>Laden</strong> ist nicht verfügbar, solange der Drucker des Profils nicht verbunden ist.</li>
+  <li><strong>Aktualisieren.</strong> Nach dem Ändern der Einstellungen des aktiven Profils wird <em>Geändert seit dem Laden</em> angezeigt. Wählen Sie <strong>Profil aktualisieren</strong>, um die Änderungen darin zu speichern.</li>
+  <li><strong>Speichern Sie ein neues.</strong> Geben Sie unter <strong>Aktuelle Einrichtung als neues Profil speichern</strong> einen Namen ein und wählen Sie <strong>Aktienprofil speichern</strong>. Die Zeile oben zeigt genau, was gespeichert wird. Eine grüne Zeile <strong> ✔ Gespeichert und aktiv</strong> bestätigt dies. Wenn der Drucker bereits über ein Profil mit diesem Namen verfügt, wird auf der Schaltfläche <strong>Standardprofil ersetzen</strong> und in einer Warnmeldung angezeigt.</li>
+  <li><strong>Löschen.</strong> Wählen Sie <strong>Löschen</strong> neben einem Profil und bestätigen Sie.</li>
+</ul>
+{{figure:print-center-stock|Die Registerkarte „Etikettenbestand“ mit drei gespeicherten Profilen, eines mit der Markierung „Aktiv“ mit „Profil aktualisieren“ und „Löschen“, die anderen mit „Laden“ und „Löschen“ und einem Formular zum Speichern der aktuellen Einrichtung als neues Profil|Das Menü „Aktives Profil“ über den Registerkarten und die Registerkarte „Etikettenbestand“. Profile für jeden Drucker werden aufgelistet; Der fiktive Bürodrucker hier ist nicht angeschlossen, daher kann sein Profil nicht geladen werden.}}
+<p>Es werden bis zu 50 Profile gespeichert. Sollte die Einstellungsdatei jemals nicht gelesen werden können, behält ThermalPrint neben dem Original eine Kopie davon mit dem Namen <code>settings.json.unreadable-…</code>, anstatt Ihre Profile zu überschreiben.</p>
+
+<h2 id="reprint">Nachdruck aus der Geschichte</h2>
+<p>Suchen Sie auf der Registerkarte <strong>Letzte Ausdrucke</strong> nach Etikettenname oder Drucker. Neue Einträge zeichnen ihren Zuschnitt, ihre Seite, ihre Druckeinstellungen und ihr bearbeitbares Design auf, wenn sie klein genug sind, um sie beizubehalten. <strong>Nachdruck…</strong> zeigt die aufgezeichneten Einstellungen an und fragt vor dem Senden eines weiteren Auftrags. Eine geänderte oder fehlende Quelldatei erfordert, dass Sie sie zur Überprüfung öffnen. Labels, die nach <strong>Verarbeitet</strong> verschoben wurden, behalten ihren Verlaufslink. Ältere Einträge können weiterhin zur Überprüfung geöffnet werden.</p>
+{{figure:history-reprint|Bestätigung des erneuten Druckens des Etiketts mit Angabe des aufgezeichneten Druckers, der Kopien, Abmessungen, DPI und Medien sowie der Aktionen „Abbrechen“ und „Neu drucken“.|Reprint sendet einen neuen Auftrag erst nach Bestätigung. Abbrechen sendet nichts.}}
+<p>Der erfasste Drucker muss weiterhin verfügbar sein. Ein gespeicherter Design-Schnappschuss kann erneut gedruckt werden, auch wenn die Originaldatei nicht mehr vorhanden ist. Importierte Etiketten benötigen die unveränderte Quelldatei. <strong>Nachdruck…</strong> ist für Einträge ohne vollständiges Rezept deaktiviert, einschließlich älterer Einträge und Batch- oder nummerierter Läufe. Verwenden Sie stattdessen <strong>Öffnen</strong> und überprüfen Sie diese Jobs. Bestätigte Nachdrucke werden dem Verlauf hinzugefügt. Durch das Löschen des Verlaufs wird der automatische Druckduplikatsschutz nicht zurückgesetzt.</p>

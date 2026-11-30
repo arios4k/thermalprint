@@ -1,0 +1,51 @@
+<!--
+title: Exportar
+group: The app
+summary: Salve uma etiqueta finalizada como PDF, PNG, SVG, ZPL ou TSPL e imprima ZPL ou TSPL bruto em uma impressora compatível.
+-->
+<p>Em vez de imprimir, você pode salvar uma etiqueta finalizada como um arquivo para inspecionar, arquivar, enviar por e-mail ou imprimir mais tarde. As exportações vêm do mesmo pipeline de resolução total da impressão, e não de uma captura de tela da visualização, e o arquivo original nunca é modificado.</p>
+{{figure:designer|O Editor de etiquetas com o menu Exportar em sua barra de ferramentas, ao lado de Salvar e Visualizar|No Editor de etiquetas, Exportar está na barra de ferramentas.}}
+
+<h2>Para onde exportar</h2>
+<table>
+  <tr><th>Área</th><th>Como</th><th>Formatos</th></tr>
+  <tr><td>Importar e converter</td>Botões <td><strong>PDF</strong> e <strong>PNG</strong> na etapa 03.</td><td>PDF, PNG</td></tr>
+  <tr><td>Editor de etiquetas</td>Menu <td><strong>Exportar</strong> na barra de ferramentas.</td><td>PDF, PNG, SVG, ZPL, TSPL</td></tr>
+  <tr><td>Editor de etiquetas, uma folha de etiquetas</td><td><strong>Arquivo → Imprimir em uma folha… → Salvar como PDF</strong>.</td><td>PDF (qualquer tamanho de papel suportado pela impressora; A4, Carta ou Ofício sem ele)</td></tr>
+</table>
+<p>A exportação funciona <em>sem impressora</em>. Um seletor de arquivos pergunta onde salvar, e o arquivo é gravado com segurança: ele é criado com um nome temporário e movido para o lugar somente quando concluído, de modo que uma exportação com falha nunca deixa um arquivo escrito pela metade.</p>
+
+<h2>Os formatos</h2>
+<table>
+  <tr><th>Formato</th><th>O que você ganha</th><th>Bom para</th></tr>
+  <tr><td><strong>PDF</strong></td><td>Uma página cujo tamanho é exatamente o tamanho da sua etiqueta. A página contém o rótulo finalizado como uma imagem no DPI escolhido.</td><td>Arquivar, enviar por e-mail ou imprimir de outro programa.</td></tr>
+  <tr><td><strong>PNG</strong></td><td>O rótulo como uma imagem na resolução escolhida (203, 300 ou 600 DPI), com o DPI gravado no arquivo.</td><td>Visualizações, documentos e outros softwares.</td></tr>
+  <tr><td><strong>SVG</strong> (desenhos)</td><td>Um documento SVG com o rótulo incorporado como uma imagem rasterizada. Ele mantém o tamanho físico, mas não é uma arte vetorial editável.</td><td>Colocar uma etiqueta em um programa de layout de página no tamanho certo.</td></tr>
+  <tr><td><strong>ZPL</strong> (projetos)</td><td>Um arquivo de texto de comandos ZPL II que desenha o rótulo como um bitmap.</td><td>Impressoras compatíveis com Zebra que você alimenta diretamente com ZPL.</td></tr>
+  <tr><td><strong>TSPL</strong> (projetos)</td><td>Um arquivo de comandos TSPL que define o tamanho do rótulo e desenha o rótulo como um bitmap.</td><td>Impressoras TSPL, como muitas impressoras de etiquetas de remessa 4 × 6 de baixo custo, que você alimenta TSPL diretamente.</td></tr>
+</table>
+<div class="callout note"><p>Com a <a href="designer.html#rotated-printing">impressão girada</a> ativada, ZPL e TSPL são girados 90° como uma impressão, para que se ajustem ao estoque de etiquetas. PDF, PNG e SVG mantêm o design com a mesma aparência na tela.</p></div>
+<div class="callout note"><p>Como as exportações são bitmaps, o texto em PDF ou SVG não pode ser selecionado ou pesquisado. Guarde o arquivo <code>.thermalprint</code> se quiser editar a etiqueta mais tarde. As exportações nunca incluem o <a href="designer.html#label-footer">rodapé da etiqueta</a>; ele é adicionado somente quando um design é impresso.</p></div>
+
+<h2 id="printing-raw-zpl">Impressão ZPL ou TSPL bruto</h2>
+<p>A maioria das impressoras é usada através do driver normal e o ThermalPrint envia um PDF para elas. Algumas impressoras de etiquetas também aceitam sua própria linguagem de comando diretamente por meio de uma <strong>fila bruta</strong>, que ignora o driver. As impressoras compatíveis com Zebra usam <strong>ZPL</strong>. Muitas impressoras de etiquetas de remessa 4 × 6 de baixo custo usam <strong>TSPL</strong>; verifique as especificações ou o manual da impressora para descobrir de que se trata.</p>
+<ol>
+  <li><strong>Crie uma fila bruta</strong> para a impressora na configuração da impressora do seu sistema (uma fila que transmite os dados diretamente). Uma fila de PDF normal não funcionará para impressão bruta.</li>
+  <li>No Editor de etiquetas, abra <strong>Exportar</strong> e escolha <strong>Imprimir usando ZPL bruto</strong> ou <strong>Imprimir usando TSPL bruto</strong>. <strong>Imprimir através do driver da impressora</strong> desativa a impressão bruta novamente.</li>
+  <li>Escolha a fila bruta no Central de impressão e pressione <strong>Imprimir</strong>.</li>
+</ol>
+<ul>
+  <li>A barra de status lembra você de verificar a compatibilidade da impressora e o tamanho da etiqueta carregada.</li>
+  <li>ZPL e TSPL da ThermalPrint são um bitmap de toda a etiqueta, portanto as fontes e os códigos de barras parecem exatamente como na visualização.</li>
+  <li>O TSPL define o tamanho da etiqueta, mas deixa a configuração de espaço ou marca preta para a impressora, portanto, calibre primeiro a impressora para suas etiquetas, usando o botão de alimentação ou seu próprio utilitário.</li>
+  <li>O deslocamento de alinhamento não se aplica à impressão bruta; ajuste a posição no design.</li>
+  <li>A impressão em lote e as reimpressões do histórico de impressão usam o mesmo idioma em que a etiqueta foi enviada.</li>
+</ul>
+<div class="callout warning"><p>Enviar ZPL ou TSPL para uma impressora que não o entende pode imprimir páginas com caracteres ilegíveis. Use apenas uma linguagem bruta compatível com a sua impressora.</p></div>
+
+<h2>Limites</h2>
+<ul>
+  <li>A saída superior a 45 megapixels é recusada: US Legal ajusta-se a 600 DPI. Para papel maior, diminua o DPI ou o tamanho.</li>
+  <li>Uma etiqueta que seria cortada não poderá ser exportada até que o layout seja corrigido.</li>
+  <li>Um design em que um código de barras ou código QR se sobrepõe a outro objeto também não pode ser exportado. Afaste os objetos; consulte <a href="designer.html#overlap-warning">Quando um código se sobrepõe a outro objeto</a>.</li>
+</ul>

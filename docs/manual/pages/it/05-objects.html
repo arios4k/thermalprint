@@ -1,0 +1,159 @@
+<!--
+title: Oggetti
+group: The app
+summary: Testo, codici a barre, codici QR, forme e immagini, con ogni impostazione.
+-->
+<p>Un'etichetta è composta da <strong>oggetti</strong>. Questa pagina copre ogni tipo, quindi le cose che tutti condividono: posizione, dimensione, rotazione e ordine.</p>
+
+<h2>Impostazioni condivise da ogni oggetto</h2>
+<table>
+  <tr><th>Impostazioni</th><th>Significato</th></tr>
+  <tr><td><strong>X</strong>, <strong>Y</strong></td><td>Distanza dell'angolo superiore sinistro dell'oggetto dall'angolo superiore sinistro dell'etichetta, in millimetri.</td></tr>
+  <tr><td><strong>W</strong>, <strong>H</strong></td><td>Larghezza e altezza in millimetri.</td></tr>
+  <tr><td><strong>Rotazione</strong></td><td>Gradi in senso orario, qualsiasi valore comprese le frazioni. La X e Y di un oggetto ruotato descrivono la scatola che lo contiene.</td></tr>
+  <tr><td><strong>Avanti</strong> / <strong>Indietro</strong></td><td>Sposta l'oggetto su o giù di un livello. Gli oggetti più in alto nella pila coprono quelli sottostanti.</td></tr>
+  <tr><td><strong>Ruota di 90°</strong>, <strong>Capovolgi orizzontalmente</strong>, <strong>Capovolgi verticalmente</strong></td><td>Un quarto di giro in senso orario e immagini speculari. I pulsanti di rotazione rimangono premuti mentre è attiva la rotazione e la rotazione viene applicata prima della rotazione.</td></tr>
+  <tr><td><strong>Centra sull'etichetta</strong></td><td>Centra l'oggetto orizzontalmente o verticalmente sull'etichetta.</td></tr>
+  <tr><td><strong>Blocca posizione e dimensione</strong></td><td>Protegge l'oggetto dallo spostamento, dal ridimensionamento, dalla rotazione o dall'eliminazione sull'area di disegno. Le altre impostazioni rimangono modificabili solo dopo averlo sbloccato.</td></tr>
+  <tr><td><strong>Duplica</strong></td><td>Crea una copia dell'oggetto (<kbd>Ctrl</kbd>+<kbd>D</kbd>).</td></tr>
+  <tr><td><strong>Elimina</strong></td><td>Lo rimuove (<kbd>Delete</kbd>).</td></tr>
+</table>
+<p><strong>Copia e incolla</strong> (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>) lavora su uno o più oggetti selezionati. Tutto può essere annullato con <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+
+<h2>Testo</h2>
+{{figure:designer-text|Il Editor etichette con un oggetto testo indirizzo selezionato e le relative impostazioni di testo nel pannello delle proprietà|Un oggetto di testo selezionato. Il pannello mostra il testo, le dimensioni, il grassetto e l'allineamento.}}
+<p>Fai clic sullo strumento <strong>T</strong> per aggiungere una casella di testo con la dicitura <em>Il tuo testo</em>. Modificalo nel pannello delle proprietà. Lo strumento <strong>indirizzo</strong> aggiunge un blocco di tre righe pronto per nome, via e città.</p>
+<table>
+  <tr><th>Impostazioni</th><th>Significato</th></tr>
+  <tr><td><strong>Casella di testo</strong> dell'oggetto</td><td>Il testo. Può avere più righe; premi <kbd>Enter</kbd> per una nuova riga.</td></tr>
+  <tr><td>Dimensione carattere</td><td>In punti, da 3 a 300. I numeri più grandi rendono le lettere più alte.</td></tr>
+  <tr><td><strong>Grassetto</strong></td><td>Lettere più pesanti. Ottimo per la stampa termica, che può sbiadire il testo sottile.</td></tr>
+  <tr><td><strong>Corsivo</strong></td><td>Lettere oblique.</td></tr>
+  <tr><td><strong>Inverso</strong></td><td>Lettere bianche su una scatola nera che riempie l'oggetto.</td></tr>
+  <tr><td><strong>Carattere</strong></td><td>L'elenco ha tre gruppi. Vedi <a href="#fonts">Caratteri</a>.</td></tr>
+  <tr><td><strong>Sinistra</strong> / <strong>Centro</strong> / <strong>Destra</strong></td><td>Allineamento all'interno della scatola.</td></tr>
+  <tr><td><strong>Salva nella rubrica</strong></td><td>Mantiene il testo, che prende il nome dalla sua prima riga. Vedi la <a href="objects.html#address-book">Rubrica</a> qui sotto.</td></tr>
+  <tr><td><strong>Avvolgi le file lunghe</strong></td><td>Interrompe le linee negli spazi in modo che si adattino alla larghezza della casella. Anche una sola parola più lunga della scatola è rotta.</td></tr>
+  <tr><td><strong>Riduci per adattarlo alla scatola</strong></td><td>Rende il testo più piccolo, fino a 3 pt, finché non rientra completamente nella casella.</td></tr>
+  <tr><td><strong>Interlinea</strong></td><td>Un moltiplicatore da 0,5 a 3 per lo spazio tra le righe (1 per iniziare).</td></tr>
+  <tr><td><strong>Curva il testo lungo un arco</strong></td><td>Imposta le lettere su un cerchio anziché su una linea retta. Vedi <a href="#curved-text">Testo curvo</a>.</td></tr>
+</table>
+
+<h3 id="curved-text">Testo curvo</h3>
+<p>Seleziona <strong>Curva testo lungo un arco</strong> per impostare le lettere su un cerchio, ovvero il modo in cui le lettere corrono attorno al bordo di un'etichetta rotonda. Vengono visualizzati tre controlli:</p>
+{{figure:designer-curved-text|Un'etichetta rotonda con scritte curve lungo i bordi superiore e inferiore e i controlli della curva nel pannello delle proprietà|Testo curvo selezionato: il riquadro cresce per contenere l'arco e il pannello ne imposta il raggio e gli angoli.}}
+<table>
+  <tr><th>Impostazioni</th><th>Significato</th></tr>
+  <tr><td><strong>Raggio</strong></td><td>Quanto distano le lettere dal centro della casella di testo, in millimetri, misurata rispetto alla linea di base delle lettere.</td></tr>
+  <tr><td><strong>Da</strong></td><td>Dove inizia il testo, in gradi in senso orario dalla parte superiore dell'arco.</td></tr>
+  <tr><td><strong>A</strong></td><td>Dove termina l'arco, in gradi in senso orario dall'alto.</td></tr>
+</table>
+<p>Il testo è centrato tra <strong>Da</strong> e <strong>A</strong> e si restringe quando la parola è troppo lunga per quell'arco, quindi le lettere non si sovrappongono mai né superano le estremità. La casella cresce attorno al suo centro per contenere l'intero arco, quindi puoi rilasciare l'oggetto di testo al centro di un'etichetta rotonda e impostare il raggio sulla distanza del suo bordo.</p>
+<p>Gli angoli vanno in senso orario a partire dalle dodici, quindi da <code>-60°</code> a <code>60°</code> imposta una parola nella parte superiore di un cerchio. Per i caratteri lungo la parte inferiore che si leggono ancora normalmente, esegui l'arco nella direzione opposta: <strong>Da</strong> <code>242°</code> e <strong>A</strong> <code>118°</code>, come fa il modello <strong>Testo con bordo arrotondato</strong>. Ogni riga di un testo su più righe viene eseguita su un proprio cerchio, una dimensione di carattere più in là. Mentre la curva è attiva, <strong>Sinistra</strong> / <strong>Centro</strong> / <strong>Destra</strong>, <strong>Avvolgi linee lunghe</strong>, <strong>Riduci per adattare alla casella</strong> e <strong>Corsivo</strong> non si applicano; <strong>Inverso</strong> funziona come con il testo semplice. Il testo curvo viene visualizzato nell'anteprima, nelle esportazioni PDF e PNG, nel Centro Stampa e sui fogli.</p>
+
+<h3 id="fonts">Caratteri</h3>
+<p>Seleziona un oggetto di testo e fai clic sul pulsante del carattere (mostra il carattere corrente) per aprire <strong>Scegli un carattere</strong>. Il nome di ogni carattere viene disegnato con quel carattere, quindi puoi vedere come appare, con il nome semplice sulla destra. Digita <strong>Cerca caratteri</strong> per restringere l'elenco in base al nome, quindi fai clic su un carattere per utilizzarlo; la finestra si chiude. <kbd>Esc</kbd> oppure il pulsante di chiusura della finestra la chiude senza modificare il carattere. L'elenco ha tre gruppi:</p>
+{{figure:designer-fonts|La finestra Scegli un carattere con una casella di ricerca e il nome di ciascun carattere disegnato con quel carattere: i caratteri incorporati e i caratteri su questo computer|Scegli un carattere: ogni nome è disegnato con il proprio carattere.}}
+<table>
+  <tr><th>Gruppo</th><th>Caratteri</th><th>Su un altro computer</th></tr>
+  <tr><td><strong>Incorporato</strong></td><td><strong>Default (DejaVu Sans)</strong> e cinque caratteri scelti per le etichette: <strong>Condensed</strong> (adatta più testo su una riga, per indirizzi lunghi e nomi di prodotti), <strong>Monospace</strong> (ogni carattere ha la stessa larghezza, per SKU, numeri d'ordine e numeri di serie), <strong>Serif</strong> (un look classico per etichette con nomi, barattoli e regali), <strong>Titolo</strong> (alto e pesante, per parole come FRAGILE o VENDITA) e <strong>Arrotondato</strong> (un aspetto amichevole per i cartellini dei prezzi).</td><td>Sono dotati di ThermalPrint, quindi un disegno viene stampato allo stesso modo su ogni computer.</td></tr>
+  <tr><td><strong>I tuoi caratteri</strong></td><td>Caratteri aggiunti con il pulsante <strong>T</strong> accanto all'elenco, da un file <code>.ttf</code> o <code>.otf</code>. Vengono copiati nella cartella <code>fonts</code> di ThermalPrint.</td><td>Aggiungi lo stesso file di caratteri anche lì.</td></tr>
+  <tr><td><strong>Su questo computer</strong></td><td>I caratteri installati sul tuo computer. Digita <strong>Cerca caratteri</strong> per trovarne uno in base al nome.</td><td>Installa lo stesso carattere anche lì.</td></tr>
+</table>
+<p><strong>Il nuovo testo utilizza l'ultimo carattere scelto.</strong> ThermalPrint ricorda l'ultimo carattere scelto (anche dopo averlo chiuso) e il nuovo testo, gli indirizzi e le voci della rubrica iniziano con esso; finché non ne scegli uno, ovvero <strong>Predefinito (DejaVu Sans)</strong>. Se quel carattere non è più installato, il nuovo testo utilizza il carattere predefinito. La finestra del carattere si apre sempre con il carattere corrente del testo, evidenziato, in modo da poter vedere cosa è in uso e scegliere un vicino.</p>
+<p>Un design memorizza solo il <em>nome</em> del carattere. Quando si sceglie un carattere da <em>I tuoi caratteri</em> o <em>Su questo computer</em>, una nota sotto l'elenco ricorda che è necessario installarlo su un altro computer. Se manca il carattere di un disegno, viene utilizzato il carattere predefinito e una nota lo dice.</p>
+<p><strong>Bold</strong> funziona con il carattere predefinito, Condensed, Monospace e Serif, e con un carattere del computer la cui famiglia ha uno stile Grassetto. Titolo e Arrotondato hanno un peso; per i tuoi caratteri, aggiungi un file in grassetto.</p>
+<div class="callout note"><p>Alcuni caratteri installati possono modificare il loro peso o larghezza (caratteri variabili). ThermalPrint li disegna nel loro stile standard, quindi ciascuno viene elencato una volta. Le raccolte di caratteri (<code>.ttc</code>), i caratteri bitmap e i caratteri realizzati solo per altri sistemi di scrittura (come l'arabo o il tailandese, che non hanno lettere latine) non sono elencati.</p></div>
+<p>A meno che non selezioni <strong>Vai a capo per righe lunghe</strong>, il testo <strong>non va a capo</strong>: ogni riga rimane su una riga, quindi premi <kbd>Enter</kbd> nel punto in cui desideri una nuova riga. Tutto ciò che si estende oltre la casella viene tagliato ai bordi, quindi ingrandisci la casella, seleziona <strong>Riduci per adattarla alla casella</strong> oppure riduci il testo se le lettere scompaiono. I caratteri integrati vengono forniti con ThermalPrint, quindi il testo in essi contenuto appare uguale su ogni computer; è inoltre necessario installare un carattere da <em>I tuoi caratteri</em> o <em>Su questo computer</em> ovunque venga stampato il disegno.</p>
+
+<h3 id="dynamic-text-date-and-serial-number">Testo dinamico: data e numero di serie</h3>
+<p>Due parole speciali vengono sostituite quando viene disegnata l'etichetta, nel testo, nei codici a barre e nei codici QR:</p>
+<table>
+  <tr><th>Scrivi questo</th><th>Stampato come</th></tr>
+  <tr><td><code>${date}</code></td><td>Data di oggi, ad esempio <code>2026-11-07</code>.</td></tr>
+  <tr><td><code>${date:%d/%m/%Y}</code></td><td>La data odierna nel formato scelto, ad esempio <code>07/11/2026</code>. I codici sono i soliti <code>%Y</code> anno, <code>%m</code> mese, <code>%d</code> giorno, <code>%H</code> ora, <code>%M</code> minuto. Un formato non valido viene lasciato così come è scritto.</td></tr>
+  <tr><td><code>${serial}</code></td><td>Il numero di serie dalla scheda <strong>Etichetta</strong> → <strong>Variabile seriale</strong> (1 per iniziare). In un <a href="batch.html">batch</a>, conta uno per ogni riga.</td></tr>
+  <tr><td><code>${serial:4}</code></td><td>Il numero di serie riempito con zero fino a 4 cifre, come <code>0007</code>. La larghezza può essere compresa tra 1 e 12.</td></tr>
+</table>
+<p>Ad esempio, un codice a barre con il valore <code>INV-${serial}</code> codifica <code>INV-1</code>. Il suggerimento sopra la casella di testo ti ricorda: <em>${date} e ${serial} sono dinamici</em>. Le parole in un batch, come <code>${Name}</code>, sono trattate nella <a href="batch.html">stampa in batch</a>.</p>
+
+<h2 id="address-book">Rubrica</h2>
+<p>Lo strumento Rubrica nella tavolozza (la scheda con una persona) elenca gli indirizzi che hai salvato. Fai clic su uno per aggiungerlo all'etichetta come blocco di testo; il pulsante del cestino accanto lo rimuove. Per aggiungerne uno, seleziona un oggetto di testo e premi <strong>Salva in rubrica</strong>; prende il nome dalla sua prima riga e il salvataggio con lo stesso nome lo sostituisce. Il libro contiene fino a 500 indirizzi ed è archiviato in <code>addresses.json</code> (vedi <a href="settings.html#where-your-data-lives">Dove risiedono i tuoi dati</a>).</p>
+
+<h2>Codici a barre</h2>
+<p>Fai clic sullo strumento codice a barre, digita il valore in <strong>Inserisci il codice o riferimento del prodotto reale</strong> e scegli il tipo dal menu a discesa. Passando il mouse su un tipo lo spiega.</p>
+<ul>
+  <li><strong>Mostra valore sotto le barre</strong> stampa il testo leggibile sotto le barre.</li>
+  <li>Rendi l'oggetto sufficientemente largo: se le barre fossero troppo sottili per essere stampate alla risoluzione selezionata, vedrai <em>Il codice a barre è troppo stretto</em>. Allarga l'oggetto o utilizza un valore più breve.</li>
+  <li>I valori più lunghi di 2.048 caratteri vengono rifiutati.</li>
+  <li><strong>Dimensione testo</strong> imposta la dimensione del testo leggibile sotto le barre, in punti; <em>Auto</em> ne sceglie uno adatto. <strong>Il testo sopra le barre</strong> lo sposta in alto.</li>
+  <li>Per EAN-13, EAN-8 e UPC-A, inserire le cifre senza l'ultima e ThermalPrint calcolerà la cifra di controllo; un suggerimento mostra il numero completo che verrà stampato.</li>
+</ul>
+<p>I tipi supportati, cosa accetta ciascuno e quando utilizzarli sono riportati nel <a href="barcodes.html">riferimento ai codici a barre</a>, inclusi <strong>GS1-128</strong> e <strong>GS1 Data Matrix</strong> per le etichette logistiche.</p>
+
+<h2>Codici QR</h2>
+<p>Lo strumento QR aggiunge un codice QR quadrato. Digita il contenuto in <strong>Contenuto QR</strong>; può essere un indirizzo Web, testo semplice o più righe. Il <strong>livello di correzione dell'errore QR</strong> sceglie la quantità di danni a cui il codice sopravvive: Basso, Medio, Quartile o Alto. Una correzione maggiore rende il codice più denso, quindi mantieni l'impostazione predefinita a meno che l'etichetta non venga rovinata. Mantenere l'oggetto quadrato e largo almeno circa 20 mm per una scansione affidabile. Se l'oggetto è troppo piccolo per la quantità di dati, vedrai <em>Il codice QR è troppo piccolo; ingrandire l'oggetto</em>. Per inserire il tuo logo al centro del codice, vedi <a href="#a-logo-in-the-middle">Un logo al centro</a>.</p>
+
+<h3 id="a-logo-in-the-middle">Un logo al centro</h3>
+{{figure:designer-qr-logo|Un codice QR sull'area dell'etichetta con un logo rotondo al centro e il logo nella sezione centrale del pannello delle proprietà|Un codice QR con un logo al centro. La correzione degli errori è bloccata su Alta mentre viene utilizzato il logo.}}
+<p>Molti codici QR portano un piccolo logo al centro. Seleziona un codice QR e utilizza il <strong>Logo al centro</strong> nel pannello delle proprietà:</p>
+<table>
+  <tr><th>Controllo</th><th>Cosa fa</th></tr>
+  <tr><td><strong>Aggiungi logo…</strong> / <strong>Cambia logo…</strong></td><td>Scegli un'immagine PNG, JPEG, WebP o BMP. Le immagini di grandi dimensioni vengono ridotte fino a un massimo di 256 pixel sul lato più lungo prima di essere archiviate nel progetto, quindi il tuo file <code>.thermalprint</code> rimane piccolo.</td></tr>
+  <tr><td><strong>Scegli un logo salvato</strong></td><td>Scegli uno dei tuoi loghi da <em>Simboli e loghi</em> (vedi <a href="designer.html">The Editor etichette</a>). Appare quando ne hai salvato almeno uno.</td></tr>
+  <tr><td><strong>Rimuovi logo</strong></td><td>Rimuove il logo. Il codice torna alla normalità; la correzione degli errori rimane su Alto finché non la modifichi.</td></tr>
+  <tr><td><strong>Dimensione del logo</strong></td><td>La quota della larghezza del codice autorizzata per il logo, dal 10% fino al limite. L'immagine si trova all'interno di questa scatola trasparente con un bordo bianco di un modulo, quindi l'immagine scura non tocca mai i quadrati del codice.</td></tr>
+  <tr><td>Stile bianco e nero, <strong>Taglia</strong>, <strong>Inverti bianco e nero</strong></td><td>Le stesse scelte di un'immagine (vedi <a href="#images-and-logos">Immagini e loghi</a>). Un nuovo logo inizia come <em>Bianco e nero</em>, che viene stampato in modo più nitido su una stampante termica.</td></tr>
+</table>
+<h4>Come vengono mantenute le dimensioni al sicuro</h4>
+<p>Un logo nasconde alcuni quadrati del codice. Un codice QR trasporta dati aggiuntivi in modo che possa ancora essere letto quando alcuni quadrati vengono persi e ThermalPrint assicura che un codice con un logo rimanga leggibile:</p>
+<ul>
+  <li><strong>Viene utilizzata la correzione degli errori più alta.</strong> Mentre è attivo un logo, il livello è impostato su Alto (30%) e la casella del livello è disattivata.</li>
+  <li><strong>Il codice non è mai troppo piccolo.</strong> Con un logo, il codice ha almeno 37×37 quadrati (versione 5), anche per contenuti molto brevi come poche lettere. Ciò inoltre mantiene il logo lontano dai tre grandi quadrati angolari e dalle linee temporali utilizzate dallo scanner per trovare e misurare il codice.</li>
+  <li><strong>La casella del logo ha un limite di dimensione.</strong> Può essere al massimo il <strong>30%</strong> della larghezza del codice, ovvero circa il 9% della sua area. Il limite viene verificato nei test dell'app leggendo i codici renderizzati con un decoder QR, utilizzando i loghi più difficili (nero pieno, rumore, una scacchiera), diverse quantità di contenuto e diverse dimensioni di stampa. I codici continuano a essere letti anche quando il logo viene ingrandito di 8 punti rispetto al limite, quindi il limite lascia un margine per la stampa sfocata e le normali fotocamere dei telefoni. Chiedere più del limite dà sempre il limite.</li>
+  <li><strong>Il codice deve essere stampato abbastanza grande.</strong> Un codice con un logo necessita di quadrati di almeno 0,4 mm circa. Quando il tuo oggetto QR è più stretto, una nota rossa sotto il cursore delle dimensioni ti dice quanto deve essere largo. Se l'oggetto è così piccolo che sotto tre punti stampati ci sarebbe un quadrato, l'etichetta non viene disegnata e vedi <em>Il codice QR è troppo piccolo per un logo; ingrandire l'oggetto o rimuovere il logo</em>, invece di stampare un codice che potrebbe non essere scansionato.</li>
+</ul>
+<div class="callout note"><p>Anche con queste protezioni, <strong>scansiona un'etichetta stampata con il telefono</strong> prima di stampare un intero rotolo. Stampanti, etichette e fotocamere differiscono.</p></div>
+<h3>Costruire il contenuto</h3>
+<p>Apri <strong>Crea contenuto</strong> nella casella del contenuto QR per compilarlo da un modulo invece di digitare tu stesso la sintassi speciale. Scegli il genere, compila i campi e premi <strong>Utilizza questo contenuto</strong>; un campo che non può funzionare è segnalato in rosso.</p>
+<table>
+  <tr><th>Gentile</th><th>Campi</th><th>Memorizzato come</th></tr>
+  <tr><td><strong>Sito web</strong></td><td>Indirizzo web. <code>https://</code> viene aggiunto quando manca; sono accettati solo http e https.</td><td>L'indirizzo.</td></tr>
+  <tr><td><strong>WiFi</strong></td><td>Nome rete, password, WPA/WEP/nessuna password, rete nascosta.</td><td>Un codice di accesso <code>WIFI:</code> offerto dai telefoni per partecipare.</td></tr>
+  <tr><td><strong>Scheda contatto</strong></td><td>Nome, organizzazione, telefono, email, sito web, indirizzo.</td><td>Una vCard che i telefoni offrono per il salvataggio.</td></tr>
+  <tr><td><strong>E-mail</strong></td><td>Indirizzo, oggetto, messaggio.</td><td>Un collegamento <code>mailto:</code>.</td></tr>
+  <tr><td><strong>Numero di telefono</strong></td><td>Il numero.</td><td>Un collegamento <code>tel:</code>.</td></tr>
+</table>
+
+<h2>Forme</h2>
+<table>
+  <tr><th>Forma</th><th>Usa</th></tr>
+  <tr><td>Rettangolo, ellisse</td><td>Riquadri, cornici ed evidenziazioni. Seleziona <strong>Riempito</strong> per una forma nera solida.</td></tr>
+  <tr><td>Linea</td><td>Una linea retta che attraversa la sua scatola.</td></tr>
+  <tr><td>Divisori orizzontali e verticali</td><td>Regole sottili che separano le sezioni di un'etichetta.</td></tr>
+</table>
+<p>La larghezza del tratto è impostata in millimetri (da 0,05 a 20 mm). Le stampanti termiche stampano solo in nero, quindi utilizza un tratto di almeno 0,3 mm affinché le linee vengano stampate in modo nitido.</p>
+
+<h2>Immagini e loghi</h2>
+<p>Lo strumento immagine ti consente di scegliere un file PNG, JPEG, TIFF, BMP o WebP (fino a 9 MB). L'immagine è <em>incorporata</em> nel disegno, quindi puoi spostare il disegno su un altro computer senza il file originale. Ridimensionare l'oggetto per adattarlo; l'immagine mantiene le sue proporzioni all'interno della scatola. Le immagini a colori vengono stampate in bianco e nero su una stampante termica, quindi un logo ad alto contrasto ha un aspetto migliore.</p>
+{{figure:designer-image|Un'immagine selezionata in Editor etichette con le impostazioni di modalità immagine, contrasto e inversione nel pannello delle proprietà|Opzioni immagine. La tela mostra il risultato della modalità scelta.}}
+<table>
+  <tr><th>Impostazioni</th><th>Significato</th></tr>
+  <tr><td><strong>Originale/Bianco e nero/Dithered</strong></td><td><em>Originale</em> lascia la conversione nel driver della stampante. <em>Bianco e nero</em> rende ogni pixel bianco o nero attorno al <strong>Taglio</strong>. <em>Dithered</em> utilizza la diffusione degli errori, che mantiene l'ombreggiatura nelle foto.</td></tr>
+  <tr><td><strong>Contrasto</strong></td><td>Da −100% a 100%. Applicato prima della conversione.</td></tr>
+  <tr><td><strong>Tagliatura</strong></td><td>Solo per bianco e nero: pixel più scuri del nero di questa stampa.</td></tr>
+  <tr><td><strong>Inverti bianco e nero</strong></td><td>Scambia bianco e nero. Le aree trasparenti rimangono tali.</td></tr>
+  <tr><td><strong>Ripristina le regolazioni dell'immagine</strong></td><td>Riporta tutto quanto sopra ai valori predefiniti.</td></tr>
+</table>
+
+<h3 id="symbols-and-logos">Simboli e loghi</h3>
+<p>Lo strumento triangolo di avvertenza nella palette (<strong>Simboli e loghi</strong>) aggiunge simboli di spedizione già pronti come immagini: <em>Fragile</em>, <em>Questo lato verso l'alto</em>, <em>Mantieni asciutto</em>, <em>Riciclaggio</em>, <em>Pericolo</em>, <em>Non impilare</em>, <em>Mantieni il fresco</em>, <em>Tenere fuori luce solare</em> e <em>Pacchetto</em>. Sono disegnati in nero e stampati in modo nitido in qualsiasi dimensione. Come qualsiasi immagine, puoi ridimensionarle e verranno salvate, stampate ed esportate con l'etichetta. Sotto <strong>I tuoi loghi</strong> ci sono le immagini che hai conservato: seleziona un'immagine e premi <strong>Salva come logo</strong> per aggiungerla all'elenco per ogni etichetta futura (vengono archiviate come file PNG in una cartella <code>logos</code>, fino a 60). Il pulsante del cestino accanto a un logo lo rimuove.</p>
+
+<h2>Suggerimenti per il layout</h2>
+<ul>
+  <li>Lasciare almeno 2 mm tra gli oggetti e il bordo dell'etichetta; molte stampanti non riescono a stampare fino al bordo.</li>
+  <li>Utilizza <em>Mostra griglia</em>, <em>Allinea alla griglia</em> e <em>Guide intelligenti</em> per allineare rapidamente le cose e i tasti freccia per regolazioni precise.</li>
+  <li>Blocca le parti di un disegno che non devono muoversi, come un logo.</li>
+  <li>Utilizza <strong>Visualizza → Metti a fuoco tela</strong> (nasconde i pannelli) per vedere l'etichetta più grande mentre la disponi.</li>
+  <li>Seleziona diversi oggetti con <kbd>Shift</kbd>+clic e premi <kbd>Ctrl</kbd>+<kbd>C</kbd> e <kbd>Ctrl</kbd>+<kbd>V</kbd> per copiare un intero gruppo.</li>
+</ul>

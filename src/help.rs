@@ -299,22 +299,77 @@ pub fn external_link(ui: &mut egui::Ui, label: &str, url: &str) {
 }
 
 /// The published user manual, and the page that explains each part of the app.
+/// Each translated manual lives in a folder named for its language; English is at the root.
 pub const MANUAL_URL: &str = "https://arios4k.github.io/thermalprint/manual/";
 
+pub fn manual_language(language: crate::i18n::Resolved) -> &'static str {
+    use crate::i18n::Resolved;
+    match language {
+        Resolved::English => "",
+        Resolved::Spanish => "es/",
+        Resolved::German => "de/",
+        Resolved::French => "fr/",
+        Resolved::Portuguese => "pt/",
+        Resolved::Italian => "it/",
+    }
+}
+
+pub fn manual_page_for(language: crate::i18n::Resolved, page: &str) -> String {
+    format!("{MANUAL_URL}{}{page}", manual_language(language))
+}
+
+/// The manual page in the interface language, so help opens in the reader's language.
 pub fn manual_page(page: &str) -> String {
-    format!("{MANUAL_URL}{page}")
+    manual_page_for(crate::i18n::active(), page)
 }
 
 #[cfg(test)]
 mod manual_link_tests {
     use super::*;
+    use crate::i18n::Resolved;
 
     #[test]
     fn manual_links_point_into_the_published_manual() {
-        assert_eq!(manual_page(""), MANUAL_URL);
+        assert_eq!(manual_page_for(Resolved::English, ""), MANUAL_URL);
         assert_eq!(
-            manual_page("designer.html"),
+            manual_page_for(Resolved::English, "designer.html"),
             "https://arios4k.github.io/thermalprint/manual/designer.html"
         );
+    }
+
+    #[test]
+    fn the_manual_follows_the_system_locale() {
+        // The whole path from a system locale to the published manual edition.
+        for (locale, folder) in [
+            ("en_US.UTF-8", ""),
+            ("es_MX.UTF-8", "es/"),
+            ("de_DE.UTF-8", "de/"),
+            ("fr_FR.UTF-8", "fr/"),
+            ("pt_BR.UTF-8", "pt/"),
+            ("it_IT.UTF-8", "it/"),
+            ("C", ""),
+        ] {
+            assert_eq!(
+                manual_page_for(crate::i18n::detect(locale), "index.html"),
+                format!("https://arios4k.github.io/thermalprint/manual/{folder}index.html"),
+                "{locale} should open the {folder:?} manual"
+            );
+        }
+    }
+
+    #[test]
+    fn every_language_opens_its_own_manual() {
+        for (language, folder) in [
+            (Resolved::Spanish, "es"),
+            (Resolved::German, "de"),
+            (Resolved::French, "fr"),
+            (Resolved::Portuguese, "pt"),
+            (Resolved::Italian, "it"),
+        ] {
+            assert_eq!(
+                manual_page_for(language, "designer.html"),
+                format!("https://arios4k.github.io/thermalprint/manual/{folder}/designer.html")
+            );
+        }
     }
 }

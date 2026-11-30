@@ -33,7 +33,7 @@ class ManualTests(unittest.TestCase):
             '<details class="toc-m">', "<article>", '<nav class="pager"', '<aside class="toc"',
             '<p class="byline">By <a href="https://github.com/arios4k">Alexis Rios-Negron</a>',
             "Written by Alexis Rios-Negron", "Report a problem with this manual", "MIT License",
-            '<script src="manual.js">', '<link rel="stylesheet" href="style.css">',
+            '<script src="manual.js"', '<link rel="stylesheet" href="style.css">',
         ]
         self.assertGreaterEqual(len(self.pages), 12)
         for page in self.pages:
@@ -103,7 +103,9 @@ class ManualTests(unittest.TestCase):
         self.assertEqual(len(re.findall(r"^import tomllib|^from tomllib", source, re.M)), 0)
 
     def test_headings_get_unique_anchor_ids(self):
-        body, heads = build_manual.convert('<h2>Same</h2><h2>Same</h2><h3 id="x">Mine</h3>')
+        body, heads = build_manual.convert(
+            '<h2>Same</h2><h2>Same</h2><h3 id="x">Mine</h3>', "Link to this section"
+        )
         self.assertEqual([ident for _, ident, _ in heads], ["same", "same-2", "x"])
         self.assertIn('href="#same-2"', body)
 
@@ -118,10 +120,69 @@ class ManualTests(unittest.TestCase):
                 build_manual.parse_page(page)
 
     def test_missing_images_and_missing_alt_text_fail_the_build(self):
+        chrome = build_manual.CHROME["en"]
         with self.assertRaises(build_manual.ManualError):
-            build_manual.expand_shortcodes("{{figure:missing|alt|caption}}", {"other"}, "t.html", [])
+            build_manual.expand_shortcodes("{{figure:missing|alt|caption}}", {"other"}, "t.html", [], chrome, "")
         with self.assertRaises(build_manual.ManualError):
-            build_manual.expand_shortcodes("{{image:other||caption}}", {"other"}, "t.html", [])
+            build_manual.expand_shortcodes("{{image:other||caption}}", {"other"}, "t.html", [], chrome, "")
+
+    def test_every_language_publishes_the_same_pages(self):
+        self.assertEqual(len(build_manual.LANGUAGES), 6)
+        for code, folder, _, _ in build_manual.LANGUAGES:
+            directory = self.output / folder if folder else self.output
+            for page in self.pages:
+                self.assertTrue((directory / page["file"]).exists(), f"{code}: {page['file']}")
+
+    def test_translated_pages_declare_their_language_and_offer_every_language(self):
+        for code, folder, _, html_lang in build_manual.LANGUAGES:
+            directory = self.output / folder if folder else self.output
+            text = (directory / "index.html").read_text()
+            self.assertIn(f'<html lang="{html_lang}">', text)
+            self.assertIn('rel="alternate" hreflang="es"', text)
+            prefix = "../" if folder else ""
+            for other, other_folder, _, _ in build_manual.LANGUAGES:
+                target = f"{other_folder}/index.html" if other_folder else "index.html"
+                self.assertIn(f'href="{prefix}{target}"', text, f"{code} needs a link to {other}")
+            self.assertIn('aria-current="true"', text)
+
+    def test_each_language_has_its_own_search_index(self):
+        for code, folder, _, _ in build_manual.LANGUAGES:
+            if not folder:
+                continue
+            index = json.loads((self.output / folder / "search.json").read_text())
+            self.assertEqual({entry["url"] for entry in index}, {p["file"] for p in self.pages})
+            self.assertTrue(all(entry["text"] and entry["title"] for entry in index))
+
+    def test_translations_keep_the_english_structure(self):
+        # Same figures, same explicit heading ids and links: a translation may only change text.
+        english_pages = build_manual.load_pages("en")
+        for code, folder, _, _ in build_manual.LANGUAGES[1:]:
+            translated_pages = {p["file"]: p for p in build_manual.load_pages(code)}
+            self.assertEqual(set(translated_pages), {p["file"] for p in english_pages})
+            for page in english_pages:
+                english = page["source"].read_text()
+                translated = translated_pages[page["file"]]["source"].read_text()
+                self.assertNotEqual(translated, english, f"{code}/{page['file']} is untranslated")
+                self.assertEqual(
+                    re.findall(r"\{\{figure:([a-z0-9-]+)", translated),
+                    re.findall(r"\{\{figure:([a-z0-9-]+)", english),
+                    f"{code}/{page['file']} changes the figures",
+                )
+                self.assertEqual(
+                    re.findall(r'<h[2-6][^>]*id="([^"]+)"', translated),
+                    re.findall(r'<h[2-6][^>]*id="([^"]+)"', english),
+                    f"{code}/{page['file']} changes heading ids",
+                )
+                # The translated index links back to the English edition; every other link
+                # must still be the English one, so no translation can invent a page.
+                translated_links = [
+                    href for href in re.findall(r'href="([^"#]+)', translated) if not href.startswith("..")
+                ]
+                self.assertEqual(
+                    sorted(translated_links),
+                    sorted(re.findall(r'href="([^"#]+)', english)),
+                    f"{code}/{page['file']} changes links",
+                )
 
 
 if __name__ == "__main__":

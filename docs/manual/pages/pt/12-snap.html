@@ -1,0 +1,54 @@
+<!--
+title: Usar o Snap
+group: Settings and data
+summary: Impressão, pastas monitoradas, inicialização em segundo plano, designs salvos e dados privados do Snap.
+-->
+<p>O Snap é executado dentro de uma sandbox protegida ("confinamento estrito"). Isso mantém seu sistema seguro e significa que algumas coisas funcionam de maneira um pouco diferente dos pacotes APT e Fedora.</p>
+{{figure:import-background|A guia Automação de Importar e Converter, com impressão em segundo plano e configurações de monitoramento de pasta|Pastas monitoradas e impressão em segundo plano são definidas em Importar e Converter, como em todos os pacotes.}}
+
+<h2>O que funciona sem configuração</h2>
+<ul>
+  <li>Impressão, através da conexão de impressão que acompanha a instalação do Snap Store.</li>
+  <li>Ler e salvar arquivos em sua <strong>pasta inicial</strong> (incluindo Documentos, Downloads e Área de Trabalho).</li>
+  <li>Abrir arquivos que você escolher no seletor de arquivos, onde quer que estejam.</li>
+  <li>O tema do sistema, o modo escuro e o idioma do sistema.</li>
+</ul>
+<p>Para ver o que está conectado, execute <code>snap connections thermalprint</code>.</p>
+
+<h2>Se a impressão não estiver conectada</h2>
+<p>Normalmente a conexão de impressão acontece automaticamente. Caso contrário (por exemplo, com um pacote que você instalou manualmente), o ThermalPrint informa na barra de status e no Centro de Impressão, com o comando exato:</p>
+<pre><code>sudo snap connect thermalprint:cups cups:cups</code></pre>
+<p>Se o Snap <code>cups</code> estiver faltando, instale-o primeiro com <code>sudo snap install cups</code>.</p>
+
+<h2>Salvar em unidades USB e outros discos</h2>
+<p>O Snap não consegue ver unidades removíveis até que você permita. Isso é opcional e necessário apenas se você quiser salvar ou abrir arquivos diretamente no armazenamento externo:</p>
+<pre><code>sudo snap connect thermalprint:removable-media</code></pre>
+
+<h2 id="saved-designs-and-double-click-opening">Desenhos salvos e abertura com duplo clique</h2>
+<p>Um Snap não pode registrar um novo tipo de arquivo em sua área de trabalho. Se você tiver apenas o Snap instalado (sem pacote APT ou Fedora), execute isto <strong>uma vez a partir de um terminal normal</strong>, não de dentro do Snap, para abrir os arquivos <code>.thermalprint</code> no ThermalPrint ao clicar duas vezes neles:</p>
+<pre><code>/snap/thermalprint/current/usr/share/doc/thermalprint/register-mime.sh</code></pre>
+<p>O auxiliar também copia o ícone do arquivo em suas pastas de ícones de usuário, incluindo a pasta do seu tema de ícone atual, para que temas como o Zorin o mostrem. Reinicie seu gerenciador de arquivos depois (<code>nautilus -q</code>). Um Snap não pode instalar um miniaturador de visualização, portanto, as instalações somente do Snap mostram o ícone, não uma imagem do rótulo. Ele reivindica apenas <code>.thermalprint</code> arquivos, nunca PDFs, imagens ou outros arquivos JSON. Ele precisa de <code>shared-mime-info</code> e <code>xdg-utils</code>, que a maioria dos desktops já possui. O script se recusa a ser executado se for iniciado dentro do Snap.</p>
+
+<h2 id="folders-and-the-watch-folder">Pastas e a pasta monitorada</h2>
+<table>
+  <tr><th>Pasta</th><th>Funciona no Snap?</th></tr>
+  <tr><td>Sua pasta pessoal e subpastas normais (Downloads, Documentos)</td><td>Sim.</td></tr>
+  <tr><td>Uma pasta escolhida no seletor de arquivos</td><td>Sim.</td></tr>
+  <tr><td>Pastas ocultas (aquelas que começam com um ponto, como <code>~/.cache</code>)</td><td>Não. O Snap não consegue lê-los.</td></tr>
+  <tr><td>Outros discos, <code>/media</code>, <code>/mnt</code></td><td>Somente depois que <code>removable-media</code> estiver conectado.</td></tr>
+</table>
+<p>Quando você escolhe uma pasta que o Snap não consegue ler, a seção <a href="automation.html#watching-a-folder">Visualizar uma pasta</a> mostra uma dica explicando o motivo, e a visualização permanece desativada.</p>
+
+<h2 id="background-and-startup">Impressão em segundo plano e inicialização</h2>
+<p>O Snap suporta a mesma <a href="automation.html#background-printing">impressão em segundo plano</a> opcional, controles de bandeja e inicialização no login que o pacote nativo do Linux. Abra <strong>Importar e converter → Automação → Impressão em segundo plano</strong>, ative <strong>Continuar executando quando a janela for fechada</strong> e, opcionalmente, <strong>Iniciar no login</strong>.</p>
+<p>Sua área de trabalho deve fornecer um host de bandeja StatusNotifier/AppIndicator. Caso contrário, o ThermalPrint mantém sua janela visível e explica que falta suporte à bandeja. O Snap declara a conexão de bandeja padrão <code>unity7</code>; verifique com <code>snap connections thermalprint</code> se a área de trabalho tiver suporte para bandeja, mas o ícone não estiver disponível. O computador deve estar ativado e conectado, e a pasta monitorada deve permanecer acessível dentro do confinamento.</p>
+<p>Fechar a janela mantém o mesmo processo em execução; escolher <strong>Sair</strong> interrompe o processo. A inicialização do login inicia o mesmo aplicativo em segundo plano, em vez de instalar um serviço do sistema. Desativar a opção de plano de fundo desativa sua entrada de inicialização. Registros duplicados, perfis de ações e histórico permanecem nos dados privados do Snap e separados das instalações nativas.</p>
+
+<h2>Abrindo este manual e links da web</h2>
+<p>O botão Ajuda abre o manual no seu navegador padrão. Isso usa a permissão de rede do Snap apenas para entregar o link ao seu navegador; ThermalPrint não baixa nada sozinho.</p>
+
+<h2>Onde o Snap guarda seus dados</h2>
+<p>Preferências, perfis de impressora, histórico de impressão e seus próprios modelos, logotipos, fontes e catálogo de endereços são armazenados na própria pasta do Snap, para que não se misturem com os dados de uma instalação que não seja do Snap. As configurações feitas em uma instalação não Snap não são copiadas. Consulte <a href="settings.html#where-your-data-lives">Configurações e privacidade</a> para ver os caminhos.</p>
+
+<h2>Snap canais</h2>
+<p>A versão Store rastreia o canal <code>stable</code> e se atualiza em segundo plano. Para voltar para uma versão anterior, execute <code>sudo snap revert thermalprint</code>.</p>

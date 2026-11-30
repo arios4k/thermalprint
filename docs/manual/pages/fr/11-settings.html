@@ -1,0 +1,113 @@
+<!--
+title: Réglages et confidentialité
+group: Settings and data
+summary: Ce que ThermalPrint mémorise, où il est stocké, les limites intégrées et comment vos données sont traitées.
+-->
+<p>ThermalPrint n'a pas de fenêtre de paramètres. Il mémorise vos choix au fur et à mesure que vous les faites, dans de petits fichiers texte dans votre dossier personnel. Vous pouvez les lire ou les supprimer à tout moment.</p>
+{{figure:print-center-stock|L'onglet Étiquettes du Centre d’impression, avec les profils enregistrés répertoriés et celui actif marqué|Les profils de stock enregistrés sont mémorisés par imprimante ; celui qui est actif est également mémorisé.}}
+
+<h2>Ce dont on se souvient</h2>
+<table>
+  <tr><th>Quoi</th><th>Vous vous souvenez ?</th></tr>
+  <tr><td>Imprimante sélectionnée, support, résolution, taille, DPI, rotation, marge, échelle, copies</td><td>Oui, et conservé séparément pour chaque imprimante.</td></tr>
+  <tr><td>Décalages d'alignement</td><td>Oui, par imprimante.</td></tr>
+  <tr><td>Marge de sécurité (0 à 10 mm)</td><td>Oui, par imprimante. Désactivé (0) par défaut.</td></tr>
+  <tr><td>Pied de page d'étiquette dans Concepteur d’étiquettes : message, code QR et alignement</td><td>Oui, jusqu'à ce que vous appuyiez sur <strong>Réinitialiser le pied de page</strong>. Désactivé par défaut. Cela s'applique uniquement aux étiquettes que vous concevez ; les étiquettes importées ne l'obtiennent jamais.</td></tr>
+  <tr><td>La police que vous avez choisie en dernier pour le texte</td><td>Oui. Le nouveau texte commence par cela.</td></tr>
+  <tr><td>Barre latérale réduite ou développée</td><td>Oui.</td></tr>
+  <tr><td>Surveiller le dossier et savoir s'il est activé</td><td>Oui.</td></tr>
+  <tr><td>Déplacer les étiquettes imprimées vers un dossier Traité</td><td>Oui. Désactivé par défaut.</td></tr>
+  <tr><td>Imprimante pour étiquettes surveillées</td><td>Oui. Imprimante actuelle par défaut.</td></tr>
+  <tr><td>Profils de stock d'étiquettes nommés</td><td>Oui. Jusqu'à 50 profils, chacun avec son imprimante ; une imprimante peut en avoir plusieurs. Le profil actif est également mémorisé.</td></tr>
+  <tr><td>Continuer à fonctionner lorsque la fenêtre est fermée / Démarrer à la connexion</td><td>Oui. Les deux sont désactivés par défaut. Le mode arrière-plan nécessite un plateau de bureau utilisable ; le démarrage est un paramètre d'adhésion distinct.</td></tr>
+  <tr><td>Protection automatique contre les doublons d'impression</td><td>Oui. Jusqu'à 10 000 enregistrements de contenu, y compris les soumissions incertaines. Ceux-ci survivent aux redémarrages et sont distincts de l'historique d'impression.</td></tr>
+  <tr><td>Imprimer automatiquement les étiquettes, le filtre de nom de fichier et le nombre maximum par minute</td><td>Oui. <strong>Désactivé par défaut.</strong> Le premier avertissement est mémorisé une fois que vous l'acceptez. La pause n'est <em>pas</em> mémorisée.</td></tr>
+  <tr><td>Ignorer l'examen pour les recadrages automatiques et continuer si une étiquette échoue</td><td>Oui. Les deux sont désactivés par défaut.</td></tr>
+  <tr><td>Liste de contrôle Préparez-vous à imprimer sur l'accueil</td><td>Masqué pour de bon une fois que vous appuyez sur Masquer ceci.</td></tr>
+  <tr><td>Documents récents (jusqu'à 8 emplacements de fichiers)</td><td>Oui.</td></tr>
+  <tr><td>Impressions récentes (jusqu'à 50)</td><td>Oui, dans un fichier séparé, avec les paramètres enregistrés et les instantanés de conception conservés lorsqu'ils sont disponibles.</td></tr>
+  <tr><td>Taille et position de la fenêtre</td><td>Oui.</td></tr>
+  <tr><td>La file d'attente d'impression dans Importer et convertir</td><td>Oui, en tant qu'emplacements de fichiers, pages et recadrages. Au prochain démarrage, vous choisissez <strong>Restaurer</strong> ou <strong>Rejeter</strong>. Les états de révision ne sont pas conservés.</td></tr>
+  <tr><td>Messages récents</td><td>Non. La liste derrière le bouton Messages est effacée lorsque vous quittez.</td></tr>
+  <tr><td>Vos designs d'étiquettes</td><td>Uniquement en tant que <code>.thermalprint</code> fichiers que vous enregistrez vous-même, plus une copie de récupération lorsque les modifications ne sont pas enregistrées.</td></tr>
+  <tr><td>Vos modèles, logos, polices et carnet d'adresses</td><td>Oui, dans les dossiers répertoriés ci-dessous.</td></tr>
+</table>
+
+<h2 id="where-your-data-lives">Où se trouvent vos données</h2>
+<table>
+  <tr><th>Fichier</th><th>Conserves</th><th>Installation normale</th><th>Cliquez</th></tr>
+  <tr><td><code>settings.json</code></td><td>Préférences et profils d'imprimante</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>history.json</code></td><td>Impressions récentes</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>automatic-prints.json</code></td><td>Empreintes digitales de contenu réservées à l'impression automatique</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>templates/</code></td><td>Conceptions enregistrées avec <em>Enregistrer comme modèle…</em></td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>logos/</code></td><td>Images enregistrées avec <em>Enregistrer sous le logo</em></td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>fonts/</code></td><td>Polices que vous avez ajoutées aux objets texte</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>addresses.json</code></td><td>Le carnet d'adresses</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>recovery.thermalprint</code></td><td>Une copie des modifications non enregistrées, supprimée lorsque vous enregistrez ou supprimez</td><td><code>~/.local/share/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint/</code></td></tr>
+  <tr><td><code>app.ron</code></td><td>État de la fenêtre et de l'interface</td><td><code>~/.local/share/org.thermalprint.thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint_thermalprint/</code> (instance Snap par défaut)</td></tr>
+</table>
+<p>Pour repartir à zéro, quittez ThermalPrint et supprimez ces fichiers. Un fichier de paramètres endommagé ou modifié manuellement est vérifié lors de sa lecture : les valeurs impossibles sont corrigées et un fichier illisible est ignoré.</p>
+<p>Sous Windows, les fichiers de configuration utilisent <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, la récupération du concepteur utilise <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> et <code>app.ron</code> utilise <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. Sous Linux, les valeurs personnalisées <code>XDG_CONFIG_HOME</code> et <code>XDG_DATA_HOME</code> peuvent modifier les chemins indiqués ci-dessus.</p>
+<p>Désactivez <strong>Démarrer à la connexion</strong> avant de supprimer les paramètres si vous souhaitez également supprimer l'entrée de démarrage de ThermalPrint. Lorsque le mode arrière-plan est activé, la fermeture de la fenêtre ne quitte pas le processus : choisissez <strong>Quitter</strong> dans le menu de l'application ou de la barre d'état système avant de gérer ses fichiers.</p>
+<p>Un fichier de protection contre les doublons endommagé interrompt l'impression automatique au lieu d'être ignoré, de sorte qu'un enregistrement illisible ne peut pas provoquer silencieusement des tâches répétées. Passez en revue les tâches précédentes avant d'utiliser <strong>Effacer la protection contre les doublons…</strong>. La suppression de l'historique d'impression n'efface pas ces enregistrements.</p>
+<div class="callout note"><p>Les documents récents et les impressions récentes contiennent des <strong>noms et emplacements de fichiers</strong>, ainsi que le contenu d'un dessin imprimé. Utilisez <strong>Effacer l'historique</strong> dans le Centre d’impression avant de partager votre dossier de paramètres.</p></div>
+
+<h2>Confidentialité</h2>
+<ul>
+  <li><strong>Vos étiquettes restent sur votre ordinateur.</strong> Les documents sont traités localement. ThermalPrint ne télécharge rien et ne se connecte à aucun compte de marché ou d'opérateur.</li>
+  <li>Il n'y a <strong>pas de suivi, d'analyse ou de compte</strong>.</li>
+  <li>L'application ouvre votre navigateur Web uniquement lorsque vous appuyez sur un lien ou sur le bouton Aide.</li>
+  <li>Lors de l'impression, les étiquettes sont envoyées au système d'impression de votre ordinateur (ou à l'imprimante réseau que vous avez choisie).</li>
+</ul>
+
+<h2>Limites intégrées</h2>
+<table>
+  <tr><th>Limite</th><th>Valeur</th></tr>
+  <tr><td>Taille du fichier importé</td><td>256 Mo</td></tr>
+  <tr><td>Taille de la page ou de l'image importée</td><td>45 mégapixels</td></tr>
+  <tr><td>Taille de sortie</td><td>45 mégapixels : légal aux États-Unis à 600 DPI (réduisez la résolution ou la taille pour un papier plus grand)</td></tr>
+  <tr><td>Taille de l'étiquette</td><td>10 à 500 mm par côté dans Importer et convertir ; 1 à 2 000 mm dans la toile Designer ; 1 à 2 000 mm de diamètre sur une étiquette ronde</td></tr>
+  <tr><td>Copies</td><td>1 à 999</td></tr>
+  <tr><td>Décalage d'alignement</td><td>−10 à +10 mm</td></tr>
+  <tr><td>CSV par lots</td><td>500 lignes, 64 colonnes, 2 Mo</td></tr>
+  <tr><td>Contenu de code-barres ou QR</td><td>2 048 caractères</td></tr>
+  <tr><td>Image dans un dessin</td><td>9 Mo</td></tr>
+  <tr><td>Logo dans un code QR</td><td>Stocké jusqu'à 256 pixels ; la case transparente fait 10 % à 30 % de la largeur du code</td></tr>
+  <tr><td>Objets dans un seul design</td><td>1 000</td></tr>
+  <tr><td>Taille de police/largeur de ligne</td><td>3 à 300 pts / 0,05 à 20 mm</td></tr>
+  <tr><td>Vos propres modèles/logos/polices</td><td>100/60/50 (polices jusqu'à 20 Mo chacune)</td></tr>
+  <tr><td>Carnet d'adresses</td><td>500 adresses (nom jusqu'à 100 caractères, adresse jusqu'à 600)</td></tr>
+  <tr><td>Plage de numéros</td><td>1 à 10 000 étiquettes par exécution</td></tr>
+  <tr><td>Feuille</td><td>Jusqu'à 50 colonnes et 50 lignes par page, 5 000 étiquettes</td></tr>
+  <tr><td>Espacement des lignes de texte/marge inférieure (longueur automatique)</td><td>0,5 à 3 fois / 0 à 50 mm</td></tr>
+  <tr><td>Dossier à surveiller</td><td>Fichiers jusqu'à 50 Mo ; jusqu'à 20 nouveaux fichiers par chèque ; une vérification toutes les 2 secondes</td></tr>
+  <tr><td>Impression automatique</td><td>1 à 60 étiquettes par minute (10 par défaut) ; un compte à rebours de 5 secondes avant chacun ; un filtre de nom de fichier pouvant contenir jusqu'à 200 caractères</td></tr>
+  <tr><td>Enregistrements en double automatiques/profils de stock nommés</td><td>10 000 / 50</td></tr>
+  <tr><td>Validation de la source de réimpression</td><td>Fichiers sources jusqu'à 50 Mo. Ouvrez des fichiers plus volumineux pour les réviser et imprimez-les manuellement.</td></tr>
+</table>
+<p>Ces limites protègent contre l'épuisement accidentel de la mémoire. Ils ne constituent pas un bac à sable de sécurité pour les fichiers non fiables ; ouvrez les étiquettes uniquement à partir de sources fiables.</p>
+
+<h2 id="round-stock-sizes">Tailles rondes</h2>
+<p>Les étiquettes rondes sont des cercles découpés à l'emporte-pièce, elles n'ont donc qu'une seule mesure : le diamètre. Activez-les dans le Concepteur d’étiquettes avec <strong>Étiquette ronde (découpée)</strong> ; voir les <a href="designer.html#round-labels">Étiquettes rondes</a>. Les <strong>Tailles courantes</strong> sur l'onglet <strong>Étiquette</strong> indiquent les diamètres dans lesquels ces rouleaux sont vendus :</p>
+<table>
+  <tr><th>Stock</th><th>Diamètre</th></tr>
+  <tr><td>1 dans le cercle</td><td>25,4 mm</td></tr>
+  <tr><td>1,5 en cercle</td><td>38,1 mm</td></tr>
+  <tr><td>2 en cercle</td><td>50,8 mm</td></tr>
+  <tr><td>2,25 en cercle</td><td>57,2 mm</td></tr>
+  <tr><td>2,5 en cercle</td><td>63,5 mm</td></tr>
+  <tr><td>3 en cercle</td><td>76,2 mm</td></tr>
+  <tr><td>3,5 en cercle</td><td>88,9 mm</td></tr>
+  <tr><td>4 en cercle</td><td>101,6 mm</td></tr>
+</table>
+<p>Tout diamètre compris entre 1 et 2 000 mm fonctionne également : saisissez-le dans <strong>Diamètre</strong>. L'étiquette est le plus grand cercle que contient la toile carrée, donc ses coins sont imprimés en blanc et seul le cercle atteint l'autocollant.</p>
+Le <p><a href="print-center.html">Centre d’impression</a> répertorie <em>Round 2 in</em>, <em>Round 2,5 in</em> et <em>Round 3 in</em> comme formats de sortie lorsque le pilote de l'imprimante n'offre pas lui-même cette taille ; le 4 en cercle est la même page que <em>4 × 4 en</em>. Sinon choisissez le support qui correspond au rouleau. La note sous la toile indique quand la taille de l'étiquette et le support de l'imprimante diffèrent.</p>
+
+<h2>Variables d'environnement</h2>
+<table>
+  <tr><th>Variable</th><th>Effet</th></tr>
+  <tr><td><code>THERMALPRINT_PDFIUM_DIR</code></td><td>Dossier contenant une bibliothèque PDFium personnalisée. Utilisez <code>libpdfium.so</code> sous Linux ou <code>pdfium.dll</code> sous Windows. Le package Windows inclut déjà PDFium.</td></tr>
+  <tr><td><code>CUPS_SERVER</code></td><td>Sous Linux, utilisez un autre serveur CUPS. Un chemin vers un socket est pris en charge. Les serveurs distants ne sont pas utilisés pour lire les détails de l'imprimante.</td></tr>
+  <tr><td><code>RUST_LOG=thermalprint=debug</code></td><td>Imprimer les détails du diagnostic sur le terminal. Gardez les journaux privés ; ils peuvent inclure des chemins de fichiers.</td></tr>
+  <tr><td><code>LC_ALL</code>, <code>LC_MESSAGES</code>, <code>LANGUAGE</code>, <code>LANG</code></td><td>Définissez les paramètres régionaux sous Linux. Sous Windows, ThermalPrint lit vos paramètres régionaux Windows. L'interface prend en charge l'espagnol, l'allemand, le français, le portugais, l'italien et l'anglais.</td></tr>
+</table>

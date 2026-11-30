@@ -1,0 +1,89 @@
+<!--
+title: Impressão em lote
+group: The app
+summary: Combine uma planilha em um design e imprima uma etiqueta por linha, com visualização e verificação de segurança.
+-->
+<p>A impressão em lote preenche um desenho de etiqueta com as linhas de uma planilha e imprime uma etiqueta por linha. Use-o para endereços de clientes, SKUs de produtos, etiquetas de ativos, adesivos com número de série ou qualquer coisa em que o layout permaneça o mesmo e as palavras mudem.</p>
+
+{{figure:batch|A janela Impressão em lote de CSV mostrando o arquivo carregado, uma visualização de linha de uma etiqueta do cliente e o botão Imprimir 3 etiquetas|A janela do lote: o resumo do arquivo, uma visualização ao vivo da linha escolhida e o botão Imprimir.}}
+
+<h2>Rótulos numerados sem planilha</h2>
+<p>Para imprimir uma série de números, como 100 a 195 em passos de 5, use <strong>Arquivo → Imprimir um intervalo de números…</strong> no Designer. Consulte <a href="designer.html">Editor de etiquetas</a>.</p>
+
+<h2>Como funciona em três etapas</h2>
+<ol>
+  <li><strong>Coloque espaços reservados em seu design.</strong> No <a href="designer.html">Editor de etiquetas</a>, digite <code>${ColumnName}</code> onde quer que um valor deva estar, em texto, código de barras ou conteúdo QR.</li>
+  <li><strong>Prepare um arquivo CSV</strong> cuja primeira linha nomeie as colunas.</li>
+  <li><strong>Abra a janela do lote</strong> com <strong>Arquivo → Impressão em lote de CSV…</strong>, escolha o arquivo, verifique a visualização e imprima.</li>
+</ol>
+
+<h2>Etapa 1: espaços reservados no design</h2>
+<p>Um espaço reservado é um nome de coluna entre <code>${</code> e <code>}</code>. Para o arquivo de amostra abaixo, um design pode conter:</p>
+<table>
+  <tr><th>Objeto</th><th>Conteúdo</th></tr>
+  <tr><td>Texto</td><td><code>Ship to: ${Name}</code></td></tr>
+  <tr><td>Texto</td><td><code>${City}   #${serial}</code></td></tr>
+  <tr><td>Código de barras (Código 128)</td><td><code>${SKU}</code></td></tr>
+  <tr><td>Código QR</td><td><code>https://example.com/${SKU}</code></td></tr>
+</table>
+<ul>
+  <li>Os nomes das colunas <strong>não diferenciam maiúsculas de minúsculas</strong>: <code>${sku}</code> corresponde a uma coluna chamada <code>SKU</code>.</li>
+  <li>Use quantos espaços reservados desejar, em qualquer texto, código de barras ou objeto QR. A mesma coluna pode aparecer mais de uma vez.</li>
+  <li><code>${date}</code> e <code>${serial}</code> mantêm o seu significado habitual, incluindo as versões formatadas <code>${date:%d/%m/%Y}</code> e <code>${serial:4}</code>, que nunca são confundidas com nomes de colunas. Em um lote, <code>${serial}</code> começa no número de série do desenho e aumenta um por linha.</li>
+</ul>
+
+<h2>Etapa 2: o arquivo CSV</h2>
+<p>Exporte um CSV do seu programa de planilhas (<em>Arquivo → Salvar como → CSV</em>). Aqui está um pequeno exemplo:</p>
+<pre><code>Name,City,SKU
+Ada Lovelace,London,SKU-1001
+Grace Hopper,New York,SKU-1002
+Alan Turing,Manchester,SKU-1003</code></pre>
+<table>
+  <tr><th>Regra</th><th>Detalhes</th></tr>
+  <tr><td>Separador</td><td>Vírgulas, ponto e vírgula ou tabulações. ThermalPrint descobre qual deles seu arquivo usa, então as exportações de qualquer região funcionam.</td></tr>
+  <tr><td>Primeira linha</td><td>Nomes de colunas. Todo nome deve ser preenchido e diferente dos demais (ignorando maiúsculas e minúsculas).</td></tr>
+  <tr><td>Valores com vírgulas ou quebras de linha</td><td>Coloque-os entre aspas duplas, como <code>"Smith, Jo"</code>. Os programas de planilha fazem isso por você.</td></tr>
+  <tr><td>Linhas curtas ou vazias</td><td>Células ausentes são impressas em branco. Linhas completamente vazias são ignoradas.</td></tr>
+  <tr><td>Espaços</td><td>Os espaços ao redor de um valor são cortados.</td></tr>
+  <tr><td>Limites</td><td>Até 500 linhas, 64 colunas e 2 MB por arquivo. Divida listas maiores em vários arquivos.</td></tr>
+  <tr><td>Tipos de arquivo</td><td><code>.csv</code>, <code>.tsv</code> ou <code>.txt</code>. Uma marca de ordem de bytes no início (adicionada por algumas exportações do Excel) é tratada.</td></tr>
+</table>
+
+<h2>Etapa 3: a janela do lote</h2>
+<ol>
+  <li>Abra <strong>Arquivo → Impressão em lote de CSV…</strong> no Editor de etiquetas.</li>
+  <li>Pressione <strong>Escolher arquivo CSV…</strong> e escolha seu arquivo. A janela mostra <em>customers.csv · 3 linhas · 3 colunas</em>.</li>
+  <li>Leia as mensagens abaixo:
+    <ul>
+      <li>Uma mensagem <strong>vermelha</strong> significa que o design usa um espaço reservado para o qual o arquivo não possui coluna, como <em>O design usa ${Phone}, mas o arquivo não possui coluna com esse nome</em>. A impressão fica desativada até que você corrija o nome.</li>
+      <li>Uma linha cinza lista <em>Colunas não usadas</em>. Isto é apenas informação.</li>
+      <li>Uma mensagem laranja indica que o design ainda não tem espaços reservados.</li>
+    </ul>
+  </li>
+  <li>Altere <strong>Linha de visualização</strong> para ver o rótulo finalizado de qualquer linha.</li>
+  <li>Pressione <strong>Imprimir N etiquetas</strong>. Se o Central de impressão solicitar mais de uma cópia, o botão indicará isso (por exemplo <em>Imprimir 3 etiquetas × 2 cópias</em>).</li>
+</ol>
+<div class="callout note"><p>O botão <strong>Ajuda</strong> na janela do lote abre esta página.</p></div>
+
+<h2>O que acontece quando você imprime</h2>
+<ul>
+  <li><strong>Cada linha é verificada primeiro.</strong> O ThermalPrint desenha todas as etiquetas antes de enviar qualquer coisa. Se alguma linha tiver problema, <em>nada é impresso</em> e a mensagem nomeia as linhas, por exemplo <em>Linha 2: EAN-13:… </em>. Corrija os dados e tente novamente.</li>
+  <li>As etiquetas são então enviadas em ordem para a impressora escolhida no Central de impressão, utilizando sua mídia, resolução e cópias. Os deslocamentos de alinhamento também se aplicam.</li>
+  <li>Se algo der errado no meio do processo, o lote será interrompido e informará em qual linha ele parou.</li>
+  <li>Com <em>Imprimir usando ZPL bruto</em> ou <em>Imprimir usando TSPL bruto</em> escolhido (menu Exportar), as etiquetas são enviadas nessa linguagem de impressora em vez de PDF.</li>
+  <li>Se o <a href="designer.html#label-footer">rodapé da etiqueta</a> estiver ativado, ele será adicionado a cada etiqueta onde o design deixar espaço para ele, exatamente como para uma única impressão.</li>
+  <li>Embora um código de barras ou código QR se sobreponha a outro objeto no design, o lote não é impresso. Afaste os objetos primeiro; consulte <a href="designer.html#overlap-warning">Quando um código se sobrepõe a outro objeto</a>.</li>
+  <li>O lote finalizado aparece em <a href="print-center.html#recent-prints">Impressões recentes</a> como uma entrada, como <em>Etiqueta do cliente · lote de 3</em>.</li>
+</ul>
+<p>Os valores são inseridos exatamente como estão escritos. Um valor que se parece com um espaço reservado, como <code>${City}</code>, é impresso literalmente e não é substituído novamente.</p>
+
+<h2>Problemas comuns</h2>
+<table>
+  <tr><th>Mensagem</th><th>O que fazer</th></tr>
+  <tr><td>A primeira linha deve nomear as colunas ou a coluna N não terá nome</td><td>Certifique-se de que a primeira linha tenha um nome em cada coluna.</td></tr>
+  <tr><td>Duas colunas são denominadas "…"</td><td>Renomeie um. Nomes que diferem apenas em letras maiúsculas contam como iguais.</td></tr>
+  <tr><td>Mais de 500 linhas</td><td>Divida o arquivo em arquivos menores.</td></tr>
+  <tr><td>O arquivo tem um cabeçalho, mas não há linhas de dados</td><td>Adicione pelo menos uma linha abaixo do cabeçalho.</td></tr>
+  <tr><td>Linha N:… código de barras inválido</td><td>O valor nessa linha não é adequado ao tipo de código de barras. Veja as <a href="barcodes.html">regras para cada tipo</a>. Um caso comum é um EAN-13 com o número errado de dígitos.</td></tr>
+  <tr><td>Os personagens parecem errados</td><td>Salve o arquivo como CSV UTF-8. Caracteres que não possuem a fonte do texto não podem ser desenhados; as fontes integradas não incluem chinês, japonês ou coreano, por exemplo.</td></tr>
+</table>

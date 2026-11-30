@@ -1,0 +1,113 @@
+<!--
+title: Impostazioni e privacy
+group: Settings and data
+summary: Cosa ricorda ThermalPrint, dove viene archiviato, i limiti integrati e come vengono gestiti i tuoi dati.
+-->
+<p>ThermalPrint non ha una finestra delle impostazioni. Ricorda le tue scelte mentre le fai, in piccoli file di testo nella tua cartella Inizio. Puoi leggerli o eliminarli in qualsiasi momento.</p>
+{{figure:print-center-stock|La scheda Supporto etichette di Centro Stampa, con i profili salvati elencati e quello attivo contrassegnato|I profili supporto salvati vengono ricordati per stampante; viene ricordato anche quello attivo.}}
+
+<h2>Cosa viene ricordato</h2>
+<table>
+  <tr><th>Cosa</th><th>Ricordati?</th></tr>
+  <tr><td>Stampante, supporto, risoluzione, dimensione, DPI, rotazione, margine, scala, copie selezionati</td><td>Sì, e conservati separatamente per ciascuna stampante.</td></tr>
+  <tr><td>Offset di allineamento</td><td>Sì, per stampante.</td></tr>
+  <tr><td>Margine di sicurezza (da 0 a 10 mm)</td><td>Sì, per stampante. Disattivato (0) per impostazione predefinita.</td></tr>
+  <tr><td>Piè di pagina dell'etichetta nel Designer etichette: messaggio, codice QR e allineamento</td><td>Sì, finché non premi <strong>Reimposta piè di pagina</strong>. Disattivato per impostazione predefinita. Si applica solo alle etichette progettate da te; le etichette importate non lo capiscono mai.</td></tr>
+  <tr><td>Il carattere che hai scelto per ultimo per il testo</td><td>Sì. Il nuovo testo inizia con esso.</td></tr>
+  <tr><td>Barra laterale compressa o espansa</td><td>Sì.</td></tr>
+  <tr><td>Guarda la cartella e se è attiva</td><td>Sì.</td></tr>
+  <tr><td>Sposta le etichette stampate in una cartella Elaborata</td><td>Sì. Disattivato per impostazione predefinita.</td></tr>
+  <tr><td>Stampante per etichette controllate</td><td>Sì. Stampante corrente per impostazione predefinita.</td></tr>
+  <tr><td>Profili stock di etichette con nome</td><td>Sì. Fino a 50 profili, ciascuno con la sua stampante; una stampante può averne diverse. Viene ricordato anche il profilo attivo.</td></tr>
+  <tr><td>Continua a eseguire quando la finestra è chiusa/Inizia all'accesso</td><td>Sì. Entrambi disattivati ​​per impostazione predefinita. La modalità in background richiede un vassoio desktop utilizzabile; l'avvio è un'impostazione di attivazione separata.</td></tr>
+  <tr><td>Protezione automatica dai duplicati di stampa</td><td>Sì. Fino a 10.000 record di contenuti, inclusi invii incerti. Questi sopravvivono ai riavvii e sono separati dalla cronologia di stampa.</td></tr>
+  <tr><td>Stampa automaticamente le etichette, il filtro del nome file e il massimo al minuto</td><td>Sì. <strong>Disattivato per impostazione predefinita.</strong> Il primo avviso viene ricordato una volta accettato. La pausa <em>non</em> viene ricordata.</td></tr>
+  <tr><td>Salta la revisione per i ritagli automatici e continua se un'etichetta fallisce</td><td>Sì. Entrambi disattivati per impostazione predefinita.</td></tr>
+  <tr><td>L'elenco di controllo Preparati a stampare sulla Home</td><td>Nascosto per sempre dopo aver premuto Nascondi questo.</td></tr>
+  <tr><td>Documenti recenti (fino a 8 posizioni di file)</td><td>Sì.</td></tr>
+  <tr><td>Stampe recenti (fino a 50)</td><td>Sì, in un file separato, con impostazioni registrate e istantanee del progetto conservate quando disponibili.</td></tr>
+  <tr><td>Dimensioni e posizione della finestra</td><td>Sì.</td></tr>
+  <tr><td>La coda di stampa in Importa e converti</td><td>Sì, come posizioni dei file, pagine e ritagli. Al successivo avvio scegli <strong>Ripristina</strong> o <strong>Elimina</strong>. Gli stati di revisione non vengono mantenuti.</td></tr>
+  <tr><td>Messaggi recenti</td><td>No. L'elenco dietro il pulsante Messaggi viene cancellato quando esci.</td></tr>
+  <tr><td>I tuoi design di etichette</td><td>Solo i <code>.thermalprint</code> file salvati personalmente, più una copia di ripristino mentre le modifiche non vengono salvate.</td></tr>
+  <tr><td>I tuoi modelli, loghi, caratteri e rubrica</td><td>Sì, nelle cartelle elencate di seguito.</td></tr>
+</table>
+
+<h2 id="where-your-data-lives">Dove risiedono i tuoi dati</h2>
+<table>
+  <tr><th>File</th><th>Regge</th><th>Installazione normale</th><th>Scatta</th></tr>
+  <tr><td><code>settings.json</code></td><td>Preferenze e profili stampante</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>history.json</code></td><td>Stampe recenti</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>automatic-prints.json</code></td><td>Impronte digitali del contenuto riservate per la stampa automatica</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>templates/</code></td><td>Disegni salvati con <em>Salva come modello…</em></td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>logos/</code></td><td>Immagini salvate con <em>Salva come logo</em></td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>fonts/</code></td><td>Caratteri aggiunti agli oggetti di testo</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>addresses.json</code></td><td>La rubrica</td><td><code>~/.config/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.config/thermalprint/</code></td></tr>
+  <tr><td><code>recovery.thermalprint</code></td><td>Una copia delle modifiche non salvate, rimosse quando le salvi o le elimini</td><td><code>~/.local/share/thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint/</code></td></tr>
+  <tr><td><code>app.ron</code></td><td>Stato della finestra e dell'interfaccia</td><td><code>~/.local/share/org.thermalprint.thermalprint/</code></td><td><code>~/snap/thermalprint/current/.local/share/thermalprint_thermalprint/</code> (istanza Snap predefinita)</td></tr>
+</table>
+<p>Per ricominciare da capo, esci da ThermalPrint ed elimina questi file. Un file di impostazioni danneggiato o modificato manualmente viene controllato quando viene letto: i valori impossibili vengono corretti e un file illeggibile viene ignorato.</p>
+<p>Su Windows, i file di configurazione utilizzano <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, il ripristino del designer utilizza <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> e <code>app.ron</code> utilizza <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. Su Linux, i valori personalizzati <code>XDG_CONFIG_HOME</code> e <code>XDG_DATA_HOME</code> possono modificare i percorsi mostrati sopra.</p>
+<p>Disabilita <strong>Avvia all'accesso</strong> prima di rimuovere le impostazioni se desideri rimuovere anche la voce di avvio di ThermalPrint. Con la modalità background abilitata, la chiusura della finestra non interrompe il processo: scegli <strong>Esci</strong> dall'app o dal menu della barra delle applicazioni prima di gestire i suoi file.</p>
+<p>Un file di protezione dai duplicati danneggiato sospende la stampa automatica invece di essere ignorato, quindi un record illeggibile non può causare la ripetizione silenziosa dei processi. Rivedi i lavori precedenti prima di utilizzare <strong>Cancella protezione duplicati…</strong>. La cancellazione della cronologia di stampa non cancella questi record.</p>
+<div class="callout note"><p>I documenti e le stampe recenti contengono <strong>nomi e posizioni di file</strong> e il contenuto di un disegno stampato. Utilizza <strong>Cancella cronologia</strong> nel Centro Stampa prima di condividere la cartella delle impostazioni.</p></div>
+
+<h2>Privacy</h2>
+<ul>
+  <li><strong>Le tue etichette rimangono sul tuo computer.</strong> I documenti vengono elaborati localmente. ThermalPrint non carica nulla e non si collega ad alcun marketplace o account del corriere.</li>
+  <li>Non esiste <strong>nessun monitoraggio, analisi o account</strong>.</li>
+  <li>L'app apre il tuo browser web solo quando premi un collegamento o il pulsante Guida.</li>
+  <li>Durante la stampa, le etichette vengono inviate al sistema di stampa sul tuo computer (o alla stampante di rete che hai scelto).</li>
+</ul>
+
+<h2>Limiti incorporati</h2>
+<table>
+  <tr><th>Limite</th><th>Valore</th></tr>
+  <tr><td>Dimensione del file importato</td><td>256MB</td></tr>
+  <tr><td>Dimensioni della pagina o dell'immagine importata</td><td>45 megapixel</td></tr>
+  <tr><td>Dimensione di output</td><td>45 megapixel: legale USA a 600 DPI (abbassare il DPI o il formato per carta più grande)</td></tr>
+  <tr><td>Dimensione etichetta</td><td>Da 10 a 500 mm per lato in Importa e converti; Da 1 a 2.000 mm nella tela Designer; Diametro da 1 a 2.000 mm su etichetta rotonda</td></tr>
+  <tr><td>Copie</td><td>Da 1 a 999</td></tr>
+  <tr><td>Offset allineamento</td><td>da −10 a +10 mm</td></tr>
+  <tr><td>CSV batch</td><td>500 righe, 64 colonne, 2 MB</td></tr>
+  <tr><td>Codice a barre o contenuto QR</td><td>2.048 caratteri</td></tr>
+  <tr><td>Immagine all'interno di un disegno</td><td>9 MB</td></tr>
+  <tr><td>Logo all'interno di un codice QR</td><td>Memorizzato fino a 256 pixel; la casella trasparente occupa dal 10% al 30% della larghezza del codice</td></tr>
+  <tr><td>Oggetti in un unico disegno</td><td>1.000</td></tr>
+  <tr><td>Dimensione carattere/larghezza linea</td><td>da 3 a 300 pt/da 0,05 a 20 mm</td></tr>
+  <tr><td>I tuoi modelli/loghi/caratteri</td><td>100/60/50 (caratteri fino a 20 MB ciascuno)</td></tr>
+  <tr><td>Rubrica</td><td>500 indirizzi (nome fino a 100 caratteri, indirizzo fino a 600)</td></tr>
+  <tr><td>Intervallo di numeri</td><td>Da 1 a 10.000 etichette per esecuzione</td></tr>
+  <tr><td>Foglio</td><td>Fino a 50 colonne e 50 righe per pagina, 5.000 etichette</td></tr>
+  <tr><td>Interlinea del testo/margine inferiore (lunghezza automatica)</td><td>Da 0,5 a 3 volte / da 0 a 50 mm</td></tr>
+  <tr><td>Cartella esaminata</td><td>File fino a 50 MB; fino a 20 nuovi file per controllo; un controllo ogni 2 secondi</td></tr>
+  <tr><td>Stampa automatica</td><td>Da 1 a 60 etichette al minuto (default 10); un conto alla rovescia di 5 secondi prima di ciascuno; un filtro per i nomi dei file fino a 200 caratteri</td></tr>
+  <tr><td>Record duplicati automatici/profili stock denominati</td><td>10.000/50</td></tr>
+  <tr><td>Convalida della fonte della ristampa</td><td>File sorgente fino a 50 MB. Apri file più grandi per la revisione e stampali manualmente.</td></tr>
+</table>
+<p>Questi limiti proteggono dall'esaurimento accidentale della memoria. Non sono una sandbox di sicurezza per file non attendibili; apri le etichette solo da fonti di cui ti fidi.</p>
+
+<h2 id="round-stock-sizes">Misure rotonde</h2>
+<p>Le etichette rotonde sono cerchi fustellati, quindi hanno una misura: il diametro. Attivali nel Designer etichette con <strong>Etichetta rotonda (fustellata)</strong>; vedi <a href="designer.html#round-labels">Etichette rotonde</a>. <strong>Dimensioni comuni</strong> nella scheda <strong>Etichetta</strong> offre i diametri in cui sono venduti questi rotoli:</p>
+<table>
+  <tr><th>Azionario</th><th>Diametro</th></tr>
+  <tr><td>1 in cerchio</td><td>25,4 mm</td></tr>
+  <tr><td>1,5 in cerchio</td><td>38,1 mm</td></tr>
+  <tr><td>2 in cerchio</td><td>50,8 mm</td></tr>
+  <tr><td>2,25 in cerchio</td><td>57,2 mm</td></tr>
+  <tr><td>2,5 in cerchio</td><td>63,5 mm</td></tr>
+  <tr><td>3 in cerchio</td><td>76,2 mm</td></tr>
+  <tr><td>3,5 in cerchio</td><td>88,9 mm</td></tr>
+  <tr><td>4 in cerchio</td><td>101,6 mm</td></tr>
+</table>
+<p>Va bene qualsiasi diametro compreso tra 1 e 2.000 mm: digitalo in <strong>Diametro</strong>. L'etichetta è il cerchio più grande contenuto nella tela quadrata, quindi i suoi angoli sono stampati in bianco e solo il cerchio raggiunge l'adesivo.</p>
+<p><a href="print-center.html">Centro stampa</a> elenca <em>Rotondo 2 pollici</em>, <em>Rotondo 2,5 pollici</em> e <em>Rotondo 3 pollici</em> come formati di output quando il driver della stampante non offre quel formato stesso; il 4 nel cerchio è la stessa pagina di <em>4 × 4 in</em>. Altrimenti scegli il supporto che corrisponde al rotolo. La nota sotto la tela indica quando le dimensioni dell'etichetta e il supporto della stampante differiscono.</p>
+
+<h2>Variabili d'ambiente</h2>
+<table>
+  <tr><th>Variabile</th><th>Effetto</th></tr>
+  <tr><td><code>THERMALPRINT_PDFIUM_DIR</code></td><td>Cartella contenente una libreria PDFium personalizzata. Utilizzare <code>libpdfium.so</code> su Linux o <code>pdfium.dll</code> su Windows. Il pacchetto Windows include già PDFium.</td></tr>
+  <tr><td><code>CUPS_SERVER</code></td><td>Su Linux, utilizza un server CUPS diverso. È supportato un percorso verso un socket. I server remoti non vengono utilizzati per leggere i dettagli della stampante.</td></tr>
+  <tr><td><code>RUST_LOG=thermalprint=debug</code></td><td>Stampa i dettagli diagnostici sul terminale. Mantieni i registri privati; possono includere percorsi di file.</td></tr>
+  <tr><td><code>LC_ALL</code>, <code>LC_MESSAGES</code>, <code>LANGUAGE</code>, <code>LANG</code></td><td>Imposta la locale su Linux. Su Windows, ThermalPrint legge le impostazioni regionali di Windows. L'interfaccia supporta spagnolo, tedesco, francese, portoghese, italiano e inglese.</td></tr>
+</table>

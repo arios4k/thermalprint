@@ -1,0 +1,113 @@
+<!--
+title: La fenêtre de travail
+group: The app
+summary: La fenêtre, la barre latérale, le menu principal, les modes clair et sombre, la langue, le glisser-déposer et les raccourcis clavier.
+-->
+<p>ThermalPrint comporte une fenêtre avec quatre zones, choisies dans la barre latérale de gauche. Cette page explique les parties de la fenêtre qui sont les mêmes partout.</p>
+
+<h2>La fenêtre en un coup d'oeil</h2>
+{{figure:designer-annotated|Le Concepteur d’étiquettes avec sa barre d'outils, sa palette d'éléments, son canevas, son panneau de propriétés, sa barre d'état et sa barre latérale|Les parties de la fenêtre, affichées dans le Concepteur d’étiquettes actuel.}}
+
+<table>
+  <tr><th>Partie</th><th>Ce qu'il fait</th></tr>
+  <tr><td><strong>Barre de titre</strong></td><td>Au-dessus de la barre latérale, il affiche le nom de l'application et le menu principal (<strong>☰</strong>). Au-dessus de l'espace de travail, il affiche le nom de la zone dans laquelle vous vous trouvez, le bouton d'aide <strong>?</strong> et les boutons réduire, agrandir et fermer. Sous Windows, ce sont les boutons de légende larges familiers, et le bouton de fermeture devient rouge lorsque vous le pointez ; sous Linux, ce sont de petits boutons arrondis. Faites glisser la barre de titre pour déplacer la fenêtre ; double-cliquez dessus pour agrandir.</td></tr>
+  <tr><td><strong>Barre latérale</strong></td><td>Sélectionne la zone : Accueil, Concepteur d’étiquettes, Importer et convertir ou Centre d’impression.</td></tr>
+  <tr><td><strong>Espace de travail</strong></td><td>La grande zone qui change avec le choix de la barre latérale.</td></tr>
+  <tr><td><strong>Barre d'état</strong></td><td>La ligne en bas. Il rapporte ce que fait l'application, comme le <em>Rendu du document</em>, et affiche les erreurs en rouge. Les résultats et les erreurs apparaissent également pendant quelques secondes dans une boîte de message au-dessus de la barre d'état, afin que le prochain changement d'état ne puisse pas les masquer. Le bouton <strong>Messages</strong> à côté du statut ouvre une liste des 30 derniers messages, en commençant par le plus récent.</td></tr>
+</table>
+
+<h2>Les quatre domaines</h2>
+<table>
+  <tr><th>Zone</th><th>Utilisez-le pour</th><th>Page de manuel</th></tr>
+  <tr><td><strong>Accueil</strong></td><td>Créez une nouvelle étiquette, ouvrez les étiquettes existantes, choisissez un modèle, consultez l'état de l'imprimante et rouvrez les documents récents.</td><td><a href="#the-home-screen">Ci-dessous</a></td></tr>
+  <tr><td><strong>Concepteur d’étiquettes</strong></td><td>Créez et modifiez vos propres étiquettes.</td><td><a href="designer.html">Concepteur d’étiquettes</a></td></tr>
+  <tr><td><strong>Importer et convertir</strong></td><td>Préparez des PDF et des images, un ou plusieurs.</td><td><a href="import.html">Importer et convertir</a></td></tr>
+  <tr><td><strong>Centre d’impression</strong></td><td>Choisissez l'imprimante et le support, définissez l'alignement et examinez les impressions récentes.</td><td><a href="print-center.html">Centre d’impression</a></td></tr>
+</table>
+
+<h3>La barre latérale</h3>
+<p>Cliquez sur la petite icône du panneau en haut de la barre latérale pour la réduire aux icônes uniquement, ou développez-la à nouveau. ThermalPrint se souvient de votre choix la prochaine fois que vous l'ouvrirez. Dans Concepteur d’étiquettes, le <strong>Canevas de focus</strong> (dans les menus <strong>Affichage</strong> et <strong>Étiquette</strong>) masque la barre latérale et le panneau de propriétés pour donner au canevas toute la fenêtre.</p>
+
+<h3>L'écran d'accueil</h3>
+<ul>
+  <li><strong>Restaurer votre dernière file d'attente ?</strong> apparaît au-dessus des cartes uniquement lorsque les étiquettes étaient encore dans la file d'attente lorsque vous avez quitté l'application pour la dernière fois. <strong>Restaurer</strong> vous amène à Importer et Convertir avec ces étiquettes ; <strong>Rejeter</strong> les oublie. Un lancement normal démarre sur Accueil ; l'ouverture d'une conception enregistrée est envoyée au Designer et le démarrage en arrière-plan peut garder la fenêtre masquée.</li>
+  <li><strong>Créer une nouvelle étiquette</strong> et <strong>Ouvrir les étiquettes existantes</strong> sont deux grandes cartes. La carte entière est un bouton, avec un gros bouton coloré en bas : <strong>Créer une nouvelle étiquette</strong> ouvre le Concepteur d’étiquettes avec une nouvelle étiquette vierge, et <strong>Ouvrir les étiquettes existantes</strong> ouvre le sélecteur de fichiers pour les PDF et les images.</li>
+  Les <li><strong>Modèles</strong> sont affichés sous la forme d'une grille de grandes vignettes, chacune avec une icône et un nom. Cliquez sur une vignette pour commencer à partir de cette disposition. Les dix-sept mises en page prêtes à l'emploi comprennent l'expédition, les adresses, l'inventaire, les codes-barres, les codes QR, les étiquettes d'étagère et de prix, le drapeau de câble, le prix et le code-barres, le code-barres d'étagère, le QR de produit compact, un autocollant rond de 2 pouces et un autocollant rond avec un texte à bord incurvé. Passez la souris sur une vignette pour lire à quoi elle sert. Les exemples de texte et de codes sont des espaces réservés ; remplacez-les avant d'imprimer.</li>
+  <li><strong>La puce de l'imprimante</strong> en haut à droite affiche l'imprimante sélectionnée avec un point vert, ou <em>Aucune imprimante sélectionnée</em> en gris. Passez-le pour obtenir un indice sur l'imprimante, puis cliquez dessus pour ouvrir le Centre d’impression.</li>
+  <li><strong>Préparez-vous à imprimer</strong> est une courte liste de contrôle destinée aux nouveaux utilisateurs : choisissez votre imprimante, choisissez la taille de l'étiquette chargée et, éventuellement, configurez un dossier de surveillance. Il apparaît jusqu'à ce qu'une imprimante et un support soient choisis. Appuyez sur <strong>Ouvrir Importer et convertir</strong> pour accéder aux paramètres, ou sur <strong>Masquer ceci</strong> pour le fermer définitivement.</li>
+  Les <li><strong>Documents récents</strong> répertorient les fichiers que vous avez ouverts auparavant (jusqu'à huit) sous forme de lignes avec le nom du fichier et son dossier. Cliquez n'importe où sur une ligne pour l'ouvrir à nouveau. Jusqu'à ce que vous ayez ouvert quelque chose, une courte note indique qu'il n'y a pas encore de documents récents.</li>
+</ul>
+<p>La page d'accueil conserve son contenu dans une colonne centrée, de sorte qu'il reste facile à lire dans une fenêtre très large, et chaque carte, vignette et ligne est dotée d'un surlignage qui s'affiche également lorsque vous y accédez avec le clavier.</p>
+<ul>
+</ul>
+
+<h2 id="the-main-menu">Le menu principal</h2>
+{{figure:main-menu|Le menu hamburger avec Aide et manuel, Conditions d'impression, À propos de ThermalPrint, un séparateur et Quitter|Aide et manuel ouvre ce guide. Quitter est séparé des actions Aide et À propos.}}
+<p>Ouvrez-le avec le bouton <strong>☰</strong> en haut de la barre latérale, à côté du nom de l'application. Lorsque la barre latérale est masquée, elle se trouve en haut à gauche.</p>
+<table>
+  <tr><th>Objet</th><th>Ce qu'il fait</th></tr>
+  <tr><td><strong>Aide et manuel</strong></td><td>Ouvre ce manuel dans votre navigateur Web, sur la page correspondant à la zone dans laquelle vous vous trouvez.</td></tr>
+  <tr><td><strong>Conditions d'impression</strong></td><td>Un glossaire consultable dans l'application : CUPS, DPI, ZPL, termes de codes-barres, etc.</td></tr>
+  <tr><td><strong>Mise en page compacte</strong></td><td>Espacement plus serré, pour qu'un plus grand nombre puisse tenir sur un petit écran d'ordinateur portable. ThermalPrint se souvient du choix. Désactivez-le pour accéder à des commandes plus spacieuses et plus faciles à utiliser.</td></tr>
+  <tr><td><strong>À propos de ThermalPrint</strong></td><td>Affiche la version (cliquez dessus pour copier), les liens vers le projet et le suivi des bogues, la licence et les autres applications de l'auteur.</td></tr>
+  <tr><td><strong>Quitter</strong></td><td>Ferme l'application. Si une conception comporte des modifications non enregistrées, vous êtes d'abord invité.</td></tr>
+</table>
+{{figure:about|La boîte de dialogue À propos de ThermalPrint avec le bouton de version, les liens, les crédits et la carte d'informations supplémentaires de l'auteur|La boîte de dialogue À propos. Cliquez sur la version pour la copier lorsque vous signalez un bug.}}
+{{figure:printing-terms|La fenêtre des termes d'impression avec un champ de recherche et des explications sur CUPS, DPI et ZPL|Termes d'impression : un glossaire que vous pouvez rechercher sans quitter l'application.}}
+
+<h2 id="themes">Mode clair et sombre</h2>
+<p>ThermalPrint suit votre bureau : il est clair lorsque votre système utilise un style clair et sombre lorsqu'il utilise un style sombre, et il change dès que vous changez. Il n’y a aucun paramètre pour cela dans l’application ; modifiez le style dans les paramètres de votre système (sur GNOME, <strong>Paramètres → Apparence</strong>).</p>
+{{figure:designer|Le Concepteur d’étiquettes dans le thème qui correspond à votre système|Les captures d'écran de ce manuel suivent le thème de votre système : il s'agit de Concepteur d’étiquettes, et il apparaît clair ou sombre comme le reste de votre ordinateur.}}
+
+<h2 id="language">Langue</h2>
+<p>ThermalPrint est disponible en anglais, espagnol, allemand, français, portugais (Brésil) et italien. Il utilise automatiquement la langue de votre ordinateur : si la langue de votre système est l'une de celles-ci, l'interface y apparaît ; sinon, il apparaît en anglais. Il n'y a aucun paramètre de langue dans l'application. Pour changer la langue, changez la langue de votre système et redémarrez ThermalPrint.</p>
+<p>Le manuel suit la même langue : <strong>Aide et manuel</strong> (ou <kbd>F1</kbd>) ouvre le manuel dans votre langue lorsqu'elle est disponible, et chaque page dispose d'un sélecteur de langue dans la barre supérieure.</p>
+{{figure:home-es|L'écran d'accueil en espagnol|Espagnol.}}
+{{figure:home-de|L'écran d'accueil en allemand|Allemand.}}
+{{figure:home-fr|L'écran d'accueil en français|Français.}}
+{{figure:home-pt|L'écran d'accueil en portugais|Portugais (Brésil).}}
+{{figure:home-it|L'écran d'accueil en italien|Italien.}}
+<p>Un exemple de texte suit également la langue. Une nouvelle étiquette issue d'un modèle, un nouvel objet texte ou adresse et le message de pied de page par défaut sont rédigés dans votre langue. Ce sont des exemples fictifs à remplacer par vos propres détails ; les étiquettes que vous avez enregistrées précédemment conservent leur texte.</p>
+{{figure:designer-es|Un exemple d'étiquette d'expédition en espagnol dans le Concepteur d’étiquettes|Un exemple d'étiquette en espagnol.}}
+{{figure:designer-de|Un exemple d'étiquette d'expédition en allemand dans le Concepteur d’étiquettes|Un exemple d'étiquette en allemand.}}
+{{figure:designer-fr|Un exemple d'étiquette d'expédition en français dans le Concepteur d’étiquettes|Un exemple d'étiquette en français.}}
+{{figure:designer-pt|Un exemple d’étiquette d’expédition en portugais dans Concepteur d’étiquettes|Un exemple d'étiquette en portugais (Brésil).}}
+{{figure:designer-it|Un exemple d’étiquette d’expédition en italien dans Concepteur d’étiquettes|Un exemple d'étiquette en italien.}}
+<div class="callout note"><p>Les étiquettes, boutons, messages et termes d'impression de l'application sont traduits. Les réponses de votre service d'impression, les détails des erreurs système, les noms d'imprimantes et de supports, les noms de types de codes-barres et le texte de vos étiquettes enregistrées ne sont jamais modifiés.</p></div>
+
+<h2>Ouverture de fichiers par glisser-déposer</h2>
+<p>Déposez des fichiers dans la fenêtre depuis votre gestionnaire de fichiers à tout moment :</p>
+<ul>
+  <li><strong>PDF et images</strong> : ils rejoignent la file d'attente d'impression dans <strong>Importer et convertir</strong>. Vous pouvez en déposer plusieurs à la fois.</li>
+  <li><strong>Un fichier <code>.thermalprint</code> :</strong> il s'ouvre dans Concepteur d’étiquettes. Si votre conception actuelle comporte des modifications non enregistrées, vous êtes d'abord invité à enregistrer, supprimer ou annuler.</li>
+</ul>
+<p>Pour un dossier qui se remplit de nouvelles étiquettes, consultez <a href="automation.html">Surveillance et historique des dossiers</a>.</p>
+
+<h2>Raccourcis clavier</h2>
+<table>
+  <tr><th>Clés</th><th>Action</th><th>Où</th></tr>
+  <tr><td><kbd>F1</kbd></td><td>Ouvrez la page de manuel de cet écran</td><td>Partout</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Ajouter des étiquettes (ouvre le sélecteur de fichiers)</td><td>Partout</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Imprimer l'étiquette actuelle</td><td>Importer et convertir</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Imprimer l'étiquette actuelle, puis afficher la suivante dans la file d'attente</td><td>Importer et convertir</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd></td><td>Afficher l'étiquette précédente/suivante dans la file d'attente</td><td>Importer et convertir</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Enregistrer le dessin</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Annuler/Rétablir</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Copiez/collez les objets sélectionnés</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Dupliquer les objets sélectionnés</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Déplacez les objets sélectionnés de 0,1 mm (1 mm avec <kbd>Shift</kbd>)</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Supprimer les objets sélectionnés</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>Shift</kbd>+clic</td><td>Ajouter ou supprimer un objet de la sélection</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>Shift</kbd> pendant la rotation</td><td>Rotation instantanée par pas de 15 °</td><td>Concepteur d’étiquettes</td></tr>
+  <tr><td><kbd>Tab</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Déplacez-vous entre les boutons et activez-les</td><td>Partout</td></tr>
+</table>
+<h2 id="accessibility">Accessibilité</h2>
+<p>ThermalPrint est conçu pour être utilisé avec un clavier et un lecteur d'écran :</p>
+<ul>
+  <li><strong>Chaque commande est accessible avec <kbd>Tab</kbd></strong>, et <kbd>Enter</kbd> ou <kbd>Space</kbd> l'active. Le contrôle qui a le focus clavier affiche un anneau clair dans la couleur d'accentuation.</li>
+  <li><strong>Chaque bouton possède une icône et un nom écrit.</strong> Les lecteurs d'écran annoncent le nom et le rôle, de sorte que les boutons d'icône ne restent jamais silencieux. Les onglets sont annoncés sous forme d'onglets, celui affiché étant marqué comme sélectionné.</li>
+  <li><strong>Le texte respecte le contraste WCAG AA</strong> (au moins 4,5:1) en mode clair et sombre, y compris les touches de gris, l'accent bleu sarcelle et les avertissements orange. Les propres tests de l'application le vérifient.</li>
+  <li><strong>Rien ne dépend uniquement de la couleur.</strong> Les avertissements portent un signe d'avertissement, les informations un <em>i</em> et les erreurs indiquent ce qui n'a pas fonctionné avec des mots.</li>
+  <li><strong>Les valeurs exactes peuvent toujours être saisies.</strong> La position, la taille et la rotation comportent des champs numériques, vous n'avez donc jamais besoin de faire glisser la souris.</li>
+  <li><strong>Les modes clair et sombre et la langue suivent votre système</strong>, et la <a href="#the-main-menu">Mise en page compacte</a> est facultative, vous pouvez donc conserver des cibles plus grandes et plus faciles.</li>
+</ul>

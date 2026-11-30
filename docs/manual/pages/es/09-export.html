@@ -1,0 +1,51 @@
+<!--
+title: Exportar
+group: The app
+summary: Guarde una etiqueta terminada como PDF, PNG, SVG, ZPL o TSPL e imprima ZPL o TSPL sin formato en una impresora compatible.
+-->
+<p>En lugar de imprimir, puede guardar una etiqueta terminada como un archivo para inspeccionarla, archivarla, enviarla por correo electrónico o imprimirla más tarde. Las exportaciones provienen del mismo proceso de resolución completa que la impresión, no de una captura de pantalla de la vista previa, y el archivo original nunca se modifica.</p>
+{{figure:designer|El Diseñador de etiquetas con el menú Exportar en su barra de herramientas, al lado de Guardar y ver|En Diseñador de etiquetas, Exportar está en la barra de herramientas.}}
+
+<h2>Dónde exportar</h2>
+<table>
+  <tr><th>Área</th><th>Cómo</th><th>Formatos</th></tr>
+  <tr><td>Importar y convertir</td>Botones <td><strong>PDF</strong> y <strong>PNG</strong> en el paso 03.</td><td>PDF, PNG</td></tr>
+  <tr><td>Diseñador de etiquetas</td>Menú <td><strong>Exportar</strong> en la barra de herramientas.</td><td>PDF, PNG, SVG, ZPL, TSPL</td></tr>
+  <tr><td>Diseñador de etiquetas, una hoja de etiquetas</td><td><strong>Archivo → Imprimir en una hoja… → Guardar como PDF</strong>.</td><td>PDF (cualquier tamaño de papel que admita la impresora; A4, Carta o Legal sin uno)</td></tr>
+</table>
+<p>La exportación funciona <em>sin impresora</em>. Un selector de archivos pregunta dónde guardarlo y el archivo se escribe de forma segura: se crea con un nombre temporal y se traslada a su lugar solo cuando se completa, por lo que una exportación fallida nunca deja un archivo a medio escribir.</p>
+
+<h2>Los formatos</h2>
+<table>
+  <tr><th>Formato</th><th>Lo que obtienes</th><th>Bueno para</th></tr>
+  <tr><td><strong>PDF</strong></td><td>Una página cuyo tamaño sea exactamente el tamaño de su etiqueta. La página contiene la etiqueta terminada como una imagen al DPI elegido.</td><td>Archivar, enviar por correo electrónico o imprimir desde otro programa.</td></tr>
+  <tr><td><strong>PNG</strong></td><td>La etiqueta como una imagen en la resolución elegida (203, 300 o 600 DPI), con el DPI registrado en el archivo.</td><td>Vistas previas, documentos y otro software.</td></tr>
+  <tr><td><strong>SVG</strong> (diseños)</td><td>Un documento SVG con la etiqueta incrustada como una imagen rasterizada. Mantiene el tamaño físico, pero no es una obra de arte vectorial editable.</td><td>Colocar una etiqueta en un programa de diseño de página con el tamaño correcto.</td></tr>
+  <tr><td><strong>ZPL</strong> (diseños)</td><td>Un archivo de texto de comandos ZPL II que dibuja la etiqueta como un mapa de bits.</td><td>Impresoras compatibles con Zebra que alimenta ZPL directamente.</td></tr>
+  <tr><td><strong>TSPL</strong> (diseños)</td><td>Un archivo de comandos TSPL que establece el tamaño de la etiqueta y dibuja la etiqueta como un mapa de bits.</td><td>Impresoras TSPL, como muchas impresoras de etiquetas de envío 4 × 6 de bajo costo, que alimenta TSPL directamente.</td></tr>
+</table>
+<div class="callout note"><p>Con la <a href="designer.html#rotated-printing">impresión rotada</a> activada, ZPL y TSPL se giran 90° como una impresión, para que se ajuste al material de la etiqueta. PDF, PNG y SVG mantienen el diseño tal como se ve en el lienzo.</p></div>
+<div class="callout note"><p>Debido a que las exportaciones son mapas de bits, el texto en un PDF o SVG no se puede seleccionar ni buscar. Conserve el archivo <code>.thermalprint</code> si desea editar la etiqueta más adelante. Las exportaciones nunca incluyen el <a href="designer.html#label-footer">pie de página de etiqueta</a>; se agrega solo cuando se imprime un diseño.</p></div>
+
+<h2 id="printing-raw-zpl">Impresión de ZPL o TSPL sin formato</h2>
+<p>La mayoría de las impresoras se utilizan a través de su controlador normal y ThermalPrint les envía un PDF. Algunas impresoras de etiquetas también aceptan su propio lenguaje de comandos directamente a través de una <strong>cola sin procesar</strong>, que omite el controlador. Las impresoras compatibles con Zebra utilizan <strong>ZPL</strong>. Muchas impresoras de etiquetas de envío 4 × 6 de bajo costo utilizan <strong>TSPL</strong>; consulte las especificaciones o el manual de la impresora para saber cuál habla.</p>
+<ol>
+  <li><strong>Cree una cola sin procesar</strong> para la impresora en la configuración de impresora de su sistema (una cola que pasa datos directamente). Una cola de PDF normal no funcionará para la impresión sin formato.</li>
+  <li>En Diseñador de etiquetas, abra <strong>Exportar</strong> y elija <strong>Imprimir usando ZPL sin formato</strong> o <strong>Imprimir usando TSPL sin formato</strong>. <strong>Imprimir a través del controlador de impresora</strong> vuelve a desactivar la impresión sin formato.</li>
+  <li>Elija esa cola sin procesar en el Centro de impresión y presione <strong>Imprimir</strong>.</li>
+</ol>
+<ul>
+  <li>La barra de estado le recuerda que debe verificar la compatibilidad de la impresora y el tamaño de la etiqueta cargada.</li>
+  <li>ZPL y TSPL de ThermalPrint son un mapa de bits de toda la etiqueta, por lo que las fuentes y los códigos de barras se ven exactamente como en la vista previa.</li>
+  <li>TSPL establece el tamaño de la etiqueta pero deja la configuración del espacio o la marca negra a la impresora, así que primero calibre la impresora para sus etiquetas, usando su botón de alimentación o su propia utilidad.</li>
+  <li>El desplazamiento de alineación no se aplica a la impresión sin formato; En su lugar, ajuste la posición en el diseño.</li>
+  <li>La impresión por lotes y las reimpresiones del historial de impresión utilizan el mismo idioma en el que se envió la etiqueta.</li>
+</ul>
+<div class="callout warning"><p>Enviar ZPL o TSPL a una impresora que no lo entiende puede imprimir páginas con caracteres confusos. Utilice únicamente un lenguaje sin formato que admita su impresora.</p></div>
+
+<h2>Límites</h2>
+<ul>
+  <li>Se rechaza la producción de más de 45 megapíxeles: la resolución legal de EE. UU. se ajusta a 600 ppp. Para papel más grande, reduzca el DPI o el tamaño.</li>
+  <li>Una etiqueta que se recortaría no se puede exportar hasta que arregles el diseño.</li>
+  <li>Un diseño en el que un código de barras o un código QR se superpone a otro objeto tampoco se puede exportar. Separe los objetos; consulte <a href="designer.html#overlap-warning">Cuando un código se superpone a otro objeto</a>.</li>
+</ul>

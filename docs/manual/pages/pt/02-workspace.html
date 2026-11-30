@@ -1,0 +1,113 @@
+<!--
+title: A janela de trabalho
+group: The app
+summary: A janela, barra lateral, menu principal, modo claro e escuro, idioma, arrastar e soltar e atalhos de teclado.
+-->
+<p>ThermalPrint possui uma janela com quatro áreas, escolhidas na barra lateral à esquerda. Esta página explica as partes da janela que são iguais em todos os lugares.</p>
+
+<h2>Uma visão geral da janela</h2>
+{{figure:designer-annotated|O Editor de etiquetas com sua barra de ferramentas, paleta de elementos, tela, painel de propriedades, barra de status e barra lateral|As partes da janela, mostradas no Editor de etiquetas atual.}}
+
+<table>
+  <tr><th>Parte</th><th>O que faz</th></tr>
+  <tr><td><strong>Barra de título</strong></td><td>Acima da barra lateral mostra o nome do aplicativo e o menu principal (<strong>☰</strong>). Acima da área de trabalho mostra o nome da área em que você está, o botão <strong>?</strong> Ajuda e os botões minimizar, maximizar e fechar. No Windows, esses são os familiares botões de legenda larga, e o botão Fechar fica vermelho quando você aponta para ele; no Linux são pequenos botões arredondados. Arraste a barra de título para mover a janela; clique duas vezes para maximizar.</td></tr>
+  <tr><td><strong>Barra lateral</strong></td><td>Escolhe a área: Início, Editor de etiquetas, Importar e converter ou Central de impressão.</td></tr>
+  <tr><td><strong>Espaço de trabalho</strong></td><td>A grande área que muda com a escolha da barra lateral.</td></tr>
+  <tr><td><strong>Barra de status</strong></td><td>A linha na parte inferior. Ele informa o que o aplicativo está fazendo, como <em>Renderizar documento</em>, e mostra os erros em vermelho. Os resultados e erros também aparecem por alguns segundos em uma caixa de mensagem acima da barra de status, portanto, a próxima alteração de status não poderá ocultá-los. O botão <strong>Mensagens</strong> ao lado do status abre uma lista das últimas 30 mensagens, as mais recentes primeiro.</td></tr>
+</table>
+
+<h2>As quatro áreas</h2>
+<table>
+  <tr><th>Área</th><th>Use-o para</th><th>Página do manual</th></tr>
+  <tr><td><strong>Página inicial</strong></td><td>Inicie uma nova etiqueta, abra etiquetas existentes, escolha um modelo, veja o status da impressora e reabra documentos recentes.</td><td><a href="#the-home-screen">Abaixo</a></td></tr>
+  <tr><td><strong>Editor de etiquetas</strong></td><td>Crie e edite seus próprios rótulos.</td><td><a href="designer.html">Editor de etiquetas</a></td></tr>
+  <tr><td><strong>Importar e converter</strong></td><td>Prepare PDFs e imagens, um ou vários.</td><td><a href="import.html">Importar e converter</a></td></tr>
+  <tr><td><strong>Central de impressão</strong></td><td>Escolha a impressora e a mídia, defina o alinhamento e revise as impressões recentes.</td><td><a href="print-center.html">Central de impressão</a></td></tr>
+</table>
+
+<h3>A barra lateral</h3>
+<p>Clique no pequeno ícone do painel na parte superior da barra lateral para reduzi-lo apenas aos ícones ou expandi-lo novamente. ThermalPrint lembra sua escolha na próxima vez que você abri-lo. No Editor de etiquetas, a <strong>Tela de foco</strong> (nos menus <strong>Exibir</strong> e <strong>Etiqueta</strong>) oculta a barra lateral e o painel de propriedades para dar à tela toda a janela.</p>
+
+<h3>Tela inicial</h3>
+<ul>
+  <li><strong>Restaurar sua última fila?</strong> aparece acima dos cartões somente quando os marcadores ainda estavam na fila quando você saiu do aplicativo pela última vez. <strong>Restaurar</strong> leva você para Importar e Converter com esses rótulos; <strong>Descartar</strong> os esquece. Um lançamento normal começa na página inicial; abrir um design salvo vai para o Designer, e a inicialização em segundo plano pode manter a janela oculta.</li>
+  <li><strong>Criar novo rótulo</strong> e <strong>Abrir rótulos existentes</strong> são dois cartões grandes. O cartão inteiro é um botão, com um grande botão colorido na parte inferior: <strong>Criar nova etiqueta</strong> abre o Editor de etiquetas com uma nova etiqueta em branco e <strong>Abrir etiquetas existentes</strong> abre o seletor de arquivos para PDFs e imagens.</li>
+  <li><strong>Modelos</strong> são mostrados como uma grade de blocos grandes, cada um com um ícone e um nome. Clique em um bloco para iniciar nesse layout. Os dezessete layouts prontos incluem remessa, endereços, estoque, códigos de barras, códigos QR, etiquetas de prateleira e preço, bandeira de cabo, preço e código de barras, código de barras de prateleira, QR de produto compacto, um adesivo redondo de 2 polegadas e um adesivo redondo com texto de borda curva. Passe o mouse sobre um bloco para ler para que serve. Texto e códigos de exemplo são espaços reservados; substitua-os antes de imprimir.</li>
+  <li><strong>O chip da impressora</strong> no canto superior direito mostra a impressora selecionada com um ponto verde ou <em>Nenhuma impressora selecionada</em> em cinza. Passe o mouse sobre ele para obter uma dica sobre a impressora e clique nele para abrir o Central de impressão.</li>
+  <li><strong>Prepare-se para imprimir</strong> é uma pequena lista de verificação para novos usuários: escolha sua impressora, escolha o tamanho da etiqueta que será carregada e, opcionalmente, configure uma pasta monitorada. Ele aparece até que uma impressora e uma mídia sejam escolhidas. Pressione <strong>Abrir importação e conversão</strong> para acessar as configurações ou <strong>Ocultar</strong> para fechá-lo definitivamente.</li>
+  <li><strong>Documentos recentes</strong> lista os arquivos que você abriu antes (até oito) como linhas com o nome do arquivo e sua pasta. Clique em qualquer lugar de uma linha para abri-la novamente. Até que você abra algo, uma breve nota informa que ainda não há documentos recentes.</li>
+</ul>
+<p>A página inicial mantém seu conteúdo em uma coluna centralizada para facilitar a leitura em uma janela muito ampla, e cada cartão, bloco e linha tem um destaque suspenso que também é exibido quando você passa por ele com o teclado.</p>
+<ul>
+</ul>
+
+<h2 id="the-main-menu">O menu principal</h2>
+{{figure:main-menu|O menu hambúrguer com Ajuda e Manual, Termos de impressão, Sobre ThermalPrint, um separador e Sair|Ajuda e Manual abre este guia. Sair é separado das ações Ajuda e Sobre.}}
+<p>Abra-o com o botão <strong>☰</strong> na parte superior da barra lateral, ao lado do nome do aplicativo. Quando a barra lateral está oculta, ela fica no canto superior esquerdo.</p>
+<table>
+  <tr><th>Item</th><th>O que faz</th></tr>
+  <tr><td><strong>Ajuda e Manual</strong></td><td>Abre este manual em seu navegador, na página da área em que você está.</td></tr>
+  <tr><td><strong>Termos de impressão</strong></td><td>Um glossário pesquisável dentro do aplicativo: CUPS, DPI, ZPL, termos de código de barras e muito mais.</td></tr>
+  <tr><td><strong>Layout compacto</strong></td><td>Espaçamento menor, para que caiba mais em uma tela pequena de laptop. ThermalPrint lembra a escolha. Desligue-o para obter controles mais espaçosos e fáceis de usar.</td></tr>
+  <tr><td><strong>Sobre o ThermalPrint</strong></td><td>Mostra a versão (clique para copiar), links para o projeto e rastreador de bugs, a licença e outros aplicativos do autor.</td></tr>
+  <tr><td><strong>Sair</strong></td><td>Fecha o aplicativo. Se um design tiver alterações não salvas, você será questionado primeiro.</td></tr>
+</table>
+{{figure:about|A caixa de diálogo Sobre o ThermalPrint com o botão de versão, links, créditos e o cartão mais do autor|A caixa de diálogo Sobre. Clique na versão para copiá-la ao relatar um bug.}}
+{{figure:printing-terms|A janela Termos de impressão com uma caixa de pesquisa e explicações sobre CUPS, DPI e ZPL|Termos de impressão: um glossário que você pode pesquisar sem sair do aplicativo.}}
+
+<h2 id="themes">Modo claro e escuro</h2>
+<p>ThermalPrint segue sua área de trabalho: ela fica clara quando seu sistema usa um estilo claro e escura quando usa um estilo escuro, e muda assim que você muda. Não há configuração para isso dentro do aplicativo; altere o estilo nas configurações do sistema (no GNOME, <strong>Configurações → Aparência</strong>).</p>
+{{figure:designer|O Editor de etiquetas no tema que corresponde ao seu sistema|As capturas de tela neste manual seguem o tema do seu sistema: este é o Editor de etiquetas e parece claro ou escuro como o resto do seu computador.}}
+
+<h2 id="language">Idioma</h2>
+<p>ThermalPrint está disponível em inglês, espanhol, alemão, francês, português (Brasil) e italiano. Ele utiliza o idioma do seu computador automaticamente: se o idioma do seu sistema for um desses, a interface aparece nele; caso contrário, aparece em inglês. Não há configuração de idioma dentro do aplicativo. Para alterar o idioma, altere o idioma do sistema e reinicie o ThermalPrint.</p>
+<p>O manual segue o mesmo idioma: <strong>Ajuda e Manual</strong> (ou <kbd>F1</kbd>) abre o manual no seu idioma quando houver um disponível, e cada página tem um seletor de idioma na barra superior.</p>
+{{figure:home-es|A tela inicial em espanhol|Espanhol.}}
+{{figure:home-de|A tela inicial em alemão|Alemão.}}
+{{figure:home-fr|A tela inicial em francês|Francês.}}
+{{figure:home-pt|A tela inicial em português|Português (Brasil).}}
+{{figure:home-it|A tela inicial em italiano|Italiano.}}
+<p>O texto de exemplo também segue o idioma. Um novo rótulo de um modelo, um novo objeto de texto ou endereço e a mensagem de rodapé padrão são escritos em seu idioma. Estes são exemplos fictícios para substituir pelos seus próprios detalhes; os rótulos que você salvou anteriormente mantêm o texto.</p>
+{{figure:designer-es|Um exemplo de etiqueta de remessa em espanhol no Editor de etiquetas|Um exemplo de etiqueta em espanhol.}}
+{{figure:designer-de|Um exemplo de etiqueta de remessa em alemão no Editor de etiquetas|Um exemplo de etiqueta em alemão.}}
+{{figure:designer-fr|Um exemplo de etiqueta de remessa em francês no Editor de etiquetas|Um exemplo de etiqueta em francês.}}
+{{figure:designer-pt|Um exemplo de etiqueta de remessa em português no Editor de etiquetas|Um exemplo de etiqueta em português (Brasil).}}
+{{figure:designer-it|Um exemplo de etiqueta de remessa em italiano no Editor de etiquetas|Um exemplo de etiqueta em italiano.}}
+<div class="callout note"><p>Os rótulos, botões, mensagens e termos de impressão do aplicativo são traduzidos. As respostas do seu serviço de impressão, detalhes de erros do sistema, nomes de impressoras e mídias, nomes de tipos de códigos de barras e o texto nas etiquetas salvas nunca são alterados.</p></div>
+
+<h2>Abrir arquivos arrastando e soltando</h2>
+<p>Solte arquivos do seu gerenciador de arquivos para a janela a qualquer momento:</p>
+<ul>
+  <li><strong>PDFs e imagens:</strong> entram na fila de impressão em <strong>Importar e Converter</strong>. Você pode descartar vários de uma vez.</li>
+  <li><strong>Um arquivo <code>.thermalprint</code>:</strong> abre no Editor de etiquetas. Se o seu design atual tiver alterações não salvas, você será solicitado a salvar, descartar ou cancelar primeiro.</li>
+</ul>
+<p>Para ver uma pasta repleta de novos rótulos, consulte <a href="automation.html">Visualização e histórico de pastas</a>.</p>
+
+<h2>Atalhos de teclado</h2>
+<table>
+  <tr><th>Chaves</th><th>Ação</th><th>Onde</th></tr>
+  <tr><td><kbd>F1</kbd></td><td>Abra a página de manual desta tela</td><td>Em todos os lugares</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Adicionar rótulos (abre o seletor de arquivos)</td><td>Em todos os lugares</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Imprime a etiqueta atual</td><td>Importar e converter</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Imprime a etiqueta atual e mostra a próxima na fila</td><td>Importar e converter</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd></td><td>Mostrar o rótulo anterior/próximo na fila</td><td>Importar e converter</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Salve o desenho</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Desfazer/refazer</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd></td><td>Copie/cole os objetos selecionados</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd></td><td>Duplicar os objetos selecionados</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></td><td>Desloque os objetos selecionados em 0,1 mm (1 mm com <kbd>Shift</kbd>)</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Exclua os objetos selecionados</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>Shift</kbd>+clique</td><td>Adicionar ou remover um objeto da seleção</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>Shift</kbd> enquanto gira</td><td>Ajuste a rotação em etapas de 15°</td><td>Editor de etiquetas</td></tr>
+  <tr><td><kbd>Tab</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd></td><td>Mova-se entre os botões e ative-os</td><td>Em todos os lugares</td></tr>
+</table>
+<h2 id="accessibility">Acessibilidade</h2>
+<p>ThermalPrint foi desenvolvido para ser usado com teclado e leitor de tela:</p>
+<ul>
+  <li><strong>Todo controle é acessível com <kbd>Tab</kbd></strong>, e <kbd>Enter</kbd> ou <kbd>Space</kbd> o ativa. O controle que tem o foco do teclado mostra um anel claro na cor de destaque.</li>
+  <li><strong>Cada botão tem um ícone e um nome escrito.</strong> Os leitores de tela anunciam o nome e a função, portanto, os botões de ícone nunca ficam silenciosos. As guias são anunciadas como guias, com aquela em exibição marcada como selecionada.</li>
+  <li><strong>O texto atende ao contraste WCAG AA</strong> (pelo menos 4,5:1) nos modos claro e escuro, incluindo dicas de cinza, sotaque azul-petróleo e avisos âmbar. Os próprios testes do aplicativo verificam isso.</li>
+  <li><strong>Nada depende apenas da cor.</strong> Os avisos trazem um sinal de alerta, uma informação um <em>i</em>, e os erros dizem o que deu errado em palavras.</li>
+  <li><strong>Valores exatos sempre podem ser digitados.</strong> Posição, tamanho e rotação têm campos numéricos, então você nunca precisa arrastar com o mouse.</li>
+  <li><strong>O modo claro e escuro e o idioma seguem seu sistema</strong>, e o <a href="#the-main-menu">layout compacto</a> é opcional, para que você possa manter alvos maiores e mais fáceis.</li>
+</ul>

@@ -1,0 +1,116 @@
+<!--
+title: Dépannage
+group: Reference
+summary: Correctifs pour les imprimantes qui ne sont pas répertoriées, les étiquettes qui s'impriment mal, les étiquettes vierges supplémentaires, etc.
+-->
+{{figure:designer-overlap|Un code-barres entouré de rouge car il chevauche un autre objet, avec la bannière de chevauchement rouge au-dessus de la toile et Imprimer grisé|Une bannière rouge nomme un code-barres ou un code QR qui se chevauche, et Imprimer reste désactivé jusqu'à ce qu'il soit déplacé.}}
+<p>Trouvez votre symptôme dans le tableau ou accédez à une section détaillée ci-dessous. Si rien ici ne vous aide, <a href="https://github.com/arios4k/thermalprint/issues">ouvrez un problème</a> et incluez votre version de ThermalPrint (cliquez dessus dans <em>À propos</em> pour la copier), votre type de package et votre modèle d'imprimante. Oubliez les adresses personnelles et les numéros de suivi.</p>
+
+<h2>Tableau rapide</h2>
+<table>
+  <tr><th>Symptôme</th><th>Que vérifier</th></tr>
+  <tr><td>Aucune imprimante n'est répertoriée</td><td><a href="#no-printers-are-listed">Voir ci-dessous.</a></td></tr>
+  <tr><td>Le bouton Imprimer est gris</td><td><a href="#the-print-button-is-disabled">Voir ci-dessous.</a></td></tr>
+  <tr><td>Un PDF ne s'ouvre pas</td><td>Essayez un autre PDF ou demandez à l'expéditeur de réexporter un fichier crypté ou endommagé. Le package Windows regroupe PDFium. Les packages Linux incluent les versions <code>pdfinfo</code> et <code>pdftoppm</code> de Poppler.</td></tr>
+  <tr><td>L'impression est grise dans le Concepteur d’étiquettes</td><td>Un code-barres ou un code QR chevauche un autre objet. Une bannière <strong>Overlap</strong> rouge au-dessus du canevas le nomme et il est entouré de rouge. Déplacez ou redimensionnez les objets jusqu'à ce qu'ils ne se touchent plus et que l'impression soit réactivée. Voir <a href="designer.html#overlap-warning">Quand un code chevauche un autre objet</a>.</td></tr>
+  <tr><td>Le pied de page de l'étiquette ne s'est pas imprimé ou s'est imprimé sans son code QR</td><td>Le pied de page va uniquement dans l'espace vide au bas d'un dessin, à l'intérieur de la zone imprimable. Une note dans l'onglet <strong>Pied de page</strong> du panneau des propriétés et sous le canevas indique ce qui a été laissé de côté et pourquoi. Déplacez les objets vers le haut, choisissez un autre alignement ou agrandissez l'étiquette. Voir le <a href="designer.html#label-footer">Pied de page de l'étiquette</a>.</td></tr>
+  <tr><td>Une étiquette importée n'a pas de pied de page</td><td>C'est inhérent à la conception : le pied de page de l'étiquette s'applique uniquement aux étiquettes que vous créez dans le Concepteur d’étiquettes. Les étiquettes d'expédition importées s'impriment toujours exactement telles quelles.</td></tr>
+  <tr><td>Tout imprimer est bloqué</td><td>Sélectionnez et examinez chaque étiquette dans la file d'attente. Chaque entrée nécessite sa propre révision.</td></tr>
+  <tr><td>L'étiquette est trop petite</td><td>Recadrez d'abord l'espace vide, puis comparez l'<em>Ajustement au papier</em> et la <em>Taille réelle</em>. Vérifiez le format du papier.</td></tr>
+  <tr><td>L'impression est bloquée car le contenu serait tronqué par la zone imprimable du pilote</td><td>Pour un test d'alignement, choisissez le bon support chargé et réessayez ; ThermalPrint conserve ses marques à l'intérieur de la zone imprimable signalée par le pilote. Pour une étiquette standard, réduisez son échelle ou déplacez le contenu vers l’intérieur. Sous Windows, vérifiez également que le format de papier du pilote correspond au support chargé et que la mise à l'échelle est définie sur 100 %.</td></tr>
+  <tr><td>Les bords sont coupés</td><td>Vérifiez que le support de l'imprimante correspond aux étiquettes, essayez une petite marge et utilisez le <a href="print-center.html#alignment-and-printer-profiles">décalage d'alignement</a>.</td></tr>
+  <tr><td>Tout est décalé d'un côté</td><td>Utilisez le <a href="print-center.html#alignment-and-printer-profiles">test d'alignement</a> et le décalage.</td></tr>
+  <tr><td>Étiquettes vierges supplémentaires ou page de bannière</td><td><a href="#extra-labels-or-banner-pages">Voir ci-dessous.</a></td></tr>
+  <tr><td>Le travail a été accepté, mais rien n'a été imprimé</td><td>Vérifiez l'<em>état de la tâche</em>, l'alimentation de l'imprimante, le câble ou le réseau, le rouleau d'étiquettes et la file d'attente d'impression du système.</td></tr>
+  <tr><td>Un code-barres ne sera pas scanné</td><td><a href="#barcodes-that-do-not-scan">Voir ci-dessous.</a></td></tr>
+  <tr><td>Le texte est manquant ou tronqué dans une conception</td><td>Le texte ne s'enroule pas. Agrandissez la boîte, utilisez la touche <kbd>Enter</kbd> pour ajouter de nouvelles lignes ou réduisez la taille de la police.</td></tr>
+  <tr><td>Le texte est coupé même avec une grande case</td><td>Cochez <strong>Entourer les longues lignes</strong> ou <strong>Réduire pour s'adapter à la boîte</strong> dans les paramètres de texte.</td></tr>
+  <tr><td>Le texte incurvé est plus petit que ce que j'ai tapé</td><td>L'arc limite le texte : élargissez l'étendue de <strong>De</strong> à <strong>À</strong>, augmentez le <strong>Rayon</strong> ou réduisez le texte pour qu'il s'ajuste. Voir <a href="objects.html#curved-text">Texte incurvé</a>.</td></tr>
+  <tr><td>Ma police n'est pas utilisée sur un autre ordinateur</td><td>Un design stocke uniquement le nom de la police. Installez-y le même fichier de police avec le bouton <strong>T</strong> dans les paramètres de texte.</td></tr>
+  <tr><td>La feuille d'impression est grise</td><td>L'imprimante sélectionnée ne répertorie pas le papier choisi. Choisissez l'un des formats dans <strong>Papier</strong>, enregistrez la feuille au format PDF et imprimez-la à partir d'un autre programme, ou choisissez une imprimante qui propose le papier.</td></tr>
+  <tr><td>Une imprimante indique qu'elle n'a pas répondu, qu'elle est en pause ou hors ligne</td><td>La file d'attente de l'imprimante est bloquée, désactivée ou n'est plus sur le réseau. ThermalPrint arrête d'attendre après quelques secondes et continue de fonctionner. Allumez l'imprimante, reprenez ou supprimez la file d'attente dans les paramètres d'imprimante de votre système, puis choisissez <strong>Actualiser les imprimantes</strong>.</td></tr>
+  <tr><td>Un code barre GS1 est refusé</td><td>Lisez le message rouge sous les paramètres du code-barres : un chiffre de contrôle incorrect, une date incorrecte ou un champ de longueur variable qui n'est pas le dernier dans une matrice de données GS1. Consultez la <a href="barcodes.html#gs1-barcodes">section GS1</a>.</td></tr>
+  <tr><td>J'ai fermé ThermalPrint par accident</td><td>Une fois le mode arrière-plan activé, utilisez l'action <strong>Ouvrir ThermalPrint</strong> du bac pour revenir au même motif. Si le processus s'est arrêté de manière inattendue, redémarrez-le : les modifications non enregistrées sont proposées en haut de Concepteur d’étiquettes. Voir <a href="designer.html#if-the-app-closes-unexpectedly">la copie de récupération</a>.</td></tr>
+  <tr><td>La fermeture de la fenêtre n'arrête pas l'impression automatique</td><td>Le mode en arrière-plan maintient le processus en cours. Choisissez <strong>Quitter</strong> dans le menu de l'application ou de la barre d'état système, ou désactivez <strong>Continuer à fonctionner lorsque la fenêtre est fermée</strong>. Voir <a href="automation.html#background-printing">Impression en arrière-plan</a>.</td></tr>
+  <tr><td>L'icône de la barre d'état est manquante immédiatement après la connexion</td><td>Le plateau du bureau est peut-être encore en train de démarrer. ThermalPrint réessaye automatiquement, il n'est donc pas nécessaire de redémarrer ThermalPrint. Si elle reste indisponible, la fenêtre reste visible. Sous Linux, vérifiez la prise en charge de StatusNotifier/AppIndicator sur votre bureau ; sous Windows, vérifiez également le débordement de la zone de notification. Voir <a href="automation.html#background-printing">Impression en arrière-plan</a>.</td></tr>
+  <tr><td>Une étiquette renommée ne s'est pas imprimée automatiquement</td><td>ThermalPrint reconnaît le contenu des fichiers correspondants lors des renommages et des redémarrages. Examinez l'étiquette et imprimez-la manuellement pour une copie supplémentaire intentionnelle. Voir la <a href="automation.html#duplicate-protection">Protection contre les doubles</a>.</td></tr>
+  <tr><td>La réimpression n'est pas disponible ou la source a changé</td><td>Les entrées plus anciennes ou par lots peuvent ne pas avoir de recette complète. Ouvrez l'étiquette pour examen. La réimpression nécessite également son imprimante enregistrée et, pour les étiquettes importées, un fichier source inchangé. Voir <a href="print-center.html#reprint">Réimpression à partir de l'historique</a>.</td></tr>
+  <tr><td><code>.thermalprint</code> fichiers affichent une icône générique</td><td>Pour les packages Debian et Fedora, mettez à jour vers la dernière version (elle inclut une vignette d'aperçu qui fonctionne avec chaque thème d'icône), redémarrez le gestionnaire de fichiers (<code>nautilus -q</code>) et regardez à nouveau. Un fichier déjà affiché peut conserver son ancienne icône pendant un certain temps ; le renommer ou redémarrer la session le rafraîchit. Pour le Snap, exécutez à nouveau <a href="snap.html#saved-designs-and-double-click-opening">l'assistant de registre-mime</a> : il copie l'icône dans vos dossiers d'icônes utilisateur, y compris le dossier de votre thème d'icône actuel, car les thèmes tels que Zorin et Adwaita affichent leur propre icône de fichier générique à moins que le dossier de thème ne contienne l'icône. Redémarrez ensuite le gestionnaire de fichiers (<code>nautilus -q</code> dans un terminal) ou déconnectez-vous et reconnectez-vous.</td></tr>
+  <tr><td>Une étiquette a disparu de la file d'attente après l'impression</td><td>L'option <strong>Déplacer les étiquettes imprimées vers un dossier Traité</strong> est activée. L'étiquette a été imprimée et son fichier se trouve dans le dossier <code>Processed</code> à l'intérieur de votre dossier de montre. Décochez l'option sous Surveiller un dossier pour conserver les étiquettes imprimées dans la file d'attente.</td></tr>
+  <tr><td>Impossible de lire le dossier surveillé, j'essaie toujours · …</td><td>Le dossier ou son lecteur n'est pas disponible pour le moment. Rien n'est perdu : le visionnage reprend tout seul et un message vous indique quand le dossier est à nouveau lisible.</td></tr>
+  <tr><td>L'annulation n'a rien fait</td><td>Annuler ne fonctionne que pour les étiquettes encore en <code>Processed</code>. Si un fichier a été à nouveau déplacé, supprimé ou si un nouveau fichier porte désormais le nom d'origine, il est laissé seul. Utilisez plutôt <strong>Ajouter à partir du traitement…</strong>.</td></tr>
+  <tr><td>Imprimez toutes les étiquettes imprimées avec moins que prévu</td><td>Avec <strong>Continuer si une étiquette échoue</strong>, les étiquettes ayant échoué sont ignorées et restent dans la file d'attente. Lisez le message (ou ouvrez <strong>Messages</strong>) pour savoir pourquoi le premier a échoué, corrigez-le et appuyez à nouveau sur Tout imprimer. Avec l'option désactivée, le lot s'arrête au premier problème.</td></tr>
+  <tr><td>Le bouton Imprimer tout permet d'imprimer les étiquettes que je n'ai pas examinées</td><td><strong>Ignorer l'examen pour les recadrages automatiques</strong> est activé. Décochez-la pour réexaminer chaque étiquette.</td></tr>
+  <tr><td>Le dossier surveillé s'est automatiquement désactivé</td><td>Le dossier a été déplacé ou ne peut pas être ouvert. Choisissez-le à nouveau ou appuyez sur <strong>Réactiver le visionnage</strong>. Dans le Snap, consultez les <a href="snap.html#folders-and-the-watch-folder">dossiers</a>.</td></tr>
+  <tr><td>F1 ou Aide ne font rien</td><td>ThermalPrint transmet le lien vers votre navigateur Web par défaut. Vérifiez qu'il y en a un ou ouvrez directement le <a href="index.html">manuel</a>.</td></tr>
+</table>
+
+<h2 id="no-printers-are-listed">Aucune imprimante n'est répertoriée</h2>
+<p>Pour Windows 11, suivez les <a href="#windows-printer-setup">vérifications Windows ci-dessous</a>. Sous Linux :</p>
+<ol>
+  <li>Assurez-vous que l'imprimante est allumée et connectée, et qu'elle apparaît dans les paramètres de l'imprimante de votre bureau.</li>
+  <li>Dans un terminal, exécutez <code>lpstat -p</code>. S'il répertorie votre imprimante, appuyez sur <strong>Actualiser les imprimantes</strong> dans ThermalPrint.</li>
+  <li>Si <code>lpstat</code> indique qu'il ne peut pas se connecter, le service CUPS n'est pas en cours d'exécution. Commencez-le par <code>sudo systemctl enable --now cups</code>.</li>
+  <li><strong>Snap :</strong> vérifiez <code>snap connections thermalprint</code> et voyez <a href="snap.html#if-printing-is-not-connected">Si l'impression n'est pas connectée</a>.</li>
+</ol>
+<p>Vous pouvez toujours exporter des fichiers sans imprimante ; voir <a href="export.html">Exportation</a>.</p>
+
+<h2 id="windows-printer-setup">Vérifications des imprimantes et des supports Windows</h2>
+<ol>
+  <li>Ouvrez <strong>Paramètres → Bluetooth et appareils → Imprimantes et scanners</strong>. Vérifiez que Windows répertorie votre imprimante. Pour les imprimantes USB, vérifiez le câble et l'alimentation, puis essayez un autre port USB si nécessaire.</li>
+  <li>Sélectionnez l'imprimante, ouvrez les <strong>Propriétés de l'imprimante</strong> et imprimez une page de test Windows en utilisant un support approprié. Si ce travail s'arrête, recherchez dans la file d'attente d'impression Windows un état hors ligne ou une erreur.</li>
+  <li>Dans ThermalPrint, choisissez <strong>Actualiser les imprimantes</strong> dans le <strong>Centre d’impression</strong>. Si l'imprimante apparaît mais que le support est manquant, configurez la taille du papier dans les préférences d'impression du pilote Windows et actualisez à nouveau.</li>
+  <li>Si le test Windows réussit et que ThermalPrint ne parvient toujours pas à imprimer, incluez le modèle d'imprimante, le pilote et le message ThermalPrint exact dans votre rapport de problème.</li>
+</ol>
+
+<h2 id="the-print-button-is-disabled">Le bouton Imprimer est désactivé</h2>
+<p>L'impression a besoin de tout cela. L'avis d'état dans le Centre d’impression vous indique lequel manque :</p>
+<ul>
+  <li>Le rendu du libellé est terminé.</li>
+  <li>Une étiquette avec un recadrage modifié a été <strong>examinée</strong> (<em>J'ai vérifié les bords du recadrage et du code-barres</em>).</li>
+  <li>Une <strong>imprimante</strong> est choisie.</li>
+  <li>Un <strong>format de support</strong> proposé par l'imprimante est choisi. Si le pilote n'en propose aucun, configurez l'imprimante pour le papier d'étiquettes dans les paramètres de l'imprimante de votre système.</li>
+  <li>Rien n'est <strong>tronqué</strong> : le contenu s'adapte au papier.</li>
+</ul>
+
+<h2 id="extra-labels-or-banner-pages">Étiquettes supplémentaires ou pages de bannière</h2>
+<p>Certains systèmes d'impression peuvent imprimer une <em>bannière</em> ou une <em>feuille de travail</em> avant et après chaque tâche. Sur un rouleau d'étiquettes, chaque bannière utilise une étiquette. ThermalPrint désactive les pages de garde pour chaque tâche envoyée. Si vous recevez toujours des libellés supplémentaires :</p>
+<ul>
+  <li>Vérifiez si les étiquettes sont réellement des pages vierges à partir des paramètres de l'imprimante, tels qu'une option de « détection d'espacement » ou de « longueur de page » définie pour une taille d'étiquette différente. Exécutez le calibrage de l'imprimante (généralement un bouton ou une combinaison de boutons sur l'imprimante).</li>
+  <li>Vérifiez que le support de l'imprimante correspond à la taille de l'étiquette. Un format de support plus grand que l'étiquette entraîne des étiquettes supplémentaires.</li>
+  <li>Imprimez une étiquette et vérifiez le travail dans la file d'attente d'impression de votre système. S'il affiche une seule page, vérifiez les paramètres d'alimentation et l'étalonnage de l'imprimante.</li>
+</ul>
+
+<h2 id="barcodes-that-do-not-scan">Codes barres qui ne scannent pas</h2>
+<ul>
+  <li>Désactivez le <em>seuil de noir et blanc</em> dans Importer et convertir, sauf si vous en avez vraiment besoin.</li>
+  <li>Vérifiez que l'impression est suffisamment sombre : augmentez le paramètre d'obscurité ou de vitesse de l'imprimante dans son propre pilote.</li>
+  <li>Élargissez le code-barres. Les barres fines en sont la cause habituelle.</li>
+  <li>Laissez un espace vide des deux côtés.</li>
+  <li>Utilisez le type approprié pour votre scanner ; consultez la <a href="barcodes.html">Référence des codes-barres</a>.</li>
+</ul>
+
+<h2>Le contenu semble flou ou irrégulier</h2>
+<p>Réglez le <strong>Rendu DPI</strong> sur la résolution réelle de l'imprimante (généralement 203 ou 300). Si vous avez agrandi une petite image basse résolution, ThermalPrint vous avertit que les détails ne peuvent pas être récupérés ; utilisez une source plus grande.</p>
+
+<h2>Messages que vous pourriez voir</h2>
+<table>
+  <tr><th>Message</th><th>Signification</th></tr>
+  <tr><td>Impression bloquée : le contenu serait tronqué</td><td>L'étiquette ne s'adapte pas au papier. Utilisez Ajuster, Faire pivoter, une échelle plus petite ou un papier plus grand.</td></tr>
+  <tr><td>Sélectionnez un format de support d'imprimante annoncé</td><td>Sélectionnez l'un des choix de supports proposés par l'imprimante.</td></tr>
+  <tr><td>La sélection de l'imprimante a changé. Actualisez les imprimantes et réessayez.</td><td>Appuyez sur Actualiser les imprimantes et choisissez à nouveau l'imprimante.</td></tr>
+  <tr><td>CUPS a rejeté la tâche : …</td><td>Le système d'impression a refusé le travail. Le texte après les deux points provient de CUPS et indique généralement pourquoi.</td></tr>
+  <tr><td>La sortie est … mm ; le support de l'imprimante est de … mm</td><td>La taille de l'étiquette diffère de celle du support. Utilisez <em>Faire correspondre la sortie au support de l'imprimante</em> ou choisissez le support correspondant.</td></tr>
+  <tr><td>L'impression n'est pas connectée. Dans une exécution de terminal : sudo snap connect…</td><td>Exécutez cette commande. Voir <a href="snap.html">Utiliser le Snap</a>.</td></tr>
+  <tr><td>Une étiquette ne s'est pas imprimée automatiquement</td><td>Lisez le message (ou ouvrez <strong>Messages</strong>). Les raisons habituelles : il nécessite une révision, il comporte plusieurs pages, son nom ne correspond pas <strong>Uniquement les fichiers nommés</strong> (celui-ci est silencieux), l'impression automatique est en pause, ou aucune imprimante ou support n'est choisi. L'étiquette est dans la file d'attente, vous pouvez donc l'imprimer à la main. Voir <a href="automation.html#printing-automatically">Impression automatique d'étiquettes</a>.</td></tr>
+  <tr><td>L'impression automatique est suspendue · …</td><td>Une impression a échoué ou l'imprimante n'est pas prête, elle s'est donc arrêtée pour éviter de répéter le problème. Corrigez la cause, puis appuyez sur <strong>Reprendre l'impression automatique</strong> à côté de la ligne de surveillance.</td></tr>
+  <tr><td>L'impression automatique est limitée à N étiquettes par minute</td><td>Une rafale de fichiers a atteint la limite sous <strong>La plupart par minute</strong>. Les autres n’attendent que ; augmentez la limite si vous souhaitez une impression plus rapide.</td></tr>
+  <tr><td>L'impression automatique a redémarré après le redémarrage de l'application</td><td>La pause n'est pas mémorisée. Décochez <strong>Imprimer automatiquement les étiquettes</strong> pour désactiver cette option définitivement.</td></tr>
+  <tr><td>Imprimé, mais impossible de déplacer une étiquette vers Traité · …</td><td>L'étiquette a été imprimée, mais son fichier n'a pas pu être déplacé. Vérifiez que vous pouvez écrire dans le dossier de surveillance. L'étiquette a déjà quitté la file d'attente.</td></tr>
+  <tr><td>Le dossier surveillé est désactivé · …</td><td>La raison suit le point. Choisissez un dossier lisible.</td></tr>
+</table>
+
+<h2>Obtenir les détails du diagnostic</h2>
+<p>Démarrez ThermalPrint à partir d'un terminal avec une journalisation supplémentaire :</p>
+<pre><code>RUST_LOG=thermalprint=debug thermalprint</code></pre>
+<p>Pour le Snap, utilisez <code>RUST_LOG=thermalprint=debug snap run thermalprint</code>. Les journaux peuvent inclure des chemins de fichiers, alors lisez-les avant de les publier.</p>

@@ -1,0 +1,116 @@
+<!--
+title: Solução de problemas
+group: Reference
+summary: Correções para impressoras que não estão listadas, etiquetas impressas incorretamente, etiquetas extras em branco e muito mais.
+-->
+{{figure:designer-overlap|Um código de barras contornado em vermelho porque se sobrepõe a outro objeto, com o banner vermelho Sobreposição acima da tela e Imprimir esmaecido|Uma faixa vermelha nomeia um código de barras ou código QR sobreposto e Imprimir permanece desativado até ser movido.}}
+<p>Encontre seu sintoma na tabela ou vá para uma seção detalhada abaixo. Se nada aqui ajudar, <a href="https://github.com/arios4k/thermalprint/issues">abra um problema</a> e inclua sua versão do ThermalPrint (clique em <em>Sobre</em> para copiá-la), seu tipo de pacote e modelo de impressora. Deixe de fora endereços pessoais e números de rastreamento.</p>
+
+<h2>Tabela rápida</h2>
+<table>
+  <tr><th>Sintoma</th><th>O que verificar</th></tr>
+  <tr><td>Nenhuma impressora listada</td><td><a href="#no-printers-are-listed">Veja abaixo.</a></td></tr>
+  <tr><td>O botão Imprimir está cinza</td><td><a href="#the-print-button-is-disabled">Veja abaixo.</a></td></tr>
+  <tr><td>Um PDF não abre</td><td>Tente outro PDF ou peça ao remetente para reexportar um arquivo criptografado ou danificado. O pacote do Windows inclui o PDFium. Os pacotes Linux incluem <code>pdfinfo</code> e <code>pdftoppm</code> do Poppler.</td></tr>
+  <tr><td>A impressão fica cinza no Editor de etiquetas</td><td>Um código de barras ou código QR se sobrepõe a outro objeto. Um banner vermelho <strong>Overlap</strong> acima da tela o nomeia e é contornado em vermelho. Mova ou redimensione os objetos até que eles não se toquem mais e o Imprimir seja ativado novamente. Consulte <a href="designer.html#overlap-warning">Quando um código se sobrepõe a outro objeto</a>.</td></tr>
+  <tr><td>O rodapé da etiqueta não foi impresso ou foi impresso sem o código QR</td><td>O rodapé fica apenas no espaço em branco na parte inferior do design, dentro da área de impressão. Uma nota na aba <strong>Rodapé</strong> do painel de propriedades e abaixo da tela diz o que foi deixado de fora e por quê. Mova os objetos para cima, escolha outro alinhamento ou aumente a altura do rótulo. Consulte <a href="designer.html#label-footer">Rodapé da etiqueta</a>.</td></tr>
+  <tr><td>Um rótulo importado não tem rodapé</td><td>Isso ocorre por design: o rodapé da etiqueta se aplica somente às etiquetas que você cria no Editor de etiquetas. Etiquetas de remessa importadas sempre são impressas exatamente como estão.</td></tr>
+  <tr><td>Imprimir tudo está bloqueado</td><td>Selecione e revise cada rótulo na fila. Cada entrada precisa de sua própria revisão.</td></tr>
+  <tr><td>O rótulo é muito pequeno</td><td>Corte primeiro o espaço vazio e depois compare <em>Ajustar ao papel</em> e <em>Tamanho real</em>. Verifique o tamanho do papel.</td></tr>
+  <tr><td>A impressão está bloqueada porque o conteúdo seria cortado pela área de impressão do driver</td><td>Para um teste de alinhamento, escolha a mídia carregada correta e tente novamente; ThermalPrint mantém suas marcas dentro da área de impressão informada pelo driver. Para um rótulo normal, reduza sua escala ou mova o conteúdo para dentro. No Windows, confirme também se o tamanho do papel do driver corresponde ao material carregado e se a escala está definida como 100%.</td></tr>
+  <tr><td>As bordas estão cortadas</td><td>Verifique se a mídia da impressora corresponde às etiquetas, experimente uma pequena margem e use o <a href="print-center.html#alignment-and-printer-profiles">deslocamento de alinhamento</a>.</td></tr>
+  <tr><td>Tudo é deslocado para um lado</td><td>Use o <a href="print-center.html#alignment-and-printer-profiles">teste de alinhamento</a> e deslocamento.</td></tr>
+  <tr><td>Rótulos extras em branco ou uma página de banner</td><td><a href="#extra-labels-or-banner-pages">Veja abaixo.</a></td></tr>
+  <tr><td>O trabalho foi aceito, mas nada foi impresso</td><td>Verifique o <em>status do trabalho</em>, a alimentação da impressora, o cabo ou rede, o rolo de etiquetas e a fila de impressão do sistema.</td></tr>
+  <tr><td>Um código de barras não pode ser lido</td><td><a href="#barcodes-that-do-not-scan">Veja abaixo.</a></td></tr>
+  <tr><td>O texto está faltando ou cortado em um design</td><td>O texto não quebra. Aumente a caixa, use a tecla <kbd>Enter</kbd> para novas linhas ou reduza o tamanho da fonte.</td></tr>
+  <tr><td>O texto é cortado mesmo com uma caixa grande</td><td>Marque <strong>Quebrar linhas longas</strong> ou <strong>Reduzir para caber na caixa</strong> nas configurações de texto.</td></tr>
+  <tr><td>O texto curvo é menor do que digitei</td><td>O arco limita o texto: aumente o intervalo de <strong>De</strong> para <strong>Para</strong>, aumente o <strong>Raio</strong> ou reduza o texto para que ele caiba. Consulte <a href="objects.html#curved-text">Texto curvo</a>.</td></tr>
+  <tr><td>Minha fonte não é usada em outro computador</td><td>Um design armazena apenas o nome da fonte. Instale o mesmo arquivo de fonte com o botão <strong>T</strong> nas configurações de texto.</td></tr>
+  <tr><td>A folha de impressão está cinza</td><td>A impressora selecionada não lista o papel escolhido. Escolha um dos tamanhos em <strong>Papel</strong>, salve a folha como PDF e imprima em outro programa ou escolha uma impressora que ofereça o papel.</td></tr>
+  <tr><td>Uma impressora diz que não respondeu ou está pausada ou off-line</td><td>A fila da impressora está travada, desligada ou não está mais na rede. ThermalPrint para de esperar após alguns segundos e continua funcionando. Ligue a impressora, retome ou remova a fila nas configurações da impressora do sistema e escolha <strong>Atualizar impressoras</strong>.</td></tr>
+  <tr><td>Um código de barras GS1 foi recusado</td><td>Leia a mensagem vermelha nas configurações do código de barras: um dígito de verificação errado, uma data incorreta ou um campo de comprimento variável que não é o último em uma Data Matrix GS1. Consulte a <a href="barcodes.html#gs1-barcodes">seção GS1</a>.</td></tr>
+  <tr><td>Fechei o ThermalPrint por acidente</td><td>Com o modo de fundo ativado, use a ação <strong>Abrir ThermalPrint</strong> da bandeja para retornar ao mesmo design. Se o processo for interrompido inesperadamente, reinicie-o: as alterações não salvas serão exibidas na parte superior do Editor de etiquetas. Veja <a href="designer.html#if-the-app-closes-unexpectedly">a cópia de recuperação</a>.</td></tr>
+  <tr><td>Fechar a janela não interrompe a impressão automática</td><td>O modo de segundo plano mantém o processo em execução. Escolha <strong>Sair</strong> no aplicativo ou no menu da bandeja ou desative <strong>Continuar executando quando a janela estiver fechada</strong>. Consulte <a href="automation.html#background-printing">Impressão em segundo plano</a>.</td></tr>
+  <tr><td>O ícone da bandeja desaparece imediatamente após o login</td><td>A bandeja da área de trabalho ainda pode estar iniciando. O ThermalPrint tenta novamente automaticamente, portanto, reiniciar o ThermalPrint é desnecessário. Se permanecer indisponível, a janela permanecerá visível. No Linux, verifique o suporte ao StatusNotifier/AppIndicator do seu desktop; no Windows, verifique também o estouro da área de notificação. Consulte <a href="automation.html#background-printing">Impressão em segundo plano</a>.</td></tr>
+  <tr><td>Uma etiqueta renomeada não foi impressa automaticamente</td><td>ThermalPrint reconhece conteúdos de arquivos correspondentes em renomeações e reinicializações. Revise a etiqueta e imprima-a manualmente para obter uma cópia extra intencional. Consulte <a href="automation.html#duplicate-protection">Proteção duplicada</a>.</td></tr>
+  <tr><td>A reimpressão não está disponível ou a fonte foi alterada</td><td>Entradas mais antigas ou em lote podem não ter receita completa. Abra o rótulo para revisão. A reimpressão também precisa da impressora gravada e, para etiquetas importadas, de um arquivo de origem inalterado. Consulte <a href="print-center.html#reprint">Reimpressão do histórico</a>.</td></tr>
+  <tr><td><code>.thermalprint</code> arquivos mostram um ícone genérico</td><td>Para os pacotes Debian e Fedora, atualize para a versão mais recente (inclui uma miniatura de visualização que funciona com todos os temas de ícones), reinicie o gerenciador de arquivos (<code>nautilus -q</code>) e verifique novamente. Um arquivo que já foi mostrado pode manter o ícone antigo por um tempo; renomeá-lo ou reiniciar a sessão a atualiza. Para o Snap, execute <a href="snap.html#saved-designs-and-double-click-opening">o auxiliar de registro-mime</a> novamente: ele copia o ícone nas pastas de ícones do usuário, incluindo a pasta do tema do ícone atual, porque temas como Zorin e Adwaita mostram seu próprio ícone de arquivo genérico, a menos que a pasta do tema tenha o ícone. Em seguida, reinicie o gerenciador de arquivos (<code>nautilus -q</code> em um terminal) ou faça logout e login.</td></tr>
+  <tr><td>Uma etiqueta desapareceu da fila após a impressão</td><td>A opção <strong>Mover etiquetas impressas para uma pasta processada</strong> está ativada. A etiqueta foi impressa e seu arquivo está na pasta <code>Processed</code> dentro da sua watch folder. Desmarque a opção em Monitorar uma pasta para manter as etiquetas impressas na fila.</td></tr>
+  <tr><td>Não é possível ler a pasta monitorada, ainda estou tentando · …</td><td>A pasta ou sua unidade não está disponível no momento. Nada está perdido: a visualização é retomada por si só e uma mensagem informa quando a pasta está legível novamente.</td></tr>
+  <tr><td>Desfazer não fez nada</td><td>Desfazer só funciona para rótulos ainda em <code>Processed</code>. Se um arquivo foi movido novamente, excluído ou um novo arquivo agora tem o nome original, ele será deixado como está. Use <strong>Adicionar de Processado…</strong>.</td></tr>
+  <tr><td>Imprimir todas as etiquetas impressas com menos etiquetas do que o esperado</td><td>Com <strong>Continuar se um rótulo falhar</strong> ativado, os rótulos com falha serão ignorados e permanecerão na fila. Leia a mensagem (ou abra <strong>Mensagens</strong>) para saber por que a primeira falhou, corrija-a e pressione Imprimir tudo novamente. Com a opção desativada, o lote para no primeiro problema.</td></tr>
+  <tr><td>O botão Imprimir tudo imprime rótulos que não revisei</td><td><strong>Ignorar revisão para cortes automáticos</strong> está ativado. Desmarque-a para revisar todos os rótulos novamente.</td></tr>
+  <tr><td>A pasta monitorada foi desativada</td><td>A pasta foi movida ou não pode ser aberta. Escolha novamente ou pressione <strong>Ativar a visualização novamente</strong>. No Snap, veja <a href="snap.html#folders-and-the-watch-folder">pastas</a>.</td></tr>
+  <tr><td>F1 ou Ajuda não fazem nada</td><td>ThermalPrint fornece o link para seu navegador padrão. Verifique se um está configurado ou abra o <a href="index.html">manual</a> diretamente.</td></tr>
+</table>
+
+<h2 id="no-printers-are-listed">Nenhuma impressora listada</h2>
+<p>No Windows 11, siga as <a href="#windows-printer-setup">verificações do Windows abaixo</a>. No Linux:</p>
+<ol>
+  <li>Certifique-se de que a impressora esteja ligada e conectada e que ela apareça nas configurações da impressora na sua área de trabalho.</li>
+  <li>Em um terminal, execute <code>lpstat -p</code>. Se sua impressora estiver listada, pressione <strong>Atualizar impressoras</strong> no ThermalPrint.</li>
+  <li>Se <code>lpstat</code> disser que não é possível conectar, o serviço CUPS não está em execução. Comece com <code>sudo systemctl enable --now cups</code>.</li>
+  <li><strong>Snap:</strong> verifique <code>snap connections thermalprint</code> e veja <a href="snap.html#if-printing-is-not-connected">Se a impressão não estiver conectada</a>.</li>
+</ol>
+<p>Você ainda pode exportar arquivos sem impressora; consulte <a href="export.html">Exportando</a>.</p>
+
+<h2 id="windows-printer-setup">Verificações de impressora e mídia do Windows</h2>
+<ol>
+  <li>Abra <strong>Configurações → Bluetooth e dispositivos → Impressoras e scanners</strong>. Verifique se o Windows lista sua impressora. Para impressoras USB, verifique o cabo e a alimentação e tente outra porta USB, se necessário.</li>
+  <li>Selecione a impressora, abra <strong>Propriedades da impressora</strong> e imprima uma página de teste do Windows usando material adequado. Se o trabalho parar, verifique se há status off-line ou de erro na fila de impressão do Windows.</li>
+  <li>No ThermalPrint, escolha <strong>Atualizar impressoras</strong> no <strong>Central de impressão</strong>. Se a impressora aparecer, mas a mídia estiver faltando, configure o tamanho do material nas preferências de impressão do driver do Windows e atualize novamente.</li>
+  <li>Se o teste do Windows for bem-sucedido e o ThermalPrint ainda não conseguir imprimir, inclua o modelo da impressora, o driver e a mensagem exata do ThermalPrint no relatório do problema.</li>
+</ol>
+
+<h2 id="the-print-button-is-disabled">O botão Imprimir está desativado</h2>
+<p>A impressão precisa de tudo isso. O aviso de status no Central de impressão informa qual está faltando:</p>
+<ul>
+  <li>A renderização do rótulo foi concluída.</li>
+  <li>Uma etiqueta com um corte alterado foi <strong>revisada</strong> (<em>verifiquei o corte e as bordas do código de barras</em>).</li>
+  <li>Uma <strong>impressora</strong> é escolhida.</li>
+  <li>É escolhido um <strong>tamanho de mídia</strong> que a impressora oferece. Se o driver não oferecer nenhum, configure a impressora para estoque de etiquetas nas configurações da impressora do seu sistema.</li>
+  <li>Nada é <strong>cortado</strong>: o conteúdo cabe no papel.</li>
+</ul>
+
+<h2 id="extra-labels-or-banner-pages">Rótulos extras ou páginas de banner</h2>
+<p>Alguns sistemas de impressora podem imprimir um <em>banner</em> ou uma <em>folha de trabalho</em> antes e depois de cada trabalho. Em um rolo de etiquetas, cada banner ocupa uma etiqueta. ThermalPrint desativa páginas de banner para cada trabalho enviado. Se você ainda receber rótulos extras:</p>
+<ul>
+  <li>Verifique se as etiquetas são realmente páginas em branco nas configurações da própria impressora, como a opção "detecção de espaço" ou "comprimento da página" definida para um tamanho de etiqueta diferente. Execute a calibração da impressora (geralmente um botão ou uma combinação de botões na impressora).</li>
+  <li>Verifique se a mídia da impressora corresponde ao tamanho da etiqueta. Um tamanho de mídia maior que a etiqueta alimenta etiquetas extras.</li>
+  <li>Imprima uma etiqueta e verifique o trabalho na fila de impressão do sistema. Se mostrar uma única página, verifique as configurações de alimentação e calibração da impressora.</li>
+</ul>
+
+<h2 id="barcodes-that-do-not-scan">Códigos de barras que não podem ser lidos</h2>
+<ul>
+  <li>Desative o <em>Limite de preto e branco</em> em Importar e converter, a menos que você realmente precise disso.</li>
+  <li>Verifique se a impressão está escura o suficiente: aumente a configuração de escuridão ou velocidade da impressora em seu próprio driver.</li>
+  <li>Amplie o código de barras. Barras finas são a causa comum.</li>
+  <li>Deixe espaços vazios em ambos os lados.</li>
+  <li>Use o tipo certo para o seu scanner; consulte a <a href="barcodes.html">referência do código de barras</a>.</li>
+</ul>
+
+<h2>O conteúdo parece desfocado ou irregular</h2>
+<p>Defina o <strong>DPI de renderização</strong> para a resolução real da impressora (geralmente 203 ou 300). Se você ampliou uma imagem pequena de baixa resolução, o ThermalPrint avisa que os detalhes não podem ser recuperados; use uma fonte maior.</p>
+
+<h2>Mensagens que você pode ver</h2>
+<table>
+  <tr><th>Mensagem</th><th>Significado</th></tr>
+  <tr><td>Impressão bloqueada: o conteúdo seria cortado</td><td>A etiqueta não cabe no papel. Use Ajustar, girar, escala menor ou papel maior.</td></tr>
+  <tr><td>Selecione um tamanho de mídia de impressora anunciado</td><td>Escolha uma das opções de mídia que a impressora oferece.</td></tr>
+  <tr><td>A seleção da impressora foi alterada. Atualize as impressoras e tente novamente.</td><td>Pressione Atualizar impressoras e escolha a impressora novamente.</td></tr>
+  <tr><td>CUPS rejeitou o trabalho:…</td><td>O sistema da impressora recusou o trabalho. O texto após os dois pontos vem do CUPS e geralmente diz o porquê.</td></tr>
+  <tr><td>A saída é… mm; a mídia da impressora é… mm</td><td>O tamanho da etiqueta difere da mídia. Use <em>Corresponder saída à mídia da impressora</em> ou escolha a mídia correspondente.</td></tr>
+  <tr><td>A impressão não está conectada. Em uma execução de terminal: sudo snap connect…</td><td>Execute esse comando. Consulte <a href="snap.html">Usando o Snap</a>.</td></tr>
+  <tr><td>Uma etiqueta não foi impressa automaticamente</td><td>Leia a mensagem (ou abra <strong>Mensagens</strong>). Os motivos usuais: precisa de uma revisão, tem várias páginas, seu nome não corresponde a <strong>Apenas arquivos nomeados</strong> (este é silencioso), a impressão automática está pausada ou nenhuma impressora ou mídia foi escolhida. A etiqueta está na fila, então você pode imprimi-la manualmente. Consulte <a href="automation.html#printing-automatically">Impressão automática de etiquetas</a>.</td></tr>
+  <tr><td>A impressão automática está pausada · …</td><td>Uma impressão falhou ou a impressora não está pronta, então ela parou para evitar a repetição do problema. Corrija a causa e pressione <strong>Retomar impressão automática</strong> ao lado da linha Assistindo.</td></tr>
+  <tr><td>A impressão automática é limitada a N etiquetas por minuto</td><td>Uma série de arquivos atingiu o limite em <strong>Mais por minuto</strong>. O resto está apenas esperando; aumente o limite se desejar uma impressão mais rápida.</td></tr>
+  <tr><td>A impressão automática foi iniciada novamente depois que reiniciei o aplicativo</td><td>A pausa não é lembrada. Desmarque <strong>Imprimir etiquetas automaticamente</strong> para desativá-lo definitivamente.</td></tr>
+  <tr><td>Impresso, mas não foi possível mover uma etiqueta para Processado · …</td><td>A etiqueta foi impressa, mas seu arquivo não pôde ser movido. Verifique se você pode gravar na pasta monitorada. O rótulo já saiu da fila.</td></tr>
+  <tr><td>A pasta monitorada está desativada · …</td><td>O motivo segue o ponto. Escolha uma pasta legível.</td></tr>
+</table>
+
+<h2>Como obter detalhes do diagnóstico</h2>
+<p>Inicie o ThermalPrint a partir de um terminal com registro extra:</p>
+<pre><code>RUST_LOG=thermalprint=debug thermalprint</code></pre>
+<p>Para o Snap, use <code>RUST_LOG=thermalprint=debug snap run thermalprint</code>. Os registros podem incluir caminhos de arquivos, portanto leia-os antes de postar.</p>

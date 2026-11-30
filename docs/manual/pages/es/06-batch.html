@@ -1,0 +1,89 @@
+<!--
+title: Impresión por lotes
+group: The app
+summary: Combine una hoja de cálculo en un diseño e imprima una etiqueta por fila, con una vista previa y una verificación de seguridad.
+-->
+<p>La impresión por lotes llena un diseño de etiqueta con las filas de una hoja de cálculo e imprime una etiqueta por fila. Úselo para direcciones de clientes, SKU de productos, etiquetas de activos, calcomanías con números de serie o cualquier cosa donde el diseño permanezca igual y las palabras cambien.</p>
+
+{{figure:batch|La ventana Impresión por lotes desde CSV que muestra el archivo cargado, una vista previa de la fila de una etiqueta de cliente y el botón Imprimir 3 etiquetas|La ventana del lote: el resumen del archivo, una vista previa en vivo de la fila elegida y el botón Imprimir.}}
+
+<h2>Etiquetas numeradas sin hoja de cálculo</h2>
+<p>Para imprimir una serie de números, como del 100 al 195 en pasos de 5, utilice <strong>Archivo → Imprimir un rango de números…</strong> en el Diseñador. Consulte <a href="designer.html">Diseñador de etiquetas</a>.</p>
+
+<h2>Cómo funciona en tres pasos</h2>
+<ol>
+  <li><strong>Coloque marcadores de posición en su diseño.</strong> En el <a href="designer.html">Diseñador de etiquetas</a>, escriba <code>${ColumnName}</code> donde debe ir un valor, en texto, código de barras o contenido QR.</li>
+  <li><strong>Prepare un archivo CSV</strong> cuya primera fila nombre las columnas.</li>
+  <li><strong>Abra la ventana del lote</strong> con <strong>Archivo → Impresión por lotes desde CSV…</strong>, elija el archivo, verifique la vista previa e imprima.</li>
+</ol>
+
+<h2>Paso 1: marcadores de posición en el diseño</h2>
+<p>Un marcador de posición es un nombre de columna entre <code>${</code> y <code>}</code>. Para el archivo de muestra siguiente, un diseño puede contener:</p>
+<table>
+  <tr><th>Objeto</th><th>Contenido</th></tr>
+  <tr><td>Texto</td><td><code>Ship to: ${Name}</code></td></tr>
+  <tr><td>Texto</td><td><code>${City}   #${serial}</code></td></tr>
+  <tr><td>Código de barras (Código 128)</td><td><code>${SKU}</code></td></tr>
+  <tr><td>Código QR</td><td><code>https://example.com/${SKU}</code></td></tr>
+</table>
+<ul>
+  <li>Los nombres de las columnas <strong>no distinguen entre mayúsculas y minúsculas</strong>: <code>${sku}</code> coincide con una columna llamada <code>SKU</code>.</li>
+  <li>Utilice tantos marcadores de posición como desee, en cualquier texto, código de barras u objeto QR. La misma columna puede aparecer más de una vez.</li>
+  <li><code>${date}</code> y <code>${serial}</code> mantienen su significado habitual, incluidas las versiones formateadas <code>${date:%d/%m/%Y}</code> y <code>${serial:4}</code>, que nunca se confunden con nombres de columnas. En un lote, <code>${serial}</code> comienza en el número de serie del diseño y aumenta en uno por fila.</li>
+</ul>
+
+<h2>Paso 2: el archivo CSV</h2>
+<p>Exporta un CSV desde tu programa de hoja de cálculo (<em>Archivo → Guardar como → CSV</em>). Aquí tienes un pequeño ejemplo:</p>
+<pre><code>Name,City,SKU
+Ada Lovelace,London,SKU-1001
+Grace Hopper,New York,SKU-1002
+Alan Turing,Manchester,SKU-1003</code></pre>
+<table>
+  <tr><th>Regla</th><th>Detalles</th></tr>
+  <tr><td>Separador</td><td>Comas, punto y coma o tabulaciones. ThermalPrint determina cuál utiliza su archivo, por lo que las exportaciones desde cualquier región funcionan.</td></tr>
+  <tr><td>Primera fila</td><td>Nombres de columnas. Cada nombre debe estar completo y ser diferente de los demás (ignorando mayúsculas y minúsculas).</td></tr>
+  <tr><td>Valores con comas o saltos de línea</td><td>Póngalos entre comillas dobles, como <code>"Smith, Jo"</code>. Los programas de hojas de cálculo hacen esto por usted.</td></tr>
+  <tr><td>Filas cortas o vacías</td><td>Las celdas que faltan se imprimen como en blanco. Se omiten las filas completamente vacías.</td></tr>
+  <tr><td>Espacios</td><td>Los espacios alrededor de un valor se recortan.</td></tr>
+  <tr><td>Límites</td><td>Hasta 500 filas, 64 columnas y 2 MB por archivo. Divida listas más grandes en varios archivos.</td></tr>
+  <tr><td>Tipos de archivos</td><td><code>.csv</code>, <code>.tsv</code> o <code>.txt</code>. Se maneja una marca de orden de bytes al inicio (agregada por algunas exportaciones de Excel).</td></tr>
+</table>
+
+<h2>Paso 3: la ventana del lote</h2>
+<ol>
+  <li>Abra <strong>Archivo → Impresión por lotes desde CSV…</strong> en el Diseñador de etiquetas.</li>
+  <li>Presiona <strong>Elegir archivo CSV…</strong> y elige tu archivo. La ventana muestra <em>clientes.csv · 3 filas · 3 columnas</em>.</li>
+  <li>Lea los mensajes debajo:
+    <ul>
+      <li>Un mensaje <strong>rojo</strong> significa que el diseño usa un marcador de posición para el cual el archivo no tiene ninguna columna, como <em>El diseño usa ${Phone} pero el archivo no tiene una columna con ese nombre</em>. La impresión está deshabilitada hasta que arregles el nombre.</li>
+      <li>Una línea gris enumera <em>Columnas no utilizadas</em>. Esto es sólo información.</li>
+      <li>Un mensaje naranja indica que el diseño aún no tiene marcadores de posición.</li>
+    </ul>
+  </li>
+  <li>Cambie <strong>Vista previa de fila</strong> para ver la etiqueta terminada de cualquier fila.</li>
+  <li>Presiona <strong>Imprimir N etiquetas</strong>. Si Centro de impresión solicita más de una copia, el botón lo indica (por ejemplo, <em>Imprimir 3 etiquetas × 2 copias</em>).</li>
+</ol>
+<div class="callout note"><p>El botón <strong>Ayuda</strong> en la ventana por lotes abre esta página.</p></div>
+
+<h2>Qué pasa cuando imprimes</h2>
+<ul>
+  <li><strong>Primero se comprueba cada fila.</strong> ThermalPrint dibuja todas las etiquetas antes de enviar algo. Si alguna fila tiene un problema, <em>no se imprime nada</em> y el mensaje nombra las filas, por ejemplo <em>Fila 2: EAN-13:… </em>. Corrige los datos y vuelve a intentarlo.</li>
+  <li>Las etiquetas luego se envían en orden a la impresora elegida en Centro de impresión, utilizando su soporte, resolución y copias. También se aplican compensaciones de alineación.</li>
+  <li>Si algo sale mal a la mitad, el lote se detiene y le indica en qué fila se detuvo.</li>
+  <li>Con <em>Imprimir usando ZPL sin formato</em> o <em>Imprimir usando TSPL sin formato</em> elegido (menú Exportar), las etiquetas se envían en ese lenguaje de impresora en lugar de PDF.</li>
+  <li>Si el <a href="designer.html#label-footer">pie de página de etiqueta</a> está activado, se agrega a cada etiqueta donde el diseño deja espacio para ello, exactamente como para una sola impresión.</li>
+  <li>Si bien un código de barras o un código QR se superpone a otro objeto en el diseño, el lote no se imprime. Separe los objetos primero; consulte <a href="designer.html#overlap-warning">Cuando un código se superpone a otro objeto</a>.</li>
+  <li>El lote terminado aparece en <a href="print-center.html#recent-prints">Impresiones recientes</a> como una entrada, como <em>Etiqueta del cliente · lote de 3</em>.</li>
+</ul>
+<p>Los valores se insertan exactamente como están escritos. Un valor que parece un marcador de posición, como <code>${City}</code>, se imprime literalmente y no se reemplaza nuevamente.</p>
+
+<h2>Problemas comunes</h2>
+<table>
+  <tr><th>Mensaje</th><th>Qué hacer</th></tr>
+  <tr><td>La primera fila debe nombrar las columnas, o la columna N no tiene nombre</td><td>Asegúrese de que la primera fila tenga un nombre en cada columna.</td></tr>
+  <tr><td>Dos columnas se denominan "..."</td><td>Cambiar el nombre de uno. Los nombres que difieren sólo en letras mayúsculas cuentan como iguales.</td></tr>
+  <tr><td>Más de 500 filas</td><td>Divida el archivo en archivos más pequeños.</td></tr>
+  <tr><td>El archivo tiene un encabezado pero no filas de datos</td><td>Agregue al menos una fila debajo del encabezado.</td></tr>
+  <tr><td>Fila N: … código de barras no válido</td><td>El valor en esa fila no se adapta al tipo de código de barras. Consulta las <a href="barcodes.html">reglas para cada tipo</a>. Un caso común es un EAN-13 con un número de dígitos incorrecto.</td></tr>
+  <tr><td>Los caracteres se ven mal</td><td>Guarde el archivo como UTF-8 CSV. No se pueden dibujar caracteres que no tenga la fuente del texto; las fuentes integradas no incluyen chino, japonés o coreano, por ejemplo.</td></tr>
+</table>

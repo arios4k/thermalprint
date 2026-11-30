@@ -1,0 +1,131 @@
+<!--
+title: Importar e converter
+group: The app
+summary: Abra rótulos de PDF e imagens, recorte instruções, verifique o resultado e imprima um ou vários em ordem.
+-->
+<p><strong>Importar e Converter</strong> transforma uma etiqueta baixada em algo que sua impressora térmica pode imprimir no tamanho certo. O arquivo de etiqueta que você abre nunca é alterado; ThermalPrint funciona em uma cópia na memória.</p>
+<p><strong>De onde vêm as etiquetas.</strong> A maioria das pessoas importa o PDF que um mercado ou operadora lhes fornece após uma venda: por exemplo, uma etiqueta pré-paga de <strong>Vinted</strong>, <strong>eBay</strong>, <strong>Etsy</strong>, <strong>Poshmark</strong>, <strong>Depop</strong> ou <strong>Mercari</strong>, uma etiqueta comprada no <strong>USPS</strong>, <strong>UPS</strong>, <strong>FedEx</strong> ou <strong>DHL</strong>, ou um de um serviço de remessa como <strong>Navio Pirata</strong>, <strong>Shopify Shipping</strong> ou <strong>Amazon</strong>. Esses arquivos geralmente são uma página A4 ou Carta inteira com a etiqueta em um canto, seguida de instruções, um recibo ou uma guia de remessa. ThermalPrint encontra a etiqueta e corta o resto. Os exemplos neste manual usam esses nomes apenas para descrever a origem dos rótulos; A ThermalPrint não está conectada ou endossada por nenhuma dessas empresas e não compra postagem.</p>
+
+{{figure:import-annotated|Importe e converta com adição de etiquetas, controles de pasta monitorada, fila de impressão, etapas de preparação e visualização de etiquetas|A tela atual de importação e conversão. Sua seção de pasta monitorada também contém os controles de fundo opcionais.}}
+
+<h2 id="the-sidebar-tabs">A barra lateral: Rótulo e Automação</h2>
+<p>A barra lateral à esquerda tem duas guias, portanto, os controles do rótulo à sua frente não se misturam com configurações que você raramente altera:</p>
+<table>
+  <tr><th>Guia</th><th>O que ele contém</th></tr>
+  <tr><td><strong>Rótulo</strong></td><td>A fila de impressão e, em seguida, as três etapas para a etiqueta atual: <strong>01 Extrair</strong>, <strong>02 Papel e layout</strong> e <strong>03 Imprimir e exportar</strong>. É aqui que você trabalha.</td></tr>
+  <tr><td><strong>Automação</strong></td><td><strong>Impressão em segundo plano</strong>, <strong>Vigiar uma pasta</strong> e <strong>Imprimir etiquetas automaticamente</strong>. Você configura isso uma vez. Consulte <a href="automation.html">Pasta monitorada e histórico</a>.</td></tr>
+</table>
+<p><strong>Adicionar rótulos…</strong> permanece acima das guias e, enquanto uma pasta é monitorada, a linha verde <strong>Assistindo</strong> e seu botão <strong>Pausar impressão automática</strong> permanecem visíveis em ambas as guias, para que a impressão automática nunca fique fora de vista.</p>
+
+<h2>Adicionando rótulos</h2>
+<p>Você pode adicionar rótulos de três maneiras:</p>
+<ul>
+  <li>Pressione <strong>Adicionar rótulos…</strong> ou <kbd>Ctrl</kbd>+<kbd>O</kbd> e escolha um ou mais arquivos. <kbd>Alt</kbd>+<kbd>←</kbd> e <kbd>Alt</kbd>+<kbd>→</kbd> movem-se entre rótulos enfileirados.</li>
+  <li>Arraste os arquivos do seu gerenciador de arquivos para a janela.</li>
+  <li>Configure uma <a href="automation.html#watching-a-folder">pasta monitorada</a> na guia <strong>Automação</strong> para que novos downloads apareçam sozinhos. Marque <strong>Mover etiquetas impressas para uma pasta Processada</strong> para que cada etiqueta impressa saia da fila e seja movida para uma subpasta <code>Processed</code>.</li>
+</ul>
+<p><strong>Arquivos suportados:</strong> PDF, PNG, JPEG, TIFF, BMP e WebP. Cada página de um PDF de várias páginas torna-se sua própria entrada na fila. Os arquivos podem ter até 256 MB e 45 megapixels. Se um PDF estiver criptografado ou danificado, exporte-o novamente do local onde você o obteve.</p>
+
+<h2>A fila de impressão</h2>
+<p>Tudo o que você adiciona entra na <strong>fila de impressão</strong>. A fila mostra o <em>Rótulo 1 de 3</em> com os botões anterior e próximo, uma faixa de pequenas <strong>miniaturas</strong> e uma lista de <strong>Rótulos na fila</strong>.</p>
+<p>A faixa de miniaturas aparece quando há dois ou mais rótulos. Clique em uma miniatura para mostrar esse rótulo; o selecionado é destacado e passar o mouse mostra sua posição e nome do arquivo. Uma etiqueta obtém sua imagem na primeira vez que é mostrada, então até então seu botão mostra seu número. Os contadores, miniaturas e os botões Anterior e Próximo sempre seguem a fila, inclusive depois que uma etiqueta é impressa e removida.</p>
+<table>
+  <tr><th>Controle</th><th>O que faz</th></tr>
+  <tr><td>Anterior/próximo</td><td>Mova-se entre os rótulos na fila.</td></tr>
+  <tr><td>Mover para cima/para baixo</td><td>Alterar a ordem de impressão.</td></tr>
+  <tr><td>Remover (lixo)</td><td>Retire o rótulo selecionado da fila. O arquivo em si não é excluído.</td></tr>
+  <tr><td><strong>Imprima todas as N etiquetas em ordem</strong></td><td>Envie todas as etiquetas para a impressora, uma após a outra, na ordem da fila. Veja <a href="#printing-several-labels">abaixo</a>.</td></tr>
+  <tr><td>Etiquetas impressas (com <strong>Mover etiquetas impressas para uma pasta processada</strong> ativada)</td><td>Depois de imprimir, a etiqueta sai da fila, seu arquivo é movido para a pasta <code>Processed</code> dentro da sua pasta monitorada e a próxima etiqueta é mostrada. Os contadores acompanham. Consulte <a href="automation.html#watching-a-folder">Visualizando uma pasta</a>.</td></tr>
+  <tr>Caixa <td><strong>Página</strong></td><td>Para um PDF com várias páginas, vá para outra página.</td></tr>
+</table>
+<p>Cada rótulo lembra seu próprio corte, modo de extração e estado de revisão. <em>nomes de arquivos</em> recentes são lembrados, para que você possa reabrir arquivos na página inicial.</p>
+<h3>Manter a fila entre sessões</h3>
+{{figure:home-restore|A tela inicial com um cartão Restaurar sua última fila mostrando os botões Restaurar e Descartar acima dos dois cartões iniciais|O aviso na página inicial quando os rótulos foram deixados na fila.}}
+<p>A fila é salva enquanto você trabalha. Se você sair ou o aplicativo fechar inesperadamente com rótulos ainda na fila, o aplicativo ainda será iniciado em <strong>Página inicial</strong> e um cartão <strong>Restaurar sua última fila?</strong> aparecerá acima dos dois cartões iniciais (o mesmo prompt também será exibido na parte superior da barra lateral Importar e converter até você escolher). <strong>Restaurar</strong> abre Importar e Converter, coloca os rótulos de volta com seus recortes e mostra o primeiro; <strong>Descartar</strong> os esquece. As etiquetas restauradas devem ser revisadas novamente antes da impressão (a menos que <strong>Ignorar revisão para cortes automáticos</strong> esteja ativado) e os arquivos que foram movidos ou excluídos desde então serão deixados de fora. Até que você escolha, a fila salva será mantida e não substituída.</p>
+<h3>Opções para Imprimir tudo</h3>
+<table>
+  <tr><th>Opção</th><th>O que faz</th></tr>
+  <tr><td><strong>Ignorar revisão para cortes automáticos</strong></td><td>Desligado por padrão. Quando ativado, as etiquetas adicionadas a partir de então contam como revisadas, portanto, <strong>Imprimir tudo</strong> não espera que você verifique cada corte. Use-o apenas para etiquetas cujo layout você confia, como etiquetas do mesmo mercado ou transportadora todos os dias (por exemplo, uma pilha de etiquetas Vinted ou eBay que sempre têm a mesma aparência). Verifique primeiro um rótulo de uma nova fonte manualmente. Os rótulos que já estão na fila mantêm o estado de revisão e você ainda pode revisar qualquer rótulo manualmente. O botão Imprimir ainda permanece desativado se uma etiqueta for cortada.</td></tr>
+  <tr><td><strong>Continue se um rótulo falhar</strong></td><td>Desligado por padrão. Quando ativado, uma etiqueta que falha (um arquivo que não pode mais ser lido, um erro de layout ou um erro de impressora) é ignorada e o restante ainda é impresso. Os rótulos ignorados permanecem na fila e a mensagem lista quantos falharam e por que o primeiro falhou. Isso é adequado para um dia agitado de pedidos de mercado, onde um arquivo incorreto, como uma etiqueta USPS ou UPS expirada que não pode ser aberta, não deve conter os outros vinte.</td></tr>
+</table>
+
+<h2>Etapa 01: Extrair</h2>
+<p>A maioria dos PDFs de transportadora tem uma etiqueta com instruções, um recibo ou muito espaço vazio. <strong>Extrair</strong> escolhe qual parte imprimir.</p>
+<h3>Automático</h3>
+<p>ThermalPrint busca conteúdo impresso e propõe um recorte com uma pequena borda de segurança. Quando uma região se parece com um rótulo e outra com um bloco de instruções, ele mantém o rótulo e descarta as instruções. Uma região que carrega seu próprio código de barras é sempre mantida com a etiqueta, nunca tratada como instruções: por exemplo, a seção inferior <em>Entregar para</em> do USPS de uma etiqueta FedEx Ground Economy. Quando cada região pertence ao rótulo, a página é simplesmente cortada e não precisa de revisão. Se várias regiões parecerem igualmente prováveis, a página inteira será mantida até você escolher. Um botão <strong>Enfileirar todas as N regiões detectadas</strong> transforma cada região em sua própria entrada de fila, útil para uma planilha que contém vários rótulos. Automática é a análise de layout, não um reconhecedor específico da operadora: sempre revise-a.</p>
+<h3 id="check-label">Verificar etiqueta</h3>
+{{figure:label-check|O resultado da etiqueta Verificar mostra um contorno laranja ao redor de um código QR fora do corte ativo|A etiqueta de verificação compara as imagens originais e preparadas e mostra a localização de um código QR ausente.}}
+<p>Escolha <strong>Verificar etiqueta</strong> ao lado da visualização para comparar os valores de código de barras e QR da página original com a etiqueta preparada, em seu DPI configurado e com qualquer tamanho de mídia de impressora conhecido e deslocamentos de alinhamento aplicados. O resultado mostra quantos valores distintos corresponderam. Os códigos ausentes ou ilegíveis são marcados em laranja no original, quando suas localizações estão disponíveis. Códigos cortados intencionalmente, como códigos em uma guia de remessa, também podem aparecer como ausentes.</p>
+<p>Se nenhum código puder ser lido na página original, a verificação não poderá verificar o rótulo. A verificação é executada localmente quando solicitada. Uma correspondência digital ainda precisa de um teste físico para confirmar se a impressora e o scanner funcionam com o material escolhido.</p>
+
+<h3 id="assist-crop">Auxiliar no corte</h3>
+{{figure:assist-crop|Assist Crop aparece sob as regiões detectadas no painel Extrair|O Assist Crop está disponível quando o corte automático encontra diversas regiões que precisam de revisão.}}
+<p>Quando o <strong>Automático</strong> encontrar diversas regiões e solicitar revisão, selecione <strong>Assist Crop</strong> para procurar textos de envio em inglês, como <em>Enviar para</em> e <em>Rastreamento</em>. O contorno azul mostra uma sugestão na página original. Escolha <strong>Usar corte sugerido</strong> para ajustá-lo no modo Manual ou ignore a sugestão para manter o corte atual. Verifique as informações de envio e as bordas do código de barras antes de marcar a etiqueta como revisada.</p>
+<p>O Assist Crop usa o Tesseract no seu computador. O Snap inclui isso. Para outras instalações, instale o Tesseract com seus dados em inglês e disponibilize o comando <code>tesseract</code> em seu PATH, depois reinicie o ThermalPrint. Se o texto não estiver claro ou se várias regiões corresponderem, escolha uma região ou corte manualmente. Assist Crop é executado somente quando selecionado. Etiquetas monitoradas que precisam de revisão de recorte ainda aguardam na fila.</p>
+
+<h3>Manual</h3>
+<p>Mude para <strong>Original/cortar</strong> na visualização. <strong>Arraste</strong> na página para desenhar um recorte, <strong>arraste para dentro</strong> para movê-lo e <strong>arraste um canto</strong> para redimensionar. O corte está descrito na página original, antes de qualquer rotação. <strong>Redefinir para página inteira</strong> começa de novo.</p>
+<h3>Página inteira</h3>
+<p>Imprime a página inteira. Use-o quando o arquivo já for um rótulo ou quando as bordas não estiverem claras.</p>
+<h3>Revisando o corte</h3>
+<p>Quando um corte deixa algo de fora, o ThermalPrint solicita que você confirme antes de imprimir. Verifique o endereço, o número de rastreamento, as marcas da transportadora e a margem vazia (a <em>zona silenciosa</em>) ao redor de cada código de barras e marque <strong>Verifiquei o corte e as bordas do código de barras</strong> (ou <strong>Revisado</strong> acima da visualização). <strong>Imprimir tudo</strong> precisa que cada entrada da fila seja revisada.</p>
+
+<h2>Etapa 02: Papel e layout</h2>
+<table>
+  <tr><th>Configuração</th><th>O que faz</th></tr>
+  <tr><td>Predefinições de tamanho</td><td><strong>4 × 6 pol.</strong>, <strong>4 × 4 pol.</strong>, <strong>2 × 1 pol.</strong> e <strong>100 × 150 mm</strong>. 4 × 6 polegadas é a etiqueta de envio padrão.</td></tr>
+  <tr><td><strong>W</strong> e <strong>H</strong></td><td>Uma largura e altura personalizadas em milímetros (10 a 500).</td></tr>
+  <tr><td><strong>Trocar retrato/paisagem</strong></td><td>Troca largura e altura.</td></tr>
+  <tr><td><strong>Rodar</strong></td><td>Gira o rótulo em 0°, 90°, 180° ou 270°. Use-o quando a impressora alimentar etiquetas lateralmente.</td></tr>
+  <tr><td><strong>Ajustar-se ao papel</strong></td><td>Dimensiona o corte para preencher a área imprimível, mantendo suas proporções. A escolha usual.</td></tr>
+  <tr><td><strong>Tamanho real</strong></td><td>Usa o tamanho físico real da fonte. Imagens sem tamanho confiável são tratadas como 300 DPI.</td></tr>
+  <tr><td><strong>Escala personalizada</strong></td><td>Uma porcentagem de 10% a 400% do tamanho real.</td></tr>
+  <tr><td><strong>Margem</strong></td><td>Espaço vazio ao redor da etiqueta, 0 a 20 mm.</td></tr>
+  <tr><td><strong>Limite de preto e branco</strong></td><td>Torna cada pixel totalmente preto ou totalmente branco. Desativado por padrão porque pode danificar barras finas de códigos de barras. Ative-o somente se uma etiqueta cinza for impressa fracamente e teste o código de barras.</td></tr>
+</table>
+<div class="callout warning"><p><strong>Bloqueado propositalmente.</strong> Se o conteúdo for cortado (cortado) no tamanho escolhido, a impressão e a exportação serão bloqueadas e um aviso explicará o motivo. Use <strong>Ajustar ao papel</strong>, gire, reduza a escala ou escolha papel maior.</p></div>
+<p>ThermalPrint também avisa quando a etiqueta está muito encolhida (pequenos textos e barras de código de barras podem ficar ilegíveis) ou quando pixels de baixa resolução são aumentados. A ampliação não pode restaurar detalhes que não estão no arquivo.</p>
+
+<h2>Etapa 03: Imprimir e exportar</h2>
+<ol>
+  <li>Escolha a <strong>impressora</strong>. Uma breve dica abaixo diz se ela se parece com uma impressora de etiquetas. Este é o melhor palpite baseado no nome e na mídia, e não uma garantia.</li>
+  <li>Escolha o <strong>tamanho da mídia</strong> que a impressora anuncia, correspondendo ao material que você carregou. Consulte <a href="print-center.html#printer-and-media">Central de impressão</a> para saber como a mídia funciona.</li>
+  <li>Opcionalmente, abra <strong>Resolução avançada de driver</strong> para escolher a resolução que sua impressora oferece.</li>
+  <li>Defina o número de <strong>cópias</strong>.</li>
+  <li>Verifique a linha abaixo da mensagem de prontidão, por exemplo <em>Irá imprimir: 1 × 101,6 × 152,4 mm · Nome da impressora · 203 dpi</em>. Ele mostra exatamente o que será enviado, portanto, é fácil detectar uma contagem, tamanho ou impressora incorretos.</li>
+  <li>Pressione <strong>Imprimir etiqueta</strong> na parte inferior da barra lateral ou o botão verde <strong>Imprimir</strong> acima da visualização ou <kbd>Ctrl</kbd>+<kbd>P</kbd>. Use <kbd>Ctrl</kbd>+<kbd>Enter</kbd> para imprimir e passar para a próxima etiqueta da fila.</li>
+</ol>
+<p>Não tem certeza sobre o papel ou alinhamento? Coloque papel comum e imprima primeiro o <strong>teste de alinhamento</strong>; consulte <a href="print-center.html#alignment-and-printer-profiles">Alinhamento e perfis de impressora</a>. A mensagem de prontidão acima do botão Imprimir (<em>Pronto para enviar</em> ou um aviso sobre o tamanho da mídia) aparece antes de qualquer coisa ser enviada.</p>
+<p>Se a etiqueta veio da sua pasta monitorada e <strong>Mover etiquetas impressas para uma pasta processada</strong> estiver marcada, uma impressão bem-sucedida também moverá o arquivo para <code>Processed</code> e mostrará a próxima etiqueta. Os rótulos adicionados manualmente de outras pastas permanecem onde estão.</p>
+<p>Os botões <strong>PDF</strong> e <strong>PNG</strong> salvam a etiqueta finalizada como um arquivo; veja <a href="export.html">Exportando</a>. O <strong>status do trabalho</strong> pergunta ao sistema da impressora o que está aguardando.</p>
+<div class="callout note"><p>O botão Imprimir permanece desativado até que a etiqueta seja renderizada, o corte seja revisado, uma impressora e a mídia correspondente sejam escolhidas e nada seja cortado. A barra de status e o aviso no Central de impressão indicam o que ainda está faltando.</p></div>
+
+<h2>A visualização</h2>
+<p>O lado direito mostra o rótulo de duas maneiras. Use os botões na parte superior:</p>
+<ul>
+  <li><strong>Original / corte</strong> mostra toda a página de origem e seu corte, para desenho e ajuste.</li>
+  <li><strong>Etiqueta térmica</strong> mostra o resultado final na resolução de impressão, exatamente como será enviado.</li>
+  <li>Os botões de zoom e <strong>Ajustar</strong> alteram o tamanho da visualização.</li>
+</ul>
+<p>Abaixo desses botões, uma segunda linha mantém as ações cotidianas próximas ao rótulo, para que você não precise rolar a barra lateral para encontrá-las:</p>
+<table>
+  <tr><th>Controle</th><th>O que faz</th></tr>
+  <tr><td>Anterior/próximo, com <em>Rótulo 2 de 5</em></td><td>Percorrer a fila. Eles aparecem quando há dois ou mais rótulos e correspondem aos botões da barra lateral e <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>.</td></tr>
+  <tr><td><strong>Revisado</strong></td><td>A mesma verificação que <em>verifiquei o corte e as bordas do código de barras</em> na Etapa 01. Marque-a depois de observar o corte; o botão Imprimir permanece desativado até que você o faça (a menos que <strong>Ignorar revisão para cortes automáticos</strong> esteja ativado).</td></tr>
+  <tr><td><strong>Imprimir</strong> (verde, com um ícone de impressora)</td><td>Imprime a etiqueta atual, exatamente como <strong>Imprimir etiqueta</strong> na barra lateral e <kbd>Ctrl</kbd>+<kbd>P</kbd>. Embora não esteja disponível, aponte-o para ler o motivo: por exemplo, <em>Marque Revisado depois de verificar o corte</em>, <em>Escolha uma impressora</em>, <em>Escolha a mídia da impressora</em>, <em>A etiqueta seria cortada</em> ou <em>A visualização ainda está sendo preparada</em>.</td></tr>
+</table>
+<p>A linha aparece quando um rótulo é aberto. <strong>Imprimir tudo</strong> fica na barra lateral, ao lado da fila, propositalmente: imprimir todas as etiquetas com um clique é fácil de fazer por acidente, por isso não fica na barra de ferramentas.</p>
+
+<h2 id="printing-several-labels">Impressão de diversas etiquetas</h2>
+<p>Adicione todos os arquivos, revise cada um e pressione <strong>Imprimir todos os N rótulos em ordem</strong>. Os rótulos são enviados um após o outro na ordem da fila. A menos que a opção <strong>Continuar se uma etiqueta falhar</strong> estiver marcada, o lote <strong>para no primeiro problema</strong> (um arquivo que não pode mais ser lido, um erro de layout ou um erro de impressora) e informa quantos foram enviados. Com essa opção ativada, apenas os rótulos com falha são ignorados e permanecem na fila. Imprimir tudo usa a impressora selecionada quando você pressiona. Tamanho do papel, resolução, rotação, margens, escala, cópias, impressora e mídia são compartilhados por todo o lote.</p>
+<div class="callout note"><p>O pedido de envio não é uma promessa sobre impressão física. Use <strong>Status do trabalho</strong> e observe a impressora para confirmar o que saiu.</p></div>
+<p>Se você quiser imprimir muitos valores <em>diferentes</em> em <em>um</em> design, como uma lista de clientes, use <a href="batch.html">Impressão em lote de CSV</a>.</p>
+
+<h2>Dicas para bons códigos de barras</h2>
+<ul>
+  <li>Deixe uma margem clara (zona silenciosa) em ambos os lados de cada código de barras.</li>
+  <li>Mantenha o limite desativado, a menos que seja necessário.</li>
+  <li>Prefira <strong>Ajustar ao papel</strong> em uma fonte que já tenha tamanho de etiqueta.</li>
+  <li>Digitalize uma etiqueta de teste com seu telefone ou scanner antes de imprimir um rolo. ThermalPrint não lê códigos de barras importados nem mede a qualidade de impressão.</li>
+</ul>
+

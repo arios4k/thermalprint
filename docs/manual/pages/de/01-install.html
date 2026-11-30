@@ -1,0 +1,100 @@
+<!--
+title: Erste Schritte
+group: Start here
+summary: Installieren Sie ThermalPrint, richten Sie Ihren Drucker ein und drucken Sie Ihr erstes Etikett.
+-->
+<h2 id="windows-11">Windows 11</h2>
+<p>Installieren Sie das neueste ThermalPrint für Windows 11 x64 aus dem <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. Die Windows-Version ist <strong>kostenlos</strong>: kein Preis, keine Testversion und nichts zum Freischalten, genau wie unter Linux. Der Quellcode von ThermalPrint ist auf beiden Plattformen MIT-lizenziert. Wenn es für Sie nützlich war, erwägen Sie bitte eine <a href="https://paypal.me/AlexisRios">Spende über PayPal</a>, um seine Entwicklung zu unterstützen. Das Paket enthält PDFium für den PDF-Import. Dieses Handbuch behandelt <strong>Version 0.22.1</strong>; Store-Updates werden nach der Microsoft-Zertifizierung verfügbar. Überprüfen Sie Ihre installierte Version unter <strong>Über ThermalPrint</strong>.</p>
+<ol>
+  <li>Schließen Sie Ihren Drucker an und fügen Sie ihn unter <strong>Einstellungen → Bluetooth und Geräte → Drucker und Scanner</strong> hinzu. Wenn Sie dazu aufgefordert werden, installieren Sie den Windows-Treiber für Ihr Druckermodell.</li>
+  <li>Öffnen Sie <strong>ThermalPrint</strong> über das Startmenü. Wählen Sie im <strong>Druckcenter</strong> die Option <strong>Drucker und Etikettenmaterial einrichten</strong> und befolgen Sie die Schritte. Wählen Sie zuerst Ihren Drucker aus; Verwenden Sie <strong>Drucker aktualisieren</strong>, wenn es fehlt.</li>
+  <li>Wählen Sie das Papier- oder Etikettenformat, das zu Ihrem Material passt, z. B. <strong>4 × 6 Zoll</strong> oder <strong>Letter</strong> auf einem Bürodrucker. Wenn die Größe fehlt, konfigurieren Sie sie in den Druckeinstellungen des Druckertreibers und aktualisieren Sie dann die Liste.</li>
+  <li>Drucken Sie ein Etikett und überprüfen Sie dessen Größe und Lesbarkeit des Barcodes, bevor Sie einen Stapel starten oder den automatischen Druck aktivieren.</li>
+</ol>
+<p>Siehe <a href="troubleshooting.html#windows-printer-setup">Fehlerbehebung für Windows-Drucker</a>, wenn der Drucker oder das Medium fehlt.</p>
+<p>Um nach dem Schließen des Fensters weiterhin auf Etiketten zu achten, öffnen Sie <strong>Importieren und Konvertieren → Automatisierung → Hintergrunddruck</strong> und aktivieren Sie <strong>Weiter ausführen, wenn das Fenster geschlossen wird</strong>. Aktivieren Sie dann optional <strong>Beim Anmelden beginnen</strong>. Die Store-Edition verwendet eine Windows-Startaufgabe; Über das Taskleistenmenü können Sie die App erneut öffnen, anhalten oder beenden. Die vollständige Einrichtung finden Sie unter <a href="automation.html#background-printing">Drucken bei geschlossenem Fenster</a>.</p>
+
+<h2>Linux-Pakete</h2>
+<p>ThermalPrint ist kostenlos unter Linux und für Debian und Ubuntu (APT), Fedora (Copr), als Snap und aus der Quelle verfügbar. Die Pakete umfassen die App, einen Desktop-Launcher, Symbole, CUPS-Client-Tools und Poppler PDF-Dienstprogramme.</p>
+
+<h3>Bevor Sie mit Linux beginnen</h3>
+<ul>
+  <li>Sie benötigen einen Linux-Desktop mit X11 oder Wayland.</li>
+  <li>Add your label printer in your desktop's printer settings (or the CUPS web page) <em>before</em> printing. ThermalPrint uses the printers your system already knows. It does not install drivers. A regular laser or inkjet printer works the same way: add it, then choose its paper size (such as A4 or Letter) in Druckcenter.</li>
+  <li>Pakete gelten für 64-Bit-Intel/AMD-Computer (amd64 / x86_64).</li>
+</ul>
+
+<h2>Debian und Ubuntu (APT)</h2>
+<p>Das signierte APT-Repository stellt AMD64-Pakete bereit. Führen Sie diese Befehle einmal aus:</p>
+<pre><code>sudo apt update
+sudo apt install curl
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://arios4k.github.io/thermalprint/key.asc | sudo tee /etc/apt/keyrings/thermalprint.asc &gt;/dev/null
+echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/thermalprint.asc] https://arios4k.github.io/thermalprint/ stable main' | sudo tee /etc/apt/sources.list.d/thermalprint.list &gt;/dev/null
+sudo apt update
+sudo apt install thermalprint</code></pre>
+<p>Danach hält <code>sudo apt update &amp;&amp; sudo apt upgrade</code> ThermalPrint aktuell. Um stattdessen eine heruntergeladene <code>.deb</code>-Datei zu installieren, verwenden Sie <code>sudo apt install ./thermalprint_*.deb</code>, damit auch deren Abhängigkeiten installiert werden.</p>
+
+<h2>Fedora (Copr)</h2>
+<p>Aktivieren Sie für Fedora 44 und 45 auf x86_64 das Community-Copr-Repository einmal:</p>
+<pre><code>sudo dnf install dnf5-plugins
+sudo dnf copr enable arios/thermalprint
+sudo dnf install thermalprint</code></pre>
+<p>Updates kommen über normale DNF-Updates. Copr ist ein Community-Repository und von den offiziellen Paketen von Fedora getrennt. Sie können die RPMs auch von der <a href="https://github.com/arios4k/thermalprint/releases/latest">neuesten Version</a> herunterladen.</p>
+
+<h2>Schnapp</h2>
+<pre><code>sudo snap install thermalprint</code></pre>
+<p>Snap-Pakete aktualisieren sich selbst. Beim Drucken wird automatisch eine Verbindung hergestellt. Sollte dies nicht der Fall sein, zeigt ThermalPrint den genauen auszuführenden Befehl an. Optionale Extras, wie das Speichern auf USB-Laufwerken, werden unter <a href="snap.html">Verwenden des Snap</a>.</p> behandelt
+
+<h2>Von der Quelle unter Linux</h2>
+<p>Sie benötigen Rust 1.96 oder neuer, eine C/C++-Toolchain und die üblichen Linux-Entwicklungsbibliotheken.</p>
+<pre><code>git clone https://github.com/arios4k/thermalprint.git
+cd thermalprint
+cargo run --release --locked</code></pre>
+<p>PDFium ist optional. Um Ihre eigene Kopie zu verwenden, legen Sie <code>THERMALPRINT_PDFIUM_DIR</code> auf den Ordner fest, der <code>libpdfium.so</code> enthält. Ohne sie rendert ThermalPrint PDFs mit Popplers <code>pdfinfo</code> und <code>pdftoppm</code>, die die Pakete für Sie installieren.</p>
+
+<h2>Erster Start</h2>
+<ol>
+  <li><strong>Öffnen Sie ThermalPrint</strong> aus Ihrem Anwendungsmenü (oder führen Sie <code>thermalprint</code> in einem Terminal aus).</li>
+  <li><strong>Öffnen Sie das Druckcenter</strong> und wählen Sie Ihren Drucker aus. Wenn die Liste leer ist, klicken Sie auf <strong>Drucker aktualisieren</strong> und lesen Sie dann <a href="troubleshooting.html">Fehlerbehebung</a>.</li>
+  <li><strong>Wählen Sie das Medium</strong> aus, das den von Ihnen geladenen Etiketten entspricht, zum Beispiel <strong>4 × 6 Zoll</strong>.</li>
+  <li><strong>Drucken Sie den Ausrichtungstest aus</strong>, wenn Sie möchten (<a href="print-center.html#alignment-and-printer-profiles">Details</a>).</li>
+</ol>
+<p>ThermalPrint merkt sich Ihre Drucker-, Medien- und andere Auswahlmöglichkeiten für jeden Drucker separat.</p>
+{{figure:home|Der Startbildschirm beim ersten Start mit den Karten „Neues Etikett erstellen“ und „Vorhandene Etiketten öffnen“ über dem Vorlagenraster|Start ist der erste Bildschirm: Erstellen Sie ein neues Etikett, öffnen Sie vorhandene Etiketten oder wählen Sie eine Vorlage aus.}}
+
+<h2 id="your-first-label">Dein erstes Etikett</h2>
+<p>Es gibt zwei gängige Möglichkeiten, damit anzufangen. Wählen Sie diejenige aus, die zu dem passt, was Sie vor sich haben.</p>
+
+<h3>A. Sie haben eine Versandetikettendatei</h3>
+<ol>
+  <li><strong>Öffnen Sie das Etikett.</strong> Ziehen Sie die PDF-Datei oder das Bild in das Fenster, drücken Sie <kbd>Ctrl</kbd>+<kbd>O</kbd> oder wählen Sie <strong>Labels hinzufügen…</strong> unter <strong>Importieren und Konvertieren</strong>.</li>
+  <li><strong>Überprüfen Sie den Zuschnitt.</strong> ThermalPrint schlägt den Etikettenbereich vor. Sehen Sie sich die Vorschau des <strong>Thermoetiketts</strong> an und markieren Sie <strong>Ich habe den Zuschnitt und die Barcode-Kanten überprüft</strong>, wenn es richtig aussieht.</li>
+  <li><strong>Wählen Sie das Papier aus.</strong> Wählen Sie <strong>4 × 6 Zoll</strong> (oder Ihr Materialformat), Ihren Drucker und das passende Medium.</li>
+  <li><strong>Drucken.</strong> Drücken Sie <strong>Etikett drucken</strong> oder <kbd>Ctrl</kbd>+<kbd>P</kbd>.</li>
+</ol>
+<p>Die vollständige Anleitung finden Sie unter <a href="import.html">Importieren und Konvertieren</a>.</p>
+
+<h3>B. Sie möchten ein Etikett erstellen</h3>
+<ol>
+  <li><strong>Öffnen Sie den Etiketten-Designer</strong> und wählen Sie eine Vorlage auf dem Startbildschirm unter <strong>Datei → Vorlagengalerie…</strong> (mit Vorschau) aus oder beginnen Sie mit einem leeren Etikett.</li>
+  <li><strong>Bearbeiten Sie die Objekte.</strong> Klicken Sie auf den Text, um ihn zu ändern, ziehen Sie die Objekte an die gewünschte Stelle und verwenden Sie das Bedienfeld auf der rechten Seite, um die genauen Größen festzulegen.</li>
+  <li><strong>Wählen Sie Ihren Drucker</strong> im <strong>Druckcenter</strong> aus, sodass die Etikettengröße zu Ihrem Bestand passt.</li>
+  <li><strong>Drücken Sie „Drucken“.</strong> Speichern Sie das Design (<kbd>Ctrl</kbd>+<kbd>S</kbd>), wenn Sie es erneut verwenden möchten.</li>
+</ol>
+<p>Unter <a href="designer.html">Etikettendesigner</a> und <a href="objects.html">Objekte</a> erfahren Sie alles, was Sie hinzufügen können, und <a href="whats-new.html">Was ist neu</a> für die neuesten Tools.</p>
+<div class="callout tip"><p><strong>Drucken Sie zuerst ein Testetikett.</strong> Eine erfolgreiche Übermittlung bedeutet, dass das Druckersystem den Auftrag angenommen hat. Es beweist nicht, dass ein Barcode gescannt wird. Überprüfen Sie immer das erste physische Etikett, bevor Sie eine Rolle drucken.</p></div>
+
+<h2 id="opening-saved-designs-by-double-click">Gespeicherte Designs per Doppelklick öffnen</h2>
+<p>Unter Windows wird bei der Installation von MSIX der Dateityp <code>.thermalprint</code> registriert. Wenn der Datei-Explorer fragt, welche App verwendet werden soll, wählen Sie <strong>ThermalPrint</strong> unter <strong>Öffnen mit</strong> aus. Wenn Sie einen extrahierten Entwicklungs-Build ausführen, öffnen Sie das Design in ThermalPrint.</p>
+<p>Die Debian- und Fedora-Pakete registrieren <code>.thermalprint</code>-Dateien als ThermalPrint-Etikettendesigns, sodass ein Doppelklick auf eines davon direkt im Etikettendesigner geöffnet wird und Dateimanager ein kleines Vorschaubild des Etiketts anzeigen. Miniaturansichten benötigen einen Dateimanager, der Miniaturansichten wie Files (Nautilus), Nemo oder Caja unterstützt. Starten Sie es nach der Installation oder Aktualisierung neu. PDFs und Bilder werden in „Importieren und Konvertieren“ geöffnet. Snap-Benutzer können dies mit einem einmaligen Befehl aktivieren; siehe <a href="snap.html#saved-designs-and-double-click-opening">Verwenden des Snap</a>.</p>
+
+<h2>Deinstallation</h2>
+<table>
+  <tr><th>Installiert mit</th><th>Entfernen mit</th></tr>
+  <tr><td>Microsoft Store</td><td><strong>Einstellungen → Apps → Installierte Apps → ThermalPrint → Deinstallieren</strong></td></tr>
+  <tr><td>APT</td><td><code>sudo apt remove thermalprint</code></td></tr>
+  <tr><td>Fedora</td><td><code>sudo dnf remove thermalprint</code></td></tr>
+  <tr><td>Schnapp</td><td><code>sudo snap remove thermalprint</code> (fügen Sie <code>--purge</code> hinzu, um auch die gespeicherten Daten zu löschen)</td></tr>
+</table>
+<p>Ihre Einstellungen sind kleine Dateien in Ihrem Start-Ordner; Weitere Informationen zum Entfernen finden Sie unter <a href="settings.html#where-your-data-lives">Einstellungen und Datenschutz</a>.</p>

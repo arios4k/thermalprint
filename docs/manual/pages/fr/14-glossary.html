@@ -1,0 +1,72 @@
+<!--
+title: Glossaire et FAQ
+group: Reference
+summary: Explications en langage simple des termes d'impression et de codes-barres, ainsi que des questions courantes.
+-->
+<p>Les mêmes termes sont également expliqués dans l'application : ouvrez le menu principal (<strong>☰</strong>) et choisissez <strong>Termes d'impression</strong>.</p>
+{{figure:printing-terms|La fenêtre Termes d'impression avec un champ de recherche et des explications regroupées sous Imprimantes et qualité, Documents et images, et Codes-barres et inventaire|Impression des termes dans l'application, avec un champ de recherche.}}
+
+<table>
+  <tr><th>Durée</th><th>Signification</th></tr>
+  <tr><td><strong>Décalage d'alignement</strong></td><td>Un petit décalage, en millimètres, qui déplace le contenu imprimé pour corriger une imprimante qui alimente les étiquettes de manière décentrée.</td></tr>
+  <tr><td><strong>Page bannière</strong></td><td>Une page que certains systèmes d'impression ajoutent avant ou après une tâche. ThermalPrint le désactive.</td></tr>
+  <tr><td><strong>Longueur automatique</strong></td><td>Un paramètre d'étiquette pour les rouleaux continus : la longueur imprimée suit le contenu au lieu d'une hauteur fixe.</td></tr>
+  <tr><td><strong>Lot</strong></td><td>Impression de plusieurs étiquettes en une seule fois, soit à partir d'une file d'attente de fichiers, soit à partir d'une feuille de calcul fusionnée dans un design.</td></tr>
+  <tr><td><strong>Coupure</strong></td><td>Contenu qui serait coupé au bord du papier. ThermalPrint bloque l'impression lorsque cela se produit.</td></tr>
+  <tr><td><strong>Code 128, Code 39, EAN, UPC, ITF, Codabar</strong></td><td>Types de codes-barres linéaires. Consultez la <a href="barcodes.html">Référence sur les codes-barres</a>.</td></tr>
+  <tr><td><strong>Confinement</strong></td><td>Le bac à sable dans lequel un Snap s'exécute, ce qui limite les fichiers et les appareils qu'il peut atteindre.</td></tr>
+  <tr><td><strong>Copies</strong></td><td>Combien d'étiquettes identiques imprimer pour chaque étiquette.</td></tr>
+  <tr><td><strong>CSV</strong></td><td>Un tableau en texte brut avec des valeurs séparées par des virgules (ou des points-virgules ou des tabulations). Les tableurs l'exportent.</td></tr>
+  <tr><td><strong>TASSES</strong></td><td>Le système d'impression Common UNIX : le service Linux standard qui gère les imprimantes et les travaux d'impression. ThermalPrint imprime à travers.</td></tr>
+  <tr><td><strong>Data Matrix</strong></td><td>Un petit code-barres carré 2D, idéal pour les petites étiquettes.</td></tr>
+  <tr><td><strong>Conception</strong></td><td>Une étiquette que vous avez créée dans le Concepteur d’étiquettes, enregistrée sous forme de fichier <code>.thermalprint</code>.</td></tr>
+  <tr><td><strong>DPI</strong></td><td>Points par pouce : combien de points imprimés tiennent dans un pouce. Les imprimantes thermiques courantes sont de 203 ou 300 DPI.</td></tr>
+  <tr><td><strong>Pilote</strong></td><td>Logiciel qui traduit une tâche d'impression en commandes comprises par votre imprimante.</td></tr>
+  <tr><td><strong>FNC1</strong></td><td>Un caractère de contrôle dans les codes-barres GS1. Il marque le début des données GS1 et termine un champ de longueur variable.</td></tr>
+  <tr><td><strong>GS1, identifiant d'application (AI)</strong></td><td>La norme mondiale pour les codes-barres de la chaîne d'approvisionnement. Un AI est le nombre entre parenthèses, tel que <code>(01)</code> pour un numéro de produit, qui indique la signification de la valeur qui le suit.</td></tr>
+  <tr><td><strong>GTIN</strong></td><td>Numéro d'article commercial mondial : le numéro derrière un code-barres de produit tel que EAN-13 ou UPC-A.</td></tr>
+  <tr><td><strong>Pied de page de l'étiquette</strong></td><td>Un petit message facultatif, avec un code QR facultatif, que le concepteur d'étiquettes ajoute au bas des étiquettes que vous concevez lors de leur impression. Les étiquettes importées n’en reçoivent jamais. Voir le <a href="designer.html#label-footer">Pied de page de l'étiquette</a>.</td></tr>
+  <tr><td><strong>Médias</strong></td><td>Le format de papier (ici, étiquette) proposé par le pilote d'imprimante, par exemple 4 × 6 pouces.</td></tr>
+  <tr><td><strong>Objet</strong></td><td>Un élément sur une étiquette : une zone de texte, un code-barres, un code QR, une forme ou une image.</td></tr>
+  <tr><td><strong>Espace réservé</strong></td><td>Un marqueur <code>${name}</code> dans une conception qui est remplacé par une valeur lorsque l'étiquette est dessinée.</td></tr>
+  <tr><td><strong>Portail</strong></td><td>Un service de bureau qui permet à une application en mode sandbox d'ouvrir ou d'enregistrer les fichiers de votre choix, comme le sélecteur de fichiers.</td></tr>
+  <tr><td><strong>PPD</strong></td><td>Un fichier qui décrit les fonctionnalités d'une imprimante et les formats de papier pour CUPS.</td></tr>
+  <tr><td><strong>Profil</strong></td><td>Les paramètres mémorisés par ThermalPrint pour une imprimante.</td></tr>
+  <tr><td><strong>Code QR</strong></td><td>Un code-barres carré 2D pouvant contenir des adresses Web et du texte.</td></tr>
+  <tr><td><strong>Zone calme</strong></td><td>Marge vierge autour d'un code-barres dont un scanner a besoin pour trouver ses bords.</td></tr>
+  <tr><td><strong>File d'attente (file d'attente d'impression)</strong></td><td>La liste des étiquettes en attente d'impression dans Importer et convertir. Également, le nom d'une imprimante dans CUPS.</td></tr>
+  <tr><td><strong>Impression brute</strong></td><td>Envoi de commandes d'imprimante directement à une imprimante compatible. Raw ZPL et TSPL nécessitent une file d'attente CUPS brute sous Linux ou une file d'attente Windows qui accepte les tâches RAW.</td></tr>
+  <tr><td><strong>Impression pivotée</strong></td><td>Une option de concepteur d'étiquettes : concevez une étiquette sur le côté de manière à ce que le contenu large soit lu droit, et faites-la pivoter de 90 ° lors de l'impression afin qu'elle s'adapte au support d'étiquettes tel qu'il est chargé.</td></tr>
+  <tr><td><strong>Numéro de série</strong></td><td>Un numéro de comptage imprimé avec <code>${serial}</code>.</td></tr>
+  <tr><td><strong>SSCC</strong></td><td>Code de conteneur d'expédition en série : un numéro à 18 chiffres qui identifie une palette ou un colis.</td></tr>
+  <tr><td><strong>Imprimante thermique</strong></td><td>Une imprimante qui fait des marques à chaud sur du papier spécial, elle n'a donc besoin ni d'encre ni de toner.</td></tr>
+  <tr><td><strong>Seuil</strong></td><td>Rendre chaque pixel entièrement noir ou blanc. Cela peut endommager les fines barres de codes-barres.</td></tr>
+  <tr><td><strong>Dossier traité</strong></td><td>Un sous-dossier nommé <code>Processed</code> à l'intérieur du dossier de surveillance. Lorsque l'option de correspondance est activée, les étiquettes imprimées y sont déplacées.</td></tr>
+  <tr><td><strong>Dossier surveillé</strong></td><td>Un dossier ThermalPrint recherche de nouveaux fichiers d'étiquettes à ajouter à la file d'attente.</td></tr>
+  <tr><td><strong>TSPL</strong></td><td>Langage d'imprimante TSC : commandes que de nombreuses imprimantes d'étiquettes thermiques à faible coût comprennent directement.</td></tr>
+  <tr><td><strong>ZPL</strong></td><td>Langage de programmation Zebra : commandes que certaines imprimantes d'étiquettes comprennent directement.</td></tr>
+</table>
+
+<h2>Questions fréquemment posées</h2>
+<h3>ThermalPrint fonctionne-t-il avec mon imprimante ?</h3>
+<p>Si votre imprimante est configurée dans CUPS sous Linux ou dans les paramètres d'imprimante Windows et que le pilote propose votre format de papier ou d'étiquette, choisissez-le dans le Centre d’impression. Pour les imprimantes laser ou à jet d'encre, tous les formats de papier pris en charge par l'imprimante sont proposés, tels que Lettre, Légal ou A4 ; vous pouvez imprimer une étiquette par page, ou utiliser <strong>Fichier → Imprimer sur une feuille…</strong> pour mettre plusieurs étiquettes sur une seule page. Le ZPL brut a besoin d'une imprimante qui comprend le ZPL et d'une file d'attente qui accepte les travaux bruts.</p>
+<h3>Peut-il imprimer les frais de port ?</h3>
+<p>Non. ThermalPrint prépare et imprime des étiquettes. Il n'achète pas de frais de port, ne crée pas de numéros de suivi et ne se connecte pas aux comptes des transporteurs ou des places de marché.</p>
+<h3>Pourquoi l'aperçu diffère-t-il de mon étiquette imprimée ?</h3>
+<p>L'aperçu montre exactement ce qui est envoyé. Les différences viennent de l'imprimante : son calibrage, sa noirceur, ses marges ou encore le rouleau chargé. Utilisez le <a href="print-center.html#alignment-and-printer-profiles">test d'alignement</a> et imprimez une étiquette avant un rouleau.</p>
+<h3>Est-ce gratuit ?</h3>
+<p>Oui. ThermalPrint est gratuit sous Linux et sous Windows, où la version Microsoft Store n'a pas de prix, pas d'essai et rien à débloquer. Son code source est ouvert sous licence MIT sur les deux plateformes, créée par Alexis Rios-Negron. Si cela vous a été utile, veuillez envisager un <a href="https://paypal.me/AlexisRios">un don de n'importe quel montant via PayPal</a>. Consultez <a href="index.html#support">Assistance ThermalPrint</a> pour d'autres façons d'aider.</p>
+<h3>Puis-je créer une étiquette aussi longue que son contenu ?</h3>
+<p>Oui : cochez <strong>Auto-length (continuous roll)</strong> dans l'onglet <strong>Étiquette</strong> du panneau des propriétés. Voir les <a href="designer.html#labels-with-no-fixed-length">Étiquettes sans longueur fixe</a>.</p>
+<h3>Comment imprimer 100 étiquettes numérotées ?</h3>
+<p>Placez <code>${serial:4}</code> dans un objet texte ou code-barres, puis utilisez <strong>Fichier → Imprimer une plage de numéros…</strong>. Voir <a href="designer.html#numbered-runs-and-sheets">Traits et feuilles numérotés</a>.</p>
+<h3>Comment mettre plusieurs étiquettes sur une même feuille A4 ?</h3>
+<p>Utilisez <strong>Fichier → Imprimer sur une feuille…</strong>, choisissez le papier, tel que Lettre, Légal ou A4, et appuyez sur <strong>Ajuster autant que possible</strong>. Vous pouvez l'imprimer ou l'enregistrer au format PDF.</p>
+<h3>Peut-il fabriquer des étiquettes GS1 ou palettes (SSCC) ?</h3>
+<p>Oui, avec les types de codes-barres GS1-128 et GS1 Data Matrix et l'assistant SSCC. Voir les <a href="barcodes.html#gs1-barcodes">codes-barres GS1</a>.</p>
+<h3>Où sont conservés mes modèles, logos, polices et adresses ?</h3>
+<p>Dans le dossier des paramètres de ThermalPrint ; consultez <a href="settings.html#where-your-data-lives">Où se trouvent vos données</a>. Copiez ces dossiers pour les déplacer vers un autre ordinateur.</p>
+<h3>ThermalPrint peut-il vérifier qu'un code-barres est lu ?</h3>
+<p>Non. Il vérifie que la valeur est valide pour le type et que les barres sont suffisamment larges pour être imprimées, mais il ne relit pas le code-barres. Scannez la première étiquette physique.</p>
+<h3>Comment changer la langue ?</h3>
+<p>ThermalPrint suit la langue de votre système (espagnol, allemand, français, portugais ou italien ; sinon anglais). Changez la langue de votre système et redémarrez l'application.</p>

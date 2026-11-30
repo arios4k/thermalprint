@@ -8,6 +8,10 @@ a{color:var(--accent)}a:hover{text-decoration-thickness:2px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--fg);text-decoration:none;white-space:nowrap}
 #q{flex:1;max-width:440px;margin-left:auto;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
 .ghost{white-space:nowrap}.menu{display:none;background:none;border:0;font-size:22px;color:var(--fg);cursor:pointer}
+.langs{display:flex;align-items:center;gap:1px;flex:none;margin-left:2px}
+.langs a{padding:3px 6px;border-radius:8px;font-size:12px;font-weight:600;color:var(--dim);text-decoration:none}
+.langs a:hover{background:var(--card);color:var(--fg)}
+.langs a[aria-current]{background:var(--accent-soft);color:var(--fg)}
 .results{position:fixed;top:58px;right:20px;left:auto;width:min(520px,calc(100vw - 40px));max-height:70vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 40px #0004;z-index:30;padding:6px}
 .results a{display:block;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--fg)}.results a:hover{background:var(--accent-soft)}
 .results small{color:var(--dim);margin-left:6px}.results span{display:block;color:var(--dim);font-size:14px}.results p{padding:10px 12px;color:var(--dim)}

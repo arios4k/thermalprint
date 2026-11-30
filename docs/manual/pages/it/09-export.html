@@ -1,0 +1,51 @@
+<!--
+title: Esportazione
+group: The app
+summary: Salva un'etichetta finita come PDF, PNG, SVG, ZPL o TSPL e stampa ZPL o TSPL grezzo su una stampante compatibile.
+-->
+<p>Invece di stampare, puoi salvare un'etichetta finita come file da controllare, archiviare, inviare via email o stampare in seguito. Le esportazioni provengono dalla stessa pipeline a piena risoluzione della stampa, non da uno screenshot dell'anteprima, e il file originale non viene mai modificato.</p>
+{{figure:designer|Il Editor etichette con il menu Esporta nella sua barra degli strumenti, accanto a Salva e Visualizza|Nel Designer Etichetta, Esporta si trova nella barra degli strumenti.}}
+
+<h2>Dove esportare</h2>
+<table>
+  <tr><th>Zona</th><th>Come</th><th>Formati</th></tr>
+  <tr><td>Importa e converti</td>Pulsanti <td><strong>PDF</strong> e <strong>PNG</strong> nel passaggio 03.</td><td>PDF, PNG</td></tr>
+  <tr><td>Editor etichette</td>Menu <td><strong>Esporta</strong> nella barra degli strumenti.</td><td>PDF, PNG, SVG, ZPL, TSPL</td></tr>
+  <tr><td>Editor etichette, un foglio di etichette</td><td><strong>File → Stampa su un foglio… → Salva come PDF</strong>.</td><td>PDF (qualsiasi formato carta supportato dalla stampante; A4, Letter o Legal senza uno)</td></tr>
+</table>
+<p>L'esportazione funziona <em>senza stampante</em>. Un selettore di file chiede dove salvare e il file viene scritto in modo sicuro: viene creato con un nome temporaneo e spostato al suo posto solo una volta completato, quindi un'esportazione fallita non lascia mai un file scritto a metà.</p>
+
+<h2>I formati</h2>
+<table>
+  <tr><th>Formato</th><th>Cosa ottieni</th><th>Buono per</th></tr>
+  <tr><td><strong>PDF</strong></td><td>Una pagina la cui dimensione corrisponde esattamente alla dimensione dell'etichetta. La pagina contiene l'etichetta finita come immagine al DPI scelto.</td><td>Archiviazione, invio tramite e-mail o stampa da un altro programma.</td></tr>
+  <tr><td><strong>PNG</strong></td><td>L'etichetta come immagine alla risoluzione scelta (203, 300 o 600 DPI), con il DPI registrato nel file.</td><td>Anteprime, documenti e altro software.</td></tr>
+  <tr><td><strong>SVG</strong> (disegni)</td><td>Un documento SVG con l'etichetta incorporata come immagine raster. Mantiene le dimensioni fisiche, ma non è una grafica vettoriale modificabile.</td><td>Inserimento di un'etichetta in un programma di impaginazione alla giusta dimensione.</td></tr>
+  <tr><td><strong>ZPL</strong> (disegni)</td><td>Un file di testo di comandi ZPL II che disegna l'etichetta come bitmap.</td><td>Stampanti compatibili con Zebra che alimentano direttamente ZPL.</td></tr>
+  <tr><td><strong>TSPL</strong> (disegni)</td><td>Un file di comandi TSPL che imposta la dimensione dell'etichetta e disegna l'etichetta come bitmap.</td><td>Stampanti TSPL, come molte stampanti per etichette di spedizione 4 × 6 a basso costo, che alimenti direttamente a TSPL.</td></tr>
+</table>
+<div class="callout note"><p>Con la <a href="designer.html#rotated-printing">stampa ruotata</a> attivata, ZPL e TSPL vengono ruotati di 90° come una stampa, in modo da adattarsi allo stock di etichette. PDF, PNG e SVG mantengono il design così come appare sulla tela.</p></div>
+<div class="callout note"><p>Poiché le esportazioni sono bitmap, il testo in un PDF o SVG non può essere selezionato o cercato. Conservare il file <code>.thermalprint</code> se si desidera modificare l'etichetta in un secondo momento. Le esportazioni non includono mai il <a href="designer.html#label-footer">piè di pagina</a>; viene aggiunto solo quando viene stampato un disegno.</p></div>
+
+<h2 id="printing-raw-zpl">Stampa ZPL o TSPL raw</h2>
+<p>La maggior parte delle stampanti viene utilizzata tramite il normale driver e ThermalPrint invia loro un PDF. Alcune stampanti di etichette accettano anche il proprio linguaggio di comando direttamente attraverso una <strong>coda grezza</strong>, che salta il driver. Le stampanti compatibili con Zebra utilizzano <strong>ZPL</strong>. Molte stampanti per etichette di spedizione 4×6 a basso costo utilizzano <strong>TSPL</strong>; controlla le specifiche o il manuale della stampante per scoprire di quale parla.</p>
+<ol>
+  <li><strong>Crea una coda non elaborata</strong> per la stampante nella configurazione della stampante del tuo sistema (una coda che passa i dati direttamente). Una normale coda PDF non funzionerà per la stampa raw.</li>
+  <li>Nel Designer etichette, apri <strong>Esporta</strong> e scegli <strong>Stampa utilizzando ZPL raw</strong> o <strong>Stampa utilizzando TSPL raw</strong>. <strong>Stampa tramite il driver della stampante</strong> disattiva nuovamente la stampa raw.</li>
+  <li>Scegli la coda raw nel Centro stampa e premi <strong>Stampa</strong>.</li>
+</ol>
+<ul>
+  <li>La barra di stato ricorda di verificare la compatibilità della stampante e la dimensione dell'etichetta caricata.</li>
+  <li>ZPL e TSPL di ThermalPrint sono una bitmap dell'intera etichetta, quindi i caratteri e i codici a barre appaiono esattamente come nell'anteprima.</li>
+  <li>TSPL imposta la dimensione dell'etichetta ma lascia l'impostazione dello spazio o del segno nero alla stampante, quindi calibra prima la stampante per le etichette, utilizzando il pulsante di avanzamento o la propria utilità.</li>
+  <li>L'offset dell'allineamento non si applica alla stampa raw; regolare invece la posizione nel disegno.</li>
+  <li>La stampa in batch e le ristampe dalla cronologia di stampa utilizzano la stessa lingua in cui è stata inviata l'etichetta.</li>
+</ul>
+<div class="callout warning"><p>L'invio di ZPL o TSPL a una stampante che non lo capisce può stampare pagine con caratteri confusi. Utilizza solo un linguaggio non elaborato supportato dalla tua stampante.</p></div>
+
+<h2>Limiti</h2>
+<ul>
+  <li>L'output superiore a 45 megapixel viene rifiutato: il formato legale statunitense si adatta a 600 DPI. Per carta più grande, abbassare il DPI o la dimensione.</li>
+  <li>Un'etichetta che verrebbe ritagliata non può essere esportata finché non si corregge il layout.</li>
+  <li>Non è possibile esportare nemmeno un disegno in cui un codice a barre o un codice QR si sovrappone a un altro oggetto. Allontanare gli oggetti; vedi <a href="designer.html#overlap-warning">Quando un codice si sovrappone a un altro oggetto</a>.</li>
+</ul>

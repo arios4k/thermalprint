@@ -1,0 +1,106 @@
+<!--
+title: Centro de impresión
+group: The app
+summary: Configure una impresora, guarde perfiles de etiquetas, corrija la alineación y revise o reimprima trabajos recientes.
+-->
+El <p><strong>Centro de impresión</strong> es donde le informa a ThermalPrint sobre su impresora. Normalmente lo configuras una vez. Luego, tanto Importar y convertir como Diseñador de etiquetas utilizan la misma impresora, soporte y opciones.</p>
+<p>El Centro de impresión tiene tres pestañas:</p>
+<table>
+  <tr><th>Pestaña</th><th>Qué contiene</th></tr>
+  <tr><td><strong>Impresora</strong></td><td>El asistente de configuración de la impresora, la impresora y el medio, la configuración de salida, la alineación, la vista previa del material de etiquetas y la cola y los diagnósticos. Aquí es donde empiezas.</td></tr>
+  <tr><td><strong>Material de etiquetas</strong></td><td>Todos sus perfiles de papel guardados, para cada impresora: cargue, actualice o elimine uno, o guarde la configuración actual como una nueva. Ver <a href="#stock-profiles">Perfiles de acciones</a>.</td></tr>
+  <tr><td><strong>Impresiones recientes</strong></td><td>Tus últimas 50 impresiones, para abrirlas nuevamente o reimprimirlas. Ver <a href="#recent-prints">Impresiones recientes</a>.</td></tr>
+</table>
+<p>Una vez que haya guardado un perfil de acciones, aparecerá un menú <strong>Perfil activo</strong> encima de las pestañas y en la configuración de impresión Importar y convertir. Siempre muestra qué perfil está en uso, cambia a otro en un solo paso, incluso uno para una impresora diferente, y dice <em>Cambiado desde que se cargó</em> con un botón <strong>Actualizar perfil</strong> cuando haya ajustado la configuración desde entonces. Ver <a href="#stock-profiles">Perfiles de acciones</a>.</p>
+
+{{figure:print-center-annotated|Centro de impresión en su pestaña Impresora, con las pestañas Impresora, Papel de etiquetas e Impresiones recientes, el asistente de configuración, impresora y medios, configuraciones de salida, vista previa del material de etiquetas y diagnósticos.|La pestaña Impresora del Centro de impresión. Las capturas de pantalla muestran Linux; Windows utiliza su cola de impresión nativa.}}
+
+<h2 id="printer-and-media">Impresora y soportes</h2>
+<p>ThermalPrint imprime a través de <strong>CUPS</strong> en Linux y la <strong>cola de impresión de Windows</strong> en Windows 11. Primero agregue la impresora en la configuración de impresora de su sistema. En Windows, configure el material de las etiquetas en el controlador de la impresora para que ThermalPrint pueda enumerar sus dimensiones. Consulte <a href="install.html#windows-11">Configuración de Windows</a>.</p>
+<table>
+  <tr><th>Configuración</th><th>Qué significa</th></tr>
+  <tr><td><strong>Cola de impresora</strong></td><td>Las impresoras que conoce su sistema. La siguiente línea muestra una sugerencia de mejor esfuerzo, como <em>Probable impresora de etiquetas térmicas</em>. Se basa en el nombre y el medio, y es sólo una pista. Una impresora que está en pausa, fuera de línea o no responde muestra una nota que lo indica.</td></tr>
+  <tr><td><strong>Tamaño del papel o etiqueta</strong></td><td>Todos los tamaños que admite la impresora. Una impresora térmica enumera los tamaños de sus etiquetas, como <em>4 × 6 pulgadas</em>; una impresora láser o de inyección de tinta de oficina enumera todos sus tamaños de papel, como <em>Carta</em>, <em>Legal</em>, <em>A4</em> y fotografía. Al elegir uno, también se establece el ancho y el alto de salida para que coincidan. Al cambiar el tamaño o la orientación de la salida, se seleccionan automáticamente los medios coincidentes o las dimensiones personalizadas cuando el controlador las admite.</td></tr>
+  <tr><td><strong>Resolución avanzada del controlador</strong></td><td>Una opción de resolución opcional si la impresora la ofrece. Déjelo en <em>Controlador predeterminado</em> a menos que tenga un motivo.</td></tr>
+  <tr><td><strong>Actualizar impresoras</strong></td><td>Busca impresoras nuevamente después de agregar o encender una impresora. Esto se ejecuta en segundo plano, por lo que puedes seguir trabajando. Una impresora que no responde en unos segundos todavía aparece en la lista con una nota, por lo que una cola de impresora atascada nunca hace que la aplicación espere.</td></tr>
+</table>
+<div class="callout note"><p><strong>Por qué es importante el medio.</strong> El medio le dice al controlador de la impresora qué tan grande es la etiqueta, para que no se encoja, gire ni agregue márgenes. ThermalPrint mantiene las dimensiones de salida y la orientación coincidentes con el medio seleccionado y envía la configuración de la página explícitamente al controlador de Windows.</p></div>
+
+<h2>Configuración de salida</h2>
+<table>
+  <tr><th>Configuración</th><th>Qué hace</th></tr>
+  <tr><td><strong>Copias</strong></td><td>Cuántas etiquetas de cada etiqueta se imprimirán cuando imprima a mano (de 1 a 999). Las etiquetas impresas automáticamente siempre imprimen una copia, diga lo que diga esto. En el Diseñador de etiquetas, el cuadro <strong>Copias</strong> de la pestaña Etiqueta establece el recuento de esa etiqueta.</td></tr>
+  <tr><td><strong>Representación de DPI</strong></td><td>La nitidez con la que se dibuja la etiqueta: 203 (típica para impresoras 4 × 6), 300 o 600. Utilice la resolución real de su impresora. Páginas con ajuste legal hasta EE. UU. a 600 DPI; para papel más grande, como A3, elija 300.</td></tr>
+  <tr><td><strong>Tamaño de la etiqueta de salida</strong></td><td>Primero, los tamaños propios de la impresora seleccionada, luego los tamaños de etiquetas comunes (4 × 6 pulgadas, 4 × 4 pulgadas, 2 × 1 pulgadas, 100 × 150 mm, Carta, Legal, A4 y papel redondo de 1 pulgada a 4 pulgadas), o su propio <strong>Ancho</strong> y <strong>Alto</strong> en milímetros. Al elegir uno de los tamaños de la impresora, también se selecciona ese papel.</td></tr>
+  <tr><td><strong>Intercambiar retrato/paisaje</strong></td><td>Intercambia ancho y alto.</td></tr>
+</table>
+
+<h2>Material de etiquetas y cola</h2>
+<p>La tarjeta <strong>Material para etiquetas</strong> dibuja la forma y el tamaño de su etiqueta, con DPI, copias y el medio de la impresora. La tarjeta <strong>Cola y diagnóstico</strong> muestra:</p>
+<ul>
+  <li><strong>Un aviso de estado</strong> que indica qué hacer a continuación: <em>Agregar una etiqueta</em>, <em>Revisar el recorte</em>, <em>Elegir una impresora</em>, <em>Elegir el soporte de la impresora</em>, <em>El tamaño de la etiqueta difiere del soporte de la impresora</em>, <em>Verificar el material cargado</em> o <em>Listo para enviar</em>.</li>
+  <li>Cuántas etiquetas importadas están en cola, con <strong>Abrir cola de importación</strong> para ir allí.</li>
+  <li><strong>Estado del trabajo</strong> comprueba la cola de impresión del sistema. Cuando se acepta un trabajo, verifique la salida física para confirmar que se imprimió correctamente.</li>
+</ul>
+
+<h2 id="alignment-and-printer-profiles">Perfiles de alineación e impresora</h2>
+<h3>Cada impresora recuerda su propia configuración</h3>
+<p>Si utiliza más de una impresora, como una impresora de envío de 4 × 6 y una impresora de etiquetas de precio pequeña, ThermalPrint recuerda el <strong>medio, la resolución, los DPI, el tamaño de la etiqueta, las copias y la alineación</strong> por separado para cada uno. Cambie de impresora en la <strong>cola de impresoras</strong> y la configuración correcta volverá automáticamente. Una impresora que nunca ha usado comienza limpia. No se necesita ningún botón "guardar".</p>
+
+<h3>Margen seguro para una impresora que recorta sus bordes</h3>
+<p>En <strong>Alineación</strong>, <strong>Margen seguro</strong> establece a qué distancia deben permanecer los diseños desde el borde de la etiqueta, de 0 a 10 mm. Se recuerda para cada impresora. En Diseñador de etiquetas, el lienzo sombrea ese borde y nombra cualquier objeto dentro de él, incluso cuando el controlador de la impresora informa que no hay ningún borde no imprimible. Consulte <a href="designer.html#safe-margin">Margen seguro</a>.</p>
+
+<h3>Reparar una impresora que imprime descentrada</h3>
+<p>Algunas impresoras colocan las etiquetas un poco hacia un lado, por lo que el contenido se desplaza o se corta el borde. El <strong>desplazamiento de alineación</strong> mueve todo un poco para corregir esto.</p>
+<ol>
+  <li><strong>Imprime la etiqueta de prueba.</strong> Pulsa <strong>Imprimir prueba de alineación</strong>. Imprime una etiqueta de regla, incluso si Copias está configurada más arriba, con un borde delgado al menos a 1 mm de cada borde (más hacia adentro cuando el controlador de Windows informa un margen no imprimible), una cruz en el centro y marcas cada 5 mm.</li>
+  <li><strong>Medir.</strong> En una etiqueta correctamente alineada, el borde está a la misma distancia de cada borde. Mide hasta qué punto se desplaza.</li>
+  <li><strong>Ingrese la corrección.</strong> Establezca <strong>Horizontal</strong> y <strong>Vertical</strong> en milímetros (el positivo mueve el contenido hacia la derecha y hacia abajo, el negativo lo mueve hacia la izquierda y hacia arriba). El rango es de −10 a +10 mm.</li>
+  <li><strong>Imprime la prueba nuevamente</strong> y ajústala hasta que el borde quede parejo.</li>
+</ol>
+{{image:alignment-test|The alignment test label: a thin border with tick marks every five millimeters and a cross at the center|The alignment test label, as printed. The border stays inside the printer's printable area.}}
+<p><strong>Restablecer compensación</strong> restablece ambos valores a cero. El desplazamiento se aplica únicamente a las etiquetas impresas; Los archivos PDF, PNG, SVG, ZPL y TSPL exportados nunca se desplazan. Tampoco se aplica a la impresión ZPL o TSPL sin formato.</p>
+<div class="callout tip"><p>Si toda la imagen es demasiado pequeña o los bordes están cortados en la misma cantidad en todos lados, la causa suele ser el <em>tamaño del medio</em>, no la alineación. Primero verifique que el medio de la impresora coincida con sus etiquetas.</p></div>
+
+<div class="callout note" id="label-footer"><p><strong>¿Busca el pie de página de la etiqueta?</strong> Desde la versión 0.15.0, está configurado en el Diseñador de etiquetas y se aplica solo a las etiquetas que diseñe allí. Las etiquetas de envío importadas nunca tienen un pie de página. Consulte <a href="designer.html#label-footer">Pie de página de etiqueta</a>.</p></div>
+
+<h2 id="recent-prints">Impresiones recientes</h2>
+<p>Los lotes y los rangos de números se registran una vez, con el recuento en el título, por ejemplo <em>Etiqueta del cliente · lote de 50</em> o <em>Etiqueta de estante · números 20</em>; al reabrir uno se abre el diseño original, no una sola etiqueta numerada.</p>
+<p>Cada etiqueta que imprima se agrega a la pestaña <strong>Impresiones recientes</strong> del Centro de impresión, con la fecha y hora, la impresora y las copias. La aplicación mantiene hasta 50 entradas. Busque por nombre de etiqueta o impresora; <strong>Borrar</strong> junto al campo de búsqueda borra la búsqueda, mientras que <strong>Borrar historial</strong> elimina las entradas.</p>
+{{figure:print-history|Impresiones recientes, con un campo de búsqueda, botones Abrir y Reimprimir, y medios grabados, dimensiones, DPI y copias.|Busque trabajos recientes y elija Abrir para revisión o Reimprimir para un trabajo repetido confirmado.}}
+<ul>
+  <li>Presione <strong>Abrir</strong> para recuperar la etiqueta. Un <strong>diseño</strong> se vuelve a abrir en Diseñador de etiquetas como una copia no guardada exactamente como se imprimió; una <strong>etiqueta importada</strong> regresa a la cola en Importar y convertir.</li>
+  <li><strong>No se imprime nada cuando presionas Abrir.</strong> Revisas la etiqueta y luego presionas Imprimir tú mismo.</li>
+  <li>Si el archivo original se ha movido o eliminado, se le indicará que lo agregue nuevamente.</li>
+  <li><strong>Borrar historial</strong> elimina la lista.</li>
+</ul>
+<p>Una impresión por lotes aparece una vez, como <em>Nombre del diseño · lote de N</em>. Consulta <a href="automation.html">Visualización de carpetas e historial</a> para obtener más información.</p>
+
+
+<h2 id="guided-setup">Asistente de configuración de impresora</h2>
+<p>La tarjeta del <strong>Asistente de configuración de la impresora</strong> se encuentra en la parte superior de la pestaña <strong>Impresora</strong>. Elija <strong>Configurar impresora y papel de etiquetas</strong> para comenzar. Tiene cuatro pasos numerados, que se muestran en la parte superior para que siempre sepas dónde estás, y cada paso tiene sus propios controles:</p>
+<ol>
+  <li><strong>Impresora.</strong> Elija la impresora en la que imprimirá. Utilice <strong>Actualizar impresoras</strong> si falta.</li>
+  <li><strong>Tamaño de papel o etiqueta.</strong> Elija el tamaño cargado en la impresora, entre todos los tamaños que admite: tamaños de etiqueta en una impresora térmica o cualquier papel como Carta, Legal o A4 en una impresora de oficina. El ancho y el alto siguen; verifique la orientación y el DPI.</li>
+  <li><strong>Alineación</strong> (opcional). Presione <strong>Imprimir una etiqueta de prueba</strong>, compare su borde de 1 mm con los bordes y ajuste <strong>Horizontal</strong> y <strong>Vertical</strong>. Las impresoras de oficina rara vez necesitan esto.</li>
+  <li><strong>Guardar.</strong> Asigne un nombre a la configuración, como <em>etiquetas de envío de 4 × 6</em> o <em>papel de carta</em>, y elija <strong>Guardar perfil de material</strong>.</li>
+</ol>
+<p>El asistente finaliza con una página <strong>✔ Perfil de material guardado</strong> que nombra el perfil y lo que contiene, y confirma que ahora es el perfil activo. Elija <strong>Finalizar</strong> para cerrarlo o <strong>Configurar otro</strong> para comenzar de nuevo con otra impresora o papel. <strong>Atrás</strong> regresa a un paso anterior y <strong>Cerrar asistente</strong> se detiene en cualquier momento sin guardar; su configuración actual permanece en uso.</p>
+{{figure:printer-setup|Asistente de configuración de la impresora en su paso Tamaño de papel o etiqueta, con los pasos numerados en la parte superior|El asistente dispone de cuatro pasos numerados, cada uno con sus propios controles. Este ejemplo muestra una impresora ficticia de 4 × 6.}}
+
+<h2 id="stock-profiles">Perfiles de acciones</h2>
+<p>Un perfil de material recuerda una impresora junto con su tamaño de papel o etiqueta, resolución del controlador, DPI, copias, compensaciones y margen seguro. Los perfiles agilizan el movimiento entre impresoras o entre tipos de papel en la misma impresora: una impresora puede tener tantos perfiles como desee, como <em>etiquetas 4 × 6</em> y <em>papel de carta</em> en la misma impresora de oficina.</p>
+<ul>
+  <li><strong>Vea cuál está activo.</strong> El menú <strong>Perfil activo</strong> encima de las pestañas del Centro de impresión y en Importar y convertir, nombra el perfil en uso. En la pestaña <strong>Material de etiquetas</strong>, el perfil activo está marcado como <strong>● Activo</strong>.</li>
+  <li><strong>Cambiar.</strong> Elija otro perfil en el menú <strong>Perfil activo</strong> o elija <strong>Cargar</strong> junto a él en la pestaña <strong>Etiqueta de papel</strong>. Si pertenece a otra impresora, ThermalPrint también cambia a esa impresora. El tamaño de la etiqueta es el mismo en todas partes: una etiqueta importada se vuelve a dibujar con el nuevo tamaño y el diseño abierto en el Diseñador de etiquetas cambia de tamaño para que coincida (Ctrl+Z en el Diseñador devuelve el tamaño anterior). <strong>Cargar</strong> no está disponible mientras la impresora del perfil no esté conectada.</li>
+  <li><strong>Actualizar.</strong> Después de cambiar la configuración del perfil activo, muestra <em>Cambiado desde que se cargó</em>. Elija <strong>Actualizar perfil</strong> para guardar los cambios en él.</li>
+  <li><strong>Guarde uno nuevo.</strong> En <strong>Guardar la configuración actual como un perfil nuevo</strong>, ingrese un nombre y elija <strong>Guardar perfil de acciones</strong>. La línea de arriba muestra exactamente lo que se guardará. Una línea verde <strong>✔ Guardado y activo</strong> lo confirma. Si la impresora ya tiene un perfil con ese nombre, el botón dice <strong>Reemplazar perfil de papel</strong> y aparece una advertencia.</li>
+  <li><strong>Eliminar.</strong> Elija <strong>Eliminar</strong> junto a un perfil y confirme.</li>
+</ul>
+{{figure:print-center-stock|La pestaña Material de etiquetas con tres perfiles guardados, uno marcado como Activo con Actualizar perfil y Eliminar, los otros con Cargar y Eliminar, y un formulario para guardar la configuración actual como un nuevo perfil.|El menú Perfil activo encima de las pestañas y la pestaña Papel de etiquetas. Se enumeran los perfiles de cada impresora; La impresora de oficina ficticia aquí no está conectada, por lo que no se puede cargar su perfil.}}
+<p>Se mantienen hasta 50 perfiles. Si alguna vez no se puede leer el archivo de configuración, ThermalPrint guarda una copia junto al original, denominada <code>settings.json.unreadable-…</code>, en lugar de sobrescribir sus perfiles.</p>
+
+<h2 id="reprint">Reimpresión del historial</h2>
+<p>En la pestaña <strong>Impresiones recientes</strong>, busque por nombre de etiqueta o impresora. Las nuevas entradas registran su recorte, página, configuración de impresión y diseño editable cuando son lo suficientemente pequeñas como para conservarlas. <strong>Reimprimir…</strong> muestra la configuración grabada y pregunta antes de enviar otro trabajo. Un archivo fuente modificado o faltante requiere que lo abra para revisarlo. Las etiquetas movidas a <strong>Procesado</strong> mantienen su enlace de historial. Las entradas más antiguas aún se pueden abrir para su revisión.</p>
+{{figure:history-reprint|Confirmación de reimpresión de etiqueta que muestra la impresora registrada, copias, dimensiones, DPI y medios, con acciones Cancelar y Reimprimir|Reimprimir envía un nuevo trabajo sólo después de la confirmación. Cancelar no envía nada.}}
+<p>La impresora grabada aún debe estar disponible. Una instantánea de diseño guardada se puede reimprimir incluso si su archivo original ya no existe; Las etiquetas importadas necesitan el archivo fuente sin cambios. <strong>Reimprimir…</strong> está deshabilitado para entradas sin una receta completa, incluidas entradas más antiguas y ejecuciones numeradas o por lotes. Utilice <strong>Abrir</strong> y revise esos trabajos en su lugar. Las reimpresiones confirmadas se agregan al historial. Borrar el historial no restablece la protección contra duplicados de impresión automática.</p>

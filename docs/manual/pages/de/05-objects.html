@@ -1,0 +1,159 @@
+<!--
+title: Objekte
+group: The app
+summary: Text, Barcodes, QR-Codes, Formen und Bilder, mit jeder Einstellung.
+-->
+<p>Ein Etikett besteht aus <strong>Objekten</strong>. Diese Seite behandelt jede Art und dann die Dinge, die sie alle gemeinsam haben: Position, Größe, Drehung und Reihenfolge.</p>
+
+<h2>Einstellungen, die jedes Objekt gemeinsam nutzt</h2>
+<table>
+  <tr><th>Einstellung</th><th>Bedeutung</th></tr>
+  <tr><td><strong>X</strong>, <strong>Y</strong></td><td>Abstand der oberen linken Ecke des Objekts von der oberen linken Ecke des Etiketts in Millimetern.</td></tr>
+  <tr><td><strong>W</strong>, <strong>H</strong></td><td>Breite und Höhe in Millimetern.</td></tr>
+  <tr><td><strong>Rotation</strong></td><td>Grad im Uhrzeigersinn, jeder Wert, einschließlich Brüche. X und Y eines gedrehten Objekts beschreiben die Box, die es enthält.</td></tr>
+  <tr><td><strong>Vorwärts</strong> / <strong>Rückwärts</strong></td><td>Verschieben Sie das Objekt eine Ebene nach oben oder unten. Objekte weiter oben im Stapel überdecken die darunter.</td></tr>
+  <tr><td><strong>Um 90° drehen</strong>, <strong>Horizontal spiegeln</strong>, <strong>Vertikal spiegeln</strong></td><td>Eine Vierteldrehung im Uhrzeigersinn und Spiegelbilder. Die Flip-Tasten bleiben gedrückt, während ein Flip aktiviert ist, und der Flip wird vor der Drehung angewendet.</td></tr>
+  <tr><td><strong>Auf Etikett zentrieren</strong></td><td>Zentriert das Objekt horizontal oder vertikal auf dem Etikett.</td></tr>
+  <tr><td><strong>Position und Größe sperren</strong></td><td>Schützt das Objekt davor, auf der Leinwand verschoben, in der Größe geändert, gedreht oder gelöscht zu werden. Die anderen Einstellungen bleiben erst nach der Entsperrung bearbeitbar.</td></tr>
+  <tr><td><strong>Duplizieren</strong></td><td>Erstellt eine Kopie des Objekts (<kbd>Ctrl</kbd>+<kbd>D</kbd>).</td></tr>
+  <tr><td><strong>Löschen</strong></td><td>Entfernt es (<kbd>Delete</kbd>).</td></tr>
+</table>
+<p><strong>Kopieren und Einfügen</strong> (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>) bearbeiten ein oder mehrere ausgewählte Objekte. Mit <kbd>Ctrl</kbd>+<kbd>Z</kbd> lässt sich alles rückgängig machen.</p>
+
+<h2>Text</h2>
+{{figure:designer-text|Der Etiketten-Designer mit einem ausgewählten Adresstextobjekt und seinen Texteinstellungen im Eigenschaftenfenster|Ein ausgewähltes Textobjekt. Das Bedienfeld zeigt Text, Größe, Fettdruck und Ausrichtung an.}}
+<p>Klicken Sie auf das <strong>T</strong>-Werkzeug, um ein Textfeld mit der Aufschrift <em>Ihr Text</em> hinzuzufügen. Bearbeiten Sie es im Eigenschaftenfenster. Das Tool <strong>Adresse</strong> fügt einen dreizeiligen Block für einen Namen, eine Straße und einen Ort hinzu.</p>
+<table>
+  <tr><th>Einstellung</th><th>Bedeutung</th></tr>
+  <tr><td><strong>Objekttext</strong>-Feld</td><td>Der Text. Es kann mehrere Zeilen haben; Drücken Sie <kbd>Enter</kbd> für eine neue Zeile.</td></tr>
+  <tr><td>Schriftgröße</td><td>In Punkten von 3 bis 300. Größere Zahlen ergeben höhere Buchstaben.</td></tr>
+  <tr><td><strong>Fett</strong></td><td>Schwerere Buchstaben. Gut für den Thermodruck geeignet, der dünnen Text blass erscheinen lassen kann.</td></tr>
+  <tr><td><strong>Kursiv</strong></td><td>Schräge Buchstaben.</td></tr>
+  <tr><td><strong>Invers</strong></td><td>Weiße Buchstaben auf einem schwarzen Kasten, der das Objekt ausfüllt.</td></tr>
+  <tr><td><strong>Schriftart</strong></td><td>Die Liste besteht aus drei Gruppen. Siehe <a href="#fonts">Schriftarten</a>.</td></tr>
+  <tr><td><strong>Links</strong> / <strong>Mitte</strong> / <strong>Rechts</strong></td><td>Ausrichtung innerhalb der Box.</td></tr>
+  <tr><td><strong>Im Adressbuch speichern</strong></td><td>Behält den Text, benannt nach seiner ersten Zeile. Siehe <a href="objects.html#address-book">Adressbuch</a> unten.</td></tr>
+  <tr><td><strong>Lange Zeilen umbrechen</strong></td><td>Bricht Linien an Leerzeichen um, damit sie der Boxbreite entsprechen. Ein einzelnes Wort, das länger als das Kästchen ist, wird ebenfalls unterbrochen.</td></tr>
+  <tr><td><strong>Auf die Größe der Box verkleinern</strong></td><td>Verkleinert den Text auf 3 pt, bis er vollständig in das Feld passt.</td></tr>
+  <tr><td><strong>Zeilenabstand</strong></td><td>Ein Multiplikator von 0,5 bis 3 für den Abstand zwischen Zeilen (1 für den Anfang).</td></tr>
+  <tr><td><strong>Text entlang eines Bogens krümmen</strong></td><td>Setzt die Buchstaben auf einem Kreis statt auf einer geraden Linie. Siehe <a href="#curved-text">Gebogener Text</a>.</td></tr>
+</table>
+
+<h3 id="curved-text">Gebogener Text</h3>
+<p>Aktivieren Sie <strong>Text entlang eines Bogens krümmen</strong>, um die Buchstaben auf einem Kreis anzuordnen, sodass die Beschriftung um den Rand eines runden Etiketts verläuft. Es werden drei Steuerelemente angezeigt:</p>
+{{figure:designer-curved-text|Ein rundes Etikett mit geschwungenen Buchstaben am oberen und unteren Rand und den Kurvensteuerelementen im Eigenschaftenfenster|Ausgewählter gebogener Text: Das Feld wird vergrößert, um den Bogen aufzunehmen, und das Bedienfeld legt seinen Radius und seine Winkel fest.}}
+<table>
+  <tr><th>Einstellung</th><th>Bedeutung</th></tr>
+  <tr><td><strong>Radius</strong></td><td>Wie weit die Buchstaben von der Mitte des Textfelds entfernt sind, in Millimetern, gemessen bis zur Buchstabengrundlinie.</td></tr>
+  <tr><td><strong>Von</strong></td><td>Wo der Text beginnt, in Grad im Uhrzeigersinn vom oberen Ende des Bogens.</td></tr>
+  <tr><td><strong>An</strong></td><td>Wo der Bogen endet, in Grad im Uhrzeigersinn von oben.</td></tr>
+</table>
+<p>Der Text wird zwischen <strong>Von</strong> und <strong>Bis</strong> zentriert und verkleinert, wenn das Wort für diesen Bogen zu lang ist, sodass sich Buchstaben nie überlappen oder über die Enden hinausgehen. Das Feld wächst um seine Mitte herum, um den gesamten Bogen aufzunehmen, sodass Sie das Textobjekt über der Mitte eines runden Etiketts ablegen und den Radius auf den Abstand seines Randes einstellen können.</p>
+<p>Winkel verlaufen im Uhrzeigersinn von zwölf Uhr, sodass <code>-60°</code> bis <code>60°</code> ein Wort oben auf einem Kreis platziert. Für eine Beschriftung am unteren Rand, die immer noch normal lesbar ist, führen Sie den Bogen in die andere Richtung: <strong>Von</strong> <code>242°</code> und <strong>Bis</strong> <code>118°</code>, wie es bei der Vorlage <strong>Runder Randtext</strong> der Fall ist. Jede Zeile eines mehrzeiligen Textes verläuft auf einem eigenen Kreis, eine Schriftgröße weiter außen. Während die Kurve aktiviert ist, gelten <strong>Links</strong> / <strong>Mitte</strong> / <strong>Rechts</strong>, <strong>Lange Zeilen umbrechen</strong>, <strong>An die Box anpassen</strong> und <strong>Kursiv</strong> nicht. <strong>Invers</strong> funktioniert wie bei geradem Text. Geschwungener Text wird in der Vorschau, in PDF- und PNG-Exporten, im Druckcenter und auf Blättern angezeigt.</p>
+
+<h3 id="fonts">Schriftarten</h3>
+<p>Wählen Sie ein Textobjekt aus und klicken Sie auf die entsprechende Schriftart-Schaltfläche (die aktuelle Schriftart wird angezeigt), um <strong>Schriftart auswählen</strong> zu öffnen. Der Name jeder Schriftart wird in dieser Schriftart gezeichnet, sodass Sie sehen können, wie sie aussieht, mit dem einfachen Namen auf der rechten Seite. Geben Sie <strong>Schriftarten suchen</strong> ein, um die Liste nach Namen einzugrenzen, und klicken Sie dann auf eine Schriftart, um sie zu verwenden. Das Fenster schließt sich. <kbd>Esc</kbd> oder die Schaltfläche „Schließen“ des Fensters schließt es, ohne die Schriftart zu ändern. Die Liste besteht aus drei Gruppen:</p>
+{{figure:designer-fonts|Das Fenster „Schriftart auswählen“ mit einem Suchfeld und dem Namen jeder in dieser Schriftart gezeichneten Schriftart: die integrierten Schriftarten und die Schriftarten auf diesem Computer|Wählen Sie eine Schriftart: Jeder Name wird in einer eigenen Schriftart gezeichnet.}}
+<table>
+  <tr><th>Gruppe</th><th>Schriftarten</th><th>Auf einem anderen Computer</th></tr>
+  <tr><td><strong>Eingebaut</strong></td><td><strong>Standard (DejaVu Sans)</strong> und fünf für Etiketten ausgewählte Schriftarten: <strong>Condensed</strong> (passt mehr Text in eine Zeile, für lange Adressen und Produktnamen), <strong>Monospace</strong> (jedes Zeichen hat die gleiche Breite, für SKUs, Bestellnummern und Serien), <strong>Serif</strong> (ein klassischer Look für Namensschilder, Gläser und Geschenke), <strong>Headline</strong> (groß und schwer, für Wörter wie FRAGILE oder SALE) und <strong>Rounded</strong> (ein freundlicher Look für Preisschilder).</td><td>Sie werden mit ThermalPrint geliefert, sodass ein Design auf jedem Computer gleich gedruckt wird.</td></tr>
+  <tr><td><strong>Ihre Schriftarten</strong></td><td>Schriftarten, die Sie mit der Schaltfläche <strong>T</strong> neben der Liste aus einer <code>.ttf</code>- oder <code>.otf</code>-Datei hinzugefügt haben. Sie werden in den Ordner <code>fonts</code> von ThermalPrint kopiert.</td><td>Fügen Sie dort auch die gleiche Schriftartdatei hinzu.</td></tr>
+  <tr><td><strong>Auf diesem Computer</strong></td><td>Die auf Ihrem Computer installierten Schriftarten. Geben Sie <strong>Schriftarten suchen</strong> ein, um eine Schriftart anhand des Namens zu finden.</td><td>Installieren Sie auch dort die gleiche Schriftart.</td></tr>
+</table>
+<p><strong>Neuer Text verwendet die Schriftart, die Sie zuletzt ausgewählt haben.</strong> ThermalPrint merkt sich die zuletzt ausgewählte Schriftart (auch nachdem Sie sie geschlossen haben), und neuer Text, Adressen und Adressbucheinträge beginnen mit dieser; Bis Sie eines auswählen, ist das <strong>Standard (DejaVu Sans)</strong>. Wenn diese Schriftart nicht mehr installiert ist, wird für neuen Text die Standardschriftart verwendet. Das Schriftartenfenster wird immer mit der aktuellen Schriftart des Textes geöffnet und hervorgehoben, sodass Sie sehen können, was gerade verwendet wird, und einen Nachbarn auswählen können.</p>
+<p>Ein Design speichert nur den <em>Namen</em> der Schriftart. Wenn eine Schriftart aus <em>Ihre Schriftarten</em> oder <em>Auf diesem Computer</em> ausgewählt wird, werden Sie durch einen Hinweis unter der Liste daran erinnert, dass sie auf einem anderen Computer installiert werden muss. Wenn die Schriftart eines Designs fehlt, wird die Standardschriftart verwendet und ein Hinweis darauf hingewiesen.</p>
+<p><strong>Fett</strong> funktioniert mit der Standardschriftart, mit Condensed, Monospace und Serif sowie mit einer Computerschriftart, deren Familie den Stil „Fett“ hat. Überschrift und gerundet haben die gleiche Gewichtung; Fügen Sie für Ihre eigenen Schriftarten eine Fettdatei hinzu.</p>
+<div class="callout note"><p>Einige installierte Schriftarten können ihre Stärke oder Breite ändern (variable Schriftarten). ThermalPrint zeichnet sie in ihrem Standardstil, sodass sie jeweils einmal aufgeführt werden. Schriftartensammlungen (<code>.ttc</code>), Bitmap-Schriftarten und Schriftarten, die nur für andere Schriftsysteme (z. B. Arabisch oder Thailändisch, die keine lateinischen Buchstaben haben) erstellt wurden, werden nicht aufgeführt.</p></div>
+<p>Wenn Sie nicht die Option <strong>Lange Zeilen umbrechen</strong> aktivieren, wird der Text <strong>nicht umgebrochen</strong>: Jede Zeile bleibt in einer Zeile, also drücken Sie <kbd>Enter</kbd> an der Stelle, an der Sie eine neue Zeile einfügen möchten. Alles, was über das Feld hinausragt, wird an der Kante abgeschnitten. Vergrößern Sie das Feld daher, aktivieren Sie <strong>An das Feld anpassen</strong> oder verkleinern Sie den Text, wenn Buchstaben verschwinden. Die integrierten Schriftarten sind in ThermalPrint enthalten, sodass der darin enthaltene Text auf jedem Computer gleich aussieht. Eine Schriftart aus <em>Ihre Schriftarten</em> oder <em>Auf diesem Computer</em> muss auch überall dort installiert sein, wo das Design gedruckt wird.</p>
+
+<h3 id="dynamic-text-date-and-serial-number">Dynamischer Text: Datum und Seriennummer</h3>
+<p>Zwei Sonderwörter werden beim Zeichnen des Etiketts in Text, Barcodes und QR-Codes ersetzt:</p>
+<table>
+  <tr><th>Schreiben Sie dies</th><th>Gedruckt als</th></tr>
+  <tr><td><code>${date}</code></td><td>Heutiges Datum, etwa <code>2026-11-07</code>.</td></tr>
+  <tr><td><code>${date:%d/%m/%Y}</code></td><td>Das heutige Datum in einem von Ihnen gewählten Format, z. B. <code>07/11/2026</code>. Die Codes sind die üblichen <code>%Y</code> Jahr, <code>%m</code> Monat, <code>%d</code> Tag, <code>%H</code> Stunde, <code>%M</code> Minute. Ein ungültiges Format bleibt unverändert.</td></tr>
+  <tr><td><code>${serial}</code></td><td>Die Seriennummer aus der Registerkarte <strong>Label</strong> → <strong>Serienvariable</strong> (1 für den Anfang). In einem <a href="batch.html">Stapel</a> wird für jede Zeile um eins hochgezählt.</td></tr>
+  <tr><td><code>${serial:4}</code></td><td>Die Seriennummer wird mit Nullen auf vier Ziffern aufgefüllt, z. B. <code>0007</code>. Die Breite kann 1 bis 12 betragen.</td></tr>
+</table>
+<p>Zum Beispiel kodiert ein Barcode mit dem Wert <code>INV-${serial}</code> <code>INV-1</code>. Der Hinweis über dem Textfeld erinnert Sie daran: <em>${date} und ${serial} sind dynamisch</em>. Wörter in einem Stapel, wie zum Beispiel <code>${Name}</code>, werden im <a href="batch.html">Stapeldruck</a> behandelt.</p>
+
+<h2 id="address-book">Adressbuch</h2>
+<p>Das Adressbuch-Tool in der Palette (die Karte mit einer Person) listet die von Ihnen gespeicherten Adressen auf. Klicken Sie auf einen, um ihn als Textblock zum Etikett hinzuzufügen. Der Papierkorb-Button daneben entfernt es. Um eines hinzuzufügen, wählen Sie ein Textobjekt aus und klicken Sie auf <strong>Im Adressbuch speichern</strong>; Es wird nach seiner ersten Zeile benannt und durch erneutes Speichern unter demselben Namen ersetzt. Das Buch fasst bis zu 500 Adressen und wird in <code>addresses.json</code> gespeichert (siehe <a href="settings.html#where-your-data-lives">Wo Ihre Daten gespeichert sind</a>).</p>
+
+<h2>Barcodes</h2>
+<p>Klicken Sie auf das Barcode-Tool, geben Sie den Wert in <strong>Geben Sie Ihren echten Produktcode oder Ihre Referenz ein</strong> ein und wählen Sie den Typ aus der Dropdown-Liste aus. Wenn Sie den Mauszeiger über einen Typ bewegen, wird es erklärt.</p>
+<ul>
+  <li><strong>Wert unter Balken anzeigen</strong> druckt den lesbaren Text unter den Balken.</li>
+  <li>Machen Sie das Objekt breit genug: Wenn die Balken zum Drucken mit der ausgewählten Auflösung zu dünn wären, wird <em>Barcode ist zu schmal</em> angezeigt. Erweitern Sie das Objekt oder verwenden Sie einen kürzeren Wert.</li>
+  <li>Werte mit mehr als 2.048 Zeichen werden abgelehnt.</li>
+  <li><strong>Textgröße</strong> legt die Größe des lesbaren Textes unter den Balken in Punkt fest; <em>Automatisch</em> wählt eine aus, die passt. <strong>Text über den Balken</strong> verschiebt ihn nach oben.</li>
+  <li>Geben Sie für EAN-13, EAN-8 und UPC-A die Ziffern ohne die letzte ein und ThermalPrint berechnet die Prüfziffer. Ein Hinweis zeigt die vollständige Zahl an, die gedruckt wird.</li>
+</ul>
+<p>Die unterstützten Typen, was jeder akzeptiert und wann sie verwendet werden sollten, finden Sie in der <a href="barcodes.html">Barcode-Referenz</a>, einschließlich <strong>GS1-128</strong> und <strong>GS1 Data Matrix</strong> für Logistiketiketten.</p>
+
+<h2>QR-Codes</h2>
+<p>Das QR-Tool fügt einen quadratischen QR-Code hinzu. Geben Sie den Inhalt in <strong>QR-Inhalt</strong> ein; Dabei kann es sich um eine Webadresse, Klartext oder mehrere Zeilen handeln. <strong>QR-Fehlerkorrekturstufe</strong> legt fest, wie viel Schaden der Code übersteht: Niedrig, Mittel, Quartil oder Hoch. Eine stärkere Korrektur führt zu einem dichteren Code. Behalten Sie daher die Standardeinstellung bei, es sei denn, das Etikett wird abgenutzt. Halten Sie das Objekt quadratisch und mindestens etwa 20 mm breit, um ein zuverlässiges Scannen zu gewährleisten. Wenn das Objekt für die Datenmenge zu klein ist, wird <em>QR-Code ist zu klein angezeigt. Vergrößern Sie das Objekt</em>. Informationen zum Platzieren Ihres Logos in der Mitte des Codes finden Sie unter <a href="#a-logo-in-the-middle">Ein Logo in der Mitte</a>.</p>
+
+<h3 id="a-logo-in-the-middle">Ein Logo in der Mitte</h3>
+{{figure:designer-qr-logo|Ein QR-Code auf der Etikettenleinwand mit einem runden Logo in der Mitte und dem Logo im mittleren Bereich des Eigenschaftenfensters|Ein QR-Code mit einem Logo in der Mitte. Die Fehlerkorrektur ist während der Verwendung des Logos auf „Hoch“ gesperrt.}}
+<p>Viele QR-Codes tragen in der Mitte ein kleines Logo. Wählen Sie einen QR-Code aus und verwenden Sie im Eigenschaftenbereich <strong>Logo in der Mitte</strong>:</p>
+<table>
+  <tr><th>Kontrolle</th><th>Was es tut</th></tr>
+  <tr><td><strong>Logo hinzufügen…</strong> / <strong>Logo ändern…</strong></td><td>Wählen Sie ein PNG-, JPEG-, WebP- oder BMP-Bild. Große Bilder werden vor der Speicherung im Design auf maximal 256 Pixel an der längsten Seite verkleinert, sodass Ihre <code>.thermalprint</code>-Datei klein bleibt.</td></tr>
+  <tr><td><strong>Wählen Sie ein gespeichertes Logo</strong></td><td>Wählen Sie eines Ihrer eigenen Logos aus <em>Symbole und Logos</em> (siehe <a href="designer.html">Der Etikettendesigner</a>). Es erscheint, wenn Sie mindestens eine gespeichert haben.</td></tr>
+  <tr><td><strong>Logo entfernen</strong></td><td>Entfernt das Logo. Der Code kehrt zum Normalzustand zurück; Die Fehlerkorrektur bleibt auf Hoch, bis Sie sie ändern.</td></tr>
+  <tr><td><strong>Logogröße</strong></td><td>Der Anteil der Codebreite, der für das Logo freigegeben wird, von 10 % bis zum Limit. Das Bild befindet sich in diesem durchsichtigen Feld mit einem weißen Rand eines Moduls, sodass das dunkle Bild niemals die Quadrate des Codes berührt.</td></tr>
+  <tr><td>Schwarz-Weiß-Stil, <strong>Abschneiden</strong>, <strong>Schwarz und Weiß umkehren</strong></td><td>Die gleichen Auswahlmöglichkeiten wie für ein Bild (siehe <a href="#images-and-logos">Bilder und Logos</a>). Ein neues Logo beginnt mit <em>Schwarzweiß</em>, das auf einem Thermodrucker am schärfsten gedruckt wird.</td></tr>
+</table>
+<h4>So bleibt die Größe erhalten</h4>
+<p>Ein Logo verdeckt einige der Quadrate des Codes. Ein QR-Code enthält zusätzliche Daten, sodass er auch dann noch gelesen werden kann, wenn einige Quadrate verloren gehen, und ThermalPrint stellt sicher, dass ein Code mit einem Logo lesbar bleibt:</p>
+<ul>
+  <li><strong>Es wird die höchste Fehlerkorrektur verwendet.</strong> Während ein Logo eingeschaltet ist, ist die Stufe auf Hoch (30 %) eingestellt und das Stufenfeld ist ausgegraut.</li>
+  <li><strong>Der Code ist nie zu klein.</strong> Bei einem Logo beträgt der Code mindestens 37 × 37 Quadrate (Version 5), auch bei sehr kurzen Inhalten wie ein paar Buchstaben. Dadurch bleibt das Logo auch frei von den drei großen Eckquadraten und den Zeitlinien, die ein Scanner zum Auffinden und Messen des Codes verwendet.</li>
+  <li><strong>Das Logo-Feld hat eine Größenbeschränkung.</strong> Es darf höchstens <strong>30 %</strong> der Breite des Codes ausmachen, was etwa 9 % seiner Fläche entspricht. Das Limit wird in den eigenen Tests der App überprüft, indem gerenderte Codes mit einem QR-Decoder gelesen werden, wobei die härtesten Logos (durchgehendes Schwarz, Rauschen, ein Schachbrettmuster), unterschiedliche Mengen an Inhalten und unterschiedliche Druckgrößen verwendet werden. Die Codes werden immer noch gelesen, wenn das Logo 8 Punkt größer als der Grenzwert ist, so dass der Grenzwert einen Spielraum für unscharfen Druck und normale Telefonkameras lässt. Mehr als das Limit zu verlangen, gibt immer das Limit.</li>
+  <li><strong>Der Code muss groß genug gedruckt werden.</strong> Für einen Code mit Logo sind Quadrate von mindestens ca. 0,4 mm erforderlich. Wenn Ihr QR-Objekt schmaler ist, zeigt Ihnen ein roter Hinweis unter dem Größenregler an, wie breit Sie es machen müssen. Wenn das Objekt so klein ist, dass ein Quadrat unter drei gedruckten Punkten liegen würde, wird das Etikett nicht gezeichnet und Sie sehen: <em>QR-Code ist zu klein für ein Logo; Vergrößern Sie das Objekt oder entfernen Sie das Logo</em>, anstatt einen Code zu drucken, der möglicherweise nicht gescannt wird.</li>
+</ul>
+<div class="callout note"><p>Trotz dieser Sicherheitsvorkehrungen sollten Sie <strong>ein gedrucktes Etikett mit Ihrem Telefon scannen</strong>, bevor Sie eine ganze Rolle drucken. Drucker, Etikettenmaterial und Kameras sind unterschiedlich.</p></div>
+<h3>Erstellung des Inhalts</h3>
+<p>Öffnen Sie <strong>Inhalt erstellen</strong> unter dem Feld „QR-Inhalt“, um ihn über ein Formular auszufüllen, anstatt die spezielle Syntax selbst einzugeben. Wählen Sie die Art aus, füllen Sie die Felder aus und klicken Sie auf <strong>Diesen Inhalt verwenden</strong>; Ein Feld, das nicht funktionieren kann, wird rot angezeigt.</p>
+<table>
+  <tr><th>Freundlich</th><th>Felder</th><th>Gespeichert als</th></tr>
+  <tr><td><strong>Website</strong></td><td>Webadresse. Bei Fehlen wird <code>https://</code> hinzugefügt; Es werden nur http und https akzeptiert.</td><td>Die Adresse.</td></tr>
+  <tr><td><strong>WLAN</strong></td><td>Netzwerkname, Passwort, WPA/WEP/kein Passwort, verstecktes Netzwerk.</td><td>Ein <code>WIFI:</code>-Anmeldecode, den Telefone zur Teilnahme anbieten.</td></tr>
+  <tr><td><strong>Kontaktkarte</strong></td><td>Name, Organisation, Telefon, E-Mail, Website, Adresse.</td><td>Eine vCard, die Telefone zum Speichern anbieten.</td></tr>
+  <tr><td><strong>E-Mail</strong></td><td>Adresse, Betreff, Nachricht.</td><td>Ein <code>mailto:</code>-Link.</td></tr>
+  <tr><td><strong>Telefonnummer</strong></td><td>Die Nummer.</td><td>Ein <code>tel:</code>-Link.</td></tr>
+</table>
+
+<h2>Formen</h2>
+<table>
+  <tr><th>Form</th><th>Verwendung</th></tr>
+  <tr><td>Rechteck, Ellipse</td><td>Boxen, Rahmen und Hervorhebungen. Aktivieren Sie <strong>Gefüllt</strong> für eine durchgehend schwarze Form.</td></tr>
+  <tr><td>Linie</td><td>Eine gerade Linie durch die Box.</td></tr>
+  <tr><td>Horizontale und vertikale Trennwände</td><td>Dünne Regeln, die Abschnitte eines Etiketts trennen.</td></tr>
+</table>
+<p>Die Strichstärke wird in Millimetern (0,05 bis 20 mm) eingestellt. Thermodrucker drucken nur Schwarz. Verwenden Sie daher einen Strich von mindestens 0,3 mm, damit die Linien gestochen scharf gedruckt werden.</p>
+
+<h2>Bilder und Logos</h2>
+<p>Mit dem Bildtool können Sie eine PNG-, JPEG-, TIFF-, BMP- oder WebP-Datei (bis zu 9 MB) auswählen. Das Bild ist in das Design <em>eingebettet</em>, sodass Sie das Design ohne die Originaldatei auf einen anderen Computer verschieben können. Passen Sie die Größe des Objekts an; Das Bild behält seine Proportionen innerhalb der Box. Farbbilder werden auf einem Thermodrucker in Schwarzweiß gedruckt, sodass ein kontrastreiches Logo am besten aussieht.</p>
+{{figure:designer-image|Ein im Etiketten-Designer ausgewähltes Bild mit den Bildmodus-, Kontrast- und Invertierungseinstellungen im Eigenschaftenfenster|Bildoptionen. Die Leinwand zeigt das Ergebnis des gewählten Modus.}}
+<table>
+  <tr><th>Einstellung</th><th>Bedeutung</th></tr>
+  <tr><td><strong>Original / Schwarzweiß / Dithered</strong></td><td><em>Original</em> überlässt die Konvertierung dem Druckertreiber. <em>Schwarzweiß</em> macht jedes Pixel um den <strong>Cut-off</strong> schwarz oder weiß. <em>Dithered</em> nutzt die Fehlerdiffusion, die die Schattierung in Fotos aufrechterhält.</td></tr>
+  <tr><td><strong>Kontrast</strong></td><td>Von −100 % bis 100 %. Wird vor der Konvertierung angewendet.</td></tr>
+  <tr><td><strong>Grenzwert</strong></td><td>Nur für Schwarzweiß: Pixel dunkler als dieses Druckschwarz.</td></tr>
+  <tr><td><strong>Schwarz und Weiß umkehren</strong></td><td>Tauscht Schwarz und Weiß. Transparente Bereiche bleiben transparent.</td></tr>
+  <tr><td><strong>Bildanpassungen zurücksetzen</strong></td><td>Setzt alle oben genannten Elemente auf ihre Standardeinstellungen zurück.</td></tr>
+</table>
+
+<h3 id="symbols-and-logos">Symbole und Logos</h3>
+<p>Das Warndreieck-Werkzeug in der Palette (<strong>Symbole und Logos</strong>) fügt vorgefertigte Versandsymbole als Bilder hinzu: <em>Zerbrechlich</em>, <em>Diese Seite nach oben</em>, <em>Trocken halten</em>, <em>Recycling</em>, <em>Gefahr</em>, <em>Nicht stapeln</em>, <em>Kühl aufbewahren</em>, <em>Dem fernhalten Sonnenlicht</em> und <em>Paket</em>. Sie sind in Schwarz gezeichnet und lassen sich in jeder Größe gestochen scharf ausdrucken. Wie bei jedem Bild können Sie die Größe ändern und sie werden mit dem Etikett gespeichert, gedruckt und exportiert. Unter <strong>Ihre Logos</strong> befinden sich Bilder, die Sie behalten haben: Wählen Sie ein Bild aus und klicken Sie auf <strong>Als Logo speichern</strong>. Es wird der Liste für jedes zukünftige Etikett hinzugefügt (sie werden als PNG-Dateien in einem Ordner <code>logos</code> gespeichert, bis zu 60). Mit der Papierkorb-Schaltfläche neben einem Logo wird es entfernt.</p>
+
+<h2>Layout-Tipps</h2>
+<ul>
+  <li>Lassen Sie zwischen Objekten und dem Etikettenrand mindestens 2 mm Abstand. Viele Drucker können nicht bis zum Rand drucken.</li>
+  <li>Verwenden Sie <em>Raster anzeigen</em>, <em>Am Raster ausrichten</em> und <em>Intelligente Hilfslinien</em>, um Dinge schnell auszurichten, und die Pfeiltasten für Feineinstellungen.</li>
+  <li>Sperren Sie die Teile eines Designs, die sich nicht bewegen dürfen, z. B. ein Logo.</li>
+  <li>Verwenden Sie <strong>Ansicht → Leinwand fokussieren</strong> (dadurch werden die Bereiche ausgeblendet), um die Beschriftung beim Anordnen größer anzuzeigen.</li>
+  <li>Wählen Sie mehrere Objekte mit <kbd>Shift</kbd>+Klick aus und drücken Sie <kbd>Ctrl</kbd>+<kbd>C</kbd> und <kbd>Ctrl</kbd>+<kbd>V</kbd>, um eine ganze Gruppe zu kopieren.</li>
+</ul>

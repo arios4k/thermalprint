@@ -1,0 +1,106 @@
+<!--
+title: Centre d’impression
+group: The app
+summary: Configurez une imprimante, enregistrez les profils de stock d'étiquettes, corrigez l'alignement et révisez ou réimprimez les travaux récents.
+-->
+Le <p><strong>Centre d’impression</strong> est l'endroit où vous informez ThermalPrint de votre imprimante. Vous le configurez généralement une fois. La même imprimante, le même support et les mêmes options sont ensuite utilisés par Importer et convertir et Concepteur d’étiquettes.</p>
+<p>Le Centre d’impression comporte trois onglets :</p>
+<table>
+  <tr><th>Onglet</th><th>Ce qu'il contient</th></tr>
+  <tr><td><strong>Imprimante</strong></td><td>L'assistant de configuration de l'imprimante, l'imprimante et le support, les paramètres de sortie, l'alignement, l'aperçu du support d'étiquettes, ainsi que la file d'attente et les diagnostics. C'est par là que vous commencez.</td></tr>
+  <tr><td><strong>Stock d'étiquettes</strong></td><td>Tous vos profils de stock enregistrés, pour chaque imprimante : chargez, mettez à jour ou supprimez-en un, ou enregistrez la configuration actuelle en tant que nouvelle. Voir les <a href="#stock-profiles">Profils de stock</a>.</td></tr>
+  <tr><td><strong>Impressions récentes</strong></td><td>Vos 50 dernières impressions, à rouvrir ou à réimprimer. Voir les <a href="#recent-prints">Impressions récentes</a>.</td></tr>
+</table>
+<p>Une fois que vous avez enregistré un profil de stock, un menu <strong>Profil actif</strong> se trouve au-dessus des onglets et dans les paramètres d'impression Importer et convertir. Il indique toujours quel profil est utilisé, passe à un autre en une seule étape, même pour une imprimante différente, et indique <em>Modifié depuis son chargement</em> avec un bouton <strong>Mettre à jour le profil</strong> lorsque vous avez ajusté les paramètres depuis. Voir les <a href="#stock-profiles">Profils de stock</a>.</p>
+
+{{figure:print-center-annotated|Centre d’impression on its Printer tab, with the Printer, Label stock, and Recent prints tabs, the setup assistant, printer and media, output settings, label stock preview, and diagnostics|L'onglet Imprimante du Centre d’impression. Les captures d'écran montrent Linux ; Windows utilise son spouleur d'impression natif.}}
+
+<h2 id="printer-and-media">Imprimante et supports</h2>
+<p>ThermalPrint imprime via <strong>CUPS</strong> sous Linux et le <strong>spouleur d'impression Windows</strong> sous Windows 11. Ajoutez d'abord l'imprimante dans les paramètres d'imprimante de votre système. Sous Windows, configurez le support d'étiquettes dans le pilote d'imprimante afin que ThermalPrint puisse répertorier ses dimensions. Voir la <a href="install.html#windows-11">Configuration de Windows</a>.</p>
+<table>
+  <tr><th>Paramètre</th><th>Ce que cela signifie</th></tr>
+  <tr><td><strong>File d'attente des imprimantes</strong></td><td>Les imprimantes que votre système connaît. La ligne ci-dessous montre un indice de meilleur effort tel que <em>Imprimante d'étiquettes thermiques probable</em>. Il est basé sur le nom et le support et n'est qu'une indication. Une imprimante en pause, hors ligne ou qui ne répond pas affiche une note l'informant.</td></tr>
+  <tr><td><strong>Format du papier ou de l'étiquette</strong></td><td>Toutes les tailles prises en charge par l'imprimante. Une imprimante thermique répertorie ses tailles d'étiquettes, telles que <em>4 × 6 pouces</em> ; une imprimante laser ou à jet d'encre de bureau répertorie tous ses papiers, tels que les formats <em>Lettre</em>, <em>Légal</em>, <em>A4</em> et photo. En choisir un définit également la largeur et la hauteur de sortie en fonction. La modification de la taille ou de l'orientation de sortie sélectionne automatiquement le support correspondant ou les dimensions personnalisées lorsque le pilote les prend en charge.</td></tr>
+  <tr><td><strong>Résolution avancée du pilote</strong></td><td>Un choix de résolution facultatif si l’imprimante en propose un. Laissez-le sur <em>Pilote par défaut</em> sauf si vous avez une raison.</td></tr>
+  <tr><td><strong>Actualiser les imprimantes</strong></td><td>Recherche à nouveau les imprimantes après avoir ajouté ou allumé une imprimante. Cela s'exécute en arrière-plan, vous pouvez donc continuer à travailler. Une imprimante qui ne répond pas au bout de quelques secondes est toujours répertoriée avec une note, donc une file d'attente d'imprimante bloquée ne fait jamais attendre l'application.</td></tr>
+</table>
+<div class="callout note"><p><strong>Pourquoi le support est important.</strong> Le support indique au pilote d'imprimante la taille de l'étiquette, afin qu'elle ne rétrécisse pas, ne pivote pas et n'ajoute pas de marges. ThermalPrint conserve les dimensions et l'orientation de sortie adaptées au support sélectionné et envoie explicitement les paramètres de page au pilote Windows.</p></div>
+
+<h2>Paramètres de sortie</h2>
+<table>
+  <tr><th>Paramètre</th><th>Ce qu'il fait</th></tr>
+  <tr><td><strong>Copies</strong></td><td>Combien d'étiquettes imprimer lorsque vous imprimez à la main (1 à 999). Les étiquettes imprimées automatiquement impriment toujours une seule copie, quoi qu'elle dise. Dans le Concepteur d’étiquettes, la case <strong>Copies</strong> de l'onglet Étiquette définit le nombre de cette étiquette.</td></tr>
+  <tr><td><strong>Rendu DPI</strong></td><td>La netteté de l'étiquette est dessinée : 203 (typique pour les imprimantes 4 × 6), 300 ou 600. Utilisez la résolution réelle de votre imprimante. Pages jusqu'à la taille légale américaine à 600 DPI ; pour du papier plus grand comme le A3, choisissez 300.</td></tr>
+  <tr><td><strong>Taille de l'étiquette de sortie</strong></td><td>Les formats d'étiquettes de l'imprimante sélectionnée en premier, puis les formats d'étiquettes courants (4 × 6 pouces, 4 × 4 pouces, 2 × 1 pouces, 100 × 150 mm, Lettre, Légal, A4 et papier rond de 1 pouce à 4 pouces), ou vos propres <strong>Largeur</strong> et <strong>Hauteur</strong> en millimètres. Le choix de l'un des formats de l'imprimante sélectionne également ce papier.</td></tr>
+  <tr><td><strong>Permuter portrait/paysage</strong></td><td>Échange la largeur et la hauteur.</td></tr>
+</table>
+
+<h2>Stock d'étiquettes et file d'attente</h2>
+<p>La carte <strong>Stock d'étiquettes</strong> dessine la forme et la taille de votre étiquette, avec le DPI, les copies et le support de l'imprimante. La carte <strong>File d'attente et diagnostics</strong> affiche :</p>
+<ul>
+  <li><strong>Un avis d'état</strong> indiquant la marche à suivre : <em>Ajouter une étiquette</em>, <em>Vérifier le recadrage</em>, <em>Choisir une imprimante</em>, <em>Choisir le support d'imprimante</em>, <em>La taille de l'étiquette diffère de celle du support d'imprimante</em>, <em>Vérifier le support chargé</em> ou <em>Prêt à soumettre</em>.</li>
+  <li>Combien d'étiquettes importées sont mises en file d'attente, avec <strong>Ouvrir la file d'attente d'importation</strong> pour y accéder.</li>
+  L'<li><strong>État de la tâche</strong> vérifie la file d'attente d'impression du système. Lorsqu'une tâche est acceptée, vérifiez la sortie physique pour confirmer qu'elle a été correctement imprimée.</li>
+</ul>
+
+<h2 id="alignment-and-printer-profiles">Profils d'alignement et d'imprimante</h2>
+<h3>Chaque imprimante mémorise ses propres paramètres</h3>
+<p>Si vous utilisez plusieurs imprimantes, comme une imprimante d'expédition 4 × 6 et une petite imprimante d'étiquettes de prix, ThermalPrint mémorise le <strong>support, la résolution, le DPI, la taille de l'étiquette, les copies et l'alignement</strong> séparément pour chacune. Changez d'imprimante dans la <strong>File d'attente des imprimantes</strong> et les bons paramètres reviennent automatiquement. Une imprimante que vous n’avez jamais utilisée démarre proprement. Aucun bouton "enregistrer" n'est nécessaire.</p>
+
+<h3>Marge de sécurité pour une imprimante qui coupe ses bords</h3>
+<p>Sous <strong>Alignement</strong>, <strong>Marge de sécurité</strong> définit la distance entre les dessins et le bord de l'étiquette, de 0 à 10 mm. Il est mémorisé pour chaque imprimante. Dans Concepteur d’étiquettes, le canevas masque cette bordure et nomme tout objet à l'intérieur, même lorsque le pilote de l'imprimante ne signale aucune bordure non imprimable. Voir la <a href="designer.html#safe-margin">Marge de sécurité</a>.</p>
+
+<h3>Réparer une imprimante qui imprime de manière décentrée</h3>
+<p>Certaines imprimantes avancent les étiquettes un peu d'un côté, de sorte que le contenu est décalé ou que le bord est coupé. Le <strong>décalage d'alignement</strong> déplace tout légèrement pour corriger cela.</p>
+<ol>
+  <li><strong>Imprimez l'étiquette de test.</strong> Appuyez sur <strong>Test d'alignement d'impression</strong>. Il imprime une étiquette de règle, même si Copies est défini plus haut, avec une fine bordure à au moins 1 mm de chaque bord (plus loin lorsque le pilote Windows signale une marge non imprimable), une croix au centre et des graduations tous les 5 mm.</li>
+  <li><strong>Mesurer.</strong> Sur une étiquette correctement alignée, la bordure est à la même distance de chaque bord. Mesurez jusqu'où il est décalé.</li>
+  <li><strong>Saisissez la correction.</strong> Définissez <strong>Horizontal</strong> et <strong>Vertical</strong> en millimètres (le positif déplace le contenu vers la droite et le bas, le négatif le déplace vers la gauche et le haut). La plage est de −10 à +10 mm.</li>
+  <li><strong>Imprimez à nouveau le test</strong> et ajustez jusqu'à ce que la bordure soit uniforme.</li>
+</ol>
+{{image:alignment-test|The alignment test label: a thin border with tick marks every five millimeters and a cross at the center|The alignment test label, as printed. The border stays inside the printer's printable area.}}
+<p><strong>Réinitialiser le décalage</strong> remet les deux valeurs à zéro. Le décalage s'applique uniquement aux étiquettes imprimées ; Les fichiers PDF, PNG, SVG, ZPL et TSPL exportés ne sont jamais déplacés. Cela ne s'applique pas non plus à l'impression brute ZPL ou TSPL.</p>
+<div class="callout tip"><p>Si l'image entière est trop petite ou si les bords sont coupés de la même manière tout autour, la cause est généralement la <em>taille du support</em>, et non l'alignement. Vérifiez d'abord que le support de l'imprimante correspond à vos étiquettes.</p></div>
+
+<div class="callout note" id="label-footer"><p><strong>Vous recherchez le pied de page de l'étiquette ?</strong> Depuis la version 0.15.0, il est défini dans le Concepteur d’étiquettes et s'applique uniquement aux étiquettes que vous y concevez. Les étiquettes d’expédition importées ne comportent jamais de pied de page. Voir le <a href="designer.html#label-footer">Pied de page de l'étiquette</a>.</p></div>
+
+<h2 id="recent-prints">Impressions récentes</h2>
+<p>Les lots et les tranches de numéros sont enregistrés une seule fois, avec le nombre dans le titre, par exemple <em>Étiquette client · lot de 50</em> ou <em>Étiquette d'étagère · numéros 20</em> ; en rouvrir un, on ouvre le dessin original, pas une seule étiquette numérotée.</p>
+<p>Chaque étiquette que vous imprimez est ajoutée à l'onglet <strong>Impressions récentes</strong> du Centre d’impression, avec la date et l'heure, l'imprimante et les copies. L'application conserve jusqu'à 50 entrées. Recherchez par nom d'étiquette ou d'imprimante ; <strong>Effacer</strong> à côté du champ de recherche efface la recherche, tandis que <strong>Effacer l'historique</strong> supprime les entrées.</p>
+{{figure:print-history|Impressions récentes, avec un champ de recherche, des boutons Ouvrir et Réimprimer, et des supports enregistrés, dimensions, DPI et copies|Recherchez les travaux récents et choisissez Ouvrir pour révision ou Réimprimer pour un travail répété confirmé.}}
+<ul>
+  <li>Appuyez sur <strong>Ouvrir</strong> pour réafficher l'étiquette. Un <strong>dessin</strong> s'ouvre à nouveau dans Concepteur d’étiquettes sous la forme d'une copie non enregistrée, exactement telle qu'elle a été imprimée ; une <strong>étiquette importée</strong> retourne dans la file d'attente dans Importer et convertir.</li>
+  <li><strong>Rien ne s'imprime lorsque vous appuyez sur Ouvrir.</strong> Vous examinez l'étiquette, puis appuyez sur Imprimer vous-même.</li>
+  <li>Si le fichier d'origine a été déplacé ou supprimé, vous êtes invité à l'ajouter à nouveau.</li>
+  <li><strong>Effacer l'historique</strong> supprime la liste.</li>
+</ul>
+<p>Un lot d'impression est répertorié une fois, sous la forme <em>Nom du motif · lot de N</em>. Consultez la section <a href="automation.html">Surveillance et historique des dossiers</a> pour en savoir plus.</p>
+
+
+<h2 id="guided-setup">Assistant de configuration de l'imprimante</h2>
+<p>La carte <strong>Assistant de configuration de l'imprimante</strong> se trouve en haut de l'onglet <strong>Imprimante</strong>. Choisissez <strong>Configurer l'imprimante et le support d'étiquettes</strong> pour démarrer. Il comporte quatre étapes numérotées, affichées en haut pour que vous sachiez toujours où vous en êtes, et chaque étape a ses propres commandes :</p>
+<ol>
+  <li><strong>Imprimante.</strong> Choisissez l'imprimante sur laquelle vous allez imprimer. Utilisez <strong>Actualiser les imprimantes</strong> s'il est manquant.</li>
+  <li><strong>Format du papier ou de l'étiquette.</strong> Choisissez le format chargé dans l'imprimante, parmi tous les formats pris en charge : formats d'étiquette sur une imprimante thermique, ou n'importe quel papier tel que Lettre, Légal ou A4 sur une imprimante de bureau. La largeur et la hauteur suivent ; vérifiez l'orientation et le DPI.</li>
+  <li><strong>Alignement</strong> (facultatif). Appuyez sur <strong>Imprimer une étiquette de test</strong>, comparez sa bordure de 1 mm aux bords et ajustez <strong>Horizontal</strong> et <strong>Vertical</strong>. Les imprimantes de bureau en ont rarement besoin.</li>
+  <li><strong>Enregistrer.</strong> Donnez un nom à la configuration, tel que <em>Étiquettes d'expédition 4 × 6</em> ou <em>Papier à lettres</em>, puis choisissez <strong>Enregistrer le profil de stock</strong>.</li>
+</ol>
+<p>L'assistant termine avec une page <strong>✔ Profil de stock enregistré</strong> qui nomme le profil et ce qu'il contient, et confirme qu'il s'agit désormais du profil actif. Choisissez <strong>Terminer</strong> pour le fermer, ou <strong>Configurer une autre</strong> pour recommencer pour une autre imprimante ou un autre papier. <strong>Retour</strong> revient à une étape précédente et <strong>Fermer l'assistant</strong> s'arrête à tout moment sans enregistrer ; vos paramètres actuels restent utilisés.</p>
+{{figure:printer-setup|Assistant de configuration de l'imprimante sur son étape de format de papier ou d'étiquette, avec les étapes numérotées en haut|L'assistant comporte quatre étapes numérotées, chacune avec ses propres commandes. Cet exemple montre une imprimante 4 × 6 fictive.}}
+
+<h2 id="stock-profiles">Profils de stock</h2>
+<p>Un profil de stock mémorise une imprimante ainsi que son format de papier ou d'étiquette, la résolution du pilote, le DPI, les copies, les décalages et la marge de sécurité. Les profils permettent de passer rapidement d'une imprimante à l'autre ou d'un type de papier à l'autre sur la même imprimante : une imprimante peut avoir autant de profils que vous le souhaitez, tels que des <em>étiquettes 4 × 6</em> et du <em>papier Lettre</em> sur la même imprimante de bureau.</p>
+<ul>
+  <li><strong>Vérifiez lequel est actif.</strong> Le menu <strong>Profil actif</strong> au-dessus des onglets du Centre d’impression et dans Importer et convertir, nomme le profil utilisé. Dans l'onglet <strong>Stock d'étiquettes</strong>, le profil actif est marqué <strong> ● Actif</strong>.</li>
+  <li><strong>Changer.</strong> Choisissez un autre profil dans le menu <strong>Profil actif</strong> ou choisissez <strong>Charger</strong> à côté de celui-ci dans l'onglet <strong>Stock d'étiquettes</strong>. S'il appartient à une autre imprimante, ThermalPrint bascule également vers cette imprimante. La taille de l'étiquette suit partout : une étiquette importée est redessinée à la nouvelle taille et le design ouvert dans le Concepteur d’étiquettes est redimensionné pour correspondre (Ctrl+Z dans le Designer rétablit l'ancienne taille). Le <strong>Chargement</strong> n'est pas disponible tant que l'imprimante du profil n'est pas connectée.</li>
+  <li><strong>Mettre à jour.</strong> Après avoir modifié les paramètres du profil actif, il affiche <em>Modifié depuis son chargement</em>. Choisissez <strong>Mettre à jour le profil</strong> pour y enregistrer les modifications.</li>
+  <li><strong>Enregistrer un nouveau profil.</strong> Sous <strong>Enregistrer la configuration actuelle en tant que nouveau profil</strong>, saisissez un nom et choisissez <strong>Enregistrer le profil de stock</strong>. La ligne ci-dessus montre exactement ce qui sera enregistré. Une ligne verte <strong>✔ Enregistré et actif</strong> le confirme. Si l'imprimante possède déjà un profil portant ce nom, le bouton indique <strong>Remplacer le profil de stock</strong> et un avertissement l'indique.</li>
+  <li><strong>Supprimer.</strong> Choisissez <strong>Supprimer</strong> à côté d'un profil et confirmez.</li>
+</ul>
+{{figure:print-center-stock|L'onglet Stock d'étiquettes avec trois profils enregistrés, l'un marqué Actif avec Mettre à jour le profil et Supprimer, les autres avec Charger et Supprimer, et un formulaire pour enregistrer la configuration actuelle en tant que nouveau profil.|Le menu Profil actif au-dessus des onglets et l'onglet Stock d'étiquettes. Les profils de chaque imprimante sont répertoriés ; l'imprimante de bureau fictive ici n'est pas connectée, son profil ne peut donc pas être chargé.}}
+<p>Jusqu'à 50 profils sont conservés. Si le fichier de paramètres ne peut jamais être lu, ThermalPrint en conserve une copie à côté de l'original, nommée <code>settings.json.unreadable-…</code>, au lieu d'écraser vos profils.</p>
+
+<h2 id="reprint">Réimpression à partir de l'historique</h2>
+<p>Dans l'onglet <strong>Impressions récentes</strong>, recherchez par nom d'étiquette ou par imprimante. Les nouvelles entrées enregistrent leur recadrage, leur page, leurs paramètres d'impression et leur conception modifiable lorsqu'elles sont suffisamment petites pour être conservées. <strong>Réimprimer…</strong> affiche les paramètres enregistrés et vous demande avant d'envoyer une autre tâche. Un fichier source modifié ou manquant nécessite que vous l'ouvriez pour examen. Les étiquettes déplacées vers <strong>Traitées</strong> conservent leur lien d'historique. Les entrées plus anciennes peuvent toujours être ouvertes pour examen.</p>
+{{figure:history-reprint|Confirmation de l'étiquette de réimpression indiquant l'imprimante enregistrée, les copies, les dimensions, le DPI et le support, avec les actions Annuler et Réimprimer|La réimpression envoie un nouveau travail uniquement après confirmation. Annuler n'envoie rien.}}
+<p>L'imprimante enregistrée doit toujours être disponible. Un instantané de conception enregistré peut être réimprimé même si son fichier d'origine a disparu ; les étiquettes importées nécessitent le fichier source inchangé. La <strong>Réimpression…</strong> est désactivée pour les entrées sans recette complète, y compris les entrées plus anciennes et les analyses par lots ou numérotées. Utilisez plutôt <strong>Ouvrir</strong> et examinez ces tâches. Les réimpressions confirmées sont ajoutées à l’historique. L'effacement de l'historique ne réinitialise pas la protection automatique contre les doublons d'impression.</p>
