@@ -1,0 +1,18 @@
+# ThermalPrint
+
+## Commits
+
+- Write the subject in the imperative mood, under about 72 characters, and use
+  the body to explain why the change was made.
+- Add no AI attribution of any kind: no `Co-Authored-By` trailers, no
+  "Generated with …" line, and no other signature. A commit message ends after
+  its own last line.
+- If your tooling appends a footer by default, remove it before committing.
+
+## Before committing
+
+- `cargo fmt --check`
+- `cargo clippy --locked --all-targets -- -D warnings`
+- `cargo test --locked`
+- For the manual: `python scripts/build-manual.py` and
+  `python -m unittest discover -s scripts -p test_build_manual.py`
