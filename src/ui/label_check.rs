@@ -14,7 +14,7 @@ pub(super) struct Target {
 }
 
 impl ThermalPrint {
-    fn label_check_target(&self) -> Target {
+    pub(super) fn label_check_target(&self) -> Target {
         Target {
             media_size: self
                 .printers

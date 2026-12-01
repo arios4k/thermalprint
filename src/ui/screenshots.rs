@@ -52,6 +52,8 @@ const MANUAL_SCREENS: &[&str] = &[
     "designer-fonts",
     "designer-round",
     "designer-curved-text",
+    "assist-crop",
+    "label-check",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -150,7 +152,9 @@ impl Capture {
                 | "import-watch"
                 | "import-autoprint"
                 | "import-autoprint-warning"
-                | "import-background" => Area::Import,
+                | "import-background"
+                | "assist-crop"
+                | "label-check" => Area::Import,
                 "print-center" | "print-center-full" | "printer-setup" | "print-history"
                 | "print-center-stock" | "history-reprint" => Area::PrintCenter,
                 _ => Area::Home,
@@ -245,6 +249,82 @@ impl Capture {
                     app.settings.watch_folder = Some(PathBuf::from("/home/demo/Downloads"));
                     app.settings.watch_enabled = true;
                     app.auto_confirm = true;
+                }
+                "assist-crop" => {
+                    // A page whose packing slip and label are separate content groups, so
+                    // automatic cropping proposes two regions and asks for a review.
+                    let (output, page) = assist_crop_demo();
+                    app.import_tab = ImportTab::Label;
+                    app.settings.mode = Mode::Automatic;
+                    app.crop = crate::detection::Crop::FULL;
+                    app.original = false;
+                    app.reviewed = false;
+                    app.dirty = false;
+                    app.drag = None;
+                    app.assisted_crop = None;
+                    app.detection = Some(crate::detection::detect(&page.image));
+                    app.original_texture =
+                        Some(ThermalPrint::texture(ctx, "assist-crop-original", &page.image));
+                    app.output_texture =
+                        Some(ThermalPrint::texture(ctx, "assist-crop-output", &output.image));
+                    let thumb = ThermalPrint::thumbnail(ctx, &page.image);
+                    app.queue = vec![QueueItem {
+                        thumb: Some(thumb),
+                        path: page.path.clone(),
+                        page: 0,
+                        crop: app.crop,
+                        reviewed: false,
+                        mode: Mode::Automatic,
+                    }];
+                    app.selected = Some(0);
+                    app.page = Some(page);
+                    app.output = Some(output);
+                    app.settings.recent = vec![
+                        PathBuf::from("/home/demo/Downloads/assist-crop-sample.png"),
+                        PathBuf::from("/home/demo/Downloads/demo-order-1048.pdf"),
+                    ];
+                    app.status = crate::i18n::tr(
+                        "Label ready · Inspect barcode detail before printing",
+                    )
+                    .into();
+                }
+                "label-check" => {
+                    // Start from the demo label, so the scene does not depend on the previous one.
+                    seed(app, ctx);
+                    // The crop leaves out the QR code, so the check reports it as missing.
+                    let page = app.page.clone().expect("seeded demo page");
+                    let mut doc = app.designer.doc.clone();
+                    doc.objects
+                        .retain(|object| !matches!(object.element, Element::Qr { .. }));
+                    let output = crate::design_render::render_label(&doc, 203)
+                        .expect("render the label without its QR code");
+                    let report = crate::label_check::compare(&page.image, &output.image)
+                        .expect("compare the demo label");
+                    app.output_texture = Some(ThermalPrint::texture(
+                        ctx,
+                        "label-check-output",
+                        &output.image,
+                    ));
+                    app.output = Some(Arc::new(output));
+                    app.crop = crate::detection::Crop {
+                        x: 100. / 1678.,
+                        y: 590. / 2373.,
+                        w: 812. / 1678.,
+                        h: 748. / 2373.,
+                    };
+                    app.settings.mode = Mode::Manual;
+                    app.original = true;
+                    app.zoom = 1.;
+                    app.reviewed = true;
+                    app.dirty = false;
+                    app.drag = None;
+                    app.checking_label = false;
+                    let target = app.label_check_target();
+                    app.label_check = Some((target, report));
+                    app.status = crate::i18n::tr(
+                        "Label ready · Inspect barcode detail before printing",
+                    )
+                    .into();
                 }
                 "import-autoprint" => {
                     app.import_tab = ImportTab::Automation;
@@ -734,6 +814,91 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
         })
         .collect();
     app.status = crate::i18n::tr("Demo workspace · All sample labels are fictional").into();
+}
+
+/// A small imported page with a packing slip above the label, in two bordered groups
+/// that automatic cropping treats as separate regions needing review.
+fn assist_crop_demo() -> (Arc<crate::layout::Output>, Arc<Page>) {
+    let mut doc = LabelDocument::blank(67.7, 76.2);
+    doc.title = "Assist Crop sample".into();
+    let text = |doc: &mut LabelDocument, content: &str, font_pt, bold, x, y, w, h| {
+        doc.add(
+            Element::Text {
+                text: content.into(),
+                font_pt,
+                bold,
+                align: TextAlign::Left,
+            },
+            x,
+            y,
+            w,
+            h,
+        );
+    };
+    for (x, y, w, h) in [(6., 6., 55., 19.), (6., 42., 55., 28.)] {
+        doc.add(
+            Element::Shape {
+                kind: ShapeKind::Rectangle,
+                stroke_mm: 0.3,
+                filled: false,
+            },
+            x,
+            y,
+            w,
+            h,
+        );
+    }
+    text(&mut doc, "NORTHLINE STUDIO", 7., true, 8., 9.5, 50., 4.5);
+    text(
+        &mut doc,
+        crate::i18n::tr("Fragile carton"),
+        6.5,
+        false,
+        8.,
+        15.,
+        50.,
+        4.5,
+    );
+    text(
+        &mut doc,
+        crate::i18n::tr("SHIP TO"),
+        7.,
+        true,
+        9.,
+        45.,
+        49.,
+        4.,
+    );
+    text(
+        &mut doc,
+        crate::i18n::tr("Alex Morgan\n123 Example Street\nSample City, CA 00000"),
+        10.,
+        true,
+        9.,
+        50.,
+        49.,
+        14.,
+    );
+    text(
+        &mut doc,
+        crate::i18n::tr("DEMO LABEL / NOT POSTAGE"),
+        6.5,
+        false,
+        7.5,
+        65.,
+        52.,
+        4.,
+    );
+    let output = crate::design_render::render_label(&doc, 300).expect("render the crop sample");
+    let page = Arc::new(Page {
+        image: output.image.clone(),
+        width_mm: 67.7,
+        height_mm: 76.2,
+        index: 0,
+        count: 1,
+        path: PathBuf::from("assist-crop-sample.png"),
+    });
+    (Arc::new(output), page)
 }
 
 const DEMO_CSV: &str = "Name,City,SKU\nAda Lovelace,London,SKU-1001\nGrace Hopper,New York,SKU-1002\nAlan Turing,Manchester,SKU-1003\n";
