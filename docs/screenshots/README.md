@@ -22,6 +22,11 @@ The window opens at 1440 × 810 (`THERMALPRINT_SCREENSHOTS_SIZE=1440x810`). On a
 smaller screen the desktop shrinks or maximizes it, and the images come out at
 a different size.
 
+The `assist-crop` and `label-check` manual screens are captured at 1440 × 1020
+(`THERMALPRINT_SCREENSHOTS_SIZE=1440x1020`) instead. Their Extract panel runs
+past the fold at 810 pixels, which cuts off the Assist Crop control the figures
+are there to show.
+
 The user manual uses more screens. Capture each in its own run, so that a dialog
 left open by one screen does not show in the next, naming it in
 `THERMALPRINT_SCREENSHOTS_ONLY`, for example
