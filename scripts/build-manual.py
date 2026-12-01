@@ -234,7 +234,7 @@ def esc(text: str) -> str:
 
 def version() -> str:
     """The crate version. Read without tomllib so old Pythons (Ubuntu 22.04 has 3.10) work."""
-    manifest = (ROOT / "Cargo.toml").read_text()
+    manifest = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
     package = re.search(r"^\[package\]\s*$(.*?)(?=^\[|\Z)", manifest, re.S | re.M)
     found = re.search(r'^version\s*=\s*"([^"]+)"', package.group(1) if package else "", re.M)
     if not found:
@@ -256,7 +256,7 @@ def page_folder(code: str) -> Path:
 
 
 def parse_page(path: Path) -> dict:
-    source = path.read_text()
+    source = path.read_text(encoding="utf-8")
     match = re.match(r"\s*<!--(.*?)-->\s*", source, re.S)
     if not match:
         raise ManualError(f"{path.name}: missing metadata comment")
@@ -439,7 +439,8 @@ def build_language(output: Path, code: str, images: set, current: str, english_i
                 for p in pages
             ],
             ensure_ascii=False,
-        )
+        ),
+        encoding="utf-8",
     )
 
     byline = (
@@ -492,7 +493,7 @@ def build_language(output: Path, code: str, images: set, current: str, english_i
         }.items():
             text = text.replace(key, value)
         body = page["body"].replace("</h1>", "</h1>" + byline, 1)
-        (destination / page["file"]).write_text(text.replace("@BODY@", body))
+        (destination / page["file"]).write_text(text.replace("@BODY@", body), encoding="utf-8")
     return pages
 
 
@@ -502,13 +503,13 @@ def check(output: Path, sites: list) -> None:
     for destination, pages in sites:
         for page in pages:
             ids[(destination / page["file"]).resolve()] = set(
-                re.findall(r'id="([^"]+)"', (destination / page["file"]).read_text())
+                re.findall(r'id="([^"]+)"', (destination / page["file"]).read_text(encoding="utf-8"))
             )
     bad = []
     for destination, pages in sites:
         for page in pages:
             where = (destination / page["file"]).resolve()
-            text = where.read_text()
+            text = where.read_text(encoding="utf-8")
             for href in re.findall(r'href="([^"]+)"', text):
                 if re.match(r"(https?:|mailto:|data:|#)", href):
                     continue

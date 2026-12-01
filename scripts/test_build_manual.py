@@ -24,7 +24,7 @@ class ManualTests(unittest.TestCase):
         cls.directory.cleanup()
 
     def text(self, page):
-        return (self.output / page["file"]).read_text()
+        return (self.output / page["file"]).read_text(encoding="utf-8")
 
     def test_every_page_shares_the_layout_of_the_other_manuals(self):
         # The Voltkit and Battery Health Center manuals use exactly these parts.
@@ -45,10 +45,10 @@ class ManualTests(unittest.TestCase):
             self.assertTrue((self.output / name).exists(), name)
 
     def test_the_stylesheet_and_script_are_the_shared_ones(self):
-        css = (self.output / "style.css").read_text()
+        css = (self.output / "style.css").read_text(encoding="utf-8")
         for selector in (".layout", ".callout.note", ".byline", ".pager", ".group-title", ".toc-m"):
             self.assertIn(selector, css)
-        self.assertIn("search.json", (self.output / "manual.js").read_text())
+        self.assertIn("search.json", (self.output / "manual.js").read_text(encoding="utf-8"))
 
     def test_the_pages_the_app_links_to_exist(self):
         # The Help button opens these; renaming one would break the app.
@@ -83,7 +83,7 @@ class ManualTests(unittest.TestCase):
             self.assertEqual(text.count("<table"), text.count('<div class="table"><table'), page["file"])
 
     def test_search_index_covers_every_page(self):
-        index = json.loads((self.output / "search.json").read_text())
+        index = json.loads((self.output / "search.json").read_text(encoding="utf-8"))
         self.assertEqual({entry["url"] for entry in index}, {p["file"] for p in self.pages})
         for entry in index:
             self.assertTrue(entry["text"] and entry["title"] and entry["group"])
@@ -97,9 +97,9 @@ class ManualTests(unittest.TestCase):
     def test_version_matches_cargo_without_needing_tomllib(self):
         import tomllib  # the test may use it; the builder must not
 
-        expected = tomllib.loads((ROOT / "Cargo.toml").read_text())["package"]["version"]
+        expected = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
         self.assertEqual(build_manual.version(), expected)
-        source = (ROOT / "scripts/build-manual.py").read_text()
+        source = (ROOT / "scripts/build-manual.py").read_text(encoding="utf-8")
         self.assertEqual(len(re.findall(r"^import tomllib|^from tomllib", source, re.M)), 0)
 
     def test_headings_get_unique_anchor_ids(self):
@@ -112,10 +112,10 @@ class ManualTests(unittest.TestCase):
     def test_metadata_errors_are_reported(self):
         with tempfile.TemporaryDirectory() as directory:
             page = Path(directory) / "01-bad.html"
-            page.write_text("<p>no metadata</p>")
+            page.write_text("<p>no metadata</p>", encoding="utf-8")
             with self.assertRaises(build_manual.ManualError):
                 build_manual.parse_page(page)
-            page.write_text("<!--\ntitle: T\ngroup: Nowhere\nsummary: S\n-->")
+            page.write_text("<!--\ntitle: T\ngroup: Nowhere\nsummary: S\n-->", encoding="utf-8")
             with self.assertRaises(build_manual.ManualError):
                 build_manual.parse_page(page)
 
@@ -136,7 +136,7 @@ class ManualTests(unittest.TestCase):
     def test_translated_pages_declare_their_language_and_offer_every_language(self):
         for code, folder, _, html_lang in build_manual.LANGUAGES:
             directory = self.output / folder if folder else self.output
-            text = (directory / "index.html").read_text()
+            text = (directory / "index.html").read_text(encoding="utf-8")
             self.assertIn(f'<html lang="{html_lang}">', text)
             self.assertIn('rel="alternate" hreflang="es"', text)
             prefix = "../" if folder else ""
@@ -149,7 +149,7 @@ class ManualTests(unittest.TestCase):
         for code, folder, _, _ in build_manual.LANGUAGES:
             if not folder:
                 continue
-            index = json.loads((self.output / folder / "search.json").read_text())
+            index = json.loads((self.output / folder / "search.json").read_text(encoding="utf-8"))
             self.assertEqual({entry["url"] for entry in index}, {p["file"] for p in self.pages})
             self.assertTrue(all(entry["text"] and entry["title"] for entry in index))
 
@@ -160,8 +160,8 @@ class ManualTests(unittest.TestCase):
             translated_pages = {p["file"]: p for p in build_manual.load_pages(code)}
             self.assertEqual(set(translated_pages), {p["file"] for p in english_pages})
             for page in english_pages:
-                english = page["source"].read_text()
-                translated = translated_pages[page["file"]]["source"].read_text()
+                english = page["source"].read_text(encoding="utf-8")
+                translated = translated_pages[page["file"]]["source"].read_text(encoding="utf-8")
                 self.assertNotEqual(translated, english, f"{code}/{page['file']} is untranslated")
                 self.assertEqual(
                     re.findall(r"\{\{figure:([a-z0-9-]+)", translated),
