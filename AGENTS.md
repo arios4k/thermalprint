@@ -13,6 +13,10 @@ Instructions for coding agents contributing to ThermalPrint.
 
 ## Before committing
 
+- Enable the shared commit-message hook once per clone:
+  `git config core.hooksPath .githooks`. It rejects `Co-Authored-By` and
+  "Generated with" lines; `git commit --no-verify` bypasses it for one commit.
+
 - `cargo +stable-x86_64-pc-windows-msvc fmt --check`
 - `cargo clippy --locked --all-targets -- -D warnings`
 - `cargo test --locked`

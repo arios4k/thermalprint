@@ -1,0 +1,2 @@
+# Hooks run through sh, so a CRLF shebang would break them on Windows.
+.githooks/** text eol=lf

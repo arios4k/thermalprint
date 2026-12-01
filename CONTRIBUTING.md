@@ -14,6 +14,10 @@ the style of the code around them.
 
 ## Before you push
 
+- Enable the shared commit-message hook once per clone:
+  `git config core.hooksPath .githooks`. It rejects `Co-Authored-By` and
+  "Generated with" lines; `git commit --no-verify` bypasses it for one commit.
+
 - `cargo fmt --check`
 - `cargo clippy --locked --all-targets -- -D warnings`
 - `cargo test --locked`

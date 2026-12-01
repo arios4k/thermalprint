@@ -1,0 +1,12 @@
+#!/bin/sh
+# Reject commit messages that credit a tool instead of a person. See AGENTS.md.
+# One-off bypass: git commit --no-verify
+set -eu
+message=${1:?usage: commit-msg <message-file>}
+if grep -qiE '^[[:space:]]*co-authored-by:' "$message" ||
+   grep -qiE '^[[:space:]]*[^[:alnum:]]*generated with' "$message"; then
+    echo "commit-msg: this repository does not accept AI attribution." >&2
+    echo 'Remove the Co-Authored-By or "Generated with" line, then commit again.' >&2
+    echo "See AGENTS.md. To bypass once: git commit --no-verify" >&2
+    exit 1
+fi
