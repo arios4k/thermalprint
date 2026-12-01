@@ -158,7 +158,7 @@ const ES: &[(&str, &str)] = &[
     ("Checking barcodes…", "Comprobando códigos de barras…"),
     (
         "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
-        "{matched} coinciden y {missing} faltan o no se pueden leer. Revisa el recorte y el tamaño de la etiqueta.",
+        "Coincidencias: {matched}. Ausentes o ilegibles: {missing}. Revisa el recorte y el tamaño de la etiqueta.",
     ),
     (
         "Matching barcode values ({count}). Scan a test print to confirm.",
@@ -3447,7 +3447,7 @@ const DE: &[(&str, &str)] = &[
     ("Checking barcodes…", "Barcodes werden geprüft…"),
     (
         "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
-        "{matched} stimmen überein, {missing} fehlen oder sind unlesbar. Prüfe Zuschnitt und Etikettengröße.",
+        "Übereinstimmungen: {matched}. Fehlend oder unlesbar: {missing}. Prüfe Zuschnitt und Etikettengröße.",
     ),
     (
         "Matching barcode values ({count}). Scan a test print to confirm.",
@@ -6655,7 +6655,7 @@ const FR: &[(&str, &str)] = &[
     ("Checking barcodes…", "Vérification des codes-barres…"),
     (
         "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
-        "{matched} correspondent et {missing} sont manquants ou illisibles. Vérifiez le recadrage et la taille de l’étiquette.",
+        "Correspondances : {matched}. Manquants ou illisibles : {missing}. Vérifiez le recadrage et la taille de l’étiquette.",
     ),
     (
         "Matching barcode values ({count}). Scan a test print to confirm.",
@@ -9954,7 +9954,7 @@ const PT: &[(&str, &str)] = &[
     ("Checking barcodes…", "Verificando códigos de barras…"),
     (
         "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
-        "{matched} correspondem e {missing} estão ausentes ou ilegíveis. Verifique o recorte e o tamanho da etiqueta.",
+        "Correspondências: {matched}. Ausentes ou ilegíveis: {missing}. Verifique o recorte e o tamanho da etiqueta.",
     ),
     (
         "Matching barcode values ({count}). Scan a test print to confirm.",
@@ -13211,7 +13211,7 @@ const IT: &[(&str, &str)] = &[
     ("Checking barcodes…", "Controllo dei codici a barre…"),
     (
         "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
-        "{matched} corrispondono e {missing} mancano o sono illeggibili. Controlla il ritaglio e le dimensioni dell’etichetta.",
+        "Corrispondenze: {matched}. Mancanti o illeggibili: {missing}. Controlla il ritaglio e le dimensioni dell’etichetta.",
     ),
     (
         "Matching barcode values ({count}). Scan a test print to confirm.",
