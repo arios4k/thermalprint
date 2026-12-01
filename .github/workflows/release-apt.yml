@@ -4,6 +4,11 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to rebuild
+        required: true
+        type: string
 
 permissions:
   # actions: write lets scripts/pages-artifact.sh list and remove the run's site artifacts.
@@ -23,8 +28,29 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
+      - name: Resolve the release tag
+        id: release
+        env:
+          REQUESTED_TAG: ${{ inputs.tag || github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          tag=""
+          if [ "$REF_TYPE" = tag ]; then
+            tag="$REQUESTED_TAG"
+          elif [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            if ! printf '%s' "$REQUESTED_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "Not a release tag: $REQUESTED_TAG" >&2
+              exit 1
+            fi
+            tag="$REQUESTED_TAG"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ -n "$tag" ]; then
+            echo "ref=refs/tags/$tag" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
+          ref: ${{ steps.release.outputs.ref }}
           fetch-depth: 0
           path: source
       - uses: dtolnay/rust-toolchain@stable
@@ -38,6 +64,8 @@ jobs:
           cargo install cargo-deb --version 3.8.0 --locked
       - name: Verify and build package
         working-directory: source
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
         run: |
           set -eu
           cargo fmt --check
@@ -45,8 +73,8 @@ jobs:
           cargo test --locked
           cargo deb --locked --deb-revision 1
           version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "thermalprint") | .version')
-          if [ "${GITHUB_REF_TYPE}" = tag ]; then
-            test "${GITHUB_REF_NAME}" = "v${version}"
+          if [ -n "${RELEASE_TAG:-}" ]; then
+            test "${RELEASE_TAG}" = "v${version}"
           fi
           dpkg-deb --info "target/debian/thermalprint_${version}-1_amd64.deb"
           echo "PACKAGE_VERSION=${version}" >> "$GITHUB_ENV"
@@ -134,13 +162,14 @@ jobs:
       - name: Attach package to GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
         working-directory: source
-        if: github.ref_type == 'tag'
+        if: steps.release.outputs.tag != ''
         run: |
-          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes || gh release view "$GITHUB_REF_NAME" >/dev/null
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --verify-tag --generate-notes || gh release view "$RELEASE_TAG" >/dev/null
           fi
-          gh release upload "$GITHUB_REF_NAME" "target/debian/thermalprint_${PACKAGE_VERSION}-1_amd64.deb" --clobber
+          gh release upload "$RELEASE_TAG" "target/debian/thermalprint_${PACKAGE_VERSION}-1_amd64.deb" --clobber
       - name: Check that the new version is live on the site
         run: |
           set -eu
