@@ -56,12 +56,13 @@ class ManualTests(unittest.TestCase):
             self.assertTrue((self.output / f"{name}.html").exists(), name)
 
     def test_every_image_is_used_and_has_alt_text(self):
+        # Every language shows its own captures, so scan the whole built site.
         used = set()
-        for page in self.pages:
-            text = self.text(page)
-            used |= {Path(p).name for p in re.findall(r'(?:src|srcset)="img/([^"]+)"', text)}
+        for page in self.output.rglob("*.html"):
+            text = page.read_text(encoding="utf-8")
+            used |= {Path(p).name for p in re.findall(r'(?:src|srcset)="(?:\.\./)?img/([^"]+)"', text)}
             for tag in re.findall(r"<img\b[^>]*>", text):
-                if 'src="img/icon.svg"' in tag:
+                if "img/icon.svg" in tag:
                     continue
                 match = re.search(r'alt="([^"]*)"', tag)
                 self.assertTrue(match and match.group(1).strip(), tag)
@@ -163,11 +164,17 @@ class ManualTests(unittest.TestCase):
                 english = page["source"].read_text(encoding="utf-8")
                 translated = translated_pages[page["file"]]["source"].read_text(encoding="utf-8")
                 self.assertNotEqual(translated, english, f"{code}/{page['file']} is untranslated")
-                self.assertEqual(
-                    re.findall(r"\{\{figure:([a-z0-9-]+)", translated),
+                # A translation shows the same screens, captured in its own language.
+                for english_figure, translated_figure in zip(
                     re.findall(r"\{\{figure:([a-z0-9-]+)", english),
-                    f"{code}/{page['file']} changes the figures",
-                )
+                    re.findall(r"\{\{figure:([a-z0-9-]+)", translated),
+                    strict=True,
+                ):
+                    self.assertIn(
+                        translated_figure,
+                        (english_figure, f"{english_figure}-{code}"),
+                        f"{code}/{page['file']} changes the figures",
+                    )
                 self.assertEqual(
                     re.findall(r'<h[2-6][^>]*id="([^"]+)"', translated),
                     re.findall(r'<h[2-6][^>]*id="([^"]+)"', english),
