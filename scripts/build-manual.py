@@ -15,8 +15,8 @@ Each page is an HTML fragment that starts with a comment holding `title`, `group
 GROUP_ORDER. Shortcodes:
 
     {{figure:name|Alt text|Caption}}   a screenshot that follows the reader's light or dark
-                                       theme (img/name-light.png and img/name-dark.png)
-    {{image:name|Alt text|Caption}}    one picture for both themes (img/name.png)
+                                       theme (img/name-light.webp and img/name-dark.webp)
+    {{image:name|Alt text|Caption}}    one picture for both themes (img/name.webp)
     {{pages-table}}                    a table of every page with its summary
 
 The build fails on broken links, missing images, images without alt text, or a translation
@@ -300,20 +300,20 @@ def expand_shortcodes(body: str, images: set, page: str, pages: list, chrome: di
         name, alt, caption = parts(match.group(1))
         for theme in ("light", "dark"):
             if f"{name}-{theme}" not in images:
-                raise ManualError(f"{page}: missing image img/{name}-{theme}.png")
+                raise ManualError(f"{page}: missing image img/{name}-{theme}.webp")
         return (
             "<figure><picture>"
-            f'<source media="(prefers-color-scheme: dark)" srcset="{prefix}img/{name}-dark.png">'
-            f'<img src="{prefix}img/{name}-light.png" alt="{esc(alt)}" loading="lazy">'
+            f'<source media="(prefers-color-scheme: dark)" srcset="{prefix}img/{name}-dark.webp">'
+            f'<img src="{prefix}img/{name}-light.webp" alt="{esc(alt)}" loading="lazy">'
             f"</picture><figcaption>{caption}</figcaption></figure>"
         )
 
     def single(match):
         name, alt, caption = parts(match.group(1))
         if name not in images:
-            raise ManualError(f"{page}: missing image img/{name}.png")
+            raise ManualError(f"{page}: missing image img/{name}.webp")
         return (
-            f'<figure><img src="{prefix}img/{name}.png" alt="{esc(alt)}" loading="lazy">'
+            f'<figure><img src="{prefix}img/{name}.webp" alt="{esc(alt)}" loading="lazy">'
             f"<figcaption>{caption}</figcaption></figure>"
         )
 
@@ -540,7 +540,7 @@ def build(output: Path) -> list:
             raise ManualError(
                 f"{folder}: translation must have the same {len(expected)} pages as English"
             )
-    images = {p.stem for p in (MANUAL / "img").glob("*.png")}
+    images = {p.stem for p in (MANUAL / "img").glob("*.webp")}
     current = version()
 
     if output.exists():

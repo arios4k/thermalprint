@@ -65,14 +65,14 @@ class ManualTests(unittest.TestCase):
                     continue
                 match = re.search(r'alt="([^"]*)"', tag)
                 self.assertTrue(match and match.group(1).strip(), tag)
-        shipped = {p.name for p in (ROOT / "docs/manual/img").glob("*.png")}
+        shipped = {p.name for p in (ROOT / "docs/manual/img").glob("*.webp")}
         self.assertEqual(shipped - used, set(), "unused images bloat the repository")
 
     def test_screenshots_follow_the_readers_theme(self):
         text = self.text(next(p for p in self.pages if p["file"] == "designer.html"))
-        dark = 'srcset="img/designer-annotated-dark.png"'
+        dark = 'srcset="img/designer-annotated-dark.webp"'
         self.assertIn(dark, text)
-        self.assertIn('src="img/designer-annotated-light.png"', text)
+        self.assertIn('src="img/designer-annotated-light.webp"', text)
 
     def test_callouts_tables_and_steps_use_the_shared_conventions(self):
         for page in self.pages:

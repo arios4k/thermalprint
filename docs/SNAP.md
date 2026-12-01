@@ -191,7 +191,7 @@ The listing's images are uploaded on the same page:
 
 - **Icon:** `data/org.thermalprint.ThermalPrint.png`.
 - **Screenshots** (in this order): `docs/screenshots/designer-light.png`,
-  `docs/screenshots/import-light.png`, `docs/manual/img/designer-rotated-light.png`,
+  `docs/screenshots/import-light.png`, `docs/manual/img/designer-rotated-light.webp`,
   `docs/screenshots/print-center-light.png`, and `docs/screenshots/home-dark.png`.
 - **Banner:** `docs/store/banner.png` (1920 × 640), made by
   `python3 scripts/make-store-banner.py` (needs Pillow, pycairo, librsvg and the

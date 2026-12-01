@@ -50,8 +50,8 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 [Assist Crop instructions](https://arios4k.github.io/thermalprint/manual/import.html#assist-crop) · [Check label instructions](https://arios4k.github.io/thermalprint/manual/import.html#check-label)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/manual/img/label-check-dark.png">
-  <img src="docs/manual/img/label-check-light.png" width="1000" alt="ThermalPrint Check label marks a missing QR code outside the crop">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/manual/img/label-check-dark.webp">
+  <img src="docs/manual/img/label-check-light.webp" width="1000" alt="ThermalPrint Check label marks a missing QR code outside the crop">
 </picture>
 
 ### Print with confidence
