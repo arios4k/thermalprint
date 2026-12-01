@@ -5,6 +5,11 @@ on:
     tags: ['v*', 'windows-v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to rebuild (v* or windows-v*)
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -17,15 +22,36 @@ jobs:
       STORE_IDENTITY_NAME: ${{ vars.THERMALPRINT_STORE_IDENTITY_NAME }}
       STORE_PUBLISHER: ${{ vars.THERMALPRINT_STORE_PUBLISHER }}
       STORE_PUBLISHER_DISPLAY_NAME: ${{ vars.THERMALPRINT_STORE_PUBLISHER_DISPLAY_NAME }}
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Validate Windows Store release
-        if: startsWith(github.ref, 'refs/tags/windows-v') || startsWith(github.ref, 'refs/tags/v')
+      - name: Resolve the release tag
+        id: release
         shell: pwsh
         run: |
+          $tag = '${{ inputs.tag }}'
+          if ([string]::IsNullOrWhiteSpace($tag)) { $tag = $env:GITHUB_REF_NAME }
+          if ($env:GITHUB_REF_TYPE -eq 'tag' -or $env:GITHUB_EVENT_NAME -eq 'workflow_dispatch') {
+              if ($tag -notmatch '^(windows-)?v[0-9]+\.[0-9]+\.[0-9]+$') {
+                  throw "Not a release tag: $tag"
+              }
+              "tag=$tag" >> $env:GITHUB_OUTPUT
+              "ref=refs/tags/$tag" >> $env:GITHUB_OUTPUT
+          } else {
+              "tag=" >> $env:GITHUB_OUTPUT
+          }
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.ref }}
+      - name: Validate Windows Store release
+        if: steps.release.outputs.tag != ''
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
           $version = Select-String -Path Cargo.toml -Pattern '^version = "([0-9]+\.[0-9]+\.[0-9]+)"$' | Select-Object -First 1
-          $releasePrefix = if ($env:GITHUB_REF_NAME.StartsWith('windows-v')) { 'windows-v' } else { 'v' }
-          if (!$version -or $env:GITHUB_REF_NAME -cne "$releasePrefix$($version.Matches[0].Groups[1].Value)") {
+          $releasePrefix = if ($env:RELEASE_TAG.StartsWith('windows-v')) { 'windows-v' } else { 'v' }
+          if (!$version -or $env:RELEASE_TAG -cne "$releasePrefix$($version.Matches[0].Groups[1].Value)") {
               throw 'The Windows release tag must match the version in Cargo.toml (vMAJOR.MINOR.PATCH or windows-vMAJOR.MINOR.PATCH).'
           }
           foreach ($name in 'STORE_IDENTITY_NAME', 'STORE_PUBLISHER', 'STORE_PUBLISHER_DISPLAY_NAME') {
@@ -76,7 +102,7 @@ jobs:
     # Uploads the Store package from a release tag and submits it for certification.
     # Skipped (with a notice) until the MSSTORE_* secrets are set; see packaging/windows/README.md.
     needs: windows
-    if: startsWith(github.ref, 'refs/tags/windows-v') || startsWith(github.ref, 'refs/tags/v')
+    if: needs.windows.outputs.tag != ''
     runs-on: windows-latest
     environment: microsoft-store
     concurrency:
