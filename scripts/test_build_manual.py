@@ -150,9 +150,15 @@ class ManualTests(unittest.TestCase):
         for code, folder, _, _ in build_manual.LANGUAGES:
             if not folder:
                 continue
-            index = json.loads((self.output / folder / "search.json").read_text(encoding="utf-8"))
+            directory = self.output / folder
+            index = json.loads((directory / "search.json").read_text(encoding="utf-8"))
             self.assertEqual({entry["url"] for entry in index}, {p["file"] for p in self.pages})
             self.assertTrue(all(entry["text"] and entry["title"] for entry in index))
+            # Its pages must load that index: climbing to the site root would search English.
+            for page in self.pages:
+                text = (directory / page["file"]).read_text(encoding="utf-8")
+                self.assertIn('data-search="search.json"', text, f"{code}/{page['file']}")
+                self.assertNotIn('data-search="../search.json"', text, f"{code}/{page['file']}")
 
     def test_translations_keep_the_english_structure(self):
         # Same figures, same explicit heading ids and links: a translation may only change text.

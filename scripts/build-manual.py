@@ -220,7 +220,7 @@ PAGE = """<!doctype html>
 <main><details class="toc-m"><summary>@TOC@</summary><ul>@TOCLIST@</ul></details><article>@BODY@</article>@PAGER@
 <footer>@FOOTER@</footer></main>
 <aside class="toc" aria-label="@TOC@"><div class="group-title">@TOC@</div><ul>@TOCLIST@</ul></aside>
-</div><script src="@P@manual.js" data-search="@P@search.json" data-empty="@NO_MATCH@"></script></body></html>
+</div><script src="@P@manual.js" data-search="search.json" data-empty="@NO_MATCH@"></script></body></html>
 """
 
 
