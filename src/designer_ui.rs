@@ -2552,6 +2552,14 @@ impl Designer {
                 {
                     self.print(settings, printers);
                 }
+                // Copies sits right beside Print so the count is set where printing starts. It
+                // edits the same value as the Copies box on the Label tab.
+                ui.add(egui::DragValue::new(&mut self.copies).range(1..=999).speed(0.2))
+                    .on_hover_text(crate::i18n::tr(
+                        "How many copies of this label to print. Labels printed automatically always print one copy.",
+                    ))
+                    .accessible_name(crate::i18n::tr("Copies of this label to print"));
+                ui.label(crate::i18n::tr("Copies"));
                 // One row that scrolls sideways rather than wrapping: a wrapped row in this
                 // panel makes it as tall as the window and squeezes out the canvas.
                 let row = ui.spacing().interact_size.y + 8.0;
@@ -3404,12 +3412,12 @@ impl Designer {
             ui.horizontal_wrapped(|ui| {
                 for (icon, alignment) in [
                     (
-                        "Center horizontally on label",
-                        design::Alignment::CenterHorizontally,
-                    ),
-                    (
                         "Center vertically on label",
                         design::Alignment::CenterVertically,
+                    ),
+                    (
+                        "Center horizontally on label",
+                        design::Alignment::CenterHorizontally,
                     ),
                 ] {
                     if icon_action(ui, icon, "", icon, unlocked > 0, false).clicked() {
@@ -3555,20 +3563,20 @@ impl Designer {
                 {
                     o.flip_y = !o.flip_y;
                 }
-                center.0 = icon_action(
-                    ui,
-                    "Center horizontally on label",
-                    "",
-                    "Center horizontally on label",
-                    true,
-                    false,
-                )
-                .clicked();
                 center.1 = icon_action(
                     ui,
                     "Center vertically on label",
                     "",
                     "Center vertically on label",
+                    true,
+                    false,
+                )
+                .clicked();
+                center.0 = icon_action(
+                    ui,
+                    "Center horizontally on label",
+                    "",
+                    "Center horizontally on label",
                     true,
                     false,
                 )
@@ -6303,12 +6311,14 @@ pub(crate) fn paint_tool_icon_scaled(
             path(&[(3., 21.), (21., 21.)]);
             outline(7., 9., 10., 6., 1.);
         }
-        "Center horizontally on label" => {
+        // The ticks mark the two sides the object ends up equally far from: top and bottom
+        // for vertical centering, left and right for horizontal centering.
+        "Center vertically on label" => {
             outline(8., 6., 8., 12., 1.);
             path(&[(12., 2.), (12., 4.)]);
             path(&[(12., 20.), (12., 22.)]);
         }
-        "Center vertically on label" => {
+        "Center horizontally on label" => {
             outline(6., 8., 12., 8., 1.);
             path(&[(2., 12.), (4., 12.)]);
             path(&[(20., 12.), (22., 12.)]);
@@ -7916,6 +7926,74 @@ mod overlap_footer_symbol_tests {
         assert!(print.x0 > label.x1, "Print is right of the menus");
         // The properties panel opened on the Object tab for the selection.
         assert_eq!(designer.inspector_tab, InspectorTab::Object);
+    }
+
+    #[test]
+    fn center_on_label_buttons_move_along_the_axis_they_name() {
+        const VERTICAL: &str = "Center vertically on label";
+        const HORIZONTAL: &str = "Center horizontally on label";
+        let harness = Harness::new();
+        for multiple in [false, true] {
+            let (mut designer, qr, shape) = overlapping_design();
+            designer.selected = if multiple { vec![qr, shape] } else { vec![qr] };
+            let output = harness.settle(&mut designer);
+            let bounds = |name| node(&output, name).unwrap().bounds().unwrap();
+            let (vertical, horizontal) = (bounds(VERTICAL), bounds(HORIZONTAL));
+            // The vertical button (tall icon) comes first, the horizontal one (wide) second.
+            assert!(vertical.x1 <= horizontal.x0, "vertical comes first");
+            let at = |designer: &Designer, id| {
+                let o = designer.doc.objects.iter().find(|o| o.id == id).unwrap();
+                (o.x_mm, o.y_mm)
+            };
+            let before = at(&designer, qr);
+            let pos = Pos2::new(
+                ((vertical.x0 + vertical.x1) / 2.) as f32,
+                ((vertical.y0 + vertical.y1) / 2.) as f32,
+            );
+            harness.frame(
+                &mut designer,
+                vec![egui::Event::PointerMoved(pos), press(pos, true)],
+            );
+            harness.frame(&mut designer, vec![press(pos, false)]);
+            let after = at(&designer, qr);
+            assert_eq!(after.0, before.0, "vertical centering keeps x ({multiple})");
+            assert_ne!(after.1, before.1, "vertical centering moves y ({multiple})");
+            let output = harness.settle(&mut designer);
+            let horizontal = node(&output, HORIZONTAL).unwrap().bounds().unwrap();
+            let pos = Pos2::new(
+                ((horizontal.x0 + horizontal.x1) / 2.) as f32,
+                ((horizontal.y0 + horizontal.y1) / 2.) as f32,
+            );
+            harness.frame(
+                &mut designer,
+                vec![egui::Event::PointerMoved(pos), press(pos, true)],
+            );
+            harness.frame(&mut designer, vec![press(pos, false)]);
+            let last = at(&designer, qr);
+            assert_eq!(last.1, after.1, "horizontal centering keeps y ({multiple})");
+            assert_ne!(last.0, after.0, "horizontal centering moves x ({multiple})");
+        }
+    }
+
+    #[test]
+    fn a_copies_box_sits_beside_print_in_the_toolbar() {
+        let harness = Harness::new();
+        let (mut designer, _, _) = overlapping_design();
+        let output = harness.settle(&mut designer);
+        let print = node(&output, PRINT).unwrap().bounds().unwrap();
+        let copies = output
+            .platform_output
+            .accesskit_update
+            .as_ref()
+            .unwrap()
+            .nodes
+            .iter()
+            .filter(|(_, n)| n.label() == Some("Copies of this label to print"))
+            .filter_map(|(_, n)| n.bounds())
+            .find(|b| (b.y0 - print.y0).abs() < 20.)
+            .expect("a Copies box in the toolbar row");
+        assert!(copies.x1 <= print.x0, "Copies is just left of Print");
+        assert!(print.x0 - copies.x1 < 40., "Copies is beside Print");
     }
 
     #[test]

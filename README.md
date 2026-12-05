@@ -21,7 +21,7 @@ Design custom labels, prepare downloaded PDFs, and print on thermal stock—all 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/designer-dark.png">
-  <img src="docs/screenshots/designer-light.png" width="1000" alt="ThermalPrint Label Designer with a grouped toolbar, Print at the right, an editable shipping label, and the properties panel on its Object tab">
+  <img src="docs/screenshots/designer-light.png" width="1000" alt="ThermalPrint Label Designer with a grouped toolbar, Copies and Print at the right, an editable shipping label, and the properties panel on its Object tab">
 </picture>
 
 <sub>Actual app screenshots from the current source, with fictional sample data. The demo label is not postage. Light and dark images follow your GitHub theme.</sub>
@@ -36,7 +36,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 - **Templates and real codes.** Text, addresses, logos, shapes, shipping symbols, real barcodes (including GS1) and QR codes, with six built-in fonts chosen for labels, or any font on your computer.
 - **Precise layout.** Alignment and distribution tools, smart guides, a grid, exact millimeter fields, free rotation, and saved templates.
-- **A tidy workspace.** A grouped toolbar with **Print** always at the right, and a properties panel with **Object**, **Label**, and **Footer** tabs.
+- **A tidy workspace.** A grouped toolbar with **Print** always at the right and a **Copies** box beside it, and a properties panel with **Object**, **Label**, and **Footer** tabs.
 - **Safe barcodes.** A warning appears as soon as a barcode or QR code overlaps another object, and Print stays off until it is fixed, while the canvas stays editable.
 - **Sign your designs.** An optional footer message, with or without a QR code, aligned left, center, or right. It uses only blank space inside the printable area and never changes the label size. Imported shipping labels never get one.
 

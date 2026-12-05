@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.23.0" date="2026-12-05">
+      <description>
+        <p>Copies beside Print, and centering buttons that do what their icons show.</p>
+        <ul>
+          <li>The Label Designer toolbar has a Copies box right next to Print, the same count as on the Label tab.</li>
+          <li>The two Center on label buttons were swapped: the tall icon now centers vertically and the wide icon horizontally, for one object or several.</li>
+          <li>Saved designs, imported labels, and printing are unchanged.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.22.1" date="2026-11-30">
       <description>
         <p>The user manual in all six languages the app speaks.</p>
