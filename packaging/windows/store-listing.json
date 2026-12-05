@@ -1,6 +1,6 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "0.22.1",
+  "version": "0.23.0",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
@@ -17,7 +17,7 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 0.22.1\n• The user manual is now published in all six app languages: English, Spanish, German, French, Portuguese (Brazil), and Italian.\n• Help & Manual and F1 open the edition that matches your system language.\n• A language switcher on every page moves between all six editions.\n• Labels, saved designs, and printing are unchanged.",
+      "releaseNotes": "Version 0.23.0\n• A Copies box now sits right beside Print in the Label Designer toolbar.\n• It is the same count as Copies on the Label tab.\n• Fixed: the two Center on label buttons were swapped. The tall icon now centers vertically and the wide icon horizontally, for one object or several.\n• Saved designs, imported labels, and printing are unchanged.",
       "releaseScreenshots": [
         "docs/store/screenshots/en-us/assist-crop.png",
         "docs/store/screenshots/en-us/label-check.png"
@@ -34,7 +34,7 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 0.22.1\n• El manual de usuario ya está publicado en los seis idiomas de la aplicación: inglés, español, alemán, francés, portugués (Brasil) e italiano.\n• Ayuda y manual y F1 abren la edición que coincide con el idioma de tu sistema.\n• Un selector de idioma en cada página permite cambiar entre las seis ediciones.\n• Las etiquetas, los diseños guardados y la impresión no cambian.",
+      "releaseNotes": "Versión 0.23.0\n• Una casilla Copias ahora está justo al lado de Imprimir en la barra de herramientas del Diseñador de etiquetas.\n• Es el mismo valor que Copias en la pestaña Etiqueta.\n• Corregido: los dos botones Centrar en la etiqueta estaban intercambiados. El icono alto ahora centra verticalmente y el ancho horizontalmente, para uno o varios objetos.\n• Los diseños guardados, las etiquetas importadas y la impresión no cambian.",
       "releaseScreenshots": [
         "docs/store/screenshots/es/assist-crop.png",
         "docs/store/screenshots/es/label-check.png"
@@ -51,7 +51,7 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 0.22.1\n• Das Benutzerhandbuch erscheint jetzt in allen sechs Sprachen der App: Englisch, Spanisch, Deutsch, Französisch, Portugiesisch (Brasilien) und Italienisch.\n• Hilfe & Handbuch und F1 öffnen die Ausgabe, die Ihrer Systemsprache entspricht.\n• Eine Sprachauswahl auf jeder Seite wechselt zwischen allen sechs Ausgaben.\n• Etiketten, gespeicherte Entwürfe und das Drucken bleiben unverändert.",
+      "releaseNotes": "Version 0.23.0\n• Ein Feld Kopien steht jetzt direkt neben Drucken in der Symbolleiste des Etikettendesigners.\n• Es ist derselbe Wert wie Kopien auf der Registerkarte „Etikett“.\n• Behoben: Die beiden Schaltflächen „Auf der Etikette zentrieren“ waren vertauscht. Das hohe Symbol zentriert jetzt vertikal und das breite horizontal, für ein oder mehrere Objekte.\n• Gespeicherte Entwürfe, importierte Etiketten und das Drucken bleiben unverändert.",
       "releaseScreenshots": [
         "docs/store/screenshots/de/assist-crop.png",
         "docs/store/screenshots/de/label-check.png"
@@ -68,7 +68,7 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 0.22.1\n• Le manuel d’utilisation est désormais publié dans les six langues de l’application : anglais, espagnol, allemand, français, portugais (Brésil) et italien.\n• Aide et manuel et F1 ouvrent l’édition qui correspond à la langue de votre système.\n• Un sélecteur de langue sur chaque page permet de passer d’une édition à l’autre.\n• Les étiquettes, les designs enregistrés et l’impression sont inchangés.",
+      "releaseNotes": "Version 0.23.0\n• Une case Copies se trouve désormais juste à côté d’Imprimer dans la barre d’outils du Concepteur d’étiquettes.\n• C’est la même valeur que Copies dans l’onglet Étiquette.\n• Corrigé : les deux boutons Centrer sur l’étiquette étaient inversés. L’icône haute centre désormais verticalement et l’icône large horizontalement, pour un ou plusieurs objets.\n• Les étiquettes, les designs enregistrés et l’impression sont inchangés.",
       "releaseScreenshots": [
         "docs/store/screenshots/fr/assist-crop.png",
         "docs/store/screenshots/fr/label-check.png"
@@ -85,7 +85,7 @@
         "criador rótulos",
         "recortar PDF ZPL"
       ],
-      "releaseNotes": "Versão 0.22.1\n• O manual do usuário agora é publicado nos seis idiomas do aplicativo: inglês, espanhol, alemão, francês, português (Brasil) e italiano.\n• Ajuda e manual e F1 abrem a edição que corresponde ao idioma do seu sistema.\n• Um seletor de idioma em cada página alterna entre as seis edições.\n• Etiquetas, designs salvos e impressão não mudam.",
+      "releaseNotes": "Versão 0.23.0\n• Uma caixa Cópias agora fica logo ao lado de Imprimir na barra de ferramentas do Designer de etiquetas.\n• É o mesmo valor de Cópias na guia Etiqueta.\n• Corrigido: os dois botões Centralizar na etiqueta estavam trocados. O ícone alto agora centraliza verticalmente e o largo horizontalmente, para um ou vários objetos.\n• Designs salvos, etiquetas importadas e impressão não mudam.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
@@ -111,7 +111,7 @@
         "inventario magazzino",
         "ritaglia PDF ZPL"
       ],
-      "releaseNotes": "Versione 0.22.1\n• Il manuale utente è ora pubblicato in tutte e sei le lingue dell’app: inglese, spagnolo, tedesco, francese, portoghese (Brasile) e italiano.\n• Guida e manuale e F1 aprono l’edizione che corrisponde alla lingua del sistema.\n• Un selettore di lingua in ogni pagina passa da un’edizione all’altra.\n• Etichette, progetti salvati e stampa restano invariati.",
+      "releaseNotes": "Versione 0.23.0\n• Una casella Copie ora si trova subito accanto a Stampa nella barra degli strumenti del Designer etichette.\n• È lo stesso valore di Copie nella scheda Etichetta.\n• Corretto: i due pulsanti Centra nell’etichetta erano invertiti. L’icona alta ora centra verticalmente e quella larga orizzontalmente, per uno o più oggetti.\n• Progetti salvati, etichette importate e stampa restano invariati.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",
