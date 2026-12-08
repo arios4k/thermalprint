@@ -24,7 +24,17 @@ summary: Öffnen Sie PDF- und Bildetiketten, schneiden Sie Anweisungen weg, übe
   <li>Ziehen Sie Dateien aus Ihrem Dateimanager in das Fenster.</li>
   <li>Richten Sie auf der Registerkarte <strong>Automatisierung</strong> einen <a href="automation.html#watching-a-folder">überwachten Ordner</a> ein, damit neue Downloads von selbst erscheinen. Aktivieren Sie dort <strong>Gedruckte Etiketten in einen Ordner „Verarbeitet“ verschieben</strong>, damit jedes gedruckte Etikett die Warteschlange verlässt und in einen Unterordner <code>Verarbeitet</code> wandert.</li>
 </ul>
-<p><strong>Unterstützte Dateien:</strong> PDF, PNG, JPEG, TIFF, BMP und WebP. Jede Seite einer mehrseitigen PDF-Datei wird zu einem eigenen Eintrag in der Warteschlange. Dateien können bis zu 256 MB und 45 Megapixel groß sein. Wenn eine PDF-Datei verschlüsselt oder beschädigt ist, exportieren Sie sie erneut von dem Ort, an dem Sie sie erhalten haben.</p>
+<p><strong>Unterstützte Dateien:</strong> PDF, PNG, JPEG, TIFF, BMP, WebP und ZPL. Jede Seite einer mehrseitigen PDF-Datei und jedes Etikett einer ZPL-Datei wird zu einem eigenen Eintrag in der Warteschlange. Dateien können bis zu 256 MB und 45 Megapixel groß sein, ZPL-Dateien bis zu 16 MB. Wenn eine PDF-Datei verschlüsselt oder beschädigt ist, exportieren Sie sie erneut von dem Ort, an dem Sie sie erhalten haben. Siehe <a href="#zpl-files">ZPL-Dateien</a>.</p>
+
+<h2 id="zpl-files">ZPL-Dateien</h2>
+<p>Versanddienstleister und Marktplätze liefern Etiketten oft als <code>.zpl</code>-Datei in der Sprache der Zebra-Drucker statt als PDF. ThermalPrint öffnet diese Dateien und zeichnet jedes Etikett, sodass Sie es vor dem Druck sehen, zuschneiden und auf jedem Drucker ausgeben können, nicht nur auf einem Zebra. Dateien mit der Endung <code>.prn</code> oder <code>.txt</code> öffnen sich genauso, wenn sie ZPL enthalten, und überwachte Ordner erkennen auch <code>.zpl</code>-Dateien.</p>
+<ul>
+  <li>Text, Rahmen, Linien, Kreise, gespeicherte Grafiken und Logos werden in der Etikettengröße und Auflösung gezeichnet, für die die Datei erstellt wurde (203, 300 oder 600 DPI).</li>
+  <li>Die Barcodes auf Versandetiketten werden als echte, scannbare Codes gezeichnet: Code 128, GS1-128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, MaxiCode (der Code auf UPS-Etiketten).</li>
+  <li>Eine Datei mit mehreren Etiketten fügt pro Etikett einen Eintrag zur Warteschlange hinzu, wie eine mehrseitige PDF-Datei.</li>
+  <li>Verwendet eine Datei einen Barcodetyp, den ThermalPrint noch nicht zeichnen kann, oder gespeicherte Formate (<code>^DF</code> und <code>^XF</code>), weist eine Meldung darauf hin und nichts wird hinzugefügt. Drucken Sie dieses Etikett stattdessen aus dem PDF des Versanddienstleisters.</li>
+</ul>
+<div class="callout note"><p>Ein aus ZPL geöffnetes Etikett wird als Bild in der Auflösung Ihres Druckers gedruckt und funktioniert daher auf jedem Drucker. Scannen Sie das erste Etikett, bevor Sie einen großen Stapel drucken.</p></div>
 
 <h2>Die Druckwarteschlange</h2>
 <p>Alles, was Sie hinzufügen, wird in die <strong>Druckwarteschlange</strong> aufgenommen. Die Warteschlange zeigt <em>Label 1 von 3</em> mit den Schaltflächen „Zurück“ und „Weiter“, einen Streifen kleiner <strong>Miniaturansichten</strong> und eine Liste <strong>Beschriftungen in der Warteschlange</strong>.</p>
@@ -119,7 +129,7 @@ summary: Öffnen Sie PDF- und Bildetiketten, schneiden Sie Anweisungen weg, übe
 <h2 id="printing-several-labels">Mehrere Etiketten drucken</h2>
 <p>Fügen Sie alle Dateien hinzu, prüfen Sie jede einzeln und drücken Sie dann <strong>Alle N Etiketten der Reihe nach drucken</strong>. Die Etiketten werden nacheinander in der Reihenfolge der Warteschlange gesendet. Wenn <strong>Weitermachen, wenn ein Etikett fehlschlägt</strong> nicht aktiviert ist, <strong>bricht der Stapel beim ersten Problem ab</strong> (eine Datei, die nicht mehr gelesen werden kann, ein Layoutfehler oder ein Druckerfehler) und nennt Ihnen die Anzahl der gesendeten Etiketten. Mit dieser Option werden nur die fehlgeschlagenen Etiketten übersprungen und bleiben in der Warteschlange. „Alle drucken“ verwendet den Drucker, der beim Drücken ausgewählt ist. Papierformat, Auflösung, Drehung, Ränder, Skalierung, Kopien, Drucker und Medium gelten für den gesamten Stapel.</p>
 <div class="callout note"><p>Die Einreichungsreihenfolge ist kein Versprechen für den physischen Druck. Verwenden Sie <strong>Auftragsstatus</strong> und sehen Sie sich den Drucker an, um zu bestätigen, was ausgegeben wurde.</p></div>
-<p>Wenn Sie viele <em>verschiedene</em> Werte in <em>einem</em> Design drucken möchten, beispielsweise eine Kundenliste, verwenden Sie stattdessen <a href="batch.html">Stapeldruck aus CSV</a>.</p>
+<p>Wenn Sie viele <em>verschiedene</em> Werte in <em>einem</em> Design drucken möchten, beispielsweise eine Kundenliste, verwenden Sie stattdessen den <a href="batch.html">Stapeldruck aus einer Tabelle</a>.</p>
 
 <h2>Tipps für gute Barcodes</h2>
 <ul>

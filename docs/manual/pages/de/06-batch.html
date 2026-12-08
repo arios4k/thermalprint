@@ -1,11 +1,11 @@
 <!--
 title: Stapeldruck
 group: The app
-summary: Führen Sie eine Tabelle zu einem Design zusammen und drucken Sie ein Etikett pro Zeile mit einer Vorschau und einer Sicherheitsprüfung.
+summary: Führen Sie eine Excel-, LibreOffice- oder CSV-Tabelle mit einem Design zusammen und drucken Sie ein Etikett pro Zeile, mit Vorschau und Sicherheitsprüfung.
 -->
 <p>Beim Stapeldruck wird ein Etikettendesign mit den Zeilen einer Tabelle gefüllt und ein Etikett pro Zeile gedruckt. Verwenden Sie es für Kundenadressen, Produkt-SKUs, Asset-Tags, Aufkleber mit Seriennummern oder alles, wo das Layout gleich bleibt und sich die Wörter ändern.</p>
 
-{{figure:batch-de|Das Fenster „Stapeldruck aus CSV“ zeigt die geladene Datei, eine Zeilenvorschau eines Kundenetiketts und die Schaltfläche „3 Etiketten drucken“.|Das Stapelfenster: die Dateizusammenfassung, eine Live-Vorschau der ausgewählten Zeile und die Schaltfläche „Drucken“.}}
+{{figure:batch-de|Das Fenster „Stapeldruck aus einer Tabelle“ mit der geladenen Datei, einer Zeilenvorschau eines Kundenetiketts und der Schaltfläche „3 Etiketten drucken“|Das Stapelfenster: Datei und Blatt, eine Live-Vorschau der ausgewählten Zeile und die Schaltfläche „Drucken“.}}
 
 <h2>Nummerierte Etiketten ohne Tabellenkalkulation</h2>
 <p>Um eine Reihe von Zahlen zu drucken, beispielsweise 100 bis 195 in 5er-Schritten, verwenden Sie stattdessen <strong>Datei → Zahlenbereich drucken…</strong> im Designer. Siehe <a href="designer.html">Etiketten-Designer</a>.</p>
@@ -13,8 +13,8 @@ summary: Führen Sie eine Tabelle zu einem Design zusammen und drucken Sie ein E
 <h2>So funktioniert es in drei Schritten</h2>
 <ol>
   <li><strong>Fügen Sie Platzhalter in Ihr Design ein.</strong> Geben Sie im <a href="designer.html">Etiketten-Designer</a> <code>${ColumnName}</code> ein, wo immer ein Wert stehen soll, im Text, im Barcode oder im QR-Inhalt.</li>
-  <li><strong>Bereiten Sie eine CSV-Datei vor</strong>, deren erste Zeile die Spalten benennt.</li>
-  <li><strong>Öffnen Sie das Batch-Fenster</strong> mit <strong>Datei → Batch-Druck aus CSV…</strong>, wählen Sie die Datei aus, überprüfen Sie die Vorschau und drucken Sie.</li>
+  <li><strong>Bereiten Sie eine Tabelle vor</strong>, in Excel, LibreOffice oder als CSV-Datei, deren erste Zeile die Spalten benennt.</li>
+  <li><strong>Öffnen Sie das Stapelfenster</strong> mit <strong>Datei → Stapeldruck aus einer Tabelle…</strong>, wählen Sie die Datei aus, prüfen Sie die Vorschau und drucken Sie.</li>
 </ol>
 
 <h2>Schritt 1: Platzhalter im Design</h2>
@@ -32,8 +32,8 @@ summary: Führen Sie eine Tabelle zu einem Design zusammen und drucken Sie ein E
   <li><code>${date}</code> und <code>${serial}</code> behalten ihre übliche Bedeutung, einschließlich der formatierten Versionen <code>${date:%d/%m/%Y}</code> und <code>${serial:4}</code>, die niemals mit Spaltennamen verwechselt werden. In einem Stapel beginnt <code>${serial}</code> bei der Seriennummer des Designs und erhöht sich um eins pro Zeile.</li>
 </ul>
 
-<h2>Schritt 2: die CSV-Datei</h2>
-<p>Exportieren Sie eine CSV-Datei aus Ihrem Tabellenkalkulationsprogramm (<em>Datei → Speichern unter → CSV</em>). Hier ist ein kleines Beispiel:</p>
+<h2 id="the-spreadsheet">Schritt 2: die Tabelle</h2>
+<p>Verwenden Sie Ihre Tabelle so, wie sie ist. ThermalPrint liest Excel-Arbeitsmappen (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>) und LibreOffice- oder OpenOffice-Arbeitsmappen (<code>.ods</code>) direkt, dazu CSV-Dateien. Schreiben Sie die Spaltennamen in die erste Zeile und darunter ein Etikett pro Zeile. Hier ein kleines Beispiel, als CSV dargestellt:</p>
 <pre><code>Name,City,SKU
 Ada Lovelace,London,SKU-1001
 Grace Hopper,New York,SKU-1002
@@ -45,14 +45,22 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>Werte mit Kommas oder Zeilenumbrüchen</td><td>Setzen Sie sie in doppelte Anführungszeichen, z. B. <code>"Smith, Jo"</code>. Tabellenkalkulationsprogramme erledigen das für Sie.</td></tr>
   <tr><td>Kurze oder leere Zeilen</td><td>Fehlende Zellen werden als leer angezeigt. Völlig leere Zeilen werden übersprungen.</td></tr>
   <tr><td>Leerzeichen</td><td>Leerzeichen um einen Wert werden gekürzt.</td></tr>
-  <tr><td>Grenzen</td><td>Bis zu 500 Zeilen, 64 Spalten und 2 MB pro Datei. Teilen Sie größere Listen in mehrere Dateien auf.</td></tr>
-  <tr><td>Dateitypen</td><td><code>.csv</code>, <code>.tsv</code> oder <code>.txt</code>. Eine Byte-Reihenfolge-Markierung am Anfang (von einigen Excel-Exporten hinzugefügt) wird behandelt.</td></tr>
+  <tr><td>Grenzen</td><td>Bis zu 500 Zeilen und 64 Spalten. Eine CSV-Datei darf bis zu 2 MB groß sein, eine Arbeitsmappe bis zu 20 MB. Teilen Sie größere Listen auf mehrere Dateien auf.</td></tr>
+  <tr><td>Dateitypen</td><td>Arbeitsmappen: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>, <code>.ods</code>. Text: <code>.csv</code>, <code>.tsv</code> oder <code>.txt</code>; eine Byte-Order-Markierung am Anfang (von manchen Excel-Exporten hinzugefügt) wird verarbeitet.</td></tr>
 </table>
+
+<h2 id="workbooks">Excel- und LibreOffice-Arbeitsmappen</h2>
+<ul>
+  <li><strong>Wählen Sie das Blatt.</strong> Hat eine Arbeitsmappe mehr als ein Blatt, erscheint im Stapelfenster eine Liste <strong>Blatt</strong>. Sie beginnt beim ersten Blatt; wählen Sie ein anderes, und Vorschau und Prüfungen aktualisieren sich sofort. Ausgeblendete Blätter werden nicht aufgeführt.</li>
+  <li><strong>Werte werden gedruckt, wie Sie sie sehen.</strong> Ganze Zahlen erscheinen ohne Dezimalstelle (<code>1001</code>, nicht <code>1001.0</code>), Datumsangaben als <code>2026-12-31</code> oder mit Uhrzeit als <code>2026-12-31 14:30</code>, und Formeln drucken ihr zuletzt berechnetes Ergebnis.</li>
+  <li><strong>Führende Nullen als Text speichern.</strong> Eine Postleitzahl oder SKU wie <code>00501</code> verliert ihre Nullen, wenn die Tabelle sie als Zahl speichert. Formatieren Sie diese Spalte als Text, bevor Sie die Werte eingeben.</li>
+  <li><strong>Passwörter.</strong> Eine passwortgeschützte Arbeitsmappe kann nicht geöffnet werden. Speichern Sie eine Kopie ohne Passwort.</li>
+</ul>
 
 <h2>Schritt 3: das Batch-Fenster</h2>
 <ol>
-  <li>Öffnen Sie <strong>Datei → Stapeldruck aus CSV…</strong> im Etikettendesigner.</li>
-  <li>Drücken Sie auf <strong>CSV-Datei auswählen...</strong> und wählen Sie Ihre Datei aus. Das Fenster zeigt <em>customers.csv · 3 Zeilen · 3 Spalten</em>.</li>
+  <li>Öffnen Sie <strong>Datei → Stapeldruck aus einer Tabelle…</strong> im Etikettendesigner.</li>
+  <li>Klicken Sie auf <strong>Tabelle wählen…</strong> und wählen Sie Ihre Datei aus. Das Fenster zeigt <em>customers.csv · 3 Zeilen · 3 Spalten</em>. Bei einer Arbeitsmappe mit mehreren Blättern wählen Sie eines in der Liste <strong>Blatt</strong>.</li>
   <li>Lesen Sie die Nachrichten darunter:
     <ul>
       <li>Eine <strong>rote</strong> Meldung bedeutet, dass das Design einen Platzhalter verwendet, für den die Datei keine Spalte hat, wie zum Beispiel <em>Das Design verwendet ${Phone}, aber die Datei hat keine Spalte mit diesem Namen</em>. Das Drucken ist deaktiviert, bis Sie den Namen korrigieren.</li>
@@ -70,6 +78,7 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <li><strong>Jede Zeile wird zuerst überprüft.</strong> ThermalPrint zeichnet alle Etiketten, bevor es etwas sendet. Wenn in einer Zeile ein Problem auftritt, wird <em>nichts gedruckt</em> und die Meldung benennt die Zeilen, zum Beispiel <em>Zeile 2: EAN-13: … </em>. Korrigieren Sie die Daten und versuchen Sie es erneut.</li>
   <li>Die Etiketten werden dann der Reihe nach an den im Druckcenter ausgewählten Drucker gesendet, wobei dessen Medien, Auflösung und Kopien verwendet werden. Es gelten auch Ausrichtungsversätze.</li>
   <li>Wenn währenddessen etwas schief geht, stoppt der Stapel und teilt Ihnen mit, bei welcher Zeile er gestoppt wurde.</li>
+  <li>Wenn <strong>Nummerierung nach jedem Druck fortsetzen</strong> (Registerkarte „Etikett“) eingeschaltet ist, rückt <code>${serial}</code> hinter die zuletzt gedruckte Zeile, sodass der nächste Stapel dort weitermacht, wo dieser aufhörte. Siehe <a href="designer.html#label-tab">Etiketteneinstellungen</a>.</li>
   <li>Wenn <em>Mit rohem ZPL drucken</em> oder <em>Mit rohem TSPL drucken</em> ausgewählt ist (Menü „Exportieren“), werden Etiketten in dieser Druckersprache statt im PDF-Format gesendet.</li>
   <li>Wenn die <a href="designer.html#label-footer">Etikettenfußzeile</a> aktiviert ist, wird sie jedem Etikett dort hinzugefügt, wo das Design Platz dafür lässt, genau wie bei einem einzelnen Druck.</li>
   <li>Während ein Barcode oder QR-Code ein anderes Objekt im Design überlappt, wird der Stapel nicht gedruckt. Bewegen Sie die Objekte zuerst auseinander. siehe <a href="designer.html#overlap-warning">Wenn ein Code ein anderes Objekt überlappt</a>.</li>
@@ -86,4 +95,6 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>Die Datei hat einen Header, aber keine Datenzeilen</td><td>Fügen Sie mindestens eine Zeile unter der Überschrift hinzu.</td></tr>
   <tr><td>Zeile N: … ungültiger Barcode</td><td>Der Wert in dieser Zeile passt nicht zum Barcodetyp. Sehen Sie sich die <a href="barcodes.html">Regeln für jeden Typ</a> an. Ein häufiger Fall ist ein EAN-13 mit der falschen Anzahl an Ziffern.</td></tr>
   <tr><td>Zeichen sehen falsch aus</td><td>Speichern Sie die Datei als UTF-8 CSV. Zeichen, die in der Schriftart des Textes nicht vorhanden sind, können nicht gezeichnet werden; Die integrierten Schriftarten umfassen beispielsweise kein Chinesisch, Japanisch oder Koreanisch.</td></tr>
+  <tr><td>Dies ist keine Excel- oder LibreOffice-Arbeitsmappe, oder sie ist beschädigt oder mit einem Passwort geschützt</td><td>Öffnen Sie die Datei in Ihrem Tabellenprogramm, entfernen Sie ein Passwort und speichern Sie sie erneut. Sie können das Blatt auch als CSV speichern.</td></tr>
+  <tr><td>Die Arbeitsmappe hat keine Tabellenblätter</td><td>Die Datei enthält nur Diagramme oder ausgeblendete Blätter. Fügen Sie ein sichtbares Blatt mit Ihren Daten hinzu.</td></tr>
 </table>

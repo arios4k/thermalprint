@@ -24,7 +24,17 @@ summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il ri
   <li>Trascina i file dal tuo file manager nella finestra.</li>
   <li>Imposta una <a href="automation.html#watching-a-folder">cartella di controllo</a> nella scheda <strong>Automazione</strong> in modo che i nuovi download vengano visualizzati da soli. Selezionare <strong>Sposta etichette stampate in una cartella elaborata</strong> per fare in modo che ciascuna etichetta stampata lasci la coda e venga spostata in una sottocartella <code>Processed</code>.</li>
 </ul>
-<p><strong>File supportati:</strong> PDF, PNG, JPEG, TIFF, BMP e WebP. Ogni pagina di un PDF multipagina diventa una voce a sé stante nella coda. I file possono avere una dimensione massima di 256 MB e 45 megapixel. Se un PDF è crittografato o danneggiato, esportalo nuovamente dal luogo in cui lo hai ricevuto.</p>
+<p><strong>File supportati:</strong> PDF, PNG, JPEG, TIFF, BMP, WebP e ZPL. Ogni pagina di un PDF multipagina, e ogni etichetta di un file ZPL, diventa una voce a sé stante nella coda. I file possono avere una dimensione massima di 256 MB e 45 megapixel, e i file ZPL di 16 MB. Se un PDF è crittografato o danneggiato, esportalo nuovamente dal luogo in cui lo hai ricevuto. Vedi <a href="#zpl-files">File ZPL</a>.</p>
+
+<h2 id="zpl-files">File ZPL</h2>
+<p>Corrieri e marketplace spesso forniscono l’etichetta come file <code>.zpl</code>, scritto nel linguaggio delle stampanti Zebra, invece che come PDF. ThermalPrint apre questi file e disegna ogni etichetta, così puoi vederla prima della stampa, ritagliarla e stamparla su qualsiasi stampante, non solo su una Zebra. I file <code>.prn</code> o <code>.txt</code> si aprono allo stesso modo quando contengono ZPL, e le cartelle monitorate raccolgono anche i file <code>.zpl</code>.</p>
+<ul>
+  <li>Testo, riquadri, linee, cerchi, grafiche memorizzate e loghi vengono disegnati con la dimensione dell’etichetta e la risoluzione per cui è stato creato il file (203, 300 o 600 DPI).</li>
+  <li>I codici a barre delle etichette di spedizione vengono disegnati come codici reali e leggibili: Code 128, GS1-128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, MaxiCode (il codice delle etichette UPS).</li>
+  <li>Un file con più etichette aggiunge una voce alla coda per ogni etichetta, come un PDF multipagina.</li>
+  <li>Se un file usa un tipo di codice a barre che ThermalPrint non sa ancora disegnare, o formati memorizzati (<code>^DF</code> e <code>^XF</code>), un messaggio lo segnala e non viene aggiunto nulla. Stampa invece quell’etichetta dal PDF del corriere.</li>
+</ul>
+<div class="callout note"><p>Un’etichetta aperta da ZPL viene stampata come immagine alla risoluzione della stampante, quindi funziona su qualsiasi stampante. Scansiona la prima etichetta prima di stamparne un grande lotto.</p></div>
 
 <h2>La coda di stampa</h2>
 <p>Tutto ciò che aggiungi si unisce alla <strong>coda di stampa</strong>. La coda mostra <em>Etichetta 1 di 3</em> con i pulsanti Precedente e Successivo, una striscia di piccole <strong>miniature</strong> e un elenco di <strong>Etichette in coda</strong>.</p>
@@ -119,7 +129,7 @@ summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il ri
 <h2 id="printing-several-labels">Stampa di più etichette</h2>
 <p>Aggiungi tutti i file, rivedi ciascuno di essi, quindi premi <strong>Stampa tutte le N etichette in ordine</strong>. Le etichette vengono inviate una dopo l'altra in ordine di coda. A meno che non sia selezionata l'opzione <strong>Continua se un'etichetta non riesce</strong>, il batch <strong>si ferma al primo problema</strong> (un file che non può più essere letto, un errore di layout o un errore della stampante) e indica quanti ne sono stati inviati. Con questa opzione attivata, solo le etichette non riuscite vengono saltate e rimangono in coda. Stampa tutto utilizza la stampante selezionata quando lo si preme. Formato carta, risoluzione, rotazione, margini, scala, copie, stampante e supporto sono condivisi dall'intero batch.</p>
 <div class="callout note"><p>L'ordine di invio non è una promessa sulla stampa fisica. Utilizza <strong>Stato lavoro</strong> e guarda la stampante per verificare cosa è uscito.</p></div>
-<p>Se desideri stampare molti valori <em>diversi</em> su <em>un</em> disegno, ad esempio un elenco di clienti, utilizza invece la <a href="batch.html">stampa in batch da CSV</a>.</p>
+<p>Se desideri stampare molti valori <em>diversi</em> su <em>un</em> disegno, ad esempio un elenco di clienti, utilizza invece la <a href="batch.html">stampa in serie da un foglio di calcolo</a>.</p>
 
 <h2>Suggerimenti per codici a barre efficaci</h2>
 <ul>

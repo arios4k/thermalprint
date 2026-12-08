@@ -24,7 +24,17 @@ summary: Abra etiquetas de imágenes y PDF, recorte las instrucciones, verifique
   <li>Arrastre archivos desde su administrador de archivos a la ventana.</li>
   <li>Configure una <a href="automation.html#watching-a-folder">carpeta de vigilancia</a> en la pestaña <strong>Automatización</strong> para que las nuevas descargas aparezcan solas. Marque <strong>Mover etiquetas impresas a una carpeta Procesada</strong> allí para que cada etiqueta impresa salga de la cola y se mueva a una subcarpeta <code>Processed</code>.</li>
 </ul>
-<p><strong>Archivos compatibles:</strong> PDF, PNG, JPEG, TIFF, BMP y WebP. Cada página de un PDF de varias páginas se convierte en su propia entrada en la cola. Los archivos pueden tener hasta 256 MB y 45 megapíxeles. Si un PDF está cifrado o dañado, expórtelo nuevamente desde el lugar donde lo obtuvo.</p>
+<p><strong>Archivos compatibles:</strong> PDF, PNG, JPEG, TIFF, BMP, WebP y ZPL. Cada página de un PDF de varias páginas, y cada etiqueta de un archivo ZPL, se convierte en su propia entrada en la cola. Los archivos pueden tener hasta 256 MB y 45 megapíxeles, y los archivos ZPL hasta 16 MB. Si un PDF está cifrado o dañado, expórtelo nuevamente desde el lugar donde lo obtuvo. Consulte <a href="#zpl-files">Archivos ZPL</a>.</p>
+
+<h2 id="zpl-files">Archivos ZPL</h2>
+<p>Los transportistas y las tiendas en línea suelen entregar la etiqueta como un archivo <code>.zpl</code>, escrito en el lenguaje de las impresoras Zebra, en lugar de un PDF. ThermalPrint abre estos archivos y dibuja cada etiqueta, para que pueda verla antes de imprimir, recortarla e imprimirla en cualquier impresora, no solo en una Zebra. Los archivos <code>.prn</code> o <code>.txt</code> se abren igual cuando contienen ZPL, y las carpetas vigiladas también recogen archivos <code>.zpl</code>.</p>
+<ul>
+  <li>El texto, los recuadros, las líneas, los círculos, los gráficos guardados y los logotipos se dibujan con el tamaño de etiqueta y la resolución para los que se creó el archivo (203, 300 o 600 DPI).</li>
+  <li>Los códigos de barras de las etiquetas de envío se dibujan como códigos reales que se pueden escanear: Code 128, GS1-128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, MaxiCode (el código de las etiquetas de UPS).</li>
+  <li>Un archivo con varias etiquetas añade una entrada a la cola por etiqueta, como un PDF de varias páginas.</li>
+  <li>Si un archivo usa un tipo de código de barras que ThermalPrint aún no puede dibujar, o formatos guardados (<code>^DF</code> y <code>^XF</code>), un mensaje lo indica y no se añade nada. Imprima esa etiqueta desde el PDF del transportista.</li>
+</ul>
+<div class="callout note"><p>Una etiqueta abierta desde ZPL se imprime como imagen a la resolución de su impresora, así que funciona en cualquier impresora. Escanee la primera etiqueta antes de imprimir un lote grande.</p></div>
 
 <h2>La cola de impresión</h2>
 <p>Todo lo que agregues se unirá a la <strong>cola de impresión</strong>. La cola muestra la <em>Etiqueta 1 de 3</em> con los botones anterior y siguiente, una franja de <strong>miniaturas</strong> pequeñas y una lista de <strong>Etiquetas en cola</strong>.</p>
@@ -119,7 +129,7 @@ summary: Abra etiquetas de imágenes y PDF, recorte las instrucciones, verifique
 <h2 id="printing-several-labels">Imprimir varias etiquetas</h2>
 <p>Agregue todos los archivos, revise cada uno y luego presione <strong>Imprimir todas las N etiquetas en orden</strong>. Las etiquetas se envían una tras otra en orden de cola. A menos que esté marcada la opción <strong>Continuar si falla una etiqueta</strong>, el lote <strong>se detiene en el primer problema</strong> (un archivo que ya no se puede leer, un error de diseño o un error de impresora) y le indica cuántos se enviaron. Con esa opción activada, solo las etiquetas fallidas se omiten y permanecen en la cola. Imprimir todo utiliza la impresora que se selecciona al presionarlo. El tamaño del papel, la resolución, la rotación, los márgenes, la escala, las copias, la impresora y los medios son compartidos por todo el lote.</p>
 <div class="callout note"><p>El orden de envío no es una promesa sobre la impresión física. Utilice <strong>Estado del trabajo</strong> y mire la impresora para confirmar lo que salió.</p></div>
-<p>Si desea imprimir muchos valores <em>diferentes</em> en <em>un</em> diseño, como una lista de clientes, utilice la <a href="batch.html">impresión por lotes desde CSV</a> en su lugar.</p>
+<p>Si desea imprimir muchos valores <em>diferentes</em> en <em>un</em> diseño, como una lista de clientes, utilice la <a href="batch.html">impresión por lotes desde una hoja de cálculo</a> en su lugar.</p>
 
 <h2>Consejos para conseguir buenos códigos de barras</h2>
 <ul>

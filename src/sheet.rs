@@ -32,8 +32,10 @@ pub struct SheetSpec {
     pub rows: u32,
     /// Space between the page edge and the labels, in millimeters.
     pub margin_mm: f32,
-    /// Space between neighbouring labels, in millimeters.
+    /// Space between neighbouring columns of labels, in millimeters.
     pub gap_mm: f32,
+    /// Space between neighbouring rows of labels, in millimeters.
+    pub row_gap_mm: f32,
 }
 
 impl SheetSpec {
@@ -43,27 +45,45 @@ impl SheetSpec {
 
     /// The most columns and rows of this label size that fit the page.
     pub fn fitting(page: Page, label_w: f32, label_h: f32, margin_mm: f32, gap_mm: f32) -> Self {
+        Self::fitting_with_gaps(page, label_w, label_h, margin_mm, gap_mm, gap_mm)
+    }
+
+    /// The same, with different gaps between columns and between rows.
+    pub fn fitting_with_gaps(
+        page: Page,
+        label_w: f32,
+        label_h: f32,
+        margin_mm: f32,
+        gap_mm: f32,
+        row_gap_mm: f32,
+    ) -> Self {
         let (pw, ph) = page.size_mm();
-        let fit = |page_len: f32, label: f32| {
+        let fit = |page_len: f32, label: f32, gap: f32| {
             if label <= 0. || page_len - 2. * margin_mm < label {
                 0
             } else {
-                (((page_len - 2. * margin_mm + gap_mm) / (label + gap_mm)).floor() as u32).max(1)
+                (((page_len - 2. * margin_mm + gap) / (label + gap)).floor() as u32).max(1)
             }
         };
         Self {
             page,
-            columns: fit(pw, label_w),
-            rows: fit(ph, label_h),
+            columns: fit(pw, label_w, gap_mm),
+            rows: fit(ph, label_h, row_gap_mm),
             margin_mm,
             gap_mm,
+            row_gap_mm,
         }
     }
 
     /// Top-left corner of every cell in millimeters, row by row. The grid is centered on the page.
     pub fn positions(&self, label_w: f32, label_h: f32) -> Result<Vec<(f32, f32)>> {
         let ok = |v: f32| v.is_finite() && v >= 0.;
-        if !ok(self.margin_mm) || !ok(self.gap_mm) || !label_w.is_finite() || !label_h.is_finite() {
+        if !ok(self.margin_mm)
+            || !ok(self.gap_mm)
+            || !ok(self.row_gap_mm)
+            || !label_w.is_finite()
+            || !label_h.is_finite()
+        {
             bail!(
                 "{}",
                 crate::i18n::tr("The sheet settings are not valid numbers")
@@ -81,7 +101,7 @@ impl SheetSpec {
         }
         let (pw, ph) = self.page.size_mm();
         let used_w = self.columns as f32 * label_w + (self.columns - 1) as f32 * self.gap_mm;
-        let used_h = self.rows as f32 * label_h + (self.rows - 1) as f32 * self.gap_mm;
+        let used_h = self.rows as f32 * label_h + (self.rows - 1) as f32 * self.row_gap_mm;
         if used_w > pw - 2. * self.margin_mm + 0.01 || used_h > ph - 2. * self.margin_mm + 0.01 {
             bail!(
                 "{}",
@@ -102,7 +122,7 @@ impl SheetSpec {
             for c in 0..self.columns {
                 out.push((
                     x0 + c as f32 * (label_w + self.gap_mm),
-                    y0 + r as f32 * (label_h + self.gap_mm),
+                    y0 + r as f32 * (label_h + self.row_gap_mm),
                 ));
             }
         }
@@ -207,6 +227,7 @@ mod tests {
             rows: 2,
             margin_mm: 5.,
             gap_mm: 10.,
+            row_gap_mm: 10.,
         };
         let cells = spec.positions(80., 100.).unwrap();
         assert_eq!(cells.len(), 4);
@@ -230,6 +251,19 @@ mod tests {
             ..spec
         };
         assert!(bad.positions(80., 100.).is_err());
+        let bad_rows = SheetSpec {
+            row_gap_mm: -1.,
+            ..spec
+        };
+        assert!(bad_rows.positions(80., 100.).is_err());
+        // Rows and columns can be spaced differently, as on Avery address sheets.
+        let rows_touch = SheetSpec {
+            row_gap_mm: 0.,
+            ..spec
+        };
+        let cells = rows_touch.positions(80., 100.).unwrap();
+        assert!((cells[2].1 - cells[0].1 - 100.).abs() < 0.01);
+        assert!((cells[1].0 - cells[0].0 - 90.).abs() < 0.01);
         assert!(SheetSpec { rows: 0, ..spec }.positions(80., 100.).is_err());
     }
 
@@ -241,6 +275,7 @@ mod tests {
             rows: 1,
             margin_mm: 5.,
             gap_mm: 5.,
+            row_gap_mm: 5.,
         };
         let labels: Vec<Output> = (0..3).map(|i| label(90., 50., 10 + i)).collect();
         let pages = compose(&labels, &spec).unwrap();

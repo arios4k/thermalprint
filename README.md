@@ -42,6 +42,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 ### Prepare existing labels
 
+- **Open ZPL labels.** Carrier labels saved as `.zpl` open like PDFs: every label is drawn, barcodes and MaxiCode included, so you can check it and print it on any printer.
 - **Smart cropping.** Import PDFs or images, crop away instructions and whitespace while keeping every part of the label that has a barcode, and review the result before printing.
 - **A focused sidebar.** The **Label** tab walks you through extract, paper, and print. The **Automation** tab holds the watch folder, automatic printing, and background printing.
 - **Review imported labels.** Assist Crop suggests a shipping-label region using local Tesseract OCR. Check label compares barcode and QR values before and after preparing the label.
@@ -56,12 +57,13 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 ### Print with confidence
 
-- **Get the size right.** Start at **4 × 6 inches** or any size; ThermalPrint explains printer media and matches the output to it. Wide labels can be designed on their side and rotated 90° when they print.
+- **Get the size right.** Type the product number on the box, such as DYMO 30252, Brother DK-1201, or Avery 5160, and the label takes that size. Or start at **4 × 6 inches** or any size; ThermalPrint explains printer media and matches the output to it. Wide labels can be designed on their side and rotated 90° when they print.
 - **Print Center in three tabs:** **Printer** with a step-by-step setup assistant, **Label stock** profiles you switch, update, and delete from an always-visible **Active profile** menu, and **Recent prints** with confirmed reprints.
 - **Any paper your printer supports.** Label sizes on thermal printers, and Letter, Legal, A4, and more on office printers.
 - **Round labels too.** Round die-cut stickers, such as 2 inch circle thermal labels, print as a circle inside the square stock: the corners stay white and print nothing, and the diameter is set in one step from 1 in to 4 in, in the sizes these rolls are sold in.
 - **Lettering that follows the rim.** Any text can curve along an arc, with a radius and start and end angles, so words run around the edge of a round label.
-- **Print many at once.** Numbered runs, several labels on one sheet of any paper size, and one label per row of a spreadsheet.
+- **Print many at once.** Numbered runs, several labels on one sheet of any paper size, and one label per row of an Excel, LibreOffice, or CSV spreadsheet, read directly with no export step.
+- **Serial numbers that carry on.** Each print moves the design's serial number past the last one printed, so the next run starts where this one ended. One checkbox turns it off.
 - **Print or export.** Print to a configured system printer, or save a PDF, PNG, SVG, or raster ZPL or TSPL. Zebra-compatible and TSPL shipping printers can also be sent ZPL or TSPL directly.
 
 ### Made for everyone
@@ -146,7 +148,9 @@ Run these from the download folder, keeping only the RPM matching your Fedora re
 
 | Task | Supported formats or options |
 | --- | --- |
-| Import | PDF, PNG, JPEG, TIFF, BMP, WebP; multipage PDFs join the queue; CSV, semicolon, or tab-separated tables for batch printing |
+| Import | PDF, PNG, JPEG, TIFF, BMP, WebP, and ZPL label files (drawn with their barcodes, including MaxiCode); multipage PDFs and multi-label ZPL files join the queue |
+| Batch printing | Excel (XLSX, XLSM, XLSB, XLS) and LibreOffice (ODS) workbooks with a sheet picker; CSV, semicolon, or tab-separated tables |
+| Label stock | Built-in DYMO LabelWriter, Brother DK, direct thermal, and Avery Letter and A4 sizes, found by the product number on the box |
 | Editable designs | Versioned `.thermalprint` files with embedded images |
 | Barcodes | Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, ITF, Codabar, Data Matrix, GS1-128, GS1 Data Matrix, QR |
 | Output | PDF, PNG; design SVG with embedded raster output; raster ZPL and TSPL |

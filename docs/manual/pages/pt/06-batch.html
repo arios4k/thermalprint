@@ -1,11 +1,11 @@
 <!--
 title: Impressão em lote
 group: The app
-summary: Combine uma planilha em um design e imprima uma etiqueta por linha, com visualização e verificação de segurança.
+summary: Combine uma planilha do Excel, LibreOffice ou CSV com um design e imprima uma etiqueta por linha, com visualização e verificação de segurança.
 -->
 <p>A impressão em lote preenche um desenho de etiqueta com as linhas de uma planilha e imprime uma etiqueta por linha. Use-o para endereços de clientes, SKUs de produtos, etiquetas de ativos, adesivos com número de série ou qualquer coisa em que o layout permaneça o mesmo e as palavras mudem.</p>
 
-{{figure:batch-pt|A janela Impressão em lote de CSV mostrando o arquivo carregado, uma visualização de linha de uma etiqueta do cliente e o botão Imprimir 3 etiquetas|A janela do lote: o resumo do arquivo, uma visualização ao vivo da linha escolhida e o botão Imprimir.}}
+{{figure:batch-pt|A janela Imprimir em lote de uma planilha mostrando o arquivo carregado, uma visualização de linha de uma etiqueta de cliente e o botão Imprimir 3 etiquetas|A janela do lote: o arquivo e a planilha, uma visualização ao vivo da linha escolhida e o botão Imprimir.}}
 
 <h2>Rótulos numerados sem planilha</h2>
 <p>Para imprimir uma série de números, como 100 a 195 em passos de 5, use <strong>Arquivo → Imprimir um intervalo de números…</strong> no Designer. Consulte <a href="designer.html">Editor de etiquetas</a>.</p>
@@ -13,8 +13,8 @@ summary: Combine uma planilha em um design e imprima uma etiqueta por linha, com
 <h2>Como funciona em três etapas</h2>
 <ol>
   <li><strong>Coloque espaços reservados em seu design.</strong> No <a href="designer.html">Editor de etiquetas</a>, digite <code>${ColumnName}</code> onde quer que um valor deva estar, em texto, código de barras ou conteúdo QR.</li>
-  <li><strong>Prepare um arquivo CSV</strong> cuja primeira linha nomeie as colunas.</li>
-  <li><strong>Abra a janela do lote</strong> com <strong>Arquivo → Impressão em lote de CSV…</strong>, escolha o arquivo, verifique a visualização e imprima.</li>
+  <li><strong>Prepare uma planilha</strong> no Excel, no LibreOffice ou como arquivo CSV, cuja primeira linha nomeie as colunas.</li>
+  <li><strong>Abra a janela do lote</strong> com <strong>Arquivo → Imprimir em lote de uma planilha…</strong>, escolha o arquivo, verifique a visualização e imprima.</li>
 </ol>
 
 <h2>Etapa 1: espaços reservados no design</h2>
@@ -32,8 +32,8 @@ summary: Combine uma planilha em um design e imprima uma etiqueta por linha, com
   <li><code>${date}</code> e <code>${serial}</code> mantêm o seu significado habitual, incluindo as versões formatadas <code>${date:%d/%m/%Y}</code> e <code>${serial:4}</code>, que nunca são confundidas com nomes de colunas. Em um lote, <code>${serial}</code> começa no número de série do desenho e aumenta um por linha.</li>
 </ul>
 
-<h2>Etapa 2: o arquivo CSV</h2>
-<p>Exporte um CSV do seu programa de planilhas (<em>Arquivo → Salvar como → CSV</em>). Aqui está um pequeno exemplo:</p>
+<h2 id="the-spreadsheet">Etapa 2: a planilha</h2>
+<p>Use sua planilha como ela está. O ThermalPrint lê diretamente pastas de trabalho do Excel (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>) e do LibreOffice ou OpenOffice (<code>.ods</code>), além de arquivos CSV. Coloque os nomes das colunas na primeira linha e uma etiqueta por linha abaixo. Aqui está um pequeno exemplo, mostrado como CSV:</p>
 <pre><code>Name,City,SKU
 Ada Lovelace,London,SKU-1001
 Grace Hopper,New York,SKU-1002
@@ -45,14 +45,22 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>Valores com vírgulas ou quebras de linha</td><td>Coloque-os entre aspas duplas, como <code>"Smith, Jo"</code>. Os programas de planilha fazem isso por você.</td></tr>
   <tr><td>Linhas curtas ou vazias</td><td>Células ausentes são impressas em branco. Linhas completamente vazias são ignoradas.</td></tr>
   <tr><td>Espaços</td><td>Os espaços ao redor de um valor são cortados.</td></tr>
-  <tr><td>Limites</td><td>Até 500 linhas, 64 colunas e 2 MB por arquivo. Divida listas maiores em vários arquivos.</td></tr>
-  <tr><td>Tipos de arquivo</td><td><code>.csv</code>, <code>.tsv</code> ou <code>.txt</code>. Uma marca de ordem de bytes no início (adicionada por algumas exportações do Excel) é tratada.</td></tr>
+  <tr><td>Limites</td><td>Até 500 linhas e 64 colunas. Um arquivo CSV pode ter até 2 MB e uma pasta de trabalho até 20 MB. Divida listas maiores em vários arquivos.</td></tr>
+  <tr><td>Tipos de arquivo</td><td>Pastas de trabalho: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>, <code>.ods</code>. Texto: <code>.csv</code>, <code>.tsv</code> ou <code>.txt</code>; uma marca de ordem de bytes no início (adicionada por algumas exportações do Excel) é tratada.</td></tr>
 </table>
+
+<h2 id="workbooks">Pastas de trabalho do Excel e do LibreOffice</h2>
+<ul>
+  <li><strong>Escolha a planilha.</strong> Quando uma pasta de trabalho tem mais de uma planilha, aparece uma lista <strong>Planilha</strong> na janela do lote. Ela começa na primeira planilha; escolha outra e a visualização e as verificações se atualizam na hora. Planilhas ocultas não aparecem.</li>
+  <li><strong>Os valores são impressos como você os vê.</strong> Números inteiros saem sem casa decimal (<code>1001</code>, não <code>1001.0</code>), datas como <code>2026-12-31</code>, ou <code>2026-12-31 14:30</code> com hora, e fórmulas imprimem o último resultado calculado.</li>
+  <li><strong>Guarde zeros à esquerda como texto.</strong> Um CEP ou SKU como <code>00501</code> perde os zeros quando a planilha o armazena como número. Formate essa coluna como texto antes de digitar os valores.</li>
+  <li><strong>Senhas.</strong> Uma pasta de trabalho protegida por senha não pode ser aberta. Salve uma cópia sem a senha.</li>
+</ul>
 
 <h2>Etapa 3: a janela do lote</h2>
 <ol>
-  <li>Abra <strong>Arquivo → Impressão em lote de CSV…</strong> no Editor de etiquetas.</li>
-  <li>Pressione <strong>Escolher arquivo CSV…</strong> e escolha seu arquivo. A janela mostra <em>customers.csv · 3 linhas · 3 colunas</em>.</li>
+  <li>Abra <strong>Arquivo → Imprimir em lote de uma planilha…</strong> no Editor de etiquetas.</li>
+  <li>Pressione <strong>Escolher planilha…</strong> e escolha seu arquivo. A janela mostra <em>customers.csv · 3 linhas · 3 colunas</em>. Em uma pasta de trabalho com várias planilhas, escolha uma na lista <strong>Planilha</strong>.</li>
   <li>Leia as mensagens abaixo:
     <ul>
       <li>Uma mensagem <strong>vermelha</strong> significa que o design usa um espaço reservado para o qual o arquivo não possui coluna, como <em>O design usa ${Phone}, mas o arquivo não possui coluna com esse nome</em>. A impressão fica desativada até que você corrija o nome.</li>
@@ -70,6 +78,7 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <li><strong>Cada linha é verificada primeiro.</strong> O ThermalPrint desenha todas as etiquetas antes de enviar qualquer coisa. Se alguma linha tiver problema, <em>nada é impresso</em> e a mensagem nomeia as linhas, por exemplo <em>Linha 2: EAN-13:… </em>. Corrija os dados e tente novamente.</li>
   <li>As etiquetas são então enviadas em ordem para a impressora escolhida no Central de impressão, utilizando sua mídia, resolução e cópias. Os deslocamentos de alinhamento também se aplicam.</li>
   <li>Se algo der errado no meio do processo, o lote será interrompido e informará em qual linha ele parou.</li>
+  <li>Com <strong>Continuar a numeração após cada impressão</strong> ligado (guia Etiqueta), <code>${serial}</code> passa da última linha impressa, então o próximo lote continua de onde este parou. Consulte <a href="designer.html#label-tab">Configurações da etiqueta</a>.</li>
   <li>Com <em>Imprimir usando ZPL bruto</em> ou <em>Imprimir usando TSPL bruto</em> escolhido (menu Exportar), as etiquetas são enviadas nessa linguagem de impressora em vez de PDF.</li>
   <li>Se o <a href="designer.html#label-footer">rodapé da etiqueta</a> estiver ativado, ele será adicionado a cada etiqueta onde o design deixar espaço para ele, exatamente como para uma única impressão.</li>
   <li>Embora um código de barras ou código QR se sobreponha a outro objeto no design, o lote não é impresso. Afaste os objetos primeiro; consulte <a href="designer.html#overlap-warning">Quando um código se sobrepõe a outro objeto</a>.</li>
@@ -86,4 +95,6 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>O arquivo tem um cabeçalho, mas não há linhas de dados</td><td>Adicione pelo menos uma linha abaixo do cabeçalho.</td></tr>
   <tr><td>Linha N:… código de barras inválido</td><td>O valor nessa linha não é adequado ao tipo de código de barras. Veja as <a href="barcodes.html">regras para cada tipo</a>. Um caso comum é um EAN-13 com o número errado de dígitos.</td></tr>
   <tr><td>Os personagens parecem errados</td><td>Salve o arquivo como CSV UTF-8. Caracteres que não possuem a fonte do texto não podem ser desenhados; as fontes integradas não incluem chinês, japonês ou coreano, por exemplo.</td></tr>
+  <tr><td>Não é uma pasta de trabalho do Excel ou do LibreOffice, ou está danificada ou protegida por senha</td><td>Abra o arquivo no seu programa de planilhas, remova a senha e salve-o de novo. Você também pode salvar a planilha como CSV.</td></tr>
+  <tr><td>A pasta de trabalho não tem planilhas</td><td>O arquivo contém apenas gráficos ou planilhas ocultas. Adicione uma planilha visível com seus dados.</td></tr>
 </table>

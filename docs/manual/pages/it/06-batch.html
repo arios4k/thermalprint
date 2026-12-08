@@ -1,11 +1,11 @@
 <!--
 title: Stampa in serie
 group: The app
-summary: Unisci un foglio di calcolo in un disegno e stampa un'etichetta per riga, con un'anteprima e un controllo di sicurezza.
+summary: Unisci un foglio di calcolo Excel, LibreOffice o CSV a un modello e stampa un’etichetta per riga, con anteprima e controllo di sicurezza.
 -->
 <p>La stampa in batch riempie un progetto di etichetta con le righe di un foglio di calcolo e stampa un'etichetta per riga. Utilizzalo per indirizzi di clienti, SKU di prodotti, tag di risorse, adesivi con numeri di serie o qualsiasi cosa in cui il layout rimane lo stesso e le parole cambiano.</p>
 
-{{figure:batch-it|La finestra Stampa batch da CSV che mostra il file caricato, un'anteprima della riga di un'etichetta cliente e il pulsante Stampa 3 etichette|La finestra batch: il riepilogo del file, un'anteprima in tempo reale della riga scelta e il pulsante Stampa.}}
+{{figure:batch-it|La finestra Stampa in serie da un foglio di calcolo con il file caricato, l'anteprima della riga di un'etichetta cliente e il pulsante Stampa 3 etichette|La finestra della stampa in serie: il file e il foglio, un'anteprima in tempo reale della riga scelta e il pulsante Stampa.}}
 
 <h2>Etichette numerate senza foglio di calcolo</h2>
 <p>Per stampare una sequenza di numeri, ad esempio da 100 a 195 in passaggi di 5, utilizza invece <strong>File → Stampa un intervallo di numeri...</strong> nel Designer. Vedi <a href="designer.html">Designer etichette</a>.</p>
@@ -13,8 +13,8 @@ summary: Unisci un foglio di calcolo in un disegno e stampa un'etichetta per rig
 <h2>Come funziona in tre passaggi</h2>
 <ol>
   <li><strong>Inserisci segnaposto nel tuo design.</strong> Nel <a href="designer.html">Designer etichette</a>, digita <code>${ColumnName}</code> ovunque dovrebbe andare un valore, nel testo, nel codice a barre o nel contenuto QR.</li>
-  <li><strong>Prepara un file CSV</strong> la cui prima riga nomina le colonne.</li>
-  <li><strong>Apri la finestra batch</strong> con <strong>File → Stampa batch da CSV...</strong>, scegli il file, controlla l'anteprima e stampa.</li>
+  <li><strong>Prepara un foglio di calcolo</strong> in Excel, LibreOffice o come file CSV, la cui prima riga dà il nome alle colonne.</li>
+  <li><strong>Apri la finestra della stampa in serie</strong> con <strong>File → Stampa in serie da un foglio di calcolo…</strong>, scegli il file, controlla l'anteprima e stampa.</li>
 </ol>
 
 <h2>Passaggio 1: segnaposto nel design</h2>
@@ -32,8 +32,8 @@ summary: Unisci un foglio di calcolo in un disegno e stampa un'etichetta per rig
   <li><code>${date}</code> e <code>${serial}</code> mantengono il loro significato abituale, comprese le versioni formattate <code>${date:%d/%m/%Y}</code> e <code>${serial:4}</code>, che non vengono mai confuse con i nomi delle colonne. In un batch, <code>${serial}</code> inizia dal numero di serie del disegno e aumenta di uno per riga.</li>
 </ul>
 
-<h2>Passaggio 2: il file CSV</h2>
-<p>Esporta un CSV dal tuo programma di fogli di calcolo (<em>File → Salva con nome → CSV</em>). Ecco un piccolo esempio:</p>
+<h2 id="the-spreadsheet">Passaggio 2: il foglio di calcolo</h2>
+<p>Usa il foglio di calcolo così com’è. ThermalPrint legge direttamente le cartelle di lavoro di Excel (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>) e di LibreOffice o OpenOffice (<code>.ods</code>), oltre ai file CSV. Metti i nomi delle colonne nella prima riga e un’etichetta per riga sotto. Ecco un piccolo esempio, mostrato come CSV:</p>
 <pre><code>Name,City,SKU
 Ada Lovelace,London,SKU-1001
 Grace Hopper,New York,SKU-1002
@@ -45,14 +45,22 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>Valori con virgole o interruzioni di riga</td><td>Mettili tra virgolette doppie, come <code>"Smith, Jo"</code>. I programmi per fogli di calcolo lo fanno per te.</td></tr>
   <tr><td>Righe corte o vuote</td><td>Le celle mancanti vengono stampate come vuote. Le righe completamente vuote vengono saltate.</td></tr>
   <tr><td>Spazi</td><td>Gli spazi attorno a un valore vengono tagliati.</td></tr>
-  <tr><td>Limiti</td><td>Fino a 500 righe, 64 colonne e 2 MB per file. Dividi elenchi più grandi in più file.</td></tr>
-  <tr><td>Tipi di file</td><td><code>.csv</code>, <code>.tsv</code> o <code>.txt</code>. Viene gestito un segno di ordine dei byte all'inizio (aggiunto da alcune esportazioni Excel).</td></tr>
+  <tr><td>Limiti</td><td>Fino a 500 righe e 64 colonne. Un file CSV può arrivare a 2 MB e una cartella di lavoro a 20 MB. Dividi gli elenchi più grandi in più file.</td></tr>
+  <tr><td>Tipi di file</td><td>Cartelle di lavoro: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>, <code>.ods</code>. Testo: <code>.csv</code>, <code>.tsv</code> o <code>.txt</code>; un indicatore dell’ordine dei byte all’inizio (aggiunto da alcune esportazioni di Excel) viene gestito.</td></tr>
 </table>
+
+<h2 id="workbooks">Cartelle di lavoro di Excel e LibreOffice</h2>
+<ul>
+  <li><strong>Scegli il foglio.</strong> Quando una cartella di lavoro ha più fogli, nella finestra compare un elenco <strong>Foglio</strong>. Parte dal primo foglio; scegline un altro e anteprima e controlli si aggiornano subito. I fogli nascosti non sono elencati.</li>
+  <li><strong>I valori si stampano come li vedi.</strong> I numeri interi si stampano senza decimali (<code>1001</code>, non <code>1001.0</code>), le date come <code>2026-12-31</code>, o <code>2026-12-31 14:30</code> con l’ora, e le formule stampano l’ultimo risultato calcolato.</li>
+  <li><strong>Tieni gli zeri iniziali come testo.</strong> Un CAP o uno SKU come <code>00501</code> perde gli zeri quando il foglio lo salva come numero. Formatta quella colonna come testo prima di digitare i valori.</li>
+  <li><strong>Password.</strong> Una cartella di lavoro protetta da password non si può aprire. Salvane una copia senza password.</li>
+</ul>
 
 <h2>Passaggio 3: la finestra batch</h2>
 <ol>
-  <li>Apri <strong>File → Stampa batch da CSV…</strong> in Editor etichette.</li>
-  <li>Premi <strong>Scegli file CSV…</strong> e scegli il tuo file. La finestra mostra <em>customers.csv · 3 righe · 3 colonne</em>.</li>
+  <li>Apri <strong>File → Stampa in serie da un foglio di calcolo…</strong> in Editor etichette.</li>
+  <li>Premi <strong>Scegli foglio di calcolo…</strong> e scegli il tuo file. La finestra mostra <em>customers.csv · 3 righe · 3 colonne</em>. In una cartella di lavoro con più fogli, scegline uno dall’elenco <strong>Foglio</strong>.</li>
   <li>Leggi i messaggi sottostanti:
     <ul>
       <li>Un messaggio <strong>rosso</strong> indica che il design utilizza un segnaposto per il quale il file non ha colonne, ad esempio <em>Il design utilizza ${Phone} ma il file non ha colonne con quel nome</em>. La stampa è disabilitata finché non correggi il nome.</li>
@@ -70,6 +78,7 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <li><strong>Ogni riga viene controllata per prima.</strong> ThermalPrint disegna tutte le etichette prima di inviare qualsiasi cosa. Se una qualsiasi riga presenta un problema, <em>non viene stampato nulla</em> e il messaggio nomina le righe, ad esempio <em>Riga 2: EAN-13: … </em>. Correggi i dati e riprova.</li>
   <li>Le etichette vengono quindi inviate in ordine alla stampante scelta in Centro stampa, utilizzando i relativi supporti, risoluzione e copie. Si applicano anche gli offset di allineamento.</li>
   <li>Se qualcosa va storto durante il processo, il batch si ferma e ti dice in quale riga si è fermato.</li>
+  <li>Con <strong>Continua la numerazione dopo ogni stampa</strong> attivo (scheda Etichetta), <code>${serial}</code> passa oltre l’ultima riga stampata, così la stampa in serie successiva riprende da dove si è fermata questa. Vedi <a href="designer.html#label-tab">Impostazioni dell’etichetta</a>.</li>
   <li>Se si sceglie <em>Stampa utilizzando ZPL raw</em> o <em>Stampa utilizzando TSPL raw</em> (menu Esporta), le etichette vengono inviate in quel linguaggio della stampante anziché in PDF.</li>
   <li>Se il <a href="designer.html#label-footer">piè di pagina</a> è attivo, viene aggiunto a ciascuna etichetta dove il disegno lascia spazio, esattamente come per una singola stampa.</li>
   <li>Mentre un codice a barre o un codice QR si sovrappone a un altro oggetto nel disegno, il batch non viene stampato. Prima allontana gli oggetti; vedi <a href="designer.html#overlap-warning">Quando un codice si sovrappone a un altro oggetto</a>.</li>
@@ -86,4 +95,6 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>Il file ha un'intestazione ma nessuna riga di dati</td><td>Aggiungi almeno una riga sotto l'intestazione.</td></tr>
   <tr><td>Riga N: … codice a barre non valido</td><td>Il valore in quella riga non è adatto al tipo di codice a barre. Consulta le <a href="barcodes.html">regole per ogni tipo</a>. Un caso comune è un EAN-13 con il numero sbagliato di cifre.</td></tr>
   <tr><td>I caratteri sembrano sbagliati</td><td>Salva il file come CSV UTF-8. I caratteri che non sono presenti nel font del testo non possono essere disegnati; i caratteri incorporati non includono cinese, giapponese o coreano, ad esempio.</td></tr>
+  <tr><td>Non è una cartella di lavoro di Excel o LibreOffice, oppure è danneggiata o protetta da password</td><td>Apri il file nel programma per fogli di calcolo, rimuovi la password e salvalo di nuovo. Puoi anche salvare il foglio come CSV.</td></tr>
+  <tr><td>La cartella di lavoro non ha fogli di lavoro</td><td>Il file contiene solo grafici o fogli nascosti. Aggiungi un foglio visibile con i tuoi dati.</td></tr>
 </table>

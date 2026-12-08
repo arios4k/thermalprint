@@ -15,6 +15,21 @@ pub struct Table {
     pub rows: Vec<Vec<String>>,
 }
 
+/// The largest workbook accepted. Workbooks are compressed, so they hold about as many
+/// rows as a much smaller text export.
+pub const MAX_WORKBOOK_BYTES: usize = 20_000_000;
+/// File extensions read as workbooks rather than as text.
+pub const WORKBOOK_EXTENSIONS: [&str; 5] = ["xlsx", "xlsm", "xlsb", "xls", "ods"];
+
+/// Whether a file name is an Excel or LibreOffice workbook.
+pub fn is_workbook(name: &str) -> bool {
+    name.rsplit_once('.').is_some_and(|(_, extension)| {
+        WORKBOOK_EXTENSIONS
+            .iter()
+            .any(|known| known.eq_ignore_ascii_case(extension))
+    })
+}
+
 /// Parse CSV, semicolon-, or tab-separated text. The first row names the columns.
 pub fn parse_table(bytes: &[u8]) -> Result<Table> {
     if bytes.len() > MAX_BYTES {
@@ -36,13 +51,160 @@ pub fn parse_table(bytes: &[u8]) -> Result<Table> {
     let mut reader = csv::ReaderBuilder::new()
         .delimiter(delimiter)
         .flexible(true)
+        .has_headers(false)
         .from_reader(bytes);
-    let headers: Vec<String> = reader
-        .headers()
-        .context(crate::i18n::tr("Could not read the header row"))?
+    let mut rows = Vec::new();
+    for (index, record) in reader.records().enumerate() {
+        let record = record.context(crate::i18n::tr(if index == 0 {
+            "Could not read the header row"
+        } else {
+            "Could not read a data row"
+        }))?;
+        rows.push(record.iter().map(str::to_owned).collect::<Vec<_>>());
+        // The header and one row past the limit are enough to report a file that is too long.
+        if rows.len() > MAX_ROWS + 2 {
+            break;
+        }
+    }
+    table_from_rows(rows)
+}
+
+/// The worksheets of an Excel (.xlsx, .xlsm, .xlsb, .xls) or LibreOffice (.ods) workbook,
+/// in the workbook's order. Hidden sheets and chart sheets are left out.
+pub fn workbook_sheets(bytes: &[u8]) -> Result<Vec<String>> {
+    use calamine::{Reader, SheetType, SheetVisible};
+    let workbook = open_workbook(bytes)?;
+    let sheets: Vec<String> = workbook
+        .sheets_metadata()
         .iter()
-        .map(|h| h.trim().to_owned())
+        .filter(|sheet| sheet.typ == SheetType::WorkSheet && sheet.visible == SheetVisible::Visible)
+        .map(|sheet| sheet.name.clone())
         .collect();
+    if sheets.is_empty() {
+        bail!("{}", crate::i18n::tr("The workbook has no worksheets"));
+    }
+    Ok(sheets)
+}
+
+/// One worksheet of a workbook as a table. The first row names the columns. Numbers are
+/// written as the spreadsheet shows them without formatting, so 12345 stays 12345 rather
+/// than 12345.0, and dates are written as 2026-12-31.
+pub fn parse_workbook(bytes: &[u8], sheet: &str) -> Result<Table> {
+    use calamine::Reader;
+    let mut workbook = open_workbook(bytes)?;
+    let range = workbook.worksheet_range(sheet).map_err(|error| {
+        anyhow::anyhow!(
+            "{}",
+            crate::i18n::trf!(
+                "Could not read the sheet {sheet}: {error}",
+                sheet = sheet,
+                error = error
+            )
+        )
+    })?;
+    let rows = range
+        .rows()
+        .take(MAX_ROWS + 2)
+        .map(|row| row.iter().map(cell_text).collect::<Vec<_>>())
+        .collect::<Vec<_>>();
+    table_from_rows(rows)
+}
+
+fn open_workbook(bytes: &[u8]) -> Result<calamine::Sheets<std::io::Cursor<&[u8]>>> {
+    if bytes.len() > MAX_WORKBOOK_BYTES {
+        bail!(
+            "{}",
+            crate::i18n::trf!(
+                "The file is larger than {value} MB",
+                value = MAX_WORKBOOK_BYTES / 1_000_000
+            )
+        );
+    }
+    calamine::open_workbook_auto_from_rs(std::io::Cursor::new(bytes)).map_err(|_| {
+        anyhow::anyhow!(
+            "{}",
+            crate::i18n::tr(
+                "This is not an Excel or LibreOffice workbook, or it is damaged or protected with a password"
+            )
+        )
+    })
+}
+
+/// A cell as text, the way a label should show it.
+fn cell_text(cell: &calamine::Data) -> String {
+    use calamine::{Data, DataType};
+    match cell {
+        Data::Empty | Data::Error(_) => String::new(),
+        Data::String(text) => text.clone(),
+        Data::Int(number) => number.to_string(),
+        Data::Float(number) => number_text(*number),
+        Data::Bool(value) => if *value { "TRUE" } else { "FALSE" }.into(),
+        Data::DateTimeIso(text) | Data::DurationIso(text) => text.clone(),
+        Data::DateTime(value) => match cell.as_datetime() {
+            Some(moment) if !value.is_duration() => {
+                if moment.time() == chrono::NaiveTime::MIN {
+                    moment.format("%Y-%m-%d").to_string()
+                } else {
+                    moment.format("%Y-%m-%d %H:%M").to_string()
+                }
+            }
+            _ => number_text(value.as_f64()),
+        },
+    }
+}
+
+/// Whole numbers without a decimal point, and other numbers in their shortest exact form.
+fn number_text(number: f64) -> String {
+    if number.fract() == 0.0 && number.abs() < 1e15 {
+        format!("{number:.0}")
+    } else {
+        number.to_string()
+    }
+}
+
+/// Check rows read from any kind of file and make a table of them. The first row names the
+/// columns. Trailing columns with no name and no data, which spreadsheets often keep after
+/// formatting, are dropped.
+fn table_from_rows(rows: Vec<Vec<String>>) -> Result<Table> {
+    let mut rows = rows.into_iter();
+    let Some(header_row) = rows.next() else {
+        bail!("{}", crate::i18n::tr("Could not read the header row"));
+    };
+    let mut headers: Vec<String> = header_row.iter().map(|h| h.trim().to_owned()).collect();
+    let mut data: Vec<Vec<String>> = Vec::new();
+    for row in rows {
+        let row: Vec<String> = row.iter().map(|c| c.trim().to_owned()).collect();
+        if row.iter().all(String::is_empty) {
+            continue;
+        }
+        data.push(row);
+        if data.len() > MAX_ROWS {
+            bail!(
+                "{}",
+                crate::i18n::trf!(
+                    "More than {MAX_ROWS} rows. Split the file into smaller batches",
+                    MAX_ROWS = MAX_ROWS
+                )
+            );
+        }
+    }
+    // The widest row decides how many columns there are; a named column needs no data.
+    let width = data
+        .iter()
+        .map(|row| {
+            row.iter()
+                .rposition(|cell| !cell.is_empty())
+                .map_or(0, |last| last + 1)
+        })
+        .chain(std::iter::once(
+            headers
+                .iter()
+                .rposition(|h| !h.is_empty())
+                .map_or(0, |last| last + 1),
+        ))
+        .max()
+        .unwrap_or(0);
+    headers.resize(width, String::new());
     if headers.is_empty() || headers.iter().all(String::is_empty) {
         bail!("{}", crate::i18n::tr("The first row must name the columns"));
     }
@@ -67,32 +229,19 @@ pub fn parse_table(bytes: &[u8]) -> Result<Table> {
             );
         }
     }
-    let mut rows = Vec::new();
-    for record in reader.records() {
-        let record = record.context(crate::i18n::tr("Could not read a data row"))?;
-        let mut row: Vec<String> = record.iter().map(|c| c.trim().to_owned()).collect();
+    for row in &mut data {
         row.resize(headers.len(), String::new());
-        if row.iter().all(String::is_empty) {
-            continue;
-        }
-        rows.push(row);
-        if rows.len() > MAX_ROWS {
-            bail!(
-                "{}",
-                crate::i18n::trf!(
-                    "More than {MAX_ROWS} rows. Split the file into smaller batches",
-                    MAX_ROWS = MAX_ROWS
-                )
-            );
-        }
     }
-    if rows.is_empty() {
+    if data.is_empty() {
         bail!(
             "{}",
             crate::i18n::tr("The file has a header but no data rows")
         );
     }
-    Ok(Table { headers, rows })
+    Ok(Table {
+        headers,
+        rows: data,
+    })
 }
 
 fn contents_mut(element: &mut Element) -> Option<&mut String> {
@@ -416,5 +565,48 @@ mod tests {
         let problems = preflight_with("Label", 2, 203, |i| apply_range(&bad, 1, 1, i)).unwrap_err();
         assert_eq!(problems.len(), 2);
         assert!(problems[0].starts_with("Label 1:"));
+    }
+
+    #[test]
+    fn workbooks_list_visible_sheets_and_read_cells_as_labels_show_them() {
+        let xlsx = include_bytes!("../tests/fixtures/orders.xlsx");
+        assert_eq!(workbook_sheets(xlsx).unwrap(), ["Orders", "Returns"]);
+        let table = parse_workbook(xlsx, "Orders").unwrap();
+        assert_eq!(table.headers, ["Name", "Zip", "Price", "Shipped"]);
+        assert_eq!(
+            table.rows,
+            [
+                ["Ada Lovelace", "2345", "12.5", "2025-12-31"],
+                ["Bo Diddley", "07001", "3", "2026-01-01"],
+                ["Cy Twombly", "90210", "0.1", ""],
+            ]
+        );
+        let returns = parse_workbook(xlsx, "Returns").unwrap();
+        assert_eq!(returns.rows, [["A-1", "2"]]);
+        let ods = include_bytes!("../tests/fixtures/labels.ods");
+        assert_eq!(workbook_sheets(ods).unwrap(), ["Labels"]);
+        let table = parse_workbook(ods, "Labels").unwrap();
+        assert_eq!(table.headers, ["Name", "Code"]);
+        assert_eq!(table.rows, [["Ada", "1001"], ["Bo", "1002"]]);
+    }
+
+    #[test]
+    fn workbook_files_are_told_apart_and_bad_ones_explained() {
+        assert!(is_workbook("Orders.XLSX"));
+        assert!(is_workbook("list.ods"));
+        assert!(!is_workbook("list.csv"));
+        assert!(!is_workbook("xlsx"));
+        assert!(workbook_sheets(b"Name\nAda\n").is_err());
+        assert!(
+            parse_workbook(include_bytes!("../tests/fixtures/orders.xlsx"), "Missing").is_err()
+        );
+    }
+
+    #[test]
+    fn empty_trailing_columns_are_dropped_but_unnamed_data_is_not() {
+        let table = parse_table(b"Name,,\nAda,,\n").unwrap();
+        assert_eq!(table.headers, ["Name"]);
+        assert_eq!(table.rows, [["Ada"]]);
+        assert!(parse_table(b"Name,\nAda,extra\n").is_err());
     }
 }
