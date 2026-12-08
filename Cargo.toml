@@ -30,10 +30,11 @@ base64 = "0.22"
 chrono = { version = "0.4", default-features = false, features = ["clock"] }
 datamatrix = "0.3.3"
 csv = "1"
+calamine = { version = "0.40", default-features = false, features = ["dates"] }
 tray-icon = { version = "0.26.1", default-features = false, features = ["ksni"] }
 sha2 = "0.10"
 fs2 = "0.4"
-rxing = { version = "0.9.3", default-features = false, features = ["encoding_rs", "decoders", "full_barcode_format_support", "multi_barcode_readers"] }
+rxing = { version = "0.9.3", default-features = false, features = ["encoding_rs", "encoders", "decoders", "full_barcode_format_support", "multi_barcode_readers"] }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 zbus = "5.19"

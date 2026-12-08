@@ -547,6 +547,10 @@ pub struct LabelDocument {
     /// outside that circle prints white.
     #[serde(default, skip_serializing_if = "is_rectangle_label")]
     pub shape: LabelShape,
+    /// Print every run from the same serial number. Normally the serial number moves past the
+    /// last number printed, so the next print continues where the last one ended.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub keep_serial: bool,
 }
 pub const DEFAULT_AUTO_MARGIN_MM: f32 = 2.;
 fn default_auto_margin() -> f32 {
@@ -575,7 +579,20 @@ impl LabelDocument {
             rotated_printing: false,
             rotate_counterclockwise: false,
             shape: LabelShape::Rectangle,
+            keep_serial: false,
         }
+    }
+    /// Whether any text, barcode, or QR content uses `${serial}`.
+    pub fn uses_serial(&self) -> bool {
+        self.objects.iter().any(|o| match &o.element {
+            Element::Text { text, .. } => text.contains("${serial"),
+            Element::Barcode { data, .. } | Element::Qr { data } => data.contains("${serial"),
+            _ => false,
+        })
+    }
+    /// The serial number after printing `printed` labels numbered from `start` by `step`.
+    pub fn serial_after(start: u64, step: u64, printed: u64) -> u64 {
+        start.saturating_add(step.saturating_mul(printed))
     }
     /// The label as the printer sees it, width × length in millimeters: the canvas, or for
     /// rotated printing the canvas rotated to fit the stock.

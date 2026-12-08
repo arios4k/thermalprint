@@ -39,13 +39,26 @@ enum PendingAction {
     Close,
 }
 
-/// The CSV merge window: the loaded table and which row is previewed.
+/// The spreadsheet merge window: the loaded table and which row is previewed.
+#[derive(Default)]
 struct BatchState {
     file: String,
     table: Option<crate::batch::Table>,
     error: Option<String>,
     row: usize,
     preview: Option<(usize, egui::TextureHandle)>,
+    /// An Excel or LibreOffice workbook stays loaded so another sheet can be picked.
+    workbook: Option<Vec<u8>>,
+    sheets: Vec<String>,
+    sheet: usize,
+}
+
+/// How far a running print job has got through a run of `${serial}` labels, so the design's
+/// serial number can continue after the last label that was sent.
+struct SerialRun {
+    printed: Arc<std::sync::atomic::AtomicU64>,
+    start: u64,
+    step: u64,
 }
 
 /// The number-range window: serials start, step, and how many labels to print.
@@ -258,6 +271,8 @@ pub struct Designer {
     /// always print one copy, whatever this says.
     copies: u16,
     job: Option<mpsc::Receiver<anyhow::Result<String>>>,
+    /// The `${serial}` run of the print job in progress, if it numbers its labels.
+    serial_run: Option<SerialRun>,
     batch: Option<BatchState>,
     range: Option<RangeState>,
     sheet: Option<SheetState>,
@@ -342,6 +357,7 @@ impl Designer {
             error: false,
             copies: 1,
             job: None,
+            serial_run: None,
             batch: None,
             range: None,
             sheet: None,
@@ -757,9 +773,8 @@ impl Designer {
         self.batch = Some(BatchState {
             file: "customers.csv".into(),
             table: crate::batch::parse_table(csv).ok(),
-            error: None,
             row: 1,
-            preview: None,
+            ..Default::default()
         });
     }
     pub(crate) fn request_copy(&mut self, doc: LabelDocument) {
@@ -1083,6 +1098,51 @@ impl Designer {
                 self.error = true;
             }
         }
+        self.continue_serial();
+    }
+    /// Count the labels of a print job that uses `${serial}`, numbered from `start` by `step`,
+    /// unless the design keeps its serial number. The job adds one for each label it sends.
+    fn count_serials(&mut self, start: u64, step: u64) -> Arc<std::sync::atomic::AtomicU64> {
+        let printed = Arc::new(std::sync::atomic::AtomicU64::new(0));
+        self.serial_run = (self.job.is_none() && self.doc.uses_serial() && !self.doc.keep_serial)
+            .then(|| SerialRun {
+                printed: printed.clone(),
+                start,
+                step,
+            });
+        printed
+    }
+    /// After a print job, move the serial number past the last label it sent, even when the
+    /// job stopped part way, so the next print never repeats a number. A saved design with no
+    /// other changes is saved again, so the count survives closing the app.
+    fn continue_serial(&mut self) {
+        let Some(run) = self.serial_run.take() else {
+            return;
+        };
+        let printed = run.printed.load(std::sync::atomic::Ordering::SeqCst);
+        if printed == 0 {
+            return;
+        }
+        let next = LabelDocument::serial_after(run.start, run.step, printed);
+        if next == self.doc.serial_number {
+            return;
+        }
+        let unchanged = !self.is_modified();
+        self.checkpoint();
+        self.doc.serial_number = next;
+        self.changed();
+        let note = crate::i18n::trf!("Next serial number: {value}", value = next);
+        if unchanged
+            && let Some(path) = self.path.clone()
+            && self.doc.save(&path).is_ok()
+        {
+            self.saved_document = self.doc.clone();
+        }
+        self.status = if self.status.is_empty() {
+            note
+        } else {
+            format!("{} · {note}", self.status)
+        };
     }
     fn export(&mut self, ext: &'static str, dpi: u32) {
         if self.job.is_some() {
@@ -1135,6 +1195,7 @@ impl Designer {
         let settings = self.print_settings(settings);
         let raw = self.raw_language;
         let path = self.path.clone();
+        let printed = self.count_serials(doc.serial_number, 1);
         self.start_job(
             printing::platform_message(
                 crate::i18n::tr("Submitting design to CUPS…"),
@@ -1154,6 +1215,7 @@ impl Designer {
                     )?;
                     printing::submit(&output, &settings, &printer)
                 }?;
+                printed.store(1, std::sync::atomic::Ordering::SeqCst);
                 crate::history::record(
                     crate::history::design_entry(
                         &doc,
@@ -1176,37 +1238,104 @@ impl Designer {
         settings
     }
     fn batch_choose(state: &mut BatchState) {
+        let mut extensions = vec!["csv", "tsv", "txt"];
+        extensions.extend(crate::batch::WORKBOOK_EXTENSIONS);
         let Some(path) = rfd::FileDialog::new()
-            .add_filter(
-                crate::i18n::tr("Spreadsheet export"),
-                &["csv", "tsv", "txt"],
-            )
+            .add_filter(crate::i18n::tr("Spreadsheets"), &extensions)
             .pick_file()
         else {
             return;
         };
-        state.preview = None;
-        state.row = 0;
-        let loaded = std::fs::metadata(&path)
+        let name = path
+            .file_name()
+            .map(|n| n.to_string_lossy().into_owned())
+            .unwrap_or_default();
+        let workbook = crate::batch::is_workbook(&name);
+        let limit = if workbook {
+            crate::batch::MAX_WORKBOOK_BYTES
+        } else {
+            crate::batch::MAX_BYTES
+        };
+        let bytes = std::fs::metadata(&path)
             .map_err(anyhow::Error::from)
             .and_then(|meta| {
-                if meta.len() > crate::batch::MAX_BYTES as u64 {
+                if meta.len() > limit as u64 {
                     anyhow::bail!(
                         "{}",
                         crate::i18n::trf!(
                             "The file is larger than {value} MB",
-                            value = crate::batch::MAX_BYTES / 1_000_000
+                            value = limit / 1_000_000
                         )
                     );
                 }
                 Ok(std::fs::read(&path)?)
-            })
-            .and_then(|bytes| crate::batch::parse_table(&bytes));
-        state.file = path
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_default();
+            });
+        Self::batch_load(state, name, bytes, workbook);
+    }
+    /// Show a chosen file in the merge window. A workbook opens on its first sheet that
+    /// reads as a table, and keeps its other sheets ready to choose.
+    fn batch_load(
+        state: &mut BatchState,
+        file: String,
+        bytes: anyhow::Result<Vec<u8>>,
+        workbook: bool,
+    ) {
+        state.file = file;
+        state.preview = None;
+        state.row = 0;
+        state.workbook = None;
+        state.sheets.clear();
+        state.sheet = 0;
+        let loaded = bytes.and_then(|bytes| {
+            if !workbook {
+                return crate::batch::parse_table(&bytes);
+            }
+            let sheets = crate::batch::workbook_sheets(&bytes)?;
+            let mut first_error = None;
+            let mut found = None;
+            for (index, sheet) in sheets.iter().enumerate() {
+                match crate::batch::parse_workbook(&bytes, sheet) {
+                    Ok(table) => {
+                        found = Some((index, table));
+                        break;
+                    }
+                    Err(error) => {
+                        first_error.get_or_insert(error);
+                    }
+                }
+            }
+            state.sheets = sheets;
+            state.workbook = Some(bytes);
+            match found {
+                Some((index, table)) => {
+                    state.sheet = index;
+                    Ok(table)
+                }
+                None => Err(first_error.unwrap_or_else(|| {
+                    anyhow::anyhow!("{}", crate::i18n::tr("The workbook has no worksheets"))
+                })),
+            }
+        });
         match loaded {
+            Ok(table) => {
+                state.table = Some(table);
+                state.error = None;
+            }
+            Err(error) => {
+                state.table = None;
+                state.error = Some(format!("{error:#}"));
+            }
+        }
+    }
+    /// Read another sheet of the loaded workbook.
+    fn batch_pick_sheet(state: &mut BatchState, sheet: usize) {
+        let (Some(bytes), Some(name)) = (&state.workbook, state.sheets.get(sheet)) else {
+            return;
+        };
+        state.sheet = sheet;
+        state.preview = None;
+        state.row = 0;
+        match crate::batch::parse_workbook(bytes, name) {
             Ok(table) => {
                 state.table = Some(table);
                 state.error = None;
@@ -1618,6 +1747,13 @@ impl Designer {
                     crate::footer::Footer::default()
                 };
                 let margin = settings.safe_margin_mm;
+                // Saving a PDF prints nothing, so it leaves the serial number where it is.
+                let printed = if print {
+                    self.count_serials(first, 1)
+                } else {
+                    Arc::default()
+                };
+                let per_sheet = spec.cells().max(1);
                 self.start_job(crate::i18n::tr("Preparing sheet…"), move || {
                     let outputs = (0..count)
                         .map(|i| {
@@ -1658,6 +1794,11 @@ impl Designer {
                                         )
                                     )
                                 })?;
+                                let on_sheet = per_sheet.min(count - n * per_sheet);
+                                printed.fetch_add(
+                                    on_sheet as u64,
+                                    std::sync::atomic::Ordering::SeqCst,
+                                );
                             }
                             Ok(crate::i18n::trf!(
                                 "Submitted {count} sheet(s). Use Job status to check the queue.",
@@ -1706,11 +1847,17 @@ impl Designer {
                     RichText::new(format!("{} {first} – {last}", crate::i18n::tr("Serials")))
                         .strong(),
                 );
-                let uses_serial = self.doc.objects.iter().any(|o| match &o.element {
-                    Element::Text { text, .. } => text.contains("${serial"),
-                    Element::Barcode { data, .. } | Element::Qr { data } => data.contains("${serial"),
-                    _ => false,
-                });
+                let uses_serial = self.doc.uses_serial();
+                if uses_serial && !self.doc.keep_serial {
+                    ui.label(
+                        RichText::new(crate::i18n::trf!(
+                            "Afterwards the design continues at {value}.",
+                            value = LabelDocument::serial_after(state.start, state.step, state.count as u64)
+                        ))
+                        .small()
+                        .weak(),
+                    );
+                }
                 if !uses_serial {
                     ui.colored_label(
                         Color32::from_rgb(200, 120, 20),
@@ -1747,6 +1894,7 @@ impl Designer {
                 settings,
                 printer,
                 "numbers",
+                (first, step),
             );
             open = false;
         }
@@ -1761,16 +1909,16 @@ impl Designer {
         let mut open = true;
         let mut start = false;
         let printer = printers.iter().find(|p| p.name == settings.printer);
-        egui::Window::new(crate::i18n::tr("Batch print from CSV"))
+        egui::Window::new(crate::i18n::tr("Batch print from a spreadsheet"))
             .open(&mut open)
             .collapsible(false)
             .resizable(true)
             .default_width(480.)
             .show(ctx, |ui| {
                 ui.label(crate::i18n::tr("Put ${column} placeholders in text, barcode, and QR content. Each row of your spreadsheet becomes one label."));
-                ui.label(RichText::new(crate::i18n::tr("Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.")).small().weak());
+                ui.label(RichText::new(crate::i18n::tr("Open an Excel or LibreOffice workbook, or a CSV file. The first row names the columns. Column names are not case-sensitive; ${serial} counts up from the design's serial number.")).small().weak());
                 ui.horizontal(|ui| {
-                    if icon_button(ui, "File", crate::i18n::tr("Choose CSV file…")).clicked() {
+                    if icon_button(ui, "File", crate::i18n::tr("Choose spreadsheet…")).clicked() {
                         Self::batch_choose(&mut state);
                     }
                     if icon_button(ui, "Help", crate::i18n::tr("Help"))
@@ -1780,6 +1928,26 @@ impl Designer {
                         ctx.open_url(egui::OpenUrl::new_tab(crate::help::manual_page("batch.html")));
                     }
                 });
+                if state.sheets.len() > 1 {
+                    let mut picked = None;
+                    ui.horizontal(|ui| {
+                        ui.label(crate::i18n::tr("Sheet"));
+                        egui::ComboBox::from_id_salt("batch-sheet")
+                            .selected_text(state.sheets[state.sheet].clone())
+                            .show_ui(ui, |ui| {
+                                for (index, name) in state.sheets.iter().enumerate() {
+                                    if ui.selectable_label(index == state.sheet, name).clicked() {
+                                        picked = Some(index);
+                                    }
+                                }
+                            })
+                            .response
+                            .accessible_name(crate::i18n::tr("Sheet"));
+                    });
+                    if let Some(index) = picked.filter(|index| *index != state.sheet) {
+                        Self::batch_pick_sheet(&mut state, index);
+                    }
+                }
                 if let Some(error) = &state.error {
                     ui.colored_label(Color32::RED, error);
                 }
@@ -1881,6 +2049,7 @@ impl Designer {
                 settings,
                 printer,
                 crate::i18n::tr("batch of"),
+                (self.doc.serial_number, 1),
             );
             open = false;
         }
@@ -1889,6 +2058,7 @@ impl Designer {
         }
     }
     /// Print a run of labels: every label is rendered first, so nothing is sent if one is bad.
+    #[allow(clippy::too_many_arguments)]
     #[allow(clippy::too_many_arguments)]
     fn run_labels(
         &mut self,
@@ -1899,12 +2069,17 @@ impl Designer {
         settings: &Settings,
         printer: Printer,
         history_word: &'static str,
+        serials: (u64, u64),
     ) {
+        if self.job.is_some() {
+            return;
+        }
         if !self.can_print() {
             self.status = crate::i18n::tr(OVERLAP_PRINT_OFF).into();
             self.error = true;
             return;
         }
+        let printed = self.count_serials(serials.0, serials.1);
         let edge = self.footer_edge_mm(settings);
         let mut settings = settings.clone();
         settings.footer = self.footer.clone();
@@ -1955,6 +2130,7 @@ impl Designer {
                         )
                     )
                 })?;
+                printed.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
             }
             let mut entry =
                 crate::history::design_entry(&original, None, &settings.printer, settings.copies);
@@ -2228,6 +2404,16 @@ impl Designer {
                     ui.add(egui::DragValue::new(&mut self.doc.serial_number))
                         .accessible_name(crate::i18n::tr("Serial variable"));
                 });
+                let mut continues = !self.doc.keep_serial;
+                if ui
+                    .checkbox(&mut continues, crate::i18n::tr("Continue numbering after each print"))
+                    .on_hover_text(crate::i18n::tr("After printing, ${serial} moves past the last number printed, so the next print starts where this one ended. A saved design is updated by itself when it has no other changes."))
+                    .changed()
+                {
+                    self.checkpoint();
+                    self.doc.keep_serial = !continues;
+                    self.changed();
+                }
                 ui.add_enabled(
                     !self.doc.rotated_printing,
                     egui::Checkbox::new(&mut self.doc.auto_length, crate::i18n::tr("Auto-length (continuous roll)")),
@@ -2615,13 +2801,7 @@ impl Designer {
                         .on_hover_text(crate::i18n::tr("Print one label per row of a spreadsheet, filling ${column} placeholders"))
                         .clicked()
                     {
-                        self.batch = Some(BatchState {
-                            file: String::new(),
-                            table: None,
-                            error: None,
-                            row: 0,
-                            preview: None,
-                        });
+                        self.batch = Some(BatchState::default());
                         ui.close();
                     }
                 });
@@ -6960,9 +7140,8 @@ mod batch_window_tests {
         designer.batch = Some(BatchState {
             file: "people.csv".into(),
             table: Some(crate::batch::parse_table(b"Name\nAda\nBo\n").unwrap()),
-            error: None,
             row: 1,
-            preview: None,
+            ..Default::default()
         });
         let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, Vec2::new(900., 700.));
         for _ in 0..3 {
@@ -8141,5 +8320,92 @@ mod overlap_footer_symbol_tests {
             assert!(output.image.pixels().any(|p| p.0[0] < 128), "{name} prints");
             assert!(!crate::zpl::encode_design(&resized, 203).unwrap().is_empty());
         }
+    }
+}
+
+#[cfg(test)]
+mod serial_continuation_tests {
+    use super::*;
+    use std::sync::atomic::Ordering;
+
+    fn numbered() -> Designer {
+        let mut designer = Designer::new();
+        designer.doc = LabelDocument::blank(50., 30.);
+        designer.doc.add(
+            Element::Text {
+                text: "No. ${serial:4}".into(),
+                font_pt: 12.,
+                bold: false,
+                align: design::TextAlign::Left,
+            },
+            1.,
+            1.,
+            40.,
+            10.,
+        );
+        designer.doc.serial_number = 10;
+        designer
+    }
+
+    fn finish(designer: &mut Designer, printed: u64) {
+        if let Some(run) = &designer.serial_run {
+            run.printed.store(printed, Ordering::SeqCst);
+        }
+        designer.continue_serial();
+    }
+
+    #[test]
+    fn a_run_moves_the_serial_past_the_last_label_sent() {
+        let mut designer = numbered();
+        designer.count_serials(100, 5);
+        finish(&mut designer, 20);
+        assert_eq!(designer.doc.serial_number, 200);
+        assert!(designer.status.contains("200"));
+        // Undo puts the old number back.
+        designer.undo();
+        assert_eq!(designer.doc.serial_number, 10);
+    }
+
+    #[test]
+    fn a_stopped_run_counts_only_what_was_sent_and_nothing_sent_changes_nothing() {
+        let mut designer = numbered();
+        designer.count_serials(10, 1);
+        finish(&mut designer, 3);
+        assert_eq!(designer.doc.serial_number, 13);
+        designer.count_serials(13, 1);
+        finish(&mut designer, 0);
+        assert_eq!(designer.doc.serial_number, 13);
+    }
+
+    #[test]
+    fn designs_that_keep_their_number_or_have_no_serial_stay_put() {
+        let mut designer = numbered();
+        designer.doc.keep_serial = true;
+        designer.count_serials(10, 1);
+        assert!(designer.serial_run.is_none());
+        let mut plain = Designer::new();
+        plain.doc = LabelDocument::blank(50., 30.);
+        plain.count_serials(1, 1);
+        assert!(plain.serial_run.is_none());
+    }
+
+    #[test]
+    fn a_saved_design_with_no_other_changes_is_saved_with_the_new_number() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("numbered.thermalprint");
+        let mut designer = numbered();
+        designer.doc.save(&path).unwrap();
+        designer.path = Some(path.clone());
+        designer.saved_document = designer.doc.clone();
+        designer.count_serials(10, 1);
+        finish(&mut designer, 4);
+        assert!(!designer.is_modified());
+        assert_eq!(LabelDocument::load(&path).unwrap().serial_number, 14);
+        // With other unsaved changes, the file is left for the person to save.
+        designer.doc.title = "Changed".into();
+        designer.count_serials(14, 1);
+        finish(&mut designer, 1);
+        assert_eq!(designer.doc.serial_number, 15);
+        assert_eq!(LabelDocument::load(&path).unwrap().serial_number, 14);
     }
 }
