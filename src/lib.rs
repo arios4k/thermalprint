@@ -14,6 +14,7 @@ pub mod history;
 pub mod i18n;
 mod label_check;
 pub mod layout;
+pub mod maxicode;
 pub mod printing;
 pub mod process;
 pub mod qr_builder;
@@ -29,6 +30,7 @@ pub mod ui;
 pub mod user_templates;
 pub mod watch;
 pub mod zpl;
+pub mod zpl_import;
 
 pub mod fonts;
 pub mod footer;

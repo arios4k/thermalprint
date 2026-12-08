@@ -34,6 +34,20 @@ pub fn load(path: &Path, index: usize) -> Result<Page> {
             crate::i18n::tr("Document exceeds the 256 MB import limit")
         );
     }
+    if crate::zpl_import::is_zpl_path(path) {
+        if std::fs::metadata(path)?.len() > crate::zpl_import::MAX_BYTES {
+            bail!("{}", crate::i18n::tr("The ZPL file is larger than 16 MB"));
+        }
+        let label = crate::zpl_import::render(&std::fs::read(path)?, index)?;
+        return Ok(Page {
+            image: label.image,
+            width_mm: label.width_mm,
+            height_mm: label.height_mm,
+            index,
+            count: label.count,
+            path: path.into(),
+        });
+    }
     if path
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
