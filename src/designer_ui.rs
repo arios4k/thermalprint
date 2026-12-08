@@ -2102,7 +2102,6 @@ impl Designer {
     }
     /// Print a run of labels: every label is rendered first, so nothing is sent if one is bad.
     #[allow(clippy::too_many_arguments)]
-    #[allow(clippy::too_many_arguments)]
     fn run_labels(
         &mut self,
         status: &str,

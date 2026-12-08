@@ -216,8 +216,7 @@ fn reed_solomon(data: &[u8], ec: usize) -> Result<Vec<u8>> {
 pub fn encode(mode: u8, primary: Option<&Primary>, message: &str) -> Result<Symbol> {
     let mut data = [0u8; 94];
     let pad = value_in(0, PAD).unwrap_or(33);
-    let secondary_start;
-    match (mode, primary) {
+    let secondary_start = match (mode, primary) {
         (2 | 3, Some(primary)) => {
             if primary.country > 999 || primary.service_class > 999 {
                 bail!(
@@ -263,7 +262,7 @@ pub fn encode(mode: u8, primary: Option<&Primary>, message: &str) -> Result<Symb
                 &SERVICE_CLASS_BITS,
                 u32::from(primary.service_class),
             );
-            secondary_start = 10;
+            10
         }
         (2 | 3, None) => bail!(
             "{}",
@@ -273,9 +272,9 @@ pub fn encode(mode: u8, primary: Option<&Primary>, message: &str) -> Result<Symb
         ),
         _ => {
             data[0] = 4;
-            secondary_start = 1;
+            1
         }
-    }
+    };
     let text = encode_text(message)?;
     if text.len() > data.len() - secondary_start {
         bail!(
