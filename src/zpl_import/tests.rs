@@ -136,11 +136,26 @@ fn a_fedex_style_file_holds_two_labels_with_every_kind_of_code() {
 
     let second = render(FEDEX, 1).unwrap();
     let image = &second.image;
-    assert_eq!(decode(image, 80, 190, 400, 180, BarcodeFormat::EAN_13), "5901234123457");
-    assert_eq!(decode(image, 80, 390, 400, 180, BarcodeFormat::UPC_A), "036000291452");
-    assert_eq!(decode(image, 80, 590, 600, 180, BarcodeFormat::CODE_39), "CODE39");
-    assert_eq!(decode(image, 80, 790, 300, 180, BarcodeFormat::CODE_93), "CODE93");
-    assert_eq!(decode(image, 395, 795, 125, 125, BarcodeFormat::AZTEC), "Aztec on a label");
+    assert_eq!(
+        decode(image, 80, 190, 400, 180, BarcodeFormat::EAN_13),
+        "5901234123457"
+    );
+    assert_eq!(
+        decode(image, 80, 390, 400, 180, BarcodeFormat::UPC_A),
+        "036000291452"
+    );
+    assert_eq!(
+        decode(image, 80, 590, 600, 180, BarcodeFormat::CODE_39),
+        "CODE39"
+    );
+    assert_eq!(
+        decode(image, 80, 790, 300, 180, BarcodeFormat::CODE_93),
+        "CODE93"
+    );
+    assert_eq!(
+        decode(image, 395, 795, 125, 125, BarcodeFormat::AZTEC),
+        "Aztec on a label"
+    );
     assert!(render(FEDEX, 2).is_err());
 }
 
@@ -151,7 +166,14 @@ fn graphic_fields_decode_hex_compression_base64_and_stored_graphics() {
     assert_eq!((image.width(), image.height()), (400, 300));
     // A 64 × 32 checkerboard of 8 × 8 squares, once in hex and once as :Z64:.
     for left in [10, 100] {
-        for (x, y, expected) in [(0, 0, true), (8, 0, false), (0, 8, false), (8, 8, true), (63, 31, true), (56, 16, false)] {
+        for (x, y, expected) in [
+            (0, 0, true),
+            (8, 0, false),
+            (0, 8, false),
+            (8, 8, true),
+            (63, 31, true),
+            (56, 16, false),
+        ] {
             assert_eq!(dark(image, left + x, 10 + y), expected, "{left}: {x},{y}");
         }
     }
@@ -178,11 +200,14 @@ fn field_hex_escapes_and_code_128_invocation_codes() {
     assert_eq!(unhex(b"A_1DB_5fC", b'_'), b"A\x1DB_C");
     assert_eq!(unhex(b"50_25", b'_'), b"50%");
     assert_eq!(unhex(b"end_", b'_'), b"end_");
-    assert_eq!(code128_content(">;>8123", 'N'), ("\u{F1}123".into(), "123".into()));
+    assert_eq!(
+        code128_content(">;>8123", 'N'),
+        ("\u{F1}123".into(), "123".into())
+    );
     assert_eq!(code128_content("A>0B", 'N'), ("A>B".into(), "A>B".into()));
     assert_eq!(
         code128_content("(00)123(10)A", 'D'),
-        ("\u{F1}00123" .to_owned() + "10A", "(00)123(10)A".into())
+        ("\u{F1}00123".to_owned() + "10A", "(00)123(10)A".into())
     );
 }
 
@@ -217,11 +242,15 @@ fn labels_without_a_size_fit_what_they_draw() {
 
 #[test]
 fn unsupported_codes_and_empty_files_are_refused_with_a_reason() {
-    let error = render(b"^XA^FO10,10^BZN,40^FD12345^FS^XZ", 0).unwrap_err().to_string();
+    let error = render(b"^XA^FO10,10^BZN,40^FD12345^FS^XZ", 0)
+        .unwrap_err()
+        .to_string();
     assert!(error.contains("^BZ"), "{error}");
     assert!(render(b"^XA^XZ", 0).is_err());
     assert!(render(b"not zpl", 0).is_err());
-    let error = render(b"^XA^FO10,10^XGR:MISSING.GRF^FS^XZ", 0).unwrap_err().to_string();
+    let error = render(b"^XA^FO10,10^XGR:MISSING.GRF^FS^XZ", 0)
+        .unwrap_err()
+        .to_string();
     assert!(error.contains("MISSING.GRF"), "{error}");
 }
 

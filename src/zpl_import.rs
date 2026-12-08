@@ -22,7 +22,9 @@ pub fn looks_like_zpl(bytes: &[u8]) -> bool {
 /// Whether a path should be read as ZPL: a `.zpl` file, or a `.prn` or `.txt` file whose
 /// content is ZPL.
 pub fn is_zpl_path(path: &std::path::Path) -> bool {
-    let Some(extension) = path.extension().map(|e| e.to_string_lossy().to_ascii_lowercase())
+    let Some(extension) = path
+        .extension()
+        .map(|e| e.to_string_lossy().to_ascii_lowercase())
     else {
         return false;
     };
@@ -116,7 +118,11 @@ fn tokenize(bytes: &[u8]) -> Vec<Command> {
         }
         // ^A takes the font name as part of the command: ^A0, ^AB, ^A@.
         let first = bytes[i].to_ascii_uppercase();
-        let name_len = if first == b'A' && prefix == b'^' { 1 } else { 2 };
+        let name_len = if first == b'A' && prefix == b'^' {
+            1
+        } else {
+            2
+        };
         let end = (i + name_len).min(bytes.len());
         let name: String = bytes[i..end]
             .iter()
@@ -126,8 +132,18 @@ fn tokenize(bytes: &[u8]) -> Vec<Command> {
         let start = i;
         let binary = (name == "GF" || name == "DY" || name == "DG") && {
             let head = text(&bytes[start..bytes.len().min(start + 64)]);
-            let format = head.split(',').next().unwrap_or_default().trim().to_ascii_uppercase();
-            (name == "GF" && format == "B") || (name == "DY" && head.split(',').nth(1).is_some_and(|f| f.trim().eq_ignore_ascii_case("B")))
+            let format = head
+                .split(',')
+                .next()
+                .unwrap_or_default()
+                .trim()
+                .to_ascii_uppercase();
+            (name == "GF" && format == "B")
+                || (name == "DY"
+                    && head
+                        .split(',')
+                        .nth(1)
+                        .is_some_and(|f| f.trim().eq_ignore_ascii_case("B")))
         };
         if binary {
             // Parameters, then exactly the byte count given.
@@ -237,7 +253,12 @@ fn resolution(label: &[Command]) -> f32 {
     let mut furthest = (0u32, 0u32);
     for command in label {
         let params = command.params();
-        let number = |i: usize| params.get(i).and_then(|p| p.parse::<u32>().ok()).unwrap_or(0);
+        let number = |i: usize| {
+            params
+                .get(i)
+                .and_then(|p| p.parse::<u32>().ok())
+                .unwrap_or(0)
+        };
         match command.name.as_str() {
             "PW" => width = number(0),
             "LL" => length = number(0),
@@ -340,19 +361,37 @@ struct Block {
 
 #[derive(Clone, Debug)]
 enum Barcode {
-    Code128 { mode: char },
+    Code128 {
+        mode: char,
+    },
     Code39,
     Code93,
     Ean13,
     Ean8,
     UpcA,
     Interleaved,
-    Codabar { start: char, stop: char },
-    Qr { magnification: u32 },
-    DataMatrix { module: u32 },
-    Pdf417 { row_height: u32, security: u32, columns: u32, rows: u32 },
-    Aztec { magnification: u32 },
-    MaxiCode { mode: u8 },
+    Codabar {
+        start: char,
+        stop: char,
+    },
+    Qr {
+        magnification: u32,
+    },
+    DataMatrix {
+        module: u32,
+    },
+    Pdf417 {
+        row_height: u32,
+        security: u32,
+        columns: u32,
+        rows: u32,
+    },
+    Aztec {
+        magnification: u32,
+    },
+    MaxiCode {
+        mode: u8,
+    },
 }
 
 #[derive(Clone, Debug)]
@@ -366,10 +405,31 @@ struct BarcodeField {
 
 #[derive(Clone, Debug)]
 enum Graphic {
-    Box { w: u32, h: u32, t: u32, white: bool, rounding: u32 },
-    Circle { d: u32, t: u32, white: bool },
-    Ellipse { w: u32, h: u32, t: u32, white: bool },
-    Diagonal { w: u32, h: u32, t: u32, white: bool, right_leaning: bool },
+    Box {
+        w: u32,
+        h: u32,
+        t: u32,
+        white: bool,
+        rounding: u32,
+    },
+    Circle {
+        d: u32,
+        t: u32,
+        white: bool,
+    },
+    Ellipse {
+        w: u32,
+        h: u32,
+        t: u32,
+        white: bool,
+    },
+    Diagonal {
+        w: u32,
+        h: u32,
+        t: u32,
+        white: bool,
+        right_leaning: bool,
+    },
     Picture(Bitmap),
 }
 
@@ -480,11 +540,20 @@ impl Renderer {
                 let name = chars.next().map(|c| c.to_ascii_uppercase()).unwrap_or('0');
                 let rest: String = chars.collect();
                 let parts: Vec<&str> = rest.split(',').map(str::trim).collect();
-                let orientation = parts.first().and_then(|p| p.chars().next()).map(|c| c.to_ascii_uppercase());
+                let orientation = parts
+                    .first()
+                    .and_then(|p| p.chars().next())
+                    .map(|c| c.to_ascii_uppercase());
                 let height = parts.get(1).and_then(|p| p.parse::<u32>().ok());
                 let width = parts.get(2).and_then(|p| p.parse::<u32>().ok());
                 let base = self.font;
-                self.field.font = Some(sized_font(name, orientation.filter(|o| "NRIB".contains(*o)), height, width, base));
+                self.field.font = Some(sized_font(
+                    name,
+                    orientation.filter(|o| "NRIB".contains(*o)),
+                    height,
+                    width,
+                    base,
+                ));
             }
             "CF" => {
                 let name = letter(0).unwrap_or(self.font.name);
@@ -566,11 +635,17 @@ impl Renderer {
                 let Some(bitmap) = self.store.get(&name).cloned() else {
                     bail!(
                         "{}",
-                        crate::i18n::trf!("The ZPL file uses the graphic {name}, which it never stores", name = name)
+                        crate::i18n::trf!(
+                            "The ZPL file uses the graphic {name}, which it never stores",
+                            name = name
+                        )
                     );
                 };
                 let (mx, my) = if command.name == "XG" {
-                    (number(1).unwrap_or(1).clamp(1, 10) as u32, number(2).unwrap_or(1).clamp(1, 10) as u32)
+                    (
+                        number(1).unwrap_or(1).clamp(1, 10) as u32,
+                        number(2).unwrap_or(1).clamp(1, 10) as u32,
+                    )
                 } else {
                     (1, 1)
                 };
@@ -586,9 +661,19 @@ impl Renderer {
                 }
             }
             "BC" => {
-                self.barcode(&params, |p| Barcode::Code128 {
-                    mode: p.get(5).and_then(|m| m.chars().next()).map(|c| c.to_ascii_uppercase()).unwrap_or('N'),
-                }, 1, 2, 3);
+                self.barcode(
+                    &params,
+                    |p| Barcode::Code128 {
+                        mode: p
+                            .get(5)
+                            .and_then(|m| m.chars().next())
+                            .map(|c| c.to_ascii_uppercase())
+                            .unwrap_or('N'),
+                    },
+                    1,
+                    2,
+                    3,
+                );
             }
             "B3" => self.barcode(&params, |_| Barcode::Code39, 2, 3, 4),
             "BA" => self.barcode(&params, |_| Barcode::Code93, 1, 2, 3),
@@ -607,17 +692,19 @@ impl Renderer {
                 4,
             ),
             "BQ" => {
-                let magnification = number(2).filter(|m| *m > 0).map_or(
-                    (self.dots_per_mm / 4.).round().max(1.) as u32,
-                    |m| m.clamp(1, 10) as u32,
-                );
+                let magnification = number(2)
+                    .filter(|m| *m > 0)
+                    .map_or((self.dots_per_mm / 4.).round().max(1.) as u32, |m| {
+                        m.clamp(1, 10) as u32
+                    });
                 self.set_2d(letter(0), Barcode::Qr { magnification });
             }
             "BX" => {
-                let module = number(1).filter(|m| *m > 0).map_or(
-                    (self.dots_per_mm / 2.).round().max(2.) as u32,
-                    |m| m.clamp(1, 100) as u32,
-                );
+                let module = number(1)
+                    .filter(|m| *m > 0)
+                    .map_or((self.dots_per_mm / 2.).round().max(2.) as u32, |m| {
+                        m.clamp(1, 100) as u32
+                    });
                 self.set_2d(letter(0), Barcode::DataMatrix { module });
             }
             "B7" => {
@@ -633,10 +720,11 @@ impl Renderer {
                 );
             }
             "B0" | "BO" => {
-                let magnification = number(1).filter(|m| *m > 0).map_or(
-                    (self.dots_per_mm / 4.).round().max(1.) as u32,
-                    |m| m.clamp(1, 10) as u32,
-                );
+                let magnification = number(1)
+                    .filter(|m| *m > 0)
+                    .map_or((self.dots_per_mm / 4.).round().max(1.) as u32, |m| {
+                        m.clamp(1, 10) as u32
+                    });
                 self.set_2d(letter(0), Barcode::Aztec { magnification });
             }
             "BD" => {
@@ -654,7 +742,9 @@ impl Renderer {
             }
             "DF" | "XF" => bail!(
                 "{}",
-                crate::i18n::tr("This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead.")
+                crate::i18n::tr(
+                    "This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead."
+                )
             ),
             _ => {}
         }
@@ -670,7 +760,11 @@ impl Renderer {
         above_at: usize,
     ) {
         let get = |i: usize| params.get(i).map(String::as_str).unwrap_or_default();
-        let orientation = get(0).chars().next().map(|c| c.to_ascii_uppercase()).filter(|o| "NRIB".contains(*o));
+        let orientation = get(0)
+            .chars()
+            .next()
+            .map(|c| c.to_ascii_uppercase())
+            .filter(|o| "NRIB".contains(*o));
         self.field.barcode = Some(BarcodeField {
             kind: kind(params),
             orientation,
@@ -780,11 +874,7 @@ impl Renderer {
                     continue;
                 }
                 let index = (cy as u32 * canvas.width + cx as u32) as usize;
-                canvas.dots[index] = if reverse {
-                    !canvas.dots[index]
-                } else {
-                    !white
-                };
+                canvas.dots[index] = if reverse { !canvas.dots[index] } else { !white };
                 if !white {
                     self.used.0 = self.used.0.max(cx as u32 + 1);
                     self.used.1 = self.used.1.max(cy as u32 + 1);
@@ -804,10 +894,18 @@ impl Renderer {
             } else {
                 0
             };
-            let gap = if field.interpretation { module.max(2) } else { 0 };
+            let gap = if field.interpretation {
+                module.max(2)
+            } else {
+                0
+            };
             let total = height + text_height + gap;
             let mut bitmap = Bitmap::new(width.max(1), total);
-            let bar_top = if field.above { (text_height + gap) as i64 } else { 0 };
+            let bar_top = if field.above {
+                (text_height + gap) as i64
+            } else {
+                0
+            };
             for (x, dark) in bars.iter().enumerate() {
                 if *dark {
                     bitmap.fill(x as i64, bar_top, 1, height as i64);
@@ -822,7 +920,11 @@ impl Renderer {
                 };
                 let (line, _) = draw_text(&label, font, None);
                 let x = (width as i64 - line.width as i64) / 2;
-                let y = if field.above { 0 } else { (height + gap) as i64 };
+                let y = if field.above {
+                    0
+                } else {
+                    (height + gap) as i64
+                };
                 for ly in 0..line.height {
                     for lx in 0..line.width {
                         if line.get(lx, ly) {
@@ -846,26 +948,36 @@ impl Renderer {
         Ok(match &field.kind {
             Barcode::Code128 { mode } => {
                 let (encoded, label) = code128_content(content, *mode);
-                let modules = rxing::oned::Code128Writer.encode_oned(&encoded).map_err(failed)?;
+                let modules = rxing::oned::Code128Writer
+                    .encode_oned(&encoded)
+                    .map_err(failed)?;
                 one_d(modules, false, label)
             }
             Barcode::Code39 => {
-                let modules = rxing::oned::Code39Writer.encode_oned(content).map_err(failed)?;
+                let modules = rxing::oned::Code39Writer
+                    .encode_oned(content)
+                    .map_err(failed)?;
                 one_d(modules, true, format!("*{content}*"))
             }
             Barcode::Code93 => {
-                let modules = rxing::oned::Code93Writer.encode_oned(content).map_err(failed)?;
+                let modules = rxing::oned::Code93Writer
+                    .encode_oned(content)
+                    .map_err(failed)?;
                 one_d(modules, false, content.to_owned())
             }
             Barcode::Ean13 => {
                 let digits = digits_only(content, 12);
-                let modules = rxing::oned::EAN13Writer.encode_oned(&digits).map_err(failed)?;
+                let modules = rxing::oned::EAN13Writer
+                    .encode_oned(&digits)
+                    .map_err(failed)?;
                 let full = with_check_digit(&digits);
                 one_d(modules, false, full)
             }
             Barcode::Ean8 => {
                 let digits = digits_only(content, 7);
-                let modules = rxing::oned::EAN8Writer.encode_oned(&digits).map_err(failed)?;
+                let modules = rxing::oned::EAN8Writer
+                    .encode_oned(&digits)
+                    .map_err(failed)?;
                 one_d(modules, false, with_check_digit(&digits))
             }
             Barcode::UpcA => {
@@ -881,12 +993,16 @@ impl Renderer {
                 if digits.len() % 2 == 1 {
                     digits.insert(0, '0');
                 }
-                let modules = rxing::oned::ITFWriter.encode_oned(&digits).map_err(failed)?;
+                let modules = rxing::oned::ITFWriter
+                    .encode_oned(&digits)
+                    .map_err(failed)?;
                 one_d(modules, true, digits)
             }
             Barcode::Codabar { start, stop } => {
                 let encoded = format!("{start}{content}{stop}");
-                let modules = rxing::oned::CodaBarWriter.encode_oned(&encoded).map_err(failed)?;
+                let modules = rxing::oned::CodaBarWriter
+                    .encode_oned(&encoded)
+                    .map_err(failed)?;
                 one_d(modules, true, content.to_owned())
             }
             Barcode::Qr { magnification } => {
@@ -930,12 +1046,22 @@ impl Renderer {
             } => {
                 let mut encoder = rxing::pdf417::encoder::PDF417::new();
                 if *columns > 0 || *rows > 0 {
-                    let (min_c, max_c) = if *columns > 0 { (*columns, *columns) } else { (1, 30) };
+                    let (min_c, max_c) = if *columns > 0 {
+                        (*columns, *columns)
+                    } else {
+                        (1, 30)
+                    };
                     let (min_r, max_r) = if *rows > 0 { (*rows, *rows) } else { (3, 90) };
                     encoder.setDimensions(max_c, min_c, max_r, min_r);
                 }
-                let level = if *security == 0 { auto_pdf417_level(content.len()) } else { *security };
-                encoder.generateBarcodeLogic(content, level).map_err(failed)?;
+                let level = if *security == 0 {
+                    auto_pdf417_level(content.len())
+                } else {
+                    *security
+                };
+                encoder
+                    .generateBarcodeLogic(content, level)
+                    .map_err(failed)?;
                 let matrix = encoder
                     .getBarcodeMatrix()
                     .as_ref()
@@ -986,7 +1112,9 @@ impl Renderer {
                 let symbol = maxicode_symbol(*mode, content)?;
                 let (w, h) = crate::maxicode::size(self.dots_per_mm);
                 let mut bitmap = Bitmap::new(w, h);
-                crate::maxicode::draw(&symbol, self.dots_per_mm, |x, y| bitmap.set(x as i64, y as i64));
+                crate::maxicode::draw(&symbol, self.dots_per_mm, |x, y| {
+                    bitmap.set(x as i64, y as i64)
+                });
                 (bitmap, (0, h as i64))
             }
         })
@@ -998,11 +1126,22 @@ impl Renderer {
         let default_h = (6. * 25.4 * dots).round() as u32;
         let width = self
             .width
-            .unwrap_or_else(|| self.used.0.max(default_w.min(self.used.0.max(1) * 2)).max(1))
+            .unwrap_or_else(|| {
+                self.used
+                    .0
+                    .max(default_w.min(self.used.0.max(1) * 2))
+                    .max(1)
+            })
             .min(self.canvas.width);
         let height = self
             .length
-            .unwrap_or_else(|| self.used.1.max(1).max(if self.used.1 > default_h / 2 { default_h } else { 1 }))
+            .unwrap_or_else(|| {
+                self.used.1.max(1).max(if self.used.1 > default_h / 2 {
+                    default_h
+                } else {
+                    1
+                })
+            })
             .max(self.used.1.min(self.canvas.height))
             .min(self.canvas.height);
         RgbImage::from_fn(width.max(1), height.max(1), |x, y| {
@@ -1025,7 +1164,13 @@ impl Renderer {
 
 /// A font with its size, from a ^A or ^CF command. Fonts A to H are the printer's bitmap
 /// fonts, sized in steps of their cell; any other name is the scalable font.
-fn sized_font(name: char, orientation: Option<char>, height: Option<u32>, width: Option<u32>, base: Font) -> Font {
+fn sized_font(
+    name: char,
+    orientation: Option<char>,
+    height: Option<u32>,
+    width: Option<u32>,
+    base: Font,
+) -> Font {
     let cell = bitmap_cell(name);
     match cell {
         Some((h0, w0)) => {
@@ -1039,7 +1184,11 @@ fn sized_font(name: char, orientation: Option<char>, height: Option<u32>, width:
             }
         }
         None => {
-            let height = height.filter(|h| *h > 0).unwrap_or(if base.name == name { base.height } else { 15 });
+            let height = height.filter(|h| *h > 0).unwrap_or(if base.name == name {
+                base.height
+            } else {
+                15
+            });
             let width = width.filter(|w| *w > 0).unwrap_or(height);
             Font {
                 name,
@@ -1100,7 +1249,11 @@ fn draw_text(content: &str, font: Font, block: Option<&Block>) -> (Bitmap, i64) 
     } else {
         font.width as f32 / height * 0.95
     };
-    let baseline = if fixed { height.round() as i64 } else { (height * 0.78).round() as i64 };
+    let baseline = if fixed {
+        height.round() as i64
+    } else {
+        (height * 0.78).round() as i64
+    };
     let line_height = (height + block.map_or(0, |b| b.spacing) as f32).max(1.);
     let advance = |c: char| face.metrics(c, px).advance_width * stretch;
     let width_of = |line: &str| line.chars().map(advance).sum::<f32>();
@@ -1115,7 +1268,11 @@ fn draw_text(content: &str, font: Font, block: Option<&Block>) -> (Bitmap, i64) 
                 }
                 let mut line = String::new();
                 for word in paragraph.split(' ') {
-                    let candidate = if line.is_empty() { word.to_owned() } else { format!("{line} {word}") };
+                    let candidate = if line.is_empty() {
+                        word.to_owned()
+                    } else {
+                        format!("{line} {word}")
+                    };
                     if !line.is_empty() && width_of(&candidate) > block.width as f32 {
                         lines.push(std::mem::take(&mut line));
                         line = word.to_owned();
@@ -1133,9 +1290,17 @@ fn draw_text(content: &str, font: Font, block: Option<&Block>) -> (Bitmap, i64) 
         }
         None => lines.push(content.to_owned()),
     }
-    let widest = lines.iter().map(|l| width_of(l).ceil() as u32).max().unwrap_or(0);
-    let width = block.filter(|b| b.width > 0).map_or(widest, |b| b.width).max(1);
-    let total_height = ((lines.len() as f32 - 1.) * line_height + height + height * 0.25).ceil() as u32;
+    let widest = lines
+        .iter()
+        .map(|l| width_of(l).ceil() as u32)
+        .max()
+        .unwrap_or(0);
+    let width = block
+        .filter(|b| b.width > 0)
+        .map_or(widest, |b| b.width)
+        .max(1);
+    let total_height =
+        ((lines.len() as f32 - 1.) * line_height + height + height * 0.25).ceil() as u32;
     let mut bitmap = Bitmap::new(width, total_height.max(1));
     for (n, line) in lines.iter().enumerate() {
         let line_width = width_of(line);
@@ -1195,7 +1360,10 @@ fn scale_bars(modules: &[bool], module: u32, ratio: Option<f32>) -> Vec<bool> {
 fn code128_content(data: &str, mode: char) -> (String, String) {
     const FNC1: char = '\u{00F1}';
     if mode == 'D' {
-        let plain: String = data.chars().filter(|c| !matches!(c, '(' | ')' | ' ')).collect();
+        let plain: String = data
+            .chars()
+            .filter(|c| !matches!(c, '(' | ')' | ' '))
+            .collect();
         return (format!("{FNC1}{plain}"), data.to_owned());
     }
     if mode == 'A' {
@@ -1230,7 +1398,10 @@ fn code128_content(data: &str, mode: char) -> (String, String) {
 }
 
 fn digits_only(data: &str, count: usize) -> String {
-    data.chars().filter(char::is_ascii_digit).take(count).collect()
+    data.chars()
+        .filter(char::is_ascii_digit)
+        .take(count)
+        .collect()
 }
 
 /// EAN and UPC data with its check digit, as the line under the barcode shows it.
@@ -1302,17 +1473,31 @@ fn maxicode_symbol(mode: u8, data: &str) -> Result<crate::maxicode::Symbol> {
         if chars.len() < 6 + postal_len {
             bail!(
                 "{}",
-                crate::i18n::tr("A MaxiCode in the ZPL file is missing its postal code, country, or service class")
+                crate::i18n::tr(
+                    "A MaxiCode in the ZPL file is missing its postal code, country, or service class"
+                )
             );
         }
-        let number = |from: usize| chars[from..from + 3].iter().collect::<String>().parse::<u16>().ok();
+        let number = |from: usize| {
+            chars[from..from + 3]
+                .iter()
+                .collect::<String>()
+                .parse::<u16>()
+                .ok()
+        };
         let (Some(service_class), Some(country)) = (number(0), number(3)) else {
             bail!(
                 "{}",
-                crate::i18n::tr("A MaxiCode in the ZPL file is missing its postal code, country, or service class")
+                crate::i18n::tr(
+                    "A MaxiCode in the ZPL file is missing its postal code, country, or service class"
+                )
             );
         };
-        let postal_code: String = chars[6..6 + postal_len].iter().collect::<String>().trim().to_owned();
+        let postal_code: String = chars[6..6 + postal_len]
+            .iter()
+            .collect::<String>()
+            .trim()
+            .to_owned();
         let message: String = chars[6 + postal_len..].iter().collect();
         let primary = crate::maxicode::Primary {
             postal_code,
@@ -1402,8 +1587,16 @@ fn draw_graphic(graphic: &Graphic) -> (Bitmap, bool) {
             let mut bitmap = Bitmap::new(*w, *h);
             let span = (*w - (*t).min(*w)) as f32;
             for y in 0..*h {
-                let progress = if *h > 1 { y as f32 / (*h - 1) as f32 } else { 0. };
-                let start = if *right_leaning { (1. - progress) * span } else { progress * span };
+                let progress = if *h > 1 {
+                    y as f32 / (*h - 1) as f32
+                } else {
+                    0.
+                };
+                let start = if *right_leaning {
+                    (1. - progress) * span
+                } else {
+                    progress * span
+                };
                 bitmap.fill(start.round() as i64, y as i64, *t as i64, 1);
             }
             (bitmap, *white)
@@ -1432,10 +1625,23 @@ fn ellipse(w: u32, h: u32, t: u32) -> Bitmap {
 /// A ^GF graphic field: `format,data bytes,total bytes,bytes per row,data`.
 fn graphic_field(data: &[u8]) -> Result<Bitmap> {
     let mut parts = data.splitn(5, |b| *b == b',');
-    let format = parts.next().map(text).unwrap_or_default().trim().to_ascii_uppercase();
+    let format = parts
+        .next()
+        .map(text)
+        .unwrap_or_default()
+        .trim()
+        .to_ascii_uppercase();
     let _data_bytes = parts.next();
-    let total: usize = parts.next().map(text).and_then(|t| t.trim().parse().ok()).unwrap_or(0);
-    let row_bytes: usize = parts.next().map(text).and_then(|t| t.trim().parse().ok()).unwrap_or(0);
+    let total: usize = parts
+        .next()
+        .map(text)
+        .and_then(|t| t.trim().parse().ok())
+        .unwrap_or(0);
+    let row_bytes: usize = parts
+        .next()
+        .map(text)
+        .and_then(|t| t.trim().parse().ok())
+        .unwrap_or(0);
     let payload = parts.next().unwrap_or_default();
     picture(&format, payload, total, row_bytes)
 }
@@ -1444,12 +1650,19 @@ fn graphic_field(data: &[u8]) -> Result<Bitmap> {
 /// or raw binary.
 fn picture(format: &str, payload: &[u8], total: usize, row_bytes: usize) -> Result<Bitmap> {
     if row_bytes == 0 || total == 0 || row_bytes > 4096 || total > 64 * 1024 * 1024 {
-        bail!("{}", crate::i18n::tr("A graphic in the ZPL file has no size"));
+        bail!(
+            "{}",
+            crate::i18n::tr("A graphic in the ZPL file has no size")
+        );
     }
     let bytes = match format {
         "B" => payload.to_vec(),
         _ => {
-            let trimmed: Vec<u8> = payload.iter().copied().filter(|b| !b.is_ascii_whitespace()).collect();
+            let trimmed: Vec<u8> = payload
+                .iter()
+                .copied()
+                .filter(|b| !b.is_ascii_whitespace())
+                .collect();
             if let Some(encoded) = trimmed.strip_prefix(b":Z64:") {
                 let encoded = encoded.split(|b| *b == b':').next().unwrap_or_default();
                 let compressed = base64_decode(encoded)?;
@@ -1556,7 +1769,11 @@ fn graphic_name(name: &str) -> String {
     let name = name.trim();
     let name = name.split_once(':').map_or(name, |(_, rest)| rest);
     let name = name.to_ascii_uppercase();
-    if name.contains('.') { name } else { format!("{name}.GRF") }
+    if name.contains('.') {
+        name
+    } else {
+        format!("{name}.GRF")
+    }
 }
 
 /// A ~DG (graphic) or ~DY (file) download: its name and picture.
@@ -1565,8 +1782,16 @@ fn download(command: &Command) -> Result<Option<(String, Bitmap)>> {
         "DG" => {
             let mut parts = command.data.splitn(4, |b| *b == b',');
             let name = graphic_name(&text(parts.next().unwrap_or_default()));
-            let total: usize = parts.next().map(text).and_then(|t| t.trim().parse().ok()).unwrap_or(0);
-            let row_bytes: usize = parts.next().map(text).and_then(|t| t.trim().parse().ok()).unwrap_or(0);
+            let total: usize = parts
+                .next()
+                .map(text)
+                .and_then(|t| t.trim().parse().ok())
+                .unwrap_or(0);
+            let row_bytes: usize = parts
+                .next()
+                .map(text)
+                .and_then(|t| t.trim().parse().ok())
+                .unwrap_or(0);
             let payload = parts.next().unwrap_or_default();
             Ok(Some((name, picture("A", payload, total, row_bytes)?)))
         }
@@ -1574,19 +1799,37 @@ fn download(command: &Command) -> Result<Option<(String, Bitmap)>> {
             // ~DYname,data format,extension,total bytes,bytes per row,data
             let mut parts = command.data.splitn(6, |b| *b == b',');
             let base = text(parts.next().unwrap_or_default());
-            let format = text(parts.next().unwrap_or_default()).trim().to_ascii_uppercase();
-            let extension = text(parts.next().unwrap_or_default()).trim().to_ascii_uppercase();
-            let total: usize = parts.next().map(text).and_then(|t| t.trim().parse().ok()).unwrap_or(0);
-            let row_bytes: usize = parts.next().map(text).and_then(|t| t.trim().parse().ok()).unwrap_or(0);
+            let format = text(parts.next().unwrap_or_default())
+                .trim()
+                .to_ascii_uppercase();
+            let extension = text(parts.next().unwrap_or_default())
+                .trim()
+                .to_ascii_uppercase();
+            let total: usize = parts
+                .next()
+                .map(text)
+                .and_then(|t| t.trim().parse().ok())
+                .unwrap_or(0);
+            let row_bytes: usize = parts
+                .next()
+                .map(text)
+                .and_then(|t| t.trim().parse().ok())
+                .unwrap_or(0);
             let payload = parts.next().unwrap_or_default();
             let (ext_name, bitmap) = match extension.as_str() {
                 "P" | "PNG" => {
                     let bytes = match format.as_str() {
                         "B" => payload.to_vec(),
                         _ => {
-                            let trimmed: Vec<u8> = payload.iter().copied().filter(|b| !b.is_ascii_whitespace()).collect();
+                            let trimmed: Vec<u8> = payload
+                                .iter()
+                                .copied()
+                                .filter(|b| !b.is_ascii_whitespace())
+                                .collect();
                             if let Some(encoded) = trimmed.strip_prefix(b":B64:") {
-                                base64_decode(encoded.split(|b| *b == b':').next().unwrap_or_default())?
+                                base64_decode(
+                                    encoded.split(|b| *b == b':').next().unwrap_or_default(),
+                                )?
                             } else {
                                 hex_rows(&trimmed, total, total.max(1))
                             }
@@ -1610,7 +1853,9 @@ fn download(command: &Command) -> Result<Option<(String, Bitmap)>> {
                 _ => return Ok(None),
             };
             let base = graphic_name(&base);
-            let stem = base.rsplit_once('.').map_or(base.as_str(), |(stem, _)| stem);
+            let stem = base
+                .rsplit_once('.')
+                .map_or(base.as_str(), |(stem, _)| stem);
             Ok(Some((format!("{stem}.{ext_name}"), bitmap)))
         }
         _ => Ok(None),

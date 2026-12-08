@@ -1528,15 +1528,17 @@ impl Designer {
                 (page.width_mm - spec.page.width_mm).abs() < 1.
                     && (page.height_mm - spec.page.height_mm).abs() < 1.
             };
-            let media = papers
-                .iter()
-                .find(|(_, _, page)| close(page))
-                .map_or_else(
-                    || {
-                        if spec.page == crate::sheet::Page::A4 { "A4" } else { "Letter" }.to_owned()
-                    },
-                    |(code, ..)| code.clone(),
-                );
+            let media = papers.iter().find(|(_, _, page)| close(page)).map_or_else(
+                || {
+                    if spec.page == crate::sheet::Page::A4 {
+                        "A4"
+                    } else {
+                        "Letter"
+                    }
+                    .to_owned()
+                },
+                |(code, ..)| code.clone(),
+            );
             return SheetState {
                 count: spec.cells() as u32,
                 spec,
@@ -2933,7 +2935,7 @@ impl Designer {
                         });
                         ui.close();
                     }
-                    if icon_button(ui, "Print device", crate::i18n::tr("Batch print from CSV…"))
+                    if icon_button(ui, "Print device", crate::i18n::tr("Batch print from a spreadsheet…"))
                         .on_hover_text(crate::i18n::tr("Print one label per row of a spreadsheet, filling ${column} placeholders"))
                         .clicked()
                     {
@@ -8557,12 +8559,7 @@ mod stock_library_tests {
     #[test]
     fn an_address_roll_is_designed_on_its_side_and_printed_turned() {
         let mut designer = Designer::new();
-        designer.printer_sizes = vec![(
-            "w79h252".into(),
-            "30252 Address".into(),
-            28.,
-            89.,
-        )];
+        designer.printer_sizes = vec![("w79h252".into(), "30252 Address".into(), 28., 89.)];
         designer.apply_stock(find("30252"));
         assert!(designer.doc.rotated_printing);
         assert_eq!(designer.doc.paper_size_mm(), (28., 89.));

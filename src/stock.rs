@@ -143,13 +143,37 @@ use crate::sheet::Page;
 pub const STOCK: &[Stock] = &[
     // DYMO LabelWriter rolls (US numbers, with the European S0 numbers where they differ).
     roll("DYMO", "30252 · 99010 · S0722370", Use::Address, 28., 89.),
-    roll("DYMO", "30321 · 99012 · S0722400", Use::LargeAddress, 36., 89.),
+    roll(
+        "DYMO",
+        "30321 · 99012 · S0722400",
+        Use::LargeAddress,
+        36.,
+        89.,
+    ),
     roll("DYMO", "30320", Use::Address, 28., 89.),
-    roll("DYMO", "30330 · 11355 · S0722550", Use::ReturnAddress, 19., 51.),
+    roll(
+        "DYMO",
+        "30330 · 11355 · S0722550",
+        Use::ReturnAddress,
+        19.,
+        51.,
+    ),
     roll("DYMO", "30256", Use::Shipping, 59., 102.),
     roll("DYMO", "30323 · 99014 · S0722430", Use::Shipping, 54., 101.),
-    roll("DYMO", "1744907 · S0904980", Use::Shipping, 4. * IN, 6. * IN),
-    roll("DYMO", "30334 · 11354 · S0722540", Use::MultiPurpose, 32., 57.),
+    roll(
+        "DYMO",
+        "1744907 · S0904980",
+        Use::Shipping,
+        4. * IN,
+        6. * IN,
+    ),
+    roll(
+        "DYMO",
+        "30334 · 11354 · S0722540",
+        Use::MultiPurpose,
+        32.,
+        57.,
+    ),
     roll("DYMO", "30336", Use::MultiPurpose, 25., 54.),
     roll("DYMO", "30332", Use::Square, 25., 25.),
     roll("DYMO", "30327", Use::FileFolder, 14., 87.),
@@ -174,36 +198,260 @@ pub const STOCK: &[Stock] = &[
     continuous("Brother", "DK-2243", 102.),
     continuous("Brother", "DK-2214", 12.),
     // Direct thermal rolls sold by many makers for Zebra, Rollo, MUNBYN, and similar printers.
-    roll("Direct thermal", "4 × 6 in", Use::Shipping, 4. * IN, 6. * IN),
-    roll("Direct thermal", "4 × 4 in", Use::Shipping, 4. * IN, 4. * IN),
-    roll("Direct thermal", "4 × 3 in", Use::Shipping, 4. * IN, 3. * IN),
-    roll("Direct thermal", "4 × 2 in", Use::MultiPurpose, 4. * IN, 2. * IN),
-    roll("Direct thermal", "3 × 2 in", Use::MultiPurpose, 3. * IN, 2. * IN),
-    roll("Direct thermal", "2.25 × 1.25 in", Use::Barcode, 2.25 * IN, 1.25 * IN),
+    roll(
+        "Direct thermal",
+        "4 × 6 in",
+        Use::Shipping,
+        4. * IN,
+        6. * IN,
+    ),
+    roll(
+        "Direct thermal",
+        "4 × 4 in",
+        Use::Shipping,
+        4. * IN,
+        4. * IN,
+    ),
+    roll(
+        "Direct thermal",
+        "4 × 3 in",
+        Use::Shipping,
+        4. * IN,
+        3. * IN,
+    ),
+    roll(
+        "Direct thermal",
+        "4 × 2 in",
+        Use::MultiPurpose,
+        4. * IN,
+        2. * IN,
+    ),
+    roll(
+        "Direct thermal",
+        "3 × 2 in",
+        Use::MultiPurpose,
+        3. * IN,
+        2. * IN,
+    ),
+    roll(
+        "Direct thermal",
+        "2.25 × 1.25 in",
+        Use::Barcode,
+        2.25 * IN,
+        1.25 * IN,
+    ),
     roll("Direct thermal", "2 × 1 in", Use::Barcode, 2. * IN, 1. * IN),
-    roll("Direct thermal", "1.5 × 1 in", Use::Barcode, 1.5 * IN, 1. * IN),
-    roll("Direct thermal", "1.25 × 1 in", Use::Barcode, 1.25 * IN, 1. * IN),
+    roll(
+        "Direct thermal",
+        "1.5 × 1 in",
+        Use::Barcode,
+        1.5 * IN,
+        1. * IN,
+    ),
+    roll(
+        "Direct thermal",
+        "1.25 × 1 in",
+        Use::Barcode,
+        1.25 * IN,
+        1. * IN,
+    ),
     round("Direct thermal", "2 in circle", 2. * IN),
     round("Direct thermal", "1.5 in circle", 1.5 * IN),
     round("Direct thermal", "1 in circle", IN),
     // Avery sheets for US Letter, with the inkjet numbers that share a layout.
-    sheet("Avery", "5160 · 8160 · 18160", Use::Address, Page::LETTER, 2.625 * IN, IN, 3, 10, 0.125 * IN, 0.),
-    sheet("Avery", "5161 · 8161", Use::Address, Page::LETTER, 4. * IN, IN, 2, 10, 0.1875 * IN, 0.),
-    sheet("Avery", "5162 · 8162", Use::Address, Page::LETTER, 4. * IN, 4. / 3. * IN, 2, 7, 0.1875 * IN, 0.),
-    sheet("Avery", "5163 · 8163 · 18163", Use::Shipping, Page::LETTER, 4. * IN, 2. * IN, 2, 5, 0.1875 * IN, 0.),
-    sheet("Avery", "5164 · 8164", Use::Shipping, Page::LETTER, 4. * IN, 10. / 3. * IN, 2, 3, 0.1875 * IN, 0.),
-    sheet("Avery", "5167 · 8167", Use::ReturnAddress, Page::LETTER, 1.75 * IN, 0.5 * IN, 4, 20, 0.3 * IN, 0.),
-    sheet("Avery", "5168 · 8168", Use::Shipping, Page::LETTER, 3.5 * IN, 5. * IN, 2, 2, 0.5 * IN, 0.),
-    sheet("Avery", "5126 · 8126", Use::Shipping, Page::LETTER, 8.5 * IN, 5.5 * IN, 1, 2, 0., 0.),
-    sheet("Avery", "5165 · 8165", Use::FullSheet, Page::LETTER, 8.5 * IN, 11. * IN, 1, 1, 0., 0.),
+    sheet(
+        "Avery",
+        "5160 · 8160 · 18160",
+        Use::Address,
+        Page::LETTER,
+        2.625 * IN,
+        IN,
+        3,
+        10,
+        0.125 * IN,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5161 · 8161",
+        Use::Address,
+        Page::LETTER,
+        4. * IN,
+        IN,
+        2,
+        10,
+        0.1875 * IN,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5162 · 8162",
+        Use::Address,
+        Page::LETTER,
+        4. * IN,
+        4. / 3. * IN,
+        2,
+        7,
+        0.1875 * IN,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5163 · 8163 · 18163",
+        Use::Shipping,
+        Page::LETTER,
+        4. * IN,
+        2. * IN,
+        2,
+        5,
+        0.1875 * IN,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5164 · 8164",
+        Use::Shipping,
+        Page::LETTER,
+        4. * IN,
+        10. / 3. * IN,
+        2,
+        3,
+        0.1875 * IN,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5167 · 8167",
+        Use::ReturnAddress,
+        Page::LETTER,
+        1.75 * IN,
+        0.5 * IN,
+        4,
+        20,
+        0.3 * IN,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5168 · 8168",
+        Use::Shipping,
+        Page::LETTER,
+        3.5 * IN,
+        5. * IN,
+        2,
+        2,
+        0.5 * IN,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5126 · 8126",
+        Use::Shipping,
+        Page::LETTER,
+        8.5 * IN,
+        5.5 * IN,
+        1,
+        2,
+        0.,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "5165 · 8165",
+        Use::FullSheet,
+        Page::LETTER,
+        8.5 * IN,
+        11. * IN,
+        1,
+        1,
+        0.,
+        0.,
+    ),
     // Avery sheets for A4 (L numbers for laser, J numbers for inkjet).
-    sheet("Avery", "L7160 · J8160", Use::Address, Page::A4, 63.5, 38.1, 3, 7, 2.5, 0.),
-    sheet("Avery", "L7159 · J8159", Use::Address, Page::A4, 63.5, 33.9, 3, 8, 2.5, 0.),
-    sheet("Avery", "L7163 · J8163", Use::Address, Page::A4, 99.1, 38.1, 2, 7, 2.5, 0.),
-    sheet("Avery", "L7173 · J8173", Use::Shipping, Page::A4, 99.1, 57., 2, 5, 2.5, 0.),
-    sheet("Avery", "L7165 · J8165", Use::Shipping, Page::A4, 99.1, 67.7, 2, 4, 2.5, 0.),
-    sheet("Avery", "L7169 · J8169", Use::Shipping, Page::A4, 99.1, 139., 2, 2, 2.5, 0.),
-    sheet("Avery", "L7651 · J8651", Use::Barcode, Page::A4, 38.1, 21.2, 5, 13, 2.5, 0.),
+    sheet(
+        "Avery",
+        "L7160 · J8160",
+        Use::Address,
+        Page::A4,
+        63.5,
+        38.1,
+        3,
+        7,
+        2.5,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "L7159 · J8159",
+        Use::Address,
+        Page::A4,
+        63.5,
+        33.9,
+        3,
+        8,
+        2.5,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "L7163 · J8163",
+        Use::Address,
+        Page::A4,
+        99.1,
+        38.1,
+        2,
+        7,
+        2.5,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "L7173 · J8173",
+        Use::Shipping,
+        Page::A4,
+        99.1,
+        57.,
+        2,
+        5,
+        2.5,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "L7165 · J8165",
+        Use::Shipping,
+        Page::A4,
+        99.1,
+        67.7,
+        2,
+        4,
+        2.5,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "L7169 · J8169",
+        Use::Shipping,
+        Page::A4,
+        99.1,
+        139.,
+        2,
+        2,
+        2.5,
+        0.,
+    ),
+    sheet(
+        "Avery",
+        "L7651 · J8651",
+        Use::Barcode,
+        Page::A4,
+        38.1,
+        21.2,
+        5,
+        13,
+        2.5,
+        0.,
+    ),
 ];
 
 impl Stock {
@@ -335,7 +583,12 @@ mod tests {
 
     #[test]
     fn product_numbers_are_found_however_they_are_typed() {
-        let find = |q: &str| search(q, |t| t).into_iter().map(|s| s.product).collect::<Vec<_>>();
+        let find = |q: &str| {
+            search(q, |t| t)
+                .into_iter()
+                .map(|s| s.product)
+                .collect::<Vec<_>>()
+        };
         assert_eq!(find("30252"), ["30252 · 99010 · S0722370"]);
         assert_eq!(find("dk1201"), ["DK-1201"]);
         assert_eq!(find("DK 1201"), ["DK-1201"]);
@@ -353,10 +606,22 @@ mod tests {
     fn every_stock_has_a_sane_size_and_each_number_is_listed_once() {
         let mut seen = std::collections::HashSet::new();
         for stock in STOCK {
-            assert!(stock.width_mm >= 10. && stock.width_mm <= 216., "{}", stock.title());
-            assert!(stock.length_mm >= 10. && stock.length_mm <= 280., "{}", stock.title());
+            assert!(
+                stock.width_mm >= 10. && stock.width_mm <= 216.,
+                "{}",
+                stock.title()
+            );
+            assert!(
+                stock.length_mm >= 10. && stock.length_mm <= 280.,
+                "{}",
+                stock.title()
+            );
             for number in stock.product.split(" · ") {
-                assert!(seen.insert((stock.brand, number)), "{} {number} twice", stock.brand);
+                assert!(
+                    seen.insert((stock.brand, number)),
+                    "{} {number} twice",
+                    stock.brand
+                );
             }
         }
     }
@@ -375,7 +640,11 @@ mod tests {
             let (xn, yn) = cells[cells.len() - 1];
             let right = spec.page.width_mm - (xn + stock.width_mm);
             let bottom = spec.page.height_mm - (yn + stock.length_mm);
-            assert!((x0 - right).abs() < 0.1 && (y0 - bottom).abs() < 0.1, "{}", stock.title());
+            assert!(
+                (x0 - right).abs() < 0.1 && (y0 - bottom).abs() < 0.1,
+                "{}",
+                stock.title()
+            );
         }
     }
 

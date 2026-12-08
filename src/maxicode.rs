@@ -220,31 +220,57 @@ pub fn encode(mode: u8, primary: Option<&Primary>, message: &str) -> Result<Symb
     match (mode, primary) {
         (2 | 3, Some(primary)) => {
             if primary.country > 999 || primary.service_class > 999 {
-                bail!("{}", crate::i18n::tr("MaxiCode country and service class have three digits"));
+                bail!(
+                    "{}",
+                    crate::i18n::tr("MaxiCode country and service class have three digits")
+                );
             }
             let numeric = !primary.postal_code.is_empty()
                 && primary.postal_code.len() <= 9
                 && primary.postal_code.chars().all(|c| c.is_ascii_digit());
             if mode == 2 && numeric {
                 data[0] |= 2;
-                set_bits(&mut data, &POSTCODE_2_BITS, primary.postal_code.parse().unwrap_or_default());
-                set_bits(&mut data, &POSTCODE_2_LENGTH_BITS, primary.postal_code.len() as u32);
+                set_bits(
+                    &mut data,
+                    &POSTCODE_2_BITS,
+                    primary.postal_code.parse().unwrap_or_default(),
+                );
+                set_bits(
+                    &mut data,
+                    &POSTCODE_2_LENGTH_BITS,
+                    primary.postal_code.len() as u32,
+                );
             } else {
                 data[0] |= 3;
-                let mut postal: Vec<char> = primary.postal_code.to_uppercase().chars().take(6).collect();
+                let mut postal: Vec<char> =
+                    primary.postal_code.to_uppercase().chars().take(6).collect();
                 postal.resize(6, ' ');
                 for (bits, c) in POSTCODE_3_BITS.iter().zip(postal) {
                     let Some(value) = value_in(0, c).filter(|v| *v < 64) else {
-                        bail!("{}", crate::i18n::tr("The MaxiCode postal code has a character it cannot carry"));
+                        bail!(
+                            "{}",
+                            crate::i18n::tr(
+                                "The MaxiCode postal code has a character it cannot carry"
+                            )
+                        );
                     };
                     set_bits(&mut data, bits, u32::from(value));
                 }
             }
             set_bits(&mut data, &COUNTRY_BITS, u32::from(primary.country));
-            set_bits(&mut data, &SERVICE_CLASS_BITS, u32::from(primary.service_class));
+            set_bits(
+                &mut data,
+                &SERVICE_CLASS_BITS,
+                u32::from(primary.service_class),
+            );
             secondary_start = 10;
         }
-        (2 | 3, None) => bail!("{}", crate::i18n::tr("MaxiCode modes 2 and 3 need a postal code, country, and service class")),
+        (2 | 3, None) => bail!(
+            "{}",
+            crate::i18n::tr(
+                "MaxiCode modes 2 and 3 need a postal code, country, and service class"
+            )
+        ),
         _ => {
             data[0] = 4;
             secondary_start = 1;
@@ -300,7 +326,10 @@ pub fn draw(symbol: &Symbol, dots_per_mm: f32, mut dark: impl FnMut(u32, u32)) {
     let (width, height) = size(dots_per_mm);
     let center = |row: usize, column: usize| {
         let shift = if row % 2 == 1 { 0.5 } else { 0. };
-        ((column as f32 + 0.5 + shift) * pitch, row as f32 * row_step + radius)
+        (
+            (column as f32 + 0.5 + shift) * pitch,
+            row as f32 * row_step + radius,
+        )
     };
     // Modules are drawn slightly small, as printers do, so neighbours stay apart.
     let inner = radius * 0.92;
@@ -308,8 +337,14 @@ pub fn draw(symbol: &Symbol, dots_per_mm: f32, mut dark: impl FnMut(u32, u32)) {
     for (row, modules) in symbol.modules.iter().enumerate() {
         for (column, _) in modules.iter().enumerate().filter(|(_, dark)| **dark) {
             let (cx, cy) = center(row, column);
-            let (x0, x1) = ((cx - half_width).floor().max(0.) as u32, (cx + half_width).ceil() as u32);
-            let (y0, y1) = ((cy - inner).floor().max(0.) as u32, (cy + inner).ceil() as u32);
+            let (x0, x1) = (
+                (cx - half_width).floor().max(0.) as u32,
+                (cx + half_width).ceil() as u32,
+            );
+            let (y0, y1) = (
+                (cy - inner).floor().max(0.) as u32,
+                (cy + inner).ceil() as u32,
+            );
             for y in y0..y1.min(height) {
                 for x in x0..x1.min(width) {
                     let (dx, dy) = ((x as f32 + 0.5 - cx).abs(), (y as f32 + 0.5 - cy).abs());
@@ -323,7 +358,8 @@ pub fn draw(symbol: &Symbol, dots_per_mm: f32, mut dark: impl FnMut(u32, u32)) {
     // The bullseye: three dark rings around a light center, sized for a nominal 28.14 mm symbol.
     let (cx, cy) = center(16, 14);
     let scale = dots_per_mm * (pitch / dots_per_mm) / (WIDTH_MM / 30.5);
-    let rings = [(0.51, 1.18), (1.86, 2.53), (3.20, 3.87)].map(|(a, b): (f32, f32)| (a * scale, b * scale));
+    let rings =
+        [(0.51, 1.18), (1.86, 2.53), (3.20, 3.87)].map(|(a, b): (f32, f32)| (a * scale, b * scale));
     let outer = rings[2].1;
     for y in (cy - outer).floor().max(0.) as u32..((cy + outer).ceil() as u32).min(height) {
         for x in (cx - outer).floor().max(0.) as u32..((cx + outer).ceil() as u32).min(width) {
@@ -349,7 +385,10 @@ mod tests {
                 }
             }
         }
-        rxing::maxicode::decoder::decode(&matrix).unwrap().getText().to_owned()
+        rxing::maxicode::decoder::decode(&matrix)
+            .unwrap()
+            .getText()
+            .to_owned()
     }
 
     #[test]
@@ -387,7 +426,10 @@ mod tests {
             service_class: 999,
         };
         let symbol = encode(3, Some(&primary), "Hello, MaxiCode").unwrap();
-        assert_eq!(decode(&symbol), "B1050 \u{1D}056\u{1D}999\u{1D}Hello, MaxiCode");
+        assert_eq!(
+            decode(&symbol),
+            "B1050 \u{1D}056\u{1D}999\u{1D}Hello, MaxiCode"
+        );
     }
 
     #[test]
@@ -409,7 +451,10 @@ mod tests {
         let symbol = encode(4, None, "THERMALPRINT").unwrap();
         let dpmm = 8.;
         let (w, h) = size(dpmm);
-        assert!((220..=230).contains(&w) && (205..=220).contains(&h), "{w}×{h}");
+        assert!(
+            (220..=230).contains(&w) && (205..=220).contains(&h),
+            "{w}×{h}"
+        );
         let mut dots = vec![false; (w * h) as usize];
         draw(&symbol, dpmm, |x, y| dots[(y * w + x) as usize] = true);
         let pitch = WIDTH_MM * dpmm / 30.5;
@@ -424,7 +469,11 @@ mod tests {
                 if (11..=21).contains(&row) && (9..=19).contains(&column) {
                     continue;
                 }
-                assert_eq!(dots[(y * w + x) as usize], *dark, "row {row} column {column}");
+                assert_eq!(
+                    dots[(y * w + x) as usize],
+                    *dark,
+                    "row {row} column {column}"
+                );
             }
         }
     }

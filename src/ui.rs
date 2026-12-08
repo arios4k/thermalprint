@@ -408,7 +408,9 @@ impl ThermalPrint {
         self.task(crate::i18n::tr("Choose shipping labels…"), move || {
             let mut dialog = rfd::FileDialog::new().add_filter(
                 crate::i18n::tr("Labels"),
-                &["pdf", "zpl", "prn", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp"],
+                &[
+                    "pdf", "zpl", "prn", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp",
+                ],
             );
             if let Some(dir) = dir.filter(|d| d.is_dir()) {
                 dialog = dialog.set_directory(dir);

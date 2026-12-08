@@ -553,7 +553,6 @@ const ES: &[(&str, &str)] = &[
         "Check the original crop, then confirm it in the left panel.",
         "Revisa el recorte original y confírmalo en el panel izquierdo.",
     ),
-    ("Choose CSV file…", "Elegir archivo CSV…"),
     (
         "Choose a printer in Print Center first.",
         "Elige primero una impresora en el Centro de impresión.",
@@ -637,10 +636,6 @@ const ES: &[(&str, &str)] = &[
         "Primero se revisan todas las filas; no se imprime nada si alguna tiene un problema.",
     ),
     ("Explore ThermalPrint", "Explorar ThermalPrint"),
-    (
-        "Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
-        "Exporta un CSV desde tu hoja de cálculo. Los nombres de columna no distinguen mayúsculas; ${serial} cuenta desde el número de serie del diseño.",
-    ),
     ("Export", "Exportar"),
     (
         "Export the prepared label as PDF",
@@ -988,8 +983,6 @@ const ES: &[(&str, &str)] = &[
     ),
     ("Battery health for GNOME", "Salud de la batería para GNOME"),
     ("Version", "Versión"),
-    ("Batch print from CSV", "Imprimir por lotes desde CSV"),
-    ("Batch print from CSV…", "Imprimir por lotes desde CSV…"),
     ("Preparing", "Preparando"),
     (
         "Wait for the current operation to finish.",
@@ -1237,11 +1230,6 @@ const ES: &[(&str, &str)] = &[
     (
         "Page margin in millimeters",
         "Margen de página en milímetros",
-    ),
-    ("Gap between labels", "Espacio entre etiquetas"),
-    (
-        "Gap between labels in millimeters",
-        "Espacio entre etiquetas en milímetros",
     ),
     ("How many labels", "Cuántas etiquetas"),
     ("Number of labels", "Número de etiquetas"),
@@ -2122,7 +2110,6 @@ const ES: &[(&str, &str)] = &[
         "Submitting design to Windows…",
         "Enviando diseño a Windows…",
     ),
-    ("Spreadsheet export", "Exportación de hoja de cálculo"),
     ("Template removed", "Plantilla eliminada"),
     ("Preparing sheet…", "Preparando hoja…"),
     (
@@ -3437,6 +3424,147 @@ const ES: &[(&str, &str)] = &[
         "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
         "Texto sobre un círculo: un radio y ángulos inicial y final colocan las letras en un arco, como en el borde de una etiqueta redonda.",
     ),
+    (
+        "Batch print from a spreadsheet",
+        "Imprimir en lote desde una hoja de cálculo",
+    ),
+    (
+        "Batch print from a spreadsheet…",
+        "Imprimir en lote desde una hoja de cálculo…",
+    ),
+    ("Choose spreadsheet…", "Elegir hoja de cálculo…"),
+    ("Spreadsheets", "Hojas de cálculo"),
+    ("Sheet", "Hoja"),
+    (
+        "Open an Excel or LibreOffice workbook, or a CSV file. The first row names the columns. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Abre un libro de Excel o LibreOffice, o un archivo CSV. La primera fila nombra las columnas. Los nombres de columna no distinguen mayúsculas; ${serial} cuenta a partir del número de serie del diseño.",
+    ),
+    (
+        "The workbook has no worksheets",
+        "El libro no tiene hojas de cálculo",
+    ),
+    (
+        "This is not an Excel or LibreOffice workbook, or it is damaged or protected with a password",
+        "No es un libro de Excel o LibreOffice, o está dañado o protegido con contraseña",
+    ),
+    (
+        "Could not read the sheet {sheet}: {error}",
+        "No se pudo leer la hoja {sheet}: {error}",
+    ),
+    (
+        "Continue numbering after each print",
+        "Continuar la numeración después de cada impresión",
+    ),
+    (
+        "After printing, ${serial} moves past the last number printed, so the next print starts where this one ended. A saved design is updated by itself when it has no other changes.",
+        "Después de imprimir, ${serial} pasa del último número impreso, así que la siguiente impresión empieza donde terminó esta. Un diseño guardado se actualiza solo cuando no tiene otros cambios.",
+    ),
+    (
+        "Afterwards the design continues at {value}.",
+        "Después, el diseño continúa en {value}.",
+    ),
+    (
+        "Next serial number: {value}",
+        "Siguiente número de serie: {value}",
+    ),
+    ("Gap between columns", "Espacio entre columnas"),
+    (
+        "Gap between columns in millimeters",
+        "Espacio entre columnas en milímetros",
+    ),
+    ("Gap between rows", "Espacio entre filas"),
+    (
+        "Gap between rows in millimeters",
+        "Espacio entre filas en milímetros",
+    ),
+    ("Find by product number…", "Buscar por número de producto…"),
+    (
+        "For example 30252, DK-1201, or 5160",
+        "Por ejemplo 30252, DK-1201 o 5160",
+    ),
+    ("Search label stock", "Buscar etiquetas"),
+    (
+        "No stock matches. Type the size into Width and Height instead.",
+        "Ninguna etiqueta coincide. Escribe el tamaño en Ancho y Alto.",
+    ),
+    (
+        "Set the label size from the product number on the box of DYMO, Brother, Avery, and common thermal labels",
+        "Define el tamaño de la etiqueta con el número de producto de la caja de etiquetas DYMO, Brother, Avery y térmicas comunes",
+    ),
+    (
+        "Label size set for {stock}: {size}",
+        "Tamaño de etiqueta para {stock}: {size}",
+    ),
+    (
+        "{stock}: {count} labels on a sheet. Use Print on a sheet to print them.",
+        "{stock}: {count} etiquetas por hoja. Usa Imprimir en una hoja para imprimirlas.",
+    ),
+    ("Large address", "Dirección grande"),
+    ("Shipping", "Envío"),
+    ("Multi-purpose", "Multiuso"),
+    ("File folder", "Carpeta de archivo"),
+    ("Name badge", "Credencial"),
+    ("Square", "Cuadrada"),
+    ("Round", "Redonda"),
+    ("Continuous roll", "Rollo continuo"),
+    ("Barcode and product", "Código de barras y producto"),
+    ("Full sheet", "Hoja completa"),
+    (
+        "The ZPL file is larger than 16 MB",
+        "El archivo ZPL ocupa más de 16 MB",
+    ),
+    (
+        "The ZPL file has no labels",
+        "El archivo ZPL no tiene etiquetas",
+    ),
+    (
+        "The ZPL file uses the graphic {name}, which it never stores",
+        "El archivo ZPL usa el gráfico {name}, que nunca guarda",
+    ),
+    (
+        "This ZPL label uses a barcode type ThermalPrint cannot draw yet (^{name}). Print it from the carrier's PDF instead.",
+        "Esta etiqueta ZPL usa un tipo de código de barras que ThermalPrint aún no puede dibujar (^{name}). Imprímela desde el PDF del transportista.",
+    ),
+    (
+        "This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead.",
+        "Este archivo ZPL usa formatos guardados (^DF y ^XF), que ThermalPrint no puede abrir. Guarda la etiqueta del transportista como etiqueta terminada.",
+    ),
+    (
+        "A barcode in the ZPL file cannot be drawn: {error}",
+        "No se puede dibujar un código de barras del archivo ZPL: {error}",
+    ),
+    (
+        "A graphic in the ZPL file has no size",
+        "Un gráfico del archivo ZPL no tiene tamaño",
+    ),
+    (
+        "A graphic in the ZPL file is damaged",
+        "Un gráfico del archivo ZPL está dañado",
+    ),
+    (
+        "A MaxiCode in the ZPL file is missing its postal code, country, or service class",
+        "A un MaxiCode del archivo ZPL le falta el código postal, el país o la clase de servicio",
+    ),
+    (
+        "MaxiCode cannot encode the character {value}",
+        "MaxiCode no puede codificar el carácter {value}",
+    ),
+    (
+        "MaxiCode country and service class have three digits",
+        "El país y la clase de servicio de MaxiCode tienen tres dígitos",
+    ),
+    (
+        "MaxiCode modes 2 and 3 need a postal code, country, and service class",
+        "Los modos 2 y 3 de MaxiCode necesitan código postal, país y clase de servicio",
+    ),
+    (
+        "The MaxiCode message is too long for one symbol",
+        "El mensaje MaxiCode es demasiado largo para un símbolo",
+    ),
+    (
+        "The MaxiCode postal code has a character it cannot carry",
+        "El código postal MaxiCode tiene un carácter que no admite",
+    ),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -3833,7 +3961,6 @@ const DE: &[(&str, &str)] = &[
         "Check the original crop, then confirm it in the left panel.",
         "Prüfen Sie den ursprünglichen Zuschnitt und bestätigen Sie ihn im linken Bereich.",
     ),
-    ("Choose CSV file…", "CSV-Datei wählen…"),
     (
         "Choose a printer in Print Center first.",
         "Wählen Sie zuerst im Druckcenter einen Drucker.",
@@ -3911,10 +4038,6 @@ const DE: &[(&str, &str)] = &[
         "Zuerst wird jede Zeile geprüft; bei einem Problem wird nichts gedruckt.",
     ),
     ("Explore ThermalPrint", "ThermalPrint entdecken"),
-    (
-        "Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
-        "Exportieren Sie eine CSV-Datei aus Ihrer Tabelle. Spaltennamen unterscheiden nicht zwischen Groß- und Kleinschreibung; ${serial} zählt ab der Seriennummer des Designs hoch.",
-    ),
     ("Export", "Exportieren"),
     (
         "Export the prepared label as PDF",
@@ -4253,8 +4376,6 @@ const DE: &[(&str, &str)] = &[
     ),
     ("Battery health for GNOME", "Akkugesundheit für GNOME"),
     ("Version", "Version"),
-    ("Batch print from CSV", "Stapeldruck aus CSV"),
-    ("Batch print from CSV…", "Stapeldruck aus CSV…"),
     ("Preparing", "Vorbereitung"),
     (
         "Wait for the current operation to finish.",
@@ -4497,11 +4618,6 @@ const DE: &[(&str, &str)] = &[
     ("Rows", "Zeilen"),
     ("Page margin", "Seitenrand"),
     ("Page margin in millimeters", "Seitenrand in Millimetern"),
-    ("Gap between labels", "Abstand zwischen Etiketten"),
-    (
-        "Gap between labels in millimeters",
-        "Abstand zwischen Etiketten in Millimetern",
-    ),
     ("How many labels", "Wie viele Etiketten"),
     ("Number of labels", "Anzahl der Etiketten"),
     ("Fit as many as possible", "So viele wie möglich"),
@@ -5375,7 +5491,6 @@ const DE: &[(&str, &str)] = &[
         "Submitting design to Windows…",
         "Design wird an Windows gesendet…",
     ),
-    ("Spreadsheet export", "Tabellenexport"),
     ("Template removed", "Vorlage entfernt"),
     ("Preparing sheet…", "Bogen wird vorbereitet…"),
     (
@@ -6645,6 +6760,147 @@ const DE: &[(&str, &str)] = &[
         "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
         "Text auf einem Kreis: Radius sowie Start- und Endwinkel legen die Buchstaben auf einen Bogen, wie am Rand eines runden Etiketts.",
     ),
+    (
+        "Batch print from a spreadsheet",
+        "Stapeldruck aus einer Tabelle",
+    ),
+    (
+        "Batch print from a spreadsheet…",
+        "Stapeldruck aus einer Tabelle…",
+    ),
+    ("Choose spreadsheet…", "Tabelle wählen…"),
+    ("Spreadsheets", "Tabellen"),
+    ("Sheet", "Blatt"),
+    (
+        "Open an Excel or LibreOffice workbook, or a CSV file. The first row names the columns. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Öffnen Sie eine Excel- oder LibreOffice-Arbeitsmappe oder eine CSV-Datei. Die erste Zeile benennt die Spalten. Groß- und Kleinschreibung der Spaltennamen spielt keine Rolle; ${serial} zählt ab der Seriennummer des Designs hoch.",
+    ),
+    (
+        "The workbook has no worksheets",
+        "Die Arbeitsmappe hat keine Tabellenblätter",
+    ),
+    (
+        "This is not an Excel or LibreOffice workbook, or it is damaged or protected with a password",
+        "Dies ist keine Excel- oder LibreOffice-Arbeitsmappe, oder sie ist beschädigt oder mit einem Passwort geschützt",
+    ),
+    (
+        "Could not read the sheet {sheet}: {error}",
+        "Das Blatt {sheet} konnte nicht gelesen werden: {error}",
+    ),
+    (
+        "Continue numbering after each print",
+        "Nummerierung nach jedem Druck fortsetzen",
+    ),
+    (
+        "After printing, ${serial} moves past the last number printed, so the next print starts where this one ended. A saved design is updated by itself when it has no other changes.",
+        "Nach dem Druck rückt ${serial} hinter die zuletzt gedruckte Nummer, sodass der nächste Druck dort beginnt, wo dieser endete. Ein gespeichertes Design wird automatisch aktualisiert, wenn es keine anderen Änderungen hat.",
+    ),
+    (
+        "Afterwards the design continues at {value}.",
+        "Danach geht das Design bei {value} weiter.",
+    ),
+    (
+        "Next serial number: {value}",
+        "Nächste Seriennummer: {value}",
+    ),
+    ("Gap between columns", "Abstand zwischen Spalten"),
+    (
+        "Gap between columns in millimeters",
+        "Abstand zwischen Spalten in Millimetern",
+    ),
+    ("Gap between rows", "Abstand zwischen Zeilen"),
+    (
+        "Gap between rows in millimeters",
+        "Abstand zwischen Zeilen in Millimetern",
+    ),
+    ("Find by product number…", "Nach Produktnummer suchen…"),
+    (
+        "For example 30252, DK-1201, or 5160",
+        "Zum Beispiel 30252, DK-1201 oder 5160",
+    ),
+    ("Search label stock", "Etikettenmaterial suchen"),
+    (
+        "No stock matches. Type the size into Width and Height instead.",
+        "Kein Etikettenmaterial passt. Geben Sie die Größe stattdessen bei Breite und Höhe ein.",
+    ),
+    (
+        "Set the label size from the product number on the box of DYMO, Brother, Avery, and common thermal labels",
+        "Etikettengröße anhand der Produktnummer auf der Verpackung von DYMO-, Brother-, Avery- und gängigen Thermoetiketten festlegen",
+    ),
+    (
+        "Label size set for {stock}: {size}",
+        "Etikettengröße für {stock} eingestellt: {size}",
+    ),
+    (
+        "{stock}: {count} labels on a sheet. Use Print on a sheet to print them.",
+        "{stock}: {count} Etiketten pro Bogen. Drucken Sie sie mit „Auf einem Bogen drucken“.",
+    ),
+    ("Large address", "Große Adresse"),
+    ("Shipping", "Versand"),
+    ("Multi-purpose", "Mehrzweck"),
+    ("File folder", "Aktenordner"),
+    ("Name badge", "Namensschild"),
+    ("Square", "Quadratisch"),
+    ("Round", "Rund"),
+    ("Continuous roll", "Endlosrolle"),
+    ("Barcode and product", "Barcode und Produkt"),
+    ("Full sheet", "Ganzer Bogen"),
+    (
+        "The ZPL file is larger than 16 MB",
+        "Die ZPL-Datei ist größer als 16 MB",
+    ),
+    (
+        "The ZPL file has no labels",
+        "Die ZPL-Datei enthält keine Etiketten",
+    ),
+    (
+        "The ZPL file uses the graphic {name}, which it never stores",
+        "Die ZPL-Datei verwendet die Grafik {name}, die sie nirgends speichert",
+    ),
+    (
+        "This ZPL label uses a barcode type ThermalPrint cannot draw yet (^{name}). Print it from the carrier's PDF instead.",
+        "Dieses ZPL-Etikett verwendet einen Barcodetyp, den ThermalPrint noch nicht zeichnen kann (^{name}). Drucken Sie es stattdessen aus dem PDF des Versanddienstleisters.",
+    ),
+    (
+        "This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead.",
+        "Diese ZPL-Datei verwendet gespeicherte Formate (^DF und ^XF), die ThermalPrint nicht öffnen kann. Speichern Sie das Etikett beim Versanddienstleister stattdessen als fertiges Etikett.",
+    ),
+    (
+        "A barcode in the ZPL file cannot be drawn: {error}",
+        "Ein Barcode in der ZPL-Datei kann nicht gezeichnet werden: {error}",
+    ),
+    (
+        "A graphic in the ZPL file has no size",
+        "Eine Grafik in der ZPL-Datei hat keine Größe",
+    ),
+    (
+        "A graphic in the ZPL file is damaged",
+        "Eine Grafik in der ZPL-Datei ist beschädigt",
+    ),
+    (
+        "A MaxiCode in the ZPL file is missing its postal code, country, or service class",
+        "Einem MaxiCode in der ZPL-Datei fehlen Postleitzahl, Land oder Serviceklasse",
+    ),
+    (
+        "MaxiCode cannot encode the character {value}",
+        "MaxiCode kann das Zeichen {value} nicht codieren",
+    ),
+    (
+        "MaxiCode country and service class have three digits",
+        "Land und Serviceklasse im MaxiCode haben drei Ziffern",
+    ),
+    (
+        "MaxiCode modes 2 and 3 need a postal code, country, and service class",
+        "Die MaxiCode-Modi 2 und 3 brauchen Postleitzahl, Land und Serviceklasse",
+    ),
+    (
+        "The MaxiCode message is too long for one symbol",
+        "Die MaxiCode-Nachricht ist für ein Symbol zu lang",
+    ),
+    (
+        "The MaxiCode postal code has a character it cannot carry",
+        "Die MaxiCode-Postleitzahl enthält ein Zeichen, das sie nicht tragen kann",
+    ),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -7041,7 +7297,6 @@ const FR: &[(&str, &str)] = &[
         "Check the original crop, then confirm it in the left panel.",
         "Vérifiez le recadrage d'origine, puis confirmez-le dans le panneau de gauche.",
     ),
-    ("Choose CSV file…", "Choisir un fichier CSV…"),
     (
         "Choose a printer in Print Center first.",
         "Choisissez d'abord une imprimante dans le Centre d'impression.",
@@ -7125,10 +7380,6 @@ const FR: &[(&str, &str)] = &[
         "Chaque ligne est d'abord vérifiée ; rien ne s'imprime si une ligne pose problème.",
     ),
     ("Explore ThermalPrint", "Découvrir ThermalPrint"),
-    (
-        "Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
-        "Exportez un CSV depuis votre tableur. Les noms de colonnes ne sont pas sensibles à la casse ; ${serial} s'incrémente à partir du numéro de série du modèle.",
-    ),
     ("Export", "Exporter"),
     (
         "Export the prepared label as PDF",
@@ -7488,8 +7739,6 @@ const FR: &[(&str, &str)] = &[
         "Santé de la batterie pour GNOME",
     ),
     ("Version", "Version"),
-    ("Batch print from CSV", "Impression par lot depuis un CSV"),
-    ("Batch print from CSV…", "Impression par lot depuis un CSV…"),
     ("Preparing", "Préparation"),
     (
         "Wait for the current operation to finish.",
@@ -7738,11 +7987,6 @@ const FR: &[(&str, &str)] = &[
     ("Rows", "Lignes"),
     ("Page margin", "Marge de page"),
     ("Page margin in millimeters", "Marge de page en millimètres"),
-    ("Gap between labels", "Espace entre les étiquettes"),
-    (
-        "Gap between labels in millimeters",
-        "Espace entre les étiquettes en millimètres",
-    ),
     ("How many labels", "Combien d'étiquettes"),
     ("Number of labels", "Nombre d'étiquettes"),
     ("Fit as many as possible", "Autant que possible"),
@@ -8634,7 +8878,6 @@ const FR: &[(&str, &str)] = &[
         "Submitting design to Windows…",
         "Envoi du modèle à Windows…",
     ),
-    ("Spreadsheet export", "Export de tableur"),
     ("Template removed", "Modèle supprimé"),
     ("Preparing sheet…", "Préparation de la planche…"),
     (
@@ -9943,6 +10186,147 @@ const FR: &[(&str, &str)] = &[
         "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
         "Texte sur un cercle : un rayon et des angles de début et de fin placent les lettres sur un arc, comme sur le bord d’une étiquette ronde.",
     ),
+    (
+        "Batch print from a spreadsheet",
+        "Imprimer en lot depuis un tableur",
+    ),
+    (
+        "Batch print from a spreadsheet…",
+        "Imprimer en lot depuis un tableur…",
+    ),
+    ("Choose spreadsheet…", "Choisir un tableur…"),
+    ("Spreadsheets", "Tableurs"),
+    ("Sheet", "Feuille"),
+    (
+        "Open an Excel or LibreOffice workbook, or a CSV file. The first row names the columns. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Ouvrez un classeur Excel ou LibreOffice, ou un fichier CSV. La première ligne nomme les colonnes. Les noms de colonnes ne tiennent pas compte de la casse ; ${serial} compte à partir du numéro de série du modèle.",
+    ),
+    (
+        "The workbook has no worksheets",
+        "Le classeur n’a aucune feuille de calcul",
+    ),
+    (
+        "This is not an Excel or LibreOffice workbook, or it is damaged or protected with a password",
+        "Ce n’est pas un classeur Excel ou LibreOffice, ou il est endommagé ou protégé par un mot de passe",
+    ),
+    (
+        "Could not read the sheet {sheet}: {error}",
+        "Impossible de lire la feuille {sheet} : {error}",
+    ),
+    (
+        "Continue numbering after each print",
+        "Poursuivre la numérotation après chaque impression",
+    ),
+    (
+        "After printing, ${serial} moves past the last number printed, so the next print starts where this one ended. A saved design is updated by itself when it has no other changes.",
+        "Après l’impression, ${serial} passe au-delà du dernier numéro imprimé, et l’impression suivante reprend là où celle-ci s’est arrêtée. Un modèle enregistré est mis à jour tout seul s’il n’a pas d’autres modifications.",
+    ),
+    (
+        "Afterwards the design continues at {value}.",
+        "Ensuite, le modèle reprend à {value}.",
+    ),
+    (
+        "Next serial number: {value}",
+        "Prochain numéro de série : {value}",
+    ),
+    ("Gap between columns", "Espace entre les colonnes"),
+    (
+        "Gap between columns in millimeters",
+        "Espace entre les colonnes en millimètres",
+    ),
+    ("Gap between rows", "Espace entre les rangées"),
+    (
+        "Gap between rows in millimeters",
+        "Espace entre les rangées en millimètres",
+    ),
+    ("Find by product number…", "Rechercher par référence…"),
+    (
+        "For example 30252, DK-1201, or 5160",
+        "Par exemple 30252, DK-1201 ou 5160",
+    ),
+    ("Search label stock", "Rechercher des étiquettes"),
+    (
+        "No stock matches. Type the size into Width and Height instead.",
+        "Aucune étiquette ne correspond. Saisissez plutôt la taille dans Largeur et Hauteur.",
+    ),
+    (
+        "Set the label size from the product number on the box of DYMO, Brother, Avery, and common thermal labels",
+        "Définit la taille de l’étiquette d’après la référence sur la boîte des étiquettes DYMO, Brother, Avery et thermiques courantes",
+    ),
+    (
+        "Label size set for {stock}: {size}",
+        "Taille d’étiquette réglée pour {stock} : {size}",
+    ),
+    (
+        "{stock}: {count} labels on a sheet. Use Print on a sheet to print them.",
+        "{stock} : {count} étiquettes par feuille. Utilisez Imprimer sur une feuille pour les imprimer.",
+    ),
+    ("Large address", "Grande adresse"),
+    ("Shipping", "Expédition"),
+    ("Multi-purpose", "Multi-usage"),
+    ("File folder", "Dossier suspendu"),
+    ("Name badge", "Badge nominatif"),
+    ("Square", "Carrée"),
+    ("Round", "Ronde"),
+    ("Continuous roll", "Rouleau continu"),
+    ("Barcode and product", "Code-barres et produit"),
+    ("Full sheet", "Feuille entière"),
+    (
+        "The ZPL file is larger than 16 MB",
+        "Le fichier ZPL dépasse 16 Mo",
+    ),
+    (
+        "The ZPL file has no labels",
+        "Le fichier ZPL ne contient aucune étiquette",
+    ),
+    (
+        "The ZPL file uses the graphic {name}, which it never stores",
+        "Le fichier ZPL utilise le graphique {name}, qu’il n’enregistre jamais",
+    ),
+    (
+        "This ZPL label uses a barcode type ThermalPrint cannot draw yet (^{name}). Print it from the carrier's PDF instead.",
+        "Cette étiquette ZPL utilise un type de code-barres que ThermalPrint ne sait pas encore dessiner (^{name}). Imprimez-la plutôt depuis le PDF du transporteur.",
+    ),
+    (
+        "This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead.",
+        "Ce fichier ZPL utilise des formats enregistrés (^DF et ^XF), que ThermalPrint ne peut pas ouvrir. Enregistrez plutôt l’étiquette du transporteur comme étiquette finie.",
+    ),
+    (
+        "A barcode in the ZPL file cannot be drawn: {error}",
+        "Un code-barres du fichier ZPL ne peut pas être dessiné : {error}",
+    ),
+    (
+        "A graphic in the ZPL file has no size",
+        "Un graphique du fichier ZPL n’a pas de taille",
+    ),
+    (
+        "A graphic in the ZPL file is damaged",
+        "Un graphique du fichier ZPL est endommagé",
+    ),
+    (
+        "A MaxiCode in the ZPL file is missing its postal code, country, or service class",
+        "Il manque le code postal, le pays ou la classe de service d’un MaxiCode du fichier ZPL",
+    ),
+    (
+        "MaxiCode cannot encode the character {value}",
+        "MaxiCode ne peut pas encoder le caractère {value}",
+    ),
+    (
+        "MaxiCode country and service class have three digits",
+        "Le pays et la classe de service MaxiCode ont trois chiffres",
+    ),
+    (
+        "MaxiCode modes 2 and 3 need a postal code, country, and service class",
+        "Les modes MaxiCode 2 et 3 nécessitent un code postal, un pays et une classe de service",
+    ),
+    (
+        "The MaxiCode message is too long for one symbol",
+        "Le message MaxiCode est trop long pour un symbole",
+    ),
+    (
+        "The MaxiCode postal code has a character it cannot carry",
+        "Le code postal MaxiCode contient un caractère qu’il ne peut pas porter",
+    ),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -10346,7 +10730,6 @@ const PT: &[(&str, &str)] = &[
         "Check the original crop, then confirm it in the left panel.",
         "Confira o recorte original e confirme no painel esquerdo.",
     ),
-    ("Choose CSV file…", "Escolher arquivo CSV…"),
     (
         "Choose a printer in Print Center first.",
         "Primeiro escolha uma impressora na Central de impressão.",
@@ -10421,10 +10804,6 @@ const PT: &[(&str, &str)] = &[
         "Todas as linhas são verificadas antes; nada é impresso se alguma tiver problema.",
     ),
     ("Explore ThermalPrint", "Conheça o ThermalPrint"),
-    (
-        "Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
-        "Exporte um CSV da sua planilha. Os nomes das colunas não diferenciam maiúsculas e minúsculas; ${serial} conta a partir do número de série do desenho.",
-    ),
     ("Export", "Exportar"),
     (
         "Export the prepared label as PDF",
@@ -10772,8 +11151,6 @@ const PT: &[(&str, &str)] = &[
     ),
     ("Battery health for GNOME", "Saúde da bateria para GNOME"),
     ("Version", "Versão"),
-    ("Batch print from CSV", "Impressão em lote de CSV"),
-    ("Batch print from CSV…", "Impressão em lote de CSV…"),
     ("Preparing", "Preparando"),
     (
         "Wait for the current operation to finish.",
@@ -11021,11 +11398,6 @@ const PT: &[(&str, &str)] = &[
     (
         "Page margin in millimeters",
         "Margem da página em milímetros",
-    ),
-    ("Gap between labels", "Espaço entre etiquetas"),
-    (
-        "Gap between labels in millimeters",
-        "Espaço entre etiquetas em milímetros",
     ),
     ("How many labels", "Quantas etiquetas"),
     ("Number of labels", "Número de etiquetas"),
@@ -11903,7 +12275,6 @@ const PT: &[(&str, &str)] = &[
         "Submitting design to Windows…",
         "Enviando desenho ao Windows…",
     ),
-    ("Spreadsheet export", "Exportação de planilha"),
     ("Template removed", "Modelo removido"),
     ("Preparing sheet…", "Preparando folha…"),
     (
@@ -13200,6 +13571,147 @@ const PT: &[(&str, &str)] = &[
         "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
         "Texto sobre um círculo: um raio e ângulos inicial e final colocam as letras num arco, como na borda de uma etiqueta redonda.",
     ),
+    (
+        "Batch print from a spreadsheet",
+        "Imprimir em lote de uma planilha",
+    ),
+    (
+        "Batch print from a spreadsheet…",
+        "Imprimir em lote de uma planilha…",
+    ),
+    ("Choose spreadsheet…", "Escolher planilha…"),
+    ("Spreadsheets", "Planilhas"),
+    ("Sheet", "Planilha"),
+    (
+        "Open an Excel or LibreOffice workbook, or a CSV file. The first row names the columns. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Abra uma pasta de trabalho do Excel ou do LibreOffice, ou um arquivo CSV. A primeira linha nomeia as colunas. Os nomes das colunas não diferenciam maiúsculas de minúsculas; ${serial} conta a partir do número de série do design.",
+    ),
+    (
+        "The workbook has no worksheets",
+        "A pasta de trabalho não tem planilhas",
+    ),
+    (
+        "This is not an Excel or LibreOffice workbook, or it is damaged or protected with a password",
+        "Não é uma pasta de trabalho do Excel ou do LibreOffice, ou está danificada ou protegida por senha",
+    ),
+    (
+        "Could not read the sheet {sheet}: {error}",
+        "Não foi possível ler a planilha {sheet}: {error}",
+    ),
+    (
+        "Continue numbering after each print",
+        "Continuar a numeração após cada impressão",
+    ),
+    (
+        "After printing, ${serial} moves past the last number printed, so the next print starts where this one ended. A saved design is updated by itself when it has no other changes.",
+        "Depois de imprimir, ${serial} passa do último número impresso, então a próxima impressão começa onde esta terminou. Um design salvo é atualizado sozinho quando não tem outras alterações.",
+    ),
+    (
+        "Afterwards the design continues at {value}.",
+        "Depois, o design continua em {value}.",
+    ),
+    (
+        "Next serial number: {value}",
+        "Próximo número de série: {value}",
+    ),
+    ("Gap between columns", "Espaço entre colunas"),
+    (
+        "Gap between columns in millimeters",
+        "Espaço entre colunas em milímetros",
+    ),
+    ("Gap between rows", "Espaço entre linhas"),
+    (
+        "Gap between rows in millimeters",
+        "Espaço entre linhas em milímetros",
+    ),
+    ("Find by product number…", "Buscar pelo número do produto…"),
+    (
+        "For example 30252, DK-1201, or 5160",
+        "Por exemplo 30252, DK-1201 ou 5160",
+    ),
+    ("Search label stock", "Buscar etiquetas"),
+    (
+        "No stock matches. Type the size into Width and Height instead.",
+        "Nenhuma etiqueta corresponde. Digite o tamanho em Largura e Altura.",
+    ),
+    (
+        "Set the label size from the product number on the box of DYMO, Brother, Avery, and common thermal labels",
+        "Define o tamanho da etiqueta pelo número do produto na caixa de etiquetas DYMO, Brother, Avery e térmicas comuns",
+    ),
+    (
+        "Label size set for {stock}: {size}",
+        "Tamanho de etiqueta definido para {stock}: {size}",
+    ),
+    (
+        "{stock}: {count} labels on a sheet. Use Print on a sheet to print them.",
+        "{stock}: {count} etiquetas por folha. Use Imprimir em folha para imprimi-las.",
+    ),
+    ("Large address", "Endereço grande"),
+    ("Shipping", "Envio"),
+    ("Multi-purpose", "Multiuso"),
+    ("File folder", "Pasta de arquivo"),
+    ("Name badge", "Crachá"),
+    ("Square", "Quadrada"),
+    ("Round", "Redonda"),
+    ("Continuous roll", "Rolo contínuo"),
+    ("Barcode and product", "Código de barras e produto"),
+    ("Full sheet", "Folha inteira"),
+    (
+        "The ZPL file is larger than 16 MB",
+        "O arquivo ZPL tem mais de 16 MB",
+    ),
+    (
+        "The ZPL file has no labels",
+        "O arquivo ZPL não tem etiquetas",
+    ),
+    (
+        "The ZPL file uses the graphic {name}, which it never stores",
+        "O arquivo ZPL usa o gráfico {name}, que nunca armazena",
+    ),
+    (
+        "This ZPL label uses a barcode type ThermalPrint cannot draw yet (^{name}). Print it from the carrier's PDF instead.",
+        "Esta etiqueta ZPL usa um tipo de código de barras que o ThermalPrint ainda não consegue desenhar (^{name}). Imprima-a pelo PDF da transportadora.",
+    ),
+    (
+        "This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead.",
+        "Este arquivo ZPL usa formatos armazenados (^DF e ^XF), que o ThermalPrint não consegue abrir. Salve a etiqueta da transportadora como etiqueta pronta.",
+    ),
+    (
+        "A barcode in the ZPL file cannot be drawn: {error}",
+        "Não é possível desenhar um código de barras do arquivo ZPL: {error}",
+    ),
+    (
+        "A graphic in the ZPL file has no size",
+        "Um gráfico do arquivo ZPL não tem tamanho",
+    ),
+    (
+        "A graphic in the ZPL file is damaged",
+        "Um gráfico do arquivo ZPL está danificado",
+    ),
+    (
+        "A MaxiCode in the ZPL file is missing its postal code, country, or service class",
+        "Falta o código postal, o país ou a classe de serviço de um MaxiCode do arquivo ZPL",
+    ),
+    (
+        "MaxiCode cannot encode the character {value}",
+        "O MaxiCode não consegue codificar o caractere {value}",
+    ),
+    (
+        "MaxiCode country and service class have three digits",
+        "O país e a classe de serviço do MaxiCode têm três dígitos",
+    ),
+    (
+        "MaxiCode modes 2 and 3 need a postal code, country, and service class",
+        "Os modos 2 e 3 do MaxiCode precisam de código postal, país e classe de serviço",
+    ),
+    (
+        "The MaxiCode message is too long for one symbol",
+        "A mensagem MaxiCode é longa demais para um símbolo",
+    ),
+    (
+        "The MaxiCode postal code has a character it cannot carry",
+        "O código postal do MaxiCode tem um caractere que ele não aceita",
+    ),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -13609,7 +14121,6 @@ const IT: &[(&str, &str)] = &[
         "Check the original crop, then confirm it in the left panel.",
         "Controlla il ritaglio originale, poi confermalo nel pannello a sinistra.",
     ),
-    ("Choose CSV file…", "Scegli file CSV…"),
     (
         "Choose a printer in Print Center first.",
         "Scegli prima una stampante nel Centro stampa.",
@@ -13690,10 +14201,6 @@ const IT: &[(&str, &str)] = &[
         "Ogni riga viene controllata prima; non si stampa nulla se una riga ha un problema.",
     ),
     ("Explore ThermalPrint", "Scopri ThermalPrint"),
-    (
-        "Export a CSV from your spreadsheet. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
-        "Esporta un CSV dal tuo foglio di calcolo. I nomi delle colonne non distinguono tra maiuscole e minuscole; ${serial} conta a partire dal numero di serie del disegno.",
-    ),
     ("Export", "Esporta"),
     (
         "Export the prepared label as PDF",
@@ -14041,8 +14548,6 @@ const IT: &[(&str, &str)] = &[
     ),
     ("Battery health for GNOME", "Stato della batteria per GNOME"),
     ("Version", "Versione"),
-    ("Batch print from CSV", "Stampa in serie da CSV"),
-    ("Batch print from CSV…", "Stampa in serie da CSV…"),
     ("Preparing", "Preparazione"),
     (
         "Wait for the current operation to finish.",
@@ -14296,11 +14801,6 @@ const IT: &[(&str, &str)] = &[
     (
         "Page margin in millimeters",
         "Margine della pagina in millimetri",
-    ),
-    ("Gap between labels", "Spazio tra le etichette"),
-    (
-        "Gap between labels in millimeters",
-        "Spazio tra le etichette in millimetri",
     ),
     ("How many labels", "Quante etichette"),
     ("Number of labels", "Numero di etichette"),
@@ -15184,7 +15684,6 @@ const IT: &[(&str, &str)] = &[
         "Submitting design to Windows…",
         "Invio del disegno a Windows…",
     ),
-    ("Spreadsheet export", "Esportazione di foglio di calcolo"),
     ("Template removed", "Modello rimosso"),
     ("Preparing sheet…", "Preparazione del foglio…"),
     (
@@ -16492,6 +16991,147 @@ const IT: &[(&str, &str)] = &[
     (
         "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
         "Testo su un cerchio: un raggio e angoli iniziale e finale dispongono le lettere su un arco, come sul bordo di un’etichetta rotonda.",
+    ),
+    (
+        "Batch print from a spreadsheet",
+        "Stampa in serie da un foglio di calcolo",
+    ),
+    (
+        "Batch print from a spreadsheet…",
+        "Stampa in serie da un foglio di calcolo…",
+    ),
+    ("Choose spreadsheet…", "Scegli foglio di calcolo…"),
+    ("Spreadsheets", "Fogli di calcolo"),
+    ("Sheet", "Foglio"),
+    (
+        "Open an Excel or LibreOffice workbook, or a CSV file. The first row names the columns. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Apri una cartella di lavoro di Excel o LibreOffice, o un file CSV. La prima riga dà il nome alle colonne. I nomi delle colonne non distinguono maiuscole e minuscole; ${serial} conta a partire dal numero di serie del modello.",
+    ),
+    (
+        "The workbook has no worksheets",
+        "La cartella di lavoro non ha fogli di lavoro",
+    ),
+    (
+        "This is not an Excel or LibreOffice workbook, or it is damaged or protected with a password",
+        "Non è una cartella di lavoro di Excel o LibreOffice, oppure è danneggiata o protetta da password",
+    ),
+    (
+        "Could not read the sheet {sheet}: {error}",
+        "Impossibile leggere il foglio {sheet}: {error}",
+    ),
+    (
+        "Continue numbering after each print",
+        "Continua la numerazione dopo ogni stampa",
+    ),
+    (
+        "After printing, ${serial} moves past the last number printed, so the next print starts where this one ended. A saved design is updated by itself when it has no other changes.",
+        "Dopo la stampa, ${serial} passa oltre l’ultimo numero stampato, così la stampa successiva riprende da dove è finita questa. Un modello salvato si aggiorna da solo se non ha altre modifiche.",
+    ),
+    (
+        "Afterwards the design continues at {value}.",
+        "Dopo, il modello riprende da {value}.",
+    ),
+    (
+        "Next serial number: {value}",
+        "Prossimo numero di serie: {value}",
+    ),
+    ("Gap between columns", "Spazio tra le colonne"),
+    (
+        "Gap between columns in millimeters",
+        "Spazio tra le colonne in millimetri",
+    ),
+    ("Gap between rows", "Spazio tra le righe"),
+    (
+        "Gap between rows in millimeters",
+        "Spazio tra le righe in millimetri",
+    ),
+    ("Find by product number…", "Cerca per codice prodotto…"),
+    (
+        "For example 30252, DK-1201, or 5160",
+        "Per esempio 30252, DK-1201 o 5160",
+    ),
+    ("Search label stock", "Cerca etichette"),
+    (
+        "No stock matches. Type the size into Width and Height instead.",
+        "Nessuna etichetta corrisponde. Inserisci invece le misure in Larghezza e Altezza.",
+    ),
+    (
+        "Set the label size from the product number on the box of DYMO, Brother, Avery, and common thermal labels",
+        "Imposta la misura dell’etichetta dal codice prodotto sulla confezione di etichette DYMO, Brother, Avery e termiche comuni",
+    ),
+    (
+        "Label size set for {stock}: {size}",
+        "Misura dell’etichetta impostata per {stock}: {size}",
+    ),
+    (
+        "{stock}: {count} labels on a sheet. Use Print on a sheet to print them.",
+        "{stock}: {count} etichette per foglio. Usa Stampa su foglio per stamparle.",
+    ),
+    ("Large address", "Indirizzo grande"),
+    ("Shipping", "Spedizione"),
+    ("Multi-purpose", "Multiuso"),
+    ("File folder", "Cartella archivio"),
+    ("Name badge", "Badge nominativo"),
+    ("Square", "Quadrata"),
+    ("Round", "Rotonda"),
+    ("Continuous roll", "Rotolo continuo"),
+    ("Barcode and product", "Codice a barre e prodotto"),
+    ("Full sheet", "Foglio intero"),
+    (
+        "The ZPL file is larger than 16 MB",
+        "Il file ZPL supera i 16 MB",
+    ),
+    (
+        "The ZPL file has no labels",
+        "Il file ZPL non contiene etichette",
+    ),
+    (
+        "The ZPL file uses the graphic {name}, which it never stores",
+        "Il file ZPL usa la grafica {name}, che non memorizza mai",
+    ),
+    (
+        "This ZPL label uses a barcode type ThermalPrint cannot draw yet (^{name}). Print it from the carrier's PDF instead.",
+        "Questa etichetta ZPL usa un tipo di codice a barre che ThermalPrint non sa ancora disegnare (^{name}). Stampala invece dal PDF del corriere.",
+    ),
+    (
+        "This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead.",
+        "Questo file ZPL usa formati memorizzati (^DF e ^XF), che ThermalPrint non può aprire. Salva invece l’etichetta del corriere come etichetta finita.",
+    ),
+    (
+        "A barcode in the ZPL file cannot be drawn: {error}",
+        "Impossibile disegnare un codice a barre del file ZPL: {error}",
+    ),
+    (
+        "A graphic in the ZPL file has no size",
+        "Una grafica del file ZPL non ha dimensioni",
+    ),
+    (
+        "A graphic in the ZPL file is damaged",
+        "Una grafica del file ZPL è danneggiata",
+    ),
+    (
+        "A MaxiCode in the ZPL file is missing its postal code, country, or service class",
+        "A un MaxiCode del file ZPL mancano il codice postale, il paese o la classe di servizio",
+    ),
+    (
+        "MaxiCode cannot encode the character {value}",
+        "MaxiCode non può codificare il carattere {value}",
+    ),
+    (
+        "MaxiCode country and service class have three digits",
+        "Il paese e la classe di servizio MaxiCode hanno tre cifre",
+    ),
+    (
+        "MaxiCode modes 2 and 3 need a postal code, country, and service class",
+        "Le modalità MaxiCode 2 e 3 richiedono codice postale, paese e classe di servizio",
+    ),
+    (
+        "The MaxiCode message is too long for one symbol",
+        "Il messaggio MaxiCode è troppo lungo per un simbolo",
+    ),
+    (
+        "The MaxiCode postal code has a character it cannot carry",
+        "Il codice postale MaxiCode contiene un carattere che non può contenere",
     ),
 ];
 

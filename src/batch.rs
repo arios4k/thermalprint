@@ -597,7 +597,9 @@ mod tests {
         assert!(!is_workbook("list.csv"));
         assert!(!is_workbook("xlsx"));
         assert!(workbook_sheets(b"Name\nAda\n").is_err());
-        assert!(parse_workbook(include_bytes!("../tests/fixtures/orders.xlsx"), "Missing").is_err());
+        assert!(
+            parse_workbook(include_bytes!("../tests/fixtures/orders.xlsx"), "Missing").is_err()
+        );
     }
 
     #[test]

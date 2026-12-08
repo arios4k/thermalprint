@@ -78,7 +78,12 @@ impl SheetSpec {
     /// Top-left corner of every cell in millimeters, row by row. The grid is centered on the page.
     pub fn positions(&self, label_w: f32, label_h: f32) -> Result<Vec<(f32, f32)>> {
         let ok = |v: f32| v.is_finite() && v >= 0.;
-        if !ok(self.margin_mm) || !ok(self.gap_mm) || !ok(self.row_gap_mm) || !label_w.is_finite() || !label_h.is_finite() {
+        if !ok(self.margin_mm)
+            || !ok(self.gap_mm)
+            || !ok(self.row_gap_mm)
+            || !label_w.is_finite()
+            || !label_h.is_finite()
+        {
             bail!(
                 "{}",
                 crate::i18n::tr("The sheet settings are not valid numbers")

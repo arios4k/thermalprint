@@ -10,7 +10,9 @@ use std::{
     time::SystemTime,
 };
 
-const EXTENSIONS: [&str; 9] = ["pdf", "zpl", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp"];
+const EXTENSIONS: [&str; 9] = [
+    "pdf", "zpl", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp",
+];
 const MAX_FILE_BYTES: u64 = 50_000_000;
 const MAX_ENTRIES: usize = 5_000;
 const MAX_PER_SCAN: usize = 20;
