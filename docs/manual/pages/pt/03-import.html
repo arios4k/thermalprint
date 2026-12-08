@@ -24,7 +24,17 @@ summary: Abra rótulos de PDF e imagens, recorte instruções, verifique o resul
   <li>Arraste os arquivos do seu gerenciador de arquivos para a janela.</li>
   <li>Configure uma <a href="automation.html#watching-a-folder">pasta monitorada</a> na guia <strong>Automação</strong> para que novos downloads apareçam sozinhos. Marque <strong>Mover etiquetas impressas para uma pasta Processada</strong> para que cada etiqueta impressa saia da fila e seja movida para uma subpasta <code>Processed</code>.</li>
 </ul>
-<p><strong>Arquivos suportados:</strong> PDF, PNG, JPEG, TIFF, BMP e WebP. Cada página de um PDF de várias páginas torna-se sua própria entrada na fila. Os arquivos podem ter até 256 MB e 45 megapixels. Se um PDF estiver criptografado ou danificado, exporte-o novamente do local onde você o obteve.</p>
+<p><strong>Arquivos suportados:</strong> PDF, PNG, JPEG, TIFF, BMP, WebP e ZPL. Cada página de um PDF de várias páginas, e cada etiqueta de um arquivo ZPL, torna-se sua própria entrada na fila. Os arquivos podem ter até 256 MB e 45 megapixels, e os arquivos ZPL até 16 MB. Se um PDF estiver criptografado ou danificado, exporte-o novamente do local onde você o obteve. Consulte <a href="#zpl-files">Arquivos ZPL</a>.</p>
+
+<h2 id="zpl-files">Arquivos ZPL</h2>
+<p>Transportadoras e marketplaces costumam entregar a etiqueta como um arquivo <code>.zpl</code>, escrito na linguagem das impressoras Zebra, em vez de um PDF. O ThermalPrint abre esses arquivos e desenha cada etiqueta, para que você possa vê-la antes de imprimir, recortá-la e imprimi-la em qualquer impressora, não só em uma Zebra. Arquivos <code>.prn</code> ou <code>.txt</code> abrem da mesma forma quando contêm ZPL, e as pastas monitoradas também pegam arquivos <code>.zpl</code>.</p>
+<ul>
+  <li>Texto, caixas, linhas, círculos, gráficos armazenados e logotipos são desenhados no tamanho de etiqueta e na resolução para os quais o arquivo foi feito (203, 300 ou 600 DPI).</li>
+  <li>Os códigos de barras das etiquetas de envio são desenhados como códigos reais e legíveis: Code 128, GS1-128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, MaxiCode (o código das etiquetas da UPS).</li>
+  <li>Um arquivo com várias etiquetas adiciona uma entrada na fila por etiqueta, como um PDF de várias páginas.</li>
+  <li>Se um arquivo usar um tipo de código de barras que o ThermalPrint ainda não consegue desenhar, ou formatos armazenados (<code>^DF</code> e <code>^XF</code>), uma mensagem avisa e nada é adicionado. Imprima essa etiqueta pelo PDF da transportadora.</li>
+</ul>
+<div class="callout note"><p>Uma etiqueta aberta de ZPL é impressa como imagem na resolução da sua impressora, então funciona em qualquer impressora. Escaneie a primeira etiqueta antes de imprimir um lote grande.</p></div>
 
 <h2>A fila de impressão</h2>
 <p>Tudo o que você adiciona entra na <strong>fila de impressão</strong>. A fila mostra o <em>Rótulo 1 de 3</em> com os botões anterior e próximo, uma faixa de pequenas <strong>miniaturas</strong> e uma lista de <strong>Rótulos na fila</strong>.</p>
@@ -119,7 +129,7 @@ summary: Abra rótulos de PDF e imagens, recorte instruções, verifique o resul
 <h2 id="printing-several-labels">Impressão de diversas etiquetas</h2>
 <p>Adicione todos os arquivos, revise cada um e pressione <strong>Imprimir todos os N rótulos em ordem</strong>. Os rótulos são enviados um após o outro na ordem da fila. A menos que a opção <strong>Continuar se uma etiqueta falhar</strong> estiver marcada, o lote <strong>para no primeiro problema</strong> (um arquivo que não pode mais ser lido, um erro de layout ou um erro de impressora) e informa quantos foram enviados. Com essa opção ativada, apenas os rótulos com falha são ignorados e permanecem na fila. Imprimir tudo usa a impressora selecionada quando você pressiona. Tamanho do papel, resolução, rotação, margens, escala, cópias, impressora e mídia são compartilhados por todo o lote.</p>
 <div class="callout note"><p>O pedido de envio não é uma promessa sobre impressão física. Use <strong>Status do trabalho</strong> e observe a impressora para confirmar o que saiu.</p></div>
-<p>Se você quiser imprimir muitos valores <em>diferentes</em> em <em>um</em> design, como uma lista de clientes, use <a href="batch.html">Impressão em lote de CSV</a>.</p>
+<p>Se você quiser imprimir muitos valores <em>diferentes</em> em <em>um</em> design, como uma lista de clientes, use a <a href="batch.html">impressão em lote de uma planilha</a>.</p>
 
 <h2>Dicas para bons códigos de barras</h2>
 <ul>

@@ -1,11 +1,11 @@
 <!--
 title: Impresión por lotes
 group: The app
-summary: Combine una hoja de cálculo en un diseño e imprima una etiqueta por fila, con una vista previa y una verificación de seguridad.
+summary: Combine una hoja de cálculo de Excel, LibreOffice o CSV con un diseño e imprima una etiqueta por fila, con una vista previa y una verificación de seguridad.
 -->
 <p>La impresión por lotes llena un diseño de etiqueta con las filas de una hoja de cálculo e imprime una etiqueta por fila. Úselo para direcciones de clientes, SKU de productos, etiquetas de activos, calcomanías con números de serie o cualquier cosa donde el diseño permanezca igual y las palabras cambien.</p>
 
-{{figure:batch-es|La ventana Impresión por lotes desde CSV que muestra el archivo cargado, una vista previa de la fila de una etiqueta de cliente y el botón Imprimir 3 etiquetas|La ventana del lote: el resumen del archivo, una vista previa en vivo de la fila elegida y el botón Imprimir.}}
+{{figure:batch-es|La ventana Imprimir por lotes desde una hoja de cálculo con el archivo cargado, una vista previa de la fila de una etiqueta de cliente y el botón Imprimir 3 etiquetas|La ventana de lotes: el archivo y la hoja, una vista previa en vivo de la fila elegida y el botón Imprimir.}}
 
 <h2>Etiquetas numeradas sin hoja de cálculo</h2>
 <p>Para imprimir una serie de números, como del 100 al 195 en pasos de 5, utilice <strong>Archivo → Imprimir un rango de números…</strong> en el Diseñador. Consulte <a href="designer.html">Diseñador de etiquetas</a>.</p>
@@ -13,8 +13,8 @@ summary: Combine una hoja de cálculo en un diseño e imprima una etiqueta por f
 <h2>Cómo funciona en tres pasos</h2>
 <ol>
   <li><strong>Coloque marcadores de posición en su diseño.</strong> En el <a href="designer.html">Diseñador de etiquetas</a>, escriba <code>${ColumnName}</code> donde debe ir un valor, en texto, código de barras o contenido QR.</li>
-  <li><strong>Prepare un archivo CSV</strong> cuya primera fila nombre las columnas.</li>
-  <li><strong>Abra la ventana del lote</strong> con <strong>Archivo → Impresión por lotes desde CSV…</strong>, elija el archivo, verifique la vista previa e imprima.</li>
+  <li><strong>Prepare una hoja de cálculo</strong> en Excel, LibreOffice o como archivo CSV, cuya primera fila nombre las columnas.</li>
+  <li><strong>Abra la ventana del lote</strong> con <strong>Archivo → Imprimir por lotes desde una hoja de cálculo…</strong>, elija el archivo, revise la vista previa e imprima.</li>
 </ol>
 
 <h2>Paso 1: marcadores de posición en el diseño</h2>
@@ -32,8 +32,8 @@ summary: Combine una hoja de cálculo en un diseño e imprima una etiqueta por f
   <li><code>${date}</code> y <code>${serial}</code> mantienen su significado habitual, incluidas las versiones formateadas <code>${date:%d/%m/%Y}</code> y <code>${serial:4}</code>, que nunca se confunden con nombres de columnas. En un lote, <code>${serial}</code> comienza en el número de serie del diseño y aumenta en uno por fila.</li>
 </ul>
 
-<h2>Paso 2: el archivo CSV</h2>
-<p>Exporta un CSV desde tu programa de hoja de cálculo (<em>Archivo → Guardar como → CSV</em>). Aquí tienes un pequeño ejemplo:</p>
+<h2 id="the-spreadsheet">Paso 2: la hoja de cálculo</h2>
+<p>Use su hoja de cálculo tal como está. ThermalPrint lee directamente libros de Excel (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>) y de LibreOffice u OpenOffice (<code>.ods</code>), además de archivos CSV. Ponga los nombres de las columnas en la primera fila y una etiqueta por fila debajo. Aquí tiene un pequeño ejemplo, mostrado como CSV:</p>
 <pre><code>Name,City,SKU
 Ada Lovelace,London,SKU-1001
 Grace Hopper,New York,SKU-1002
@@ -45,14 +45,22 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>Valores con comas o saltos de línea</td><td>Póngalos entre comillas dobles, como <code>"Smith, Jo"</code>. Los programas de hojas de cálculo hacen esto por usted.</td></tr>
   <tr><td>Filas cortas o vacías</td><td>Las celdas que faltan se imprimen como en blanco. Se omiten las filas completamente vacías.</td></tr>
   <tr><td>Espacios</td><td>Los espacios alrededor de un valor se recortan.</td></tr>
-  <tr><td>Límites</td><td>Hasta 500 filas, 64 columnas y 2 MB por archivo. Divida listas más grandes en varios archivos.</td></tr>
-  <tr><td>Tipos de archivos</td><td><code>.csv</code>, <code>.tsv</code> o <code>.txt</code>. Se maneja una marca de orden de bytes al inicio (agregada por algunas exportaciones de Excel).</td></tr>
+  <tr><td>Límites</td><td>Hasta 500 filas y 64 columnas. Un archivo CSV puede tener hasta 2 MB y un libro hasta 20 MB. Divida listas más grandes en varios archivos.</td></tr>
+  <tr><td>Tipos de archivos</td><td>Libros: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>, <code>.ods</code>. Texto: <code>.csv</code>, <code>.tsv</code> o <code>.txt</code>; se admite una marca de orden de bytes al inicio (la añaden algunas exportaciones de Excel).</td></tr>
 </table>
+
+<h2 id="workbooks">Libros de Excel y LibreOffice</h2>
+<ul>
+  <li><strong>Elija la hoja.</strong> Cuando un libro tiene más de una hoja, aparece una lista <strong>Hoja</strong> en la ventana de lotes. Empieza en la primera hoja; elija otra y la vista previa y las comprobaciones se actualizan al momento. Las hojas ocultas no aparecen.</li>
+  <li><strong>Los valores se imprimen como los ve.</strong> Los números enteros se imprimen sin decimales (<code>1001</code>, no <code>1001.0</code>), las fechas como <code>2026-12-31</code>, o <code>2026-12-31 14:30</code> con hora, y las fórmulas imprimen su último resultado calculado.</li>
+  <li><strong>Guarde los ceros iniciales como texto.</strong> Un código postal o SKU como <code>00501</code> pierde sus ceros cuando la hoja lo guarda como número. Dé formato de texto a esa columna antes de escribir los valores.</li>
+  <li><strong>Contraseñas.</strong> Un libro protegido con contraseña no se puede abrir. Guarde una copia sin la contraseña.</li>
+</ul>
 
 <h2>Paso 3: la ventana del lote</h2>
 <ol>
-  <li>Abra <strong>Archivo → Impresión por lotes desde CSV…</strong> en el Diseñador de etiquetas.</li>
-  <li>Presiona <strong>Elegir archivo CSV…</strong> y elige tu archivo. La ventana muestra <em>clientes.csv · 3 filas · 3 columnas</em>.</li>
+  <li>Abra <strong>Archivo → Imprimir por lotes desde una hoja de cálculo…</strong> en el Diseñador de etiquetas.</li>
+  <li>Presione <strong>Elegir hoja de cálculo…</strong> y elija su archivo. La ventana muestra <em>clientes.csv · 3 filas · 3 columnas</em>. En un libro con varias hojas, elija una en la lista <strong>Hoja</strong>.</li>
   <li>Lea los mensajes debajo:
     <ul>
       <li>Un mensaje <strong>rojo</strong> significa que el diseño usa un marcador de posición para el cual el archivo no tiene ninguna columna, como <em>El diseño usa ${Phone} pero el archivo no tiene una columna con ese nombre</em>. La impresión está deshabilitada hasta que arregles el nombre.</li>
@@ -70,6 +78,7 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <li><strong>Primero se comprueba cada fila.</strong> ThermalPrint dibuja todas las etiquetas antes de enviar algo. Si alguna fila tiene un problema, <em>no se imprime nada</em> y el mensaje nombra las filas, por ejemplo <em>Fila 2: EAN-13:… </em>. Corrige los datos y vuelve a intentarlo.</li>
   <li>Las etiquetas luego se envían en orden a la impresora elegida en Centro de impresión, utilizando su soporte, resolución y copias. También se aplican compensaciones de alineación.</li>
   <li>Si algo sale mal a la mitad, el lote se detiene y le indica en qué fila se detuvo.</li>
+  <li>Con <strong>Continuar la numeración después de cada impresión</strong> activado (pestaña Etiqueta), <code>${serial}</code> pasa de la última fila impresa, así que el siguiente lote continúa donde se detuvo este. Consulte <a href="designer.html#label-tab">Configuración de la etiqueta</a>.</li>
   <li>Con <em>Imprimir usando ZPL sin formato</em> o <em>Imprimir usando TSPL sin formato</em> elegido (menú Exportar), las etiquetas se envían en ese lenguaje de impresora en lugar de PDF.</li>
   <li>Si el <a href="designer.html#label-footer">pie de página de etiqueta</a> está activado, se agrega a cada etiqueta donde el diseño deja espacio para ello, exactamente como para una sola impresión.</li>
   <li>Si bien un código de barras o un código QR se superpone a otro objeto en el diseño, el lote no se imprime. Separe los objetos primero; consulte <a href="designer.html#overlap-warning">Cuando un código se superpone a otro objeto</a>.</li>
@@ -86,4 +95,6 @@ Alan Turing,Manchester,SKU-1003</code></pre>
   <tr><td>El archivo tiene un encabezado pero no filas de datos</td><td>Agregue al menos una fila debajo del encabezado.</td></tr>
   <tr><td>Fila N: … código de barras no válido</td><td>El valor en esa fila no se adapta al tipo de código de barras. Consulta las <a href="barcodes.html">reglas para cada tipo</a>. Un caso común es un EAN-13 con un número de dígitos incorrecto.</td></tr>
   <tr><td>Los caracteres se ven mal</td><td>Guarde el archivo como UTF-8 CSV. No se pueden dibujar caracteres que no tenga la fuente del texto; las fuentes integradas no incluyen chino, japonés o coreano, por ejemplo.</td></tr>
+  <tr><td>No es un libro de Excel o LibreOffice, o está dañado o protegido con contraseña</td><td>Abra el archivo en su programa de hojas de cálculo, quite la contraseña y vuelva a guardarlo. También puede guardar la hoja como CSV.</td></tr>
+  <tr><td>El libro no tiene hojas de cálculo</td><td>El archivo solo contiene gráficos u hojas ocultas. Añada una hoja visible con sus datos.</td></tr>
 </table>

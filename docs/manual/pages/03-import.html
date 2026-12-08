@@ -24,7 +24,17 @@ summary: Open PDF and image labels, crop away instructions, check the result, an
   <li>Drag files from your file manager onto the window.</li>
   <li>Set up a <a href="automation.html#watching-a-folder">watch folder</a> on the <strong>Automation</strong> tab so new downloads appear by themselves. Tick <strong>Move printed labels to a Processed folder</strong> there to have each printed label leave the queue and move into a <code>Processed</code> subfolder.</li>
 </ul>
-<p><strong>Supported files:</strong> PDF, PNG, JPEG, TIFF, BMP, and WebP. Each page of a multi-page PDF becomes its own entry in the queue. Files can be up to 256 MB and 45 megapixels. If a PDF is encrypted or damaged, export it again from the place you got it.</p>
+<p><strong>Supported files:</strong> PDF, PNG, JPEG, TIFF, BMP, WebP, and ZPL. Each page of a multi-page PDF, and each label in a ZPL file, becomes its own entry in the queue. Files can be up to 256 MB and 45 megapixels, and ZPL files up to 16 MB. If a PDF is encrypted or damaged, export it again from the place you got it. See <a href="#zpl-files">ZPL files</a>.</p>
+
+<h2 id="zpl-files">ZPL files</h2>
+<p>Carriers and marketplaces often give a label as a <code>.zpl</code> file, written in the language Zebra printers speak, instead of a PDF. ThermalPrint opens these files and draws each label, so you can see it before it prints, crop it, and print it on any printer, not only a Zebra. Files ending in <code>.prn</code> or <code>.txt</code> open the same way when they hold ZPL, and watched folders pick up <code>.zpl</code> files too.</p>
+<ul>
+  <li>Text, boxes, lines, circles, stored graphics, and logos are drawn at the label size and resolution the file was made for (203, 300, or 600 DPI).</li>
+  <li>The barcodes on carrier labels are drawn as real, scannable codes: Code 128, GS1-128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, MaxiCode (the code on UPS labels).</li>
+  <li>A file with several labels adds one queue entry per label, like a multi-page PDF.</li>
+  <li>If a file uses a barcode type ThermalPrint cannot draw yet, or stored formats (<code>^DF</code> and <code>^XF</code>), a message says so and nothing is added. Print that label from the carrier's PDF instead.</li>
+</ul>
+<div class="callout note"><p>A label opened from ZPL prints as a picture at your printer's resolution, so it works on any printer. Scan the first label before you print a large batch.</p></div>
 
 <h2>The print queue</h2>
 <p>Everything you add joins the <strong>print queue</strong>. The queue shows <em>Label 1 of 3</em> with previous and next buttons, a strip of small <strong>thumbnails</strong>, and a <strong>Queued labels</strong> list.</p>
@@ -119,7 +129,7 @@ summary: Open PDF and image labels, crop away instructions, check the result, an
 <h2 id="printing-several-labels">Printing several labels</h2>
 <p>Add all the files, review each one, then press <strong>Print all N labels in order</strong>. The labels are submitted one after another in queue order. Unless <strong>Keep going if a label fails</strong> is ticked, the batch <strong>stops at the first problem</strong> (a file that can no longer be read, a layout error, or a printer error) and tells you how many were sent. With that option on, only the failed labels are skipped and stay in the queue. Print all uses the printer that is selected when you press it. Paper size, resolution, rotation, margins, scale, copies, printer, and media are shared by the whole batch.</p>
 <div class="callout note"><p>Submission order is not a promise about physical printing. Use <strong>Job status</strong> and look at the printer to confirm what came out.</p></div>
-<p>If you want to print many <em>different</em> values on <em>one</em> design, such as a list of customers, use <a href="batch.html">Batch printing from CSV</a> instead.</p>
+<p>If you want to print many <em>different</em> values on <em>one</em> design, such as a list of customers, use <a href="batch.html">Batch printing from a spreadsheet</a> instead.</p>
 
 <h2>Tips for good barcodes</h2>
 <ul>

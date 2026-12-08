@@ -1515,7 +1515,7 @@ fn unhex(data: &[u8], indicator: u8) -> Vec<u8> {
     let mut i = 0;
     while i < data.len() {
         if data[i] == indicator
-            && i + 2 < data.len() + 0
+            && i + 2 < data.len()
             && let Some(byte) = std::str::from_utf8(&data[i + 1..i + 3])
                 .ok()
                 .and_then(|h| u8::from_str_radix(h, 16).ok())

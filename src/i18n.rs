@@ -3426,11 +3426,11 @@ const ES: &[(&str, &str)] = &[
     ),
     (
         "Batch print from a spreadsheet",
-        "Imprimir en lote desde una hoja de cálculo",
+        "Imprimir por lotes desde una hoja de cálculo",
     ),
     (
         "Batch print from a spreadsheet…",
-        "Imprimir en lote desde una hoja de cálculo…",
+        "Imprimir por lotes desde una hoja de cálculo…",
     ),
     ("Choose spreadsheet…", "Elegir hoja de cálculo…"),
     ("Spreadsheets", "Hojas de cálculo"),

@@ -24,7 +24,17 @@ summary: Ouvrez les étiquettes PDF et images, recadrez les instructions, vérif
   <li>Faites glisser les fichiers de votre gestionnaire de fichiers vers la fenêtre.</li>
   <li>Configurez un <a href="automation.html#watching-a-folder">dossier de surveillance</a> dans l'onglet <strong>Automatisation</strong> afin que les nouveaux téléchargements apparaissent d'eux-mêmes. Cochez <strong>Déplacer les étiquettes imprimées vers un dossier Traité</strong> pour que chaque étiquette imprimée quitte la file d'attente et se déplace vers un sous-dossier <code>Processed</code>.</li>
 </ul>
-<p><strong>Fichiers pris en charge :</strong> PDF, PNG, JPEG, TIFF, BMP et WebP. Chaque page d'un PDF de plusieurs pages devient sa propre entrée dans la file d'attente. Les fichiers peuvent atteindre 256 Mo et 45 mégapixels. Si un PDF est crypté ou endommagé, exportez-le à nouveau depuis l'endroit où vous l'avez obtenu.</p>
+<p><strong>Fichiers pris en charge :</strong> PDF, PNG, JPEG, TIFF, BMP, WebP et ZPL. Chaque page d'un PDF de plusieurs pages, et chaque étiquette d'un fichier ZPL, devient sa propre entrée dans la file d'attente. Les fichiers peuvent atteindre 256 Mo et 45 mégapixels, et les fichiers ZPL 16 Mo. Si un PDF est crypté ou endommagé, exportez-le à nouveau depuis l'endroit où vous l'avez obtenu. Voir <a href="#zpl-files">Fichiers ZPL</a>.</p>
+
+<h2 id="zpl-files">Fichiers ZPL</h2>
+<p>Les transporteurs et les places de marché fournissent souvent l’étiquette sous forme de fichier <code>.zpl</code>, écrit dans le langage des imprimantes Zebra, au lieu d’un PDF. ThermalPrint ouvre ces fichiers et dessine chaque étiquette : vous pouvez la voir avant l’impression, la recadrer et l’imprimer sur n’importe quelle imprimante, pas seulement une Zebra. Les fichiers <code>.prn</code> ou <code>.txt</code> s’ouvrent de la même façon lorsqu’ils contiennent du ZPL, et les dossiers surveillés prennent aussi les fichiers <code>.zpl</code>.</p>
+<ul>
+  <li>Le texte, les cadres, les lignes, les cercles, les graphiques enregistrés et les logos sont dessinés à la taille d’étiquette et à la résolution prévues par le fichier (203, 300 ou 600 DPI).</li>
+  <li>Les codes-barres des étiquettes d’expédition sont dessinés comme de vrais codes lisibles : Code 128, GS1-128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, MaxiCode (le code des étiquettes UPS).</li>
+  <li>Un fichier de plusieurs étiquettes ajoute une entrée par étiquette dans la file, comme un PDF de plusieurs pages.</li>
+  <li>Si un fichier utilise un type de code-barres que ThermalPrint ne sait pas encore dessiner, ou des formats enregistrés (<code>^DF</code> et <code>^XF</code>), un message l’indique et rien n’est ajouté. Imprimez plutôt cette étiquette depuis le PDF du transporteur.</li>
+</ul>
+<div class="callout note"><p>Une étiquette ouverte depuis du ZPL s’imprime comme une image à la résolution de votre imprimante ; elle fonctionne donc sur n’importe quelle imprimante. Scannez la première étiquette avant d’imprimer un grand lot.</p></div>
 
 <h2>La file d'attente d'impression</h2>
 <p>Tout ce que vous ajoutez rejoint la <strong>file d'attente d'impression</strong>. La file d'attente affiche l'<em>Étiquette 1 sur 3</em> avec les boutons précédent et suivant, une bande de petites <strong>vignettes</strong> et une liste de <strong>Étiquettes en file d'attente</strong>.</p>
@@ -119,7 +129,7 @@ summary: Ouvrez les étiquettes PDF et images, recadrez les instructions, vérif
 <h2 id="printing-several-labels">Impression de plusieurs étiquettes</h2>
 <p>Ajoutez tous les fichiers, examinez chacun d'eux, puis appuyez sur <strong>Imprimer les N étiquettes dans l'ordre</strong>. Les étiquettes sont soumises les unes après les autres dans l'ordre de la file d'attente. A moins que <strong>Continuer si une étiquette échoue</strong> soit cochée, le lot <strong>s'arrête au premier problème</strong> (un fichier qui ne peut plus être lu, une erreur de mise en page ou une erreur d'imprimante) et vous indique combien ont été envoyés. Avec cette option activée, seules les étiquettes ayant échoué sont ignorées et restent dans la file d'attente. Imprimer tout utilise l'imprimante sélectionnée lorsque vous appuyez dessus. Le format du papier, la résolution, la rotation, les marges, l'échelle, les copies, l'imprimante et le support sont partagés par l'ensemble du lot.</p>
 <div class="callout note"><p>L'ordre de soumission n'est pas une promesse concernant l'impression physique. Utilisez <strong>Statut de la tâche</strong> et examinez l'imprimante pour confirmer ce qui est sorti.</p></div>
-<p>Si vous souhaitez imprimer plusieurs valeurs <em>différentes</em> sur <em>un seul</em> design, comme une liste de clients, utilisez plutôt l'<a href="batch.html">Impression par lots à partir d'un fichier CSV</a>.</p>
+<p>Si vous souhaitez imprimer plusieurs valeurs <em>différentes</em> sur <em>un seul</em> design, comme une liste de clients, utilisez plutôt l'<a href="batch.html">impression par lot depuis un tableur</a>.</p>
 
 <h2>Conseils pour de bons codes-barres</h2>
 <ul>

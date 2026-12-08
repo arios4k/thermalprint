@@ -60,6 +60,18 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.0.0" date="2026-12-08">
+      <description>
+        <p>ThermalPrint 1.0: ZPL labels, Excel and LibreOffice workbooks, label stock by product number, and serial numbers that carry on.</p>
+        <ul>
+          <li>ZPL label files open like PDFs, with every label drawn, barcodes and MaxiCode included, so they print on any printer.</li>
+          <li>Batch printing reads Excel and LibreOffice workbooks directly, with a list to choose the sheet.</li>
+          <li>Type the product number on a box of DYMO, Brother, Avery, or common thermal labels to set the label size in one step.</li>
+          <li>Serial numbers can continue after each print, so the next run starts where the last one ended.</li>
+          <li>Print on a sheet has separate gaps between columns and between rows.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.23.0" date="2026-12-05">
       <description>
         <p>Copies beside Print, and centering buttons that do what their icons show.</p>

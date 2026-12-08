@@ -14,7 +14,7 @@ For a correctly sized 4 × 6 source, the automatic proposal may be the whole pag
 
 ## 📦 Printing several labels
 
-Choose several files in **Add labels**, or drop several files together. Each PDF page is added as a queue entry. When Automatic mode finds multiple separated regions on one page, **Queue all detected regions** replaces that page's current queue entry with one entry per proposed region.
+Choose several files in **Add labels**, or drop several files together. Each PDF page is added as a queue entry. ZPL label files (`.zpl`, or `.prn` and `.txt` files that hold ZPL) open the same way: each label in the file is drawn at its own size and resolution, with real barcodes (Code 128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, and MaxiCode), and becomes its own queue entry. A file that uses a barcode type ThermalPrint cannot draw yet, or stored formats (`^DF`/`^XF`), is refused with a message rather than printed wrong. When Automatic mode finds multiple separated regions on one page, **Queue all detected regions** replaces that page's current queue entry with one entry per proposed region.
 
 Select each entry in the queue to inspect and adjust it. Crops, extraction mode, and review state are remembered per queue entry. Use **Move up**, **Move down**, and **Remove** to arrange the print order. **Print all** requires every entry to be reviewed and submits the jobs to CUPS **one after another in queue order**. Unless **Keep going if a label fails** is ticked, the batch stops at the first load, layout, or CUPS error and reports how many jobs were submitted; with that option on, failed labels are skipped, stay in the queue, and are listed in the message. **Skip review for automatic crops** treats labels added afterwards as reviewed, so use it only for layouts you trust. A thumbnail strip, **Alt+Left** / **Alt+Right**, and a second row above the preview (previous/next, **Reviewed**, and a green **Print** button) make it quicker to move through and print the queue; **Ctrl+Enter** prints the current label and shows the next one. Submission order is not a guarantee of physical print completion; use **Job status** and the printer itself to check progress.
 
@@ -45,6 +45,14 @@ Some labels are read sideways: wide content across the long side of a 4 × 6 lab
 ### Built-in templates
 
 Blank 4 × 6, shipping, return address, product barcode, inventory, QR code, asset tracking, shelf, price tag, name, and fragile layouts are included, along with a round 2 in sticker and a round rim text layout with curved lettering. Template text and code values are examples: replace them with your own data before printing. Saved `.thermalprint` designs can be reopened and reused.
+
+### Label stock, spreadsheets, and serial numbers
+
+On the **Label** tab, **Find by product number…** sets the label size from the number on the box: DYMO LabelWriter rolls (US and European numbers), Brother DK rolls, common direct thermal sizes, and Avery Letter and A4 sheets. Narrow address and file folder rolls turn on rotated printing, continuous rolls turn on auto-length, and an Avery sheet makes **Print on a sheet…** open with that sheet's paper, columns, rows, margins, and its separate gaps between columns and rows.
+
+**File → Batch print from a spreadsheet…** reads Excel (`.xlsx`, `.xlsm`, `.xlsb`, `.xls`) and LibreOffice (`.ods`) workbooks directly, as well as CSV files, with a **Sheet** list for workbooks with several visible sheets. Whole numbers print without `.0`, dates print as `2026-12-31`, and formulas print their last calculated value. Workbooks can be up to 20 MB; the 500-row and 64-column limits are the same as for CSV.
+
+With **Continue numbering after each print** ticked on the Label tab (the default), a print, number range, batch, or sheet that uses `${serial}` moves the serial number past the last one printed. A design saved to a file with no other unsaved changes is saved again by itself, so the next run picks up where this one stopped.
 
 ## 🔍 Extraction and layout
 
