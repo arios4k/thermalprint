@@ -273,6 +273,9 @@ pub struct Designer {
     job: Option<mpsc::Receiver<anyhow::Result<String>>>,
     /// The `${serial}` run of the print job in progress, if it numbers its labels.
     serial_run: Option<SerialRun>,
+    /// The search text of the label stock menu, and the stock last chosen from it.
+    stock_search: String,
+    stock_chosen: Option<crate::stock::Stock>,
     batch: Option<BatchState>,
     range: Option<RangeState>,
     sheet: Option<SheetState>,
@@ -358,6 +361,8 @@ impl Designer {
             copies: 1,
             job: None,
             serial_run: None,
+            stock_search: String::new(),
+            stock_chosen: None,
             batch: None,
             range: None,
             sheet: None,
@@ -1513,6 +1518,32 @@ impl Designer {
     fn new_sheet(&self) -> SheetState {
         let (label_w, label_h) = self.doc.paper_size_mm();
         let papers = self.sheet_papers();
+        // A sheet chosen from the stock library keeps its own layout while the size matches.
+        if let Some(stock) = self.stock_chosen
+            && let Some(spec) = stock.sheet_spec()
+            && (stock.width_mm - label_w).abs() < 0.05
+            && (stock.length_mm - label_h).abs() < 0.05
+        {
+            let close = |page: &crate::sheet::Page| {
+                (page.width_mm - spec.page.width_mm).abs() < 1.
+                    && (page.height_mm - spec.page.height_mm).abs() < 1.
+            };
+            let media = papers
+                .iter()
+                .find(|(_, _, page)| close(page))
+                .map_or_else(
+                    || {
+                        if spec.page == crate::sheet::Page::A4 { "A4" } else { "Letter" }.to_owned()
+                    },
+                    |(code, ..)| code.clone(),
+                );
+            return SheetState {
+                count: spec.cells() as u32,
+                spec,
+                media,
+                dpi: 300,
+            };
+        }
         let fits = |page: crate::sheet::Page| {
             crate::sheet::SheetSpec::fitting(page, label_w, label_h, 5., 0.).cells() > 0
         };
@@ -1600,14 +1631,23 @@ impl Designer {
                     )
                     .accessible_name(crate::i18n::tr("Page margin in millimeters"));
                     ui.end_row();
-                    ui.label(crate::i18n::tr("Gap between labels"));
+                    ui.label(crate::i18n::tr("Gap between columns"));
                     ui.add(
                         egui::DragValue::new(&mut state.spec.gap_mm)
                             .range(0.0..=50.0)
                             .speed(0.1)
                             .suffix(" mm"),
                     )
-                    .accessible_name(crate::i18n::tr("Gap between labels in millimeters"));
+                    .accessible_name(crate::i18n::tr("Gap between columns in millimeters"));
+                    ui.end_row();
+                    ui.label(crate::i18n::tr("Gap between rows"));
+                    ui.add(
+                        egui::DragValue::new(&mut state.spec.row_gap_mm)
+                            .range(0.0..=50.0)
+                            .speed(0.1)
+                            .suffix(" mm"),
+                    )
+                    .accessible_name(crate::i18n::tr("Gap between rows in millimeters"));
                     ui.end_row();
                     ui.label(crate::i18n::tr("How many labels"));
                     ui.add(egui::DragValue::new(&mut state.count).range(1..=5000))
@@ -1624,12 +1664,13 @@ impl Designer {
                 )
                 .clicked()
                 {
-                    let fit = SheetSpec::fitting(
+                    let fit = SheetSpec::fitting_with_gaps(
                         state.spec.page,
                         label_w,
                         label_h,
                         state.spec.margin_mm,
                         state.spec.gap_mm,
+                        state.spec.row_gap_mm,
                     );
                     state.spec.columns = fit.columns.max(1);
                     state.spec.rows = fit.rows.max(1);
@@ -2254,6 +2295,100 @@ impl Designer {
         issues.sort_by_key(|issue| issue.level);
         issues
     }
+    /// Label stock by the product number on its box: a search field and the matching stock.
+    fn stock_picker(&mut self, ui: &mut egui::Ui) {
+        ui.label(crate::i18n::tr("Label stock"));
+        // Forget the chosen stock once the size is changed by hand.
+        if let Some(stock) = self.stock_chosen {
+            let (paper_w, paper_h) = self.doc.paper_size_mm();
+            let (w, h) = stock.layout().paper_mm;
+            if (paper_w - w).abs() > 0.05 || (!self.doc.auto_length && (paper_h - h).abs() > 0.05) {
+                self.stock_chosen = None;
+            }
+        }
+        let mut picked = None;
+        egui::ComboBox::from_id_salt("designer-stock")
+            .selected_text(
+                self.stock_chosen
+                    .map_or_else(|| crate::i18n::tr("Find by product number…").to_owned(), |s| s.title()),
+            )
+            .width(ui.available_width().min(260.))
+            .height(420.)
+            .show_ui(ui, |ui| {
+                ui.add(
+                    egui::TextEdit::singleline(&mut self.stock_search)
+                        .hint_text(crate::i18n::tr("For example 30252, DK-1201, or 5160"))
+                        .desired_width(240.),
+                )
+                .accessible_name(crate::i18n::tr("Search label stock"));
+                let found = crate::stock::search(&self.stock_search, crate::i18n::tr);
+                if found.is_empty() {
+                    ui.label(RichText::new(crate::i18n::tr("No stock matches. Type the size into Width and Height instead.")).weak());
+                }
+                egui::ScrollArea::vertical().max_height(360.).show(ui, |ui| {
+                    for stock in found {
+                        let text = format!(
+                            "{} · {} · {}",
+                            stock.title(),
+                            crate::i18n::tr(stock.used_for.name()),
+                            stock.size_text()
+                        );
+                        if ui
+                            .selectable_label(self.stock_chosen == Some(*stock), text)
+                            .clicked()
+                        {
+                            picked = Some(*stock);
+                        }
+                    }
+                });
+            })
+            .response
+            .on_hover_text(crate::i18n::tr("Set the label size from the product number on the box of DYMO, Brother, Avery, and common thermal labels"));
+        if let Some(stock) = picked {
+            self.apply_stock(stock);
+        }
+    }
+    /// Size the label for `stock`: rolls set the size, shape, and turning, and sheets also set
+    /// the page layout that Print on a sheet starts with.
+    fn apply_stock(&mut self, stock: crate::stock::Stock) {
+        let layout = stock.layout();
+        self.checkpoint();
+        let (across, along) = layout.paper_mm;
+        self.doc.set_rotated_printing(false);
+        self.doc.set_shape(if layout.round {
+            LabelShape::Circle
+        } else {
+            LabelShape::Rectangle
+        });
+        self.doc.width_mm = across;
+        self.doc.height_mm = along;
+        self.doc.auto_length = layout.auto_length;
+        self.doc.set_rotated_printing(layout.rotated_printing);
+        self.zoom = 1.;
+        self.pan = Vec2::ZERO;
+        // Ask Print Center for the printer's matching paper size, when it has one.
+        if let Some((code, ..)) = self.printer_sizes.iter().find(|(_, _, w, h)| {
+            (w - across).abs() < 1. && ((h - along).abs() < 1. || layout.auto_length)
+        }) {
+            self.media_request = Some(code.clone());
+        }
+        self.stock_chosen = Some(stock);
+        self.stock_search.clear();
+        self.changed();
+        self.status = match stock.sheet_spec() {
+            Some(spec) => crate::i18n::trf!(
+                "{stock}: {count} labels on a sheet. Use Print on a sheet to print them.",
+                stock = stock.title(),
+                count = spec.cells()
+            ),
+            None => crate::i18n::trf!(
+                "Label size set for {stock}: {size}",
+                stock = stock.title(),
+                size = stock.size_text()
+            ),
+        };
+        self.error = false;
+    }
     /// The Label tab of the properties panel: the label's name, size, and options.
     fn label_setup(&mut self, ui: &mut egui::Ui) {
         let before = self.doc.clone();
@@ -2261,6 +2396,7 @@ impl Designer {
                 let label = ui.label(crate::i18n::tr("Label name"));
                 ui.text_edit_singleline(&mut self.doc.title)
                     .labelled_by(label.id);
+                self.stock_picker(ui);
                 if !self.printer_sizes.is_empty() {
                     let (paper_w, paper_h) = self.doc.paper_size_mm();
                     let current = self.printer_sizes.iter().find(|(_, _, w, h)| {
@@ -8407,5 +8543,59 @@ mod serial_continuation_tests {
         finish(&mut designer, 1);
         assert_eq!(designer.doc.serial_number, 15);
         assert_eq!(LabelDocument::load(&path).unwrap().serial_number, 14);
+    }
+}
+
+#[cfg(test)]
+mod stock_library_tests {
+    use super::*;
+
+    fn find(query: &str) -> crate::stock::Stock {
+        *crate::stock::search(query, |t| t)[0]
+    }
+
+    #[test]
+    fn an_address_roll_is_designed_on_its_side_and_printed_turned() {
+        let mut designer = Designer::new();
+        designer.printer_sizes = vec![(
+            "w79h252".into(),
+            "30252 Address".into(),
+            28.,
+            89.,
+        )];
+        designer.apply_stock(find("30252"));
+        assert!(designer.doc.rotated_printing);
+        assert_eq!(designer.doc.paper_size_mm(), (28., 89.));
+        assert_eq!((designer.doc.width_mm, designer.doc.height_mm), (89., 28.));
+        assert_eq!(designer.media_request.as_deref(), Some("w79h252"));
+        assert!(designer.status.contains("30252"));
+        designer.undo();
+        assert!(!designer.doc.rotated_printing);
+    }
+
+    #[test]
+    fn round_and_continuous_stock_set_their_shape_and_length() {
+        let mut designer = Designer::new();
+        designer.apply_stock(find("dk1218"));
+        assert_eq!(designer.doc.shape, LabelShape::Circle);
+        assert_eq!((designer.doc.width_mm, designer.doc.height_mm), (24., 24.));
+        designer.apply_stock(find("dk2205"));
+        assert_eq!(designer.doc.shape, LabelShape::Rectangle);
+        assert!(designer.doc.auto_length && !designer.doc.rotated_printing);
+        assert_eq!(designer.doc.width_mm, 62.);
+    }
+
+    #[test]
+    fn an_avery_sheet_opens_print_on_a_sheet_with_its_own_layout() {
+        let mut designer = Designer::new();
+        designer.apply_stock(find("avery 5160"));
+        let sheet = designer.new_sheet();
+        assert_eq!(sheet.media, "Letter");
+        assert_eq!((sheet.spec.columns, sheet.spec.rows), (3, 10));
+        assert_eq!(sheet.count, 30);
+        assert_eq!(sheet.spec.row_gap_mm, 0.);
+        // Once the size is changed by hand, the sheet is fitted as before.
+        designer.doc.width_mm = 50.;
+        assert_ne!(designer.new_sheet().spec.columns, 3);
     }
 }
