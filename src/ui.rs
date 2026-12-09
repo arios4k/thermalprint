@@ -1991,6 +1991,11 @@ impl ThermalPrint {
             }
         });
         self.first_steps(ui);
+        // Recent work comes first, so it is one click away when you come back.
+        if !self.settings.recent.is_empty() {
+            ui.add_space(30.);
+            self.recent_documents(ui, width);
+        }
         ui.add_space(30.);
         Self::section_title(ui, "Templates");
         let gap = 12.;
@@ -2008,7 +2013,14 @@ impl ThermalPrint {
                 }
             }
         });
-        ui.add_space(30.);
+        if self.settings.recent.is_empty() {
+            ui.add_space(30.);
+            self.recent_documents(ui, width);
+        }
+        ui.add_space(28.);
+    }
+    /// Labels opened before, one click from reopening.
+    fn recent_documents(&mut self, ui: &mut egui::Ui, width: f32) {
         Self::section_title(ui, "Recent documents");
         if self.settings.recent.is_empty() {
             ui.label(
@@ -2028,14 +2040,50 @@ impl ThermalPrint {
             self.area = Area::Import;
             self.append_files(vec![path]);
         }
-        ui.add_space(28.);
+    }
+    /// A small "More below" pill at the bottom of a scrolled page while more of it is
+    /// hidden underneath.
+    fn more_below_hint<R>(ui: &mut egui::Ui, output: &egui::scroll_area::ScrollAreaOutput<R>) {
+        let hidden = output.content_size.y - output.inner_rect.height() - output.state.clamped_offset().y;
+        if hidden < 48. {
+            return;
+        }
+        let text = crate::i18n::tr("More below");
+        let font = egui::TextStyle::Small.resolve(ui.style());
+        let galley = ui
+            .painter()
+            .layout_no_wrap(text.to_owned(), font, ui.visuals().text_color());
+        let size = Vec2::new(galley.size().x + 40., 26.);
+        let rect = Rect::from_center_size(
+            output.inner_rect.center_bottom() - Vec2::new(0., 22.),
+            size,
+        );
+        let painter = ui.painter();
+        painter.rect(
+            rect,
+            13.,
+            theme::card_fill(ui.visuals()),
+            Stroke::new(1., ui.visuals().widgets.noninteractive.bg_stroke.color),
+            StrokeKind::Inside,
+        );
+        let color = ui.visuals().text_color();
+        painter.galley(
+            Pos2::new(rect.left() + 14., rect.center().y - galley.size().y / 2.),
+            galley,
+            color,
+        );
+        let tip = Pos2::new(rect.right() - 15., rect.center().y + 2.);
+        painter.line(
+            vec![tip + Vec2::new(-4., -4.), tip, tip + Vec2::new(4., -4.)],
+            Stroke::new(1.6, color),
+        );
     }
     /// Offer to bring back the queue from the last session, above the start cards on Home.
     fn restore_card(&mut self, ui: &mut egui::Ui) {
         let Some(offer) = self.restore_offer.clone() else {
             return;
         };
-        let accent = Color32::from_rgb(71, 119, 205);
+        let accent = theme::accent(ui.visuals());
         Self::section_frame(ui)
             .inner_margin(20)
             .corner_radius(16)
@@ -2224,7 +2272,7 @@ impl ThermalPrint {
         let (rect, response) = ui.allocate_exact_size(Vec2::new(width, 54.), Sense::click());
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &name));
         let dark = ui.visuals().dark_mode;
-        let accent = Color32::from_rgb(71, 119, 205);
+        let accent = theme::accent(ui.visuals());
         let hovered = response.hovered() || response.has_focus();
         if hovered {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
@@ -4304,7 +4352,8 @@ impl eframe::App for ThermalPrint {
         match self.area {
             Area::Home => {
                 egui::CentralPanel::default().show(ui, |ui| {
-                    egui::ScrollArea::vertical().show(ui, |ui| self.home(ui));
+                    let output = egui::ScrollArea::vertical().show(ui, |ui| self.home(ui));
+                    Self::more_below_hint(ui, &output);
                 });
             }
             Area::Designer => {
