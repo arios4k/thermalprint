@@ -11,7 +11,7 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
 <ul>
   <li><strong>Em branco:</strong> escolha <strong>Arquivo → Novo marcador</strong> ou <strong>Criar novo marcador</strong> na página inicial. Uma etiqueta em branco tem 101,6 × 152,4 mm (4 × 6 polegadas).</li>
   <li><strong>De um modelo:</strong> escolha um na tela inicial ou abra o menu de modelos (o último ícone na paleta de elementos). Os modelos são rótulos comuns que você pode alterar livremente. Eles abrem como <em>não salvos</em>, então salve-os com seu próprio nome para manter suas edições. Os designs que você salvou com <strong>Arquivo → Salvar como modelo…</strong> estão listados em <em>Seus modelos</em> no mesmo menu (veja abaixo).</li>
-  <li><strong>De um design salvo:</strong> pressione <strong>Abrir</strong>, solte um arquivo <code>.thermalprint</code> na janela ou clique duas vezes em um em seu gerenciador de arquivos.</li>
+  <li><strong>De um design salvo:</strong> escolha <strong>Arquivo → Abrir…</strong>, solte um arquivo <code>.thermalprint</code> na janela ou clique duas vezes em um em seu gerenciador de arquivos.</li>
 </ul>
 
 <h2 id="label-tab">Label settings</h2>
@@ -46,8 +46,8 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
       <li><em>Imprimir um intervalo numérico…</em>: imprime etiquetas numeradas por <code>${serial}</code> com início, passo e contagem. Consulte <a href="#numbered-runs-and-sheets">Corridas e folhas numeradas</a>.</li>
       <li><em>Imprimir em lote de uma planilha…</em>: imprime uma etiqueta por linha de uma planilha do Excel, LibreOffice ou CSV, preenchendo os espaços reservados <code>${column}</code>. Consulte <a href="batch.html">Impressão em lote</a>.</li>
     </ul></td></tr>
-  <tr><td><strong>Abrir</strong></td><td>Abra um design de etiqueta salvo.</td></tr>
-  <tr><td><strong>Salvar</strong></td><td>Salve o desenho (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Um design que nunca foi salvo pede um nome de arquivo.</td></tr>
+  <tr><td>Abrir (ícone)</td><td>Abra um design de etiqueta salvo. Também no menu <strong>Arquivo</strong> como <em>Abrir…</em>.</td></tr>
+  <tr><td>Salvar (ícone)</td><td>Também no menu <strong>Arquivo</strong>. Salve o desenho (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Um design que nunca foi salvo pede um nome de arquivo.</td></tr>
   <tr><td>Editar</td><td>Desfazer/Refazer</td><td>Desfazer (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) ou refazer (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) a última alteração. Cada botão fica acinzentado quando não há nada para desfazer ou refazer.</td></tr>
   <tr><td rowspan="3">Zoom</td><td>Diminuir/Aumentar o zoom</td><td>Amplie de 25% a 500%. Arraste com o <strong>botão do meio do mouse</strong> para deslocar.</td></tr>
   <tr><td>A porcentagem de zoom</td><td>Mostra o zoom atual; clique nele para voltar a 100%.</td></tr>
@@ -63,7 +63,7 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
       <li><em>Tela de foco</em>: oculte o painel de navegação e propriedades para dar mais espaço à tela.</li>
     </ul></td></tr>
   <tr><td><strong>Exportar</strong></td><td>Salve o design como um <em>documento PDF</em>, <em>imagem PNG</em>, <em>vetor SVG</em>, <em>etiqueta ZPL</em> ou <em>etiqueta TSPL</em>. O menu também escolhe como as etiquetas serão impressas: por meio do driver da impressora ou como ZPL bruto ou TSPL bruto para impressoras que os entendem. Consulte <a href="export.html">Exportando</a>. As exportações nunca incluem o rodapé do rótulo.</td></tr>
-  <tr><td><strong>Rótulo</strong></td><td>Um menu com:
+  <tr><td><strong>Ferramentas</strong></td><td>Um menu com:
     <ul>
       <li><em>Rodapé da etiqueta…</em>: abre a aba <strong>Rodapé</strong> do painel de propriedades, mostrando o painel se estiver oculto. O item mostra <em>Rodapé do rótulo (ativado)…</em> enquanto o rodapé está ativado. Consulte <a href="#label-footer">Rodapé da etiqueta</a>.</li>
       <li><em>Verificar códigos de barras</em>: verifique cada código de barras e código QR quanto a conteúdo válido, tamanho no DPI selecionado, espaço livre, sobreposição e recorte e relate o resultado abaixo da tela. Consulte <a href="#code-preflight">Verificar códigos de barras e códigos QR</a>.</li>
@@ -73,7 +73,7 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
 </table>
 
 <h2>A paleta de elementos</h2>
-<p>A coluna de ícones à esquerda adiciona objetos. Clique em um e o novo objeto aparecerá na tela, selecionado, pronto para edição.</p>
+<p>A coluna de ícones à esquerda adiciona objetos. Cada ícone tem o nome embaixo. Clique em um e o novo objeto aparecerá na tela, selecionado, pronto para edição.</p>
 <table>
   <tr><th>Ícone (de cima para baixo)</th><th>Adições</th></tr>
   <tr><td>T</td><td>Uma caixa de texto.</td></tr>
@@ -128,7 +128,7 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
   <tr><td><strong>Bloquear tudo</strong> / <strong>Desbloquear tudo</strong></td><td>Bloqueia ou desbloqueia todos os objetos selecionados.</td></tr>
   <tr><td><strong>Excluir selecionados</strong></td><td>Exclui os objetos desbloqueados da seleção.</td></tr>
 </table>
-<p>Essas ferramentas são botões de ícones: passe o mouse sobre um deles para ver seu nome e os leitores de tela anunciam o mesmo nome. Os objetos bloqueados são ignorados por cada um deles. Um único objeto também tem <strong>Girar 90°</strong> (um quarto de volta no sentido horário) e <strong>Inverter horizontalmente</strong> / <strong>Inverter verticalmente</strong>, que o espelham antes de ser girado.</p>
+<p>Essas ferramentas são botões de ícones: passe o mouse sobre um deles para ver seu nome e os leitores de tela anunciam o mesmo nome. Os objetos bloqueados são ignorados por cada um deles. Um único objeto também tem <strong>Girar 90°</strong> (um quarto de volta no sentido horário) e <strong>Inverter horizontalmente</strong> / <strong>Inverter verticalmente</strong>, que o espelham antes de ser girado. No painel de propriedades, Inverter e Centralizar na etiqueta têm cada um um botão <em>Horizontalmente</em> e outro <em>Verticalmente</em>, e Alinhar tem uma linha para cada direção.</p>
 
 <h2 id="notes-under-the-canvas">Notas sob a tela</h2>
 <p>A barra abaixo da tela mostra o nome, o tamanho, o zoom e a contagem de objetos do rótulo, além da última mensagem de status. Abaixo disso, uma linha mostra a observação mais importante sobre o design, como um objeto na borda não imprimível da impressora, um tamanho de etiqueta que não corresponde à mídia da impressora ou um rodapé que foi omitido. Os avisos vêm primeiro, em âmbar com um sinal de alerta; as informações seguem em cinza com um <em>i</em>. Quando há mais notas, <strong>Mais notas (N)</strong> lista todas elas e <strong>Ocultar outras notas</strong> as dobra novamente. Botões que corrigem uma nota, como <strong>Corresponder etiqueta à mídia da impressora</strong>, aparecem logo abaixo dela.</p>
@@ -231,7 +231,7 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
 </table>
 <h3 id="safe-margin">Margem segura</h3>
 {{figure:designer-safe-margin-pt|O Editor de etiquetas com uma margem de segurança de dois milímetros sombreada ao redor da etiqueta e um aviso de que um objeto chega até ela|Uma margem de segurança de 2 mm sombreada ao redor da etiqueta. O aviso nomeia o objeto que chega até ele.}}
-<p>Use <strong>Visualizar → Margem segura</strong> para manter o conteúdo a uma distância definida da borda, independentemente do que o motorista disser. Defina-o em milímetros, de 0 a 10. A tela sombreia a borda em âmbar e a linha de nota abaixo da tela nomeia qualquer objeto que chegue até ela. Quando o condutor também indica uma fronteira, cada lado utiliza a que for maior. A margem de segurança é lembrada <strong>para cada impressora</strong>, portanto, uma impressora de etiquetas de preço pequena e uma impressora 4 × 6 podem ter a sua própria. Você também pode configurá-lo no <a href="print-center.html#alignment-and-printer-profiles">Centro de Impressão, em Alinhamento</a>. Deixe em 0 para desligá-lo. Um bom ponto de partida para uma impressora que corta as bordas é 2 mm; imprima uma etiqueta de teste e ajuste.</p>
+<p>Use <strong>Visualizar → Margem segura</strong> para manter o conteúdo a uma distância definida da borda, independentemente do que o motorista disser. Defina-o em milímetros, de 0 a 10. A tela sombreia a borda em âmbar e a linha de nota abaixo da tela nomeia qualquer objeto que chegue até ela. Quando o condutor também indica uma fronteira, cada lado utiliza a que for maior. A margem de segurança é lembrada <strong>para cada impressora</strong>, portanto, uma impressora de etiquetas de preço pequena e uma impressora 4 × 6 podem ter a sua própria. Você também pode configurá-lo no <a href="print-center.html#alignment-and-printer-profiles">Centro de Impressão, em Alinhamento</a>. Deixe em 0 para desligá-lo. Um bom ponto de partida para uma impressora que corta as bordas é 2 mm; imprima uma etiqueta de teste e ajuste. Quando o driver não informa nenhuma borda, uma nota abaixo da tela avisa; pressione o <strong>×</strong> dela para ocultá-la de vez. A mesma explicação continua em <strong>Exibir → Mostrar área imprimível</strong>.</p>
 {{figure:designer-printable-pt|O Editor de etiquetas com a borda não imprimível da impressora sombreada e um aviso sob a tela sobre um objeto que chega até ela|A borda sombreada é a parte que a impressora não consegue imprimir. O aviso lista o objeto que chega até ele.}}
 
 <h2 id="label-footer">Rodapé da etiqueta</h2>
@@ -239,7 +239,7 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
 <div class="callout important"><p><strong>Somente para etiquetas que você cria.</strong> O rodapé é adicionado às impressões, lotes, intervalos de numeração, folhas impressas e reimpressões de designs do Editor de etiquetas. As etiquetas de remessa importadas nunca recebem rodapé, texto ou código QR da ThermalPrint, seja você imprimindo-as diretamente, reimprimindo-as ou imprimindo-as automaticamente. A configuração do rodapé não afeta o layout, a escala ou a saída.</p></div>
 {{figure:designer-footer-pt|A guia Rodapé do painel de propriedades do Editor de etiquetas, com a explicação, Imprimir uma mensagem de rodapé, a mensagem, Adicionar um código QR antes da mensagem, o link do código QR, os botões de alinhamento Esquerda, Central e Direita e Redefinir rodapé|Os controles do rodapé da etiqueta, com o código QR ativado e alinhado à direita. A tela mostra o rodapé onde será impresso.}}
 <ol>
-  <li>Escolha <strong>Rótulo → Rotular rodapé…</strong> na barra de ferramentas ou abra a guia <strong>Rodapé</strong> do painel de propriedades.</li>
+  <li>Escolha <strong>Ferramentas → Rotular rodapé…</strong> na barra de ferramentas ou abra a guia <strong>Rodapé</strong> do painel de propriedades.</li>
   <li>Ative <strong>Imprimir uma mensagem de rodapé</strong> e digite sua <strong>Mensagem</strong>, com até 80 caracteres.</li>
   <li>Para adicionar um código QR, ative <strong>Adicionar um código QR antes da mensagem</strong> e insira um link ou texto de até 200 caracteres. Começa com um link para este manual do usuário. O código QR é impresso apenas com uma mensagem.</li>
   <li>Em <strong>Alinhamento</strong>, escolha <strong>Esquerda</strong>, <strong>Centro</strong> ou <strong>Direita</strong>. Todo o rodapé, incluindo o código QR, se move para aquela parte da borda inferior. Escolha um lado onde seu design deixe espaço em branco.</li>
@@ -275,7 +275,7 @@ summary: Crie, edite, salve e imprima suas próprias etiquetas em uma tela que c
 {{figure:designer-code-check-pt|Modelo QR de produto pequeno no Editor de etiquetas com a ação da barra de ferramentas Verificar códigos de barras e um relatório de comprovação bem-sucedido abaixo da tela|Verifique o conteúdo, o tamanho e os resultados de espaço livre dos relatórios de códigos de barras no DPI selecionado. Isso não substitui o teste de uma impressão física.}}
 <ol>
   <li>Selecione o DPI da impressora pretendido no Central de impressão e insira o código de barras final ou dados QR.</li>
-  <li>Escolha <strong>Verificar códigos de barras</strong> na barra de ferramentas do Designer.</li>
+  <li>Escolha <strong>Ferramentas → Verificar códigos de barras</strong> na barra de ferramentas do Designer.</li>
   <li>Se um código for inválido ou muito pequeno, corrija seu conteúdo ou aumente o objeto. Se outro objeto o obscurecer, afaste-os e preserve o espaço livre ao redor.</li>
   <li>Mantenha o código completo dentro da etiqueta, verifique novamente e digitalize uma impressão de teste físico antes de iniciar um lote.</li>
 </ol>

@@ -60,6 +60,19 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.1.0" date="2026-12-09">
+      <description>
+        <p>A simpler, clearer ThermalPrint. Every feature works as before; only the look and layout change.</p>
+        <ul>
+          <li>Buttons, fields, and checkboxes have a visible outline in light and dark mode.</li>
+          <li>The Label Designer names each tool under its icon, groups Properties into sections you can collapse, and labels the Flip, Center on label, and Align buttons.</li>
+          <li>Objects are named by what they say, such as Barcode: TP-1048.</li>
+          <li>Open and Save are also in the File menu, and the Label menu is now called Tools.</li>
+          <li>Import and Convert has its steps on the right, opening one at a time.</li>
+          <li>Home shows recent documents first, and Print Center's setup assistant shrinks to one line once a printer is set up.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-08">
       <description>
         <p>ThermalPrint 1.0: ZPL labels, Excel and LibreOffice workbooks, label stock by product number, and serial numbers that carry on.</p>

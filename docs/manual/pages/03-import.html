@@ -9,10 +9,10 @@ summary: Open PDF and image labels, crop away instructions, check the result, an
 {{figure:import-annotated|Import and Convert with Add labels, watch folder controls, print queue, preparation steps and label preview|The current Import &amp; Convert screen. Its watch folder section also contains the optional background controls.}}
 
 <h2 id="the-sidebar-tabs">The sidebar: Label and Automation</h2>
-<p>The sidebar on the left has two tabs, so the controls for the label in front of you are not mixed with settings you change rarely:</p>
+<p>The panel on the right, like the Label Designer's properties, has two tabs, so the controls for the label in front of you are not mixed with settings you change rarely:</p>
 <table>
   <tr><th>Tab</th><th>What it holds</th></tr>
-  <tr><td><strong>Label</strong></td><td>The print queue, then the three steps for the current label: <strong>01 Extract</strong>, <strong>02 Paper &amp; layout</strong>, and <strong>03 Print &amp; export</strong>. This is where you work.</td></tr>
+  <tr><td><strong>Label</strong></td><td>The print queue, then the three steps for the current label: <strong>01 Extract</strong>, <strong>02 Paper &amp; layout</strong>, and <strong>03 Print &amp; export</strong>. This is where you work. The steps open one at a time: click a step's heading to open it, and the others close to one line with a short summary.</td></tr>
   <tr><td><strong>Automation</strong></td><td><strong>Background printing</strong>, <strong>Watch a folder</strong>, and <strong>Print labels automatically</strong>. You set these up once. See <a href="automation.html">Watch folder and history</a>.</td></tr>
 </table>
 <p><strong>Add labels…</strong> stays above the tabs, and while a folder is watched, the green <strong>Watching</strong> line and its <strong>Pause auto-print</strong> button stay visible on both tabs, so automatic printing is never out of sight.</p>
@@ -103,7 +103,7 @@ summary: Open PDF and image labels, crop away instructions, check the result, an
   <li>Optionally open <strong>Advanced driver resolution</strong> to pick a resolution your printer offers.</li>
   <li>Set the number of <strong>Copies</strong>.</li>
   <li>Check the line under the readiness message, for example <em>Will print: 1 × 101.6 × 152.4 mm · Printer name · 203 dpi</em>. It shows exactly what will be sent, so a wrong copy count, size, or printer is easy to spot.</li>
-  <li>Press <strong>Print label</strong> at the bottom of the sidebar, or the green <strong>Print</strong> button above the preview, or <kbd>Ctrl</kbd>+<kbd>P</kbd>. Use <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to print and move on to the next label in the queue.</li>
+  <li>Press <strong>Print label</strong> at the bottom of the sidebar, or the green <strong>Print this label</strong> button above the preview, or <kbd>Ctrl</kbd>+<kbd>P</kbd>. Use <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to print and move on to the next label in the queue.</li>
 </ol>
 <p>Not sure about the paper or alignment? Load plain paper and print the <strong>alignment test</strong> first; see <a href="print-center.html#alignment-and-printer-profiles">Alignment and printer profiles</a>. The readiness message above the Print button (<em>Ready to submit</em>, or a warning about the media size) appears before anything is sent.</p>
 <p>If the label came from your watch folder and <strong>Move printed labels to a Processed folder</strong> is ticked, a successful print also moves the file into <code>Processed</code> and shows the next label. Labels you added by hand from other folders stay where they are.</p>
@@ -122,7 +122,7 @@ summary: Open PDF and image labels, crop away instructions, check the result, an
   <tr><th>Control</th><th>What it does</th></tr>
   <tr><td>Previous / next, with <em>Label 2 of 5</em></td><td>Move through the queue. They appear when there are two or more labels, and match the buttons in the sidebar and <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>.</td></tr>
   <tr><td><strong>Reviewed</strong></td><td>The same check as <em>I checked the crop and barcode edges</em> in Step 01. Tick it once you have looked at the crop; the Print button stays disabled until you do (unless <strong>Skip review for automatic crops</strong> is on).</td></tr>
-  <tr><td><strong>Print</strong> (green, with a printer icon)</td><td>Prints the current label, exactly like <strong>Print label</strong> in the sidebar and <kbd>Ctrl</kbd>+<kbd>P</kbd>. While it is unavailable, point at it to read why: for example <em>Tick Reviewed once you have checked the crop</em>, <em>Choose a printer</em>, <em>Choose printer media</em>, <em>The label would be clipped</em>, or <em>The preview is still being prepared</em>.</td></tr>
+  <tr><td><strong>Print this label</strong> (green, with a printer icon)</td><td>Prints the current label, exactly like <strong>Print label</strong> in the sidebar and <kbd>Ctrl</kbd>+<kbd>P</kbd>. While it is unavailable, point at it to read why: for example <em>Tick Reviewed once you have checked the crop</em>, <em>Choose a printer</em>, <em>Choose printer media</em>, <em>The label would be clipped</em>, or <em>The preview is still being prepared</em>.</td></tr>
 </table>
 <p>The row appears once a label is open. <strong>Print all</strong> stays in the sidebar, next to the queue, on purpose: printing every label in one click is easy to do by accident, so it is not on the toolbar.</p>
 

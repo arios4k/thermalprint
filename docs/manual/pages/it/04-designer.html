@@ -11,7 +11,7 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
 <ul>
   <li><strong>Vuoto:</strong> scegli <strong>File → Nuova etichetta</strong> o <strong>Crea nuova etichetta</strong> nella Home. Un'etichetta vuota misura 101,6 × 152,4 mm (4 × 6 pollici).</li>
   <li><strong>Da un modello:</strong> scegline uno nella schermata Home o apri il menu dei modelli (l'ultima icona nella tavolozza degli elementi). I modelli sono etichette ordinarie che puoi modificare liberamente. Si aprono come <em>non salvati</em>, quindi salvali con il tuo nome per mantenere le modifiche. I design salvati con <strong>File → Salva come modello…</strong> sono elencati in <em>I tuoi modelli</em> nello stesso menu (vedi sotto).</li>
-  <li><strong>Da un disegno salvato:</strong> premi <strong>Apri</strong>, rilascia un file <code>.thermalprint</code> nella finestra o fai doppio clic su uno nel file manager.</li>
+  <li><strong>Da un disegno salvato:</strong> scegli <strong>File → Apri…</strong>, rilascia un file <code>.thermalprint</code> nella finestra o fai doppio clic su uno nel file manager.</li>
 </ul>
 
 <h2 id="label-tab">Impostazioni etichetta</h2>
@@ -46,8 +46,8 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
       <li><em>Stampa un intervallo di numeri...</em>: stampa le etichette numerate da <code>${serial}</code> con inizio, passo e conteggio. Vedi <a href="#numbered-runs-and-sheets">Sequenze e fogli numerati</a>.</li>
       <li><em>Stampa in serie da un foglio di calcolo…</em>: stampa un’etichetta per riga di un foglio di calcolo Excel, LibreOffice o CSV, riempiendo i segnaposto <code>${column}</code>. Vedi <a href="batch.html">Stampa in serie</a>.</li>
     </ul></td></tr>
-  <tr><td><strong>Apri</strong></td><td>Apri un progetto di etichetta salvato.</td></tr>
-  <tr><td><strong>Salva</strong></td><td>Salvare il disegno (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Un disegno che non è mai stato salvato richiede un nome file.</td></tr>
+  <tr><td>Apri (icona)</td><td>Apri un progetto di etichetta salvato. Anche nel menu <strong>File</strong> come <em>Apri…</em>.</td></tr>
+  <tr><td>Salva (icona)</td><td>Anche nel menu <strong>File</strong>. Salvare il disegno (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Un disegno che non è mai stato salvato richiede un nome file.</td></tr>
   <tr><td>Modifica</td><td>Annulla/Ripeti</td><td>Annulla (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) o ripristina (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) l'ultima modifica. Ogni pulsante è disattivato quando non c'è nulla da annullare o ripetere.</td></tr>
   <tr><td rowspan="3">Zoom</td><td>Riduci/Ingrandisci</td><td>Zoom dal 25% al ​​500%. Trascina con il <strong>pulsante centrale del mouse</strong> per eseguire la panoramica.</td></tr>
   <tr><td>La percentuale di zoom</td><td>Mostra lo zoom corrente; fai clic per tornare al 100%.</td></tr>
@@ -63,7 +63,7 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
       <li><em>Tela centrale</em>: nascondi il pannello di navigazione e delle proprietà per dare più spazio alla tela.</li>
     </ul></td></tr>
   <tr><td><strong>Esporta</strong></td><td>Salva il disegno come <em>documento PDF</em>, <em>immagine PNG</em>, <em>vettore SVG</em>, <em>etichetta ZPL</em> o <em>etichetta TSPL</em>. Il menu sceglie anche la modalità di stampa delle etichette: tramite il driver della stampante o come ZPL raw o TSPL raw per le stampanti che le comprendono. Vedi <a href="export.html">Esportazione</a>. Le esportazioni non includono mai il piè di pagina dell'etichetta.</td></tr>
-  <tr><td><strong>Etichetta</strong></td><td>Un menu con:
+  <tr><td><strong>Strumenti</strong></td><td>Un menu con:
     <ul>
       <li><em>Piè di pagina etichetta...</em>: apre la scheda <strong>Piè di pagina</strong> del pannello delle proprietà, mostrando il pannello se è nascosto. L'elemento riporta <em>Piè di pagina etichetta (attivo)…</em> mentre il piè di pagina è attivo. Vedi <a href="#label-footer">piè di pagina etichetta</a>.</li>
       <li><em>Controlla codici a barre</em>: controlla ogni codice a barre e codice QR per verificare la validità del contenuto, le dimensioni al DPI selezionato, lo spazio libero, la sovrapposizione e il ritaglio e riporta il risultato sotto l'area di disegno. Vedi <a href="#code-preflight">Controllo dei codici a barre e dei codici QR</a>.</li>
@@ -73,7 +73,7 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
 </table>
 
 <h2>La tavolozza degli elementi</h2>
-<p>La colonna di icone a sinistra aggiunge oggetti. Fai clic su uno e il nuovo oggetto appare sulla tela, selezionato, pronto per essere modificato.</p>
+<p>La colonna di icone a sinistra aggiunge oggetti. Ogni icona ha il suo nome sotto. Fai clic su uno e il nuovo oggetto appare sulla tela, selezionato, pronto per essere modificato.</p>
 <table>
   <tr><th>Icona (dall'alto in basso)</th><th>Aggiunge</th></tr>
   <tr><td>T</td><td>Una casella di testo.</td></tr>
@@ -128,7 +128,7 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
   <tr><td><strong>Blocca tutto</strong> / <strong>Sblocca tutto</strong></td><td>Blocca o sblocca ogni oggetto selezionato.</td></tr>
   <tr><td><strong>Elimina selezionato</strong></td><td>Elimina gli oggetti sbloccati nella selezione.</td></tr>
 </table>
-<p>Questi strumenti sono pulsanti icona: passa il mouse sopra uno per vederne il nome e gli screen reader annunciano lo stesso nome. Gli oggetti bloccati vengono saltati da ognuno di essi. Un singolo oggetto ha anche <strong>Ruota di 90°</strong> (un quarto di giro in senso orario) e <strong>Capovolgi orizzontalmente</strong> / <strong>Capovolgi verticalmente</strong>, che lo rispecchiano prima che venga ruotato.</p>
+<p>Questi strumenti sono pulsanti icona: passa il mouse sopra uno per vederne il nome e gli screen reader annunciano lo stesso nome. Gli oggetti bloccati vengono saltati da ognuno di essi. Un singolo oggetto ha anche <strong>Ruota di 90°</strong> (un quarto di giro in senso orario) e <strong>Capovolgi orizzontalmente</strong> / <strong>Capovolgi verticalmente</strong>, che lo rispecchiano prima che venga ruotato. Nel pannello delle proprietà, Capovolgi e Centra nell’etichetta hanno ciascuno un pulsante <em>Orizzontalmente</em> e uno <em>Verticalmente</em>, e Allinea ha una riga per ogni direzione.</p>
 
 <h2 id="notes-under-the-canvas">Note sotto la tela</h2>
 <p>La barra sotto l'area di disegno mostra il nome dell'etichetta, le dimensioni, lo zoom e il numero di oggetti, quindi l'ultimo messaggio di stato. Sotto, una riga mostra la nota più importante sul design, ad esempio un oggetto nel bordo non stampabile della stampante, una dimensione dell'etichetta che non corrisponde al supporto della stampante o un piè di pagina che è stato tralasciato. Gli avvertimenti vengono prima, in giallo con un segnale di avvertimento; le informazioni seguono in grigio con una <em>i</em>. Quando ci sono più note, <strong>Altre note (N)</strong> le elenca tutte e <strong>Nascondi altre note</strong> le ripiega nuovamente. I pulsanti che correggono una nota, ad esempio <strong>Abbina l'etichetta al supporto della stampante</strong>, vengono visualizzati proprio sotto di essa.</p>
@@ -231,7 +231,7 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
 </table>
 <h3 id="safe-margin">Margine sicuro</h3>
 {{figure:designer-safe-margin-it|Il Editor etichette con un margine di sicurezza di due millimetri ombreggiato attorno all'etichetta e un avviso che un oggetto vi entra|Un margine di sicurezza di 2 mm ombreggiato attorno all'etichetta. L'avviso nomina l'oggetto che lo raggiunge.}}
-<p>Utilizza <strong>Visualizza → Margine di sicurezza</strong> per mantenere il contenuto a una determinata distanza dal bordo, qualunque cosa dica il conducente. Impostalo in millimetri, da 0 a 10. La tela sfuma il bordo in ambra e la linea della nota sotto la tela nomina qualsiasi oggetto che la raggiunge. Laddove il conducente segnala anche un bordo, ciascuna parte utilizza quello più grande. Il margine di sicurezza viene ricordato <strong>per ciascuna stampante</strong>, quindi una piccola stampante con cartellino del prezzo e una stampante 4 × 6 possono avere ciascuna la propria. Puoi anche impostarlo nel <a href="print-center.html#alignment-and-printer-profiles">Centro Stampa, sotto Allineamento</a>. Lasciarlo a 0 per spegnerlo. Un buon punto di partenza per una stampante che ritaglia i bordi è 2 mm; stampare un'etichetta di prova e regolare.</p>
+<p>Utilizza <strong>Visualizza → Margine di sicurezza</strong> per mantenere il contenuto a una determinata distanza dal bordo, qualunque cosa dica il conducente. Impostalo in millimetri, da 0 a 10. La tela sfuma il bordo in ambra e la linea della nota sotto la tela nomina qualsiasi oggetto che la raggiunge. Laddove il conducente segnala anche un bordo, ciascuna parte utilizza quello più grande. Il margine di sicurezza viene ricordato <strong>per ciascuna stampante</strong>, quindi una piccola stampante con cartellino del prezzo e una stampante 4 × 6 possono avere ciascuna la propria. Puoi anche impostarlo nel <a href="print-center.html#alignment-and-printer-profiles">Centro Stampa, sotto Allineamento</a>. Lasciarlo a 0 per spegnerlo. Un buon punto di partenza per una stampante che ritaglia i bordi è 2 mm; stampare un'etichetta di prova e regolare. Quando il driver non segnala alcun bordo, una nota sotto la tela lo indica; premi la sua <strong>×</strong> per nasconderla definitivamente. La stessa spiegazione resta su <strong>Visualizza → Mostra area stampabile</strong>.</p>
 {{figure:designer-printable-it|Il Editor etichette con il bordo non stampabile della stampante ombreggiato e un avviso sotto la tela relativo a un oggetto che vi entra|Il bordo ombreggiato è la parte che la stampante non può stampare. L'avviso elenca l'oggetto che lo raggiunge.}}
 
 <h2 id="label-footer">Piè di pagina etichetta</h2>
@@ -239,7 +239,7 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
 <div class="callout important"><p><strong>Solo per le etichette progettate da te.</strong> Il piè di pagina viene aggiunto alle stampe, ai lotti, agli intervalli di numeri, ai fogli stampati e alle ristampe di progetti di Editor etichette. Le etichette di spedizione importate non ricevono mai piè di pagina, testo o codice QR da ThermalPrint, sia che le stampi direttamente, le ristampi o le stampi automaticamente. L'impostazione del piè di pagina non ha alcun effetto sul layout, sulla scala o sull'output.</p></div>
 {{figure:designer-footer-it|La scheda Piè di pagina del pannello delle proprietà di Editor etichette, con la spiegazione, Stampa un messaggio a piè di pagina, il messaggio, Aggiungi un codice QR prima del messaggio, il collegamento del codice QR, i pulsanti di allineamento a sinistra, al centro e a destra e Reimposta piè di pagina|I controlli a piè di pagina dell'etichetta, con il codice QR attivato e allineato a destra. La tela mostra il piè di pagina in cui verrà stampata.}}
 <ol>
-  <li>Scegli <strong>Etichetta → Piè di pagina etichetta…</strong> nella barra degli strumenti o apri la scheda <strong>Piè di pagina</strong> del pannello delle proprietà.</li>
+  <li>Scegli <strong>Strumenti → Piè di pagina etichetta…</strong> nella barra degli strumenti o apri la scheda <strong>Piè di pagina</strong> del pannello delle proprietà.</li>
   <li>Attiva <strong>Stampa un messaggio a piè di pagina</strong> e digita il tuo <strong>Messaggio</strong>, fino a 80 caratteri.</li>
   <li>Per aggiungere un codice QR, attiva <strong>Aggiungi un codice QR prima del messaggio</strong> e inserisci un collegamento o un testo, fino a 200 caratteri. Inizia con un collegamento a questo manuale utente. Il codice QR viene stampato solo con un messaggio.</li>
   <li>In <strong>Allineamento</strong>, scegli <strong>Sinistra</strong>, <strong>Centro</strong> o <strong>Destra</strong>. L'intero piè di pagina, codice QR incluso, si sposta in quella parte del bordo inferiore. Scegli un lato in cui il tuo design lascia uno spazio vuoto.</li>
@@ -275,7 +275,7 @@ summary: Crea, modifica, salva e stampa le tue etichette su una tela che corrisp
 {{figure:designer-code-check-it|Modello QR per piccoli prodotti nel Designer etichette con l'azione Controlla codici a barre sulla barra degli strumenti e un rapporto di preflight riuscito sotto l'area di disegno|Controlla i codici a barre riporta il contenuto, le dimensioni e i risultati dello spazio libero al DPI selezionato. Non sostituisce il test di una stampa fisica.}}
 <ol>
   <li>Seleziona il DPI della stampante desiderata nel Centro Stampa e inserisci il codice a barre finale o i dati QR.</li>
-  <li>Scegli <strong>Controlla codici a barre</strong> nella barra degli strumenti Designer.</li>
+  <li>Scegli <strong>Strumenti → Controlla codici a barre</strong> nella barra degli strumenti Designer.</li>
   <li>Se un codice non è valido o è troppo piccolo, correggine il contenuto o ingrandisci l'oggetto. Se un altro oggetto lo oscura, allontana gli oggetti e preserva lo spazio libero circostante.</li>
   <li>Conserva il codice completo all'interno dell'etichetta, controlla di nuovo ed esegui la scansione di una stampa di prova fisica prima di avviare un batch.</li>
 </ol>

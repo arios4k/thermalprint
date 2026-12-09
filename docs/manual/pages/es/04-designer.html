@@ -11,7 +11,7 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
 <ul>
   <li><strong>En blanco:</strong> elija <strong>Archivo → Nueva etiqueta</strong> o <strong>Crear nueva etiqueta</strong> en Inicio. Una etiqueta en blanco mide 101,6 × 152,4 mm (4 × 6 pulgadas).</li>
   <li><strong>Desde una plantilla:</strong> elija una en la pantalla de inicio o abra el menú de plantilla (el último icono en la paleta de elementos). Las plantillas son etiquetas ordinarias que puedes cambiar libremente. Se abren como <em>no guardados</em>, así que guárdelos con su propio nombre para conservar sus ediciones. Los diseños que guardó con <strong>Archivo → Guardar como plantilla…</strong> se enumeran en <em>Sus plantillas</em> en el mismo menú (ver más abajo).</li>
-  <li><strong>Desde un diseño guardado:</strong> presione <strong>Abrir</strong>, suelte un archivo <code>.thermalprint</code> en la ventana o haga doble clic en uno en su administrador de archivos.</li>
+  <li><strong>Desde un diseño guardado:</strong> elija <strong>Archivo → Abrir…</strong>, suelte un archivo <code>.thermalprint</code> en la ventana o haga doble clic en uno en su administrador de archivos.</li>
 </ul>
 
 <h2 id="label-tab">Configuración de etiquetas</h2>
@@ -46,8 +46,8 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
       <li><em>Imprimir un rango de números…</em>: imprime etiquetas numeradas por <code>${serial}</code> con un inicio, un paso y un conteo. Ver <a href="#numbered-runs-and-sheets">Tiradas y hojas numeradas</a>.</li>
       <li><em>Imprimir por lotes desde una hoja de cálculo…</em>: imprima una etiqueta por fila de una hoja de Excel, LibreOffice o CSV, llenando marcadores de posición <code>${column}</code>. Consulte <a href="batch.html">Impresión por lotes</a>.</li>
     </ul></td></tr>
-  <tr><td><strong>Abrir</strong></td><td>Abrir un diseño de etiqueta guardado.</td></tr>
-  <tr><td><strong>Guardar</strong></td><td>Guarde el diseño (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Un diseño que nunca se guardó solicita un nombre de archivo.</td></tr>
+  <tr><td>Abrir (icono)</td><td>Abrir un diseño de etiqueta guardado. También está en el menú <strong>Archivo</strong> como <em>Abrir…</em>.</td></tr>
+  <tr><td>Guardar (icono)</td><td>También en el menú <strong>Archivo</strong>. Guarde el diseño (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Un diseño que nunca se guardó solicita un nombre de archivo.</td></tr>
   <tr><td>Editar</td><td>Deshacer/Rehacer</td><td>Deshacer (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) o rehacer (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) el último cambio. Cada botón aparece atenuado cuando no hay nada que deshacer o rehacer.</td></tr>
   <tr><td rowspan="3">Acercar</td><td>Alejar / Acercar</td><td>Ampliar del 25 % al 500 %. Arrastre con el <strong>botón central del ratón</strong> para realizar una panorámica.</td></tr>
   <tr><td>El porcentaje de zoom</td><td>Muestra el zoom actual; haga clic en él para volver al 100 %.</td></tr>
@@ -63,7 +63,7 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
       <li><em>Centrar el lienzo</em>: oculta el panel de navegación y propiedades para darle más espacio al lienzo.</li>
     </ul></td></tr>
   <tr><td><strong>Exportar</strong></td><td>Guarde el diseño como un <em>documento PDF</em>, <em>imagen PNG</em>, <em>vector SVG</em>, <em>etiqueta ZPL</em> o <em>etiqueta TSPL</em>. El menú también elige cómo se imprimen las etiquetas: a través del controlador de la impresora, o como ZPL sin formato o TSPL sin formato para impresoras que las comprendan. Consulte <a href="export.html">Exportar</a>. Las exportaciones nunca incluyen el pie de página de la etiqueta.</td></tr>
-  <tr><td><strong>Etiqueta</strong></td><td>Un menú con:
+  <tr><td><strong>Herramientas</strong></td><td>Un menú con:
     <ul>
       <li><em>Pie de página de etiqueta…</em>: abre la pestaña <strong>Pie de página</strong> del panel de propiedades, mostrando el panel si está oculto. El elemento dice <em>Pie de página de etiqueta (activado)…</em> mientras el pie de página está activado. Consulte <a href="#label-footer">Pie de página de etiqueta</a>.</li>
       <li><em>Verificar códigos de barras</em>: verifique cada código de barras y código QR para ver si tiene contenido válido, el tamaño en el DPI seleccionado, limpia el espacio, la superposición y el recorte, e informa el resultado debajo del lienzo. Consulte <a href="#code-preflight">Comprobación de códigos de barras y códigos QR</a>.</li>
@@ -73,7 +73,7 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
 </table>
 
 <h2>La paleta de elementos</h2>
-<p>La columna de iconos de la izquierda agrega objetos. Haga clic en uno y el nuevo objeto aparecerá en el lienzo, seleccionado y listo para editar.</p>
+<p>La columna de iconos de la izquierda agrega objetos. Cada icono tiene su nombre debajo. Haga clic en uno y el nuevo objeto aparecerá en el lienzo, seleccionado y listo para editar.</p>
 <table>
   <tr><th>Icono (de arriba a abajo)</th><th>Agrega</th></tr>
   <tr><td>T</td><td>Un cuadro de texto.</td></tr>
@@ -128,7 +128,7 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
   <tr><td><strong>Bloquear todo</strong> / <strong>Desbloquear todo</strong></td><td>Bloquea o desbloquea cada objeto seleccionado.</td></tr>
   <tr><td><strong>Eliminar seleccionados</strong></td><td>Elimina los objetos desbloqueados en la selección.</td></tr>
 </table>
-<p>Estas herramientas son botones de íconos: coloque el cursor sobre uno para ver su nombre y los lectores de pantalla anunciarán el mismo nombre. Cada uno de ellos omite los objetos bloqueados. Un solo objeto también tiene <strong>Girar 90°</strong> (un cuarto de vuelta en el sentido de las agujas del reloj) y <strong>Voltear horizontalmente</strong> / <strong>Voltear verticalmente</strong>, que lo reflejan antes de girarlo.</p>
+<p>Estas herramientas son botones de íconos: coloque el cursor sobre uno para ver su nombre y los lectores de pantalla anunciarán el mismo nombre. Cada uno de ellos omite los objetos bloqueados. Un solo objeto también tiene <strong>Girar 90°</strong> (un cuarto de vuelta en el sentido de las agujas del reloj) y <strong>Voltear horizontalmente</strong> / <strong>Voltear verticalmente</strong>, que lo reflejan antes de girarlo. En el panel de propiedades, Voltear y Centrar en la etiqueta tienen cada uno un botón <em>Horizontalmente</em> y otro <em>Verticalmente</em>, y Alinear tiene una fila para cada dirección.</p>
 
 <h2 id="notes-under-the-canvas">Notas bajo el lienzo</h2>
 <p>La barra debajo del lienzo muestra el nombre, el tamaño, el zoom y el recuento de objetos de la etiqueta, luego el último mensaje de estado. Debajo, una línea muestra la nota más importante sobre el diseño, como un objeto en el borde no imprimible de la impresora, un tamaño de etiqueta que no coincide con el medio de la impresora o un pie de página que se omitió. Las advertencias son lo primero, en color ámbar con una señal de advertencia; La información sigue en gris con una <em>i</em>. Cuando hay más notas, <strong>Más notas (N)</strong> las enumera todas y <strong>Ocultar otras notas</strong> las vuelve a plegar. Los botones que corrigen una nota, como <strong>Hacer coincidir la etiqueta con el soporte de la impresora</strong>, aparecen justo debajo de ella.</p>
@@ -231,7 +231,7 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
 </table>
 <h3 id="safe-margin">Margen seguro</h3>
 {{figure:designer-safe-margin-es|El Diseñador de etiquetas con un margen seguro de dos milímetros sombreado alrededor de la etiqueta y una advertencia de que un objeto alcanza su interior|Un margen seguro de 2 mm sombreado alrededor de la etiqueta. La advertencia nombra el objeto que llega hasta ella.}}
-<p>Utilice <strong>Ver → Margen seguro</strong> para mantener el contenido a una distancia determinada del borde, independientemente de lo que diga el controlador. Configúrelo en milímetros, de 0 a 10. El lienzo se torna en tonos ámbar, y la línea de nota debajo del lienzo nombra cualquier objeto que llegue a él. Cuando el conductor también informa un borde, cada lado usa el que sea más grande. El margen de seguridad se recuerda <strong>para cada impresora</strong>, por lo que una impresora pequeña de precio y una impresora 4×6 pueden tener cada una el suyo. También puede configurarlo en <a href="print-center.html#alignment-and-printer-profiles">Centro de impresión, en Alineación</a>. Déjelo en 0 para apagarlo. Un buen punto de partida para una impresora que recorta sus bordes es 2 mm; Imprima una etiqueta de prueba y ajústela.</p>
+<p>Utilice <strong>Ver → Margen seguro</strong> para mantener el contenido a una distancia determinada del borde, independientemente de lo que diga el controlador. Configúrelo en milímetros, de 0 a 10. El lienzo se torna en tonos ámbar, y la línea de nota debajo del lienzo nombra cualquier objeto que llegue a él. Cuando el conductor también informa un borde, cada lado usa el que sea más grande. El margen de seguridad se recuerda <strong>para cada impresora</strong>, por lo que una impresora pequeña de precio y una impresora 4×6 pueden tener cada una el suyo. También puede configurarlo en <a href="print-center.html#alignment-and-printer-profiles">Centro de impresión, en Alineación</a>. Déjelo en 0 para apagarlo. Un buen punto de partida para una impresora que recorta sus bordes es 2 mm; Imprima una etiqueta de prueba y ajústela. Cuando el controlador no indica ningún borde, una nota bajo el lienzo lo dice; pulse su <strong>×</strong> para ocultarla de forma permanente. La misma explicación sigue en <strong>Ver → Mostrar área imprimible</strong>.</p>
 {{figure:designer-printable-es|El Diseñador de etiquetas con el borde no imprimible de la impresora sombreado y una advertencia debajo del lienzo sobre un objeto que lo alcanza|El borde sombreado es la parte que la impresora no puede imprimir. La advertencia enumera el objeto que llega hasta ella.}}
 
 <h2 id="label-footer">Pie de etiqueta</h2>
@@ -239,7 +239,7 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
 <div class="callout important"><p><strong>Solo para etiquetas que usted diseñe.</strong> El pie de página se agrega a las impresiones, lotes, rangos de números, hojas impresas y reimpresiones de diseños de Diseñador de etiquetas. Las etiquetas de envío importadas nunca reciben un pie de página, texto o código QR de ThermalPrint, ya sea que las imprima directamente, las reimprima o las imprima automáticamente. La configuración del pie de página no tiene ningún efecto en su diseño, escala o salida.</p></div>
 {{figure:designer-footer-es|La pestaña Pie de página del panel de propiedades de Diseñador de etiquetas, con la explicación, Imprimir un mensaje de pie de página, el mensaje, Agregar un código QR antes del mensaje, el enlace del código QR, los botones de alineación izquierda, central y derecha, y Restablecer pie de página.|Los controles del pie de página de la etiqueta, con el código QR activado y alineado a la derecha. El lienzo muestra el pie de página donde se imprimirá.}}
 <ol>
-  <li>Elija <strong>Etiqueta → Pie de página de etiqueta...</strong> en la barra de herramientas o abra la pestaña <strong>Pie de página</strong> del panel de propiedades.</li>
+  <li>Elija <strong>Herramientas → Pie de página de etiqueta...</strong> en la barra de herramientas o abra la pestaña <strong>Pie de página</strong> del panel de propiedades.</li>
   <li>Activa <strong>Imprimir un mensaje de pie de página</strong> y escribe tu <strong>Mensaje</strong>, hasta 80 caracteres.</li>
   <li>Para agregar un código QR, active <strong>Agregar un código QR antes del mensaje</strong> e ingrese un enlace o texto, de hasta 200 caracteres. Comienza con un enlace a este manual de usuario. El código QR se imprime únicamente con un mensaje.</li>
   <li>En <strong>Alineación</strong>, elija <strong>Izquierda</strong>, <strong>Centro</strong> o <strong>Derecha</strong>. Todo el pie de página, incluido el código QR, se mueve a esa parte del borde inferior. Elige un lado donde tu diseño deje espacios en blanco.</li>
@@ -275,7 +275,7 @@ summary: Cree, edite, guarde e imprima sus propias etiquetas en un lienzo que co
 {{figure:designer-code-check-es|Plantilla QR de producto pequeño en Diseñador de etiquetas con la acción de la barra de herramientas Verificar códigos de barras y un informe de verificación previa exitoso debajo del lienzo|Verifique el contenido de los informes de códigos de barras, el tamaño y los resultados de espacio libre en el DPI seleccionado. No reemplaza la prueba de una impresión física.}}
 <ol>
   <li>Seleccione el DPI de la impresora deseada en el Centro de impresión e ingrese el código de barras final o los datos QR.</li>
-  <li>Elija <strong>Comprobar códigos de barras</strong> en la barra de herramientas del Diseñador.</li>
+  <li>Elija <strong>Herramientas → Comprobar códigos de barras</strong> en la barra de herramientas del Diseñador.</li>
   <li>Si un código no es válido o es demasiado pequeño, corrija su contenido o amplíe el objeto. Si otro objeto lo oscurece, sepárelos y conserve el espacio libre que lo rodea.</li>
   <li>Conserve el código completo dentro de la etiqueta, compruébelo nuevamente y escanee una impresión de prueba física antes de comenzar un lote.</li>
 </ol>
