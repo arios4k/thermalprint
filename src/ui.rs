@@ -131,6 +131,8 @@ pub struct ThermalPrint {
     print_tab: PrintTab,
     /// The Import & Convert sidebar tab in view.
     import_tab: ImportTab,
+    /// The open step of Import & Convert (1 extract, 2 paper, 3 print); 0 when all are closed.
+    import_step: u8,
     stock_name: String,
     reprint_entry: Option<crate::history::Entry>,
     duplicate_clear: bool,
@@ -301,6 +303,7 @@ impl ThermalPrint {
             stock_saved: None,
             print_tab: PrintTab::Printer,
             import_tab: ImportTab::Label,
+            import_step: 1,
             stock_name: String::new(),
             reprint_entry: None,
             duplicate_clear: false,
@@ -1967,7 +1970,6 @@ impl ThermalPrint {
                 "Add text, shapes, barcodes and QR codes to a precisely sized canvas.",
                 "Create new label",
                 "Design label",
-                Color32::from_rgb(36, 146, 126),
             )
             .clicked()
             {
@@ -1981,7 +1983,6 @@ impl ThermalPrint {
                 "Open PDFs or images, remove instructions, review crops, then print in order.",
                 "Open existing labels",
                 "Import label",
-                Color32::from_rgb(71, 119, 205),
             )
             .clicked()
             {
@@ -1990,6 +1991,11 @@ impl ThermalPrint {
             }
         });
         self.first_steps(ui);
+        // Recent work comes first, so it is one click away when you come back.
+        if !self.settings.recent.is_empty() {
+            ui.add_space(30.);
+            self.recent_documents(ui, width);
+        }
         ui.add_space(30.);
         Self::section_title(ui, "Templates");
         let gap = 12.;
@@ -2007,7 +2013,14 @@ impl ThermalPrint {
                 }
             }
         });
-        ui.add_space(30.);
+        if self.settings.recent.is_empty() {
+            ui.add_space(30.);
+            self.recent_documents(ui, width);
+        }
+        ui.add_space(28.);
+    }
+    /// Labels opened before, one click from reopening.
+    fn recent_documents(&mut self, ui: &mut egui::Ui, width: f32) {
         Self::section_title(ui, "Recent documents");
         if self.settings.recent.is_empty() {
             ui.label(
@@ -2027,14 +2040,49 @@ impl ThermalPrint {
             self.area = Area::Import;
             self.append_files(vec![path]);
         }
-        ui.add_space(28.);
+    }
+    /// A small "More below" pill at the bottom of a scrolled page while more of it is
+    /// hidden underneath.
+    fn more_below_hint<R>(ui: &mut egui::Ui, output: &egui::scroll_area::ScrollAreaOutput<R>) {
+        let hidden =
+            output.content_size.y - output.inner_rect.height() - output.state.clamped_offset().y;
+        if hidden < 48. {
+            return;
+        }
+        let text = crate::i18n::tr("More below");
+        let font = egui::TextStyle::Small.resolve(ui.style());
+        let galley = ui
+            .painter()
+            .layout_no_wrap(text.to_owned(), font, ui.visuals().text_color());
+        let size = Vec2::new(galley.size().x + 40., 26.);
+        let rect =
+            Rect::from_center_size(output.inner_rect.center_bottom() - Vec2::new(0., 22.), size);
+        let painter = ui.painter();
+        painter.rect(
+            rect,
+            13.,
+            theme::card_fill(ui.visuals()),
+            Stroke::new(1., ui.visuals().widgets.noninteractive.bg_stroke.color),
+            StrokeKind::Inside,
+        );
+        let color = ui.visuals().text_color();
+        painter.galley(
+            Pos2::new(rect.left() + 14., rect.center().y - galley.size().y / 2.),
+            galley,
+            color,
+        );
+        let tip = Pos2::new(rect.right() - 15., rect.center().y + 2.);
+        painter.line(
+            vec![tip + Vec2::new(-4., -4.), tip, tip + Vec2::new(4., -4.)],
+            Stroke::new(1.6, color),
+        );
     }
     /// Offer to bring back the queue from the last session, above the start cards on Home.
     fn restore_card(&mut self, ui: &mut egui::Ui) {
         let Some(offer) = self.restore_offer.clone() else {
             return;
         };
-        let accent = Color32::from_rgb(71, 119, 205);
+        let accent = theme::accent(ui.visuals());
         Self::section_frame(ui)
             .inner_margin(20)
             .corner_radius(16)
@@ -2223,7 +2271,7 @@ impl ThermalPrint {
         let (rect, response) = ui.allocate_exact_size(Vec2::new(width, 54.), Sense::click());
         response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &name));
         let dark = ui.visuals().dark_mode;
-        let accent = Color32::from_rgb(71, 119, 205);
+        let accent = theme::accent(ui.visuals());
         let hovered = response.hovered() || response.has_focus();
         if hovered {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
@@ -2809,7 +2857,6 @@ impl ThermalPrint {
 
         });
     }
-    #[allow(clippy::too_many_arguments)]
     /// A large action card. The whole card is one button, with a big call-to-action at the bottom.
     fn home_card(
         ui: &mut egui::Ui,
@@ -2818,8 +2865,10 @@ impl ThermalPrint {
         description: &str,
         action: &str,
         icon: &str,
-        accent: Color32,
     ) -> egui::Response {
+        // One accent for every main action: the app's teal, dark enough for white text.
+        let fill = theme::ACCENT_LIGHT;
+        let accent = theme::accent(ui.visuals());
         let (title, subtitle, description, action) = (
             crate::i18n::tr(title),
             crate::i18n::tr(subtitle),
@@ -2893,9 +2942,9 @@ impl ThermalPrint {
             button,
             14.,
             if hovered {
-                accent.lerp_to_gamma(Color32::WHITE, 0.14)
+                fill.lerp_to_gamma(Color32::BLACK, 0.12)
             } else {
-                accent
+                fill
             },
         );
         ui.painter().text(
@@ -2928,6 +2977,92 @@ impl ThermalPrint {
                     .color(accent),
             );
         });
+    }
+    /// The header of one Import & Convert step: its number, name and a one-line summary.
+    /// Clicking it opens that step and closes the others. Returns whether it is open.
+    fn import_step_open(
+        &mut self,
+        ui: &mut egui::Ui,
+        step: u8,
+        title: &str,
+        icon: &str,
+        summary: &str,
+    ) -> bool {
+        let open = self.import_step == step;
+        let accent = theme::accent(ui.visuals());
+        let title = crate::i18n::tr(title);
+        let (rect, response) =
+            ui.allocate_exact_size(Vec2::new(ui.available_width(), 30.), Sense::click());
+        response.widget_info(|| {
+            egui::WidgetInfo::selected(
+                egui::Role::Button,
+                true,
+                open,
+                format!("{title} · {summary}"),
+            )
+        });
+        if response.hovered() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+        }
+        let painter = ui.painter();
+        crate::designer_ui::paint_tool_icon(
+            painter,
+            Pos2::new(rect.left() + 12., rect.center().y),
+            accent,
+            icon,
+        );
+        painter.text(
+            Pos2::new(rect.left() + 30., rect.center().y),
+            egui::Align2::LEFT_CENTER,
+            title,
+            egui::FontId::proportional(15.),
+            accent,
+        );
+        // The chevron points down when the step is open.
+        let tip = Pos2::new(rect.right() - 8., rect.center().y);
+        let chevron = Stroke::new(1.8, ui.visuals().text_color());
+        let points = if open {
+            [
+                tip + Vec2::new(-9., -3.),
+                tip + Vec2::new(-4.5, 2.),
+                tip + Vec2::new(0., -3.),
+            ]
+        } else {
+            [
+                tip + Vec2::new(-6., -5.),
+                tip + Vec2::new(-1.5, 0.),
+                tip + Vec2::new(-6., 5.),
+            ]
+        };
+        painter.line(points.to_vec(), chevron);
+        if !open {
+            let title_width = painter
+                .layout_no_wrap(title.to_owned(), egui::FontId::proportional(15.), accent)
+                .size()
+                .x;
+            let room = rect.width() - title_width - 30. - 30.;
+            let galley = painter.layout(
+                summary.to_owned(),
+                egui::TextStyle::Small.resolve(ui.style()),
+                ui.visuals().weak_text_color(),
+                room.max(20.),
+            );
+            if galley.rows.len() == 1 {
+                painter.galley(
+                    Pos2::new(
+                        rect.right() - 22. - galley.size().x,
+                        rect.center().y - galley.size().y / 2.,
+                    ),
+                    galley,
+                    ui.visuals().weak_text_color(),
+                );
+            }
+        }
+        crate::designer_ui::focus_ring(ui, &response);
+        if response.clicked() {
+            self.import_step = if open { 0 } else { step };
+        }
+        self.import_step == step
     }
     fn sidebar(&mut self, ui: &mut egui::Ui) {
         ui.heading(
@@ -3165,30 +3300,34 @@ impl ThermalPrint {
                     }
                 }
             });
-            if ui
-                .checkbox(
-                    &mut self.settings.trust_auto_crop,
-                    crate::i18n::tr("Skip review for automatic crops"),
-                )
-                .on_hover_text(crate::i18n::tr(
-                    "Labels added from now on count as reviewed, so Print all does not wait for you to check each crop. Turn this on only for labels whose layout you trust.",
-                ))
-                .changed()
-            {
-                self.persist();
-            }
-            if ui
-                .checkbox(
-                    &mut self.settings.keep_going,
-                    crate::i18n::tr("Keep going if a label fails"),
-                )
-                .on_hover_text(crate::i18n::tr(
-                    "Print all skips a label that fails and continues with the rest. Failed labels stay in the queue.",
-                ))
-                .changed()
-            {
-                self.persist();
-            }
+            egui::CollapsingHeader::new(crate::i18n::tr("Print all options"))
+                .id_salt("import-print-all-options")
+                .show(ui, |ui| {
+                    if ui
+                        .checkbox(
+                            &mut self.settings.trust_auto_crop,
+                            crate::i18n::tr("Skip review for automatic crops"),
+                        )
+                        .on_hover_text(crate::i18n::tr(
+                            "Labels added from now on count as reviewed, so Print all does not wait for you to check each crop. Turn this on only for labels whose layout you trust.",
+                        ))
+                        .changed()
+                    {
+                        self.persist();
+                    }
+                    if ui
+                        .checkbox(
+                            &mut self.settings.keep_going,
+                            crate::i18n::tr("Keep going if a label fails"),
+                        )
+                        .on_hover_text(crate::i18n::tr(
+                            "Print all skips a label that fails and continues with the rest. Failed labels stay in the queue.",
+                        ))
+                        .changed()
+                    {
+                        self.persist();
+                    }
+                });
             if crate::designer_ui::icon_button_styled(
                 ui,
                 !self.busy && !self.settings.printer.is_empty() && !self.settings.media.is_empty(),
@@ -3237,7 +3376,16 @@ impl ThermalPrint {
             }else{ui.label(crate::i18n::tr("Drop a downloaded label anywhere."));ui.label(RichText::new("PDF · PNG · JPEG · TIFF · BMP · WebP").small().weak()).on_hover_text(crate::help::tooltip("PDF · PNG · JPEG · TIFF · BMP · WebP"));}
             ui.add_space(12.);
             Self::section_frame(ui).show(ui, |ui| { ui.set_width(ui.available_width());
-            Self::import_step_heading(ui, "01  EXTRACT", "Crop label");
+            let summary = format!(
+                "{} · {}",
+                crate::i18n::tr(match self.settings.mode {
+                    Mode::Automatic => "Automatic",
+                    Mode::Manual => "Manual",
+                    Mode::FullPage => "Full page",
+                }),
+                crate::i18n::tr(if self.reviewed { "Reviewed" } else { "Review" })
+            );
+            if !self.import_step_open(ui, 1, "01  EXTRACT", "Crop label", &summary) { return; }
             let old_mode=self.settings.mode;
             ui.horizontal_wrapped(|ui|{for (mode, icon, label, tip) in [
                 (Mode::Automatic, "Auto extract", "Automatic", "Automatically detect the label region"),
@@ -3267,7 +3415,8 @@ impl ThermalPrint {
             });
             ui.add_space(10.);
             Self::section_frame(ui).show(ui, |ui| { ui.set_width(ui.available_width());
-            Self::import_step_heading(ui, "02  PAPER & LAYOUT", "Choose a label template");
+            let summary = format!("{:.1} × {:.1} mm", self.settings.width_mm, self.settings.height_mm);
+            if !self.import_step_open(ui, 2, "02  PAPER & LAYOUT", "Choose a label template", &summary) { return; }
             let before=serde_json::to_string(&self.settings).unwrap_or_default();
             self.paper_size_picker(ui, "paper");
             ui.horizontal(|ui|{ui.label(crate::i18n::tr("W"));ui.add(egui::DragValue::new(&mut self.settings.width_mm).range(10.0..=500.0).speed(0.1).suffix(" mm"));ui.label(crate::i18n::tr("H"));ui.add(egui::DragValue::new(&mut self.settings.height_mm).range(10.0..=500.0).speed(0.1).suffix(" mm"));});
@@ -3285,7 +3434,12 @@ impl ThermalPrint {
             });
             ui.add_space(10.);
             Self::section_frame(ui).show(ui, |ui| { ui.set_width(ui.available_width());
-            Self::import_step_heading(ui, "03  PRINT & EXPORT", "Print device");
+            let summary = if self.settings.printer.is_empty() {
+                crate::i18n::tr("No printer").to_owned()
+            } else {
+                self.settings.printer.clone()
+            };
+            if !self.import_step_open(ui, 3, "03  PRINT & EXPORT", "Print device", &summary) { return; }
             ui.horizontal(|ui| { ui.label(crate::i18n::tr(printing::platform_message("Printing service: CUPS", "Printing service: Windows"))); crate::help::hint(ui, crate::help::PRINT_SERVICE); });
             self.stock_quick_switch(ui, "import-stock");
             self.printer_picker(ui, "printer");
@@ -3402,7 +3556,7 @@ impl ThermalPrint {
                 // This side is laid out right to left, so Print comes first.
                 let response = Self::print_button(
                     ui,
-                    crate::i18n::tr("Print"),
+                    crate::i18n::tr("Print this label"),
                     Vec2::new(96., 36.),
                     blocker.is_none(),
                 );
@@ -4197,7 +4351,8 @@ impl eframe::App for ThermalPrint {
         match self.area {
             Area::Home => {
                 egui::CentralPanel::default().show(ui, |ui| {
-                    egui::ScrollArea::vertical().show(ui, |ui| self.home(ui));
+                    let output = egui::ScrollArea::vertical().show(ui, |ui| self.home(ui));
+                    Self::more_below_hint(ui, &output);
                 });
             }
             Area::Designer => {
@@ -4217,6 +4372,10 @@ impl eframe::App for ThermalPrint {
                     self.settings.media = media;
                     self.persist();
                 }
+                if std::mem::take(&mut self.designer.printable_note_dismiss_request) {
+                    self.settings.printable_note_dismissed = true;
+                    self.persist();
+                }
                 if let Some(margin) = self.designer.safe_margin_request.take() {
                     self.settings.safe_margin_mm =
                         margin.clamp(0., crate::settings::MAX_SAFE_MARGIN_MM);
@@ -4229,7 +4388,9 @@ impl eframe::App for ThermalPrint {
                 });
             }
             Area::Import => {
-                egui::Panel::left("settings")
+                // The steps sit on the right, like the Designer's properties, with the
+                // label in the middle.
+                egui::Panel::right("import-steps")
                     .frame(
                         egui::Frame::new()
                             .fill(if ui.visuals().dark_mode {

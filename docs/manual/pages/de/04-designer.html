@@ -11,7 +11,7 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
 <ul>
   <li><strong>Leer:</strong> wählen Sie <strong>Datei → Neues Etikett</strong> oder <strong>Neues Etikett erstellen</strong> auf der Start. Ein leeres Etikett ist 101,6 × 152,4 mm (4 × 6 Zoll) groß.</li>
   <li><strong>Aus einer Vorlage:</strong> Wählen Sie eine auf dem Startbildschirm aus oder öffnen Sie das Vorlagenmenü (das letzte Symbol in der Elementpalette). Vorlagen sind gewöhnliche Etiketten, die Sie frei ändern können. Sie werden als <em>nicht gespeichert</em> geöffnet. Speichern Sie sie daher unter Ihrem eigenen Namen, um Ihre Änderungen beizubehalten. Designs, die Sie mit <strong>Datei → Als Vorlage speichern…</strong> gespeichert haben, werden im selben Menü unter <em>Ihre Vorlagen</em> aufgeführt (siehe unten).</li>
-  <li><strong>Aus einem gespeicherten Design:</strong> drücken Sie <strong>Öffnen</strong>, legen Sie eine <code>.thermalprint</code>-Datei im Fenster ab oder doppelklicken Sie in Ihrem Dateimanager auf eine Datei.</li>
+  <li><strong>Aus einem gespeicherten Design:</strong> wählen Sie <strong>Datei → Öffnen…</strong>, legen Sie eine <code>.thermalprint</code>-Datei im Fenster ab oder doppelklicken Sie in Ihrem Dateimanager auf eine Datei.</li>
 </ul>
 
 <h2 id="label-tab">Label-Einstellungen</h2>
@@ -46,8 +46,8 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
       <li><em>Nummernbereich drucken…</em>: Drucken Sie Etiketten, die mit <code>${serial}</code> nummeriert sind, mit einem Anfang, einem Schritt und einer Anzahl. Siehe <a href="#numbered-runs-and-sheets">Nummerierte Läufe und Bögen</a>.</li>
       <li><em>Stapeldruck aus einer Tabelle…</em>: Drucken Sie ein Etikett pro Zeile einer Excel-, LibreOffice- oder CSV-Tabelle und füllen Sie dabei <code>${column}</code>-Platzhalter aus. Siehe <a href="batch.html">Stapeldruck</a>.</li>
     </ul></td></tr>
-  <tr><td><strong>Öffnen</strong></td><td>Öffnen Sie ein gespeichertes Etikettendesign.</td></tr>
-  <tr><td><strong>Speichern</strong></td><td>Speichern Sie das Design (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Ein Design, das nie gespeichert wurde, fragt nach einem Dateinamen.</td></tr>
+  <tr><td>Öffnen (Symbol)</td><td>Öffnen Sie ein gespeichertes Etikettendesign. Auch im Menü <strong>Datei</strong> als <em>Öffnen…</em>.</td></tr>
+  <tr><td>Speichern (Symbol)</td><td>Auch im Menü <strong>Datei</strong>. Speichern Sie das Design (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Ein Design, das nie gespeichert wurde, fragt nach einem Dateinamen.</td></tr>
   <tr><td>Bearbeiten</td><td>Rückgängig machen/Wiederherstellen</td><td>Die letzte Änderung rückgängig machen (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) oder wiederherstellen (<kbd>Ctrl</kbd>+<kbd>Y</kbd>). Jede Schaltfläche ist ausgegraut, wenn nichts rückgängig gemacht oder wiederhergestellt werden kann.</td></tr>
   <tr><td rowspan="3">Zoom</td><td>Herauszoomen / Vergrößern</td><td>Zoom von 25 % auf 500 %. Ziehen Sie zum Schwenken mit der <strong>mittleren Maustaste</strong>.</td></tr>
   <tr><td>Der Zoom-Prozentsatz</td><td>Zeigt den aktuellen Zoom; Klicken Sie darauf, um zu 100 % zurückzukehren.</td></tr>
@@ -63,7 +63,7 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
       <li><em>Fokus-Leinwand</em>: Blenden Sie das Navigations- und Eigenschaftenfeld aus, um der Leinwand mehr Platz zu geben.</li>
     </ul></td></tr>
   <tr><td><strong>Exportieren</strong></td><td>Speichern Sie das Design als <em>PDF-Dokument</em>, <em>PNG-Bild</em>, <em>SVG-Vektor</em>, <em>ZPL-Label</em> oder <em>TSPL-Label</em>. Das Menü wählt auch aus, wie Etiketten gedruckt werden: über den Druckertreiber oder als Roh-ZPL oder Roh-TSPL für Drucker, die sie verstehen. Siehe <a href="export.html">Exportieren</a>. Exporte enthalten niemals die Etikettenfußzeile.</td></tr>
-  <tr><td><strong>Bezeichnung</strong></td><td>Ein Menü mit:
+  <tr><td><strong>Werkzeuge</strong></td><td>Ein Menü mit:
     <ul>
       <li><em>Label-Fußzeile…</em>: Öffnen Sie die Registerkarte <strong>Fußzeile</strong> des Eigenschaftenfensters und zeigen Sie das Fenster an, wenn es ausgeblendet ist. Das Element lautet <em>Label footer (on)…</em>, während die Fußzeile aktiviert ist. Siehe <a href="#label-footer">Label-Fußzeile</a>.</li>
       <li><em>Barcodes prüfen</em>: Überprüfen Sie jeden Barcode und QR-Code auf gültigen Inhalt, Größe bei der ausgewählten DPI, Freiraum, Überlappung und Beschneidung und melden Sie das Ergebnis unter der Leinwand. Siehe <a href="#code-preflight">Barcodes und QR-Codes prüfen</a>.</li>
@@ -73,7 +73,7 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
 </table>
 
 <h2>Die Elementpalette</h2>
-<p>In der Spalte mit Symbolen auf der linken Seite werden Objekte hinzugefügt. Klicken Sie auf eines und das neue Objekt erscheint auf der Leinwand, ist ausgewählt und kann bearbeitet werden.</p>
+<p>In der Spalte mit Symbolen auf der linken Seite werden Objekte hinzugefügt. Unter jedem Symbol steht sein Name. Klicken Sie auf eines und das neue Objekt erscheint auf der Leinwand, ist ausgewählt und kann bearbeitet werden.</p>
 <table>
   <tr><th>Symbol (von oben nach unten)</th><th>Fügt hinzu</th></tr>
   <tr><td>T</td><td>Ein Textfeld.</td></tr>
@@ -128,7 +128,7 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
   <tr><td><strong>Alle sperren</strong> / <strong>Alle entsperren</strong></td><td>Sperrt oder entsperrt jedes ausgewählte Objekt.</td></tr>
   <tr><td><strong>Ausgewählte löschen</strong></td><td>Löscht die nicht gesperrten Objekte in der Auswahl.</td></tr>
 </table>
-<p>Bei diesen Werkzeugen handelt es sich um Symbolschaltflächen: Bewegen Sie den Mauszeiger über eines, um seinen Namen anzuzeigen, und Screenreader sagen denselben Namen an. Gesperrte Objekte werden von jedem einzelnen übersprungen. Ein einzelnes Objekt verfügt außerdem über die Funktionen <strong>Um 90° drehen</strong> (eine Vierteldrehung im Uhrzeigersinn) und <strong>Horizontal spiegeln</strong> / <strong>Vertikal spiegeln</strong>, die es spiegeln, bevor es gedreht wird.</p>
+<p>Bei diesen Werkzeugen handelt es sich um Symbolschaltflächen: Bewegen Sie den Mauszeiger über eines, um seinen Namen anzuzeigen, und Screenreader sagen denselben Namen an. Gesperrte Objekte werden von jedem einzelnen übersprungen. Ein einzelnes Objekt verfügt außerdem über die Funktionen <strong>Um 90° drehen</strong> (eine Vierteldrehung im Uhrzeigersinn) und <strong>Horizontal spiegeln</strong> / <strong>Vertikal spiegeln</strong>, die es spiegeln, bevor es gedreht wird. Im Eigenschaftenbereich haben Spiegeln und Auf der Etikette zentrieren je eine Schaltfläche <em>Horizontal</em> und <em>Vertikal</em>, und Ausrichten hat eine Zeile für jede Richtung.</p>
 
 <h2 id="notes-under-the-canvas">Notizen unter der Leinwand</h2>
 <p>In der Leiste unter der Leinwand werden Name, Größe, Zoom und Objektanzahl des Etiketts sowie die neueste Statusmeldung angezeigt. Darunter wird in einer Zeile der wichtigste Hinweis zum Design angezeigt, beispielsweise ein Objekt im nicht druckbaren Rand des Druckers, eine Etikettengröße, die nicht zum Druckermedium passt, oder eine ausgelassene Fußzeile. Warnungen stehen an erster Stelle, in Bernstein mit einem Warnschild; Informationen folgen in Grau mit einem <em>i</em>. Wenn weitere Notizen vorhanden sind, werden diese mit <strong>Mehr Notizen (N)</strong> alle aufgelistet und mit <strong>Andere Notizen ausblenden</strong> wieder ausgeblendet. Direkt darunter werden Schaltflächen zum Korrigieren einer Notiz angezeigt, z. B. <strong>Etikett an Druckermedium anpassen</strong>.</p>
@@ -231,7 +231,7 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
 </table>
 <h3 id="safe-margin">Sicherer Spielraum</h3>
 {{figure:designer-safe-margin-de|Der Etikettendesigner mit einem schattierten Sicherheitsrand von zwei Millimetern um das Etikett und einer Warnung, dass ein Gegenstand hineingreift|Ein schattierter Sicherheitsrand von 2 mm um das Etikett herum. Die Warnung benennt den Gegenstand, der hineingreift.}}
-<p>Verwenden Sie <strong>Ansicht → Sicherer Rand</strong>, um den Inhalt in einem festgelegten Abstand vom Rand zu halten, unabhängig davon, was der Treiber sagt. Legen Sie den Wert in Millimetern fest, von 0 bis 10. Die Leinwand färbt den Rand bernsteinfarben und die Notizzeile unter der Leinwand benennt jedes Objekt, das hineinragt. Wenn der Fahrer auch einen Rand meldet, verwendet jede Seite den größeren Wert. Der sichere Spielraum wird <strong>für jeden Drucker</strong> gespeichert, sodass ein kleiner Preisschilddrucker und ein 4 × 6-Drucker jeweils einen eigenen haben können. Sie können es auch im <a href="print-center.html#alignment-and-printer-profiles">Druckcenter unter Ausrichtung</a> festlegen. Lassen Sie den Wert auf 0, um ihn auszuschalten. Ein guter Ausgangspunkt für einen Drucker, der seine Kanten abschneidet, ist 2 mm; Drucken Sie ein Testetikett aus und passen Sie es an.</p>
+<p>Verwenden Sie <strong>Ansicht → Sicherer Rand</strong>, um den Inhalt in einem festgelegten Abstand vom Rand zu halten, unabhängig davon, was der Treiber sagt. Legen Sie den Wert in Millimetern fest, von 0 bis 10. Die Leinwand färbt den Rand bernsteinfarben und die Notizzeile unter der Leinwand benennt jedes Objekt, das hineinragt. Wenn der Fahrer auch einen Rand meldet, verwendet jede Seite den größeren Wert. Der sichere Spielraum wird <strong>für jeden Drucker</strong> gespeichert, sodass ein kleiner Preisschilddrucker und ein 4 × 6-Drucker jeweils einen eigenen haben können. Sie können es auch im <a href="print-center.html#alignment-and-printer-profiles">Druckcenter unter Ausrichtung</a> festlegen. Lassen Sie den Wert auf 0, um ihn auszuschalten. Ein guter Ausgangspunkt für einen Drucker, der seine Kanten abschneidet, ist 2 mm; Drucken Sie ein Testetikett aus und passen Sie es an. Meldet der Treiber gar keinen Rand, sagt das ein Hinweis unter der Arbeitsfläche; mit seinem <strong>×</strong> blenden Sie ihn dauerhaft aus. Dieselbe Erklärung steht weiter bei <strong>Ansicht → Druckbereich anzeigen</strong>.</p>
 {{figure:designer-printable-de|Der Etikettendesigner mit schattiertem, nicht druckbarem Rand des Druckers und einer Warnung unter der Leinwand vor einem Objekt, das hineinragt|Der schattierte Rand ist der Teil, der vom Drucker nicht gedruckt werden kann. Die Warnung listet den Gegenstand auf, der hineingreift.}}
 
 <h2 id="label-footer">Label-Fußzeile</h2>
@@ -239,7 +239,7 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
 <div class="callout important"><p><strong>Nur für von Ihnen entworfene Etiketten.</strong> Die Fußzeile wird zu Etikettendesigner-Drucken, Stapeln, Nummernkreisen, gedruckten Bögen und Nachdrucken von Designs hinzugefügt. Importierte Versandetiketten erhalten nie eine Fußzeile, keinen Text oder QR-Code von ThermalPrint, unabhängig davon, ob Sie sie direkt drucken, erneut drucken oder automatisch drucken. Die Fußzeileneinstellung hat keinen Einfluss auf deren Layout, Skalierung oder Ausgabe.</p></div>
 {{figure:designer-footer-de|Die Registerkarte „Fußzeile“ des Etiketten-Designer-Eigenschaftenfensters mit der Erklärung „Fußzeilennachricht drucken“, der Nachricht, „QR-Code vor der Nachricht hinzufügen“, dem QR-Code-Link, den Schaltflächen „Linke Ausrichtung“, „Mitte“ und „Rechts“ und „Fußzeile zurücksetzen“.|Die Steuerelemente für die Etikettenfußzeile, wobei der QR-Code aktiviert und rechtsbündig ausgerichtet ist. Auf der Leinwand wird die Fußzeile angezeigt, in der sie gedruckt wird.}}
 <ol>
-  <li>Wählen Sie <strong>Beschriftung → Fußzeile beschriften…</strong> in der Symbolleiste oder öffnen Sie die Registerkarte <strong>Fußzeile</strong> im Eigenschaftenfenster.</li>
+  <li>Wählen Sie <strong>Werkzeuge → Fußzeile beschriften…</strong> in der Symbolleiste oder öffnen Sie die Registerkarte <strong>Fußzeile</strong> im Eigenschaftenfenster.</li>
   <li>Aktivieren Sie <strong>Fußzeilennachricht drucken</strong> und geben Sie Ihre <strong>Nachricht</strong> mit bis zu 80 Zeichen ein.</li>
   <li>Um einen QR-Code hinzuzufügen, aktivieren Sie <strong>QR-Code vor der Nachricht hinzufügen</strong> und geben Sie einen Link oder Text mit bis zu 200 Zeichen ein. Es beginnt mit einem Link zu dieser Bedienungsanleitung. Der QR-Code wird nur mit einer Nachricht gedruckt.</li>
   <li>Wählen Sie unter <strong>Ausrichtung</strong> <strong>Links</strong>, <strong>Mitte</strong> oder <strong>Rechts</strong> aus. Die gesamte Fußzeile, einschließlich des QR-Codes, wird an diesen Teil des unteren Randes verschoben. Wählen Sie eine Seite, auf der Ihr Design Leerraum lässt.</li>
@@ -275,7 +275,7 @@ summary: Erstellen, bearbeiten, speichern und drucken Sie Ihre eigenen Etiketten
 {{figure:designer-code-check-de|Kleine Produkt-QR-Vorlage im Etiketten-Designer mit der Symbolleistenaktion „Barcodes prüfen“ und einem erfolgreichen Preflight-Bericht unter der Leinwand|Die Überprüfung von Barcodes meldet Inhalt, Größe und Freiraumergebnisse bei der ausgewählten DPI. Es ersetzt nicht das Testen eines physischen Ausdrucks.}}
 <ol>
   <li>Wählen Sie im Druckcenter die gewünschte Drucker-DPI aus und geben Sie den endgültigen Barcode oder die QR-Daten ein.</li>
-  <li>Wählen Sie <strong>Barcodes prüfen</strong> in der Designer-Symbolleiste.</li>
+  <li>Wählen Sie <strong>Werkzeuge → Barcodes prüfen</strong> in der Designer-Symbolleiste.</li>
   <li>Wenn ein Code ungültig oder zu klein ist, korrigieren Sie seinen Inhalt oder vergrößern Sie das Objekt. Wenn ein anderes Objekt es verdeckt, bewegen Sie die Objekte auseinander und bewahren Sie den umgebenden freien Raum.</li>
   <li>Bewahren Sie den vollständigen Code auf dem Etikett auf, überprüfen Sie ihn noch einmal und scannen Sie einen physischen Testdruck, bevor Sie einen Stapel starten.</li>
 </ol>

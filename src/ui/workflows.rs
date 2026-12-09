@@ -202,6 +202,39 @@ impl ThermalPrint {
                 "Name this setup so you can switch back to it in one click from Label stock.",
             ),
         ];
+        // Once a printer and its media are chosen, the assistant shrinks to one line.
+        if self.setup_step.is_none()
+            && !self.settings.printer.is_empty()
+            && !self.settings.media.is_empty()
+        {
+            Self::section_frame(ui).show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal(|ui| {
+                    let (rect, _) = ui.allocate_exact_size(Vec2::splat(24.), egui::Sense::hover());
+                    crate::designer_ui::paint_tool_icon_scaled(
+                        ui.painter(),
+                        rect.center(),
+                        theme::accent(ui.visuals()),
+                        "Status",
+                        0.8,
+                    );
+                    ui.label(RichText::new(tr("Printer setup assistant")).strong());
+                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if crate::designer_ui::icon_button(
+                            ui,
+                            "Settings",
+                            tr("Set up printer and label stock"),
+                        )
+                        .clicked()
+                        {
+                            self.start_stock_setup();
+                        }
+                    });
+                });
+                self.media_hints(ui);
+            });
+            return;
+        }
         Self::section_frame(ui).show(ui, |ui| {
             ui.set_width(ui.available_width());
             Self::center_heading(ui, tr("Printer setup assistant"), "Status");
@@ -414,17 +447,31 @@ impl ThermalPrint {
     pub(super) fn printer_picker(&mut self, ui: &mut egui::Ui, id: &str) {
         use crate::i18n::tr;
         let mut chosen = self.settings.printer.clone();
-        egui::ComboBox::from_id_salt(id)
-            .selected_text(if chosen.is_empty() {
-                tr("Choose printer").to_owned()
-            } else {
-                chosen.clone()
-            })
-            .show_ui(ui, |ui| {
-                for p in &self.printers {
-                    ui.selectable_value(&mut chosen, p.name.clone(), &p.name);
-                }
-            });
+        let mut refresh = false;
+        // The printer list with its refresh button beside it.
+        ui.horizontal(|ui| {
+            egui::ComboBox::from_id_salt(id)
+                .width((ui.available_width() - 46.).max(120.))
+                .selected_text(if chosen.is_empty() {
+                    tr("Choose printer").to_owned()
+                } else {
+                    chosen.clone()
+                })
+                .show_ui(ui, |ui| {
+                    for p in &self.printers {
+                        ui.selectable_value(&mut chosen, p.name.clone(), &p.name);
+                    }
+                });
+            refresh = crate::designer_ui::icon_action(
+                ui,
+                "Refresh",
+                "",
+                "Refresh printers",
+                !self.finding_printers,
+                false,
+            )
+            .clicked();
+        });
         if chosen != self.settings.printer {
             self.select_printer(&chosen);
         }
@@ -447,14 +494,7 @@ impl ThermalPrint {
                 ui.colored_label(ui.visuals().warn_fg_color, problem);
             }
         }
-        if crate::designer_ui::icon_button_enabled(
-            ui,
-            !self.finding_printers,
-            "Refresh",
-            tr("Refresh printers"),
-        )
-        .clicked()
-        {
+        if refresh {
             self.refresh_printers();
         }
     }

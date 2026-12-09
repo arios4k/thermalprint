@@ -11,7 +11,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 <ul>
   <li><strong>Blank:</strong> choose <strong>File → New label</strong>, or <strong>Create new label</strong> on Home. A blank label is 101.6 × 152.4 mm (4 × 6 inches).</li>
   <li><strong>From a template:</strong> pick one on the Home screen, or open the template menu (the last icon in the element palette). Templates are ordinary labels you can change freely. They open as <em>unsaved</em>, so save them under your own name to keep your edits. Designs you saved with <strong>File → Save as template…</strong> are listed under <em>Your templates</em> in the same menu (see below).</li>
-  <li><strong>From a saved design:</strong> press <strong>Open</strong>, drop a <code>.thermalprint</code> file on the window, or double-click one in your file manager.</li>
+  <li><strong>From a saved design:</strong> choose <strong>File → Open…</strong>, drop a <code>.thermalprint</code> file on the window, or double-click one in your file manager.</li>
 </ul>
 
 <h2 id="label-tab">Label settings</h2>
@@ -46,8 +46,8 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
       <li><em>Print a number range…</em>: print labels numbered by <code>${serial}</code> with a start, step, and count. See <a href="#numbered-runs-and-sheets">Numbered runs and sheets</a>.</li>
       <li><em>Batch print from a spreadsheet…</em>: print one label per row of an Excel, LibreOffice, or CSV spreadsheet, filling <code>${column}</code> placeholders. See <a href="batch.html">Batch printing</a>.</li>
     </ul></td></tr>
-  <tr><td><strong>Open</strong></td><td>Open a saved label design.</td></tr>
-  <tr><td><strong>Save</strong></td><td>Save the design (<kbd>Ctrl</kbd>+<kbd>S</kbd>). A design that was never saved asks for a file name.</td></tr>
+  <tr><td>Open (icon)</td><td>Open a saved label design. Also in the <strong>File</strong> menu as <em>Open…</em>.</td></tr>
+  <tr><td>Save (icon)</td><td>Also in the <strong>File</strong> menu. Save the design (<kbd>Ctrl</kbd>+<kbd>S</kbd>). A design that was never saved asks for a file name.</td></tr>
   <tr><td>Edit</td><td>Undo / Redo</td><td>Undo (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) or redo (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) the last change. Each button is greyed out when there is nothing to undo or redo.</td></tr>
   <tr><td rowspan="3">Zoom</td><td>Zoom out / Zoom in</td><td>Zoom from 25 % to 500 %. Drag with the <strong>middle mouse button</strong> to pan.</td></tr>
   <tr><td>The zoom percentage</td><td>Shows the current zoom; click it to go back to 100 %.</td></tr>
@@ -63,7 +63,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
       <li><em>Focus canvas</em>: hide the navigation and properties panel to give the canvas more room.</li>
     </ul></td></tr>
   <tr><td><strong>Export</strong></td><td>Save the design as a <em>PDF document</em>, <em>PNG image</em>, <em>SVG vector</em>, <em>ZPL label</em>, or <em>TSPL label</em>. The menu also chooses how labels print: through the printer driver, or as raw ZPL or raw TSPL for printers that understand them. See <a href="export.html">Exporting</a>. Exports never include the label footer.</td></tr>
-  <tr><td><strong>Label</strong></td><td>A menu with:
+  <tr><td><strong>Tools</strong></td><td>A menu with:
     <ul>
       <li><em>Label footer…</em>: open the <strong>Footer</strong> tab of the properties panel, showing the panel if it is hidden. The item reads <em>Label footer (on)…</em> while the footer is on. See <a href="#label-footer">Label footer</a>.</li>
       <li><em>Check barcodes</em>: check every barcode and QR code for valid content, size at the selected DPI, clear space, overlap, and clipping, and report the result below the canvas. See <a href="#code-preflight">Checking barcodes and QR codes</a>.</li>
@@ -73,7 +73,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 </table>
 
 <h2>The element palette</h2>
-<p>The column of icons at the left adds objects. Click one and the new object appears on the canvas, selected, ready to edit.</p>
+<p>The column of icons at the left adds objects. Each icon has its name underneath. Click one and the new object appears on the canvas, selected, ready to edit.</p>
 <table>
   <tr><th>Icon (top to bottom)</th><th>Adds</th></tr>
   <tr><td>T</td><td>A text box.</td></tr>
@@ -128,7 +128,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
   <tr><td><strong>Lock all</strong> / <strong>Unlock all</strong></td><td>Locks or unlocks every selected object.</td></tr>
   <tr><td><strong>Delete selected</strong></td><td>Deletes the unlocked objects in the selection.</td></tr>
 </table>
-<p>These tools are icon buttons: hover over one to see its name, and screen readers announce the same name. Locked objects are skipped by every one of them. A single object also has <strong>Rotate 90°</strong> (a quarter turn clockwise) and <strong>Flip horizontally</strong> / <strong>Flip vertically</strong>, which mirror it before it is rotated.</p>
+<p>These tools are icon buttons: hover over one to see its name, and screen readers announce the same name. Locked objects are skipped by every one of them. A single object also has <strong>Rotate 90°</strong> (a quarter turn clockwise) and <strong>Flip horizontally</strong> / <strong>Flip vertically</strong>, which mirror it before it is rotated. In the properties panel, Flip and Center on label each have a <em>Horizontally</em> and a <em>Vertically</em> button, and Align has a row for each direction.</p>
 
 <h2 id="notes-under-the-canvas">Notes under the canvas</h2>
 <p>The bar under the canvas shows the label's name, size, zoom and object count, then the latest status message. Below that, one line shows the most important note about the design, such as an object in the printer's unprintable border, a label size that does not match the printer media, or a footer that was left out. Warnings come first, in amber with a warning sign; information follows in grey with an <em>i</em>. When there are more notes, <strong>More notes (N)</strong> lists them all, and <strong>Hide other notes</strong> folds them away again. Buttons that fix a note, such as <strong>Match label to printer media</strong>, appear right under it.</p>
@@ -231,7 +231,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 </table>
 <h3 id="safe-margin">Safe margin</h3>
 {{figure:designer-safe-margin|The Label Designer with a two millimeter safe margin shaded around the label and a warning that one object reaches into it|A 2 mm safe margin shaded around the label. The warning names the object that reaches into it.}}
-<p>Use <strong>View → Safe margin</strong> to keep content a set distance from the edge, whatever the driver says. Set it in millimeters, from 0 to 10. The canvas shades that border in amber, and the note line under the canvas names any object that reaches into it. Where the driver also reports a border, each side uses whichever is larger. The safe margin is remembered <strong>for each printer</strong>, so a small price-tag printer and a 4 × 6 printer can each have their own. You can also set it in <a href="print-center.html#alignment-and-printer-profiles">Print Center, under Alignment</a>. Leave it at 0 to turn it off. A good starting point for a printer that clips its edges is 2 mm; print a test label and adjust.</p>
+<p>Use <strong>View → Safe margin</strong> to keep content a set distance from the edge, whatever the driver says. Set it in millimeters, from 0 to 10. The canvas shades that border in amber, and the note line under the canvas names any object that reaches into it. Where the driver also reports a border, each side uses whichever is larger. The safe margin is remembered <strong>for each printer</strong>, so a small price-tag printer and a 4 × 6 printer can each have their own. You can also set it in <a href="print-center.html#alignment-and-printer-profiles">Print Center, under Alignment</a>. Leave it at 0 to turn it off. A good starting point for a printer that clips its edges is 2 mm; print a test label and adjust. When the driver reports no border at all, a note under the canvas says so; press its <strong>×</strong> to hide it for good. The same explanation stays on <strong>View → Show printable area</strong>.</p>
 {{figure:designer-printable|The Label Designer with the printer's unprintable border shaded and a warning under the canvas about an object that reaches into it|The shaded border is the part the printer cannot print. The warning lists the object that reaches into it.}}
 
 <h2 id="label-footer">Label footer</h2>
@@ -239,7 +239,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 <div class="callout important"><p><strong>Only for labels you design.</strong> The footer is added to Label Designer prints, batches, number ranges, printed sheets, and reprints of designs. Imported shipping labels never get a footer, text, or QR code from ThermalPrint, whether you print them directly, reprint them, or print them automatically. The footer setting has no effect on their layout, scale, or output.</p></div>
 {{figure:designer-footer|The Footer tab of the Label Designer properties panel, with the explanation, Print a footer message, the message, Add a QR code before the message, the QR code link, the Left, Center, and Right alignment buttons, and Reset footer|The Label footer controls, with the QR code turned on and aligned right. The canvas shows the footer where it will print.}}
 <ol>
-  <li>Choose <strong>Label → Label footer…</strong> in the toolbar, or open the <strong>Footer</strong> tab of the properties panel.</li>
+  <li>Choose <strong>Tools → Label footer…</strong> in the toolbar, or open the <strong>Footer</strong> tab of the properties panel.</li>
   <li>Turn on <strong>Print a footer message</strong> and type your <strong>Message</strong>, up to 80 characters.</li>
   <li>To add a QR code, turn on <strong>Add a QR code before the message</strong> and enter a link or text, up to 200 characters. It starts with a link to this user manual. The QR code prints only with a message.</li>
   <li>Under <strong>Alignment</strong>, choose <strong>Left</strong>, <strong>Center</strong>, or <strong>Right</strong>. The whole footer, QR code included, moves to that part of the bottom edge. Pick a side where your design leaves blank space.</li>
@@ -275,7 +275,7 @@ summary: Create, edit, save, and print your own labels on a canvas that matches 
 {{figure:designer-code-check|Small product QR template in the Label Designer with the Check barcodes toolbar action and a successful preflight report below the canvas|Check barcodes reports content, size and clear-space results at the selected DPI. It does not replace testing a physical print.}}
 <ol>
   <li>Select the intended printer DPI in Print Center and enter the final barcode or QR data.</li>
-  <li>Choose <strong>Check barcodes</strong> in the Designer toolbar.</li>
+  <li>Choose <strong>Tools → Check barcodes</strong> in the Designer toolbar.</li>
   <li>If a code is invalid or too small, correct its content or enlarge the object. If another object obscures it, move the objects apart and preserve its surrounding clear space.</li>
   <li>Keep the complete code inside the label, check again, and scan one physical test print before starting a batch.</li>
 </ol>

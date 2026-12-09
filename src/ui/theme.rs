@@ -81,6 +81,9 @@ pub fn apply(ctx: &egui::Context, compact: bool) {
         }
         // A thin accent ring shows the hovered control, instead of a heavier fill.
         visuals.widgets.hovered.bg_stroke = Stroke::new(1., accent.gamma_multiply(0.7));
+        // Resting buttons, fields and checkboxes get a visible outline, so they stand out
+        // from the panel behind them.
+        visuals.widgets.inactive.bg_stroke = Stroke::new(1., control_border(dark));
         visuals.window_corner_radius = CornerRadius::same(CARD_RADIUS);
         visuals.menu_corner_radius = CornerRadius::same(CARD_RADIUS);
         if dark {
@@ -95,6 +98,16 @@ pub fn apply(ctx: &egui::Context, compact: bool) {
             visuals.override_text_color = Some(Color32::from_rgb(36, 41, 48));
         }
     });
+}
+
+/// The outline of a resting button, field or checkbox: at least 3:1 against the panel
+/// and card backgrounds, as WCAG asks of the edges of controls.
+fn control_border(dark: bool) -> Color32 {
+    if dark {
+        Color32::from_rgb(112, 120, 130)
+    } else {
+        Color32::from_rgb(134, 141, 150)
+    }
 }
 
 /// Card background for the current style.
@@ -119,7 +132,7 @@ pub fn card(ui: &egui::Ui) -> egui::Frame {
                 Color32::from_rgb(222, 226, 230)
             },
         ))
-        .inner_margin(14)
+        .inner_margin(16)
         .corner_radius(CARD_RADIUS)
 }
 
@@ -264,6 +277,14 @@ mod tests {
                     "warning {background:?}"
                 );
             }
+            // The edges of resting controls need 3:1.
+            for background in backgrounds {
+                assert!(
+                    contrast(v.widgets.inactive.bg_stroke.color, background) >= 3.,
+                    "control border {background:?}"
+                );
+            }
+            assert!(v.widgets.inactive.bg_stroke.width >= 1.);
             // White labels on the selection and on primary buttons.
             assert!(contrast(Color32::WHITE, v.selection.bg_fill) >= 4.5);
             assert!(contrast(Color32::WHITE, ACCENT_LIGHT) >= 4.5);

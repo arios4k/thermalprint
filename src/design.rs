@@ -345,6 +345,21 @@ fn outline(object: &DesignObject) -> (f32, f32, f32, f32) {
 }
 
 impl LabelDocument {
+    /// The object's display name, with its number added when another object on the label
+    /// has the same name, so every entry in a list can be told apart.
+    pub fn object_name(&self, object: &DesignObject) -> String {
+        let name = object.display_name();
+        let shared = self
+            .objects
+            .iter()
+            .any(|other| other.id != object.id && other.display_name() == name);
+        if shared && !name.ends_with(&format!("#{}", object.id)) {
+            format!("{name} #{}", object.id)
+        } else {
+            name
+        }
+    }
+
     /// Align the chosen unlocked objects. Rotated objects are aligned by their outline.
     pub fn align(&mut self, ids: &[u64], alignment: Alignment, to: AlignTo) {
         let chosen: Vec<usize> = self
@@ -498,6 +513,29 @@ impl DesignObject {
         let (width, height) = self.rotated_size_mm();
         self.x_mm = cx - width / 2.;
         self.y_mm = cy - height / 2.;
+    }
+    /// A name people recognize: the kind of object and what it says, such as
+    /// "Barcode: TP-1048", or the kind and number for shapes and pictures.
+    pub fn display_name(&self) -> String {
+        let content = match &self.element {
+            Element::Text { text, .. } => text.lines().map(str::trim).find(|l| !l.is_empty()),
+            Element::Barcode { data, .. } | Element::Qr { data } => {
+                Some(data.trim()).filter(|d| !d.is_empty())
+            }
+            Element::Shape { .. } | Element::Image { .. } => None,
+        };
+        match content {
+            Some(content) => {
+                const MAX: usize = 22;
+                let short: String = if content.chars().count() > MAX {
+                    content.chars().take(MAX - 1).collect::<String>() + "…"
+                } else {
+                    content.to_owned()
+                };
+                format!("{}: {short}", crate::i18n::tr(self.label()))
+            }
+            None => format!("{} #{}", crate::i18n::tr(self.label()), self.id),
+        }
     }
     pub fn label(&self) -> &'static str {
         match &self.element {
@@ -1718,5 +1756,52 @@ mod rotated_printing_tests {
             serde_json::from_str::<LabelDocument>(&json).unwrap(),
             rotated
         );
+    }
+}
+
+#[cfg(test)]
+mod naming_tests {
+    use super::*;
+
+    #[test]
+    fn objects_are_named_by_what_they_say_and_numbered_only_when_names_repeat() {
+        let mut doc = LabelDocument::blank(100., 100.);
+        let text = |text: &str| Element::Text {
+            text: text.into(),
+            font_pt: 12.,
+            bold: false,
+            align: TextAlign::Left,
+        };
+        let title = doc.add(text("\n  NORTHLINE STUDIO \nSecond line"), 0., 0., 10., 10.);
+        let code = doc.add(
+            Element::Barcode {
+                kind: BarcodeKind::Code128,
+                data: "A very long product reference code".into(),
+                show_text: true,
+            },
+            0.,
+            0.,
+            10.,
+            10.,
+        );
+        let box_id = doc.add(
+            Element::Shape {
+                kind: ShapeKind::Rectangle,
+                stroke_mm: 0.4,
+                filled: false,
+            },
+            0.,
+            0.,
+            10.,
+            10.,
+        );
+        let first = doc.add(text("FROM"), 0., 0., 10., 10.);
+        let second = doc.add(text("FROM"), 0., 0., 10., 10.);
+        let name = |id| doc.object_name(doc.objects.iter().find(|o| o.id == id).unwrap());
+        assert_eq!(name(title), "Text: NORTHLINE STUDIO");
+        assert_eq!(name(code), "Barcode: A very long product r…");
+        assert_eq!(name(box_id), format!("Rectangle #{box_id}"));
+        assert_eq!(name(first), format!("Text: FROM #{first}"));
+        assert_eq!(name(second), format!("Text: FROM #{second}"));
     }
 }

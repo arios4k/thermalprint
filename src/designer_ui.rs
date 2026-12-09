@@ -225,6 +225,8 @@ pub struct Designer {
     printable_note: Option<&'static str>,
     /// A new safe margin chosen in the View menu; the app stores it with the printer.
     pub safe_margin_request: Option<f32>,
+    /// Set when the note about a missing unprintable border is hidden, for the app to save.
+    pub printable_note_dismiss_request: bool,
     /// A printer paper size chosen in the Label tab, for the Print Center to select too.
     pub media_request: Option<String>,
     /// The selected printer's paper sizes: driver code, name, width and height in mm.
@@ -333,6 +335,7 @@ impl Designer {
             printable: None,
             printable_note: None,
             safe_margin_request: None,
+            printable_note_dismiss_request: false,
             media_request: None,
             printer_sizes: Vec::new(),
             default_font: String::new(),
@@ -2196,10 +2199,11 @@ impl Designer {
                     .objects
                     .iter()
                     .filter(|o| outside.contains(&o.id))
-                    .map(|o| format!("{} #{}", o.label(), o.id))
+                    .map(|o| self.doc.object_name(o))
                     .collect();
                 issues.push(Issue {
                     level: IssueLevel::Warning,
+                    dismissible: false,
                     text: format!(
                         "{} {}",
                         crate::i18n::tr(
@@ -2218,10 +2222,11 @@ impl Designer {
                     .objects
                     .iter()
                     .filter(|o| outside.contains(&o.id))
-                    .map(|o| format!("{} #{}", o.label(), o.id))
+                    .map(|o| self.doc.object_name(o))
                     .collect();
                 issues.push(Issue {
                     level: IssueLevel::Warning,
+                    dismissible: false,
                     text: format!(
                         "{} {}",
                         if settings.safe_margin_mm > 0. {
@@ -2240,6 +2245,7 @@ impl Designer {
                 if let Some(language) = self.raw_language {
                     issues.push(Issue {
                         level: IssueLevel::Note,
+                        dismissible: false,
                         text: crate::i18n::tr(match language {
                             crate::raw::RawLanguage::Zpl => "Raw ZPL: verify printer compatibility and loaded label size.",
                             crate::raw::RawLanguage::Tspl => "Raw TSPL: verify printer compatibility and loaded label size.",
@@ -2249,6 +2255,7 @@ impl Designer {
                 } else if let Some(warning) = printer.media_mismatch(&settings.media, paper_w, paper_h) {
                     issues.push(Issue {
                         level: IssueLevel::Warning,
+                        dismissible: false,
                         text: format!(
                             "{} {}",
                             warning,
@@ -2258,18 +2265,21 @@ impl Designer {
                 } else if settings.media.is_empty() {
                     issues.push(Issue {
                         level: IssueLevel::Warning,
+                        dismissible: false,
                         text: crate::i18n::tr("Select printer media in Print Center before printing.").into(),
                     });
                 }
             }
             None => issues.push(Issue {
                 level: IssueLevel::Note,
+                dismissible: false,
                 text: crate::i18n::tr("Choose a printer in Print Center to print this design. Export is available without a printer.").into(),
             }),
         }
         if let Some(note) = &self.footer_note {
             issues.push(Issue {
                 level: IssueLevel::Warning,
+                dismissible: false,
                 text: crate::i18n::tr(note).into(),
             });
         }
@@ -2277,6 +2287,7 @@ impl Designer {
             let (paper_w, paper_h) = self.doc.paper_size_mm();
             issues.push(Issue {
                 level: IssueLevel::Note,
+                dismissible: false,
                 text: format!(
                     "{} {paper_w:.1} × {paper_h:.1} mm.",
                     crate::i18n::tr("Rotated printing: Print rotates it 90° to fit")
@@ -2286,10 +2297,12 @@ impl Designer {
         if self.show_printable
             && self.printable.is_none()
             && !settings.printer.is_empty()
+            && !settings.printable_note_dismissed
             && let Some(reason) = self.printable_note
         {
             issues.push(Issue {
                 level: IssueLevel::Note,
+                dismissible: true,
                 text: crate::i18n::tr(reason).into(),
             });
         }
@@ -2898,6 +2911,14 @@ impl Designer {
                         self.request_new();
                         ui.close();
                     }
+                    if icon_button(ui, "Import label", crate::i18n::tr("Open…")).clicked() {
+                        self.open();
+                        ui.close();
+                    }
+                    if icon_button(ui, "Save document", crate::i18n::tr("Save")).clicked() {
+                        self.save(false);
+                        ui.close();
+                    }
                     if icon_button(ui, "Save as", crate::i18n::tr("Save as…")).clicked() {
                         self.save(true);
                         ui.close();
@@ -2945,7 +2966,7 @@ impl Designer {
                 if icon_action(
                     ui,
                     "Import label",
-                    "Open",
+                    "",
                     "Open a saved label design",
                     true,
                     false,
@@ -2957,7 +2978,7 @@ impl Designer {
                 if icon_action(
                     ui,
                     "Save document",
-                    "Save",
+                    "",
                     "Save design (Ctrl+S)",
                     true,
                     false,
@@ -3068,7 +3089,7 @@ impl Designer {
                     ui.radio_value(&mut self.raw_language, Some(crate::raw::RawLanguage::Tspl), crate::i18n::tr("Print using raw TSPL"))
                         .on_hover_text(crate::i18n::tr(printing::platform_message("For TSPL printers such as many 4 × 6 shipping printers. Requires a raw CUPS queue. The printer keeps its own gap calibration.", "For TSPL printers such as many 4 × 6 shipping printers. Requires a printer that accepts RAW jobs. The printer keeps its own gap calibration.")));
                 });
-                icon_menu(ui, "Tag", crate::i18n::tr("Label"), |ui| {
+                icon_menu(ui, "Status", crate::i18n::tr("Tools"), |ui| {
                     let footer_label = if self.footer.is_active() {
                         crate::i18n::tr("Label footer (on)…")
                     } else {
@@ -3114,15 +3135,15 @@ impl Designer {
         self.sheet_window(&ctx, settings, printers);
         self.gallery_window(&ctx);
         egui::Panel::left("designer-elements")
-            .default_size(68.)
-            .size_range(68.0..=68.0)
+            .default_size(TOOL_STRIP_WIDTH)
+            .size_range(TOOL_STRIP_WIDTH..=TOOL_STRIP_WIDTH)
             .resizable(false)
             .show(root, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| self.elements(ui));
             });
         if self.show_properties && !self.focus_canvas {
-            egui::Panel::right("designer-inspector")
-                .default_size(265.)
+            egui::Panel::right("designer-properties")
+                .default_size(300.)
                 .size_range(260.0..=420.0)
                 .resizable(true)
                 .show(root, |ui| {
@@ -3152,7 +3173,9 @@ impl Designer {
             let issues = self.issues(settings, printers);
             if let Some(first) = issues.first() {
                 ui.horizontal_wrapped(|ui| {
-                    issue_line(ui, first);
+                    if issue_line(ui, first) {
+                        self.printable_note_dismiss_request = true;
+                    }
                     if issues.len() > 1 {
                         let label = if self.issues_open {
                             crate::i18n::tr("Hide other notes").to_owned()
@@ -3168,7 +3191,9 @@ impl Designer {
                 });
                 if self.issues_open {
                     for issue in issues.iter().skip(1) {
-                        issue_line(ui, issue);
+                        if issue_line(ui, issue) {
+                            self.printable_note_dismiss_request = true;
+                        }
                     }
                 }
             }
@@ -3474,8 +3499,9 @@ impl Designer {
     }
     fn elements(&mut self, ui: &mut egui::Ui) {
         ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
+            ui.spacing_mut().item_spacing.y = 2.;
             ui.add_space(6.);
-            if element_tool(ui, "Add text").clicked() {
+            if element_tool(ui, "Add text", "Text").clicked() {
                 self.add(
                     Element::Text {
                         text: crate::i18n::tr("Your text").into(),
@@ -3487,7 +3513,7 @@ impl Designer {
                     12.,
                 );
             }
-            if element_tool(ui, "Add address").clicked() {
+            if element_tool(ui, "Add address", "Address").clicked() {
                 self.add(
                     Element::Text {
                         text: crate::i18n::tr("Name\nStreet address\nCity, region ZIP").into(),
@@ -3499,7 +3525,7 @@ impl Designer {
                     32.,
                 );
             }
-            if element_tool(ui, "Add Code 128").clicked() {
+            if element_tool(ui, "Add Code 128", "Barcode").clicked() {
                 self.add(
                     Element::Barcode {
                         kind: BarcodeKind::Code128,
@@ -3510,7 +3536,7 @@ impl Designer {
                     22.,
                 );
             }
-            if element_tool(ui, "Add QR code").clicked() {
+            if element_tool(ui, "Add QR code", "QR code").clicked() {
                 self.add(
                     Element::Qr {
                         data: "https://example.com".into(),
@@ -3526,7 +3552,7 @@ impl Designer {
                 ("Horizontal divider", ShapeKind::DividerHorizontal),
                 ("Vertical divider", ShapeKind::DividerVertical),
             ] {
-                if element_tool(ui, &format!("Add {name}")).clicked() {
+                if element_tool(ui, &format!("Add {name}"), name).clicked() {
                     self.add(
                         Element::Shape {
                             kind,
@@ -3542,7 +3568,7 @@ impl Designer {
                     );
                 }
             }
-            if element_tool(ui, "Add image / logo...").clicked() {
+            if element_tool(ui, "Add image / logo...", "Image").clicked() {
                 if let Some(path) = rfd::FileDialog::new()
                     .add_filter(
                         crate::i18n::tr("Image"),
@@ -3568,11 +3594,11 @@ impl Designer {
                 }
             }
             ui.separator();
-            let book = element_tool(ui, "Address book");
+            let book = element_tool(ui, "Address book", "Address book");
             egui::Popup::menu(&book).show(|ui| self.address_menu(ui));
-            let symbols = element_tool(ui, "Symbols and logos");
+            let symbols = element_tool(ui, "Symbols and logos", "Symbols");
             egui::Popup::menu(&symbols).show(|ui| self.symbols_menu(ui));
-            let templates = element_tool(ui, "Choose a label template");
+            let templates = element_tool(ui, "Choose a label template", "Templates");
             if self.demo_templates {
                 egui::Popup::open_id(ui.ctx(), egui::Popup::default_response_id(&templates));
             }
@@ -3658,7 +3684,7 @@ impl Designer {
             .selected
             .first()
             .and_then(|id| self.doc.objects.iter().find(|object| object.id == *id))
-            .map(|object| format!("{} #{}", object.label(), object.id))
+            .map(|object| self.doc.object_name(object))
             .unwrap_or_else(|| crate::i18n::tr("Select an object").into());
         ui.label(crate::i18n::tr("Object"));
         egui::ComboBox::from_id_salt("designer-object-picker")
@@ -3677,7 +3703,7 @@ impl Designer {
                     if ui
                         .selectable_label(
                             self.selected.contains(&object.id),
-                            format!("{} #{}", object.label(), object.id),
+                            self.doc.object_name(object),
                         )
                         .clicked()
                     {
@@ -3700,44 +3726,73 @@ impl Designer {
                 .count();
             ui.add_space(4.);
             ui.label(RichText::new(crate::i18n::tr("Align")).strong());
-            ui.horizontal_wrapped(|ui| {
-                for (icon, alignment) in [
-                    ("Align left", design::Alignment::Left),
-                    ("Align center", design::Alignment::CenterHorizontally),
-                    ("Align right", design::Alignment::Right),
-                    ("Align top", design::Alignment::Top),
-                    ("Align middle", design::Alignment::CenterVertically),
-                    ("Align bottom", design::Alignment::Bottom),
-                ] {
-                    if icon_action(ui, icon, "", icon, unlocked > 1, false).clicked() {
-                        self.arrange(alignment, design::AlignTo::Selection);
+            egui::Grid::new("designer-align-rows")
+                .num_columns(2)
+                .spacing(Vec2::new(10., 6.))
+                .show(ui, |ui| {
+                    for (row, actions) in [
+                        (
+                            "Horizontally",
+                            [
+                                ("Align left", design::Alignment::Left),
+                                ("Align center", design::Alignment::CenterHorizontally),
+                                ("Align right", design::Alignment::Right),
+                            ],
+                        ),
+                        (
+                            "Vertically",
+                            [
+                                ("Align top", design::Alignment::Top),
+                                ("Align middle", design::Alignment::CenterVertically),
+                                ("Align bottom", design::Alignment::Bottom),
+                            ],
+                        ),
+                    ] {
+                        ui.label(crate::i18n::tr(row));
+                        ui.horizontal(|ui| {
+                            for (icon, alignment) in actions {
+                                if icon_action(ui, icon, "", icon, unlocked > 1, false).clicked() {
+                                    self.arrange(alignment, design::AlignTo::Selection);
+                                }
+                            }
+                        });
+                        ui.end_row();
                     }
-                }
-            });
+                });
             ui.label(RichText::new(crate::i18n::tr("Distribute evenly")).strong());
             ui.horizontal_wrapped(|ui| {
-                for (icon, axis) in [
-                    ("Distribute horizontally", design::Axis::Horizontal),
-                    ("Distribute vertically", design::Axis::Vertical),
+                for (icon, label, axis) in [
+                    (
+                        "Distribute horizontally",
+                        "Horizontally",
+                        design::Axis::Horizontal,
+                    ),
+                    (
+                        "Distribute vertically",
+                        "Vertically",
+                        design::Axis::Vertical,
+                    ),
                 ] {
-                    if icon_action(ui, icon, "", icon, unlocked > 2, false).clicked() {
+                    if icon_action(ui, icon, label, icon, unlocked > 2, false).clicked() {
                         self.distribute(axis);
                     }
                 }
             });
             ui.label(RichText::new(crate::i18n::tr("Center on label")).strong());
             ui.horizontal_wrapped(|ui| {
-                for (icon, alignment) in [
+                for (icon, label, alignment) in [
                     (
                         "Center vertically on label",
+                        "Vertically",
                         design::Alignment::CenterVertically,
                     ),
                     (
                         "Center horizontally on label",
+                        "Horizontally",
                         design::Alignment::CenterHorizontally,
                     ),
                 ] {
-                    if icon_action(ui, icon, "", icon, unlocked > 0, false).clicked() {
+                    if icon_action(ui, icon, label, icon, unlocked > 0, false).clicked() {
                         self.arrange_group_on_label(alignment);
                     }
                 }
@@ -3795,7 +3850,7 @@ impl Designer {
         let Some(o) = self.doc.objects.iter_mut().find(|o| o.id == id) else {
             return;
         };
-        ui.heading(format!("{} #{}", o.label(), id));
+        ui.heading(crate::i18n::tr(o.label()));
         let locked = o.locked;
         let mut center = (false, false);
         let mut save_logo: Option<String> = None;
@@ -3803,514 +3858,624 @@ impl Designer {
         let mut pick_qr_logo = false;
         let mut qr_logo_path: Option<std::path::PathBuf> = None;
         let mut save_address: Option<String> = None;
-        ui.add_enabled_ui(!locked, |ui| {
-            ui.horizontal(|ui| {
-                ui.label("X");
-                ui.add(egui::DragValue::new(&mut o.x_mm).speed(0.1).suffix(" mm"))
-                    .accessible_name(crate::i18n::tr("Object horizontal position in millimeters"));
-                ui.label("Y");
-                ui.add(egui::DragValue::new(&mut o.y_mm).speed(0.1).suffix(" mm"))
-                    .accessible_name(crate::i18n::tr("Object vertical position in millimeters"));
-            });
-            ui.horizontal(|ui| {
-                ui.label(crate::i18n::tr("W"));
-                ui.add(
-                    egui::DragValue::new(&mut o.width_mm)
-                        .range(1.0..=2000.0)
-                        .speed(0.1)
-                        .suffix(" mm"),
-                )
-                .accessible_name(crate::i18n::tr("Object width in millimeters"));
-                ui.label(crate::i18n::tr("H"));
-                ui.add(
-                    egui::DragValue::new(&mut o.height_mm)
-                        .range(1.0..=2000.0)
-                        .speed(0.1)
-                        .suffix(" mm"),
-                )
-                .accessible_name(crate::i18n::tr("Object height in millimeters"));
-            });
-            ui.horizontal(|ui| {
-                let label = ui.label(crate::i18n::tr("Rotation"));
-                let mut angle = o.rotation;
-                if ui
-                    .add(
-                        egui::DragValue::new(&mut angle)
-                            .speed(0.5)
-                            .range(-360.0..=360.0)
-                            .max_decimals(2)
-                            .suffix("°"),
-                    )
-                    .labelled_by(label.id)
-                    .changed()
-                {
-                    o.rotate_to(angle);
-                }
-            });
-            ui.horizontal_wrapped(|ui| {
-                if icon_action(
-                    ui,
-                    "Rotate 90",
-                    "Rotate 90°",
-                    "Turn the object a quarter turn clockwise",
-                    true,
-                    false,
-                )
-                .clicked()
-                {
-                    let angle = o.rotation + 90.;
-                    o.rotate_to(angle);
-                }
-            });
-            ui.horizontal_wrapped(|ui| {
-                if icon_action(
-                    ui,
-                    "Flip horizontally",
-                    "",
-                    "Flip horizontally",
-                    true,
-                    o.flip_x,
-                )
-                .clicked()
-                {
-                    o.flip_x = !o.flip_x;
-                }
-                if icon_action(ui, "Flip vertically", "", "Flip vertically", true, o.flip_y)
-                    .clicked()
-                {
-                    o.flip_y = !o.flip_y;
-                }
-                center.1 = icon_action(
-                    ui,
-                    "Center vertically on label",
-                    "",
-                    "Center vertically on label",
-                    true,
-                    false,
-                )
-                .clicked();
-                center.0 = icon_action(
-                    ui,
-                    "Center horizontally on label",
-                    "",
-                    "Center horizontally on label",
-                    true,
-                    false,
-                )
-                .clicked();
-            });
-        });
-        if icon_action(
-            ui,
-            if o.locked { "Lock" } else { "Unlock" },
-            "Lock position and size",
-            "A locked object cannot be moved, resized, rotated, or deleted from the canvas",
-            true,
-            o.locked,
-        )
-        .clicked()
-        {
-            o.locked = !o.locked;
-        }
-        match &mut o.element {
-            Element::Text {
-                text,
-                font_pt,
-                bold,
-                align,
-            } => {
-                if icon_action(
-                    ui,
-                    "Address book",
-                    "Save to address book",
-                    "Keep this text, named after its first line, in your address book",
-                    true,
-                    false,
-                )
-                .clicked()
-                {
-                    save_address = Some(text.clone());
-                }
-                ui.label(crate::i18n::tr("Text · ${date} and ${serial} are dynamic"));
-                ui.add(egui::TextEdit::multiline(text).desired_rows(6))
-                    .accessible_name(crate::i18n::tr("Object text"));
-                ui.add(
-                    egui::DragValue::new(font_pt)
-                        .range(3.0..=300.0)
-                        .suffix(" pt"),
-                )
-                .accessible_name(crate::i18n::tr("Font size in points"));
-                let curved = o.options.curve.is_some();
-                ui.horizontal_wrapped(|ui| {
-                    ui.add_enabled(
-                        crate::fonts::has_bold(&o.options.font),
-                        egui::Checkbox::new(bold, crate::i18n::tr("Bold")),
-                    )
-                    .on_disabled_hover_text(crate::i18n::tr(
-                        "This font has no bold style. Choose a bold font instead.",
-                    ));
-                    // Italic leans each glyph on a straight baseline, which a curve has not.
-                    if !curved {
-                        ui.checkbox(&mut o.options.italic, crate::i18n::tr("Italic"));
-                    }
-                    ui.checkbox(&mut o.options.inverse, crate::i18n::tr("Inverse"))
-                        .on_hover_text(crate::i18n::tr("White letters on a black box"));
-                });
-                ui.horizontal_wrapped(|ui| {
-                    let current = if o.options.font.is_empty() {
-                        crate::i18n::tr("Default (DejaVu Sans)").to_string()
-                    } else {
-                        crate::i18n::tr(&crate::fonts::display_name(&o.options.font)).to_string()
-                    };
-                    let button = icon_button_styled(
-                        ui,
-                        true,
-                        "Add text",
-                        &format!("{current}     "),
-                        false,
-                        Vec2::new(200., 0.),
-                    )
-                    .on_hover_text(crate::i18n::tr("Choose a font"))
-                    .accessible_name(crate::i18n::tr("Font"));
-                    // A small downward arrow, drawn because the font has no arrow character.
-                    let tip = Pos2::new(button.rect.right() - 14., button.rect.center().y + 3.);
-                    ui.painter().add(egui::Shape::convex_polygon(
-                        vec![tip, tip + Vec2::new(-5., -6.), tip + Vec2::new(5., -6.)],
-                        ui.style().interact(&button).fg_stroke.color,
-                        Stroke::NONE,
-                    ));
-                    if button.clicked() {
-                        self.font_picker = if self.font_picker.is_some() {
-                            None
-                        } else {
-                            self.font_search.clear();
-                            self.font_scroll_pending = true;
-                            Some(button.rect.left_bottom() + Vec2::new(0., 4.))
-                        };
-                    }
-                    let before = o.options.font.clone();
-                    if let Some(anchor) = self.font_picker
-                        && !font_chooser(
-                            ui.ctx(),
-                            anchor,
-                            &mut o.options.font,
-                            &mut self.font_search,
-                            &self.fonts,
-                            &mut self.font_samples,
-                            &mut self.font_scroll_pending,
-                        )
-                    {
-                        self.font_picker = None;
-                        self.font_samples = FontSamples::default();
-                    }
-                    if o.options.font != before {
-                        self.default_font = o.options.font.clone();
-                        self.last_font_request = Some(o.options.font.clone());
-                    }
-                    if icon_action(
-                        ui,
-                        "Add text",
-                        "",
-                        "Add a font from a .ttf or .otf file",
-                        true,
-                        false,
-                    )
-                    .clicked()
-                    {
-                        add_font = true;
-                    }
-                });
-                if !o.options.font.is_empty()
-                    && crate::fonts::lookup(&o.options.font, false).is_none()
-                {
-                    ui.colored_label(
-                        Color32::from_rgb(200, 120, 20),
-                        crate::i18n::tr(
-                            "This font is not installed on this computer, so the built-in font is used.",
-                        ),
-                    );
-                } else if !o.options.font.is_empty()
-                    && !o.options.font.starts_with(crate::fonts::BUILTIN_PREFIX)
-                {
-                    ui.label(
-                        RichText::new(crate::i18n::tr(
-                            "Another computer needs this font installed to print the label the same way.",
-                        ))
-                        .small()
-                        .weak(),
-                    );
-                }
-                if curved {
-                    // These settings are about a straight line of text; hiding them keeps the
-                    // panel honest and leaves room for the curve controls below.
-                    ui.label(
-                        RichText::new(crate::i18n::tr(
-                            "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
-                        ))
-                        .small()
-                        .weak(),
-                    );
-                } else {
+        egui::CollapsingHeader::new(RichText::new(crate::i18n::tr("Position and size")).strong())
+            .id_salt("designer-section-position")
+            .default_open(true)
+            .show(ui, |ui| {
+                ui.add_enabled_ui(!locked, |ui| {
                     ui.horizontal(|ui| {
-                        ui.selectable_value(align, TextAlign::Left, crate::i18n::tr("Left"));
-                        ui.selectable_value(align, TextAlign::Center, crate::i18n::tr("Center"));
-                        ui.selectable_value(align, TextAlign::Right, crate::i18n::tr("Right"));
+                        ui.label("X");
+                        ui.add(egui::DragValue::new(&mut o.x_mm).speed(0.1).suffix(" mm"))
+                            .accessible_name(crate::i18n::tr(
+                                "Object horizontal position in millimeters",
+                            ));
+                        ui.label("Y");
+                        ui.add(egui::DragValue::new(&mut o.y_mm).speed(0.1).suffix(" mm"))
+                            .accessible_name(crate::i18n::tr(
+                                "Object vertical position in millimeters",
+                            ));
                     });
-                    ui.checkbox(&mut o.options.wrap, crate::i18n::tr("Wrap long lines"))
-                        .on_hover_text(crate::i18n::tr(
-                            "Break lines at spaces so they fit the box width",
-                        ));
-                    ui.checkbox(&mut o.options.fit, crate::i18n::tr("Shrink to fit the box"))
-                        .on_hover_text(crate::i18n::tr(
-                            "Make the text smaller until all of it fits inside the box",
-                        ));
-                }
-                ui.horizontal(|ui| {
-                    ui.label(crate::i18n::tr("Line spacing"));
-                    ui.add(
-                        egui::DragValue::new(&mut o.options.line_spacing)
-                            .range(0.5..=3.0)
-                            .speed(0.02)
-                            .max_decimals(2)
-                            .suffix(" ×"),
-                    )
-                    .accessible_name(crate::i18n::tr("Line spacing multiplier"));
-                });
-                let mut curve_on = curved;
-                if ui
-                    .checkbox(&mut curve_on, crate::i18n::tr("Curve text along an arc"))
-                    .on_hover_text(crate::i18n::tr(
-                        "Set the letters on a circle, as on the rim of a round label",
-                    ))
-                    .changed()
-                {
-                    o.options.curve = curve_on.then_some(TextCurve::default());
-                }
-                if let Some(curve) = o.options.curve {
-                    let mut edited = curve;
                     ui.horizontal(|ui| {
-                        ui.label(crate::i18n::tr("Radius"));
+                        ui.label(crate::i18n::tr("W"));
                         ui.add(
-                            egui::DragValue::new(&mut edited.radius_mm)
+                            egui::DragValue::new(&mut o.width_mm)
                                 .range(1.0..=2000.0)
-                                .speed(0.2)
-                                .max_decimals(1)
+                                .speed(0.1)
                                 .suffix(" mm"),
                         )
-                        .accessible_name(crate::i18n::tr("Radius in millimeters"));
+                        .accessible_name(crate::i18n::tr("Object width in millimeters"));
+                        ui.label(crate::i18n::tr("H"));
+                        ui.add(
+                            egui::DragValue::new(&mut o.height_mm)
+                                .range(1.0..=2000.0)
+                                .speed(0.1)
+                                .suffix(" mm"),
+                        )
+                        .accessible_name(crate::i18n::tr("Object height in millimeters"));
                     });
                     ui.horizontal(|ui| {
-                        ui.label(crate::i18n::tr("From"));
-                        ui.add(
-                            egui::DragValue::new(&mut edited.start_deg)
-                                .range(-360.0..=360.0)
-                                .speed(0.5)
-                                .max_decimals(1)
-                                .suffix("°"),
-                        )
-                        .accessible_name(crate::i18n::tr("Start angle in degrees"));
-                        ui.label(crate::i18n::tr("To"));
-                        ui.add(
-                            egui::DragValue::new(&mut edited.end_deg)
-                                .range(-360.0..=360.0)
-                                .speed(0.5)
-                                .max_decimals(1)
-                                .suffix("°"),
-                        )
-                        .accessible_name(crate::i18n::tr("End angle in degrees"));
-                    });
-                    ui.label(
-                        RichText::new(crate::i18n::tr(
-                            "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
-                        ))
-                        .small()
-                        .weak(),
-                    );
-                    o.options.curve = Some(edited);
-                    // The arc has to fit in the object's box, so grow the box around its centre
-                    // rather than clipping the letters away.
-                    let needed = edited.radius_mm * 2. + font_pt.max(3.) * 25.4 / 72. * 2.;
-                    if o.width_mm < needed || o.height_mm < needed {
-                        let (cx, cy) = (o.x_mm + o.width_mm / 2., o.y_mm + o.height_mm / 2.);
-                        o.width_mm = o.width_mm.max(needed);
-                        o.height_mm = o.height_mm.max(needed);
-                        o.x_mm = cx - o.width_mm / 2.;
-                        o.y_mm = cy - o.height_mm / 2.;
-                    }
-                }
-            }
-            Element::Barcode {
-                kind,
-                data,
-                show_text,
-            } => {
-                ui.label(crate::i18n::tr("Enter your real product code or reference"));
-                ui.text_edit_singleline(data)
-                    .accessible_name(crate::i18n::tr("Barcode or QR code content"));
-                egui::ComboBox::from_id_salt("barcode-kind")
-                    .selected_text(barcode_name(*kind))
-                    .show_ui(ui, |ui| {
-                        for k in [
-                            BarcodeKind::Code128,
-                            BarcodeKind::Code39,
-                            BarcodeKind::Code93,
-                            BarcodeKind::Ean13,
-                            BarcodeKind::Ean8,
-                            BarcodeKind::UpcA,
-                            BarcodeKind::Itf,
-                            BarcodeKind::Codabar,
-                            BarcodeKind::DataMatrix,
-                            BarcodeKind::Gs1128,
-                            BarcodeKind::Gs1DataMatrix,
-                        ] {
-                            ui.selectable_value(kind, k, barcode_name(k))
-                                .on_hover_text(barcode_hint(k));
-                        }
-                    });
-                ui.checkbox(show_text, crate::i18n::tr("Show value below bars"));
-                if *show_text {
-                    ui.horizontal(|ui| {
-                        ui.label(crate::i18n::tr("Text size"));
-                        ui.add(
-                            egui::DragValue::new(&mut o.options.barcode_text_pt)
-                                .range(0.0..=60.0)
-                                .speed(0.2)
-                                .custom_formatter(|value, _| {
-                                    if value == 0. {
-                                        crate::i18n::tr("Auto").to_owned()
-                                    } else {
-                                        format!("{value:.1} pt")
-                                    }
-                                })
-                                .custom_parser(|text| {
-                                    let text = text.trim().trim_end_matches("pt").trim();
-                                    if text.eq_ignore_ascii_case("auto") {
-                                        Some(0.)
-                                    } else {
-                                        text.parse().ok()
-                                    }
-                                }),
-                        )
-                        .accessible_name(crate::i18n::tr("Readable text size in points"));
-                    });
-                    if o.options.barcode_text_pt > 0. && o.options.barcode_text_pt < 2. {
-                        o.options.barcode_text_pt = 2.;
-                    }
-                    ui.checkbox(
-                        &mut o.options.text_above,
-                        crate::i18n::tr("Text above the bars"),
-                    );
-                }
-                if let Some(hint) = check_digit_hint(*kind, data) {
-                    ui.label(RichText::new(hint).small().weak());
-                }
-                if matches!(kind, BarcodeKind::Gs1128 | BarcodeKind::Gs1DataMatrix) {
-                    gs1_helper(ui, *kind, data, &mut self.sscc_form);
-                }
-            }
-            Element::Qr { data } => {
-                ui.label(crate::i18n::tr("QR content"))
-                    .on_hover_text(crate::help::explanation("QR"));
-                ui.add(egui::TextEdit::multiline(data).desired_rows(4))
-                    .accessible_name(crate::i18n::tr("QR code content"));
-                qr_builder_ui(ui, &mut self.qr_form, data);
-                ui.add_enabled_ui(o.options.qr_logo.is_empty(), |ui| {
-                egui::ComboBox::from_id_salt("qr-level")
-                    .selected_text(qr_level_name(o.options.qr_level))
-                    .show_ui(ui, |ui| {
-                        for level in [
-                            design::QrLevel::Low,
-                            design::QrLevel::Medium,
-                            design::QrLevel::Quartile,
-                            design::QrLevel::High,
-                        ] {
-                            ui.selectable_value(&mut o.options.qr_level, level, qr_level_name(level))
-                                .on_hover_text(crate::i18n::tr(
-                                    "More error correction survives more damage but makes a denser code",
-                                ));
-                        }
-                    })
-                    .response
-                    .accessible_name(crate::i18n::tr("QR error correction level"));
-                });
-                ui.separator();
-                ui.label(RichText::new(crate::i18n::tr("Logo in the center")).strong())
-                    .on_hover_text(crate::i18n::tr(
-                        "A logo hides part of the code. ThermalPrint keeps it small enough, and uses the highest error correction, so phones can still scan it.",
-                    ));
-                let has_logo = !o.options.qr_logo.is_empty();
-                ui.horizontal_wrapped(|ui| {
-                    let label = if has_logo {
-                        "Change logo…"
-                    } else {
-                        "Add logo…"
-                    };
-                    if icon_button(ui, "Symbols and logos", crate::i18n::tr(label)).clicked() {
-                        pick_qr_logo = true;
-                    }
-                    if has_logo
-                        && icon_button(ui, "Delete", crate::i18n::tr("Remove logo")).clicked()
-                    {
-                        o.options.qr_logo.clear();
-                    }
-                });
-                if !self.logos.is_empty() {
-                    egui::ComboBox::from_id_salt("qr-saved-logo")
-                        .selected_text(crate::i18n::tr("Choose a saved logo"))
-                        .show_ui(ui, |ui| {
-                            for logo in &self.logos {
-                                if ui.selectable_label(false, &logo.name).clicked() {
-                                    qr_logo_path = Some(logo.path.clone());
-                                }
-                            }
-                        });
-                }
-                if !o.options.qr_logo.is_empty() {
-                    // A logo always uses the highest correction, whatever was chosen above.
-                    o.options.qr_level = design::QrLevel::High;
-                    let modules = crate::design_render::qr_modules(data, &o.options).unwrap_or(37);
-                    let max = design::qr_logo_max_percent(modules);
-                    let mut percent = o
-                        .options
-                        .qr_logo_percent
-                        .clamp(design::QR_LOGO_MIN_PERCENT, max);
-                    ui.horizontal(|ui| {
-                        ui.label(crate::i18n::tr("Logo size"));
-                        ui.add(
-                            egui::Slider::new(&mut percent, design::QR_LOGO_MIN_PERCENT..=max)
-                                .suffix(" %"),
-                        )
-                        .on_hover_text(crate::i18n::tr(
-                            "The share of the code's width that is cleared for the logo",
-                        ));
-                    });
-                    o.options.qr_logo_percent = percent;
-                    ui.label(
-                        RichText::new(format!(
-                            "{} {max} %. {}",
-                            crate::i18n::tr("Largest size that scans reliably:"),
-                            crate::i18n::tr(
-                                "Error correction is set to High while a logo is used."
+                        let label = ui.label(crate::i18n::tr("Rotation"));
+                        let mut angle = o.rotation;
+                        if ui
+                            .add(
+                                egui::DragValue::new(&mut angle)
+                                    .speed(0.5)
+                                    .range(-360.0..=360.0)
+                                    .max_decimals(2)
+                                    .suffix("°"),
                             )
-                        ))
-                        .small()
-                        .weak(),
-                    );
-                    let wanted_mm = (modules + 8) as f32 * QR_LOGO_MIN_MODULE_MM;
-                    if o.width_mm.min(o.height_mm) < wanted_mm {
+                            .labelled_by(label.id)
+                            .changed()
+                        {
+                            o.rotate_to(angle);
+                        }
+                    });
+                    ui.horizontal_wrapped(|ui| {
+                        if icon_action(
+                            ui,
+                            "Rotate 90",
+                            "Rotate 90°",
+                            "Turn the object a quarter turn clockwise",
+                            true,
+                            false,
+                        )
+                        .clicked()
+                        {
+                            let angle = o.rotation + 90.;
+                            o.rotate_to(angle);
+                        }
+                    });
+                    ui.label(RichText::new(crate::i18n::tr("Flip")).strong());
+                    ui.horizontal_wrapped(|ui| {
+                        if icon_action(
+                            ui,
+                            "Flip horizontally",
+                            "Horizontally",
+                            "Flip horizontally",
+                            true,
+                            o.flip_x,
+                        )
+                        .clicked()
+                        {
+                            o.flip_x = !o.flip_x;
+                        }
+                        if icon_action(
+                            ui,
+                            "Flip vertically",
+                            "Vertically",
+                            "Flip vertically",
+                            true,
+                            o.flip_y,
+                        )
+                        .clicked()
+                        {
+                            o.flip_y = !o.flip_y;
+                        }
+                    });
+                    ui.label(RichText::new(crate::i18n::tr("Center on label")).strong());
+                    ui.horizontal_wrapped(|ui| {
+                        center.1 = icon_action(
+                            ui,
+                            "Center vertically on label",
+                            "Vertically",
+                            "Center vertically on label",
+                            true,
+                            false,
+                        )
+                        .clicked();
+                        center.0 = icon_action(
+                            ui,
+                            "Center horizontally on label",
+                            "Horizontally",
+                            "Center horizontally on label",
+                            true,
+                            false,
+                        )
+                        .clicked();
+                    });
+                });
+                if icon_action(
+                    ui,
+                    if o.locked { "Lock" } else { "Unlock" },
+                    "Lock position and size",
+                    "A locked object cannot be moved, resized, rotated, or deleted from the canvas",
+                    true,
+                    o.locked,
+                )
+                .clicked()
+                {
+                    o.locked = !o.locked;
+                }
+            });
+        egui::CollapsingHeader::new(RichText::new(crate::i18n::tr("Content")).strong())
+            .id_salt("designer-section-content")
+            .default_open(true)
+            .show(ui, |ui| {
+            match &mut o.element {
+                Element::Text {
+                    text,
+                    font_pt,
+                    bold,
+                    align,
+                } => {
+                    if icon_action(
+                        ui,
+                        "Address book",
+                        "Save to address book",
+                        "Keep this text, named after its first line, in your address book",
+                        true,
+                        false,
+                    )
+                    .clicked()
+                    {
+                        save_address = Some(text.clone());
+                    }
+                    ui.label(crate::i18n::tr("Text · ${date} and ${serial} are dynamic"));
+                    ui.add(egui::TextEdit::multiline(text).desired_rows(6))
+                        .accessible_name(crate::i18n::tr("Object text"));
+                    ui.add(
+                        egui::DragValue::new(font_pt)
+                            .range(3.0..=300.0)
+                            .suffix(" pt"),
+                    )
+                    .accessible_name(crate::i18n::tr("Font size in points"));
+                    let curved = o.options.curve.is_some();
+                    ui.horizontal_wrapped(|ui| {
+                        ui.add_enabled(
+                            crate::fonts::has_bold(&o.options.font),
+                            egui::Checkbox::new(bold, crate::i18n::tr("Bold")),
+                        )
+                        .on_disabled_hover_text(crate::i18n::tr(
+                            "This font has no bold style. Choose a bold font instead.",
+                        ));
+                        // Italic leans each glyph on a straight baseline, which a curve has not.
+                        if !curved {
+                            ui.checkbox(&mut o.options.italic, crate::i18n::tr("Italic"));
+                        }
+                        ui.checkbox(&mut o.options.inverse, crate::i18n::tr("Inverse"))
+                            .on_hover_text(crate::i18n::tr("White letters on a black box"));
+                    });
+                    ui.horizontal_wrapped(|ui| {
+                        let current = if o.options.font.is_empty() {
+                            crate::i18n::tr("Default (DejaVu Sans)").to_string()
+                        } else {
+                            crate::i18n::tr(&crate::fonts::display_name(&o.options.font)).to_string()
+                        };
+                        let button = icon_button_styled(
+                            ui,
+                            true,
+                            "Add text",
+                            &format!("{current}     "),
+                            false,
+                            Vec2::new(200., 0.),
+                        )
+                        .on_hover_text(crate::i18n::tr("Choose a font"))
+                        .accessible_name(crate::i18n::tr("Font"));
+                        // A small downward arrow, drawn because the font has no arrow character.
+                        let tip = Pos2::new(button.rect.right() - 14., button.rect.center().y + 3.);
+                        ui.painter().add(egui::Shape::convex_polygon(
+                            vec![tip, tip + Vec2::new(-5., -6.), tip + Vec2::new(5., -6.)],
+                            ui.style().interact(&button).fg_stroke.color,
+                            Stroke::NONE,
+                        ));
+                        if button.clicked() {
+                            self.font_picker = if self.font_picker.is_some() {
+                                None
+                            } else {
+                                self.font_search.clear();
+                                self.font_scroll_pending = true;
+                                Some(button.rect.left_bottom() + Vec2::new(0., 4.))
+                            };
+                        }
+                        let before = o.options.font.clone();
+                        if let Some(anchor) = self.font_picker
+                            && !font_chooser(
+                                ui.ctx(),
+                                anchor,
+                                &mut o.options.font,
+                                &mut self.font_search,
+                                &self.fonts,
+                                &mut self.font_samples,
+                                &mut self.font_scroll_pending,
+                            )
+                        {
+                            self.font_picker = None;
+                            self.font_samples = FontSamples::default();
+                        }
+                        if o.options.font != before {
+                            self.default_font = o.options.font.clone();
+                            self.last_font_request = Some(o.options.font.clone());
+                        }
+                        if icon_action(
+                            ui,
+                            "Add text",
+                            "",
+                            "Add a font from a .ttf or .otf file",
+                            true,
+                            false,
+                        )
+                        .clicked()
+                        {
+                            add_font = true;
+                        }
+                    });
+                    if !o.options.font.is_empty()
+                        && crate::fonts::lookup(&o.options.font, false).is_none()
+                    {
+                        ui.colored_label(
+                            Color32::from_rgb(200, 120, 20),
+                            crate::i18n::tr(
+                                "This font is not installed on this computer, so the built-in font is used.",
+                            ),
+                        );
+                    } else if !o.options.font.is_empty()
+                        && !o.options.font.starts_with(crate::fonts::BUILTIN_PREFIX)
+                    {
                         ui.label(
-                            RichText::new(format!(
-                                "{} {:.0} mm",
-                                crate::i18n::tr(
-                                    "The code is small for a logo. Make it at least this wide:"
-                                ),
-                                wanted_mm.ceil()
+                            RichText::new(crate::i18n::tr(
+                                "Another computer needs this font installed to print the label the same way.",
                             ))
                             .small()
-                            .color(Color32::from_rgb(200, 65, 55)),
+                            .weak(),
                         );
                     }
-                    egui::ComboBox::from_id_salt("qr-logo-mode")
+                    if curved {
+                        // These settings are about a straight line of text; hiding them keeps the
+                        // panel honest and leaves room for the curve controls below.
+                        ui.label(
+                            RichText::new(crate::i18n::tr(
+                                "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+                            ))
+                            .small()
+                            .weak(),
+                        );
+                    } else {
+                        ui.horizontal(|ui| {
+                            ui.selectable_value(align, TextAlign::Left, crate::i18n::tr("Left"));
+                            ui.selectable_value(align, TextAlign::Center, crate::i18n::tr("Center"));
+                            ui.selectable_value(align, TextAlign::Right, crate::i18n::tr("Right"));
+                        });
+                        ui.checkbox(&mut o.options.wrap, crate::i18n::tr("Wrap long lines"))
+                            .on_hover_text(crate::i18n::tr(
+                                "Break lines at spaces so they fit the box width",
+                            ));
+                        ui.checkbox(&mut o.options.fit, crate::i18n::tr("Shrink to fit the box"))
+                            .on_hover_text(crate::i18n::tr(
+                                "Make the text smaller until all of it fits inside the box",
+                            ));
+                    }
+                    ui.horizontal(|ui| {
+                        ui.label(crate::i18n::tr("Line spacing"));
+                        ui.add(
+                            egui::DragValue::new(&mut o.options.line_spacing)
+                                .range(0.5..=3.0)
+                                .speed(0.02)
+                                .max_decimals(2)
+                                .suffix(" ×"),
+                        )
+                        .accessible_name(crate::i18n::tr("Line spacing multiplier"));
+                    });
+                    let mut curve_on = curved;
+                    if ui
+                        .checkbox(&mut curve_on, crate::i18n::tr("Curve text along an arc"))
+                        .on_hover_text(crate::i18n::tr(
+                            "Set the letters on a circle, as on the rim of a round label",
+                        ))
+                        .changed()
+                    {
+                        o.options.curve = curve_on.then_some(TextCurve::default());
+                    }
+                    if let Some(curve) = o.options.curve {
+                        let mut edited = curve;
+                        ui.horizontal(|ui| {
+                            ui.label(crate::i18n::tr("Radius"));
+                            ui.add(
+                                egui::DragValue::new(&mut edited.radius_mm)
+                                    .range(1.0..=2000.0)
+                                    .speed(0.2)
+                                    .max_decimals(1)
+                                    .suffix(" mm"),
+                            )
+                            .accessible_name(crate::i18n::tr("Radius in millimeters"));
+                        });
+                        ui.horizontal(|ui| {
+                            ui.label(crate::i18n::tr("From"));
+                            ui.add(
+                                egui::DragValue::new(&mut edited.start_deg)
+                                    .range(-360.0..=360.0)
+                                    .speed(0.5)
+                                    .max_decimals(1)
+                                    .suffix("°"),
+                            )
+                            .accessible_name(crate::i18n::tr("Start angle in degrees"));
+                            ui.label(crate::i18n::tr("To"));
+                            ui.add(
+                                egui::DragValue::new(&mut edited.end_deg)
+                                    .range(-360.0..=360.0)
+                                    .speed(0.5)
+                                    .max_decimals(1)
+                                    .suffix("°"),
+                            )
+                            .accessible_name(crate::i18n::tr("End angle in degrees"));
+                        });
+                        ui.label(
+                            RichText::new(crate::i18n::tr(
+                                "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+                            ))
+                            .small()
+                            .weak(),
+                        );
+                        o.options.curve = Some(edited);
+                        // The arc has to fit in the object's box, so grow the box around its centre
+                        // rather than clipping the letters away.
+                        let needed = edited.radius_mm * 2. + font_pt.max(3.) * 25.4 / 72. * 2.;
+                        if o.width_mm < needed || o.height_mm < needed {
+                            let (cx, cy) = (o.x_mm + o.width_mm / 2., o.y_mm + o.height_mm / 2.);
+                            o.width_mm = o.width_mm.max(needed);
+                            o.height_mm = o.height_mm.max(needed);
+                            o.x_mm = cx - o.width_mm / 2.;
+                            o.y_mm = cy - o.height_mm / 2.;
+                        }
+                    }
+                }
+                Element::Barcode {
+                    kind,
+                    data,
+                    show_text,
+                } => {
+                    ui.label(crate::i18n::tr("Enter your real product code or reference"));
+                    ui.text_edit_singleline(data)
+                        .accessible_name(crate::i18n::tr("Barcode or QR code content"));
+                    egui::ComboBox::from_id_salt("barcode-kind")
+                        .selected_text(barcode_name(*kind))
+                        .show_ui(ui, |ui| {
+                            for k in [
+                                BarcodeKind::Code128,
+                                BarcodeKind::Code39,
+                                BarcodeKind::Code93,
+                                BarcodeKind::Ean13,
+                                BarcodeKind::Ean8,
+                                BarcodeKind::UpcA,
+                                BarcodeKind::Itf,
+                                BarcodeKind::Codabar,
+                                BarcodeKind::DataMatrix,
+                                BarcodeKind::Gs1128,
+                                BarcodeKind::Gs1DataMatrix,
+                            ] {
+                                ui.selectable_value(kind, k, barcode_name(k))
+                                    .on_hover_text(barcode_hint(k));
+                            }
+                        });
+                    ui.checkbox(show_text, crate::i18n::tr("Show value below bars"));
+                    if *show_text {
+                        ui.horizontal(|ui| {
+                            ui.label(crate::i18n::tr("Text size"));
+                            ui.add(
+                                egui::DragValue::new(&mut o.options.barcode_text_pt)
+                                    .range(0.0..=60.0)
+                                    .speed(0.2)
+                                    .custom_formatter(|value, _| {
+                                        if value == 0. {
+                                            crate::i18n::tr("Auto").to_owned()
+                                        } else {
+                                            format!("{value:.1} pt")
+                                        }
+                                    })
+                                    .custom_parser(|text| {
+                                        let text = text.trim().trim_end_matches("pt").trim();
+                                        if text.eq_ignore_ascii_case("auto") {
+                                            Some(0.)
+                                        } else {
+                                            text.parse().ok()
+                                        }
+                                    }),
+                            )
+                            .accessible_name(crate::i18n::tr("Readable text size in points"));
+                        });
+                        if o.options.barcode_text_pt > 0. && o.options.barcode_text_pt < 2. {
+                            o.options.barcode_text_pt = 2.;
+                        }
+                        ui.checkbox(
+                            &mut o.options.text_above,
+                            crate::i18n::tr("Text above the bars"),
+                        );
+                    }
+                    if let Some(hint) = check_digit_hint(*kind, data) {
+                        ui.label(RichText::new(hint).small().weak());
+                    }
+                    if matches!(kind, BarcodeKind::Gs1128 | BarcodeKind::Gs1DataMatrix) {
+                        gs1_helper(ui, *kind, data, &mut self.sscc_form);
+                    }
+                }
+                Element::Qr { data } => {
+                    ui.label(crate::i18n::tr("QR content"))
+                        .on_hover_text(crate::help::explanation("QR"));
+                    ui.add(egui::TextEdit::multiline(data).desired_rows(4))
+                        .accessible_name(crate::i18n::tr("QR code content"));
+                    qr_builder_ui(ui, &mut self.qr_form, data);
+                    ui.add_enabled_ui(o.options.qr_logo.is_empty(), |ui| {
+                    egui::ComboBox::from_id_salt("qr-level")
+                        .selected_text(qr_level_name(o.options.qr_level))
+                        .show_ui(ui, |ui| {
+                            for level in [
+                                design::QrLevel::Low,
+                                design::QrLevel::Medium,
+                                design::QrLevel::Quartile,
+                                design::QrLevel::High,
+                            ] {
+                                ui.selectable_value(&mut o.options.qr_level, level, qr_level_name(level))
+                                    .on_hover_text(crate::i18n::tr(
+                                        "More error correction survives more damage but makes a denser code",
+                                    ));
+                            }
+                        })
+                        .response
+                        .accessible_name(crate::i18n::tr("QR error correction level"));
+                    });
+                    ui.separator();
+                    ui.label(RichText::new(crate::i18n::tr("Logo in the center")).strong())
+                        .on_hover_text(crate::i18n::tr(
+                            "A logo hides part of the code. ThermalPrint keeps it small enough, and uses the highest error correction, so phones can still scan it.",
+                        ));
+                    let has_logo = !o.options.qr_logo.is_empty();
+                    ui.horizontal_wrapped(|ui| {
+                        let label = if has_logo {
+                            "Change logo…"
+                        } else {
+                            "Add logo…"
+                        };
+                        if icon_button(ui, "Symbols and logos", crate::i18n::tr(label)).clicked() {
+                            pick_qr_logo = true;
+                        }
+                        if has_logo
+                            && icon_button(ui, "Delete", crate::i18n::tr("Remove logo")).clicked()
+                        {
+                            o.options.qr_logo.clear();
+                        }
+                    });
+                    if !self.logos.is_empty() {
+                        egui::ComboBox::from_id_salt("qr-saved-logo")
+                            .selected_text(crate::i18n::tr("Choose a saved logo"))
+                            .show_ui(ui, |ui| {
+                                for logo in &self.logos {
+                                    if ui.selectable_label(false, &logo.name).clicked() {
+                                        qr_logo_path = Some(logo.path.clone());
+                                    }
+                                }
+                            });
+                    }
+                    if !o.options.qr_logo.is_empty() {
+                        // A logo always uses the highest correction, whatever was chosen above.
+                        o.options.qr_level = design::QrLevel::High;
+                        let modules = crate::design_render::qr_modules(data, &o.options).unwrap_or(37);
+                        let max = design::qr_logo_max_percent(modules);
+                        let mut percent = o
+                            .options
+                            .qr_logo_percent
+                            .clamp(design::QR_LOGO_MIN_PERCENT, max);
+                        ui.horizontal(|ui| {
+                            ui.label(crate::i18n::tr("Logo size"));
+                            ui.add(
+                                egui::Slider::new(&mut percent, design::QR_LOGO_MIN_PERCENT..=max)
+                                    .suffix(" %"),
+                            )
+                            .on_hover_text(crate::i18n::tr(
+                                "The share of the code's width that is cleared for the logo",
+                            ));
+                        });
+                        o.options.qr_logo_percent = percent;
+                        ui.label(
+                            RichText::new(format!(
+                                "{} {max} %. {}",
+                                crate::i18n::tr("Largest size that scans reliably:"),
+                                crate::i18n::tr(
+                                    "Error correction is set to High while a logo is used."
+                                )
+                            ))
+                            .small()
+                            .weak(),
+                        );
+                        let wanted_mm = (modules + 8) as f32 * QR_LOGO_MIN_MODULE_MM;
+                        if o.width_mm.min(o.height_mm) < wanted_mm {
+                            ui.label(
+                                RichText::new(format!(
+                                    "{} {:.0} mm",
+                                    crate::i18n::tr(
+                                        "The code is small for a logo. Make it at least this wide:"
+                                    ),
+                                    wanted_mm.ceil()
+                                ))
+                                .small()
+                                .color(Color32::from_rgb(200, 65, 55)),
+                            );
+                        }
+                        egui::ComboBox::from_id_salt("qr-logo-mode")
+                            .selected_text(image_mode_name(o.options.image_mode))
+                            .show_ui(ui, |ui| {
+                                for mode in [
+                                    design::ImageMode::Original,
+                                    design::ImageMode::Threshold,
+                                    design::ImageMode::Dither,
+                                ] {
+                                    ui.selectable_value(
+                                        &mut o.options.image_mode,
+                                        mode,
+                                        image_mode_name(mode),
+                                    )
+                                    .on_hover_text(crate::i18n::tr(image_mode_hint(mode)));
+                                }
+                            })
+                            .response
+                            .accessible_name(crate::i18n::tr(
+                                "How the image is reduced to black and white",
+                            ));
+                        if o.options.image_mode == design::ImageMode::Threshold {
+                            ui.horizontal(|ui| {
+                                ui.label(crate::i18n::tr("Cut-off"));
+                                ui.add(egui::Slider::new(&mut o.options.threshold, 1..=254))
+                                    .on_hover_text(crate::i18n::tr(
+                                        "Pixels darker than this print black",
+                                    ));
+                            });
+                        }
+                        ui.checkbox(
+                            &mut o.options.invert,
+                            crate::i18n::tr("Invert black and white"),
+                        );
+                    }
+                }
+                Element::Shape {
+                    kind,
+                    stroke_mm,
+                    filled,
+                } => {
+                    egui::ComboBox::from_id_salt("shape-kind")
+                        .selected_text(format!("{kind:?}"))
+                        .show_ui(ui, |ui| {
+                            for k in [
+                                ShapeKind::Rectangle,
+                                ShapeKind::Ellipse,
+                                ShapeKind::Line,
+                                ShapeKind::DividerHorizontal,
+                                ShapeKind::DividerVertical,
+                            ] {
+                                let name = match k {
+                                    ShapeKind::Rectangle => crate::i18n::tr("Rectangle"),
+                                    ShapeKind::Ellipse => crate::i18n::tr("Ellipse"),
+                                    ShapeKind::Line => crate::i18n::tr("Line"),
+                                    ShapeKind::DividerHorizontal => {
+                                        crate::i18n::tr("Horizontal divider")
+                                    }
+                                    ShapeKind::DividerVertical => crate::i18n::tr("Vertical divider"),
+                                };
+                                ui.selectable_value(kind, k, name);
+                            }
+                        });
+                    ui.add(
+                        egui::DragValue::new(stroke_mm)
+                            .range(0.05..=20.)
+                            .suffix(" mm"),
+                    )
+                    .accessible_name(crate::i18n::tr("Shape stroke width in millimeters"));
+                    ui.checkbox(filled, crate::i18n::tr("Filled"));
+                }
+                Element::Image { data_base64 } => {
+                    ui.label(crate::i18n::tr(
+                        "Embedded image. Resize with W/H or the canvas handle.",
+                    ));
+                    if icon_action(
+                        ui,
+                        "Save document",
+                        "Save as logo",
+                        "Keep this image under Symbols and logos so you can add it to any label",
+                        true,
+                        false,
+                    )
+                    .clicked()
+                    {
+                        save_logo = Some(data_base64.clone());
+                    }
+                    egui::ComboBox::from_id_salt("image-mode")
                         .selected_text(image_mode_name(o.options.image_mode))
                         .show_ui(ui, |ui| {
                             for mode in [
@@ -4330,137 +4495,52 @@ impl Designer {
                         .accessible_name(crate::i18n::tr(
                             "How the image is reduced to black and white",
                         ));
+                    ui.horizontal(|ui| {
+                        ui.label(crate::i18n::tr("Contrast"));
+                        let mut percent = o.options.contrast * 100.;
+                        if ui
+                            .add(
+                                egui::DragValue::new(&mut percent)
+                                    .range(-100.0..=100.0)
+                                    .speed(1.)
+                                    .suffix(" %"),
+                            )
+                            .accessible_name(crate::i18n::tr("Image contrast in percent"))
+                            .changed()
+                        {
+                            o.options.contrast = percent / 100.;
+                        }
+                    });
                     if o.options.image_mode == design::ImageMode::Threshold {
                         ui.horizontal(|ui| {
                             ui.label(crate::i18n::tr("Cut-off"));
                             ui.add(egui::Slider::new(&mut o.options.threshold, 1..=254))
-                                .on_hover_text(crate::i18n::tr(
-                                    "Pixels darker than this print black",
-                                ));
+                                .on_hover_text(crate::i18n::tr("Pixels darker than this print black"));
                         });
                     }
                     ui.checkbox(
                         &mut o.options.invert,
                         crate::i18n::tr("Invert black and white"),
                     );
-                }
-            }
-            Element::Shape {
-                kind,
-                stroke_mm,
-                filled,
-            } => {
-                egui::ComboBox::from_id_salt("shape-kind")
-                    .selected_text(format!("{kind:?}"))
-                    .show_ui(ui, |ui| {
-                        for k in [
-                            ShapeKind::Rectangle,
-                            ShapeKind::Ellipse,
-                            ShapeKind::Line,
-                            ShapeKind::DividerHorizontal,
-                            ShapeKind::DividerVertical,
-                        ] {
-                            let name = match k {
-                                ShapeKind::Rectangle => crate::i18n::tr("Rectangle"),
-                                ShapeKind::Ellipse => crate::i18n::tr("Ellipse"),
-                                ShapeKind::Line => crate::i18n::tr("Line"),
-                                ShapeKind::DividerHorizontal => {
-                                    crate::i18n::tr("Horizontal divider")
-                                }
-                                ShapeKind::DividerVertical => crate::i18n::tr("Vertical divider"),
-                            };
-                            ui.selectable_value(kind, k, name);
-                        }
-                    });
-                ui.add(
-                    egui::DragValue::new(stroke_mm)
-                        .range(0.05..=20.)
-                        .suffix(" mm"),
-                )
-                .accessible_name(crate::i18n::tr("Shape stroke width in millimeters"));
-                ui.checkbox(filled, crate::i18n::tr("Filled"));
-            }
-            Element::Image { data_base64 } => {
-                ui.label(crate::i18n::tr(
-                    "Embedded image. Resize with W/H or the canvas handle.",
-                ));
-                if icon_action(
-                    ui,
-                    "Save document",
-                    "Save as logo",
-                    "Keep this image under Symbols and logos so you can add it to any label",
-                    true,
-                    false,
-                )
-                .clicked()
-                {
-                    save_logo = Some(data_base64.clone());
-                }
-                egui::ComboBox::from_id_salt("image-mode")
-                    .selected_text(image_mode_name(o.options.image_mode))
-                    .show_ui(ui, |ui| {
-                        for mode in [
-                            design::ImageMode::Original,
-                            design::ImageMode::Threshold,
-                            design::ImageMode::Dither,
-                        ] {
-                            ui.selectable_value(
-                                &mut o.options.image_mode,
-                                mode,
-                                image_mode_name(mode),
-                            )
-                            .on_hover_text(crate::i18n::tr(image_mode_hint(mode)));
-                        }
-                    })
-                    .response
-                    .accessible_name(crate::i18n::tr(
-                        "How the image is reduced to black and white",
-                    ));
-                ui.horizontal(|ui| {
-                    ui.label(crate::i18n::tr("Contrast"));
-                    let mut percent = o.options.contrast * 100.;
-                    if ui
-                        .add(
-                            egui::DragValue::new(&mut percent)
-                                .range(-100.0..=100.0)
-                                .speed(1.)
-                                .suffix(" %"),
-                        )
-                        .accessible_name(crate::i18n::tr("Image contrast in percent"))
-                        .changed()
+                    if icon_action(
+                        ui,
+                        "Refresh",
+                        "Reset image adjustments",
+                        "Return the image mode, contrast, and cut-off to their defaults",
+                        true,
+                        false,
+                    )
+                    .clicked()
                     {
-                        o.options.contrast = percent / 100.;
+                        let keep = o.options.clone();
+                        o.options = design::ObjectOptions {
+                            wrap: keep.wrap,
+                            ..Default::default()
+                        };
                     }
-                });
-                if o.options.image_mode == design::ImageMode::Threshold {
-                    ui.horizontal(|ui| {
-                        ui.label(crate::i18n::tr("Cut-off"));
-                        ui.add(egui::Slider::new(&mut o.options.threshold, 1..=254))
-                            .on_hover_text(crate::i18n::tr("Pixels darker than this print black"));
-                    });
-                }
-                ui.checkbox(
-                    &mut o.options.invert,
-                    crate::i18n::tr("Invert black and white"),
-                );
-                if icon_action(
-                    ui,
-                    "Refresh",
-                    "Reset image adjustments",
-                    "Return the image mode, contrast, and cut-off to their defaults",
-                    true,
-                    false,
-                )
-                .clicked()
-                {
-                    let keep = o.options.clone();
-                    o.options = design::ObjectOptions {
-                        wrap: keep.wrap,
-                        ..Default::default()
-                    };
                 }
             }
-        }
+            });
         if add_font
             && let Some(path) = rfd::FileDialog::new()
                 .add_filter(crate::i18n::tr("Font"), &["ttf", "otf"])
@@ -4516,56 +4596,61 @@ impl Designer {
         if center.1 {
             self.arrange(design::Alignment::CenterVertically, design::AlignTo::Label);
         }
-        ui.horizontal_wrapped(|ui| {
-            if icon_action(
-                ui,
-                "Move up",
-                "Forward",
-                "Move object one layer forward",
-                self.layer_swap(true).is_some(),
-                false,
-            )
-            .clicked()
-            {
-                self.layer(true);
-            }
-            if icon_action(
-                ui,
-                "Move down",
-                "Backward",
-                "Move object one layer backward",
-                self.layer_swap(false).is_some(),
-                false,
-            )
-            .clicked()
-            {
-                self.layer(false);
-            }
-        });
-        if icon_action(
-            ui,
-            "Duplicate",
-            "Duplicate",
-            "Duplicate selected objects (Ctrl+D)",
-            true,
-            false,
-        )
-        .clicked()
-        {
-            self.duplicate();
-        }
-        if icon_action(
-            ui,
-            "Delete",
-            "Delete",
-            "Delete selected objects",
-            true,
-            false,
-        )
-        .clicked()
-        {
-            self.delete();
-        }
+        egui::CollapsingHeader::new(RichText::new(crate::i18n::tr("Arrange")).strong())
+            .id_salt("designer-section-arrange")
+            .default_open(true)
+            .show(ui, |ui| {
+                ui.horizontal_wrapped(|ui| {
+                    if icon_action(
+                        ui,
+                        "Move up",
+                        "Forward",
+                        "Move object one layer forward",
+                        self.layer_swap(true).is_some(),
+                        false,
+                    )
+                    .clicked()
+                    {
+                        self.layer(true);
+                    }
+                    if icon_action(
+                        ui,
+                        "Move down",
+                        "Backward",
+                        "Move object one layer backward",
+                        self.layer_swap(false).is_some(),
+                        false,
+                    )
+                    .clicked()
+                    {
+                        self.layer(false);
+                    }
+                });
+                if icon_action(
+                    ui,
+                    "Duplicate",
+                    "Duplicate",
+                    "Duplicate selected objects (Ctrl+D)",
+                    true,
+                    false,
+                )
+                .clicked()
+                {
+                    self.duplicate();
+                }
+                if icon_action(
+                    ui,
+                    "Delete",
+                    "Delete",
+                    "Delete selected objects",
+                    true,
+                    false,
+                )
+                .clicked()
+                {
+                    self.delete();
+                }
+            });
     }
     fn canvas(&mut self, ui: &mut egui::Ui) {
         if self.doc.rotated_printing {
@@ -5036,24 +5121,33 @@ fn resize_rotated(object: &mut DesignObject, initial: &DesignObject, delta: Vec2
 }
 
 /// A shared 24-point outline grid keeps the tools visually balanced.
-fn element_tool(ui: &mut egui::Ui, label: &str) -> egui::Response {
-    let response = ui
-        .add(
-            egui::Button::new("")
-                .frame(false)
-                .min_size(Vec2::splat(42.)),
-        )
-        .on_hover_text(crate::help::tooltip(crate::i18n::tr(label)));
+/// Width of the Designer's tool strip, wide enough for a short caption under each icon.
+const TOOL_STRIP_WIDTH: f32 = 86.;
+
+/// A tool in the Designer's strip: its icon with a short caption underneath. `label`
+/// names the action for the tooltip and screen readers; `caption` is the visible name.
+fn element_tool(ui: &mut egui::Ui, label: &str, caption: &str) -> egui::Response {
+    let width = TOOL_STRIP_WIDTH - 12.;
+    let mut job = egui::text::LayoutJob::simple(
+        crate::i18n::tr(caption).to_owned(),
+        egui::FontId::proportional(11.),
+        Color32::WHITE,
+        width - 6.,
+    );
+    job.halign = egui::Align::Center;
+    let galley = ui.painter().layout_job(job);
+    let (rect, response) =
+        ui.allocate_exact_size(Vec2::new(width, 26. + galley.size().y + 4.), Sense::click());
+    let response = response.on_hover_text(crate::help::tooltip(crate::i18n::tr(label)));
     response.widget_info(|| {
         egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), crate::i18n::tr(label))
     });
+    if response.hovered() {
+        ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+    }
     let painter = ui.painter();
     if response.hovered() || response.has_focus() {
-        painter.rect_filled(
-            response.rect.shrink(1.),
-            9.,
-            ui.visuals().widgets.hovered.bg_fill,
-        );
+        painter.rect_filled(rect.shrink(1.), 9., ui.visuals().widgets.hovered.bg_fill);
     }
     let color = if response.hovered() && !ui.visuals().dark_mode {
         ui.visuals().selection.bg_fill
@@ -5062,7 +5156,18 @@ fn element_tool(ui: &mut egui::Ui, label: &str) -> egui::Response {
     } else {
         ui.visuals().text_color()
     };
-    paint_tool_icon(painter, response.rect.center(), color, label);
+    paint_tool_icon(
+        painter,
+        Pos2::new(rect.center().x, rect.top() + 14.),
+        color,
+        label,
+    );
+    painter.galley_with_override_text_color(
+        Pos2::new(rect.center().x, rect.top() + 26.),
+        galley,
+        color,
+    );
+    focus_ring(ui, &response);
     response
 }
 
@@ -5596,10 +5701,13 @@ enum IssueLevel {
 struct Issue {
     level: IssueLevel,
     text: String,
+    /// The note can be hidden for good with a close button.
+    dismissible: bool,
 }
 
 /// One note: an amber warning icon or a grey information icon, then its text.
-fn issue_line(ui: &mut egui::Ui, issue: &Issue) {
+/// Returns true when the note's close button was clicked.
+fn issue_line(ui: &mut egui::Ui, issue: &Issue) -> bool {
     ui.horizontal_wrapped(|ui| {
         let (color, icon) = match issue.level {
             IssueLevel::Warning => (crate::ui::theme::warning(ui.visuals()), "Fragile"),
@@ -5612,7 +5720,29 @@ fn issue_line(ui: &mut egui::Ui, issue: &Issue) {
             IssueLevel::Warning => text.color(color),
             IssueLevel::Note => text.small(),
         });
-    });
+        issue.dismissible && close_button(ui, "Hide this note").clicked()
+    })
+    .inner
+}
+
+/// A small close button with an X, for hiding a note.
+pub(crate) fn close_button(ui: &mut egui::Ui, tooltip: &str) -> egui::Response {
+    let tooltip = crate::i18n::tr(tooltip);
+    let (rect, response) = ui.allocate_exact_size(Vec2::splat(22.), Sense::click());
+    let response = response.on_hover_text(tooltip);
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tooltip));
+    if response.hovered() || response.has_focus() {
+        ui.painter()
+            .rect_filled(rect, 5., ui.visuals().widgets.hovered.weak_bg_fill);
+    }
+    let color = if response.hovered() {
+        ui.visuals().strong_text_color()
+    } else {
+        ui.visuals().weak_text_color()
+    };
+    paint_tool_icon_scaled(ui.painter(), rect.center(), color, "Close", 0.6);
+    focus_ring(ui, &response);
+    response
 }
 
 /// The tabs of the properties panel.
@@ -8233,13 +8363,13 @@ mod overlap_footer_symbol_tests {
             }
         }
         assert!(unnamed.is_empty(), "controls without a name: {unnamed:?}");
-        // The grouped toolbar: File, View, Export, and Label menus, and Print at the right.
-        for name in ["File", "View", "Export", "Label", "Object", "Footer"] {
+        // The grouped toolbar: File, View, Export, and Tools menus, and Print at the right.
+        for name in ["File", "View", "Export", "Tools", "Object", "Footer"] {
             assert!(node(&output, name).is_some(), "{name}");
         }
         let print = node(&output, PRINT).unwrap().bounds().unwrap();
-        let label = node(&output, "Label").unwrap().bounds().unwrap();
-        assert!(print.x0 > label.x1, "Print is right of the menus");
+        let tools = node(&output, "Tools").unwrap().bounds().unwrap();
+        assert!(print.x0 > tools.x1, "Print is right of the menus");
         // The properties panel opened on the Object tab for the selection.
         assert_eq!(designer.inspector_tab, InspectorTab::Object);
     }

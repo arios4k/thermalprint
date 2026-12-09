@@ -21,7 +21,7 @@ Design custom labels, prepare downloaded PDFs, and print on thermal stock—all 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/designer-dark.png">
-  <img src="docs/screenshots/designer-light.png" width="1000" alt="ThermalPrint Label Designer with a grouped toolbar, Copies and Print at the right, an editable shipping label, and the properties panel on its Object tab">
+  <img src="docs/screenshots/designer-light.png" width="1000" alt="ThermalPrint Label Designer with a labeled tool strip, a grouped toolbar with Copies and Print at the right, an editable shipping label, and the properties panel grouped into sections">
 </picture>
 
 <sub>Actual app screenshots from the current source, with fictional sample data. The demo label is not postage. Light and dark images follow your GitHub theme.</sub>
@@ -36,7 +36,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 - **Templates and real codes.** Text, addresses, logos, shapes, shipping symbols, real barcodes (including GS1) and QR codes, with six built-in fonts chosen for labels, or any font on your computer.
 - **Precise layout.** Alignment and distribution tools, smart guides, a grid, exact millimeter fields, free rotation, and saved templates.
-- **A tidy workspace.** A grouped toolbar with **Print** always at the right and a **Copies** box beside it, and a properties panel with **Object**, **Label**, and **Footer** tabs.
+- **A tidy workspace.** A tool strip that names every tool, a grouped toolbar with **Print** always at the right and a **Copies** box beside it, and a properties panel with **Object**, **Label**, and **Footer** tabs, grouped into sections you can collapse. Objects are listed by what they say, such as *Barcode: TP-1048*.
 - **Safe barcodes.** A warning appears as soon as a barcode or QR code overlaps another object, and Print stays off until it is fixed, while the canvas stays editable.
 - **Sign your designs.** An optional footer message, with or without a QR code, aligned left, center, or right. It uses only blank space inside the printable area and never changes the label size. Imported shipping labels never get one.
 
@@ -44,7 +44,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 - **Open ZPL labels.** Carrier labels saved as `.zpl` open like PDFs: every label is drawn, barcodes and MaxiCode included, so you can check it and print it on any printer.
 - **Smart cropping.** Import PDFs or images, crop away instructions and whitespace while keeping every part of the label that has a barcode, and review the result before printing.
-- **A focused sidebar.** The **Label** tab walks you through extract, paper, and print. The **Automation** tab holds the watch folder, automatic printing, and background printing.
+- **A focused side panel.** On the right, like the Designer's properties. The **Label** tab walks you through extract, paper, and print, one step at a time. The **Automation** tab holds the watch folder, automatic printing, and background printing.
 - **Review imported labels.** Assist Crop suggests a shipping-label region using local Tesseract OCR. Check label compares barcode and QR values before and after preparing the label.
 - **Save clicks.** Watch a folder such as Downloads so new labels join the queue, even ones saved while the app was closed, and optionally print them by themselves.
 

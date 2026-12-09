@@ -1,6 +1,6 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
@@ -17,7 +17,7 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 1.0.0\n• Open ZPL label files: every label is drawn, barcodes and MaxiCode included, and prints on any printer.\n• Batch printing reads Excel and LibreOffice workbooks directly, with a list to choose the sheet.\n• Type the product number on a box of DYMO, Brother, Avery, or common thermal labels to set the label size in one step.\n• Serial numbers can continue after each print, so the next run starts where the last one ended.\n• Print on a sheet has separate gaps between columns and between rows.",
+      "releaseNotes": "Version 1.1.0\n• A simpler, clearer ThermalPrint: every feature works as before.\n• Buttons, fields, and checkboxes have a visible outline in light and dark mode.\n• The Label Designer names each tool under its icon, groups Properties into sections you can collapse, and labels the Flip, Center on label, and Align buttons. Objects are named by what they say.\n• Open and Save are also in the File menu, and the Label menu is now called Tools.\n• Import and Convert has its steps on the right, opening one at a time. Home shows recent documents first.",
       "releaseScreenshots": [
         "docs/store/screenshots/en-us/assist-crop.png",
         "docs/store/screenshots/en-us/label-check.png"
@@ -34,7 +34,7 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 1.0.0\n• Abre archivos de etiquetas ZPL: cada etiqueta se dibuja, con códigos de barras y MaxiCode, y se imprime en cualquier impresora.\n• La impresión por lotes lee directamente libros de Excel y LibreOffice, con una lista para elegir la hoja.\n• Escribe el número de producto de una caja de etiquetas DYMO, Brother, Avery o térmicas comunes para ajustar el tamaño en un solo paso.\n• Los números de serie pueden continuar después de cada impresión, así que la siguiente empieza donde terminó la anterior.\n• Imprimir en una hoja tiene espacios distintos entre columnas y entre filas.",
+      "releaseNotes": "Versión 1.1.0\n• Un ThermalPrint más sencillo y claro: todas las funciones siguen igual.\n• Los botones, campos y casillas tienen un contorno visible en modo claro y oscuro.\n• El Diseñador de etiquetas muestra el nombre de cada herramienta bajo su icono, agrupa Propiedades en secciones que se pueden contraer y rotula los botones Voltear, Centrar en la etiqueta y Alinear. Los objetos se nombran por lo que dicen.\n• Abrir y Guardar también están en el menú Archivo, y el menú Etiqueta ahora se llama Herramientas.\n• Importar y convertir tiene sus pasos a la derecha, que se abren de uno en uno. Inicio muestra primero los documentos recientes.",
       "releaseScreenshots": [
         "docs/store/screenshots/es/assist-crop.png",
         "docs/store/screenshots/es/label-check.png"
@@ -51,7 +51,7 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 1.0.0\n• ZPL-Etikettendateien öffnen: Jedes Etikett wird gezeichnet, mit Barcodes und MaxiCode, und lässt sich auf jedem Drucker drucken.\n• Der Stapeldruck liest Excel- und LibreOffice-Arbeitsmappen direkt, mit einer Liste zur Wahl des Blatts.\n• Geben Sie die Produktnummer auf einer Packung DYMO-, Brother-, Avery- oder gängiger Thermoetiketten ein, um die Etikettengröße in einem Schritt einzustellen.\n• Seriennummern können nach jedem Druck weiterzählen, sodass der nächste Lauf dort beginnt, wo der letzte endete.\n• „Auf einem Bogen drucken“ hat getrennte Abstände zwischen Spalten und zwischen Zeilen.",
+      "releaseNotes": "Version 1.1.0\n• Ein einfacheres, übersichtlicheres ThermalPrint: Alle Funktionen arbeiten wie zuvor.\n• Schaltflächen, Felder und Kontrollkästchen haben im hellen und dunklen Modus einen sichtbaren Rand.\n• Der Etikettendesigner nennt jedes Werkzeug unter seinem Symbol, gliedert die Eigenschaften in einklappbare Abschnitte und beschriftet die Schaltflächen Spiegeln, Auf der Etikette zentrieren und Ausrichten. Objekte heißen nach ihrem Inhalt.\n• Öffnen und Speichern stehen auch im Menü Datei, und das Menü Etikett heißt jetzt Werkzeuge.\n• Beim Importieren stehen die Schritte rechts und öffnen sich einzeln. Die Startseite zeigt zuerst die zuletzt verwendeten Dokumente.",
       "releaseScreenshots": [
         "docs/store/screenshots/de/assist-crop.png",
         "docs/store/screenshots/de/label-check.png"
@@ -68,7 +68,7 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 1.0.0\n• Ouvrez des fichiers d’étiquettes ZPL : chaque étiquette est dessinée, codes-barres et MaxiCode compris, et s’imprime sur n’importe quelle imprimante.\n• L’impression par lot lit directement les classeurs Excel et LibreOffice, avec une liste pour choisir la feuille.\n• Saisissez la référence inscrite sur une boîte d’étiquettes DYMO, Brother, Avery ou thermiques courantes pour régler la taille en une seule étape.\n• Les numéros de série peuvent se poursuivre après chaque impression : le tirage suivant reprend là où le précédent s’est arrêté.\n• Imprimer sur une feuille a des espaces distincts entre colonnes et entre rangées.",
+      "releaseNotes": "Version 1.1.0\n• Un ThermalPrint plus simple et plus clair : toutes les fonctions marchent comme avant.\n• Les boutons, champs et cases à cocher ont un contour visible en mode clair et sombre.\n• Le Concepteur d’étiquettes nomme chaque outil sous son icône, regroupe les Propriétés en sections repliables et légende les boutons Retourner, Centrer sur l’étiquette et Aligner. Les objets sont nommés d’après leur contenu.\n• Ouvrir et Enregistrer figurent aussi dans le menu Fichier, et le menu Étiquette s’appelle désormais Outils.\n• Importer et convertir a ses étapes à droite, qui s’ouvrent une à une. L’Accueil affiche d’abord les documents récents.",
       "releaseScreenshots": [
         "docs/store/screenshots/fr/assist-crop.png",
         "docs/store/screenshots/fr/label-check.png"
@@ -85,7 +85,7 @@
         "criador rótulos",
         "recortar PDF ZPL"
       ],
-      "releaseNotes": "Versão 1.0.0\n• Abra arquivos de etiquetas ZPL: cada etiqueta é desenhada, com códigos de barras e MaxiCode, e imprime em qualquer impressora.\n• A impressão em lote lê diretamente pastas de trabalho do Excel e do LibreOffice, com uma lista para escolher a planilha.\n• Digite o número do produto na caixa de etiquetas DYMO, Brother, Avery ou térmicas comuns para definir o tamanho em uma só etapa.\n• Os números de série podem continuar após cada impressão, então a próxima começa onde a anterior terminou.\n• Imprimir em folha tem espaços separados entre colunas e entre linhas.",
+      "releaseNotes": "Versão 1.1.0\n• Um ThermalPrint mais simples e claro: todos os recursos funcionam como antes.\n• Botões, campos e caixas de seleção têm um contorno visível nos modos claro e escuro.\n• O Designer de etiquetas mostra o nome de cada ferramenta sob o ícone, agrupa Propriedades em seções recolhíveis e rotula os botões Inverter, Centralizar na etiqueta e Alinhar. Os objetos são nomeados pelo que dizem.\n• Abrir e Salvar também estão no menu Arquivo, e o menu Etiqueta agora se chama Ferramentas.\n• Importar e converter tem as etapas à direita, abrindo uma de cada vez. O Início mostra primeiro os documentos recentes.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
@@ -111,7 +111,7 @@
         "inventario magazzino",
         "ritaglia PDF ZPL"
       ],
-      "releaseNotes": "Versione 1.0.0\n• Apri file di etichette ZPL: ogni etichetta viene disegnata, codici a barre e MaxiCode compresi, e si stampa su qualsiasi stampante.\n• La stampa in serie legge direttamente le cartelle di lavoro di Excel e LibreOffice, con un elenco per scegliere il foglio.\n• Digita il codice prodotto sulla confezione di etichette DYMO, Brother, Avery o termiche comuni per impostare la misura in un solo passaggio.\n• I numeri di serie possono proseguire dopo ogni stampa, così la successiva parte da dove è finita la precedente.\n• Stampa su foglio ha spazi distinti tra colonne e tra righe.",
+      "releaseNotes": "Versione 1.1.0\n• Un ThermalPrint più semplice e chiaro: tutte le funzioni restano come prima.\n• Pulsanti, campi e caselle di controllo hanno un contorno visibile in modalità chiara e scura.\n• Il Designer etichette mostra il nome di ogni strumento sotto l’icona, raggruppa le Proprietà in sezioni comprimibili ed etichetta i pulsanti Capovolgi, Centra nell’etichetta e Allinea. Gli oggetti prendono il nome da ciò che riportano.\n• Apri e Salva sono anche nel menu File, e il menu Etichetta ora si chiama Strumenti.\n• Importa e converti ha i passaggi a destra, che si aprono uno alla volta. La Home mostra prima i documenti recenti.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",

@@ -124,6 +124,9 @@ pub struct Settings {
     pub auto_print_per_minute: u8,
     /// The optional message and QR code printed along the bottom of each label.
     pub footer: crate::footer::Footer,
+    /// The Designer's note that the printer reports no unprintable border was hidden. The
+    /// same explanation stays on "Show printable area" in the View menu.
+    pub printable_note_dismissed: bool,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StockProfile {
@@ -190,6 +193,7 @@ impl Default for Settings {
             auto_print_pattern: String::new(),
             auto_print_per_minute: crate::autoprint::DEFAULT_PER_MINUTE,
             footer: crate::footer::Footer::default(),
+            printable_note_dismissed: false,
         }
     }
 }

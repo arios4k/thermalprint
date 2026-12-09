@@ -9,10 +9,10 @@ summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il ri
 {{figure:import-annotated-it|Importa e converti con Aggiungi etichette, controlli delle cartelle esaminate, coda di stampa, passaggi di preparazione e anteprima delle etichette|La schermata corrente di importazione e conversione. La sezione della cartella di controllo contiene anche i controlli in background opzionali.}}
 
 <h2 id="the-sidebar-tabs">La barra laterale: Etichetta e Automazione</h2>
-<p>La barra laterale a sinistra ha due schede, quindi i controlli per l'etichetta davanti a te non sono mescolati con impostazioni che cambi raramente:</p>
+<p>Il pannello a destra, come le proprietà dell’Editor etichette, ha due schede, quindi i controlli per l'etichetta davanti a te non sono mescolati con impostazioni che cambi raramente:</p>
 <table>
   <tr><th>Scheda</th><th>Cosa contiene</th></tr>
-  <tr><td><strong>Etichetta</strong></td><td>La coda di stampa, quindi i tre passaggi per l'etichetta corrente: <strong>01 Estrai</strong>, <strong>02 Carta e layout</strong> e <strong>03 Stampa ed esporta</strong>. Qui è dove lavori.</td></tr>
+  <tr><td><strong>Etichetta</strong></td><td>La coda di stampa, quindi i tre passaggi per l'etichetta corrente: <strong>01 Estrai</strong>, <strong>02 Carta e layout</strong> e <strong>03 Stampa ed esporta</strong>. Qui è dove lavori. I passaggi si aprono uno alla volta: fai clic sul titolo di un passaggio per aprirlo, e gli altri si riducono a una riga con un breve riepilogo.</td></tr>
   <tr><td><strong>Automazione</strong></td><td><strong>Stampa in background</strong>, <strong>Guarda una cartella</strong> e <strong>Stampa etichette automaticamente</strong>. Li hai impostati una volta. Vedi <a href="automation.html">Cartella di controllo e cronologia</a>.</td></tr>
 </table>
 <p><strong>Aggiungi etichette...</strong> rimane sopra le schede e, mentre una cartella viene controllata, la linea verde <strong>Sorveglia</strong> e il relativo pulsante <strong>Pausa stampa automatica</strong> rimangono visibili su entrambe le schede, quindi la stampa automatica non è mai fuori vista.</p>
@@ -103,7 +103,7 @@ summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il ri
   <li>Facoltativamente, apri <strong>Risoluzione driver avanzata</strong> per scegliere una risoluzione offerta dalla tua stampante.</li>
   <li>Imposta il numero di <strong>copie</strong>.</li>
   <li>Controlla la riga sotto il messaggio di disponibilità, ad esempio <em>Stampa: 1 × 101,6 × 152,4 mm · Nome stampante · 203 dpi</em>. Mostra esattamente cosa verrà inviato, quindi è facile individuare un numero di copie, un formato o una stampante errati.</li>
-  <li>Premi <strong>Stampa etichetta</strong> nella parte inferiore della barra laterale oppure il pulsante verde <strong>Stampa</strong> sopra l'anteprima oppure <kbd>Ctrl</kbd>+<kbd>P</kbd>. Usa <kbd>Ctrl</kbd>+<kbd>Enter</kbd> per stampare e passare all'etichetta successiva nella coda.</li>
+  <li>Premi <strong>Stampa etichetta</strong> nella parte inferiore della barra laterale oppure il pulsante verde <strong>Stampa questa etichetta</strong> sopra l'anteprima oppure <kbd>Ctrl</kbd>+<kbd>P</kbd>. Usa <kbd>Ctrl</kbd>+<kbd>Enter</kbd> per stampare e passare all'etichetta successiva nella coda.</li>
 </ol>
 <p>Non sei sicuro della carta o dell'allineamento? Caricare carta comune e stampare prima il <strong>test di allineamento</strong>; vedere <a href="print-center.html#alignment-and-printer-profiles">Profili di allineamento e stampante</a>. Il messaggio di disponibilità sopra il pulsante Stampa (<em>Pronto per l'invio</em> o un avviso sulle dimensioni del supporto) viene visualizzato prima che venga inviato qualsiasi cosa.</p>
 <p>Se l'etichetta proviene dalla cartella controllata e <strong>Sposta etichette stampate in una cartella elaborata</strong> è selezionata, una stampa riuscita sposta anche il file in <code>Processed</code> e mostra l'etichetta successiva. Le etichette aggiunte manualmente da altre cartelle rimangono dove sono.</p>
@@ -122,7 +122,7 @@ summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il ri
   <tr><th>Controllo</th><th>Cosa fa</th></tr>
   <tr><td>Precedente/successivo, con <em>Etichetta 2 di 5</em></td><td>Spostati nella coda. Appaiono quando sono presenti due o più etichette e corrispondono ai pulsanti nella barra laterale e <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>.</td></tr>
   <tr><td><strong>Revisionato</strong></td><td>Lo stesso controllo che <em>ho controllato i bordi del ritaglio e del codice a barre</em> nel passaggio 01. Selezionalo dopo aver osservato il ritaglio; il pulsante Stampa rimane disabilitato finché non lo fai (a meno che non sia attivato <strong>Salta revisione per ritagli automatici</strong>).</td></tr>
-  <tr><td><strong>Stampa</strong> (verde, con l'icona della stampante)</td><td>Stampa l'etichetta corrente, esattamente come <strong>Stampa etichetta</strong> nella barra laterale e <kbd>Ctrl</kbd>+<kbd>P</kbd>. Anche se non è disponibile, selezionalo per leggere il motivo: ad esempio <em>Segna Rivisto dopo aver controllato il ritaglio</em>, <em>Scegli una stampante</em>, <em>Scegli il supporto della stampante</em>, <em>L'etichetta verrebbe ritagliata</em> o <em>L'anteprima è ancora in fase di preparazione</em>.</td></tr>
+  <tr><td><strong>Stampa questa etichetta</strong> (verde, con l'icona della stampante)</td><td>Stampa l'etichetta corrente, esattamente come <strong>Stampa etichetta</strong> nella barra laterale e <kbd>Ctrl</kbd>+<kbd>P</kbd>. Anche se non è disponibile, selezionalo per leggere il motivo: ad esempio <em>Segna Rivisto dopo aver controllato il ritaglio</em>, <em>Scegli una stampante</em>, <em>Scegli il supporto della stampante</em>, <em>L'etichetta verrebbe ritagliata</em> o <em>L'anteprima è ancora in fase di preparazione</em>.</td></tr>
 </table>
 <p>La riga viene visualizzata una volta aperta un'etichetta. <strong>Stampa tutto</strong> rimane nella barra laterale, accanto alla coda, apposta: stampare tutte le etichette con un clic è facile da fare per sbaglio, quindi non è sulla barra degli strumenti.</p>
 
