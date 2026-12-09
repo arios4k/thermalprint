@@ -1758,3 +1758,50 @@ mod rotated_printing_tests {
         );
     }
 }
+
+#[cfg(test)]
+mod naming_tests {
+    use super::*;
+
+    #[test]
+    fn objects_are_named_by_what_they_say_and_numbered_only_when_names_repeat() {
+        let mut doc = LabelDocument::blank(100., 100.);
+        let text = |text: &str| Element::Text {
+            text: text.into(),
+            font_pt: 12.,
+            bold: false,
+            align: TextAlign::Left,
+        };
+        let title = doc.add(text("\n  NORTHLINE STUDIO \nSecond line"), 0., 0., 10., 10.);
+        let code = doc.add(
+            Element::Barcode {
+                kind: BarcodeKind::Code128,
+                data: "A very long product reference code".into(),
+                show_text: true,
+            },
+            0.,
+            0.,
+            10.,
+            10.,
+        );
+        let box_id = doc.add(
+            Element::Shape {
+                kind: ShapeKind::Rectangle,
+                stroke_mm: 0.4,
+                filled: false,
+            },
+            0.,
+            0.,
+            10.,
+            10.,
+        );
+        let first = doc.add(text("FROM"), 0., 0., 10., 10.);
+        let second = doc.add(text("FROM"), 0., 0., 10., 10.);
+        let name = |id| doc.object_name(doc.objects.iter().find(|o| o.id == id).unwrap());
+        assert_eq!(name(title), "Text: NORTHLINE STUDIO");
+        assert_eq!(name(code), "Barcode: A very long product r…");
+        assert_eq!(name(box_id), format!("Rectangle #{box_id}"));
+        assert_eq!(name(first), format!("Text: FROM #{first}"));
+        assert_eq!(name(second), format!("Text: FROM #{second}"));
+    }
+}

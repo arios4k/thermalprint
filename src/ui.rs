@@ -2044,7 +2044,8 @@ impl ThermalPrint {
     /// A small "More below" pill at the bottom of a scrolled page while more of it is
     /// hidden underneath.
     fn more_below_hint<R>(ui: &mut egui::Ui, output: &egui::scroll_area::ScrollAreaOutput<R>) {
-        let hidden = output.content_size.y - output.inner_rect.height() - output.state.clamped_offset().y;
+        let hidden =
+            output.content_size.y - output.inner_rect.height() - output.state.clamped_offset().y;
         if hidden < 48. {
             return;
         }
@@ -2054,10 +2055,8 @@ impl ThermalPrint {
             .painter()
             .layout_no_wrap(text.to_owned(), font, ui.visuals().text_color());
         let size = Vec2::new(galley.size().x + 40., 26.);
-        let rect = Rect::from_center_size(
-            output.inner_rect.center_bottom() - Vec2::new(0., 22.),
-            size,
-        );
+        let rect =
+            Rect::from_center_size(output.inner_rect.center_bottom() - Vec2::new(0., 22.), size);
         let painter = ui.painter();
         painter.rect(
             rect,
