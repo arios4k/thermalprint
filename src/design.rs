@@ -345,6 +345,21 @@ fn outline(object: &DesignObject) -> (f32, f32, f32, f32) {
 }
 
 impl LabelDocument {
+    /// The object's display name, with its number added when another object on the label
+    /// has the same name, so every entry in a list can be told apart.
+    pub fn object_name(&self, object: &DesignObject) -> String {
+        let name = object.display_name();
+        let shared = self
+            .objects
+            .iter()
+            .any(|other| other.id != object.id && other.display_name() == name);
+        if shared && !name.ends_with(&format!("#{}", object.id)) {
+            format!("{name} #{}", object.id)
+        } else {
+            name
+        }
+    }
+
     /// Align the chosen unlocked objects. Rotated objects are aligned by their outline.
     pub fn align(&mut self, ids: &[u64], alignment: Alignment, to: AlignTo) {
         let chosen: Vec<usize> = self
@@ -498,6 +513,29 @@ impl DesignObject {
         let (width, height) = self.rotated_size_mm();
         self.x_mm = cx - width / 2.;
         self.y_mm = cy - height / 2.;
+    }
+    /// A name people recognize: the kind of object and what it says, such as
+    /// "Barcode: TP-1048", or the kind and number for shapes and pictures.
+    pub fn display_name(&self) -> String {
+        let content = match &self.element {
+            Element::Text { text, .. } => text.lines().map(str::trim).find(|l| !l.is_empty()),
+            Element::Barcode { data, .. } | Element::Qr { data } => {
+                Some(data.trim()).filter(|d| !d.is_empty())
+            }
+            Element::Shape { .. } | Element::Image { .. } => None,
+        };
+        match content {
+            Some(content) => {
+                const MAX: usize = 22;
+                let short: String = if content.chars().count() > MAX {
+                    content.chars().take(MAX - 1).collect::<String>() + "…"
+                } else {
+                    content.to_owned()
+                };
+                format!("{}: {short}", crate::i18n::tr(self.label()))
+            }
+            None => format!("{} #{}", crate::i18n::tr(self.label()), self.id),
+        }
     }
     pub fn label(&self) -> &'static str {
         match &self.element {
