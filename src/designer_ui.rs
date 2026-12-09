@@ -2911,6 +2911,14 @@ impl Designer {
                         self.request_new();
                         ui.close();
                     }
+                    if icon_button(ui, "Import label", crate::i18n::tr("Open…")).clicked() {
+                        self.open();
+                        ui.close();
+                    }
+                    if icon_button(ui, "Save document", crate::i18n::tr("Save")).clicked() {
+                        self.save(false);
+                        ui.close();
+                    }
                     if icon_button(ui, "Save as", crate::i18n::tr("Save as…")).clicked() {
                         self.save(true);
                         ui.close();
@@ -2958,7 +2966,7 @@ impl Designer {
                 if icon_action(
                     ui,
                     "Import label",
-                    "Open",
+                    "",
                     "Open a saved label design",
                     true,
                     false,
@@ -2970,7 +2978,7 @@ impl Designer {
                 if icon_action(
                     ui,
                     "Save document",
-                    "Save",
+                    "",
                     "Save design (Ctrl+S)",
                     true,
                     false,
@@ -3081,7 +3089,7 @@ impl Designer {
                     ui.radio_value(&mut self.raw_language, Some(crate::raw::RawLanguage::Tspl), crate::i18n::tr("Print using raw TSPL"))
                         .on_hover_text(crate::i18n::tr(printing::platform_message("For TSPL printers such as many 4 × 6 shipping printers. Requires a raw CUPS queue. The printer keeps its own gap calibration.", "For TSPL printers such as many 4 × 6 shipping printers. Requires a printer that accepts RAW jobs. The printer keeps its own gap calibration.")));
                 });
-                icon_menu(ui, "Tag", crate::i18n::tr("Label"), |ui| {
+                icon_menu(ui, "Status", crate::i18n::tr("Tools"), |ui| {
                     let footer_label = if self.footer.is_active() {
                         crate::i18n::tr("Label footer (on)…")
                     } else {
@@ -8355,13 +8363,13 @@ mod overlap_footer_symbol_tests {
             }
         }
         assert!(unnamed.is_empty(), "controls without a name: {unnamed:?}");
-        // The grouped toolbar: File, View, Export, and Label menus, and Print at the right.
-        for name in ["File", "View", "Export", "Label", "Object", "Footer"] {
+        // The grouped toolbar: File, View, Export, and Tools menus, and Print at the right.
+        for name in ["File", "View", "Export", "Tools", "Object", "Footer"] {
             assert!(node(&output, name).is_some(), "{name}");
         }
         let print = node(&output, PRINT).unwrap().bounds().unwrap();
-        let label = node(&output, "Label").unwrap().bounds().unwrap();
-        assert!(print.x0 > label.x1, "Print is right of the menus");
+        let tools = node(&output, "Tools").unwrap().bounds().unwrap();
+        assert!(print.x0 > tools.x1, "Print is right of the menus");
         // The properties panel opened on the Object tab for the selection.
         assert_eq!(designer.inspector_tab, InspectorTab::Object);
     }

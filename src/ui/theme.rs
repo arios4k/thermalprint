@@ -132,7 +132,7 @@ pub fn card(ui: &egui::Ui) -> egui::Frame {
                 Color32::from_rgb(222, 226, 230)
             },
         ))
-        .inner_margin(14)
+        .inner_margin(16)
         .corner_radius(CARD_RADIUS)
 }
 
