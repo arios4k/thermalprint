@@ -1,6 +1,6 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
@@ -17,7 +17,7 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 1.1.0\n• A simpler, clearer ThermalPrint: every feature works as before.\n• Buttons, fields, and checkboxes have a visible outline in light and dark mode.\n• The Label Designer names each tool under its icon, groups Properties into sections you can collapse, and labels the Flip, Center on label, and Align buttons. Objects are named by what they say.\n• Open and Save are also in the File menu, and the Label menu is now called Tools.\n• Import and Convert has its steps on the right, opening one at a time. Home shows recent documents first.",
+      "releaseNotes": "Version 1.2.0\n• ThermalPrint now also runs on Mac, as a free download from the project’s GitHub page.\n• On Windows, every feature works as before. The About window and printing terms now mention macOS.",
       "releaseScreenshots": [
         "docs/store/screenshots/en-us/assist-crop.png",
         "docs/store/screenshots/en-us/label-check.png"
@@ -34,7 +34,7 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 1.1.0\n• Un ThermalPrint más sencillo y claro: todas las funciones siguen igual.\n• Los botones, campos y casillas tienen un contorno visible en modo claro y oscuro.\n• El Diseñador de etiquetas muestra el nombre de cada herramienta bajo su icono, agrupa Propiedades en secciones que se pueden contraer y rotula los botones Voltear, Centrar en la etiqueta y Alinear. Los objetos se nombran por lo que dicen.\n• Abrir y Guardar también están en el menú Archivo, y el menú Etiqueta ahora se llama Herramientas.\n• Importar y convertir tiene sus pasos a la derecha, que se abren de uno en uno. Inicio muestra primero los documentos recientes.",
+      "releaseNotes": "Versión 1.2.0\n• ThermalPrint ahora también funciona en Mac, como descarga gratuita desde la página de GitHub del proyecto.\n• En Windows, todas las funciones siguen igual. La ventana Acerca de y los términos de impresión ahora mencionan macOS.",
       "releaseScreenshots": [
         "docs/store/screenshots/es/assist-crop.png",
         "docs/store/screenshots/es/label-check.png"
@@ -51,7 +51,7 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 1.1.0\n• Ein einfacheres, übersichtlicheres ThermalPrint: Alle Funktionen arbeiten wie zuvor.\n• Schaltflächen, Felder und Kontrollkästchen haben im hellen und dunklen Modus einen sichtbaren Rand.\n• Der Etikettendesigner nennt jedes Werkzeug unter seinem Symbol, gliedert die Eigenschaften in einklappbare Abschnitte und beschriftet die Schaltflächen Spiegeln, Auf der Etikette zentrieren und Ausrichten. Objekte heißen nach ihrem Inhalt.\n• Öffnen und Speichern stehen auch im Menü Datei, und das Menü Etikett heißt jetzt Werkzeuge.\n• Beim Importieren stehen die Schritte rechts und öffnen sich einzeln. Die Startseite zeigt zuerst die zuletzt verwendeten Dokumente.",
+      "releaseNotes": "Version 1.2.0\n• ThermalPrint läuft jetzt auch auf dem Mac, als kostenloser Download von der GitHub-Seite des Projekts.\n• Unter Windows arbeiten alle Funktionen wie zuvor. Das Info-Fenster und die Druckbegriffe nennen jetzt auch macOS.",
       "releaseScreenshots": [
         "docs/store/screenshots/de/assist-crop.png",
         "docs/store/screenshots/de/label-check.png"
@@ -68,7 +68,7 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 1.1.0\n• Un ThermalPrint plus simple et plus clair : toutes les fonctions marchent comme avant.\n• Les boutons, champs et cases à cocher ont un contour visible en mode clair et sombre.\n• Le Concepteur d’étiquettes nomme chaque outil sous son icône, regroupe les Propriétés en sections repliables et légende les boutons Retourner, Centrer sur l’étiquette et Aligner. Les objets sont nommés d’après leur contenu.\n• Ouvrir et Enregistrer figurent aussi dans le menu Fichier, et le menu Étiquette s’appelle désormais Outils.\n• Importer et convertir a ses étapes à droite, qui s’ouvrent une à une. L’Accueil affiche d’abord les documents récents.",
+      "releaseNotes": "Version 1.2.0\n• ThermalPrint fonctionne désormais aussi sur Mac, en téléchargement gratuit depuis la page GitHub du projet.\n• Sous Windows, toutes les fonctions marchent comme avant. La fenêtre À propos et les termes d’impression mentionnent désormais macOS.",
       "releaseScreenshots": [
         "docs/store/screenshots/fr/assist-crop.png",
         "docs/store/screenshots/fr/label-check.png"
@@ -85,7 +85,7 @@
         "criador rótulos",
         "recortar PDF ZPL"
       ],
-      "releaseNotes": "Versão 1.1.0\n• Um ThermalPrint mais simples e claro: todos os recursos funcionam como antes.\n• Botões, campos e caixas de seleção têm um contorno visível nos modos claro e escuro.\n• O Designer de etiquetas mostra o nome de cada ferramenta sob o ícone, agrupa Propriedades em seções recolhíveis e rotula os botões Inverter, Centralizar na etiqueta e Alinhar. Os objetos são nomeados pelo que dizem.\n• Abrir e Salvar também estão no menu Arquivo, e o menu Etiqueta agora se chama Ferramentas.\n• Importar e converter tem as etapas à direita, abrindo uma de cada vez. O Início mostra primeiro os documentos recentes.",
+      "releaseNotes": "Versão 1.2.0\n• O ThermalPrint agora também funciona no Mac, como download gratuito na página do projeto no GitHub.\n• No Windows, todos os recursos funcionam como antes. A janela Sobre e os termos de impressão agora mencionam o macOS.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
@@ -111,7 +111,7 @@
         "inventario magazzino",
         "ritaglia PDF ZPL"
       ],
-      "releaseNotes": "Versione 1.1.0\n• Un ThermalPrint più semplice e chiaro: tutte le funzioni restano come prima.\n• Pulsanti, campi e caselle di controllo hanno un contorno visibile in modalità chiara e scura.\n• Il Designer etichette mostra il nome di ogni strumento sotto l’icona, raggruppa le Proprietà in sezioni comprimibili ed etichetta i pulsanti Capovolgi, Centra nell’etichetta e Allinea. Gli oggetti prendono il nome da ciò che riportano.\n• Apri e Salva sono anche nel menu File, e il menu Etichetta ora si chiama Strumenti.\n• Importa e converti ha i passaggi a destra, che si aprono uno alla volta. La Home mostra prima i documenti recenti.",
+      "releaseNotes": "Versione 1.2.0\n• ThermalPrint ora funziona anche su Mac, come download gratuito dalla pagina GitHub del progetto.\n• Su Windows tutte le funzioni sono come prima. La finestra Informazioni e i termini di stampa ora citano macOS.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",

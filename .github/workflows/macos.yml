@@ -119,6 +119,25 @@ jobs:
           fi
           ls -la "$shots"
           ls "$shots"/designer-*.png
+      - name: Capture the app on the desktop, with the native window buttons
+        # The step above captures only what ThermalPrint draws. This one photographs the
+        # screen, so macOS's own window buttons show too. It never fails the build.
+        continue-on-error: true
+        run: |
+          shots="$PWD/target/macos/screenshots"
+          target/macos/ThermalPrint.app/Contents/MacOS/thermalprint &
+          pid=$!
+          sleep 15
+          screencapture -x "$shots/desktop.png" || true
+          kill "$pid" || true
+          # Small copies in the log too, for reviewers who cannot download artifacts.
+          for name in desktop designer-light; do
+            [ -f "$shots/$name.png" ] || continue
+            sips -s format jpeg -s formatOptions 60 -Z 1400 "$shots/$name.png" --out "$RUNNER_TEMP/$name.jpg" >/dev/null
+            echo "----- BEGIN $name.jpg -----"
+            base64 -i "$RUNNER_TEMP/$name.jpg" | fold -w 120
+            echo "----- END $name.jpg -----"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

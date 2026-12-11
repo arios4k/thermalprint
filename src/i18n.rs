@@ -119,7 +119,32 @@ pub fn active() -> Resolved {
 
 /// The text in the active language, or unchanged English when there is no translation.
 pub fn tr(text: &str) -> &str {
-    translate(active(), text)
+    let translated = translate(active(), text);
+    #[cfg(target_os = "macos")]
+    if translated.contains("Ctrl+") || translated.contains("Strg+") {
+        return mac_shortcuts(translated);
+    }
+    translated
+}
+
+/// Shortcuts use the Command key on a Mac, so hints say Cmd where other systems say Ctrl.
+/// Each changed text is made once and kept for the life of the program.
+#[cfg(target_os = "macos")]
+fn mac_shortcuts(text: &str) -> &'static str {
+    use std::sync::Mutex;
+    static CHANGED: LazyLock<Mutex<HashMap<String, &'static str>>> =
+        LazyLock::new(Default::default);
+    let mut changed = CHANGED.lock().unwrap_or_else(|error| error.into_inner());
+    if let Some(&known) = changed.get(text) {
+        return known;
+    }
+    let mac: &'static str = Box::leak(
+        text.replace("Ctrl+", "Cmd+")
+            .replace("Strg+", "Cmd+")
+            .into_boxed_str(),
+    );
+    changed.insert(text.to_owned(), mac);
+    mac
 }
 
 /// Translate a template, then put each value where its `{name}` placeholder is. Values are
@@ -17224,6 +17249,17 @@ const IT: &[(&str, &str)] = &[
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn mac_shortcut_hints_name_the_command_key() {
+        assert_eq!(mac_shortcuts("Save design (Ctrl+S)"), "Save design (Cmd+S)");
+        assert_eq!(mac_shortcuts("Rückgängig (Strg+Z)"), "Rückgängig (Cmd+Z)");
+        assert!(std::ptr::eq(
+            mac_shortcuts("Save design (Ctrl+S)"),
+            mac_shortcuts("Save design (Ctrl+S)")
+        ));
+    }
 
     const TABLES: [(&str, &[(&str, &str)]); 5] = [
         ("Spanish", ES),

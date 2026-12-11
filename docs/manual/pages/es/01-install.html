@@ -4,7 +4,7 @@ group: Start here
 summary: Instale ThermalPrint, configure su impresora e imprima su primera etiqueta.
 -->
 <h2 id="windows-11">Windows 11</h2>
-<p>Instale la última versión de ThermalPrint para Windows 11 x64 desde <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. La versión para Windows es <strong>gratuita</strong>: sin precio, sin prueba y sin nada que desbloquear, igual que en Linux. El código fuente de ThermalPrint tiene licencia MIT en ambas plataformas. Si te ha resultado útil, considera <a href="https://paypal.me/AlexisRios">una donación a través de PayPal</a> para apoyar su desarrollo. El paquete incluye PDFium para importar PDF. Esta guía cubre la <strong>versión 1.1.0</strong>; Las actualizaciones de la tienda estarán disponibles después de la certificación de Microsoft. Comprueba tu versión instalada en <strong>Acerca de ThermalPrint</strong>.</p>
+<p>Instale la última versión de ThermalPrint para Windows 11 x64 desde <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. La versión para Windows es <strong>gratuita</strong>: sin precio, sin prueba y sin nada que desbloquear, igual que en Linux. El código fuente de ThermalPrint tiene licencia MIT en ambas plataformas. Si te ha resultado útil, considera <a href="https://paypal.me/AlexisRios">una donación a través de PayPal</a> para apoyar su desarrollo. El paquete incluye PDFium para importar PDF. Esta guía cubre la <strong>versión 1.2.0</strong>; Las actualizaciones de la tienda estarán disponibles después de la certificación de Microsoft. Comprueba tu versión instalada en <strong>Acerca de ThermalPrint</strong>.</p>
 <ol>
   <li>Conecte su impresora y agréguela en <strong>Configuración → Bluetooth y dispositivos → Impresoras y escáneres</strong>. Si se le solicita, instale el controlador de Windows para su modelo de impresora.</li>
   <li>Abra <strong>ThermalPrint</strong> desde el menú Inicio. En el <strong>Centro de impresión</strong>, elija <strong>Configurar impresora y papel de etiquetas</strong> y siga los pasos. Elija su impresora primero; utilice <strong>Actualizar impresoras</strong> si falta.</li>
@@ -13,6 +13,16 @@ summary: Instale ThermalPrint, configure su impresora e imprima su primera etiqu
 </ol>
 <p>Consulte la <a href="troubleshooting.html#windows-printer-setup">solución de problemas de la impresora de Windows</a> si falta la impresora o el medio.</p>
 <p>Para seguir buscando etiquetas después de cerrar la ventana, abra <strong>Importar y convertir → Automatización → Impresión en segundo plano</strong> y habilite <strong>Seguir ejecutándose cuando la ventana esté cerrada</strong>. Luego, opcionalmente, habilite <strong>Comenzar al iniciar sesión</strong>. La edición Store utiliza una tarea de inicio de Windows; el menú de la bandeja le permite reabrir, pausar o salir de la aplicación. Consulte <a href="automation.html#background-printing">Impresión con la ventana cerrada</a> para conocer la configuración completa.</p>
+
+<h2 id="macos">macOS</h2>
+<p>ThermalPrint para Mac es una sola app para Mac con Apple Silicon (M1 y posteriores) e Intel, con macOS 11 Big Sur o posterior. Es gratuita, como las demás versiones, y no está en la Mac App Store: descargue <code>ThermalPrint-1.2.0-macOS-universal.dmg</code> de la <a href="https://github.com/arios4k/thermalprint/releases/latest">última versión</a>. La app incluye PDFium para importar PDF.</p>
+<ol>
+  <li>Abra el archivo <code>.dmg</code> descargado y arrastre <strong>ThermalPrint</strong> a la carpeta <strong>Aplicaciones</strong>.</li>
+  <li>Abra ThermalPrint desde Aplicaciones. La app aún no está firmada con un Apple Developer ID, así que la primera vez macOS dice que no pudo verificar que ThermalPrint esté libre de malware. Haga clic en <strong>Listo</strong> (en macOS anteriores, <strong>Aceptar</strong>).</li>
+  <li>Abra <strong>Ajustes del Sistema → Privacidad y seguridad</strong>, desplácese hasta <strong>Seguridad</strong> y haga clic en <strong>Abrir igualmente</strong> junto al mensaje sobre ThermalPrint. Confirme con <strong>Abrir igualmente</strong> y su contraseña o Touch ID. Solo se hace una vez; después ThermalPrint se abre con normalidad.</li>
+  <li>Añada su impresora de etiquetas en <strong>Ajustes del Sistema → Impresoras y escáneres</strong> e instale el controlador para macOS del fabricante si lo necesita. Después configúrela en el <strong>Centro de impresión</strong>, como en <a href="#first-launch">Primer lanzamiento</a>.</li>
+</ol>
+<p>En macOS 14 Sonoma y anteriores también puede hacer clic con Control en ThermalPrint en Aplicaciones y elegir <strong>Abrir</strong>. ThermalPrint imprime mediante CUPS, el sistema de impresión integrado en macOS. Donde este manual dice <kbd>Ctrl</kbd>, pulse <kbd>⌘ Comando</kbd> en un Mac, y <kbd>⌘</kbd>+<kbd>Q</kbd> cierra la app. <strong>Recorte asistido</strong> necesita Tesseract: instale <a href="https://brew.sh">Homebrew</a> y ejecute <code>brew install tesseract</code>. Con la impresión en segundo plano activada, ThermalPrint muestra un icono en la barra de menús, e <strong>Iniciar al iniciar sesión</strong> lo añade a <strong>Ajustes del Sistema → General → Ítems de inicio</strong>.</p>
 
 <h2>Paquetes de Linux</h2>
 <p>ThermalPrint es gratuito en Linux y está disponible para Debian y Ubuntu (APT), Fedora (Copr), como Snap y desde el código fuente. Los paquetes incluyen la aplicación, un iniciador de escritorio, íconos, herramientas de cliente CUPS y utilidades Poppler PDF.</p>
@@ -53,7 +63,7 @@ cd thermalprint
 cargo run --release --locked</code></pre>
 <p>PDFium es opcional. Para usar su propia copia, configure <code>THERMALPRINT_PDFIUM_DIR</code> en la carpeta que contiene <code>libpdfium.so</code>. Sin él, ThermalPrint procesa archivos PDF con <code>pdfinfo</code> y <code>pdftoppm</code> de Poppler, que los paquetes instalan por usted.</p>
 
-<h2>Primer lanzamiento</h2>
+<h2 id="first-launch">Primer lanzamiento</h2>
 <ol>
   <li><strong>Abra ThermalPrint</strong> desde el menú de aplicaciones (o ejecute <code>thermalprint</code> en una terminal).</li>
   <li><strong>Abre el Centro de impresión</strong> y elige tu impresora. Si la lista está vacía, presione <strong>Actualizar impresoras</strong> y luego consulte <a href="troubleshooting.html">Solución de problemas</a>.</li>
@@ -88,6 +98,7 @@ cargo run --release --locked</code></pre>
 <h2 id="opening-saved-designs-by-double-click">Abrir diseños guardados haciendo doble clic</h2>
 <p>En Windows, la instalación de MSIX registra el tipo de archivo <code>.thermalprint</code>. Si el Explorador de archivos le pregunta qué aplicación usar, seleccione <strong>Impresión térmica</strong> en <strong>Abrir con</strong>. Cuando ejecute una compilación de desarrollo extraída, abra el diseño desde ThermalPrint.</p>
 <p>Los paquetes Debian y Fedora registran <code>.thermalprint</code> archivos como diseños de etiquetas ThermalPrint, por lo que al hacer doble clic en uno se abre directamente en el Diseñador de etiquetas y los administradores de archivos muestran una pequeña imagen de vista previa de la etiqueta. Las miniaturas necesitan un administrador de archivos que admita miniaturas, como Archivos (Nautilus), Nemo o Caja; reinícielo después de instalar o actualizar. Los archivos PDF y las imágenes se abren en Importar y convertir. Los usuarios de Snap pueden habilitar esto con un comando único; consulte <a href="snap.html#saved-designs-and-double-click-opening">Uso del complemento</a>.</p>
+<p>En un Mac, al hacer doble clic en un archivo <code>.thermalprint</code> en el Finder se abre en el Diseñador de etiquetas, una vez que ThermalPrint está en Aplicaciones y se ha abierto una vez. Para abrir PDF o imágenes con él, haga clic con Control en el archivo y elija <strong>Abrir con → ThermalPrint</strong>.</p>
 
 <h2>Desinstalación</h2>
 <table>
@@ -95,6 +106,7 @@ cargo run --release --locked</code></pre>
   <tr><td>Tienda Microsoft</td><td><strong>Configuración → Aplicaciones → Aplicaciones instaladas → ThermalPrint → Desinstalar</strong></td></tr>
   <tr><td>APTO</td><td><code>sudo apt remove thermalprint</code></td></tr>
   <tr><td>Fedora</td><td><code>sudo dnf remove thermalprint</code></td></tr>
-  <tr><td>Ajustar</td><td><code>sudo snap remove thermalprint</code> (agregue <code>--purge</code> para eliminar también sus datos guardados)</td></tr>
+  <tr><td>Snap</td><td><code>sudo snap remove thermalprint</code> (agregue <code>--purge</code> para eliminar también sus datos guardados)</td></tr>
+  <tr><td>macOS</td><td>Salga de ThermalPrint y arrástrelo de <strong>Aplicaciones</strong> a la Papelera</td></tr>
 </table>
 <p>Tus preferencias son archivos pequeños en tu carpeta de inicio; consulta <a href="settings.html#where-your-data-lives">Configuración y privacidad</a> si deseas eliminarlas.</p>

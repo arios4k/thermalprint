@@ -4,9 +4,9 @@
 
 # ThermalPrint
 
-**Design, prepare, and print labels on Linux and Windows 11.**
+**Design, prepare, and print labels on Linux, Windows 11, and macOS.**
 
-Design custom labels, prepare downloaded PDFs, and print on thermal stock—all in one local workspace. ThermalPrint uses CUPS on Linux and the Windows print spooler on Windows 11. It also works with regular laser and inkjet printers when you choose a supported paper size such as A4 or Letter.
+Design custom labels, prepare downloaded PDFs, and print on thermal stock—all in one local workspace. ThermalPrint uses CUPS on Linux and macOS and the Windows print spooler on Windows 11. It also works with regular laser and inkjet printers when you choose a supported paper size such as A4 or Letter.
 
 [![Latest release](https://img.shields.io/github/v/release/arios4k/thermalprint?label=download&color=207568)](https://github.com/arios4k/thermalprint/releases/latest)
 [![Rust CI](https://github.com/arios4k/thermalprint/actions/workflows/ci.yml/badge.svg)](https://github.com/arios4k/thermalprint/actions/workflows/ci.yml)
@@ -17,7 +17,7 @@ Design custom labels, prepare downloaded PDFs, and print on thermal stock—all 
 [![Snap Store](https://snapcraft.io/thermalprint/badge.svg)](https://snapcraft.io/thermalprint)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3187e7)](LICENSE)
 
-[User manual](https://arios4k.github.io/thermalprint/manual/) · [Install on Fedora](#fedora) · [Install on Debian / Ubuntu](#debian--ubuntu) · [Download packages](https://github.com/arios4k/thermalprint/releases/latest)
+[User manual](https://arios4k.github.io/thermalprint/manual/) · [Install on Mac](#macos) · [Install on Fedora](#fedora) · [Install on Debian / Ubuntu](#debian--ubuntu) · [Download packages](https://github.com/arios4k/thermalprint/releases/latest)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/designer-dark.png">
@@ -68,7 +68,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 ### Made for everyone
 
-- **Its own look.** A teal accent, a clean interface font, an icon and a name on every button, and window controls that match Windows or Linux. Light and dark mode follow your system, and a compact layout suits small screens.
+- **Its own look.** A teal accent, a clean interface font, an icon and a name on every button, and window controls that match Windows, Linux, or macOS. Light and dark mode follow your system, and a compact layout suits small screens.
 - **Accessible.** Every control works from the keyboard with a visible focus ring, screen readers hear a name for every button and tab, and text meets WCAG AA contrast in light and dark mode.
 - **In your language.** English, Spanish, German, French, Portuguese (Brazil) and Italian: the interface, status and error messages, templates and sample label text, and a built-in guide to printing terms.
 
@@ -85,6 +85,14 @@ Document processing happens on your computer. ThermalPrint works with local file
 ThermalPrint is available for Windows 11 x64 in the Microsoft Store, and the **Windows version is free**: no price, no trial, and nothing to unlock, the same as on Linux. Install the latest Store version; updates appear after Microsoft certification. ThermalPrint’s source code is MIT-licensed on both platforms. If ThermalPrint has been useful to you, please consider [a donation through PayPal](https://paypal.me/AlexisRios). [Microsoft Store listing](https://apps.microsoft.com/detail/9NXDXRSQW0ZF) · [Windows setup guide](https://arios4k.github.io/thermalprint/manual/install.html#windows-11)
 
 Add your printer in **Settings → Bluetooth & devices → Printers & scanners**. Then open **Print Center** in ThermalPrint, refresh the printer list, and select the media size that matches your stock. PDF rendering is bundled in the Windows package.
+
+### macOS
+
+ThermalPrint for Mac is free and is one app for Apple Silicon and Intel Macs, on macOS 11 or later. It is not in the Mac App Store: download `ThermalPrint-<version>-macOS-universal.dmg` from the [latest release](https://github.com/arios4k/thermalprint/releases/latest), open it, and drag **ThermalPrint** to **Applications**. PDF rendering is bundled.
+
+The app is not yet signed with an Apple Developer ID, so the first time you open it macOS says it could not verify it. Click **Done**, then open **System Settings → Privacy & Security** and click **Open Anyway** next to the message about ThermalPrint, and confirm. You do this once. On macOS 14 and earlier you can instead Control-click the app and choose **Open**. [Mac setup guide](https://arios4k.github.io/thermalprint/manual/install.html#macos)
+
+Add your printer in **System Settings → Printers & Scanners**; ThermalPrint prints through CUPS, built into macOS. Shortcuts use **⌘** where the manual says Ctrl. Assist Crop needs Tesseract (`brew install tesseract` with [Homebrew](https://brew.sh)).
 
 ### Linux
 
@@ -156,13 +164,13 @@ Run these from the download folder, keeping only the RPM matching your Fedora re
 | Output | PDF, PNG; design SVG with embedded raster output; raster ZPL and TSPL |
 | Layout | Automatic/manual/full-page extraction, rotation, fit/actual/custom scale, margins |
 | Print resolution | 203, 300, or 600 DPI |
-| Desktop | Linux with X11 or Wayland and a configured CUPS printer, or Windows 11 x64 and an installed Windows printer |
+| Desktop | Linux with X11 or Wayland and a configured CUPS printer, Windows 11 x64 and an installed Windows printer, or macOS 11+ (Apple Silicon or Intel) and a printer added in System Settings |
 
 ThermalPrint prepares labels; it does not purchase postage or generate carrier tracking numbers. Raw ZPL and TSPL require a compatible printer and a deliberately configured raw queue. This is an early release: check a physical test print and scan before relying on a shipping workflow. Use Check label to compare codes in the original and prepared image. A physical test scan verifies print quality. See the [manual](https://arios4k.github.io/thermalprint/manual/) for processing limits and printer details, and [Troubleshooting](https://arios4k.github.io/thermalprint/manual/troubleshooting.html) when a print comes out wrong.
 
 ## Build from source
 
-On Linux, you need **Rust 1.96+**, a C/C++ build toolchain, and the usual Linux development libraries. Install CUPS client tools and Poppler utilities for printing and PDF fallback support. On Windows, see the [Windows build and packaging instructions](packaging/windows/README.md).
+On Linux, you need **Rust 1.96+**, a C/C++ build toolchain, and the usual Linux development libraries. Install CUPS client tools and Poppler utilities for printing and PDF fallback support. On Windows, see the [Windows build and packaging instructions](packaging/windows/README.md). On a Mac, install Rust and Xcode's command line tools; `cargo run --release --locked` works, and the [macOS packaging instructions](packaging/macos/README.md) build the universal app and disk image.
 
 ```sh
 git clone https://github.com/arios4k/thermalprint.git
@@ -176,9 +184,9 @@ PDFium is optional. To use a custom installation, set `THERMALPRINT_PDFIUM_DIR` 
 
 ## Support ThermalPrint
 
-ThermalPrint is free on Linux and Windows, with no trial, ads, accounts, or tracking. It is an independent, open-source project, designed, built, and maintained by one developer.
+ThermalPrint is free on Linux, Windows, and macOS, with no trial, ads, accounts, or tracking. It is an independent, open-source project, designed, built, and maintained by one developer.
 
-If ThermalPrint has saved you time at the packing table, helped your small business get its orders out the door, or simply made printing labels less of a hassle, please consider supporting it with a donation. Any amount, large or small, makes a real difference. It helps keep the project going, supports the work of adding new printers and label formats, and keeps the Windows and Linux versions up to date.
+If ThermalPrint has saved you time at the packing table, helped your small business get its orders out the door, or simply made printing labels less of a hassle, please consider supporting it with a donation. Any amount, large or small, makes a real difference. It helps keep the project going, supports the work of adding new printers and label formats, and keeps the Windows, Linux, and Mac versions up to date.
 
 **[Donate with PayPal: paypal.me/AlexisRios](https://paypal.me/AlexisRios)**
 
