@@ -1,7 +1,8 @@
 //! Interface translations. The app is written in English; each translation maps an
 //! exact English string to its Spanish, German, French, Portuguese (Brazil), or Italian text. A string with no
 //! entry is shown in English, so missing translations never break the interface.
-//! The language follows the operating system (`LC_ALL`, `LC_MESSAGES`, `LANGUAGE`, `LANG`).
+//! The language follows the operating system (`LC_ALL`, `LC_MESSAGES`, `LANGUAGE`, `LANG`,
+//! and on macOS the language chosen in System Settings).
 //! Messages that carry values use `trf!`, whose `{name}` placeholders a translation may
 //! reorder. File names, printer names, and the text on the user's labels are never changed.
 use std::{
@@ -40,13 +41,28 @@ pub fn detect(locale: &str) -> Resolved {
 }
 
 /// The first usable locale variable. Snap and desktop sessions pass these through.
-#[cfg(unix)]
+#[cfg(all(unix, not(target_os = "macos")))]
 fn system_locale() -> String {
-    ["LC_ALL", "LC_MESSAGES", "LANGUAGE", "LANG"]
+    locale_variable(&["LC_ALL", "LC_MESSAGES", "LANGUAGE", "LANG"]).unwrap_or_default()
+}
+
+/// An explicit `LC_ALL`, `LC_MESSAGES` or `LANGUAGE` wins, then the language chosen in
+/// System Settings. Apps opened from Finder get no `LANG`, and Terminal's `LANG` is
+/// often English whatever the system language is, so it comes last.
+#[cfg(target_os = "macos")]
+fn system_locale() -> String {
+    locale_variable(&["LC_ALL", "LC_MESSAGES", "LANGUAGE"])
+        .or_else(crate::macos::preferred_language)
+        .or_else(|| locale_variable(&["LANG"]))
+        .unwrap_or_default()
+}
+
+#[cfg(unix)]
+fn locale_variable(names: &[&str]) -> Option<String> {
+    names
         .iter()
         .filter_map(|name| std::env::var(name).ok())
         .find(|value| !value.is_empty() && value != "C" && value != "POSIX")
-        .unwrap_or_default()
 }
 
 #[cfg(windows)]
@@ -593,6 +609,10 @@ const ES: &[(&str, &str)] = &[
         "Design and prepare thermal labels for Linux.",
         "Diseña y prepara etiquetas térmicas para Linux.",
     ),
+    (
+        "Design and prepare thermal labels for macOS.",
+        "Diseña y prepara etiquetas térmicas para macOS.",
+    ),
     ("Discard", "Descartar"),
     (
         "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
@@ -975,6 +995,7 @@ const ES: &[(&str, &str)] = &[
     ),
     ("Thermal labels", "Etiquetas térmicas"),
     ("Linux app", "App para Linux"),
+    ("macOS app", "App para macOS"),
     ("Open source", "Código abierto"),
     ("Version copied", "Versión copiada"),
     (
@@ -1820,10 +1841,6 @@ const ES: &[(&str, &str)] = &[
     (
         "Cannot update startup settings: {result}",
         "No se pueden actualizar los ajustes de inicio: {result}",
-    ),
-    (
-        "Startup is supported on Windows and Linux",
-        "El inicio automático es compatible con Windows y Linux",
     ),
     (
         "The file is larger than {value} MB",
@@ -3271,8 +3288,8 @@ const ES: &[(&str, &str)] = &[
         "Windows administra impresoras, controladores y trabajos en cola. Tras enviar un trabajo, revisa la salida física.",
     ),
     (
-        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
-        "Common UNIX Printing System: el servicio de impresión de Linux. Administra impresoras, controladores y trabajos en cola. Que CUPS acepte un trabajo significa que se envió, no que el papel se haya impreso.",
+        "Common UNIX Printing System: the printing service on Linux and macOS. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: el servicio de impresión de Linux y macOS. Administra impresoras, controladores y trabajos en cola. Que CUPS acepte un trabajo significa que se envió, no que el papel se haya impreso.",
     ),
     (
         "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
@@ -4008,6 +4025,10 @@ const DE: &[(&str, &str)] = &[
         "Design and prepare thermal labels for Linux.",
         "Thermoetiketten für Linux gestalten und vorbereiten.",
     ),
+    (
+        "Design and prepare thermal labels for macOS.",
+        "Thermoetiketten für macOS gestalten und vorbereiten.",
+    ),
     ("Discard", "Verwerfen"),
     (
         "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
@@ -4381,6 +4402,7 @@ const DE: &[(&str, &str)] = &[
     ),
     ("Thermal labels", "Thermoetiketten"),
     ("Linux app", "Linux-App"),
+    ("macOS app", "macOS-App"),
     ("Open source", "Open Source"),
     ("Version copied", "Version kopiert"),
     (
@@ -5214,10 +5236,6 @@ const DE: &[(&str, &str)] = &[
     (
         "Cannot update startup settings: {result}",
         "Autostart-Einstellungen können nicht geändert werden: {result}",
-    ),
-    (
-        "Startup is supported on Windows and Linux",
-        "Autostart wird unter Windows und Linux unterstützt",
     ),
     (
         "The file is larger than {value} MB",
@@ -6620,8 +6638,8 @@ const DE: &[(&str, &str)] = &[
         "Windows verwaltet Drucker, Treiber und Druckaufträge. Prüfen Sie nach dem Senden den tatsächlichen Ausdruck.",
     ),
     (
-        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
-        "Common UNIX Printing System: der Druckdienst von Linux. Er verwaltet Drucker, Treiber und Warteschlangen. Von CUPS angenommen heißt, dass der Auftrag gesendet wurde, nicht dass gedruckt wurde.",
+        "Common UNIX Printing System: the printing service on Linux and macOS. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: der Druckdienst von Linux und macOS. Er verwaltet Drucker, Treiber und Warteschlangen. Von CUPS angenommen heißt, dass der Auftrag gesendet wurde, nicht dass gedruckt wurde.",
     ),
     (
         "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
@@ -7363,6 +7381,10 @@ const FR: &[(&str, &str)] = &[
         "Design and prepare thermal labels for Linux.",
         "Concevez et préparez des étiquettes thermiques pour Linux.",
     ),
+    (
+        "Design and prepare thermal labels for macOS.",
+        "Concevez et préparez des étiquettes thermiques pour macOS.",
+    ),
     ("Discard", "Abandonner"),
     (
         "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
@@ -7754,6 +7776,7 @@ const FR: &[(&str, &str)] = &[
     ),
     ("Thermal labels", "Étiquettes thermiques"),
     ("Linux app", "Application Linux"),
+    ("macOS app", "Application macOS"),
     ("Open source", "Open source"),
     ("Version copied", "Version copiée"),
     (
@@ -8608,10 +8631,6 @@ const FR: &[(&str, &str)] = &[
     (
         "Cannot update startup settings: {result}",
         "Impossible de modifier les réglages de démarrage : {result}",
-    ),
-    (
-        "Startup is supported on Windows and Linux",
-        "Le démarrage automatique est pris en charge sous Windows et Linux",
     ),
     (
         "The file is larger than {value} MB",
@@ -10062,8 +10081,8 @@ const FR: &[(&str, &str)] = &[
         "Windows gère les imprimantes, les pilotes et les travaux en file. Après l’envoi, vérifiez l’impression obtenue.",
     ),
     (
-        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
-        "Common UNIX Printing System : le service d’impression de Linux. Il gère imprimantes, pilotes et files d’attente. Un travail accepté par CUPS a été envoyé, pas forcément imprimé.",
+        "Common UNIX Printing System: the printing service on Linux and macOS. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System : le service d’impression de Linux et macOS. Il gère imprimantes, pilotes et files d’attente. Un travail accepté par CUPS a été envoyé, pas forcément imprimé.",
     ),
     (
         "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
@@ -10803,6 +10822,10 @@ const PT: &[(&str, &str)] = &[
         "Design and prepare thermal labels for Linux.",
         "Crie e prepare etiquetas térmicas no Linux.",
     ),
+    (
+        "Design and prepare thermal labels for macOS.",
+        "Crie e prepare etiquetas térmicas no macOS.",
+    ),
     ("Discard", "Descartar"),
     (
         "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
@@ -11182,6 +11205,7 @@ const PT: &[(&str, &str)] = &[
     ),
     ("Thermal labels", "Etiquetas térmicas"),
     ("Linux app", "Aplicativo Linux"),
+    ("macOS app", "Aplicativo macOS"),
     ("Open source", "Código aberto"),
     ("Version copied", "Versão copiada"),
     (
@@ -12027,10 +12051,6 @@ const PT: &[(&str, &str)] = &[
     (
         "Cannot update startup settings: {result}",
         "Não é possível atualizar as configurações de inicialização: {result}",
-    ),
-    (
-        "Startup is supported on Windows and Linux",
-        "A inicialização automática é compatível com Windows e Linux",
     ),
     (
         "The file is larger than {value} MB",
@@ -13460,8 +13480,8 @@ const PT: &[(&str, &str)] = &[
         "O Windows gerencia impressoras, drivers e trabalhos na fila. Após enviar um trabalho, confira a impressão.",
     ),
     (
-        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
-        "Common UNIX Printing System: o serviço de impressão do Linux. Gerencia impressoras, drivers e filas. Aceito pelo CUPS significa que o trabalho foi enviado, não que o papel foi impresso.",
+        "Common UNIX Printing System: the printing service on Linux and macOS. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: o serviço de impressão do Linux e do macOS. Gerencia impressoras, drivers e filas. Aceito pelo CUPS significa que o trabalho foi enviado, não que o papel foi impresso.",
     ),
     (
         "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
@@ -14210,6 +14230,10 @@ const IT: &[(&str, &str)] = &[
         "Design and prepare thermal labels for Linux.",
         "Crea e prepara etichette termiche per Linux.",
     ),
+    (
+        "Design and prepare thermal labels for macOS.",
+        "Crea e prepara etichette termiche per macOS.",
+    ),
     ("Discard", "Scarta"),
     (
         "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
@@ -14592,6 +14616,7 @@ const IT: &[(&str, &str)] = &[
     ),
     ("Thermal labels", "Etichette termiche"),
     ("Linux app", "App per Linux"),
+    ("macOS app", "App per macOS"),
     ("Open source", "Open source"),
     ("Version copied", "Versione copiata"),
     (
@@ -15449,10 +15474,6 @@ const IT: &[(&str, &str)] = &[
     (
         "Cannot update startup settings: {result}",
         "Impossibile aggiornare le impostazioni di avvio: {result}",
-    ),
-    (
-        "Startup is supported on Windows and Linux",
-        "L’avvio automatico è supportato su Windows e Linux",
     ),
     (
         "The file is larger than {value} MB",
@@ -16894,8 +16915,8 @@ const IT: &[(&str, &str)] = &[
         "Windows gestisce stampanti, driver e lavori in coda. Dopo l’invio, controlla la stampa effettiva.",
     ),
     (
-        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
-        "Common UNIX Printing System: il servizio di stampa di Linux. Gestisce stampanti, driver e lavori in coda. Accettato da CUPS significa che il lavoro è stato inviato, non che la carta è stata stampata.",
+        "Common UNIX Printing System: the printing service on Linux and macOS. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: il servizio di stampa di Linux e macOS. Gestisce stampanti, driver e lavori in coda. Accettato da CUPS significa che il lavoro è stato inviato, non che la carta è stata stampata.",
     ),
     (
         "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",

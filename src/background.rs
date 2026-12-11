@@ -1,5 +1,5 @@
 //! One desktop process owns the watcher, including while its window is hidden.
-#[cfg(not(target_os = "linux"))]
+#[cfg(windows)]
 use anyhow::bail;
 use anyhow::{Context, Result};
 use fs2::FileExt;
@@ -347,12 +347,9 @@ pub fn set_autostart(enabled: bool) -> Result<()> {
     }
     Ok(())
 }
-#[cfg(not(any(windows, target_os = "linux")))]
-pub fn set_autostart(_: bool) -> Result<()> {
-    bail!(
-        "{}",
-        crate::i18n::tr("Startup is supported on Windows and Linux")
-    );
+#[cfg(target_os = "macos")]
+pub fn set_autostart(enabled: bool) -> Result<()> {
+    crate::macos::set_autostart(enabled)
 }
 
 #[cfg(test)]

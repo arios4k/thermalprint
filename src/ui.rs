@@ -3935,6 +3935,22 @@ impl eframe::App for ThermalPrint {
                     self.startup_file = Some(path);
                 }
             }
+            // Finder sends opened files and Dock clicks as Apple events, not arguments.
+            #[cfg(target_os = "macos")]
+            for request in crate::macos::take_requests() {
+                self.show_window(ctx);
+                if let crate::macos::Request::Open(path) = request {
+                    self.startup_file = Some(path);
+                }
+            }
+            // ⌘Q quits like Quit in the main menu, so unsaved designs are still offered
+            // for saving, and background printing does not keep the app open.
+            if cfg!(target_os = "macos")
+                && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::Q))
+            {
+                self.explicit_quit = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
             self.maintain_tray(ctx);
             if self.explicit_quit
                 && !ctx.input(|i| i.viewport().close_requested())
@@ -3978,8 +3994,14 @@ impl eframe::App for ThermalPrint {
             input.events.clear();
         }
     }
-    fn ui(&mut self, ui: &mut egui::Ui, _: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        // Center macOS's own window buttons in ThermalPrint's taller title bar.
+        frame.set_traffic_lights_position(
+            &ctx,
+            egui::Rangef::new(0., window_chrome::HEADER_HEIGHT),
+            window_chrome::TRAFFIC_LIGHTS_MARGIN,
+        );
         self.reprint_confirmation(&ctx);
         // Errors are also shown as a message that stays until it has been read.
         if self.error && self.status != self.last_error {
@@ -4083,6 +4105,8 @@ impl eframe::App for ThermalPrint {
                     Vec2::new(ui.max_rect().width(), window_chrome::HEADER_HEIGHT),
                 );
                 window_chrome::drag_area(ui, bar);
+                // macOS keeps its native window buttons at the left end of the bar.
+                let lead = window_chrome::LEADING_INSET;
                 let menu_center = if navigation_width > 0. {
                     let side =
                         Rect::from_min_size(bar.min, Vec2::new(navigation_width, bar.height()));
@@ -4093,25 +4117,36 @@ impl eframe::App for ThermalPrint {
                         ui.visuals().widgets.noninteractive.bg_stroke,
                     );
                     if self.settings.navigation_collapsed {
-                        side.center()
+                        if lead > 0. {
+                            Pos2::new(bar.left() + lead + 20., bar.center().y)
+                        } else {
+                            side.center()
+                        }
                     } else {
-                        window_chrome::title_text(
-                            ui,
-                            Pos2::new(side.left() + 18., side.center().y),
-                            "ThermalPrint",
-                        );
+                        // The window buttons leave no room for the name on macOS.
+                        if lead == 0. {
+                            window_chrome::title_text(
+                                ui,
+                                Pos2::new(side.left() + 18., side.center().y),
+                                "ThermalPrint",
+                            );
+                        }
                         Pos2::new(side.right() - 24., side.center().y)
                     }
                 } else {
-                    Pos2::new(bar.left() + 24., bar.center().y)
+                    Pos2::new(bar.left() + lead + 24., bar.center().y)
                 };
                 let content = Rect::from_min_max(
                     Pos2::new(bar.left() + navigation_width, bar.top()),
                     bar.max,
                 );
+                let mut title_left = content.left() + 18.;
+                if lead > 0. {
+                    title_left = title_left.max(menu_center.x + 30.);
+                }
                 window_chrome::title_text(
                     ui,
-                    Pos2::new(content.left() + 18., content.center().y),
+                    Pos2::new(title_left, content.center().y),
                     crate::i18n::tr(page_title),
                 );
                 let controls_left = window_chrome::controls(ui, bar);

@@ -96,11 +96,30 @@ pub fn load(path: &Path, index: usize) -> Result<Page> {
 fn load_pdfium(path: &Path, index: usize) -> Result<Page> {
     let bindings = if let Some(dir) = std::env::var_os("THERMALPRINT_PDFIUM_DIR") {
         Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path(&dir))?
+    } else if let Some(dir) = bundled_pdfium_dir() {
+        Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path(&dir))?
     } else {
         Pdfium::bind_to_system_library()?
     };
     let pdfium = Pdfium::new(bindings);
     render_pdf_page(&pdfium, path, index)
+}
+
+/// The Mac app carries `libpdfium.dylib` in `ThermalPrint.app/Contents/Frameworks`, next to
+/// the `MacOS` folder that holds the program.
+#[cfg(unix)]
+fn bundled_pdfium_dir() -> Option<PathBuf> {
+    if !cfg!(target_os = "macos") {
+        return None;
+    }
+    let dir = std::env::current_exe()
+        .ok()?
+        .parent()?
+        .parent()?
+        .join("Frameworks");
+    dir.join(Pdfium::pdfium_platform_library_name())
+        .is_file()
+        .then_some(dir)
 }
 
 #[cfg(windows)]
