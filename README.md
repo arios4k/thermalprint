@@ -94,6 +94,8 @@ The app is not yet signed with an Apple Developer ID, so the first time you open
 
 Add your printer in **System Settings → Printers & Scanners**; ThermalPrint prints through CUPS, built into macOS. Shortcuts use **⌘** where the manual says Ctrl. Assist Crop needs Tesseract (`brew install tesseract` with [Homebrew](https://brew.sh)).
 
+To update, download the new disk image and drag ThermalPrint to Applications again; settings and designs stay. Once a day the Mac app looks on GitHub for a newer version and, when there is one, shows a **Version … is available** button in the title bar that opens the download page. It never installs anything by itself, and **☰ → Check for updates** turns the check off.
+
 ### Linux
 
 Linux packages include the application, desktop launcher, icons, CUPS client tools, and Poppler PDF utilities. Configure your printer in your desktop's printer settings, then launch **ThermalPrint** from the applications menu.

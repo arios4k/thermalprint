@@ -29,6 +29,7 @@ pub mod symbols;
 pub mod thumbnail;
 pub mod tspl;
 pub mod ui;
+pub mod updates;
 pub mod user_templates;
 pub mod watch;
 pub mod zpl;

@@ -127,6 +127,14 @@ pub struct Settings {
     /// The Designer's note that the printer reports no unprintable border was hidden. The
     /// same explanation stays on "Show printable area" in the View menu.
     pub printable_note_dismissed: bool,
+    /// Mac only: look up the latest release on GitHub at most once a day.
+    pub check_for_updates: bool,
+    /// When the latest release was last looked up, in seconds since 1970.
+    pub update_checked_at: Option<u64>,
+    /// The newest version found on GitHub, such as `1.3.0`; empty before the first check.
+    pub latest_release: String,
+    /// A newer version whose notice was clicked, so it is not offered again.
+    pub dismissed_release: String,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StockProfile {
@@ -194,6 +202,10 @@ impl Default for Settings {
             auto_print_per_minute: crate::autoprint::DEFAULT_PER_MINUTE,
             footer: crate::footer::Footer::default(),
             printable_note_dismissed: false,
+            check_for_updates: true,
+            update_checked_at: None,
+            latest_release: String::new(),
+            dismissed_release: String::new(),
         }
     }
 }

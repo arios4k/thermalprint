@@ -1021,6 +1021,19 @@ const ES: &[(&str, &str)] = &[
     ("Thermal labels", "Etiquetas térmicas"),
     ("Linux app", "App para Linux"),
     ("macOS app", "App para macOS"),
+    ("Check for updates", "Buscar actualizaciones"),
+    (
+        "Once a day, look on GitHub for a newer version of ThermalPrint",
+        "Una vez al día, busca en GitHub una versión más reciente de ThermalPrint",
+    ),
+    (
+        "Version {version} is available",
+        "La versión {version} está disponible",
+    ),
+    (
+        "Open the download page for the new version",
+        "Abrir la página de descarga de la nueva versión",
+    ),
     ("Open source", "Código abierto"),
     ("Version copied", "Versión copiada"),
     (
@@ -4428,6 +4441,19 @@ const DE: &[(&str, &str)] = &[
     ("Thermal labels", "Thermoetiketten"),
     ("Linux app", "Linux-App"),
     ("macOS app", "macOS-App"),
+    ("Check for updates", "Nach Updates suchen"),
+    (
+        "Once a day, look on GitHub for a newer version of ThermalPrint",
+        "Einmal täglich auf GitHub nach einer neueren Version von ThermalPrint suchen",
+    ),
+    (
+        "Version {version} is available",
+        "Version {version} ist verfügbar",
+    ),
+    (
+        "Open the download page for the new version",
+        "Die Downloadseite der neuen Version öffnen",
+    ),
     ("Open source", "Open Source"),
     ("Version copied", "Version kopiert"),
     (
@@ -7802,6 +7828,19 @@ const FR: &[(&str, &str)] = &[
     ("Thermal labels", "Étiquettes thermiques"),
     ("Linux app", "Application Linux"),
     ("macOS app", "Application macOS"),
+    ("Check for updates", "Rechercher les mises à jour"),
+    (
+        "Once a day, look on GitHub for a newer version of ThermalPrint",
+        "Une fois par jour, chercher sur GitHub une version plus récente de ThermalPrint",
+    ),
+    (
+        "Version {version} is available",
+        "La version {version} est disponible",
+    ),
+    (
+        "Open the download page for the new version",
+        "Ouvrir la page de téléchargement de la nouvelle version",
+    ),
     ("Open source", "Open source"),
     ("Version copied", "Version copiée"),
     (
@@ -11231,6 +11270,19 @@ const PT: &[(&str, &str)] = &[
     ("Thermal labels", "Etiquetas térmicas"),
     ("Linux app", "Aplicativo Linux"),
     ("macOS app", "Aplicativo macOS"),
+    ("Check for updates", "Procurar atualizações"),
+    (
+        "Once a day, look on GitHub for a newer version of ThermalPrint",
+        "Uma vez por dia, procurar no GitHub uma versão mais nova do ThermalPrint",
+    ),
+    (
+        "Version {version} is available",
+        "A versão {version} está disponível",
+    ),
+    (
+        "Open the download page for the new version",
+        "Abrir a página de download da nova versão",
+    ),
     ("Open source", "Código aberto"),
     ("Version copied", "Versão copiada"),
     (
@@ -14642,6 +14694,19 @@ const IT: &[(&str, &str)] = &[
     ("Thermal labels", "Etichette termiche"),
     ("Linux app", "App per Linux"),
     ("macOS app", "App per macOS"),
+    ("Check for updates", "Controlla aggiornamenti"),
+    (
+        "Once a day, look on GitHub for a newer version of ThermalPrint",
+        "Una volta al giorno, cerca su GitHub una versione più recente di ThermalPrint",
+    ),
+    (
+        "Version {version} is available",
+        "La versione {version} è disponibile",
+    ),
+    (
+        "Open the download page for the new version",
+        "Apri la pagina di download della nuova versione",
+    ),
     ("Open source", "Open source"),
     ("Version copied", "Versione copiata"),
     (

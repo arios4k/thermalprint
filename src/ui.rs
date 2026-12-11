@@ -162,6 +162,8 @@ pub struct ThermalPrint {
     reviewed: bool,
     drag: Option<Drag>,
     startup_file: Option<PathBuf>,
+    /// Looks for a newer release on macOS; see [`crate::updates`].
+    updates: crate::updates::Checker,
     watcher: Option<crate::watch::Watcher>,
     history: Vec<crate::history::Entry>,
     history_stamp: Option<std::time::SystemTime>,
@@ -290,6 +292,7 @@ impl ThermalPrint {
             reviewed: false,
             drag: None,
             startup_file: launch.file,
+            updates: Default::default(),
             tray: None,
             tray_ready: false,
             tray_error: None,
@@ -3943,6 +3946,12 @@ impl eframe::App for ThermalPrint {
                     self.startup_file = Some(path);
                 }
             }
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |since| since.as_secs());
+            if self.updates.poll(&mut self.settings, now) {
+                self.persist();
+            }
             // ⌘Q quits like Quit in the main menu, so unsaved designs are still offered
             // for saving, and background printing does not keep the app open.
             if cfg!(target_os = "macos")
@@ -4209,6 +4218,19 @@ impl eframe::App for ThermalPrint {
                         theme::apply(&ctx, self.settings.compact_layout);
                         self.persist();
                     }
+                    if crate::updates::ENABLED
+                        && ui
+                            .checkbox(
+                                &mut self.settings.check_for_updates,
+                                crate::i18n::tr("Check for updates"),
+                            )
+                            .on_hover_text(crate::i18n::tr(
+                                "Once a day, look on GitHub for a newer version of ThermalPrint",
+                            ))
+                            .changed()
+                    {
+                        self.persist();
+                    }
                     ui.separator();
                     if crate::designer_ui::icon_button(ui, "Quit", crate::i18n::tr("Quit"))
                         .clicked()
@@ -4218,12 +4240,40 @@ impl eframe::App for ThermalPrint {
                     }
                 });
 
-                let help = window_chrome::flat_button(
-                    ui,
-                    Pos2::new(controls_left - 24., bar.center().y),
-                    "Help",
-                )
-                .on_hover_text(crate::i18n::tr("Open the user manual in your browser (F1)"));
+                let help_center = Pos2::new(controls_left - 24., bar.center().y);
+                if let Some(version) =
+                    crate::updates::Checker::available(&self.settings).map(str::to_owned)
+                {
+                    let text =
+                        crate::i18n::trf!("Version {version} is available", version = version);
+                    let width = ui
+                        .painter()
+                        .layout_no_wrap(
+                            text.clone(),
+                            egui::TextStyle::Button.resolve(ui.style()),
+                            ui.visuals().text_color(),
+                        )
+                        .size()
+                        .x
+                        + 24.;
+                    let right = help_center.x - 24.;
+                    let rect = Rect::from_min_max(
+                        Pos2::new(right - width, help_center.y - 14.),
+                        Pos2::new(right, help_center.y + 14.),
+                    );
+                    let notice = ui
+                        .put(rect, egui::Button::new(text).corner_radius(14.))
+                        .on_hover_text(crate::i18n::tr(
+                            "Open the download page for the new version",
+                        ));
+                    if notice.clicked() {
+                        ctx.open_url(egui::OpenUrl::new_tab(crate::updates::RELEASE_PAGE));
+                        self.settings.dismissed_release = version;
+                        self.persist();
+                    }
+                }
+                let help = window_chrome::flat_button(ui, help_center, "Help")
+                    .on_hover_text(crate::i18n::tr("Open the user manual in your browser (F1)"));
                 ui.painter().text(
                     help.rect.center(),
                     egui::Align2::CENTER_CENTER,
