@@ -107,8 +107,8 @@ summary: O que o ThermalPrint lembra, onde está armazenado, os limites integrad
 <h2>Variáveis de ambiente</h2>
 <table>
   <tr><th>Variável</th><th>Efeito</th></tr>
-  <tr><td><code>THERMALPRINT_PDFIUM_DIR</code></td><td>Pasta contendo uma biblioteca PDFium personalizada. Use <code>libpdfium.so</code> no Linux ou <code>pdfium.dll</code> no Windows. O pacote Windows já inclui o PDFium.</td></tr>
-  <tr><td><code>CUPS_SERVER</code></td><td>No Linux, use um servidor CUPS diferente. Um caminho para um soquete é suportado. Servidores remotos não são usados ​​para ler detalhes da impressora.</td></tr>
+  <tr><td><code>THERMALPRINT_PDFIUM_DIR</code></td><td>Pasta contendo uma biblioteca PDFium personalizada. Use <code>libpdfium.so</code> no Linux ou <code>pdfium.dll</code> no Windows. O pacote Windows já inclui o PDFium. O aplicativo para Mac já inclui <code>libpdfium.dylib</code>.</td></tr>
+  <tr><td><code>CUPS_SERVER</code></td><td>No Linux e no macOS, use um servidor CUPS diferente. Um caminho para um soquete é suportado. Servidores remotos não são usados ​​para ler detalhes da impressora.</td></tr>
   <tr><td><code>RUST_LOG=thermalprint=debug</code></td><td>Imprime detalhes de diagnóstico no terminal. Mantenha os registros privados; eles podem incluir caminhos de arquivo.</td></tr>
-  <tr><td><code>LC_ALL</code>, <code>LC_MESSAGES</code>, <code>LANGUAGE</code>, <code>LANG</code></td><td>Defina a localidade no Linux. No Windows, o ThermalPrint lê as configurações regionais do Windows. A interface suporta espanhol, alemão, francês, português, italiano e inglês.</td></tr>
+  <tr><td><code>LC_ALL</code>, <code>LC_MESSAGES</code>, <code>LANGUAGE</code>, <code>LANG</code></td><td>Defina a localidade no Linux. No Windows, o ThermalPrint lê as configurações regionais do Windows. A interface suporta espanhol, alemão, francês, português, italiano e inglês. No macOS, quando nenhuma está definida, o ThermalPrint segue a ordem de idiomas dos Ajustes do Sistema.</td></tr>
 </table>

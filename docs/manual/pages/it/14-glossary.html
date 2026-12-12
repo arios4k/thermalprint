@@ -17,7 +17,7 @@ summary: Spiegazioni in linguaggio semplice dei termini relativi alla stampa e a
   <tr><td><strong>Confinamento</strong></td><td>La sandbox in cui viene eseguito uno Snap, che limita i file e i dispositivi che può raggiungere.</td></tr>
   <tr><td><strong>Copie</strong></td><td>Quante etichette identiche stampare per ciascuna etichetta.</td></tr>
   <tr><td><strong>CSV</strong></td><td>Una tabella di testo semplice con valori separati da virgole (o punto e virgola o tabulazioni). I programmi per fogli di calcolo lo esportano.</td></tr>
-  <tr><td><strong>TAZZE</strong></td><td>Il Common UNIX Printing System: il servizio Linux standard che gestisce stampanti e lavori di stampa. ThermalPrint stampa attraverso di esso.</td></tr>
+  <tr><td><strong>TAZZE</strong></td><td>Il Common UNIX Printing System: il servizio Linux standard che gestisce stampanti e lavori di stampa. ThermalPrint stampa attraverso di esso. Lo usa anche macOS.</td></tr>
   <tr><td><strong>Matrice di dati</strong></td><td>Un piccolo codice a barre 2D quadrato, ottimo per etichette di piccole dimensioni.</td></tr>
   <tr><td><strong>Design</strong></td><td>Un'etichetta creata in Editor etichette, salvata come file <code>.thermalprint</code>.</td></tr>
   <tr><td><strong>DPI</strong></td><td>Punti per pollice: quanti punti stampati rientrano in un pollice. Le stampanti termiche comuni sono 203 o 300 DPI.</td></tr>
@@ -35,7 +35,7 @@ summary: Spiegazioni in linguaggio semplice dei termini relativi alla stampa e a
   <tr><td><strong>Codice QR</strong></td><td>Un codice a barre 2D quadrato che può contenere indirizzi web e testo.</td></tr>
   <tr><td><strong>Zona tranquilla</strong></td><td>Il margine vuoto attorno a un codice a barre di cui uno scanner ha bisogno per trovarne i bordi.</td></tr>
   <tr><td><strong>Coda (coda di stampa)</strong></td><td>L'elenco delle etichette in attesa di essere stampate in Importa e converti. Inoltre, il nome di una stampante in CUPS.</td></tr>
-  <tr><td><strong>Stampa grezza</strong></td><td>Invio di comandi stampante direttamente a una stampante compatibile. ZPL e TSPL non elaborati richiedono una coda CUPS non elaborata su Linux o una coda Windows che accetta lavori RAW.</td></tr>
+  <tr><td><strong>Stampa grezza</strong></td><td>Invio di comandi stampante direttamente a una stampante compatibile. ZPL e TSPL non elaborati richiedono una coda CUPS non elaborata su Linux o una coda Windows che accetta lavori RAW. Su macOS, usa una coda CUPS raw, come su Linux.</td></tr>
   <tr><td><strong>Stampa ruotata</strong></td><td>Un'opzione di Editor etichette: progetta un'etichetta su un lato in modo che il contenuto ampio si legga diritto e ruotala di 90° quando viene stampata in modo che si adatti allo stock di etichette caricato.</td></tr>
   <tr><td><strong>Numero di serie</strong></td><td>Un numero di conteggio stampato con <code>${serial}</code>.</td></tr>
   <tr><td><strong>SSCC</strong></td><td>Codice seriale del contenitore di spedizione: un numero di 18 cifre che identifica un pallet o un pacco.</td></tr>
@@ -49,13 +49,13 @@ summary: Spiegazioni in linguaggio semplice dei termini relativi alla stampa e a
 
 <h2>Domande frequenti</h2>
 <h3>La stampa termica funziona con la mia stampante?</h3>
-<p>Se la tua stampante è configurata in CUPS su Linux o nelle impostazioni della stampante Windows e il driver offre il formato della carta o dell'etichetta, selezionalo nel Centro Stampa. Per le stampanti laser o a getto d'inchiostro, viene offerto ogni formato carta supportato dalla stampante, come Lettera, Legale o A4; puoi stampare un'etichetta per pagina oppure utilizzare <strong>File → Stampa su un foglio…</strong> per inserire più etichette su una pagina. ZPL Raw necessita di una stampante che comprenda ZPL e di una coda che accetti lavori Raw.</p>
+<p>Se la tua stampante è configurata in CUPS su Linux o nelle impostazioni della stampante Windows e il driver offre il formato della carta o dell'etichetta, selezionalo nel Centro Stampa. Per le stampanti laser o a getto d'inchiostro, viene offerto ogni formato carta supportato dalla stampante, come Lettera, Legale o A4; puoi stampare un'etichetta per pagina oppure utilizzare <strong>File → Stampa su un foglio…</strong> per inserire più etichette su una pagina. ZPL Raw necessita di una stampante che comprenda ZPL e di una coda che accetti lavori Raw. Su un Mac, aggiungi prima la stampante in <strong>Impostazioni di Sistema → Stampanti e scanner</strong>.</p>
 <h3>È possibile stampare le spese di spedizione?</h3>
 <p>No. ThermalPrint prepara e stampa le etichette. Non acquista spese di spedizione, non crea numeri di tracciabilità e non si collega agli account del corriere o del marketplace.</p>
 <h3>Perché l'anteprima è diversa dall'etichetta stampata?</h3>
 <p>L'anteprima mostra esattamente ciò che viene inviato. Le differenze derivano dalla stampante: calibrazione, intensità, margini o rotolo caricato. Utilizza il <a href="print-center.html#alignment-and-printer-profiles">test di allineamento</a> e stampa un'etichetta prima di un rotolo.</p>
 <h3>È gratuito?</h3>
-<p>Sì. ThermalPrint è gratuito su Linux e Windows, dove la versione di Microsoft Store non ha prezzo, né prova né nulla da sbloccare. Il suo codice sorgente è aperto sotto la licenza MIT su entrambe le piattaforme, creato da Alexis Rios-Negron. Se ti è stato utile valuta la possibilità di <a href="https://paypal.me/AlexisRios">una donazione di qualsiasi importo tramite PayPal</a>. Vedi <a href="index.html#support">Supporto ThermalPrint</a> per altri modi di aiutarti.</p>
+<p>Sì. ThermalPrint è gratuito su Linux, macOS e Windows, dove la versione di Microsoft Store non ha prezzo, né prova né nulla da sbloccare. Il suo codice sorgente è aperto sotto la licenza MIT su tutte le piattaforme, creato da Alexis Rios-Negron. Se ti è stato utile valuta la possibilità di <a href="https://paypal.me/AlexisRios">una donazione di qualsiasi importo tramite PayPal</a>. Vedi <a href="index.html#support">Supporto ThermalPrint</a> per altri modi di aiutarti.</p>
 <h3>Posso creare un'etichetta lunga quanto il suo contenuto?</h3>
 <p>Sì: seleziona <strong>Lunghezza automatica (rotolo continuo)</strong> nella scheda <strong>Etichetta</strong> del pannello delle proprietà. Vedi <a href="designer.html#labels-with-no-fixed-length">Etichette senza lunghezza fissa</a>.</p>
 <h3>Come faccio a stampare 100 etichette numerate?</h3>

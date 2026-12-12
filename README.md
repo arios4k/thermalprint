@@ -92,6 +92,8 @@ ThermalPrint for Mac is free and is one app for Apple Silicon and Intel Macs, on
 
 The app is not yet signed with an Apple Developer ID, so the first time you open it macOS says it could not verify it. Click **Done**, then open **System Settings → Privacy & Security** and click **Open Anyway** next to the message about ThermalPrint, and confirm. You do this once. On macOS 14 and earlier you can instead Control-click the app and choose **Open**. [Mac setup guide](https://arios4k.github.io/thermalprint/manual/install.html#macos)
 
+<img src="docs/screenshots/macos-home.jpg" width="700" alt="ThermalPrint on macOS, with the native red, yellow, and green window buttons in its title bar">
+
 Add your printer in **System Settings → Printers & Scanners**; ThermalPrint prints through CUPS, built into macOS. Shortcuts use **⌘** where the manual says Ctrl. Assist Crop needs Tesseract (`brew install tesseract` with [Homebrew](https://brew.sh)).
 
 To update, download the new disk image and drag ThermalPrint to Applications again; settings and designs stay. Once a day the Mac app looks on GitHub for a newer version and, when there is one, shows a **Version … is available** button in the title bar that opens the download page. It never installs anything by itself, and **☰ → Check for updates** turns the check off.

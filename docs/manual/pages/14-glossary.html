@@ -17,7 +17,7 @@ summary: Plain-language explanations of the printing and barcode terms, and comm
   <tr><td><strong>Confinement</strong></td><td>The sandbox a Snap runs in, which limits what files and devices it can reach.</td></tr>
   <tr><td><strong>Copies</strong></td><td>How many identical labels to print for each label.</td></tr>
   <tr><td><strong>CSV</strong></td><td>A plain text table with values separated by commas (or semicolons or tabs). Spreadsheet programs export it.</td></tr>
-  <tr><td><strong>CUPS</strong></td><td>The Common UNIX Printing System: the standard Linux service that manages printers and print jobs. ThermalPrint prints through it.</td></tr>
+  <tr><td><strong>CUPS</strong></td><td>The Common UNIX Printing System: the standard Linux service that manages printers and print jobs. ThermalPrint prints through it. macOS uses it too.</td></tr>
   <tr><td><strong>Data Matrix</strong></td><td>A small square 2D barcode, good for tiny labels.</td></tr>
   <tr><td><strong>Design</strong></td><td>A label you created in the Label Designer, saved as a <code>.thermalprint</code> file.</td></tr>
   <tr><td><strong>DPI</strong></td><td>Dots per inch: how many printed dots fit in an inch. Common thermal printers are 203 or 300 DPI.</td></tr>
@@ -35,7 +35,7 @@ summary: Plain-language explanations of the printing and barcode terms, and comm
   <tr><td><strong>QR code</strong></td><td>A square 2D barcode that can hold web addresses and text.</td></tr>
   <tr><td><strong>Quiet zone</strong></td><td>The blank margin around a barcode that a scanner needs to find its edges.</td></tr>
   <tr><td><strong>Queue (print queue)</strong></td><td>The list of labels waiting to print in Import &amp; Convert. Also, a printer's name in CUPS.</td></tr>
-  <tr><td><strong>Raw printing</strong></td><td>Sending printer commands directly to a compatible printer. Raw ZPL and TSPL require a raw CUPS queue on Linux or a Windows queue that accepts RAW jobs.</td></tr>
+  <tr><td><strong>Raw printing</strong></td><td>Sending printer commands directly to a compatible printer. Raw ZPL and TSPL require a raw CUPS queue on Linux or a Windows queue that accepts RAW jobs. On macOS, use a raw CUPS queue as on Linux.</td></tr>
   <tr><td><strong>Rotated printing</strong></td><td>A Label Designer option: design a label on its side so wide content reads straight, and rotate it 90° when it prints so it fits the label stock as loaded.</td></tr>
   <tr><td><strong>Serial number</strong></td><td>A counting number printed with <code>${serial}</code>.</td></tr>
   <tr><td><strong>SSCC</strong></td><td>Serial Shipping Container Code: an 18-digit number that identifies one pallet or parcel.</td></tr>
@@ -49,13 +49,13 @@ summary: Plain-language explanations of the printing and barcode terms, and comm
 
 <h2>Frequently asked questions</h2>
 <h3>Does ThermalPrint work with my printer?</h3>
-<p>If your printer is configured in CUPS on Linux or in Windows printer settings, and the driver offers your paper or label size, choose it in Print Center. For laser or inkjet printers, every paper size the printer supports is offered, such as Letter, Legal, or A4; you can print one label per page, or use <strong>File → Print on a sheet…</strong> to put several labels on one page. Raw ZPL needs a printer that understands ZPL and a queue that accepts raw jobs.</p>
+<p>If your printer is configured in CUPS on Linux or in Windows printer settings, and the driver offers your paper or label size, choose it in Print Center. For laser or inkjet printers, every paper size the printer supports is offered, such as Letter, Legal, or A4; you can print one label per page, or use <strong>File → Print on a sheet…</strong> to put several labels on one page. Raw ZPL needs a printer that understands ZPL and a queue that accepts raw jobs. On a Mac, add the printer in <strong>System Settings → Printers &amp; Scanners</strong> first.</p>
 <h3>Can it print postage?</h3>
 <p>No. ThermalPrint prepares and prints labels. It does not buy postage or create tracking numbers, and it does not connect to carrier or marketplace accounts.</p>
 <h3>Why does the preview differ from my printed label?</h3>
 <p>The preview shows exactly what is sent. Differences come from the printer: its calibration, darkness, margins, or the loaded roll. Use the <a href="print-center.html#alignment-and-printer-profiles">alignment test</a> and print one label before a roll.</p>
 <h3>Is it free?</h3>
-<p>Yes. ThermalPrint is free on Linux and on Windows, where the Microsoft Store version has no price, no trial, and nothing to unlock. Its source code is open under the MIT license on both platforms, created by Alexis Rios-Negron. If it has been useful to you, please consider <a href="https://paypal.me/AlexisRios">a donation of any amount through PayPal</a>. See <a href="index.html#support">Support ThermalPrint</a> for other ways to help.</p>
+<p>Yes. ThermalPrint is free on Linux, on macOS, and on Windows, where the Microsoft Store version has no price, no trial, and nothing to unlock. Its source code is open under the MIT license on every platform, created by Alexis Rios-Negron. If it has been useful to you, please consider <a href="https://paypal.me/AlexisRios">a donation of any amount through PayPal</a>. See <a href="index.html#support">Support ThermalPrint</a> for other ways to help.</p>
 <h3>Can I make a label as long as its content?</h3>
 <p>Yes: tick <strong>Auto-length (continuous roll)</strong> on the <strong>Label</strong> tab of the properties panel. See <a href="designer.html#labels-with-no-fixed-length">Labels with no fixed length</a>.</p>
 <h3>How do I print 100 numbered labels?</h3>

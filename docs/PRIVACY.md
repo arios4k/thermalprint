@@ -1,8 +1,8 @@
 # ThermalPrint Privacy Policy
 
-Effective: November 23, 2026
+Effective: December 12, 2026
 
-ThermalPrint is a local desktop application for designing, preparing, and printing labels. The application and this policy apply to both the Windows and Linux editions.
+ThermalPrint is a local desktop application for designing, preparing, and printing labels. The application and this policy apply to the Windows, macOS, and Linux editions.
 
 ## Data processing
 
@@ -23,6 +23,8 @@ The app may read printer names and settings and the contents of a watch folder s
 ## Network access
 
 ThermalPrint does not send local document or label content to the project developer. A user-initiated request may open a browser for the project website, source repository, user manual, issue tracker, or optional PayPal donation page. Those services are governed by their own privacy policies.
+
+The macOS edition checks for a newer version at most once a day. It asks GitHub (api.github.com) for the version number of the latest ThermalPrint release; like any web request, this shows GitHub your IP address and the app version. No document, design, or personal data is sent. The check can be turned off in the main menu with **Check for updates**. The Windows and Linux editions do not make this request; they are updated by the Microsoft Store and your package manager.
 
 ## Third-party services
 

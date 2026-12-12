@@ -17,7 +17,7 @@ summary: Explicaciones en lenguaje sencillo sobre los términos de impresión y 
   <tr><td><strong>Confinamiento</strong></td><td>La zona de pruebas en la que se ejecuta un Snap, que limita los archivos y dispositivos a los que puede acceder.</td></tr>
   <tr><td><strong>Copias</strong></td><td>Cuántas etiquetas idénticas imprimir para cada etiqueta.</td></tr>
   <tr><td><strong>CSV</strong></td><td>Una tabla de texto sin formato con valores separados por comas (o punto y coma o tabulaciones). Los programas de hoja de cálculo lo exportan.</td></tr>
-  <tr><td><strong>TAZAS</strong></td><td>El sistema de impresión común UNIX: el servicio estándar de Linux que administra impresoras y trabajos de impresión. ThermalPrint imprime a través de él.</td></tr>
+  <tr><td><strong>TAZAS</strong></td><td>El sistema de impresión común UNIX: el servicio estándar de Linux que administra impresoras y trabajos de impresión. ThermalPrint imprime a través de él. macOS también lo usa.</td></tr>
   <tr><td><strong>Matriz de datos</strong></td><td>Un pequeño código de barras cuadrado 2D, ideal para etiquetas pequeñas.</td></tr>
   <tr><td><strong>Diseño</strong></td><td>Una etiqueta que creó en Diseñador de etiquetas, guardada como un archivo <code>.thermalprint</code>.</td></tr>
   <tr><td><strong>DPI</strong></td><td>Puntos por pulgada: cuántos puntos impresos caben en una pulgada. Las impresoras térmicas comunes son de 203 o 300 DPI.</td></tr>
@@ -35,7 +35,7 @@ summary: Explicaciones en lenguaje sencillo sobre los términos de impresión y 
   <tr><td><strong>Código QR</strong></td><td>Un código de barras cuadrado 2D que puede contener direcciones web y texto.</td></tr>
   <tr><td><strong>Zona tranquila</strong></td><td>El margen en blanco alrededor de un código de barras que un escáner necesita para encontrar sus bordes.</td></tr>
   <tr><td><strong>Cola (cola de impresión)</strong></td><td>La lista de etiquetas en espera de imprimirse en Importar y Convertir. Además, el nombre de una impresora en CUPS.</td></tr>
-  <tr><td><strong>Impresión en bruto</strong></td><td>Envío de comandos de impresora directamente a una impresora compatible. Raw ZPL y TSPL requieren una cola CUPS sin procesar en Linux o una cola de Windows que acepte trabajos RAW.</td></tr>
+  <tr><td><strong>Impresión en bruto</strong></td><td>Envío de comandos de impresora directamente a una impresora compatible. Raw ZPL y TSPL requieren una cola CUPS sin procesar en Linux o una cola de Windows que acepte trabajos RAW. En macOS, use una cola CUPS sin procesar, como en Linux.</td></tr>
   <tr><td><strong>Impresión rotada</strong></td><td>Una opción de Diseñador de etiquetas: diseñe una etiqueta de lado para que el contenido ancho se lea derecho y gírela 90° cuando se imprima para que se ajuste al material de etiquetas cargado.</td></tr>
   <tr><td><strong>Número de serie</strong></td><td>Un número de conteo impreso con <code>${serial}</code>.</td></tr>
   <tr><td><strong>SSCC</strong></td><td>Código de serie del contenedor de envío: un número de 18 dígitos que identifica un palé o paquete.</td></tr>
@@ -49,13 +49,13 @@ summary: Explicaciones en lenguaje sencillo sobre los términos de impresión y 
 
 <h2>Preguntas frecuentes</h2>
 <h3>¿Funciona ThermalPrint con mi impresora?</h3>
-<p>Si su impresora está configurada en CUPS en Linux o en la configuración de impresora de Windows y el controlador ofrece su tamaño de papel o etiqueta, selecciónelo en el Centro de impresión. Para impresoras láser o de inyección de tinta, se ofrecen todos los tamaños de papel que admite la impresora, como Carta, Legal o A4; puede imprimir una etiqueta por página o usar <strong>Archivo → Imprimir en una hoja…</strong> para colocar varias etiquetas en una página. Raw ZPL necesita una impresora que comprenda ZPL y una cola que acepte trabajos sin procesar.</p>
+<p>Si su impresora está configurada en CUPS en Linux o en la configuración de impresora de Windows y el controlador ofrece su tamaño de papel o etiqueta, selecciónelo en el Centro de impresión. Para impresoras láser o de inyección de tinta, se ofrecen todos los tamaños de papel que admite la impresora, como Carta, Legal o A4; puede imprimir una etiqueta por página o usar <strong>Archivo → Imprimir en una hoja…</strong> para colocar varias etiquetas en una página. Raw ZPL necesita una impresora que comprenda ZPL y una cola que acepte trabajos sin procesar. En un Mac, añada primero la impresora en <strong>Ajustes del Sistema → Impresoras y escáneres</strong>.</p>
 <h3>¿Puede imprimir envíos?</h3>
 <p>No. ThermalPrint prepara e imprime etiquetas. No compra envíos ni crea números de seguimiento, y no se conecta a cuentas de operador o mercado.</p>
 <h3>¿Por qué la vista previa difiere de mi etiqueta impresa?</h3>
 <p>La vista previa muestra exactamente lo que se envía. Las diferencias vienen de la impresora: su calibración, oscuridad, márgenes o el rollo cargado. Utilice la <a href="print-center.html#alignment-and-printer-profiles">prueba de alineación</a> e imprima una etiqueta antes del rollo.</p>
 <h3>¿Es gratis?</h3>
-<p>Sí. ThermalPrint es gratuito en Linux y Windows, donde la versión de Microsoft Store no tiene precio, ni prueba, ni nada que desbloquear. Su código fuente está abierto bajo licencia MIT en ambas plataformas, creado por Alexis Ríos-Negron. Si te ha sido útil, considera <a href="https://paypal.me/AlexisRios">una donación de cualquier monto a través de PayPal</a>. Consulte <a href="index.html#support">Soporte ThermalPrint</a> para conocer otras formas de ayudar.</p>
+<p>Sí. ThermalPrint es gratuito en Linux, macOS y Windows, donde la versión de Microsoft Store no tiene precio, ni prueba, ni nada que desbloquear. Su código fuente está abierto bajo licencia MIT en todas las plataformas, creado por Alexis Ríos-Negron. Si te ha sido útil, considera <a href="https://paypal.me/AlexisRios">una donación de cualquier monto a través de PayPal</a>. Consulte <a href="index.html#support">Soporte ThermalPrint</a> para conocer otras formas de ayudar.</p>
 <h3>¿Puedo hacer una etiqueta tan larga como su contenido?</h3>
 <p>Sí: marca <strong>Longitud automática (rollo continuo)</strong> en la pestaña <strong>Etiqueta</strong> del panel de propiedades. Ver <a href="designer.html#labels-with-no-fixed-length">Etiquetas sin longitud fija</a>.</p>
 <h3>¿Cómo imprimo 100 etiquetas numeradas?</h3>

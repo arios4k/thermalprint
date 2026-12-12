@@ -94,7 +94,7 @@ ThermalPrint keeps proportions, centers content, and adds a crop buffer to help 
 
 ## 🖨️ CUPS and printer setup
 
-ThermalPrint uses the Linux CUPS client programs rather than brand-specific printer commands. It queries printer queues with `lpstat` and supported options with `lpoptions -l`. The selected output is sent through `lp` as a one-page PDF, with CUPS scaling disabled and the selected media and copy count supplied as job options.
+On Linux and macOS, ThermalPrint uses the CUPS client programs rather than brand-specific printer commands. It queries printer queues with `lpstat` and supported options with `lpoptions -l`. The selected output is sent through `lp` as a one-page PDF, with CUPS scaling disabled and the selected media and copy count supplied as job options.
 
 1. Add your printer in your desktop's printer settings or CUPS administration interface.
 2. Confirm the queue advertises the paper you loaded (for example, a 4 × 6 media choice). Select **Custom** only if the driver advertises it; ThermalPrint sends the exact output dimensions in millimeters.
