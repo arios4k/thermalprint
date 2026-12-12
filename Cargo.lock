@@ -3669,7 +3669,7 @@ dependencies = [
 
 [[package]]
 name = "thermalprint"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "barcoders",
@@ -3684,6 +3684,8 @@ dependencies = [
  "fontdue",
  "fs2",
  "image",
+ "objc2 0.6.5",
+ "objc2-foundation 0.3.2",
  "pdfium-render",
  "png",
  "qrcode",
@@ -3699,6 +3701,7 @@ dependencies = [
  "tray-icon",
  "windows",
  "windows-sys 0.61.2",
+ "winit",
  "zbus",
 ]
 

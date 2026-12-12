@@ -2,6 +2,8 @@
 
 use thermalprint::ui::ThermalPrint;
 fn main() -> eframe::Result {
+    #[cfg(target_os = "macos")]
+    thermalprint::macos::add_homebrew_to_path();
     // File managers start `thermalprint --thumbnail IN OUT SIZE`: no window, no logging setup.
     let args: Vec<String> = std::env::args().collect();
     if let Some(code) = thermalprint::thumbnail::run_from_args(&args) {
@@ -52,14 +54,32 @@ fn main() -> eframe::Result {
         })
         .filter(|[w, h]| (400. ..=3000.).contains(w) && (400. ..=3000.).contains(h))
         .unwrap_or([1240., 840.]);
+    let viewport = eframe::egui::ViewportBuilder::default()
+        .with_app_id(app_id)
+        .with_inner_size(size)
+        .with_min_inner_size([760.0, 560.0])
+        .with_icon(icon);
+    // ThermalPrint draws its own title bar. macOS keeps the native frame, with the content
+    // drawn under a transparent title bar, so its own window buttons stay at the left.
+    let viewport = if cfg!(target_os = "macos") {
+        viewport
+            .with_fullsize_content_view(true)
+            .with_titlebar_shown(false)
+            .with_title_shown(false)
+    } else {
+        viewport.with_decorations(false)
+    };
     let options = eframe::NativeOptions {
         persist_window: std::env::var_os("THERMALPRINT_SCREENSHOTS").is_none(),
-        viewport: eframe::egui::ViewportBuilder::default()
-            .with_app_id(app_id)
-            .with_decorations(false)
-            .with_inner_size(size)
-            .with_min_inner_size([760.0, 560.0])
-            .with_icon(icon),
+        viewport,
+        #[cfg(target_os = "macos")]
+        event_loop_builder: Some(Box::new(|builder| {
+            use winit::platform::macos::EventLoopBuilderExtMacOS;
+            // The default menu's Quit ends the process at once, skipping the prompt to
+            // save a changed design. ⌘Q is handled by the app instead.
+            builder.with_default_menu(false);
+            thermalprint::macos::install();
+        })),
         ..Default::default()
     };
     eframe::run_native(

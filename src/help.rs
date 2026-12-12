@@ -12,7 +12,7 @@ pub const TERMS: &[(&str, &str)] = &[
     #[cfg(unix)]
     (
         "CUPS",
-        "Common UNIX Printing System: Linux’s printing service. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: the printing service on Linux and macOS. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
     ),
     (
         "DPI",

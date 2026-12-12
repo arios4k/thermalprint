@@ -162,6 +162,8 @@ pub struct ThermalPrint {
     reviewed: bool,
     drag: Option<Drag>,
     startup_file: Option<PathBuf>,
+    /// Looks for a newer release on macOS; see [`crate::updates`].
+    updates: crate::updates::Checker,
     watcher: Option<crate::watch::Watcher>,
     history: Vec<crate::history::Entry>,
     history_stamp: Option<std::time::SystemTime>,
@@ -290,6 +292,7 @@ impl ThermalPrint {
             reviewed: false,
             drag: None,
             startup_file: launch.file,
+            updates: Default::default(),
             tray: None,
             tray_ready: false,
             tray_error: None,
@@ -3935,6 +3938,28 @@ impl eframe::App for ThermalPrint {
                     self.startup_file = Some(path);
                 }
             }
+            // Finder sends opened files and Dock clicks as Apple events, not arguments.
+            #[cfg(target_os = "macos")]
+            for request in crate::macos::take_requests() {
+                self.show_window(ctx);
+                if let crate::macos::Request::Open(path) = request {
+                    self.startup_file = Some(path);
+                }
+            }
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(0, |since| since.as_secs());
+            if self.updates.poll(&mut self.settings, now) {
+                self.persist();
+            }
+            // ⌘Q quits like Quit in the main menu, so unsaved designs are still offered
+            // for saving, and background printing does not keep the app open.
+            if cfg!(target_os = "macos")
+                && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::Q))
+            {
+                self.explicit_quit = true;
+                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+            }
             self.maintain_tray(ctx);
             if self.explicit_quit
                 && !ctx.input(|i| i.viewport().close_requested())
@@ -3978,8 +4003,14 @@ impl eframe::App for ThermalPrint {
             input.events.clear();
         }
     }
-    fn ui(&mut self, ui: &mut egui::Ui, _: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        // Center macOS's own window buttons in ThermalPrint's taller title bar.
+        frame.set_traffic_lights_position(
+            &ctx,
+            egui::Rangef::new(0., window_chrome::HEADER_HEIGHT),
+            window_chrome::TRAFFIC_LIGHTS_MARGIN,
+        );
         self.reprint_confirmation(&ctx);
         // Errors are also shown as a message that stays until it has been read.
         if self.error && self.status != self.last_error {
@@ -4083,6 +4114,8 @@ impl eframe::App for ThermalPrint {
                     Vec2::new(ui.max_rect().width(), window_chrome::HEADER_HEIGHT),
                 );
                 window_chrome::drag_area(ui, bar);
+                // macOS keeps its native window buttons at the left end of the bar.
+                let lead = window_chrome::LEADING_INSET;
                 let menu_center = if navigation_width > 0. {
                     let side =
                         Rect::from_min_size(bar.min, Vec2::new(navigation_width, bar.height()));
@@ -4093,25 +4126,36 @@ impl eframe::App for ThermalPrint {
                         ui.visuals().widgets.noninteractive.bg_stroke,
                     );
                     if self.settings.navigation_collapsed {
-                        side.center()
+                        if lead > 0. {
+                            Pos2::new(bar.left() + lead + 20., bar.center().y)
+                        } else {
+                            side.center()
+                        }
                     } else {
-                        window_chrome::title_text(
-                            ui,
-                            Pos2::new(side.left() + 18., side.center().y),
-                            "ThermalPrint",
-                        );
+                        // The window buttons leave no room for the name on macOS.
+                        if lead == 0. {
+                            window_chrome::title_text(
+                                ui,
+                                Pos2::new(side.left() + 18., side.center().y),
+                                "ThermalPrint",
+                            );
+                        }
                         Pos2::new(side.right() - 24., side.center().y)
                     }
                 } else {
-                    Pos2::new(bar.left() + 24., bar.center().y)
+                    Pos2::new(bar.left() + lead + 24., bar.center().y)
                 };
                 let content = Rect::from_min_max(
                     Pos2::new(bar.left() + navigation_width, bar.top()),
                     bar.max,
                 );
+                let mut title_left = content.left() + 18.;
+                if lead > 0. {
+                    title_left = title_left.max(menu_center.x + 30.);
+                }
                 window_chrome::title_text(
                     ui,
-                    Pos2::new(content.left() + 18., content.center().y),
+                    Pos2::new(title_left, content.center().y),
                     crate::i18n::tr(page_title),
                 );
                 let controls_left = window_chrome::controls(ui, bar);
@@ -4174,6 +4218,19 @@ impl eframe::App for ThermalPrint {
                         theme::apply(&ctx, self.settings.compact_layout);
                         self.persist();
                     }
+                    if crate::updates::ENABLED
+                        && ui
+                            .checkbox(
+                                &mut self.settings.check_for_updates,
+                                crate::i18n::tr("Check for updates"),
+                            )
+                            .on_hover_text(crate::i18n::tr(
+                                "Once a day, look on GitHub for a newer version of ThermalPrint",
+                            ))
+                            .changed()
+                    {
+                        self.persist();
+                    }
                     ui.separator();
                     if crate::designer_ui::icon_button(ui, "Quit", crate::i18n::tr("Quit"))
                         .clicked()
@@ -4183,12 +4240,40 @@ impl eframe::App for ThermalPrint {
                     }
                 });
 
-                let help = window_chrome::flat_button(
-                    ui,
-                    Pos2::new(controls_left - 24., bar.center().y),
-                    "Help",
-                )
-                .on_hover_text(crate::i18n::tr("Open the user manual in your browser (F1)"));
+                let help_center = Pos2::new(controls_left - 24., bar.center().y);
+                if let Some(version) =
+                    crate::updates::Checker::available(&self.settings).map(str::to_owned)
+                {
+                    let text =
+                        crate::i18n::trf!("Version {version} is available", version = version);
+                    let width = ui
+                        .painter()
+                        .layout_no_wrap(
+                            text.clone(),
+                            egui::TextStyle::Button.resolve(ui.style()),
+                            ui.visuals().text_color(),
+                        )
+                        .size()
+                        .x
+                        + 24.;
+                    let right = help_center.x - 24.;
+                    let rect = Rect::from_min_max(
+                        Pos2::new(right - width, help_center.y - 14.),
+                        Pos2::new(right, help_center.y + 14.),
+                    );
+                    let notice = ui
+                        .put(rect, egui::Button::new(text).corner_radius(14.))
+                        .on_hover_text(crate::i18n::tr(
+                            "Open the download page for the new version",
+                        ));
+                    if notice.clicked() {
+                        ctx.open_url(egui::OpenUrl::new_tab(crate::updates::RELEASE_PAGE));
+                        self.settings.dismissed_release = version;
+                        self.persist();
+                    }
+                }
+                let help = window_chrome::flat_button(ui, help_center, "Help")
+                    .on_hover_text(crate::i18n::tr("Open the user manual in your browser (F1)"));
                 ui.painter().text(
                     help.rect.center(),
                     egui::Align2::CENTER_CENTER,

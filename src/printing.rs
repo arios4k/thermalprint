@@ -20,6 +20,14 @@ mod windows;
 #[cfg(windows)]
 pub use windows::{discover, job_status, snap_connection_hint, submit_raw};
 
+/// Where the local CUPS scheduler listens. macOS runs CUPS too, with its socket elsewhere.
+#[cfg(unix)]
+const LOCAL_CUPS_SOCKET: &str = if cfg!(target_os = "macos") {
+    "/private/var/run/cupsd"
+} else {
+    "/run/cups/cups.sock"
+};
+
 pub const fn platform_message(cups: &'static str, windows: &'static str) -> &'static str {
     if cfg!(windows) { windows } else { cups }
 }
@@ -297,7 +305,7 @@ fn driver_description_from(
     let socket = match server {
         Some(path) if path.starts_with('/') => path,
         Some(_) => return None, // Never substitute a local driver for a remote server.
-        None => "/run/cups/cups.sock",
+        None => LOCAL_CUPS_SOCKET,
     };
     if allow_local_ppd && let Ok(ppd) = std::fs::read_to_string(format!("/etc/cups/ppd/{name}.ppd"))
     {

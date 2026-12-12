@@ -1,8 +1,16 @@
-//! Client-side title bar with native window-manager move/resize commands.
+//! Client-side title bar with native window-manager move/resize commands. On macOS the
+//! window keeps its native red, yellow and green buttons, drawn over the same bar.
 use eframe::egui::{self, Pos2, Rect, Sense, Stroke, StrokeKind, Vec2};
 
 /// Height of the client-side title bar.
 pub(super) const HEADER_HEIGHT: f32 = 46.;
+
+/// Room kept free at the left end of the title bar for the native buttons. macOS keeps its
+/// own red, yellow and green buttons there; other systems get ThermalPrint's at the right.
+pub(super) const LEADING_INSET: f32 = if cfg!(target_os = "macos") { 78. } else { 0. };
+
+/// Where the native macOS buttons sit: centered in the title bar, this far from the left.
+pub(super) const TRAFFIC_LIGHTS_MARGIN: f32 = 18.;
 
 /// Makes `rect` move the window when dragged and maximize it when double-clicked.
 /// Widgets placed on top of it afterwards keep their own clicks.
@@ -54,8 +62,13 @@ pub(super) fn flat_button(ui: &mut egui::Ui, center: Pos2, label: &str) -> egui:
 
 /// The minimize, maximize and close buttons at the right end of `bar`, drawn the way
 /// the platform does: Windows' wide caption buttons, the close one turning red, or small
-/// rounded squares elsewhere. Returns the left edge of the group.
+/// rounded squares on Linux. Returns the left edge of the group. On macOS the native
+/// buttons stay at the left, so nothing is drawn and the group is empty.
 pub(super) fn controls(ui: &mut egui::Ui, bar: Rect) -> f32 {
+    // macOS draws its own buttons at the left; see `LEADING_INSET`.
+    if cfg!(target_os = "macos") {
+        return bar.right();
+    }
     let maximized = ui.ctx().input(|i| i.viewport().maximized.unwrap_or(false));
     let windows = cfg!(windows);
     // Windows' caption buttons fill the bar and touch each other.
@@ -179,6 +192,10 @@ fn resize_direction(rect: Rect, pos: Pos2) -> Option<egui::ResizeDirection> {
 }
 
 pub(super) fn resize_edges(ctx: &egui::Context) {
+    // macOS windows keep their native frame, which already resizes from every edge.
+    if cfg!(target_os = "macos") {
+        return;
+    }
     if ctx.input(|i| {
         i.viewport().maximized.unwrap_or(false) || i.viewport().fullscreen.unwrap_or(false)
     }) {

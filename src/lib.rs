@@ -14,6 +14,8 @@ pub mod history;
 pub mod i18n;
 mod label_check;
 pub mod layout;
+#[cfg(target_os = "macos")]
+pub mod macos;
 pub mod maxicode;
 pub mod printing;
 pub mod process;
@@ -27,6 +29,7 @@ pub mod symbols;
 pub mod thumbnail;
 pub mod tspl;
 pub mod ui;
+pub mod updates;
 pub mod user_templates;
 pub mod watch;
 pub mod zpl;

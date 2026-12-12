@@ -17,7 +17,7 @@ summary: Erklärungen in einfacher Sprache zu den Druck- und Barcode-Begriffen s
   <tr><td><strong>Einsperrung</strong></td><td>Die Sandbox, in der ein Snap ausgeführt wird, begrenzt die Anzahl der Dateien und Geräte, die er erreichen kann.</td></tr>
   <tr><td><strong>Kopien</strong></td><td>Wie viele identische Etiketten für jedes Etikett gedruckt werden sollen.</td></tr>
   <tr><td><strong>CSV</strong></td><td>Eine reine Texttabelle mit durch Kommas (oder Semikolons oder Tabulatoren) getrennten Werten. Tabellenkalkulationsprogramme exportieren es.</td></tr>
-  <tr><td><strong>TASSEN</strong></td><td>Das Common UNIX Printing System: der Standard-Linux-Dienst, der Drucker und Druckaufträge verwaltet. ThermalPrint druckt hindurch.</td></tr>
+  <tr><td><strong>TASSEN</strong></td><td>Das Common UNIX Printing System: der Standard-Linux-Dienst, der Drucker und Druckaufträge verwaltet. ThermalPrint druckt hindurch. macOS verwendet es ebenfalls.</td></tr>
   <tr><td><strong>Datenmatrix</strong></td><td>Ein kleiner quadratischer 2D-Barcode, gut für kleine Etiketten.</td></tr>
   <tr><td><strong>Design</strong></td><td>Ein Etikett, das Sie im Etiketten-Designer erstellt und als <code>.thermalprint</code>-Datei gespeichert haben.</td></tr>
   <tr><td><strong>DPI</strong></td><td>Punkte pro Zoll: Wie viele gedruckte Punkte passen in einen Zoll? Gängige Thermodrucker haben 203 oder 300 DPI.</td></tr>
@@ -35,7 +35,7 @@ summary: Erklärungen in einfacher Sprache zu den Druck- und Barcode-Begriffen s
   <tr><td><strong>QR-Code</strong></td><td>Ein quadratischer 2D-Barcode, der Webadressen und Text enthalten kann.</td></tr>
   <tr><td><strong>Ruhezone</strong></td><td>Der leere Rand um einen Barcode, den ein Scanner benötigt, um seine Kanten zu finden.</td></tr>
   <tr><td><strong>Warteschlange (Druckwarteschlange)</strong></td><td>Die Liste der Etiketten, die in Importieren auf den Druck warten. Außerdem ein Druckername in CUPS.</td></tr>
-  <tr><td><strong>Rohdruck</strong></td><td>Druckerbefehle direkt an einen kompatiblen Drucker senden. Raw ZPL und TSPL erfordern eine Raw-CUPS-Warteschlange unter Linux oder eine Windows-Warteschlange, die RAW-Jobs akzeptiert.</td></tr>
+  <tr><td><strong>Rohdruck</strong></td><td>Druckerbefehle direkt an einen kompatiblen Drucker senden. Raw ZPL und TSPL erfordern eine Raw-CUPS-Warteschlange unter Linux oder eine Windows-Warteschlange, die RAW-Jobs akzeptiert. Unter macOS verwenden Sie wie unter Linux eine Raw-CUPS-Warteschlange.</td></tr>
   <tr><td><strong>Gedrehtes Drucken</strong></td><td>Eine Etikettendesigner-Option: Entwerfen Sie ein Etikett auf der Seite, sodass der breite Inhalt gerade gelesen werden kann, und drehen Sie es beim Drucken um 90°, damit es in das geladene Etikettenmaterial passt.</td></tr>
   <tr><td><strong>Seriennummer</strong></td><td>Eine mit <code>${serial}</code> gedruckte Zählzahl.</td></tr>
   <tr><td><strong>SSCC</strong></td><td>Serieller Versandbehältercode: eine 18-stellige Nummer, die eine Palette oder ein Paket identifiziert.</td></tr>
@@ -49,13 +49,13 @@ summary: Erklärungen in einfacher Sprache zu den Druck- und Barcode-Begriffen s
 
 <h2>Häufig gestellte Fragen</h2>
 <h3>Funktioniert ThermalPrint mit meinem Drucker?</h3>
-<p>Wenn Ihr Drucker in CUPS unter Linux oder in den Windows-Druckereinstellungen konfiguriert ist und der Treiber Ihr Papier- oder Etikettenformat anbietet, wählen Sie es im Druckcenter aus. Für Laser- oder Tintenstrahldrucker wird jedes vom Drucker unterstützte Papierformat angeboten, z. B. Letter, Legal oder A4; Sie können ein Etikett pro Seite drucken oder <strong>Datei → Auf ein Blatt drucken…</strong> verwenden, um mehrere Etiketten auf einer Seite anzubringen. Raw ZPL benötigt einen Drucker, der ZPL versteht, und eine Warteschlange, die Raw-Jobs akzeptiert.</p>
+<p>Wenn Ihr Drucker in CUPS unter Linux oder in den Windows-Druckereinstellungen konfiguriert ist und der Treiber Ihr Papier- oder Etikettenformat anbietet, wählen Sie es im Druckcenter aus. Für Laser- oder Tintenstrahldrucker wird jedes vom Drucker unterstützte Papierformat angeboten, z. B. Letter, Legal oder A4; Sie können ein Etikett pro Seite drucken oder <strong>Datei → Auf ein Blatt drucken…</strong> verwenden, um mehrere Etiketten auf einer Seite anzubringen. Raw ZPL benötigt einen Drucker, der ZPL versteht, und eine Warteschlange, die Raw-Jobs akzeptiert. Auf einem Mac fügen Sie den Drucker zuerst unter <strong>Systemeinstellungen → Drucker &amp; Scanner</strong> hinzu.</p>
 <h3>Kann es Porto drucken?</h3>
 <p>Nein. ThermalPrint bereitet Etiketten vor und druckt sie. Es wird kein Porto gekauft, es werden keine Sendungsverfolgungsnummern erstellt und es wird keine Verbindung zu Anbieter- oder Marktplatzkonten hergestellt.</p>
 <h3>Warum unterscheidet sich die Vorschau von meinem gedruckten Etikett?</h3>
 <p>Die Vorschau zeigt genau, was gesendet wird. Unterschiede ergeben sich aus dem Drucker: seiner Kalibrierung, der Dunkelheit, den Rändern oder der eingelegten Rolle. Verwenden Sie den <a href="print-center.html#alignment-and-printer-profiles">Ausrichtungstest</a> und drucken Sie ein Etikett vor einer Rolle.</p>
 <h3>Ist es kostenlos?</h3>
-<p>Ja. ThermalPrint ist unter Linux und Windows kostenlos, während die Microsoft Store-Version keinen Preis, keine Testversion und nichts zum Freischalten hat. Der Quellcode ist unter der MIT-Lizenz auf beiden Plattformen offen und wurde von Alexis Rios-Negron erstellt. Wenn es für Sie nützlich war, denken Sie bitte über eine <a href="https://paypal.me/AlexisRios">Spende in beliebiger Höhe über PayPal</a> nach. Weitere Möglichkeiten zur Unterstützung finden Sie unter <a href="index.html#support">ThermalPrint unterstützen</a>.</p>
+<p>Ja. ThermalPrint ist unter Linux, macOS und Windows kostenlos, während die Microsoft Store-Version keinen Preis, keine Testversion und nichts zum Freischalten hat. Der Quellcode ist unter der MIT-Lizenz auf allen Plattformen offen und wurde von Alexis Rios-Negron erstellt. Wenn es für Sie nützlich war, denken Sie bitte über eine <a href="https://paypal.me/AlexisRios">Spende in beliebiger Höhe über PayPal</a> nach. Weitere Möglichkeiten zur Unterstützung finden Sie unter <a href="index.html#support">ThermalPrint unterstützen</a>.</p>
 <h3>Kann ich ein Etikett erstellen, das so lang ist wie sein Inhalt?</h3>
 <p>Ja: Aktivieren Sie <strong>Automatische Länge (kontinuierliche Rolle)</strong> auf der Registerkarte <strong>Beschriftung</strong> des Eigenschaftenfensters. Siehe <a href="designer.html#labels-with-no-fixed-length">Etiketten ohne feste Länge</a>.</p>
 <h3>Wie drucke ich 100 nummerierte Etiketten?</h3>

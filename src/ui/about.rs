@@ -3,9 +3,9 @@ use eframe::egui::{self, Color32, RichText, Vec2};
 
 /// Icons for the author's other apps, shown in the "More from the author" card.
 pub(super) struct AppIcons {
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     pub voltkit: egui::TextureHandle,
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     pub battery_health_center: egui::TextureHandle,
 }
 
@@ -20,7 +20,7 @@ impl AppIcons {
                 priority: egui::epaint::text::FontPriority::Highest,
             }],
         ));
-        #[cfg(unix)]
+        #[cfg(target_os = "linux")]
         let texture = |name: &str, bytes: &[u8]| {
             let image = image::load_from_memory(bytes)
                 .expect("bundled app icon must decode")
@@ -35,12 +35,12 @@ impl AppIcons {
             )
         };
         Self {
-            #[cfg(unix)]
+            #[cfg(target_os = "linux")]
             voltkit: texture(
                 "voltkit-icon",
                 include_bytes!("../../assets/apps/voltkit.png"),
             ),
-            #[cfg(unix)]
+            #[cfg(target_os = "linux")]
             battery_health_center: texture(
                 "battery-health-center-icon",
                 include_bytes!("../../assets/apps/battery-health-center.png"),
@@ -112,10 +112,14 @@ fn hero_details(ui: &mut egui::Ui) {
             .color(ui.visuals().strong_text_color()),
     );
     ui.label(
-        RichText::new(crate::i18n::tr(crate::printing::platform_message(
-            "Design and prepare thermal labels for Linux.",
-            crate::i18n::tr("Design and prepare thermal labels for Windows 11."),
-        )))
+        RichText::new(crate::i18n::tr(if cfg!(target_os = "macos") {
+            "Design and prepare thermal labels for macOS."
+        } else {
+            crate::printing::platform_message(
+                "Design and prepare thermal labels for Linux.",
+                "Design and prepare thermal labels for Windows 11.",
+            )
+        }))
         .weak(),
     );
     let copied = ui
@@ -262,7 +266,7 @@ fn content(ui: &mut egui::Ui, icon: &egui::TextureHandle, _apps: &AppIcons, comp
         project(ui);
         license = credits(ui);
     }
-    #[cfg(unix)]
+    #[cfg(target_os = "linux")]
     more_apps(ui, _apps);
     ui.vertical_centered(|ui| {
         ui.label(
@@ -280,7 +284,11 @@ fn tags(ui: &mut egui::Ui, dark: bool) {
         ("Print device", "Thermal labels"),
         (
             "System",
-            crate::printing::platform_message("Linux app", "Windows 11 app"),
+            if cfg!(target_os = "macos") {
+                "macOS app"
+            } else {
+                crate::printing::platform_message("Linux app", "Windows 11 app")
+            },
         ),
         ("External link", "Open source"),
     ];
@@ -371,7 +379,7 @@ fn project(ui: &mut egui::Ui) {
     });
 }
 
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 fn more_apps(ui: &mut egui::Ui, apps: &AppIcons) {
     ui.heading(
         RichText::new(crate::i18n::tr("More from the author"))
@@ -405,7 +413,7 @@ fn more_apps(ui: &mut egui::Ui, apps: &AppIcons) {
 }
 
 /// An icon with a title and subtitle that opens the app's project page.
-#[cfg(unix)]
+#[cfg(target_os = "linux")]
 fn app_link(ui: &mut egui::Ui, icon: &egui::TextureHandle, title: &str, subtitle: &str) -> bool {
     let subtitle = crate::i18n::tr(subtitle);
     const ICON: f32 = 36.;

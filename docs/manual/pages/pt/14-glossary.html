@@ -17,7 +17,7 @@ summary: Explicações em linguagem simples sobre os termos de impressão e cód
   <tr><td><strong>Confinamento</strong></td><td>A sandbox em que um Snap é executado, o que limita quais arquivos e dispositivos ele pode alcançar.</td></tr>
   <tr><td><strong>Cópias</strong></td><td>Quantas etiquetas idênticas serão impressas para cada etiqueta.</td></tr>
   <tr><td><strong>CSV</strong></td><td>Uma tabela de texto simples com valores separados por vírgulas (ou ponto e vírgula ou tabulações). Os programas de planilha exportam-no.</td></tr>
-  <tr><td><strong>COPOS</strong></td><td>O Common UNIX Printing System: o serviço padrão do Linux que gerencia impressoras e trabalhos de impressão. ThermalPrint imprime através dele.</td></tr>
+  <tr><td><strong>COPOS</strong></td><td>O Common UNIX Printing System: o serviço padrão do Linux que gerencia impressoras e trabalhos de impressão. ThermalPrint imprime através dele. O macOS também o usa.</td></tr>
   <tr><td><strong>Matriz de dados</strong></td><td>Um pequeno código de barras 2D quadrado, ideal para etiquetas minúsculas.</td></tr>
   <tr><td><strong>Design</strong></td><td>Uma etiqueta que você criou no Editor de etiquetas, salva como um arquivo <code>.thermalprint</code>.</td></tr>
   <tr><td><strong>DPI</strong></td><td>Pontos por polegada: quantos pontos impressos cabem em uma polegada. As impressoras térmicas comuns têm 203 ou 300 DPI.</td></tr>
@@ -35,7 +35,7 @@ summary: Explicações em linguagem simples sobre os termos de impressão e cód
   <tr><td><strong>Código QR</strong></td><td>Um código de barras 2D quadrado que pode conter endereços da web e texto.</td></tr>
   <tr><td><strong>Zona silenciosa</strong></td><td>A margem em branco ao redor de um código de barras que um leitor precisa para encontrar suas bordas.</td></tr>
   <tr><td><strong>Fila (fila de impressão)</strong></td><td>A lista de etiquetas aguardando para impressão em Importar e Converter. Além disso, o nome de uma impressora no CUPS.</td></tr>
-  <tr><td><strong>Impressão bruta</strong></td><td>Enviar comandos de impressora diretamente para uma impressora compatível. ZPL e TSPL brutos exigem uma fila CUPS bruta no Linux ou uma fila do Windows que aceite trabalhos RAW.</td></tr>
+  <tr><td><strong>Impressão bruta</strong></td><td>Enviar comandos de impressora diretamente para uma impressora compatível. ZPL e TSPL brutos exigem uma fila CUPS bruta no Linux ou uma fila do Windows que aceite trabalhos RAW. No macOS, use uma fila CUPS bruta, como no Linux.</td></tr>
   <tr><td><strong>Impressão rotacionada</strong></td><td>Uma opção do Editor de etiquetas: desenhe a etiqueta de lado para que o conteúdo largo fique reto e gire-a 90° na impressão, para caber no material carregado.</td></tr>
   <tr><td><strong>Número de série</strong></td><td>Um número de contagem impresso com <code>${serial}</code>.</td></tr>
   <tr><td><strong>SSCC</strong></td><td>Código serial do contêiner de remessa: um número de 18 dígitos que identifica um palete ou pacote.</td></tr>
@@ -49,13 +49,13 @@ summary: Explicações em linguagem simples sobre os termos de impressão e cód
 
 <h2>Perguntas frequentes</h2>
 <h3>O ThermalPrint funciona com minha impressora?</h3>
-<p>Se a impressora estiver configurada no CUPS (Linux) ou nas configurações de impressora do Windows, e o driver oferecer o tamanho de papel ou etiqueta, escolha-o na Central de impressão. Para impressoras a laser ou jato de tinta, são oferecidos todos os tamanhos de papel compatíveis, como Carta, Ofício ou A4; você pode imprimir uma etiqueta por página ou usar <strong>Arquivo → Imprimir em uma folha…</strong> para colocar várias etiquetas em uma página. O ZPL bruto exige uma impressora que entenda ZPL e uma fila que aceite trabalhos brutos.</p>
+<p>Se a impressora estiver configurada no CUPS (Linux) ou nas configurações de impressora do Windows, e o driver oferecer o tamanho de papel ou etiqueta, escolha-o na Central de impressão. Para impressoras a laser ou jato de tinta, são oferecidos todos os tamanhos de papel compatíveis, como Carta, Ofício ou A4; você pode imprimir uma etiqueta por página ou usar <strong>Arquivo → Imprimir em uma folha…</strong> para colocar várias etiquetas em uma página. O ZPL bruto exige uma impressora que entenda ZPL e uma fila que aceite trabalhos brutos. Em um Mac, adicione primeiro a impressora em <strong>Ajustes do Sistema → Impressoras e Scanners</strong>.</p>
 <h3>É possível imprimir postagem?</h3>
 <p>Não. ThermalPrint prepara e imprime etiquetas. Ele não compra postagem nem cria números de rastreamento e não se conecta a contas de operadoras ou de mercado.</p>
 <h3>Por que a visualização é diferente da minha etiqueta impressa?</h3>
 <p>A visualização mostra exatamente o que é enviado. As diferenças vêm da impressora: sua calibração, escurecimento, margens ou rolo carregado. Use o <a href="print-center.html#alignment-and-printer-profiles">teste de alinhamento</a> e imprima uma etiqueta antes do rolo.</p>
 <h3>É grátis?</h3>
-<p>Sim. ThermalPrint é gratuito no Linux e no Windows, onde a versão da Microsoft Store não tem preço, não tem avaliação e nada para desbloquear. Seu código-fonte é aberto sob licença MIT em ambas as plataformas, criada por Alexis Rios-Negron. Se tiver sido útil para você, considere <a href="https://paypal.me/AlexisRios">uma doação de qualquer valor através do PayPal</a>. Consulte <a href="index.html#support">Suporte ThermalPrint</a> para outras maneiras de ajudar.</p>
+<p>Sim. ThermalPrint é gratuito no Linux, no macOS e no Windows, onde a versão da Microsoft Store não tem preço, não tem avaliação e nada para desbloquear. Seu código-fonte é aberto sob licença MIT em todas as plataformas, criada por Alexis Rios-Negron. Se tiver sido útil para você, considere <a href="https://paypal.me/AlexisRios">uma doação de qualquer valor através do PayPal</a>. Consulte <a href="index.html#support">Suporte ThermalPrint</a> para outras maneiras de ajudar.</p>
 <h3>Posso fazer uma etiqueta contanto que seu conteúdo?</h3>
 <p>Sim: marque <strong>Comprimento automático (rolo contínuo)</strong> na guia <strong>Rótulo</strong> do painel de propriedades. Consulte <a href="designer.html#labels-with-no-fixed-length">Rótulos sem comprimento fixo</a>.</p>
 <h3>Como imprimo 100 etiquetas numeradas?</h3>

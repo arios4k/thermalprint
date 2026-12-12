@@ -195,8 +195,8 @@ pub fn parse_fc_list(output: &str) -> Vec<SystemFont> {
     fonts
 }
 
-/// When fontconfig is missing, look through the usual font folders and name fonts after
-/// their files.
+/// When fontconfig is missing, as it usually is on macOS and Windows, look through the
+/// usual font folders and name fonts after their files.
 fn scan_font_folders() -> Vec<SystemFont> {
     #[cfg(unix)]
     let roots = {
@@ -204,9 +204,16 @@ fn scan_font_folders() -> Vec<SystemFont> {
             PathBuf::from("/usr/share/fonts"),
             PathBuf::from("/usr/local/share/fonts"),
         ];
+        if cfg!(target_os = "macos") {
+            roots.push(PathBuf::from("/System/Library/Fonts"));
+            roots.push(PathBuf::from("/Library/Fonts"));
+        }
         if let Some(home) = std::env::var_os("HOME").map(PathBuf::from) {
             roots.push(home.join(".local/share/fonts"));
             roots.push(home.join(".fonts"));
+            if cfg!(target_os = "macos") {
+                roots.push(home.join("Library/Fonts"));
+            }
         }
         roots
     };

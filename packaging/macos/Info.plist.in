@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>pt-BR</string>
+		<string>it</string>
+	</array>
+	<key>CFBundleDisplayName</key>
+	<string>ThermalPrint</string>
+	<key>CFBundleName</key>
+	<string>ThermalPrint</string>
+	<key>CFBundleExecutable</key>
+	<string>thermalprint</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.thermalprint.ThermalPrint</string>
+	<key>CFBundleIconFile</key>
+	<string>ThermalPrint</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>11.0</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Alexis Rios-Negron. MIT License.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>ThermalPrint watches the folder you choose, such as Downloads, for new shipping labels.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>ThermalPrint opens and saves label designs and labels in the folders you choose.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>ThermalPrint opens and saves label designs and labels in the folders you choose.</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>org.thermalprint.label</string>
+			<key>UTTypeDescription</key>
+			<string>ThermalPrint label design</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeIconFile</key>
+			<string>ThermalPrint</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>thermalprint</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/x-thermalprint</string>
+			</dict>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>ThermalPrint label design</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>CFBundleTypeIconFile</key>
+			<string>ThermalPrint</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.thermalprint.label</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Shipping label</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.adobe.pdf</string>
+				<string>public.png</string>
+				<string>public.jpeg</string>
+				<string>public.tiff</string>
+				<string>com.microsoft.bmp</string>
+				<string>org.webmproject.webp</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

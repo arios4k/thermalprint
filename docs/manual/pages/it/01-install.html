@@ -4,7 +4,7 @@ group: Start here
 summary: Installa ThermalPrint, configura la tua stampante e stampa la tua prima etichetta.
 -->
 <h2 id="windows-11">Windows 11</h2>
-<p>Installa la versione più recente di ThermalPrint per Windows 11 x64 da <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. La versione Windows è <strong>gratuita</strong>: nessun prezzo, nessuna prova e niente da sbloccare, come su Linux. Il codice sorgente di ThermalPrint ha la licenza MIT su entrambe le piattaforme. Se ti è stato utile, considera <a href="https://paypal.me/AlexisRios">una donazione tramite PayPal</a> per sostenerne lo sviluppo. Il pacchetto include PDFium per l'importazione di PDF. Questa guida riguarda la <strong>versione 1.1.0</strong>; Gli aggiornamenti dello Store diventano disponibili dopo la certificazione Microsoft. Controlla la versione installata in <strong>Informazioni sulla stampa termica</strong>.</p>
+<p>Installa la versione più recente di ThermalPrint per Windows 11 x64 da <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. La versione Windows è <strong>gratuita</strong>: nessun prezzo, nessuna prova e niente da sbloccare, come su Linux e macOS. Il codice sorgente di ThermalPrint ha la licenza MIT su tutte le piattaforme. Se ti è stato utile, considera <a href="https://paypal.me/AlexisRios">una donazione tramite PayPal</a> per sostenerne lo sviluppo. Il pacchetto include PDFium per l'importazione di PDF. Questa guida riguarda la <strong>versione 1.2.0</strong>; Gli aggiornamenti dello Store diventano disponibili dopo la certificazione Microsoft. Controlla la versione installata in <strong>Informazioni sulla stampa termica</strong>.</p>
 <ol>
   <li>Collega la tua stampante e aggiungila in <strong>Impostazioni → Bluetooth e dispositivi → Stampanti e scanner</strong>. Se richiesto, installa il driver Windows per il tuo modello di stampante.</li>
   <li>Apri <strong>ThermalPrint</strong> dal menu Start. In <strong>Centro stampa</strong>, seleziona <strong>Configura stampante ed etichette</strong> e segui i passaggi. Scegli prima la tua stampante; utilizzare <strong>Aggiorna stampanti</strong> se manca.</li>
@@ -13,6 +13,17 @@ summary: Installa ThermalPrint, configura la tua stampante e stampa la tua prima
 </ol>
 <p>Consulta la <a href="troubleshooting.html#windows-printer-setup">Risoluzione dei problemi della stampante Windows</a> se manca la stampante o il supporto.</p>
 <p>Per continuare a controllare le etichette dopo aver chiuso la finestra, apri <strong>Importa e converti → Automazione → Stampa in background</strong> e attiva <strong>Continua a eseguire quando la finestra è chiusa</strong>. Quindi, facoltativamente, attiva <strong>Inizia all'accesso</strong>. L'edizione Store utilizza un'attività di avvio di Windows; il menu della barra delle applicazioni ti consente di riaprire, mettere in pausa o chiudere l'app. Vedi <a href="automation.html#background-printing">Stampa con la finestra chiusa</a> per la configurazione completa.</p>
+
+<h2 id="macos">macOS</h2>
+<p>ThermalPrint per Mac è un’unica app per Mac con Apple Silicon (M1 e successivi) e Intel, con macOS 11 Big Sur o successivo. È gratuita, come le altre versioni, e non è nel Mac App Store: scarica <code>ThermalPrint-1.2.0-macOS-universal.dmg</code> dalla <a href="https://github.com/arios4k/thermalprint/releases/latest">versione più recente</a>. L’app include PDFium per l’importazione dei PDF.</p>
+<ol>
+  <li>Apri il file <code>.dmg</code> scaricato e trascina <strong>ThermalPrint</strong> nella cartella <strong>Applicazioni</strong>.</li>
+  <li>Apri ThermalPrint da Applicazioni. L’app non è ancora firmata con un Apple Developer ID, quindi la prima volta macOS dice che non ha potuto verificare che ThermalPrint sia privo di malware. Fai clic su <strong>Fine</strong> (nelle versioni precedenti di macOS, <strong>OK</strong>).</li>
+  <li>Apri <strong>Impostazioni di Sistema → Privacy e sicurezza</strong>, scorri fino a <strong>Sicurezza</strong> e fai clic su <strong>Apri comunque</strong> accanto al messaggio su ThermalPrint. Conferma con <strong>Apri comunque</strong> e la tua password o Touch ID. Basta farlo una volta; poi ThermalPrint si apre normalmente.</li>
+  <li>Aggiungi la stampante per etichette in <strong>Impostazioni di Sistema → Stampanti e scanner</strong>, installando il driver macOS del produttore se serve. Poi configurala nel <strong>Centro di stampa</strong>, come in <a href="#first-launch">Primo avvio</a>.</li>
+</ol>
+{{image:macos-window|ThermalPrint su macOS, con i pulsanti rosso, giallo e verde della finestra a sinistra della barra del titolo e il nome dell’app nella barra dei menu|ThermalPrint su un Mac: i pulsanti nativi della finestra sono nella barra del titolo.}}
+<p>Su macOS 14 Sonoma e precedenti puoi anche fare clic su ThermalPrint in Applicazioni tenendo premuto Ctrl e scegliere <strong>Apri</strong>. ThermalPrint stampa tramite CUPS, il sistema di stampa integrato in macOS. Dove questo manuale dice <kbd>Ctrl</kbd>, premi <kbd>⌘ Comando</kbd> su un Mac, e <kbd>⌘</kbd>+<kbd>Q</kbd> chiude l’app. <strong>Ritaglio assistito</strong> richiede Tesseract: installa <a href="https://brew.sh">Homebrew</a>, poi esegui <code>brew install tesseract</code>. Con la stampa in background attiva, ThermalPrint mostra un’icona nella barra dei menu, e <strong>Avvia all’accesso</strong> lo aggiunge a <strong>Impostazioni di Sistema → Generali → Elementi login</strong>. Per aggiornare, scarica la nuova immagine disco e trascina di nuovo ThermalPrint in Applicazioni, sostituendo la copia precedente; impostazioni e design restano. Una volta al giorno ThermalPrint cerca su GitHub una versione più recente e, se c’è, mostra nella barra del titolo un pulsante <strong>La versione … è disponibile</strong> che apre la pagina di download. Non installa mai nulla da solo; disattiva il controllo con <strong>☰ → Controlla aggiornamenti</strong>.</p>
 
 <h2>Pacchetti Linux</h2>
 <p>ThermalPrint è gratuito su Linux e disponibile per Debian e Ubuntu (APT), Fedora (Copr), come Snap e dal sorgente. I pacchetti includono l'app, un launcher per desktop, icone, strumenti client CUPS e utilità Poppler PDF.</p>
@@ -53,7 +64,7 @@ cd thermalprint
 cargo run --release --locked</code></pre>
 <p>PDFium è facoltativo. Per utilizzare la tua copia, imposta <code>THERMALPRINT_PDFIUM_DIR</code> sulla cartella che contiene <code>libpdfium.so</code>. Senza di esso, ThermalPrint esegue il rendering dei PDF con <code>pdfinfo</code> e <code>pdftoppm</code> di Poppler, che i pacchetti installano per te.</p>
 
-<h2>Primo avvio</h2>
+<h2 id="first-launch">Primo avvio</h2>
 <ol>
   <li><strong>Apri ThermalPrint</strong> dal menu delle applicazioni (o esegui <code>thermalprint</code> in un terminale).</li>
   <li><strong>Apri Centro Stampa</strong> e scegli la tua stampante. Se l'elenco è vuoto, premi <strong>Aggiorna stampanti</strong>, quindi consulta la <a href="troubleshooting.html">Risoluzione dei problemi</a>.</li>
@@ -88,6 +99,7 @@ cargo run --release --locked</code></pre>
 <h2 id="opening-saved-designs-by-double-click">Apertura dei disegni salvati facendo doppio clic</h2>
 <p>Su Windows, l'installazione di MSIX registra il tipo di file <code>.thermalprint</code>. Se Esplora file chiede quale app utilizzare, seleziona <strong>Stampa termica</strong> in <strong>Apri con</strong>. Quando esegui una build di sviluppo estratta, apri il progetto da ThermalPrint.</p>
 <p>I pacchetti Debian e Fedora registrano <code>.thermalprint</code> file come design di etichette ThermalPrint, quindi facendo doppio clic su uno di essi si apre direttamente nel Editor etichette e i file manager mostrano una piccola immagine di anteprima dell'etichetta. Le miniature necessitano di un file manager che supporti i riproduttori di miniature, come Files (Nautilus), Nemo o Caja; riavviarlo dopo l'installazione o l'aggiornamento. I PDF e le immagini si aprono in Importa e converti. Gli utenti Snap possono abilitarlo con un comando una tantum; vedi <a href="snap.html#saved-designs-and-double-click-opening">Utilizzo dello Snap</a>.</p>
+<p>Su un Mac, un doppio clic su un file <code>.thermalprint</code> nel Finder lo apre nell’Editor etichette, una volta che ThermalPrint è in Applicazioni ed è stato aperto una volta. Per aprire PDF o immagini con l’app, fai clic sul file tenendo premuto Ctrl e scegli <strong>Apri con → ThermalPrint</strong>.</p>
 
 <h2>Disinstallazione</h2>
 <table>
@@ -96,5 +108,6 @@ cargo run --release --locked</code></pre>
   <tr><td>APT</td><td><code>sudo apt remove thermalprint</code></td></tr>
   <tr><td>Fedora</td><td><code>sudo dnf remove thermalprint</code></td></tr>
   <tr><td>Scatta</td><td><code>sudo snap remove thermalprint</code> (aggiungi <code>--purge</code> per eliminare anche i dati salvati)</td></tr>
+  <tr><td>macOS</td><td>Chiudi ThermalPrint, poi trascinalo da <strong>Applicazioni</strong> nel Cestino</td></tr>
 </table>
 <p>Le tue preferenze sono piccoli file nella tua cartella Inizio; vedi <a href="settings.html#where-your-data-lives">Impostazioni e privacy</a> se desideri rimuoverli.</p>

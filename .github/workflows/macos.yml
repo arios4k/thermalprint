@@ -1,0 +1,176 @@
+name: macOS
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to rebuild (v*)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thermalprint-macos-${{ inputs.tag || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  macos:
+    name: macOS universal app
+    # Apple Silicon. It builds the Intel half too, and joins both into one app.
+    runs-on: macos-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    env:
+      # Optional Developer ID signing and notarization; see packaging/macos/README.md.
+      # Without them the app is ad-hoc signed and opens after "Open Anyway".
+      MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+      MACOS_SIGNING_IDENTITY: ${{ secrets.MACOS_SIGNING_IDENTITY }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+    steps:
+      - name: Resolve the release tag
+        id: release
+        env:
+          REQUESTED_TAG: ${{ inputs.tag || github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          tag=""
+          if [ "$REF_TYPE" = tag ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            if ! printf '%s' "$REQUESTED_TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "Not a release tag: $REQUESTED_TAG" >&2
+              exit 1
+            fi
+            tag="$REQUESTED_TAG"
+            echo "ref=refs/tags/$tag" >> "$GITHUB_OUTPUT"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release.outputs.ref }}
+      - name: Check the release tag matches Cargo.toml
+        if: steps.release.outputs.tag != ''
+        env:
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          version=$(sed -n 's/^version = "\([0-9.]*\)"$/\1/p' Cargo.toml | head -n 1)
+          if [ "$RELEASE_TAG" != "v$version" ]; then
+            echo "The release tag $RELEASE_TAG does not match version $version in Cargo.toml" >&2
+            exit 1
+          fi
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+          targets: aarch64-apple-darwin, x86_64-apple-darwin
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Import the Developer ID certificate
+        if: env.MACOS_CERTIFICATE != '' && env.MACOS_SIGNING_IDENTITY != ''
+        run: |
+          keychain="$RUNNER_TEMP/signing.keychain-db"
+          password=$(openssl rand -hex 16)
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security create-keychain -p "$password" "$keychain"
+          security set-keychain-settings -lut 21600 "$keychain"
+          security unlock-keychain -p "$password" "$keychain"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$MACOS_CERTIFICATE_PASSWORD" \
+            -A -t cert -f pkcs12 -k "$keychain"
+          security set-key-partition-list -S apple-tool:,apple: -k "$password" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/certificate.p12"
+      - name: Build the universal app and disk image
+        run: |
+          if [ -z "$MACOS_CERTIFICATE" ]; then unset MACOS_SIGNING_IDENTITY; fi
+          bash packaging/macos/build-app.sh
+      - name: Test with bundled PDFium
+        run: |
+          export THERMALPRINT_PDFIUM_DIR="$PWD/target/macos/pdfium/arm64/lib"
+          cargo test --locked
+      - name: Check the app bundle
+        run: |
+          app=target/macos/ThermalPrint.app
+          lipo -archs "$app/Contents/MacOS/thermalprint" | tee /dev/stderr | grep -q 'x86_64 arm64'
+          lipo -archs "$app/Contents/Frameworks/libpdfium.dylib" | grep -q 'x86_64 arm64'
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv "$app" 2>&1
+          plutil -p "$app/Contents/Info.plist" | grep -q '"thermalprint"'
+          hdiutil verify target/macos/ThermalPrint-*-macOS-universal.dmg
+      - name: Open the app and capture its window
+        run: |
+          shots="$PWD/target/macos/screenshots"
+          mkdir -p "$shots"
+          export THERMALPRINT_SCREENSHOTS="$shots"
+          export THERMALPRINT_SCREENSHOTS_ONLY=designer
+          target/macos/ThermalPrint.app/Contents/MacOS/thermalprint &
+          pid=$!
+          for _ in $(seq 1 90); do
+            if ! kill -0 "$pid" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          if kill -0 "$pid" 2>/dev/null; then
+            kill "$pid"
+            echo "The app did not finish its screenshot within 90 seconds" >&2
+            exit 1
+          fi
+          ls -la "$shots"
+          ls "$shots"/designer-*.png
+      - name: Capture the app on the desktop, with the native window buttons
+        # The step above captures only what ThermalPrint draws. This one photographs the
+        # screen, so macOS's own window buttons show too. It never fails the build.
+        continue-on-error: true
+        run: |
+          shots="$PWD/target/macos/screenshots"
+          target/macos/ThermalPrint.app/Contents/MacOS/thermalprint &
+          pid=$!
+          sleep 15
+          screencapture -x "$shots/desktop.png" || true
+          kill "$pid" || true
+          # Small copies in the log too, for reviewers who cannot download artifacts.
+          for name in desktop designer-light; do
+            [ -f "$shots/$name.png" ] || continue
+            sips -s format jpeg -s formatOptions 60 -Z 1400 "$shots/$name.png" --out "$RUNNER_TEMP/$name.jpg" >/dev/null
+            echo "----- BEGIN $name.jpg -----"
+            base64 -i "$RUNNER_TEMP/$name.jpg" | fold -w 120
+            echo "----- END $name.jpg -----"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ThermalPrint-macOS-screenshots
+          path: target/macos/screenshots
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ThermalPrint-macOS-universal
+          path: target/macos/ThermalPrint-*-macOS-universal.dmg
+          if-no-files-found: error
+
+  release:
+    name: Attach to the GitHub release
+    needs: macos
+    if: needs.macos.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ needs.macos.outputs.tag }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ThermalPrint-macOS-universal
+          path: dist
+      - name: Upload the disk image
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.macos.outputs.tag }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" --verify-tag --generate-notes || gh release view "$RELEASE_TAG" >/dev/null
+          fi
+          gh release upload "$RELEASE_TAG" dist/ThermalPrint-*-macOS-universal.dmg --clobber
