@@ -6,18 +6,30 @@ use std::path::Path;
 const MAX_NAME_CHARS: usize = 60;
 
 /// The ship-to name on a label file, if one can be read. PDFs and ZPL files are read from
-/// their text; pictures are read with Tesseract when it is installed. Never fails: a label
-/// whose name cannot be read gives `None`.
+/// their text; pictures, and PDFs that hold only a picture, are read with Tesseract when it
+/// is installed. Never fails: a label whose name cannot be read gives `None`.
 pub fn name_in_file(path: &Path) -> Option<String> {
-    let lines = text_lines(path)?;
-    find_name(&lines)
+    if let Some(name) = text_lines(path).and_then(|lines| find_name(&lines)) {
+        return Some(name);
+    }
+    // Many carrier PDFs (EasyPost, Vinted and others) hold only a picture of the label: read
+    // their first page with OCR, as for a picture file.
+    if is_pdf(path) {
+        let page = crate::document::load(path, 0).ok()?;
+        let dir = tempfile::tempdir().ok()?;
+        let image = dir.path().join("page.png");
+        page.image.save(&image).ok()?;
+        return find_name(&ocr_lines(&image)?);
+    }
+    None
+}
+
+fn is_pdf(path: &Path) -> bool {
+    path.extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
 }
 
 fn text_lines(path: &Path) -> Option<Vec<String>> {
-    let extension = path
-        .extension()
-        .map(|e| e.to_string_lossy().to_ascii_lowercase())
-        .unwrap_or_default();
     if crate::zpl_import::is_zpl_path(path) {
         let bytes = std::fs::read(path).ok()?;
         if bytes.len() as u64 > crate::zpl_import::MAX_BYTES {
@@ -25,7 +37,7 @@ fn text_lines(path: &Path) -> Option<Vec<String>> {
         }
         return Some(crate::zpl_import::field_text(&bytes));
     }
-    if extension == "pdf" {
+    if is_pdf(path) {
         return crate::document::pdf_text(path, 4)
             .inspect_err(|error| tracing::debug!(error=%error, "cannot read PDF text"))
             .ok();
@@ -203,6 +215,95 @@ mod tests {
             file_stem("2026-12-14", &long).unwrap().len(),
             "2026-12-14_".len() + MAX_NAME_CHARS
         );
+    }
+
+    /// Carrier PDFs that hold only a picture of the label are read with OCR.
+    #[test]
+    #[ignore = "requires Tesseract with English language data and PDFium or Poppler"]
+    fn reads_a_picture_only_pdf() {
+        let dir = tempfile::tempdir().unwrap();
+        let font = fontdue::Font::from_bytes(
+            &include_bytes!("../assets/fonts/DejaVuSans-Bold.ttf")[..],
+            fontdue::FontSettings::default(),
+        )
+        .unwrap();
+        let mut image = image::RgbImage::from_pixel(1200, 1800, image::Rgb([255; 3]));
+        for (y, text) in [
+            (400, "SHIP TO: BRIGIDA SANTANA"),
+            (460, "3694 BROADWAY APT 3A"),
+        ] {
+            let mut x = 60;
+            for c in text.chars() {
+                let (metrics, bitmap) = font.rasterize(c, 40.0);
+                for (index, value) in bitmap.into_iter().enumerate() {
+                    image.put_pixel(
+                        x + (index % metrics.width) as u32,
+                        y + (index / metrics.width) as u32,
+                        image::Rgb([255 - value; 3]),
+                    );
+                }
+                x += metrics.advance_width.round() as u32;
+            }
+        }
+        let pdf = dir.path().join("label.pdf");
+        std::fs::write(
+            &pdf,
+            picture_pdf(&image::DynamicImage::from(image).to_luma8()),
+        )
+        .unwrap();
+        assert_eq!(name_in_file(&pdf).as_deref(), Some("BRIGIDA SANTANA"));
+    }
+
+    /// A one-page 4 × 6 inch PDF that holds only `image`, like EasyPost's labels.
+    fn picture_pdf(image: &image::GrayImage) -> Vec<u8> {
+        use std::io::Write;
+        let mut encoder =
+            flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
+        encoder.write_all(image.as_raw()).unwrap();
+        let data = encoder.finish().unwrap();
+        let content = b"q 288 0 0 432 0 0 cm /Im0 Do Q";
+        let mut objects: Vec<Vec<u8>> = vec![
+            b"<< /Type /Catalog /Pages 2 0 R >>".to_vec(),
+            b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>".to_vec(),
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 288 432] /Contents 4 0 R /Resources << /XObject << /Im0 5 0 R >> >> >>".to_vec(),
+        ];
+        let mut stream = format!("<< /Length {} >>\nstream\n", content.len()).into_bytes();
+        stream.extend_from_slice(content);
+        stream.extend_from_slice(b"\nendstream");
+        objects.push(stream);
+        let mut picture = format!(
+            "<< /Type /XObject /Subtype /Image /Width {} /Height {} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length {} >>\nstream\n",
+            image.width(),
+            image.height(),
+            data.len()
+        )
+        .into_bytes();
+        picture.extend_from_slice(&data);
+        picture.extend_from_slice(b"\nendstream");
+        objects.push(picture);
+        let mut out = b"%PDF-1.4\n".to_vec();
+        let mut offsets = Vec::new();
+        for (index, object) in objects.iter().enumerate() {
+            offsets.push(out.len());
+            out.extend_from_slice(format!("{} 0 obj\n", index + 1).as_bytes());
+            out.extend_from_slice(object);
+            out.extend_from_slice(b"\nendobj\n");
+        }
+        let xref = out.len();
+        out.extend_from_slice(
+            format!("xref\n0 {}\n0000000000 65535 f \n", objects.len() + 1).as_bytes(),
+        );
+        for offset in offsets {
+            out.extend_from_slice(format!("{offset:010} 00000 n \n").as_bytes());
+        }
+        out.extend_from_slice(
+            format!(
+                "trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n",
+                objects.len() + 1
+            )
+            .as_bytes(),
+        );
+        out
     }
 
     #[test]
