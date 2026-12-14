@@ -24,6 +24,7 @@ pub mod raw;
 pub mod recovery;
 pub mod settings;
 pub mod sheet;
+pub mod ship_to;
 pub mod stock;
 pub mod symbols;
 pub mod thumbnail;

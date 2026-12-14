@@ -170,9 +170,11 @@ pub const PROCESSED_DIR: &str = "Processed";
 
 /// Move a printed label from the watch folder into its `Processed` subfolder. Only files
 /// directly inside the watch folder are moved, so labels imported from elsewhere are never
-/// touched. An existing file with the same name is kept: the new one gets " (2)", " (3)", ...
-/// Returns the new path, or `None` when the file is not in the watch folder.
-pub fn archive(file: &Path, watch_dir: &Path) -> Result<Option<PathBuf>> {
+/// touched. With `new_stem`, the file is renamed to it and keeps its extension. An existing
+/// file with the same name is kept: the new one gets " (2)", " (3)", ... (or "_2", "_3", ...
+/// when renamed, so the name holds no spaces). Returns the new path, or `None` when the file
+/// is not in the watch folder.
+pub fn archive(file: &Path, watch_dir: &Path, new_stem: Option<&str>) -> Result<Option<PathBuf>> {
     if file.parent() != Some(watch_dir) {
         return Ok(None);
     }
@@ -190,10 +192,16 @@ pub fn archive(file: &Path, watch_dir: &Path) -> Result<Option<PathBuf>> {
         .extension()
         .map(|e| format!(".{}", e.to_string_lossy()))
         .unwrap_or_default();
-    let mut target = processed.join(name);
+    let mut target = match new_stem {
+        Some(new_stem) => processed.join(format!("{new_stem}{extension}")),
+        None => processed.join(name),
+    };
     let mut number = 2;
     while target.symlink_metadata().is_ok() {
-        target = processed.join(format!("{stem} ({number}){extension}"));
+        target = match new_stem {
+            Some(new_stem) => processed.join(format!("{new_stem}_{number}{extension}")),
+            None => processed.join(format!("{stem} ({number}){extension}")),
+        };
         number += 1;
     }
     std::fs::rename(file, &target).with_context(|| {
@@ -322,11 +330,11 @@ mod tests {
     fn archive_moves_watch_folder_files_only_and_never_overwrites() {
         let dir = tempfile::tempdir().unwrap();
         let first = write(dir.path(), "label.pdf", b"one");
-        let moved = archive(&first, dir.path()).unwrap().unwrap();
+        let moved = archive(&first, dir.path(), None).unwrap().unwrap();
         assert_eq!(moved, dir.path().join(PROCESSED_DIR).join("label.pdf"));
         assert!(!first.exists());
         let second = write(dir.path(), "label.pdf", b"two");
-        let moved_again = archive(&second, dir.path()).unwrap().unwrap();
+        let moved_again = archive(&second, dir.path(), None).unwrap().unwrap();
         assert_eq!(
             moved_again,
             dir.path().join(PROCESSED_DIR).join("label (2).pdf")
@@ -334,7 +342,7 @@ mod tests {
         assert_eq!(std::fs::read(&moved).unwrap(), b"one");
         let other = tempfile::tempdir().unwrap();
         let elsewhere = write(other.path(), "x.pdf", b"x");
-        assert_eq!(archive(&elsewhere, dir.path()).unwrap(), None);
+        assert_eq!(archive(&elsewhere, dir.path(), None).unwrap(), None);
         assert!(elsewhere.exists());
         let mut watcher = Watcher::new(dir.path()).unwrap();
         assert!(
@@ -344,10 +352,41 @@ mod tests {
     }
 
     #[test]
+    fn archive_can_rename_and_keeps_the_extension() {
+        let dir = tempfile::tempdir().unwrap();
+        let stem = "2026-12-14_Jane_Doe";
+        let first = write(dir.path(), "label.pdf", b"one");
+        let moved = archive(&first, dir.path(), Some(stem)).unwrap().unwrap();
+        assert_eq!(
+            moved,
+            dir.path()
+                .join(PROCESSED_DIR)
+                .join("2026-12-14_Jane_Doe.pdf")
+        );
+        let second = write(dir.path(), "other.png", b"two");
+        let moved_again = archive(&second, dir.path(), Some(stem)).unwrap().unwrap();
+        assert_eq!(
+            moved_again,
+            dir.path()
+                .join(PROCESSED_DIR)
+                .join("2026-12-14_Jane_Doe.png")
+        );
+        let third = write(dir.path(), "again.pdf", b"three");
+        let moved_third = archive(&third, dir.path(), Some(stem)).unwrap().unwrap();
+        assert_eq!(
+            moved_third,
+            dir.path()
+                .join(PROCESSED_DIR)
+                .join("2026-12-14_Jane_Doe_2.pdf")
+        );
+        assert_eq!(std::fs::read(&moved).unwrap(), b"one");
+    }
+
+    #[test]
     fn restore_puts_a_label_back_without_overwriting_and_is_not_reimported() {
         let dir = tempfile::tempdir().unwrap();
         let original = write(dir.path(), "label.pdf", b"one");
-        let archived = archive(&original, dir.path()).unwrap().unwrap();
+        let archived = archive(&original, dir.path(), None).unwrap().unwrap();
         let mut watcher = Watcher::new(dir.path()).unwrap();
         assert!(restore(&original, &archived).unwrap());
         assert!(original.exists() && !archived.exists());
@@ -355,7 +394,7 @@ mod tests {
         for _ in 0..3 {
             assert!(watcher.scan().unwrap().is_empty());
         }
-        let again = archive(&original, dir.path()).unwrap().unwrap();
+        let again = archive(&original, dir.path(), None).unwrap().unwrap();
         write(dir.path(), "label.pdf", b"newer");
         assert!(!restore(&original, &again).unwrap(), "never overwrites");
         assert_eq!(std::fs::read(&original).unwrap(), b"newer");

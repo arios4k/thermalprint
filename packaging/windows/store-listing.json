@@ -1,6 +1,6 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
@@ -17,7 +17,7 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 1.2.0\n• ThermalPrint now also runs on Mac, as a free download from the project’s GitHub page.\n• On Windows, every feature works as before. The About window and printing terms now mention macOS.",
+      "releaseNotes": "Version 1.2.1\n• Optional: name labels moved to the Processed folder by print date and recipient, such as 2026-12-14_Jane_Doe.pdf. Turn it on in Import & Convert → Automation.\n• Everything else works as before.",
       "releaseScreenshots": [
         "docs/store/screenshots/en-us/assist-crop.png",
         "docs/store/screenshots/en-us/label-check.png"
@@ -34,7 +34,7 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 1.2.0\n• ThermalPrint ahora también funciona en Mac, como descarga gratuita desde la página de GitHub del proyecto.\n• En Windows, todas las funciones siguen igual. La ventana Acerca de y los términos de impresión ahora mencionan macOS.",
+      "releaseNotes": "Versión 1.2.1\n• Opcional: nombra las etiquetas movidas a la carpeta Processed con la fecha de impresión y el destinatario, por ejemplo 2026-12-14_Jane_Doe.pdf. Actívalo en Importar y convertir → Automatización.\n• Todo lo demás funciona como antes.",
       "releaseScreenshots": [
         "docs/store/screenshots/es/assist-crop.png",
         "docs/store/screenshots/es/label-check.png"
@@ -51,7 +51,7 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 1.2.0\n• ThermalPrint läuft jetzt auch auf dem Mac, als kostenloser Download von der GitHub-Seite des Projekts.\n• Unter Windows arbeiten alle Funktionen wie zuvor. Das Info-Fenster und die Druckbegriffe nennen jetzt auch macOS.",
+      "releaseNotes": "Version 1.2.1\n• Optional: Etiketten, die in den Ordner Processed verschoben werden, nach Druckdatum und Empfänger benennen, etwa 2026-12-14_Jane_Doe.pdf. Einschalten unter Importieren → Automatisierung.\n• Alles andere funktioniert wie bisher.",
       "releaseScreenshots": [
         "docs/store/screenshots/de/assist-crop.png",
         "docs/store/screenshots/de/label-check.png"
@@ -68,7 +68,7 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 1.2.0\n• ThermalPrint fonctionne désormais aussi sur Mac, en téléchargement gratuit depuis la page GitHub du projet.\n• Sous Windows, toutes les fonctions marchent comme avant. La fenêtre À propos et les termes d’impression mentionnent désormais macOS.",
+      "releaseNotes": "Version 1.2.1\n• En option : nommer les étiquettes déplacées dans le dossier Processed par date d’impression et destinataire, par exemple 2026-12-14_Jane_Doe.pdf. À activer dans Importer et convertir → Automatisation.\n• Tout le reste fonctionne comme avant.",
       "releaseScreenshots": [
         "docs/store/screenshots/fr/assist-crop.png",
         "docs/store/screenshots/fr/label-check.png"
@@ -85,7 +85,7 @@
         "criador rótulos",
         "recortar PDF ZPL"
       ],
-      "releaseNotes": "Versão 1.2.0\n• O ThermalPrint agora também funciona no Mac, como download gratuito na página do projeto no GitHub.\n• No Windows, todos os recursos funcionam como antes. A janela Sobre e os termos de impressão agora mencionam o macOS.",
+      "releaseNotes": "Versão 1.2.1\n• Opcional: nomear as etiquetas movidas para a pasta Processed pela data de impressão e pelo destinatário, como 2026-12-14_Jane_Doe.pdf. Ative em Importar e converter → Automação.\n• Todo o resto funciona como antes.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
@@ -111,7 +111,7 @@
         "inventario magazzino",
         "ritaglia PDF ZPL"
       ],
-      "releaseNotes": "Versione 1.2.0\n• ThermalPrint ora funziona anche su Mac, come download gratuito dalla pagina GitHub del progetto.\n• Su Windows tutte le funzioni sono come prima. La finestra Informazioni e i termini di stampa ora citano macOS.",
+      "releaseNotes": "Versione 1.2.1\n• Facoltativo: rinomina le etichette spostate nella cartella Processed con la data di stampa e il destinatario, ad esempio 2026-12-14_Jane_Doe.pdf. Si attiva in Importa e converti → Automazione.\n• Tutto il resto funziona come prima.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",

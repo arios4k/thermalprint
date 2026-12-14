@@ -45,6 +45,22 @@ pub struct Label {
     pub count: usize,
 }
 
+/// The text of every field (`^FD`, `^FV`) in a ZPL file, in file order. Line breaks inside a
+/// field block (`\&`) start a new line.
+pub fn field_text(bytes: &[u8]) -> Vec<String> {
+    tokenize(bytes)
+        .iter()
+        .filter(|command| command.name == "FD" || command.name == "FV")
+        .flat_map(|command| {
+            text(&command.data)
+                .split("\\&")
+                .map(|line| line.trim().to_owned())
+                .collect::<Vec<_>>()
+        })
+        .filter(|line| !line.is_empty())
+        .collect()
+}
+
 /// Draw label `index` (from 0) of a ZPL file.
 pub fn render(bytes: &[u8], index: usize) -> Result<Label> {
     let commands = tokenize(bytes);

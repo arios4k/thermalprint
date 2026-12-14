@@ -78,6 +78,11 @@ enum Message {
     },
     Cancelled,
     Error(String),
+    /// Printed labels to move to Processed, each with the name it gets there, if any.
+    Named {
+        dir: PathBuf,
+        files: Vec<(PathBuf, Option<String>)>,
+    },
 }
 #[derive(Clone, Copy)]
 enum DragKind {
@@ -198,6 +203,8 @@ pub struct ThermalPrint {
     queue: Vec<QueueItem>,
     selected: Option<usize>,
     pending_files: std::collections::VecDeque<PathBuf>,
+    /// Printed labels whose ship-to names are being read before they move to Processed.
+    naming: HashSet<PathBuf>,
     loading_selection: Option<usize>,
     about_open: bool,
     license_open: bool,
@@ -334,6 +341,7 @@ impl ThermalPrint {
             queue: vec![],
             selected: None,
             pending_files: std::collections::VecDeque::new(),
+            naming: HashSet::new(),
             loading_selection: None,
             about_open: false,
             license_open: false,
@@ -702,6 +710,22 @@ impl ThermalPrint {
                 ))
                 .changed()
             {
+                self.persist();
+            }
+            let rename = ui.indent("rename-processed", |ui| {
+                ui.add_enabled(
+                    folder.is_some() && self.settings.move_printed,
+                    egui::Checkbox::new(
+                        &mut self.settings.rename_processed,
+                        crate::i18n::tr("Name processed labels by date and recipient"),
+                    ),
+                )
+                .on_hover_text(crate::i18n::tr(
+                    "Moved labels are renamed to the print date and the ship-to name, such as 2026-12-14_Jane_Doe.pdf. Spaces in the name become underscores. A label whose name cannot be read keeps its own file name.",
+                ))
+                .changed()
+            });
+            if rename.inner {
                 self.persist();
             }
             if folder.is_some() && !self.printers.is_empty() {
@@ -1140,6 +1164,7 @@ impl ThermalPrint {
                         self.load_next_file();
                     }
                 }
+                Message::Named { dir, files } => self.move_to_processed(dir, files),
                 Message::AutoPrinted { path, page, detail } => {
                     self.auto_in_flight = None;
                     self.auto_done.insert(path.clone());
@@ -1381,17 +1406,51 @@ impl ThermalPrint {
         }
         self.archive_printed(dir, printed);
     }
-    /// Move printed files into the Processed folder, tell the user, and offer Undo.
+    /// Move printed files into the Processed folder, tell the user, and offer Undo. With
+    /// "Name processed labels by date and recipient" on, the ship-to names are read first,
+    /// away from the screen, and the files move when they are known.
     fn archive_printed(&mut self, dir: PathBuf, mut printed: Vec<PathBuf>) {
         printed.sort();
         printed.dedup();
+        printed.retain(|path| {
+            !self.queue.iter().any(|item| item.path == *path) && !self.naming.contains(path)
+        });
+        if printed.is_empty() {
+            return;
+        }
+        if !self.settings.rename_processed {
+            let files = printed.into_iter().map(|path| (path, None)).collect();
+            self.move_to_processed(dir, files);
+            return;
+        }
+        self.naming.extend(printed.iter().cloned());
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let date = crate::ship_to::today();
+            let files = printed
+                .into_iter()
+                .map(|path| {
+                    let stem = std::panic::catch_unwind(|| crate::ship_to::name_in_file(&path))
+                        .ok()
+                        .flatten()
+                        .and_then(|name| crate::ship_to::file_stem(&date, &name));
+                    (path, stem)
+                })
+                .collect();
+            let _ = tx.send(Message::Named { dir, files });
+        });
+    }
+    /// Move printed files into the Processed folder, renamed to the stem beside each one when
+    /// there is one, tell the user, and offer Undo.
+    fn move_to_processed(&mut self, dir: PathBuf, files: Vec<(PathBuf, Option<String>)>) {
         let mut moves: notices::Moves = Vec::new();
         let mut failed = None;
-        for path in printed {
+        for (path, stem) in files {
+            self.naming.remove(&path);
             if self.queue.iter().any(|item| item.path == path) {
                 continue;
             }
-            match crate::watch::archive(&path, &dir) {
+            match crate::watch::archive(&path, &dir, stem.as_deref()) {
                 Ok(Some(new)) => {
                     // Keep the recent-files list pointing at the file's new location.
                     for recent in self.settings.recent.iter_mut().filter(|r| **r == path) {
