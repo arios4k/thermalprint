@@ -324,4 +324,35 @@ mod relocation_tests {
         relocate_in(&history, &b, &a).unwrap();
         assert_eq!(load_from(&history)[0].source, Some(a));
     }
+
+    /// Naming a processed label by date and recipient changes only its name: the content
+    /// fingerprint that duplicate protection and reprints use stays the same, so the same
+    /// label dropped in the watch folder again is still recognised.
+    #[test]
+    fn renamed_processed_labels_keep_duplicate_protection_and_reprints() {
+        let dir = tempfile::tempdir().unwrap();
+        let history = dir.path().join("history.json");
+        let original = dir.path().join("ups-label-8812.pdf");
+        std::fs::write(&original, b"%PDF-1 SHIP TO Jane Doe").unwrap();
+        let printed = crate::duplicates::fingerprint(&original, 0).unwrap();
+        let entry = import_entry(&original, 0, "printer", 1)
+            .with_settings(&crate::settings::Settings::default(), None);
+        record_to(&history, entry).unwrap();
+        let moved = crate::watch::archive(&original, dir.path(), Some("2026-12-14_Jane_Doe"))
+            .unwrap()
+            .unwrap();
+        assert_eq!(moved.file_name().unwrap(), "2026-12-14_Jane_Doe.pdf");
+        relocate_in(&history, &original, &moved).unwrap();
+        let entry = &load_from(&history)[0];
+        assert_eq!(entry.source, Some(moved.clone()));
+        // A reprint from history still finds the same label at its new name.
+        assert_eq!(
+            entry.fingerprint,
+            Some(crate::duplicates::fingerprint(&moved, 0).unwrap())
+        );
+        // The same label saved to the watch folder again, under any name, matches.
+        let again = dir.path().join("ups-label-8812 (1).pdf");
+        std::fs::write(&again, b"%PDF-1 SHIP TO Jane Doe").unwrap();
+        assert_eq!(crate::duplicates::fingerprint(&again, 0).unwrap(), printed);
+    }
 }

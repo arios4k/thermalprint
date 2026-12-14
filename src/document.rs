@@ -94,6 +94,13 @@ pub fn load(path: &Path, index: usize) -> Result<Page> {
 }
 #[cfg(unix)]
 fn load_pdfium(path: &Path, index: usize) -> Result<Page> {
+    with_pdfium(|pdfium| render_pdf_page(pdfium, path, index))
+}
+
+/// Run `f` with a PDFium instance, bound from `THERMALPRINT_PDFIUM_DIR`, the Mac app bundle
+/// or the system library.
+#[cfg(unix)]
+fn with_pdfium<T>(f: impl FnOnce(&Pdfium) -> Result<T>) -> Result<T> {
     let bindings = if let Some(dir) = std::env::var_os("THERMALPRINT_PDFIUM_DIR") {
         Pdfium::bind_to_library(Pdfium::pdfium_platform_library_name_at_path(&dir))?
     } else if let Some(dir) = bundled_pdfium_dir() {
@@ -102,7 +109,7 @@ fn load_pdfium(path: &Path, index: usize) -> Result<Page> {
         Pdfium::bind_to_system_library()?
     };
     let pdfium = Pdfium::new(bindings);
-    render_pdf_page(&pdfium, path, index)
+    f(&pdfium)
 }
 
 /// The Mac app carries `libpdfium.dylib` in `ThermalPrint.app/Contents/Frameworks`, next to
@@ -124,6 +131,12 @@ fn bundled_pdfium_dir() -> Option<PathBuf> {
 
 #[cfg(windows)]
 fn load_pdfium(path: &Path, index: usize) -> Result<Page> {
+    with_pdfium(|pdfium| render_pdf_page(pdfium, path, index))
+}
+
+/// Run `f` with the PDFium library that ships next to the program.
+#[cfg(windows)]
+fn with_pdfium<T>(f: impl FnOnce(&Pdfium) -> Result<T>) -> Result<T> {
     use std::sync::LazyLock;
 
     // pdfium-render installs process-wide bindings once. Its thread-safe feature
@@ -144,7 +157,43 @@ fn load_pdfium(path: &Path, index: usize) -> Result<Page> {
     let pdfium = PDFIUM
         .as_ref()
         .map_err(|error| anyhow::anyhow!("{error:#}"))?;
-    render_pdf_page(pdfium, path, index)
+    f(pdfium)
+}
+
+/// The text of the first `max_pages` pages of a PDF, line by line. Empty when the PDF holds
+/// only pictures. Uses PDFium, or Poppler's `pdftotext` where PDFium is missing.
+pub fn pdf_text(path: &Path, max_pages: usize) -> Result<Vec<String>> {
+    let text = with_pdfium(|pdfium| {
+        let doc = pdfium.load_pdf_from_file(path, None)?;
+        let mut text = String::new();
+        for page in doc.pages().iter().take(max_pages) {
+            text.push_str(&page.text()?.all());
+            text.push('\n');
+        }
+        Ok(text)
+    });
+    #[cfg(unix)]
+    let text = text.or_else(|error| {
+        tracing::debug!(error=%error, "PDFium unavailable; reading text with Poppler");
+        let output = crate::process::output_within(
+            Command::new("pdftotext")
+                .args(["-f", "1", "-l", &max_pages.max(1).to_string()])
+                .arg(path)
+                .arg("-"),
+            crate::process::QUERY_TIMEOUT,
+        )?;
+        anyhow::ensure!(
+            output.status.success(),
+            "pdftotext: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        Ok(String::from_utf8_lossy(&output.stdout).into_owned())
+    });
+    Ok(text?
+        .lines()
+        .map(|line| line.trim().to_owned())
+        .filter(|line| !line.is_empty())
+        .collect())
 }
 
 fn render_pdf_page(pdfium: &Pdfium, path: &Path, index: usize) -> Result<Page> {

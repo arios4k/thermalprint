@@ -524,6 +524,14 @@ const ES: &[(&str, &str)] = &[
         "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
         "Tras imprimir, las etiquetas de la carpeta vigilada se quitan de la cola y se mueven a una carpeta Processed dentro de ella. Las etiquetas añadidas desde otro lugar no se mueven.",
     ),
+    (
+        "Name processed labels by date and recipient",
+        "Nombrar las etiquetas procesadas por fecha y destinatario",
+    ),
+    (
+        "Moved labels are renamed to the print date and the ship-to name, such as 2026-12-14_Jane_Doe.pdf. Spaces in the name become underscores. A label whose name cannot be read keeps its own file name.",
+        "Las etiquetas movidas se renombran con la fecha de impresión y el nombre del destinatario, por ejemplo 2026-12-14_Jane_Doe.pdf. Los espacios del nombre pasan a ser guiones bajos. Una etiqueta cuyo nombre no se puede leer conserva su nombre de archivo.",
+    ),
     ("About ThermalPrint", "Acerca de ThermalPrint"),
     ("Add labels…", "Añadir etiquetas…"),
     (
@@ -3965,6 +3973,14 @@ const DE: &[(&str, &str)] = &[
         "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
         "Nach dem Drucken werden Etiketten aus dem überwachten Ordner aus der Warteschlange entfernt und in einen Ordner Processed darin verschoben. Von anderswo hinzugefügte Etiketten werden nicht verschoben.",
     ),
+    (
+        "Name processed labels by date and recipient",
+        "Verarbeitete Etiketten nach Datum und Empfänger benennen",
+    ),
+    (
+        "Moved labels are renamed to the print date and the ship-to name, such as 2026-12-14_Jane_Doe.pdf. Spaces in the name become underscores. A label whose name cannot be read keeps its own file name.",
+        "Verschobene Etiketten erhalten das Druckdatum und den Namen des Empfängers, etwa 2026-12-14_Jane_Doe.pdf. Leerzeichen im Namen werden zu Unterstrichen. Ein Etikett, dessen Name nicht gelesen werden kann, behält seinen Dateinamen.",
+    ),
     ("About ThermalPrint", "Über ThermalPrint"),
     ("Add labels…", "Etiketten hinzufügen…"),
     ("Advanced driver resolution", "Erweiterte Treiberauflösung"),
@@ -7330,6 +7346,14 @@ const FR: &[(&str, &str)] = &[
     (
         "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
         "Après l'impression, les étiquettes du dossier surveillé sont retirées de la file et déplacées dans un dossier Processed à l'intérieur. Les étiquettes ajoutées depuis ailleurs ne sont pas déplacées.",
+    ),
+    (
+        "Name processed labels by date and recipient",
+        "Nommer les étiquettes traitées par date et destinataire",
+    ),
+    (
+        "Moved labels are renamed to the print date and the ship-to name, such as 2026-12-14_Jane_Doe.pdf. Spaces in the name become underscores. A label whose name cannot be read keeps its own file name.",
+        "Les étiquettes déplacées sont renommées avec la date d'impression et le nom du destinataire, par exemple 2026-12-14_Jane_Doe.pdf. Les espaces du nom deviennent des tirets bas. Une étiquette dont le nom ne peut pas être lu garde son nom de fichier.",
     ),
     ("About ThermalPrint", "À propos de ThermalPrint"),
     ("Add labels…", "Ajouter des étiquettes…"),
@@ -10785,6 +10809,14 @@ const PT: &[(&str, &str)] = &[
         "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
         "Depois de impressas, as etiquetas da pasta monitorada são removidas da fila e movidas para uma pasta Processed dentro dela. Etiquetas adicionadas de outros lugares não são movidas.",
     ),
+    (
+        "Name processed labels by date and recipient",
+        "Nomear etiquetas processadas por data e destinatário",
+    ),
+    (
+        "Moved labels are renamed to the print date and the ship-to name, such as 2026-12-14_Jane_Doe.pdf. Spaces in the name become underscores. A label whose name cannot be read keeps its own file name.",
+        "As etiquetas movidas são renomeadas com a data de impressão e o nome do destinatário, como 2026-12-14_Jane_Doe.pdf. Os espaços no nome viram sublinhados. Uma etiqueta cujo nome não pode ser lido mantém o próprio nome de arquivo.",
+    ),
     ("About ThermalPrint", "Sobre o ThermalPrint"),
     ("Add labels…", "Adicionar etiquetas…"),
     ("Advanced driver resolution", "Resolução avançada do driver"),
@@ -14196,6 +14228,14 @@ const IT: &[(&str, &str)] = &[
     (
         "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
         "Dopo la stampa, le etichette della cartella monitorata vengono rimosse dalla coda e spostate in una cartella Processed al suo interno. Le etichette aggiunte da altre posizioni non vengono spostate.",
+    ),
+    (
+        "Name processed labels by date and recipient",
+        "Rinomina le etichette elaborate per data e destinatario",
+    ),
+    (
+        "Moved labels are renamed to the print date and the ship-to name, such as 2026-12-14_Jane_Doe.pdf. Spaces in the name become underscores. A label whose name cannot be read keeps its own file name.",
+        "Le etichette spostate vengono rinominate con la data di stampa e il nome del destinatario, ad esempio 2026-12-14_Jane_Doe.pdf. Gli spazi nel nome diventano trattini bassi. Un'etichetta il cui nome non si può leggere mantiene il proprio nome di file.",
     ),
     ("About ThermalPrint", "Informazioni su ThermalPrint"),
     ("Add labels…", "Aggiungi etichette…"),

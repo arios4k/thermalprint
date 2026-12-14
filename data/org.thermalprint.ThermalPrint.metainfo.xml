@@ -60,6 +60,15 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.2.1" date="2026-12-14">
+      <description>
+        <p>An optional way to recognise printed labels at a glance.</p>
+        <ul>
+          <li>Labels moved to the Processed folder can be named by print date and recipient, such as 2026-12-14_Jane_Doe.pdf. It is off by default.</li>
+          <li>A label whose recipient cannot be read keeps its own file name.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.0" date="2026-12-11">
       <description>
         <p>ThermalPrint now also runs on Mac. On Linux, every feature works as before.</p>

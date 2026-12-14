@@ -96,6 +96,9 @@ pub struct Settings {
     pub watch_enabled: bool,
     /// Move labels from the watch folder into a Processed subfolder once printed.
     pub move_printed: bool,
+    /// When moving a printed label to Processed, name it `<date>_<ship-to name>`. Off by
+    /// default; labels whose name cannot be read keep their own file name.
+    pub rename_processed: bool,
     /// Treat every automatic crop as reviewed, so Print all does not wait for a review.
     pub trust_auto_crop: bool,
     /// When a label fails in Print all, skip it and continue with the rest.
@@ -186,6 +189,7 @@ impl Default for Settings {
             watch_folder: None,
             watch_enabled: false,
             move_printed: false,
+            rename_processed: false,
             trust_auto_crop: false,
             keep_going: false,
             watch_printer: None,

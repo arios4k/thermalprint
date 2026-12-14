@@ -453,6 +453,7 @@ impl Capture {
                     app.settings.watch_folder = Some(PathBuf::from("/home/demo/Downloads"));
                     app.settings.watch_enabled = true;
                     app.settings.move_printed = true;
+                    app.settings.rename_processed = true;
                 }
                 "print-center-full" => app.history = demo_history(),
                 "print-history" => {

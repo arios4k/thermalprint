@@ -47,6 +47,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 - **A focused side panel.** On the right, like the Designer's properties. The **Label** tab walks you through extract, paper, and print, one step at a time. The **Automation** tab holds the watch folder, automatic printing, and background printing.
 - **Review imported labels.** Assist Crop suggests a shipping-label region using local Tesseract OCR. Check label compares barcode and QR values before and after preparing the label.
 - **Save clicks.** Watch a folder such as Downloads so new labels join the queue, even ones saved while the app was closed, and optionally print them by themselves.
+- **Find printed labels by name.** Printed labels can move to a `Processed` folder, and optionally be named by print date and recipient, such as `2026-12-14_Jane_Doe.pdf`. A label whose ship-to name can't be read keeps its own file name. [How it works](https://arios4k.github.io/thermalprint/manual/automation.html#name-by-recipient)
 
 [Assist Crop instructions](https://arios4k.github.io/thermalprint/manual/import.html#assist-crop) · [Check label instructions](https://arios4k.github.io/thermalprint/manual/import.html#check-label)
 
