@@ -194,7 +194,7 @@ Commands use the printer and settings chosen in the app, add every print to its 
 claude mcp add thermalprint -- thermalprint mcp
 ```
 
-For Claude Desktop, add this under `mcpServers` in `claude_desktop_config.json` (on a Mac, use `/Applications/ThermalPrint.app/Contents/MacOS/thermalprint` as the command):
+For Claude Desktop, quit it, then add this under `mcpServers` in `claude_desktop_config.json`, found in `%APPDATA%\Claude\` on Windows, `~/Library/Application Support/Claude/` on a Mac, and `~/.config/Claude/` on Linux (on a Mac, use `/Applications/ThermalPrint.app/Contents/MacOS/thermalprint` as the command):
 
 ```json
 "thermalprint": { "command": "thermalprint", "args": ["mcp"] }

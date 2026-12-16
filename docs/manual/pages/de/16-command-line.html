@@ -126,7 +126,7 @@ done
 <div class="callout tip"><p>Ideen, was Sie fragen können, welche Etiketten KI erstellen kann, und die Einrichtung weiterer KI-Apps finden Sie unter <a href="ai-labels.html">Etiketten mit KI erstellen</a>.</p></div>
 <h3 id="claude-desktop">Claude Desktop</h3>
 <ol>
-  <li>Öffnen Sie in Claude Desktop <strong>Settings → Developer</strong> und klicken Sie auf <strong>Edit Config</strong>. Dadurch öffnet sich <code>claude_desktop_config.json</code>.</li>
+  <li>Beenden Sie Claude Desktop vollständig, auch über das Symbol im Infobereich oder in der Menüleiste. Öffnen Sie dann die Datei <code>claude_desktop_config.json</code> in einem Texteditor, oder legen Sie sie an, falls es sie nicht gibt:<ul><li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code> (fügen Sie <code>%APPDATA%\Claude</code> in die Adressleiste des Datei-Explorers ein)</li><li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (drücken Sie im Finder <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>G</kbd> und fügen Sie den Ordner ein)</li><li>Linux: <code>~/.config/Claude/claude_desktop_config.json</code> (<code>~/.config</code> ist versteckt; drücken Sie in der App Dateien <kbd>Strg</kbd>+<kbd>H</kbd>, um ihn anzuzeigen)</li></ul></li>
   <li>Fügen Sie ThermalPrint unter <code>mcpServers</code> hinzu und speichern Sie die Datei:
 <pre><code>{
   "mcpServers": {
@@ -135,10 +135,11 @@ done
       "args": ["mcp"]
     }
   }
-}</code></pre></li>
+}</code></pre> Hat die Datei bereits einen Abschnitt <code>mcpServers</code>, fügen Sie nur den Eintrag <code>thermalprint</code> darin hinzu, mit einem Komma nach dem vorherigen Eintrag.</li>
   <li>Schreiben Sie auf einem Mac den vollständigen Pfad als Befehl: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>. Aus dem Dock geöffnete Apps sehen die Links in <code>/usr/local/bin</code> nicht.</li>
-  <li>Beenden Sie Claude Desktop vollständig und öffnen Sie es erneut. Die Werkzeuge von ThermalPrint erscheinen im Werkzeugmenü eines neuen Chats.</li>
+  <li>Öffnen Sie Claude Desktop wieder. ThermalPrint steht unter <strong>Settings → Desktop app → Extensions</strong> bei <strong>Local MCP servers</strong>, und seine Werkzeuge erscheinen in einem neuen Chat unter der Schaltfläche <strong>+</strong> → <strong>Connectors</strong>.</li>
 </ol>
+<p>Ältere Versionen von Claude Desktop öffnen diese Datei auch über <strong>Settings → Developer → Edit Config</strong>. Wenn ThermalPrint unter Windows nicht erscheint, liest Claude Desktop eventuell eine eigene Kopie der Datei in <code>%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\</code>; wenn dieser Ordner existiert, fügen Sie denselben Eintrag in die Datei dort ein.</p>
 <h3 id="claude-code">Claude Code</h3>
 <pre><code>claude mcp add thermalprint -- thermalprint mcp</code></pre>
 <p>Fügen Sie <code>--scope user</code> nach <code>add</code> hinzu, um ihn in jedem Projekt zu verwenden. Auf einem Mac ohne den Link in <code>/usr/local/bin</code> verwenden Sie statt des zweiten <code>thermalprint</code> den vollständigen Pfad.</p>
