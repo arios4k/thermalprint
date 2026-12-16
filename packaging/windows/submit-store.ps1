@@ -6,11 +6,12 @@ Uploads a Store MSIX to Partner Center, applies store-listing.json, and submits 
 Requires the Microsoft Store Developer CLI (msstore), already configured with `msstore reconfigure`.
 The steps run in this order because `msstore publish` replaces any pending draft:
   1. Upload the package into a new draft (no commit).
-  2. Read the draft, set release notes, search terms and short description for every language.
+  2. Read the draft, set release notes, search terms and short description for every language,
+     and put the descriptionIntro paragraph and leadFeature first in the description and features.
      A language the Store does not have yet, or has nothing filled in for, gets its title,
      description and screenshots from its `newListing` entry.
   3. Upload any new screenshots, save the draft, then commit it for certification (unless -NoSubmit).
-Existing descriptions are kept. Release screenshots go first, followed by existing screenshots that fit.
+Existing descriptions and features are kept after the intro and lead feature. Release screenshots go first, followed by existing screenshots that fit.
 The base price tier and trial
 come from store-listing.json and are checked in the draft before it is submitted.
 #>
@@ -80,6 +81,21 @@ foreach ($language in $listing.listings.PSObject.Properties.Name) {
         if ([string]::IsNullOrWhiteSpace($base.Title)) { Set-Field $base 'Title' $new.title }
         if ([string]::IsNullOrWhiteSpace($base.Description)) { Set-Field $base 'Description' $new.description }
         if (!$existingShots.Count) { $paths += @($new.screenshots) }
+    }
+    # The AI paragraph and feature go first, so everyone sees them. A description that
+    # already holds the paragraph is left as it is.
+    if ($wanted.descriptionIntro) {
+        $description = [string]$base.Description
+        if (!$description.Contains($wanted.descriptionIntro)) {
+            $description = if ([string]::IsNullOrWhiteSpace($description)) { $wanted.descriptionIntro } else { "$($wanted.descriptionIntro)`n`n$description" }
+            if ($description.Length -gt 10000) { throw "$language description would be over 10,000 characters." }
+            Set-Field $base 'Description' $description
+        }
+    }
+    if ($wanted.leadFeature) {
+        $features = @($wanted.leadFeature) + @($base.Features | Where-Object { $_ -and $_ -ne $wanted.leadFeature })
+        if ($features.Count -gt 20) { throw "$language would have more than 20 product features." }
+        Set-Field $base 'Features' $features
     }
     if ($paths.Count) {
         if ($paths.Count -gt 10) { throw "$language has more than ten screenshots to upload." }
@@ -152,6 +168,10 @@ foreach ($language in $listing.listings.PSObject.Properties.Name) {
     $have = @($base.Keywords) -join '|'
     if ($have -ne $want) { throw "$language search terms did not save (have '$have')." }
     if ($base.ReleaseNotes -ne $listing.listings.$language.releaseNotes) { throw "$language release notes did not save." }
+    $intro = $listing.listings.$language.descriptionIntro
+    if ($intro -and !([string]$base.Description).Contains($intro)) { throw "$language description did not save." }
+    $feature = $listing.listings.$language.leadFeature
+    if ($feature -and @($base.Features)[0] -ne $feature) { throw "$language features did not save." }
     foreach ($path in @($listing.listings.$language.releaseScreenshots | Where-Object { $_ })) {
         $name = "listings/$language/$(Split-Path -Leaf $path)"
         if (!($base.Images | Where-Object { $_.FileName -eq $name -and $_.ImageType -eq 'Screenshot' })) {

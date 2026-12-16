@@ -1,0 +1,34 @@
+name: Microsoft Store status
+# Read-only: prints the status of the current Microsoft Store submission (in certification,
+# published, or failed, with any errors and certification reports). Changes nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: windows-latest
+    environment: microsoft-store
+    env:
+      MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+      MSSTORE_SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
+      MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+      MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/microsoft-store-apppublisher@v1.1
+      - name: Sign in to Partner Center
+        shell: pwsh
+        run: msstore reconfigure --tenantId $env:MSSTORE_TENANT_ID --sellerId $env:MSSTORE_SELLER_ID --clientId $env:MSSTORE_CLIENT_ID --clientSecret $env:MSSTORE_CLIENT_SECRET
+      - name: Show the submission status
+        shell: pwsh
+        run: |
+          $productId = (Get-Content -Raw packaging/windows/store-listing.json | ConvertFrom-Json).productId
+          msstore submission status $productId
+          $submission = (msstore submission get $productId) -join "`n" | ConvertFrom-Json
+          $packages = $submission.ApplicationPackages | ForEach-Object { "$($_.FileName) $($_.Version) $($_.FileStatus)" }
+          $summary = "Status: $($submission.Status)`nPackages:`n$($packages -join "`n")`nDetails:`n$($submission.StatusDetails | ConvertTo-Json -Depth 10)"
+          $summary
+          $summary >> $env:GITHUB_STEP_SUMMARY

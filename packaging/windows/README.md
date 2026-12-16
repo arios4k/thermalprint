@@ -38,7 +38,7 @@ The **Windows 11** workflow requires the tag to match the Cargo version and all 
 
 ### Automatic Store submission
 
-After the build, the workflow's **store** job uploads the MSIX to Partner Center, applies [`store-listing.json`](store-listing.json) to every listing language, and submits the update for certification. The job runs [`submit-store.ps1`](submit-store.ps1) with the [Microsoft Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) (`msstore`). It keeps the price, trial, descriptions, and screenshots that are live.
+After the build, the workflow's **store** job uploads the MSIX to Partner Center, applies [`store-listing.json`](store-listing.json) to every listing language, and submits the update for certification. The job runs [`submit-store.ps1`](submit-store.ps1) with the [Microsoft Store Developer CLI](https://learn.microsoft.com/windows/apps/publish/msstore-dev-cli/overview) (`msstore`). It keeps the price, trial, descriptions, features, and screenshots that are live, and puts each language's `descriptionIntro` paragraph and `leadFeature` first, so the AI labels feature leads the listing. Changing a `descriptionIntro` later adds the new paragraph without removing the old one, so remove the old paragraph in Partner Center when you change it.
 
 Before each release, update `store-listing.json`: set `version` and write `releaseNotes` ("What's new in this version") in all six languages. Keep `searchTerms` to at most 7 terms per language, each no longer than 30 characters, with no more than 21 words in total and no word repeated. `tests/store_listing.rs` checks these limits and fails when the version does not match `Cargo.toml`.
 

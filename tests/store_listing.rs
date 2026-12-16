@@ -187,3 +187,27 @@ fn pricing_names_a_price_and_a_trial_the_store_accepts() {
         "pricing.trialPeriod {trial} is not a Store trial value"
     );
 }
+
+/// The AI labels paragraph and feature that lead every listing (see packaging/windows/README.md).
+#[test]
+fn every_listing_leads_with_the_ai_labels_feature() {
+    let listing = listing();
+    for language in LANGUAGES {
+        let entry = &listing["listings"][language];
+        let intro = entry["descriptionIntro"]
+            .as_str()
+            .unwrap_or_else(|| panic!("{language} needs descriptionIntro"));
+        assert!(
+            intro.contains("Claude") && intro.contains("MCP"),
+            "{language} descriptionIntro should name Claude and MCP"
+        );
+        assert!(intro.chars().count() <= 2_000, "{language} descriptionIntro is too long");
+        let feature = entry["leadFeature"]
+            .as_str()
+            .unwrap_or_else(|| panic!("{language} needs leadFeature"));
+        assert!(
+            !feature.is_empty() && feature.chars().count() <= 200,
+            "{language} leadFeature must be 1 to 200 characters"
+        );
+    }
+}
