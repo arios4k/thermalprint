@@ -100,6 +100,12 @@ jobs:
           codesign -dv "$app" 2>&1
           plutil -p "$app/Contents/Info.plist" | grep -q '"thermalprint"'
           hdiutil verify target/macos/ThermalPrint-*-macOS-universal.dmg
+          test -f "$app/Contents/Resources/man/man1/thermalprint.1"
+          test -f "$app/Contents/Resources/man/man1/thermalprint-mcp.1"
+          "$app/Contents/MacOS/thermalprint" --version
+          "$app/Contents/MacOS/thermalprint" stock dk1201
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            | "$app/Contents/MacOS/thermalprint" mcp | tee /dev/stderr | grep "\"serverInfo\"" > /dev/null
       - name: Open the app and capture its window
         run: |
           shots="$PWD/target/macos/screenshots"

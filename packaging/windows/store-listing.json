@@ -1,6 +1,6 @@
 {
   "productId": "9NXDXRSQW0ZF",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "pricing": {
     "priceId": "Free",
     "trialPeriod": "NoFreeTrial"
@@ -17,7 +17,7 @@
         "inventory asset tag",
         "packing slip ZPL PDF"
       ],
-      "releaseNotes": "Version 1.2.1\n• Optional: name labels moved to the Processed folder by print date and recipient, such as 2026-12-14_Jane_Doe.pdf. Turn it on in Import & Convert → Automation.\n• Everything else works as before.",
+      "releaseNotes": "Version 1.3.0\n• Command line: print, preview, and export labels and designs from Windows Terminal or PowerShell with the thermalprint command. Add --json for scripts.\n• AI apps: thermalprint mcp lets Claude and other AI apps on your PC list printers, preview, and print labels for you. It runs only on your computer.\n• Everything else works as before.",
       "releaseScreenshots": [
         "docs/store/screenshots/en-us/assist-crop.png",
         "docs/store/screenshots/en-us/label-check.png"
@@ -34,7 +34,7 @@
         "inventario activos",
         "albarán ZPL PDF recortar"
       ],
-      "releaseNotes": "Versión 1.2.1\n• Opcional: nombra las etiquetas movidas a la carpeta Processed con la fecha de impresión y el destinatario, por ejemplo 2026-12-14_Jane_Doe.pdf. Actívalo en Importar y convertir → Automatización.\n• Todo lo demás funciona como antes.",
+      "releaseNotes": "Versión 1.3.0\n• Línea de comandos: imprime, previsualiza y exporta etiquetas y diseños desde Windows Terminal o PowerShell con el comando thermalprint. Añade --json para scripts.\n• Apps de IA: thermalprint mcp permite que Claude y otras apps de IA de tu PC listen impresoras, muestren vistas previas e impriman etiquetas por ti. Solo se ejecuta en tu equipo.\n• Todo lo demás funciona como antes.",
       "releaseScreenshots": [
         "docs/store/screenshots/es/assist-crop.png",
         "docs/store/screenshots/es/label-check.png"
@@ -51,7 +51,7 @@
         "Inventaretiketten Lieferschein",
         "PDF zuschneiden ZPL"
       ],
-      "releaseNotes": "Version 1.2.1\n• Optional: Etiketten, die in den Ordner Processed verschoben werden, nach Druckdatum und Empfänger benennen, etwa 2026-12-14_Jane_Doe.pdf. Einschalten unter Importieren → Automatisierung.\n• Alles andere funktioniert wie bisher.",
+      "releaseNotes": "Version 1.3.0\n• Befehlszeile: Etiketten und Designs mit dem Befehl thermalprint aus Windows Terminal oder PowerShell drucken, als Vorschau anzeigen und exportieren. Mit --json für Skripte.\n• KI-Apps: Mit thermalprint mcp können Claude und andere KI-Apps auf Ihrem PC Drucker auflisten, Vorschauen zeigen und Etiketten für Sie drucken. Läuft nur auf Ihrem Computer.\n• Alles andere funktioniert wie bisher.",
       "releaseScreenshots": [
         "docs/store/screenshots/de/assist-crop.png",
         "docs/store/screenshots/de/label-check.png"
@@ -68,7 +68,7 @@
         "inventaire stock",
         "bordereau ZPL PDF recadrer"
       ],
-      "releaseNotes": "Version 1.2.1\n• En option : nommer les étiquettes déplacées dans le dossier Processed par date d’impression et destinataire, par exemple 2026-12-14_Jane_Doe.pdf. À activer dans Importer et convertir → Automatisation.\n• Tout le reste fonctionne comme avant.",
+      "releaseNotes": "Version 1.3.0\n• Ligne de commande : imprimez, prévisualisez et exportez étiquettes et modèles depuis Windows Terminal ou PowerShell avec la commande thermalprint. Ajoutez --json pour les scripts.\n• Apps d’IA : thermalprint mcp permet à Claude et à d’autres apps d’IA de votre PC de lister les imprimantes, d’afficher des aperçus et d’imprimer des étiquettes pour vous. Il ne s’exécute que sur votre ordinateur.\n• Tout le reste fonctionne comme avant.",
       "releaseScreenshots": [
         "docs/store/screenshots/fr/assist-crop.png",
         "docs/store/screenshots/fr/label-check.png"
@@ -85,7 +85,7 @@
         "criador rótulos",
         "recortar PDF ZPL"
       ],
-      "releaseNotes": "Versão 1.2.1\n• Opcional: nomear as etiquetas movidas para a pasta Processed pela data de impressão e pelo destinatário, como 2026-12-14_Jane_Doe.pdf. Ative em Importar e converter → Automação.\n• Todo o resto funciona como antes.",
+      "releaseNotes": "Versão 1.3.0\n• Linha de comando: imprima, visualize e exporte etiquetas e designs no Windows Terminal ou no PowerShell com o comando thermalprint. Adicione --json para scripts.\n• Apps de IA: thermalprint mcp permite que o Claude e outros apps de IA do seu PC listem impressoras, mostrem pré-visualizações e imprimam etiquetas por você. Roda só no seu computador.\n• Todo o resto funciona como antes.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
@@ -111,7 +111,7 @@
         "inventario magazzino",
         "ritaglia PDF ZPL"
       ],
-      "releaseNotes": "Versione 1.2.1\n• Facoltativo: rinomina le etichette spostate nella cartella Processed con la data di stampa e il destinatario, ad esempio 2026-12-14_Jane_Doe.pdf. Si attiva in Importa e converti → Automazione.\n• Tutto il resto funziona come prima.",
+      "releaseNotes": "Versione 1.3.0\n• Riga di comando: stampa, visualizza in anteprima ed esporta etichette e design da Windows Terminal o PowerShell con il comando thermalprint. Aggiungi --json per gli script.\n• App di IA: thermalprint mcp permette a Claude e ad altre app di IA del tuo PC di elencare le stampanti, mostrare anteprime e stampare etichette per te. Funziona solo sul tuo computer.\n• Tutto il resto funziona come prima.",
       "newListing": {
         "title": "ThermalPrint",
         "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",

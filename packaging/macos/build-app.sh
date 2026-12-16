@@ -21,8 +21,8 @@ PDFIUM_SHA256_x64=8a5193535b80c7215d8932f6647ae5097465b6dba2811602c21e120c2af112
 export MACOSX_DEPLOYMENT_TARGET=11.0
 
 if [ -z "${SKIP_CARGO_BUILD:-}" ]; then
-    cargo build --release --locked --target aarch64-apple-darwin
-    cargo build --release --locked --target x86_64-apple-darwin
+    cargo build --release --locked --bin thermalprint --target aarch64-apple-darwin
+    cargo build --release --locked --bin thermalprint --target x86_64-apple-darwin
 fi
 
 rm -rf "$APP" "$DMG"
@@ -30,6 +30,10 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Framewor
 lipo -create -output "$APP/Contents/MacOS/thermalprint" \
     target/aarch64-apple-darwin/release/thermalprint \
     target/x86_64-apple-darwin/release/thermalprint
+
+# The manual pages for `thermalprint` in Terminal and its MCP server.
+mkdir -p "$APP/Contents/Resources/man/man1"
+cp data/man/thermalprint.1 data/man/thermalprint-mcp.1 "$APP/Contents/Resources/man/man1/"
 
 # PDFium renders imported PDFs. One universal library from the two official builds.
 PDFIUM_DIR="$OUT/pdfium"

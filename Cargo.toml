@@ -1,6 +1,6 @@
 [package]
 name = "thermalprint"
-version = "1.2.1"
+version = "1.3.0"
 edition = "2024"
 authors = ["Alexis Rios-Negron"]
 rust-version = "1.96"
@@ -45,7 +45,7 @@ objc2-foundation = { version = "0.3", default-features = false, features = ["std
 winit = { version = "0.30", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61.2", features = ["Win32_Globalization", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Storage_Xps", "Win32_System_Registry", "Win32_Security"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Globalization", "Win32_System_Console", "Win32_Graphics_Gdi", "Win32_Graphics_Printing", "Win32_Storage_Xps", "Win32_System_Registry", "Win32_Security"] }
 
 [target.'cfg(windows)'.dependencies.windows]
 version = "0.62.2"
@@ -76,6 +76,8 @@ assets = [
     ["data/org.thermalprint.ThermalPrint.png", "usr/share/icons/hicolor/256x256/apps/", "644"],
     ["data/org.thermalprint.ThermalPrint.svg", "usr/share/icons/hicolor/scalable/mimetypes/application-x-thermalprint.svg", "644"],
     ["data/org.thermalprint.ThermalPrint.png", "usr/share/icons/hicolor/256x256/mimetypes/application-x-thermalprint.png", "644"],
+    ["data/man/thermalprint.1", "usr/share/man/man1/", "644"],
+    ["data/man/thermalprint-mcp.1", "usr/share/man/man1/", "644"],
     ["README.md", "usr/share/doc/thermalprint/", "644"],
     ["assets/fonts/LICENSE.txt", "usr/share/doc/thermalprint/FONT-LICENSE-DejaVu.txt", "644"],
     ["assets/fonts/LICENSE-Noto.txt", "usr/share/doc/thermalprint/FONT-LICENSE-Noto.txt", "644"],

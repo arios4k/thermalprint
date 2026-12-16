@@ -55,6 +55,8 @@ cargo build --release --frozen
 %install
 install -Dpm0644 data/org.thermalprint.ThermalPrint.xml %{buildroot}%{_datadir}/mime/packages/org.thermalprint.ThermalPrint.xml
 install -Dpm0755 target/release/thermalprint %{buildroot}%{_bindir}/thermalprint
+install -Dpm0644 data/man/thermalprint.1 %{buildroot}%{_mandir}/man1/thermalprint.1
+install -Dpm0644 data/man/thermalprint-mcp.1 %{buildroot}%{_mandir}/man1/thermalprint-mcp.1
 install -Dpm0644 data/org.thermalprint.ThermalPrint.desktop %{buildroot}%{_datadir}/applications/org.thermalprint.ThermalPrint.desktop
 install -Dpm0644 data/thermalprint.thumbnailer %{buildroot}%{_datadir}/thumbnailers/thermalprint.thumbnailer
 install -Dpm0644 data/org.thermalprint.ThermalPrint.metainfo.xml %{buildroot}%{_metainfodir}/org.thermalprint.ThermalPrint.metainfo.xml
@@ -74,6 +76,8 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/org.thermalprint.Ther
 %license LICENSE assets/fonts/LICENSE.txt assets/fonts/LICENSE-Noto.txt assets/fonts/LICENSE-VarelaRound.txt VENDORED-LICENSES.txt vendor-licenses/
 %doc README.md
 %{_bindir}/thermalprint
+%{_mandir}/man1/thermalprint.1*
+%{_mandir}/man1/thermalprint-mcp.1*
 %{_datadir}/applications/org.thermalprint.ThermalPrint.desktop
 %{_datadir}/mime/packages/org.thermalprint.ThermalPrint.xml
 %{_metainfodir}/org.thermalprint.ThermalPrint.metainfo.xml

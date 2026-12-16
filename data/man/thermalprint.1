@@ -1,0 +1,438 @@
+.TH THERMALPRINT 1 2026-12-16 "ThermalPrint 1.3.0" "User Commands"
+.SH NAME
+thermalprint \- prepare and print shipping labels and label designs on thermal printers
+.SH SYNOPSIS
+.B thermalprint
+.br
+.B thermalprint
+.I FILE
+.br
+.B thermalprint
+.I COMMAND
+.RI [ OPTIONS ]
+.RI [ ARGUMENTS ]
+.SH DESCRIPTION
+.B ThermalPrint
+imports shipping labels (PDF, PNG, JPEG, TIFF, BMP, WebP and ZPL files), crops them to the
+label, fits them to the printer's media, and prints them. Its Label Designer makes labels
+with text, barcodes, QR codes, pictures, placeholders, serial numbers and data files.
+.PP
+With no arguments,
+.B thermalprint
+opens the app. With a
+.IR FILE ,
+it opens that label or design in the app.
+With a
+.IR COMMAND ,
+it does the work in the terminal and opens no window: printing, previews, exports,
+designs, folder automation, print history, and the MCP server that lets AI apps use
+ThermalPrint.
+.PP
+Commands start from the settings saved in the app: the chosen printer, and for each printer
+its media, resolution, alignment correction and safe margin. Options change them for one
+command only; commands never change the app's settings. Prints are added to the app's
+print history.
+.PP
+Every command takes
+.B \-\-json
+to print its result as JSON for scripts, and
+.B \-\-help
+for its options.
+.SH COMMANDS
+.TP
+.BI print " FILE" "... " [ OPTIONS ]
+Print labels. PDFs, images and ZPL files are cropped and fitted as in Import & Convert.
+Designs
+.RI ( .thermalprint
+files) print as in the Label Designer. Every label is checked before the first one is
+sent, so a problem in one label prints nothing.
+.TP
+.BI preview " FILE " "[\-o " IMAGE.png ] " " [ OPTIONS ]
+Save a picture of the first label as it will print, without printing. Without
+.BR \-o ,
+the picture goes in the temporary folder and its path is shown.
+.TP
+.BI export " FILE " "\-o " OUTPUT " " [ OPTIONS ]
+Save labels as PNG, PDF, SVG, ZPL or TSPL; the extension of
+.I OUTPUT
+chooses. Several labels are saved as
+.IR OUTPUT\-1 ,
+.IR OUTPUT\-2 ,
+and so on. Also called
+.BR save .
+.TP
+.B printers
+List printers with their media codes and sizes, resolutions, problems and saved settings.
+.TP
+\fBstatus\fR [\fB\-\-printer\fR \fINAME\fR]
+Show a printer's state and the jobs waiting in its queue. Also called
+.BR jobs .
+.TP
+.BI info " FILE"
+Describe a label file: pages, page size, the automatic crop and whether it needs review,
+and the recipient's name; for designs, size, objects, placeholders and serial number.
+.TP
+.BI ship\-to " FILE"
+Read the recipient's name from a shipping label, and the name "Name processed labels by
+date and recipient" would give the file. Exits with status 1 when no name is found.
+.TP
+.BR stock " [" \fIQUERY\fR ]
+Find label stock by product number, brand, use or size, such as
+.BR dk1201 ,
+.B avery address
+or
+.BR 4x6 .
+.TP
+.B templates
+List the built-in templates and the templates saved in the app.
+.TP
+.BI new " OUTPUT.thermalprint " [ OPTIONS ]
+Create a label design. See
+.B DESIGN OPTIONS
+below. Also called
+.BR create .
+.TP
+.BR quick " [" "DESIGN OPTIONS" "] [" OPTIONS ]
+Make a simple text, barcode or QR label and print it in one step. Add
+.BI \-\-save\-as " FILE.thermalprint"
+to keep the design.
+.TP
+\fBhistory\fR [\fB\-\-limit\fR \fIN\fR]
+List recent prints, newest first, numbered for
+.BR reprint .
+.TP
+.BI reprint " NUMBER " [ \-\-dry\-run ]
+Print a history entry again with the settings it printed with. A label whose file changed
+since it printed is refused.
+.TP
+.BI process " FOLDER " [ OPTIONS ]
+Print every label in a folder once, then stop. See
+.BR "FOLDER OPTIONS" .
+.TP
+.BI watch " FOLDER " [ OPTIONS ]
+Keep printing labels as they arrive in a folder until stopped with Ctrl+C. Takes the
+options of
+.BR process ,
+and
+.B \-\-include\-existing
+to print the labels already there first. Do not watch the folder the app itself prints
+from automatically.
+.TP
+\fBalign\-test\fR [\fB\-\-printer\fR \fINAME\fR] [\fB\-\-media\fR \fICODE\fR] [\fB\-\-dry\-run\fR]
+Print the alignment test page. Also called
+.B alignment\-test
+and
+.BR calibrate .
+.TP
+.B settings
+Show the settings the commands start from, and where they are saved. Also called
+.BR config .
+.TP
+.B mcp
+Run the MCP server for AI apps. See
+.BR thermalprint\-mcp (1).
+.TP
+.BR help " [" \fICOMMAND\fR ]
+Show help for every command, or for one.
+.TP
+.B version
+Show the version. Also
+.B \-\-version
+and
+.BR \-V .
+.SH OPTIONS
+These options are taken by
+.BR print ,
+.BR preview ,
+.B export
+and
+.BR quick .
+The printer and paper options are also taken by
+.BR process ,
+.B watch
+and
+.BR align\-test .
+.SS Printer and paper
+.TP
+.BR \-p ", " \-\-printer " \fINAME\fR"
+The printer, by its full name or a unique part of it. Default: the printer chosen in the
+app, then the system default printer.
+.TP
+.BR \-m ", " \-\-media " \fICODE\fR"
+The printer media, as
+.B thermalprint printers
+lists it, or
+.BR Custom .
+Default: the media that matches the label size.
+.TP
+.BR \-n ", " \-\-copies " \fIN\fR"
+Copies of each label, 1 to 999. Default 1.
+.TP
+.BI \-\-dpi " N"
+Resolution: 203, 300 or 600. Default: the value saved for the printer.
+.TP
+.BI \-\-size " WxH"
+Label size for PDF and image labels, such as
+.B 4x6in
+or
+.BR 100x150mm .
+A size without a unit is in millimeters.
+.TP
+.BI \-\-stock " PRODUCT"
+Label stock by product number, such as
+.B DK\-1201
+or
+.BR "Avery 5160" .
+Sheet stock prints designs several to a page.
+.TP
+.BI \-\-profile " NAME"
+A stock profile saved in the app for the printer.
+.TP
+.B \-\-no\-footer
+Leave out the footer message and QR code set in the app.
+.TP
+.B \-\-dry\-run
+Check everything and report what would print, but send nothing.
+.SS PDF, image and ZPL files
+.TP
+.BI \-\-pages " LIST"
+Pages to print:
+.B all
+(the default),
+.BR 2 ,
+.BR 1\-3 ,
+.BR 1,4 ,
+or
+.B 3\-
+for page 3 to the end.
+.TP
+.BI \-\-crop " MODE"
+.B auto
+(the default) uses the automatic crop and refuses a label whose crop is unsure;
+.B full
+keeps the whole page;
+.I x,y,w,h
+gives the crop as fractions of the page, such as
+.B 0,0,0.5,1
+for the left half.
+.TP
+.BI \-\-rotate " DEGREES"
+0, 90, 180 or 270.
+.TP
+.BI \-\-scale " MODE"
+.B fit
+(the default),
+.BR actual ,
+or a percentage such as
+.BR 85 .
+.TP
+.B \-\-force
+Print even when the automatic crop is unsure.
+.SS Designs
+.TP
+.BI \-\-set " NAME=VALUE"
+Fill a
+.BI ${ NAME }
+placeholder. Repeat for each placeholder.
+.TP
+.BI \-\-data " FILE"
+A CSV, TSV, Excel (.xlsx, .xlsm, .xlsb, .xls) or LibreOffice (.ods) file. Each row is one
+label; each column fills the placeholder of the same name.
+.TP
+.BI \-\-sheet " NAME"
+The worksheet to read from a workbook. Default: the first.
+.TP
+.BI \-\-rows " LIST"
+Rows of the data file to print, counted from the first row after the headings, such as
+.BR 1\-20 .
+Default: every row.
+.TP
+.BI \-\-count " N"
+Print
+.I N
+labels, counting
+.B ${serial}
+up by one.
+.TP
+.BI \-\-serial\-start " N"
+The first serial number. Default: the number saved in the design.
+.TP
+.B \-\-keep\-serial
+After printing, the design file's serial number normally moves past the last label
+printed, so the next print continues the count. This leaves it as it is.
+.TP
+.BI \-\-raw " LANGUAGE"
+Send
+.B zpl
+or
+.B tspl
+printer commands instead of a picture. Only for printer queues set up to take raw
+commands.
+.SS DESIGN OPTIONS
+Taken by
+.B new
+and
+.BR quick .
+.TP
+.BI \-\-template " NAME"
+A built-in template by name or number, or a saved template, as
+.B thermalprint templates
+lists them.
+.TP
+.BI \-\-stock " PRODUCT"
+The size, shape and rotation of label stock.
+.TP
+.BI \-\-size " WxH"
+A label size, such as
+.BR 2x1in .
+Default: 4 \(mu 6 in.
+.TP
+.BI \-\-title " TEXT"
+The label's name.
+.TP
+.BI \-\-text " TEXT"
+Add text. Repeat to add more.
+.TP
+.BI \-\-barcode " \fR[\fPTYPE\fB:\fP\fR]\fPDATA"
+Add a barcode. Types:
+.B code128
+(the default),
+.BR code39 ,
+.BR code93 ,
+.BR ean13 ,
+.BR ean8 ,
+.BR upca ,
+.BR itf ,
+.BR codabar ,
+.BR datamatrix ,
+.BR gs1\-128 ,
+.BR gs1\-datamatrix .
+.TP
+.BI \-\-qr " DATA"
+Add a QR code.
+.TP
+.B \-\-overwrite
+Replace an existing file.
+.PP
+Objects are stacked down the label in the order given, and text shrinks to fit. Text and
+codes may use
+.BI ${ name }
+placeholders,
+.B ${serial}
+and
+.BR ${date} .
+.SS FOLDER OPTIONS
+Taken by
+.B process
+and
+.BR watch ,
+which follow the app's rules for automatic printing: only one-page labels whose crop needs
+no review, never a label whose content already printed automatically, and at most the
+app's labels-per-minute limit.
+.TP
+.BR \-\-move ", " \-\-no\-move
+Move printed labels into the folder's
+.I Processed
+subfolder, or leave them. Default: the app's setting.
+.TP
+.BR \-\-rename ", " \-\-no\-rename
+Name moved labels
+.IB date _ ship\-to\-name
+when the recipient's name can be read. Default: the app's setting.
+.TP
+.BI \-\-pattern " GLOBS"
+Only print files whose names match, such as
+.BR "label*.pdf, *.zpl" .
+Default: the app's filter.
+.TP
+.B \-\-allow\-duplicates
+Print labels that printed automatically before.
+.TP
+.BI \-\-per\-minute " N"
+Most labels per minute, 1 to 60. Default: the app's limit.
+.SH EXIT STATUS
+.TP
+.B 0
+Success.
+.TP
+.B 1
+The command failed, nothing more could be printed, or a folder had labels that failed.
+.TP
+.B 2
+The command was used wrongly: an unknown command or option, or a missing argument.
+.SH FILES
+.TP
+.I ~/.config/thermalprint/settings.json
+The app's settings on Linux. On a Mac,
+.IR "~/Library/Application Support/org.ThermalPrint.ThermalPrint/" ;
+on Windows,
+.IR %APPDATA%\eThermalPrint\eThermalPrint\econfig\e .
+The same folder holds
+.I history.json
+(print history),
+.I automatic\-prints.json
+(labels already printed automatically) and
+.I templates/
+(saved templates).
+.SH ENVIRONMENT
+.TP
+.B RUST_LOG
+Write diagnostic messages to standard error, for example
+.BR RUST_LOG=thermalprint=debug .
+.TP
+.B THERMALPRINT_PDFIUM_DIR
+A folder holding the PDFium library for reading PDFs. On Linux, Poppler's
+.B pdftoppm
+is used when PDFium is not installed.
+.TP
+.BR LANG ", " LC_ALL ", " LC_MESSAGES
+Messages from the app's own checks follow the system language when it is English,
+Spanish, German, French, Portuguese or Italian.
+.SH EXAMPLES
+Print a shipping label on the printer chosen in the app:
+.PP
+.RS
+.B thermalprint print ~/Downloads/label.pdf
+.RE
+.PP
+Print page 2 of an order, uncropped, as a 4 \(mu 6 in label, two copies:
+.PP
+.RS
+.B thermalprint print order.pdf \-\-pages 2 \-\-crop full \-\-size 4x6in \-n 2
+.RE
+.PP
+Make a shelf label design and print shelves A1 to A3 from a spreadsheet:
+.PP
+.RS
+.nf
+.B thermalprint new shelf.thermalprint \-\-stock DK\-1201 \e
+.B "    \-\-text 'Shelf ${shelf}' \-\-barcode 'SHELF\-${shelf}'"
+.B thermalprint print shelf.thermalprint \-\-data shelves.xlsx \-\-rows 1\-3
+.fi
+.RE
+.PP
+Print 50 asset tags numbered from 1001:
+.PP
+.RS
+.B thermalprint print asset.thermalprint \-\-count 50 \-\-serial\-start 1001
+.RE
+.PP
+Print what arrives in Downloads, and file it by date and recipient:
+.PP
+.RS
+.B thermalprint watch ~/Downloads \-\-pattern '*label*.pdf' \-\-move \-\-rename
+.RE
+.SH NOTES
+On Windows, the Microsoft Store app adds the
+.B thermalprint
+command to every terminal. On a Mac, the program is inside the app at
+.IR /Applications/ThermalPrint.app/Contents/MacOS/thermalprint ;
+the manual shows how to add it to the terminal's path. In the Snap package, files must be in
+your home folder or on removable media.
+.SH SEE ALSO
+.BR thermalprint\-mcp (1),
+.BR lp (1),
+.BR lpstat (1)
+.PP
+The ThermalPrint manual:
+.I https://arios4k.github.io/thermalprint/manual/

@@ -13,7 +13,7 @@ cargo build --release --locked --target x86_64-pc-windows-msvc
 ./packaging/windows/package.ps1 -Executable target/x86_64-pc-windows-msvc/release/thermalprint.exe -PdfiumDirectory target/pdfium -OutputDirectory target/msix
 ```
 
-The command builds a development package by default. For an unpackaged test, copy `target/pdfium/bin/pdfium.dll` next to `thermalprint.exe`. To run the Windows PDF import test, supply the extracted `bin` directory through `THERMALPRINT_PDFIUM_DIR`.
+The release build also makes `thermalprint-cli.exe`, a console program that runs ThermalPrint's terminal commands and MCP server. `package.ps1` takes it from beside `thermalprint.exe` (or from `-CliExecutable`) and registers it as the `thermalprint` app execution alias, so `thermalprint` works in Windows Terminal, PowerShell, and Command Prompt once the package is installed; with no command it opens the app. The command builds a development package by default. For an unpackaged test, copy `target/pdfium/bin/pdfium.dll` next to `thermalprint.exe`. To run the Windows PDF import test, supply the extracted `bin` directory through `THERMALPRINT_PDFIUM_DIR`.
 
 ## Microsoft Store releases
 

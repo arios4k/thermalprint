@@ -3,6 +3,8 @@ pub mod autoprint;
 pub mod background;
 pub mod batch;
 pub mod calibration;
+pub mod cli;
+pub mod commands;
 pub mod design;
 pub mod design_render;
 pub mod designer_ui;
@@ -17,6 +19,7 @@ pub mod layout;
 #[cfg(target_os = "macos")]
 pub mod macos;
 pub mod maxicode;
+pub mod mcp;
 pub mod printing;
 pub mod process;
 pub mod qr_builder;

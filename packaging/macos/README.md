@@ -5,6 +5,8 @@ ThermalPrint for Mac ships outside the Mac App Store as one universal disk image
 macOS 11 or later. The [macOS workflow](../../.github/workflows/macos.yml) builds it on
 every pull request and attaches it to the GitHub release when a `v*` tag is pushed.
 
+The bundle also carries the man pages in `Contents/Resources/man/man1`. The app's own executable, `Contents/MacOS/thermalprint`, runs terminal commands and the MCP server when given a command; the manual's command line page shows how to link it into `/usr/local/bin`.
+
 ## Build locally
 
 On a Mac with Xcode's command line tools (`xcode-select --install`) and Rust:
