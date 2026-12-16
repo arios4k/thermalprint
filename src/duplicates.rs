@@ -49,6 +49,30 @@ fn write(path: &Path, entries: &[Reservation]) -> Result<()> {
     file.persist(path)?;
     Ok(())
 }
+/// Run `change` while holding an exclusive lock beside `path`.
+///
+/// The app, the command line, and the MCP server are separate programs that can run at
+/// the same time. Each read-check-write of a shared file happens under this lock, so one
+/// program cannot miss another's reservation or overwrite its history entry.
+pub(crate) fn locked<T>(path: &Path, change: impl FnOnce() -> Result<T>) -> Result<T> {
+    use fs2::FileExt;
+    let dir = path
+        .parent()
+        .context(crate::i18n::tr("No reservation folder"))?;
+    std::fs::create_dir_all(dir)?;
+    let mut name = path.file_name().unwrap_or_default().to_owned();
+    name.push(".lock");
+    let lock = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(dir.join(name))?;
+    lock.lock_exclusive()?;
+    let result = change();
+    let _ = FileExt::unlock(&lock);
+    result
+}
 pub fn contains(fingerprint: &str) -> Result<bool> {
     Ok(read(&path()?)?.iter().any(|r| r.fingerprint == fingerprint))
 }
@@ -58,6 +82,9 @@ pub fn reserve(fingerprint: &str) -> Result<()> {
     reserve_in(&path()?, fingerprint)
 }
 fn reserve_in(path: &Path, fingerprint: &str) -> Result<()> {
+    locked(path, || reserve_unlocked(path, fingerprint))
+}
+fn reserve_unlocked(path: &Path, fingerprint: &str) -> Result<()> {
     let mut entries = read(path)?;
     if entries.iter().any(|r| r.fingerprint == fingerprint) {
         bail!(
@@ -82,8 +109,13 @@ fn reserve_in(path: &Path, fingerprint: &str) -> Result<()> {
     write(path, &entries)
 }
 pub fn submitted(fingerprint: &str) -> Result<()> {
-    let path = path()?;
-    let mut entries = read(&path)?;
+    submitted_in(&path()?, fingerprint)
+}
+fn submitted_in(path: &Path, fingerprint: &str) -> Result<()> {
+    locked(path, || submitted_unlocked(path, fingerprint))
+}
+fn submitted_unlocked(path: &Path, fingerprint: &str) -> Result<()> {
+    let mut entries = read(path)?;
     if let Some(entry) = entries.iter_mut().find(|r| r.fingerprint == fingerprint) {
         entry.submitted = true;
     } else if entries.len() < 10_000 {
@@ -94,10 +126,11 @@ pub fn submitted(fingerprint: &str) -> Result<()> {
     } else {
         bail!("{}", crate::i18n::tr("Automatic print history is full"));
     }
-    write(&path, &entries)
+    write(path, &entries)
 }
 pub fn clear() -> Result<()> {
-    write(&path()?, &[])
+    let path = path()?;
+    locked(&path, || write(&path, &[]))
 }
 
 #[cfg(test)]
@@ -123,5 +156,34 @@ mod tests {
         assert!(reserve_in(&path, "one").is_err());
         std::fs::write(&path, b"broken").unwrap();
         assert!(reserve_in(&path, "two").is_err());
+    }
+    #[test]
+    fn programs_claiming_at_once_never_both_win_or_lose_a_claim() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("prints.json");
+        let same: Vec<_> = (0..8)
+            .map(|_| {
+                let path = path.clone();
+                std::thread::spawn(move || reserve_in(&path, "same label").is_ok())
+            })
+            .collect();
+        let winners = same
+            .into_iter()
+            .filter_map(|t| t.join().unwrap().then_some(()))
+            .count();
+        assert_eq!(winners, 1);
+        let different: Vec<_> = (0..8)
+            .map(|i| {
+                let path = path.clone();
+                std::thread::spawn(move || {
+                    reserve_in(&path, &format!("label {i}")).unwrap();
+                    submitted_in(&path, &format!("label {i}")).unwrap();
+                })
+            })
+            .collect();
+        different.into_iter().for_each(|t| t.join().unwrap());
+        let entries = read(&path).unwrap();
+        assert_eq!(entries.len(), 9);
+        assert_eq!(entries.iter().filter(|r| r.submitted).count(), 8);
     }
 }
