@@ -157,6 +157,39 @@ sudo dnf install ./thermalprint-*.x86_64.rpm
 
 Run these from the download folder, keeping only the RPM matching your Fedora release there. Other Linux users can [build from source](#build-from-source).
 
+## Command line and AI apps
+
+ThermalPrint also runs from a terminal, from scripts, and from AI apps, on Linux, Windows 11, and macOS. Running `thermalprint` with no command still opens the app.
+
+```sh
+thermalprint printers                                   # printers and their media codes
+thermalprint print label.pdf --printer Zebra --copies 2 # print a shipping label
+thermalprint print badge.thermalprint --data guests.xlsx
+thermalprint preview label.pdf -o check.png             # see it before printing
+thermalprint process ~/Downloads/labels --move --rename # print a folder once
+thermalprint help                                       # every command
+```
+
+Commands use the printer and settings chosen in the app, add every print to its history, and print nothing that would be cut off. Add `--json` to any command for scripts.
+
+**AI apps.** `thermalprint mcp` is a local [MCP](https://modelcontextprotocol.io) server: AI apps such as Claude start it on your computer and can then list printers, preview labels in the chat, print, export, create designs, and reprint from history. It opens no network port. For Claude Code:
+
+```sh
+claude mcp add thermalprint -- thermalprint mcp
+```
+
+For Claude Desktop, add this under `mcpServers` in `claude_desktop_config.json` (on a Mac, use `/Applications/ThermalPrint.app/Contents/MacOS/thermalprint` as the command):
+
+```json
+"thermalprint": { "command": "thermalprint", "args": ["mcp"] }
+```
+
+- **Linux:** the APT, Fedora, and Snap packages put `thermalprint` on your path and install `man thermalprint` and `man thermalprint-mcp`.
+- **Windows 11:** the Microsoft Store version adds the `thermalprint` command to Windows Terminal, PowerShell, and Command Prompt.
+- **macOS:** the command is `/Applications/ThermalPrint.app/Contents/MacOS/thermalprint`; the manual shows how to link it and its man pages into `/usr/local`.
+
+The [command line and AI apps](https://arios4k.github.io/thermalprint/manual/command-line.html) page of the manual covers every command, option, and MCP tool, with setup for each platform. The man pages are in [`data/man`](data/man).
+
 ## Formats and compatibility
 
 | Task | Supported formats or options |

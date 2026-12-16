@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.3.0" date="2026-12-16">
+      <description>
+        <p>ThermalPrint can now be used from the command line and from AI apps.</p>
+        <ul>
+          <li>Commands such as thermalprint print label.pdf print labels, designs, spreadsheet rows and numbered runs, save previews and exports, and process folders of labels.</li>
+          <li>thermalprint mcp is a local MCP server that lets AI apps such as Claude list printers, preview and print labels. It runs only on your computer.</li>
+          <li>Running ThermalPrint with no command opens the app as before.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.2.1" date="2026-12-14">
       <description>
         <p>An optional way to recognise printed labels at a glance.</p>

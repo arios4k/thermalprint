@@ -9,6 +9,10 @@ fn main() -> eframe::Result {
     if let Some(code) = thermalprint::thumbnail::run_from_args(&args) {
         std::process::exit(code);
     }
+    // `thermalprint COMMAND …` runs a command (or the MCP server) without opening a window.
+    if let Some(code) = thermalprint::cli::run_from_args(&std::env::args_os().collect::<Vec<_>>()) {
+        std::process::exit(code);
+    }
     let _instance = if std::env::var_os("THERMALPRINT_SCREENSHOTS").is_none() {
         match thermalprint::background::acquire() {
             Ok(Some(lock)) => Some(lock),

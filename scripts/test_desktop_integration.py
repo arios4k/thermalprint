@@ -62,7 +62,8 @@ class DesktopIntegrationTests(unittest.TestCase):
         for line in install.splitlines():
             self.assertFalse(line.startswith('%{'), f'file-list line inside %install: {line}')
         installed = set(re.findall(r'%\{buildroot\}(\S+)', install))
-        listed = {l.strip() for l in files.splitlines() if l.startswith('%{')}
+        # Man pages are listed with a trailing * because rpmbuild compresses them.
+        listed = {l.strip().removesuffix('*') for l in files.splitlines() if l.startswith('%{')}
         self.assertEqual(installed - listed, set(), 'installed but not listed in %files')
         self.assertEqual(
             {l for l in listed if not l.startswith('%{_bindir}')} - installed, set(),

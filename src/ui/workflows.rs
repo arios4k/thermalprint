@@ -955,82 +955,11 @@ impl ThermalPrint {
             return;
         };
         self.task(crate::i18n::tr("Reprinting label…"), move || {
-            if let Some(language) = entry.raw_language() {
-                let doc = entry.design.as_ref().ok_or_else(|| {
-                    anyhow::anyhow!(
-                        "{}",
-                        crate::i18n::trf!(
-                            "Open this saved design for review before sending raw {value} again.",
-                            value = language.name()
-                        )
-                    )
-                })?;
-                let detail = printing::submit_raw(
-                    &language.encode_for_print(
-                        doc,
-                        settings.dpi,
-                        &settings.footer,
-                        settings.safe_margin_mm,
-                    )?,
-                    language,
-                    &settings,
-                    &printer,
-                )?;
-                let mut repeated = entry;
-                repeated.time = crate::history::now();
-                crate::history::record(repeated);
-                return Ok(Message::Done(detail));
-            }
-            let output = match entry.kind {
-                crate::history::Kind::Design => {
-                    let doc = if let Some(doc) = &entry.design {
-                        doc.clone()
-                    } else {
-                        let path = entry.source.as_ref().ok_or_else(|| {
-                            anyhow::anyhow!("{}", crate::i18n::tr("Saved design is unavailable"))
-                        })?;
-                        if entry.fingerprint.as_ref()
-                            != Some(&crate::duplicates::fingerprint(path, entry.page)?)
-                        {
-                            anyhow::bail!(
-                                "{}",
-                                crate::i18n::tr(
-                                    "The saved design changed. Open it for review before printing."
-                                )
-                            );
-                        }
-                        crate::design::LabelDocument::load(path)?
-                    };
-                    crate::design_render::render_with_footer(
-                        &doc,
-                        settings.dpi,
-                        &settings.footer,
-                        settings.safe_margin_mm,
-                    )?
-                }
-                crate::history::Kind::Import => {
-                    let path = entry.source.as_ref().ok_or_else(|| {
-                        anyhow::anyhow!("{}", crate::i18n::tr("Source label is unavailable"))
-                    })?;
-                    if entry.fingerprint.as_ref()
-                        != Some(&crate::duplicates::fingerprint(path, entry.page)?)
-                    {
-                        anyhow::bail!(
-                            "{}",
-                            crate::i18n::tr(
-                                "The source label changed. Open it for review before printing."
-                            )
-                        );
-                    }
-                    let page = document::load(path, entry.page)?;
-                    layout::render(&page, entry.crop.unwrap_or(Crop::FULL), &settings)?
-                }
-            };
-            let detail = printing::submit(&output, &settings, &printer)?;
-            let mut repeated = entry;
-            repeated.time = crate::history::now();
-            crate::history::record(repeated);
-            Ok(Message::Done(detail))
+            let mut entry = entry;
+            entry.settings = Some(settings);
+            Ok(Message::Done(crate::commands::reprint_entry(
+                entry, &printer,
+            )?))
         });
     }
 }

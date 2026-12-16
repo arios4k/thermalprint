@@ -1,0 +1,186 @@
+<!--
+title: Riga di comando e app di IA
+group: The app
+summary: Stampa, visualizza in anteprima, esporta e automatizza le etichette da un terminale o da uno script, e lascia che app di IA come Claude usino ThermalPrint tramite il suo server MCP.
+-->
+<p>Tutto ciò che stampi con ThermalPrint si può fare anche senza aprirne la finestra: digita un comando in un terminale, eseguilo da uno script o chiedi a un'app di IA come Claude di farlo per te. Lo stesso programma fa tutte e tre le cose, su Linux, Windows 11 e macOS.</p>
+<ul>
+  <li><strong>I comandi da terminale</strong> come <code>thermalprint print label.pdf</code> stampano etichette, design, serie da fogli di calcolo e serie numerate; salvano anteprime ed esportazioni; ed elaborano cartelle di etichette.</li>
+  <li><strong>Gli script</strong> ricevono i risultati in JSON con <code>--json</code>, e un codice di uscita che dice se il comando ha funzionato.</li>
+  <li><strong>Le app di IA</strong> si collegano al <strong>server MCP</strong> di ThermalPrint. MCP, il Model Context Protocol, è il modo in cui le app di IA usano gli strumenti del tuo computer. Puoi quindi chiedere, per esempio, «stampa l'etichetta nella mia cartella Download sulla Zebra» o «crea 30 etichette per scaffali da questo foglio di calcolo».</li>
+</ul>
+<p>I comandi usano le impostazioni scelte nell'app: la stampante selezionata nel Centro di stampa e, per ogni stampante, il supporto, la risoluzione, la correzione dell'allineamento e il margine di sicurezza. Un'opzione cambia un'impostazione per un solo comando; i comandi non cambiano mai le impostazioni dell'app. Ogni stampa viene aggiunta alla cronologia di stampa dell'app, così puoi ristamparla dall'app in seguito.</p>
+<div class="callout note"><p>Tutto viene eseguito sul tuo computer. Il server MCP viene avviato dall'app di IA sullo stesso computer, comunica direttamente con essa e non apre alcuna connessione di rete né porta. I file delle etichette non lasciano mai il tuo computer tramite ThermalPrint.</p></div>
+
+<h2 id="setup">Configurare il comando</h2>
+<p>Eseguire <code>thermalprint</code> senza comando apre ancora l'app, e <code>thermalprint label.pdf</code> vi apre ancora un'etichetta. Aggiungendo un comando, come <code>thermalprint printers</code>, viene invece eseguito nel terminale.</p>
+<h3 id="setup-linux">Linux</h3>
+<p>I pacchetti APT, Fedora e Snap mettono <code>thermalprint</code> nel tuo percorso; apri un terminale ed è pronto. I pacchetti APT e Fedora installano anche le pagine di manuale: esegui <code>man thermalprint</code> e <code>man thermalprint-mcp</code>.</p>
+<p>Con lo Snap, il comando può leggere e scrivere file solo nella tua cartella home e sui supporti rimovibili, come l'app. Vedi <a href="snap.html">Usare lo Snap</a>.</p>
+<h3 id="setup-windows">Windows 11</h3>
+<p>La versione del Microsoft Store aggiunge il comando <code>thermalprint</code> a Windows Terminal, PowerShell e al Prompt dei comandi. Apri una nuova finestra del terminale dopo l'installazione o l'aggiornamento, poi digita <code>thermalprint --version</code>.</p>
+<p>Se Windows dice che il comando non è riconosciuto, apri <strong>Impostazioni → App → Impostazioni app avanzate → Alias esecuzione app</strong> e attiva <strong>ThermalPrint command line</strong>. Il comando viene eseguito nel terminale e attende ogni lavoro; senza comando apre l'app.</p>
+<h3 id="setup-macos">macOS</h3>
+<p>Il programma si trova dentro l'app, in <code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code>. Prima apri l'app una volta da Applicazioni, come descritto in <a href="install.html#macos">Primi passi su macOS</a>, così che macOS la consenta. Poi, per digitare solo <code>thermalprint</code> nel Terminale, aggiungi un collegamento al programma e alle sue pagine di manuale:</p>
+<pre><code>sudo mkdir -p /usr/local/bin /usr/local/share/man/man1
+sudo ln -sf /Applications/ThermalPrint.app/Contents/MacOS/thermalprint /usr/local/bin/thermalprint
+sudo ln -sf /Applications/ThermalPrint.app/Contents/Resources/man/man1/thermalprint.1 /usr/local/share/man/man1/
+sudo ln -sf /Applications/ThermalPrint.app/Contents/Resources/man/man1/thermalprint-mcp.1 /usr/local/share/man/man1/</code></pre>
+<p>I collegamenti seguono l'app, quindi continuano a funzionare dopo l'installazione di una nuova versione.</p>
+<h3 id="check-it-works">Verificare che funzioni</h3>
+<pre><code>thermalprint --version
+thermalprint printers</code></pre>
+<p>Il primo comando mostra la versione; il secondo elenca le tue stampanti con i loro codici di supporto. <code>thermalprint help</code> elenca tutti i comandi, e <code>thermalprint help print</code> mostra le opzioni di uno di essi.</p>
+
+<h2 id="printing-labels">Stampare etichette</h2>
+<p>Dai a <code>print</code> uno o più file di etichetta: PDF, PNG, JPEG, TIFF, BMP, WebP o ZPL. Ognuno viene ritagliato e adattato come in <a href="import.html">Importa e converti</a>, e vengono stampate tutte le pagine, a meno che tu non ne scelga alcune.</p>
+<pre><code>thermalprint print ~/Downloads/label.pdf
+thermalprint print *.pdf --printer Zebra --copies 2
+thermalprint print order.pdf --pages 2 --crop full --size 4x6in</code></pre>
+<div class="table"><table>
+  <tr><th>Opzione</th><th>Cosa fa</th></tr>
+  <tr><td><code>-p</code>, <code>--printer NAME</code></td><td>La stampante, per nome o per una sua parte univoca. Senza, viene usata la stampante scelta nell'app e poi la stampante predefinita del sistema.</td></tr>
+  <tr><td><code>-m</code>, <code>--media CODE</code></td><td>La carta della stampante, come la elenca <code>thermalprint printers</code>, oppure <code>Custom</code>. Senza, viene scelto il supporto che corrisponde alla dimensione dell'etichetta.</td></tr>
+  <tr><td><code>-n</code>, <code>--copies N</code></td><td>Copie di ogni etichetta, da 1 a 999. Il valore predefinito è 1.</td></tr>
+  <tr><td><code>--size WxH</code></td><td>La dimensione dell'etichetta, come <code>4x6in</code> o <code>100x150mm</code>.</td></tr>
+  <tr><td><code>--stock PRODUCT</code></td><td>La dimensione del materiale per etichette, per codice prodotto, come <code>DK-1201</code>.</td></tr>
+  <tr><td><code>--profile NAME</code></td><td>Un profilo di materiale salvato per la stampante nel Centro di stampa.</td></tr>
+  <tr><td><code>--pages LIST</code></td><td>Pagine di un file PDF o ZPL: <code>2</code>, <code>1-3</code>, <code>1,4</code> o <code>3-</code> per la pagina 3 fino alla fine.</td></tr>
+  <tr><td><code>--crop MODE</code></td><td><code>auto</code> (predefinito), <code>full</code> per l'intera pagina, o quattro frazioni della pagina, come <code>0,0,0.5,1</code> per la metà sinistra.</td></tr>
+  <tr><td><code>--rotate</code>, <code>--scale</code></td><td>Ruota l'etichetta di 90, 180 o 270 gradi; la stampa adattata (<code>fit</code>), a dimensione reale (<code>actual</code>) o a una percentuale.</td></tr>
+  <tr><td><code>--dpi N</code></td><td>La risoluzione: 203, 300 o 600 dpi.</td></tr>
+  <tr><td><code>--no-footer</code></td><td>Omette il messaggio e il codice QR a piè di pagina impostati nel Centro di stampa.</td></tr>
+  <tr><td><code>--dry-run</code></td><td>Controlla tutto e dice cosa verrebbe stampato, senza stampare.</td></tr>
+</table></div>
+<p>Come nell'app, non viene stampato nulla se un'etichetta risulterebbe tagliata. Quando il ritaglio automatico non è sicuro, per esempio su una pagina con una distinta di imballaggio accanto all'etichetta, il comando si ferma e spiega perché. Guarda l'etichetta con <code>thermalprint preview</code>, poi stampala con <code>--crop full</code>, un tuo ritaglio o <code>--force</code>. Controlla cosa è stato inviato con <code>thermalprint status</code>.</p>
+
+<h2 id="printing-designs">Stampare design</h2>
+<p>I design salvati dal <a href="designer.html">Designer di etichette</a> (file <code>.thermalprint</code>) vengono stampati con gli stessi controlli dell'app. Compila i segnaposto <code>${name}</code> di un design, stampa un'etichetta per ogni riga di un foglio di calcolo o stampa una serie numerata:</p>
+<pre><code>thermalprint print badge.thermalprint --set name="Ana Rivera" --set role=Guest
+thermalprint print product.thermalprint --data products.xlsx --sheet Labels --rows 1-20
+thermalprint print asset.thermalprint --count 50 --serial-start 1001
+thermalprint print address.thermalprint --stock "Avery 5160" --count 30</code></pre>
+<ul>
+  <li><strong><code>--set NAME=VALUE</code></strong> compila un segnaposto; ripetilo per ognuno. Un segnaposto lasciato vuoto ferma la stampa e viene indicato nel messaggio.</li>
+  <li><strong><code>--data FILE</code></strong> stampa un'etichetta per ogni riga di un file CSV, Excel o LibreOffice, come in <a href="batch.html">Stampa in serie</a>. <code>--sheet</code> sceglie un foglio e <code>--rows</code> le righe. Ogni riga viene controllata prima di inviare la prima etichetta.</li>
+  <li><strong><code>--count N</code></strong> stampa una serie numerata: <code>${serial}</code> aumenta di uno. Dopo, il file del design conserva il numero successivo, così la stampa seguente riprende da dove questa è finita, come nell'app. Aggiungi <code>--keep-serial</code> per non toccare il numero, o <code>--serial-start</code> per scegliere il primo numero.</li>
+  <li><strong>Il materiale a fogli</strong>, come i fogli Avery, stampa più etichette su ogni pagina, come in <a href="designer.html#numbered-runs-and-sheets">Serie numerate e fogli</a>.</li>
+  <li><strong><code>--raw zpl</code></strong> o <strong><code>--raw tspl</code></strong> invia comandi della stampante invece di un'immagine, per code di stampa configurate per questo. Vedi <a href="export.html">Esportare</a>.</li>
+</ul>
+
+<h2 id="making-designs">Creare design</h2>
+<p><code>new</code> crea un design che puoi stampare subito o aprire nel Designer di etichette per completarlo. Parti da un modello, da un materiale per etichette o da una dimensione, e aggiungi testo, codici a barre e codici QR; vengono impilati dall'alto in basso sull'etichetta nell'ordine indicato, e il testo si riduce per starci.</p>
+<pre><code>thermalprint templates
+thermalprint stock dk1201
+thermalprint new shelf.thermalprint --stock DK-1201 --text 'Shelf ${shelf}' --barcode 'SHELF-${shelf}'
+thermalprint new qr.thermalprint --size 2x2in --qr https://example.com --text "Scan me"</code></pre>
+<p>Un codice a barre è Code 128, a meno che tu non indichi un altro tipo prima dei due punti, come <code>--barcode ean13:4006381333931</code>. I tipi sono <code>code128</code>, <code>code39</code>, <code>code93</code>, <code>ean13</code>, <code>ean8</code>, <code>upca</code>, <code>itf</code>, <code>codabar</code>, <code>datamatrix</code>, <code>gs1-128</code> e <code>gs1-datamatrix</code>; vedi il <a href="barcodes.html">Riferimento dei codici a barre</a>.</p>
+<p>Per creare un'etichetta semplice e stamparla in un solo passaggio, usa <code>quick</code>. Accetta le stesse opzioni di <code>new</code> e <code>print</code>:</p>
+<pre><code>thermalprint quick --text "FRAGILE" --size 4x2in --copies 10</code></pre>
+
+<h2 id="previews-and-exports">Anteprime ed esportazioni</h2>
+<p><code>preview</code> salva un'immagine PNG della prima etichetta esattamente come verrà stampata, senza stampare. <code>export</code> salva tutte le etichette come PNG, PDF, SVG, ZPL o TSPL; l'estensione del nome del file sceglie il formato, e più etichette vengono numerate <code>name-1.png</code>, <code>name-2.png</code> e così via. Entrambi accettano le opzioni di <code>print</code>.</p>
+<pre><code>thermalprint preview label.pdf -o check.png
+thermalprint export label.pdf -o label-4x6.pdf --size 4x6in
+thermalprint export badge.thermalprint -o badge.zpl --set name=Ana</code></pre>
+
+<h2 id="folders">Cartelle di etichette</h2>
+<p><code>process</code> stampa una volta ogni etichetta di una cartella e si ferma; <code>watch</code> continua a stampare le etichette man mano che arrivano finché non premi <kbd>Ctrl</kbd>+<kbd>C</kbd>. Entrambi seguono le regole della <a href="automation.html">stampa automatica</a>: un'etichetta si stampa da sola solo se ha una pagina e il suo ritaglio non richiede revisione, un'etichetta il cui contenuto è già stato stampato automaticamente viene saltata, e non si stampano più etichette al minuto del limite dell'app.</p>
+<pre><code>thermalprint process ~/Downloads/labels --printer Zebra --move --rename
+thermalprint watch ~/Downloads --pattern '*label*.pdf'</code></pre>
+<ul>
+  <li><strong><code>--move</code></strong> sposta le etichette stampate nella sottocartella <code>Processed</code> della cartella, e <strong><code>--rename</code></strong> le nomina con la data di stampa e il destinatario, come in <a href="automation.html#name-by-recipient">Nominare le etichette elaborate</a>. Senza, decidono le impostazioni dell'app; <code>--no-move</code> e <code>--no-rename</code> le disattivano.</li>
+  <li><strong><code>--pattern</code></strong> stampa solo i file i cui nomi corrispondono, come <code>label*.pdf, *.zpl</code>.</li>
+  <li><strong><code>--allow-duplicates</code></strong> stampa etichette già stampate automaticamente; <strong><code>--per-minute</code></strong> cambia il limite.</li>
+  <li><code>watch</code> lascia stare le etichette già presenti nella cartella, a meno che tu non aggiunga <code>--include-existing</code>.</li>
+</ul>
+<div class="callout warning"><p>Non usare <code>watch</code> sulla stessa cartella da cui l'app stampa automaticamente. Entrambi cercherebbero di stampare le stesse etichette; la protezione dai duplicati ne intercetta la maggior parte, ma non tutte.</p></div>
+
+<h2 id="more-commands">Cronologia, stampanti ed etichette</h2>
+<div class="table"><table>
+  <tr><th>Comando</th><th>Cosa fa</th></tr>
+  <tr><td><code>printers</code></td><td>Elenca le stampanti con i codici e le dimensioni dei supporti, le risoluzioni, i problemi e le impostazioni salvate.</td></tr>
+  <tr><td><code>status</code></td><td>Mostra lo stato di una stampante e i lavori in attesa nella sua coda.</td></tr>
+  <tr><td><code>history</code></td><td>Elenca le stampe recenti, dalla più nuova, con i numeri.</td></tr>
+  <tr><td><code>reprint NUMBER</code></td><td>Ristampa una voce della cronologia con le impostazioni con cui è stata stampata, come fa <a href="print-center.html#reprint">Ristampa</a> nell'app.</td></tr>
+  <tr><td><code>info FILE</code></td><td>Descrive un'etichetta: pagine, dimensione, il ritaglio automatico e se richiede revisione, e il destinatario; oppure dimensione, oggetti, segnaposto e numero di serie di un design.</td></tr>
+  <tr><td><code>ship-to FILE</code></td><td>Legge il nome del destinatario da un'etichetta di spedizione.</td></tr>
+  <tr><td><code>stock QUERY</code></td><td>Trova materiale per etichette per codice prodotto, marca, uso o dimensione.</td></tr>
+  <tr><td><code>templates</code></td><td>Elenca i modelli integrati e i tuoi modelli salvati.</td></tr>
+  <tr><td><code>align-test</code></td><td>Stampa la pagina di prova dell'allineamento.</td></tr>
+  <tr><td><code>settings</code></td><td>Mostra le impostazioni da cui partono i comandi e dove sono salvate.</td></tr>
+</table></div>
+
+<h2 id="scripts">Usarlo negli script</h2>
+<p>Aggiungi <code>--json</code> a qualsiasi comando per ottenere il risultato in JSON. Il codice di uscita è <code>0</code> quando il comando ha funzionato, <code>1</code> quando non è riuscito (non è stato stampato altro) e <code>2</code> quando il comando è stato digitato in modo errato. Con <code>--json</code>, lo standard output contiene solo il JSON; i messaggi per le persone vanno sullo standard error.</p>
+<pre><code># Linux e macOS: stampa ogni etichetta degli ordini di oggi e fermati al primo problema
+for label in orders/*.pdf; do
+  thermalprint print "$label" --printer Zebra || exit 1
+done
+
+# Windows PowerShell: elenca i nomi delle stampanti
+(thermalprint printers --json | ConvertFrom-Json).printers.name</code></pre>
+
+<h2 id="ai-apps">Usare ThermalPrint dalle app di IA</h2>
+<p>Il comando <code>thermalprint mcp</code> esegue il server MCP di ThermalPrint. Non lo esegui tu: lo indichi una volta alla tua app di IA, e l'app lo avvia ogni volta che le serve. L'app di IA può quindi elencare le tue stampanti, esaminare un'etichetta, mostrarti un'anteprima nella chat, stampare, esportare, creare design, stampare una cartella di etichette e ristampare dalla cronologia.</p>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<ol>
+  <li>In Claude Desktop, apri <strong>Settings → Developer</strong> e fai clic su <strong>Edit Config</strong>. Si apre <code>claude_desktop_config.json</code>.</li>
+  <li>Aggiungi ThermalPrint sotto <code>mcpServers</code> e salva il file:
+<pre><code>{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre></li>
+  <li>Su un Mac, scrivi il percorso completo come comando: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>. Le app aperte dal Dock non vedono i collegamenti in <code>/usr/local/bin</code>.</li>
+  <li>Chiudi completamente Claude Desktop e riaprilo. Gli strumenti di ThermalPrint compaiono nel menu degli strumenti di una nuova chat.</li>
+</ol>
+<h3 id="claude-code">Claude Code</h3>
+<pre><code>claude mcp add thermalprint -- thermalprint mcp</code></pre>
+<p>Aggiungi <code>--scope user</code> dopo <code>add</code> per usarlo in tutti i progetti. Su un Mac senza il collegamento in <code>/usr/local/bin</code>, usa il percorso completo al posto del secondo <code>thermalprint</code>.</p>
+<h3 id="other-ai-apps">Altre app di IA</h3>
+<p>Funziona qualsiasi app che accetti un server MCP locale («stdio»): indicale il comando <code>thermalprint</code> con l'argomento <code>mcp</code>. Se l'app non trova il comando, indicale il percorso completo:</p>
+<div class="table"><table>
+  <tr><th>Installato con</th><th>Percorso completo</th></tr>
+  <tr><td>APT o Fedora</td><td><code>/usr/bin/thermalprint</code></td></tr>
+  <tr><td>Snap</td><td><code>/snap/bin/thermalprint</code></td></tr>
+  <tr><td>Immagine disco Mac</td><td><code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code></td></tr>
+  <tr><td>Microsoft Store</td><td><code>%LOCALAPPDATA%\Microsoft\WindowsApps\thermalprint.exe</code></td></tr>
+</table></div>
+<h3 id="what-to-ask">Cosa chiedere</h3>
+<ul>
+  <li>«Quali stampanti ho, e quali dimensioni di etichetta accetta la Zebra?»</li>
+  <li>«Mostrami un'anteprima del PDF più recente nella mia cartella Download, poi stampalo sulla Zebra.»</li>
+  <li>«Crea un'etichetta da 2 × 1 pollici con il testo Scatola ${number} e un codice a barre dello stesso numero, e stampa le scatole da 1 a 20.»</li>
+  <li>«Stampa un badge per ogni riga di ~/Documents/guests.xlsx.»</li>
+  <li>«Stampa le etichette in ~/Downloads/orders e archiviale per destinatario.»</li>
+  <li>«Ristampa l'ultima etichetta che ho stampato.»</li>
+</ul>
+<div class="callout important"><p>La stampa usa etichette vere. Le app di IA chiedono prima di usare uno strumento; leggi quale file, quale stampante e quante copie userà uno strumento di stampa prima di consentirlo. Puoi chiedere prima un'anteprima, o una prova che controlla tutto e non stampa nulla.</p></div>
+<h3 id="mcp-tools">Gli strumenti</h3>
+<div class="table"><table>
+  <tr><th>Strumento</th><th>Cosa fa</th></tr>
+  <tr><td><code>list_printers</code>, <code>printer_status</code></td><td>Stampanti con supporti e impostazioni salvate; la coda di una stampante.</td></tr>
+  <tr><td><code>inspect_label</code>, <code>read_ship_to</code></td><td>Cos'è un file di etichetta; il nome del destinatario.</td></tr>
+  <tr><td><code>preview_label</code></td><td>Un'immagine dell'etichetta come verrà stampata, mostrata nella chat.</td></tr>
+  <tr><td><code>print_labels</code></td><td>Stampa file e design, con tutte le opzioni di <code>thermalprint print</code>.</td></tr>
+  <tr><td><code>export_labels</code></td><td>Salva le etichette come PNG, PDF, SVG, ZPL o TSPL.</td></tr>
+  <tr><td><code>create_design</code>, <code>quick_label</code></td><td>Crea un design con testo, codici a barre e codici QR; oppure ne crea uno e lo stampa in un passaggio.</td></tr>
+  <tr><td><code>search_stock</code>, <code>list_templates</code></td><td>Materiale per etichette per codice prodotto; modelli.</td></tr>
+  <tr><td><code>process_folder</code></td><td>Stampa una volta le etichette di una cartella, con le regole della stampa automatica.</td></tr>
+  <tr><td><code>print_history</code>, <code>reprint</code></td><td>Stampe recenti; ristamparne una.</td></tr>
+  <tr><td><code>show_settings</code>, <code>print_alignment_test</code></td><td>Le impostazioni da cui parte la stampa; la pagina di prova dell'allineamento.</td></tr>
+</table></div>
+<p>Il server funziona con le app di IA che usano qualsiasi versione del protocollo dal 2024-11-05 al 2026-07-28.</p>
+
+<h2 id="troubleshooting-commands">Se qualcosa va storto</h2>
+<ul>
+  <li><strong>«command not found» o «non è riconosciuto».</strong> Su Windows, attiva l'alias come descritto in <a href="#setup-windows">Windows 11</a> e apri un nuovo terminale. Su un Mac, aggiungi il collegamento descritto in <a href="#setup-macos">macOS</a>. Con lo Snap, controlla che <code>/snap/bin</code> sia nel tuo percorso.</li>
+  <li><strong>L'app di IA non mostra strumenti di ThermalPrint.</strong> Usa come comando il percorso completo della tabella sopra, controlla che il file di configurazione sia JSON valido e riavvia completamente l'app di IA. Esegui <code>thermalprint mcp</code> in un terminale: dovrebbe attendere dati in silenzio (premi <kbd>Ctrl</kbd>+<kbd>C</kbd> per fermarlo).</li>
+  <li><strong>Un file non viene trovato.</strong> Indica il percorso completo. Con lo Snap, tieni i file nella tua cartella home o su supporti rimovibili.</li>
+  <li><strong>«Choose media with --media».</strong> Nessun supporto della stampante corrisponde alla dimensione dell'etichetta. Esegui <code>thermalprint printers</code> e passa uno dei codici elencati.</li>
+  <li><strong>Più dettagli.</strong> Imposta <code>RUST_LOG=thermalprint=debug</code> prima di un comando per vedere cosa fa. Vedi anche <a href="troubleshooting.html">Risoluzione dei problemi</a>.</li>
+</ul>

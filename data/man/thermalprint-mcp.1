@@ -1,0 +1,141 @@
+.TH THERMALPRINT\-MCP 1 2026-12-16 "ThermalPrint 1.3.0" "User Commands"
+.SH NAME
+thermalprint\-mcp \- let AI apps print labels with ThermalPrint through the Model Context Protocol
+.SH SYNOPSIS
+.B thermalprint mcp
+.SH DESCRIPTION
+.B thermalprint mcp
+runs a Model Context Protocol (MCP) server, so AI apps on this computer, such as Claude
+Desktop, Claude Code, and other apps that take MCP servers, can list printers, preview,
+export and print labels, create label designs, and print folders of labels.
+.PP
+The AI app starts the server itself and talks to it over standard input and output, one
+JSON\-RPC message per line. The server runs only while the AI app uses it, only on this
+computer, and opens no network port. It answers clients of every protocol version from
+2024\-11\-05 to 2026\-07\-28.
+.PP
+The server prints with the same settings and checks as the app and the
+.BR thermalprint (1)
+commands, and never changes the app's settings. AI apps usually ask before each tool runs;
+printing uses real labels, so read what a print tool will do before allowing it.
+.SH TOOLS
+.TP
+.B list_printers
+Printers, with media codes and sizes, resolutions, problems and saved settings.
+.TP
+.B printer_status
+A printer's state and the jobs in its queue.
+.TP
+.B inspect_label
+What a label file is: pages, size, crop, recipient, placeholders.
+.TP
+.B preview_label
+A picture of the label exactly as it will print, shown in the chat.
+.TP
+.B print_labels
+Print label files and designs, with every option of
+.BR "thermalprint print" .
+.TP
+.B export_labels
+Save labels as PNG, PDF, SVG, ZPL or TSPL.
+.TP
+.B search_stock
+Find label stock by product number, brand, use or size.
+.TP
+.B list_templates
+Built-in and saved templates.
+.TP
+.B create_design
+Create a
+.I .thermalprint
+design with text, barcodes and QR codes.
+.TP
+.B quick_label
+Make and print a simple label in one step, or preview it.
+.TP
+.B print_history
+Recent prints, numbered for reprint.
+.TP
+.B reprint
+Print a history entry again.
+.TP
+.B process_folder
+Print the labels in a folder once, with the app's automatic printing rules.
+.TP
+.B read_ship_to
+The recipient's name on a shipping label.
+.TP
+.B show_settings
+The settings printing starts from.
+.TP
+.B print_alignment_test
+Print the alignment test page.
+.SH SETUP
+Most AI apps take a server as a command and its arguments: the command is
+.B thermalprint
+and the argument is
+.BR mcp .
+.SS Claude Code
+.RS
+.B claude mcp add thermalprint \-\- thermalprint mcp
+.RE
+.PP
+Add
+.B \-\-scope user
+to use it in every project.
+.SS Claude Desktop
+Open Settings > Developer > Edit Config and add ThermalPrint to
+.IR claude_desktop_config.json ,
+then restart Claude Desktop:
+.PP
+.RS
+.nf
+{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}
+.fi
+.RE
+.PP
+Where the AI app cannot find
+.BR thermalprint ,
+give its full path as the command:
+.TP
+Debian, Ubuntu, Fedora
+.I /usr/bin/thermalprint
+.TP
+Snap
+.I /snap/bin/thermalprint
+.TP
+Mac
+.I /Applications/ThermalPrint.app/Contents/MacOS/thermalprint
+.TP
+Windows
+.I C:\eUsers\eNAME\eAppData\eLocal\eMicrosoft\eWindowsApps\ethermalprint.exe
+.SH CHECKING IT WORKS
+Run
+.B thermalprint mcp
+in a terminal and type this line, then press Enter:
+.PP
+.RS
+.nf
+{"jsonrpc":"2.0","id":1,"method":"tools/list"}
+.fi
+.RE
+.PP
+The server answers with its tools on one line. Press Ctrl+D (Ctrl+Z then Enter on
+Windows) to stop it.
+.SH NOTES
+Give the AI app full file paths;
+.B ~
+means your home folder. In the Snap package, files must be in your home folder or on
+removable media. Messages for people go to standard error, never to standard output.
+.SH SEE ALSO
+.BR thermalprint (1)
+.PP
+The ThermalPrint manual, chapter "Command line and AI apps":
+.I https://arios4k.github.io/thermalprint/manual/command-line.html

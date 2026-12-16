@@ -1,5 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$Executable,
+    # The console program for `thermalprint` in a terminal. Default: beside the app.
+    [string]$CliExecutable,
     [Parameter(Mandatory)][string]$PdfiumDirectory,
     [Parameter(Mandatory)][string]$OutputDirectory,
     [string]$IdentityName = 'ThermalPrint.Development',
@@ -18,6 +20,11 @@ if (!$MakeAppx) {
     if (!$MakeAppx) { throw 'Install the Windows SDK or pass -MakeAppx.' }
 }
 
+if (!$CliExecutable) {
+    $CliExecutable = Join-Path (Split-Path -Parent $Executable) 'thermalprint-cli.exe'
+}
+if (!(Test-Path -LiteralPath $CliExecutable)) { throw "Cannot find $CliExecutable. Build it with cargo build --release." }
+
 $versionMatch = Select-String -Path (Join-Path $repo 'Cargo.toml') -Pattern '^version = "([0-9]+\.[0-9]+\.[0-9]+)"$' | Select-Object -First 1
 if (!$versionMatch) { throw 'Expected a three-part release version in Cargo.toml.' }
 $version = $versionMatch.Matches[0].Groups[1].Value
@@ -26,6 +33,7 @@ $stage = Join-Path $output.FullName ([guid]::NewGuid().ToString())
 $assets = New-Item -ItemType Directory -Path (Join-Path $stage 'Assets') -Force
 try {
     Copy-Item -LiteralPath $Executable -Destination (Join-Path $stage 'thermalprint.exe')
+    Copy-Item -LiteralPath $CliExecutable -Destination (Join-Path $stage 'thermalprint-cli.exe')
     Copy-Item -LiteralPath (Join-Path $PdfiumDirectory 'bin/pdfium.dll') -Destination $stage
     $notices = New-Item -ItemType Directory -Path (Join-Path $stage 'PDFium')
     Copy-Item -LiteralPath (Join-Path $PdfiumDirectory 'LICENSE') -Destination $notices.FullName

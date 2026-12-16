@@ -77,6 +77,18 @@ jobs:
           $env:THERMALPRINT_PDFIUM_DIR = (Resolve-Path target/pdfium/bin).Path
           cargo test --locked --target x86_64-pc-windows-msvc
       - run: cargo build --release --locked --target x86_64-pc-windows-msvc
+      - name: Check the command line and MCP server
+        shell: pwsh
+        run: |
+          $cli = "target/x86_64-pc-windows-msvc/release/thermalprint-cli.exe"
+          & $cli --version
+          if ($LASTEXITCODE -ne 0) { throw "thermalprint-cli --version failed" }
+          & $cli stock dk1201
+          if ($LASTEXITCODE -ne 0) { throw "thermalprint-cli stock failed" }
+          $request = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'
+          $reply = $request | & $cli mcp
+          $reply
+          if (-not ($reply -match '"serverInfo"')) { throw "The MCP server did not answer initialize" }
       - name: Package MSIX
         shell: pwsh
         run: |

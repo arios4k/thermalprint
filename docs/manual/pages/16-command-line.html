@@ -1,0 +1,186 @@
+<!--
+title: Command line and AI apps
+group: The app
+summary: Print, preview, export, and automate labels from a terminal or a script, and let AI apps such as Claude use ThermalPrint through its MCP server.
+-->
+<p>Everything you print with ThermalPrint can also be done without opening its window: type a command in a terminal, run it from a script, or ask an AI app such as Claude to do it for you. The same program does all three, on Linux, Windows 11, and macOS.</p>
+<ul>
+  <li><strong>Terminal commands</strong> such as <code>thermalprint print label.pdf</code> print labels, designs, spreadsheet runs, and numbered runs; save previews and exports; and process folders of labels.</li>
+  <li><strong>Scripts</strong> get results as JSON with <code>--json</code>, and an exit status that says whether the command worked.</li>
+  <li><strong>AI apps</strong> connect to ThermalPrint's <strong>MCP server</strong>. MCP, the Model Context Protocol, is how AI apps use the tools on your computer. You can then ask, for example, “print the label in my Downloads folder on the Zebra” or “make 30 shelf labels from this spreadsheet”.</li>
+</ul>
+<p>Commands use the settings you chose in the app: the printer selected in Print Center and, for each printer, its media, resolution, alignment correction, and safe margin. An option changes a setting for one command only; commands never change the app's settings. Every print is added to the app's print history, so you can reprint it from the app later.</p>
+<div class="callout note"><p>Everything runs on your computer. The MCP server is started by the AI app on the same computer, talks to it directly, and opens no network connection or port. Label files never leave your computer through ThermalPrint.</p></div>
+
+<h2 id="setup">Setting up the command</h2>
+<p>Running <code>thermalprint</code> with no command still opens the app, and <code>thermalprint label.pdf</code> still opens a label in it. Adding a command, such as <code>thermalprint printers</code>, runs it in the terminal instead.</p>
+<h3 id="setup-linux">Linux</h3>
+<p>The APT, Fedora, and Snap packages put <code>thermalprint</code> on your path; open a terminal and it is ready. The APT and Fedora packages also install the manual pages: run <code>man thermalprint</code> and <code>man thermalprint-mcp</code>.</p>
+<p>With the Snap, the command can read and write files in your home folder and on removable media only, as the app can. See <a href="snap.html">Using the Snap</a>.</p>
+<h3 id="setup-windows">Windows 11</h3>
+<p>The Microsoft Store version adds the <code>thermalprint</code> command to Windows Terminal, PowerShell, and Command Prompt. Open a new terminal window after installing or updating, then type <code>thermalprint --version</code>.</p>
+<p>If Windows says the command is not recognized, open <strong>Settings → Apps → Advanced app settings → App execution aliases</strong> and turn on <strong>ThermalPrint command line</strong>. The command runs in the terminal and waits for each job; with no command it opens the app.</p>
+<h3 id="setup-macos">macOS</h3>
+<p>The program is inside the app, at <code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code>. First open the app once from Applications, as described in <a href="install.html#macos">Getting started on macOS</a>, so that macOS allows it. Then, to type just <code>thermalprint</code> in Terminal, add a link to it and to its manual pages:</p>
+<pre><code>sudo mkdir -p /usr/local/bin /usr/local/share/man/man1
+sudo ln -sf /Applications/ThermalPrint.app/Contents/MacOS/thermalprint /usr/local/bin/thermalprint
+sudo ln -sf /Applications/ThermalPrint.app/Contents/Resources/man/man1/thermalprint.1 /usr/local/share/man/man1/
+sudo ln -sf /Applications/ThermalPrint.app/Contents/Resources/man/man1/thermalprint-mcp.1 /usr/local/share/man/man1/</code></pre>
+<p>The links follow the app, so they keep working after you install a new version.</p>
+<h3 id="check-it-works">Check that it works</h3>
+<pre><code>thermalprint --version
+thermalprint printers</code></pre>
+<p>The first command shows the version; the second lists your printers with their media codes. <code>thermalprint help</code> lists every command, and <code>thermalprint help print</code> shows the options of one.</p>
+
+<h2 id="printing-labels">Printing labels</h2>
+<p>Give <code>print</code> one or more label files: PDF, PNG, JPEG, TIFF, BMP, WebP, or ZPL. Each is cropped and fitted as in <a href="import.html">Import and Convert</a>, and every page prints unless you choose pages.</p>
+<pre><code>thermalprint print ~/Downloads/label.pdf
+thermalprint print *.pdf --printer Zebra --copies 2
+thermalprint print order.pdf --pages 2 --crop full --size 4x6in</code></pre>
+<div class="table"><table>
+  <tr><th>Option</th><th>What it does</th></tr>
+  <tr><td><code>-p</code>, <code>--printer NAME</code></td><td>The printer, by its name or a unique part of it. Without it, the printer chosen in the app is used, then the system's default printer.</td></tr>
+  <tr><td><code>-m</code>, <code>--media CODE</code></td><td>The printer's paper, as <code>thermalprint printers</code> lists it, or <code>Custom</code>. Without it, the media that matches the label size is chosen.</td></tr>
+  <tr><td><code>-n</code>, <code>--copies N</code></td><td>Copies of each label, 1 to 999. The default is 1.</td></tr>
+  <tr><td><code>--size WxH</code></td><td>The label size, such as <code>4x6in</code> or <code>100x150mm</code>.</td></tr>
+  <tr><td><code>--stock PRODUCT</code></td><td>The size of label stock, by product number, such as <code>DK-1201</code>.</td></tr>
+  <tr><td><code>--profile NAME</code></td><td>A stock profile saved for the printer in Print Center.</td></tr>
+  <tr><td><code>--pages LIST</code></td><td>Pages of a PDF or ZPL file: <code>2</code>, <code>1-3</code>, <code>1,4</code>, or <code>3-</code> for page 3 to the end.</td></tr>
+  <tr><td><code>--crop MODE</code></td><td><code>auto</code> (the default), <code>full</code> for the whole page, or four fractions of the page, such as <code>0,0,0.5,1</code> for the left half.</td></tr>
+  <tr><td><code>--rotate</code>, <code>--scale</code></td><td>Turn the label 90, 180, or 270 degrees; print it <code>fit</code>, <code>actual</code> size, or at a percentage.</td></tr>
+  <tr><td><code>--dpi N</code></td><td>The resolution: 203, 300, or 600 dpi.</td></tr>
+  <tr><td><code>--no-footer</code></td><td>Leave out the footer message and QR code set in Print Center.</td></tr>
+  <tr><td><code>--dry-run</code></td><td>Check everything and say what would print, without printing.</td></tr>
+</table></div>
+<p>As in the app, nothing prints if a label would be cut off. When the automatic crop is unsure, for example on a page with a packing slip beside the label, the command stops and says why. Look at the label with <code>thermalprint preview</code>, then print it with <code>--crop full</code>, your own crop, or <code>--force</code>. Check what was sent with <code>thermalprint status</code>.</p>
+
+<h2 id="printing-designs">Printing designs</h2>
+<p>Designs you saved from the <a href="designer.html">Label Designer</a> (<code>.thermalprint</code> files) print with the same checks as in the app. Fill in a design's <code>${name}</code> placeholders, print one label per row of a spreadsheet, or print a numbered run:</p>
+<pre><code>thermalprint print badge.thermalprint --set name="Ana Rivera" --set role=Guest
+thermalprint print product.thermalprint --data products.xlsx --sheet Labels --rows 1-20
+thermalprint print asset.thermalprint --count 50 --serial-start 1001
+thermalprint print address.thermalprint --stock "Avery 5160" --count 30</code></pre>
+<ul>
+  <li><strong><code>--set NAME=VALUE</code></strong> fills one placeholder; repeat it for each. A placeholder left empty stops the print and is named in the message.</li>
+  <li><strong><code>--data FILE</code></strong> prints one label per row of a CSV, Excel, or LibreOffice file, as in <a href="batch.html">Batch printing</a>. <code>--sheet</code> chooses a worksheet and <code>--rows</code> the rows. Every row is checked before the first label is sent.</li>
+  <li><strong><code>--count N</code></strong> prints a numbered run: <code>${serial}</code> counts up by one. Afterwards the design file keeps the next number, so the next print continues where this one ended, as in the app. Add <code>--keep-serial</code> to leave the number alone, or <code>--serial-start</code> to choose the first number.</li>
+  <li><strong>Sheet stock</strong>, such as Avery sheets, prints several labels on each page, as in <a href="designer.html#numbered-runs-and-sheets">Numbered runs and sheets</a>.</li>
+  <li><strong><code>--raw zpl</code></strong> or <strong><code>--raw tspl</code></strong> sends printer commands instead of a picture, for printer queues set up for them. See <a href="export.html">Exporting</a>.</li>
+</ul>
+
+<h2 id="making-designs">Making designs</h2>
+<p><code>new</code> creates a design you can print right away or open in the Label Designer to finish. Start from a template, label stock, or a size, and add text, barcodes, and QR codes; they are stacked down the label in the order you give them, and text shrinks to fit.</p>
+<pre><code>thermalprint templates
+thermalprint stock dk1201
+thermalprint new shelf.thermalprint --stock DK-1201 --text 'Shelf ${shelf}' --barcode 'SHELF-${shelf}'
+thermalprint new qr.thermalprint --size 2x2in --qr https://example.com --text "Scan me"</code></pre>
+<p>A barcode is Code 128 unless you name another type before a colon, such as <code>--barcode ean13:4006381333931</code>. The types are <code>code128</code>, <code>code39</code>, <code>code93</code>, <code>ean13</code>, <code>ean8</code>, <code>upca</code>, <code>itf</code>, <code>codabar</code>, <code>datamatrix</code>, <code>gs1-128</code>, and <code>gs1-datamatrix</code>; see the <a href="barcodes.html">Barcode reference</a>.</p>
+<p>To make a simple label and print it in one step, use <code>quick</code>. It takes the same options as <code>new</code> and <code>print</code>:</p>
+<pre><code>thermalprint quick --text "FRAGILE" --size 4x2in --copies 10</code></pre>
+
+<h2 id="previews-and-exports">Previews and exports</h2>
+<p><code>preview</code> saves a PNG picture of the first label exactly as it will print, without printing. <code>export</code> saves every label as PNG, PDF, SVG, ZPL, or TSPL; the file name's extension chooses the format, and several labels are numbered <code>name-1.png</code>, <code>name-2.png</code>, and so on. Both take the options of <code>print</code>.</p>
+<pre><code>thermalprint preview label.pdf -o check.png
+thermalprint export label.pdf -o label-4x6.pdf --size 4x6in
+thermalprint export badge.thermalprint -o badge.zpl --set name=Ana</code></pre>
+
+<h2 id="folders">Folders of labels</h2>
+<p><code>process</code> prints every label in a folder once and stops; <code>watch</code> keeps printing labels as they arrive until you press <kbd>Ctrl</kbd>+<kbd>C</kbd>. Both follow the rules of <a href="automation.html">automatic printing</a>: a label prints by itself only if it has one page and its crop needs no review, a label whose content was already printed automatically is skipped, and no more than the app's labels-per-minute limit print.</p>
+<pre><code>thermalprint process ~/Downloads/labels --printer Zebra --move --rename
+thermalprint watch ~/Downloads --pattern '*label*.pdf'</code></pre>
+<ul>
+  <li><strong><code>--move</code></strong> moves printed labels into the folder's <code>Processed</code> subfolder, and <strong><code>--rename</code></strong> names them by print date and recipient, as in <a href="automation.html#name-by-recipient">Naming processed labels</a>. Without them, the app's settings decide; <code>--no-move</code> and <code>--no-rename</code> turn them off.</li>
+  <li><strong><code>--pattern</code></strong> prints only files whose names match, such as <code>label*.pdf, *.zpl</code>.</li>
+  <li><strong><code>--allow-duplicates</code></strong> prints labels that were printed automatically before; <strong><code>--per-minute</code></strong> changes the limit.</li>
+  <li><code>watch</code> leaves the labels already in the folder alone unless you add <code>--include-existing</code>.</li>
+</ul>
+<div class="callout warning"><p>Do not <code>watch</code> the same folder that the app prints from automatically. Both would try to print the same labels; duplicate protection catches most, but not all, of them.</p></div>
+
+<h2 id="more-commands">History, printers, and labels</h2>
+<div class="table"><table>
+  <tr><th>Command</th><th>What it does</th></tr>
+  <tr><td><code>printers</code></td><td>Lists printers with their media codes and sizes, resolutions, problems, and saved settings.</td></tr>
+  <tr><td><code>status</code></td><td>Shows a printer's state and the jobs waiting in its queue.</td></tr>
+  <tr><td><code>history</code></td><td>Lists recent prints, newest first, with numbers.</td></tr>
+  <tr><td><code>reprint NUMBER</code></td><td>Prints a history entry again with the settings it printed with, as <a href="print-center.html#reprint">Reprint</a> does in the app.</td></tr>
+  <tr><td><code>info FILE</code></td><td>Describes a label: pages, size, the automatic crop and whether it needs review, and the recipient; or a design's size, objects, placeholders, and serial number.</td></tr>
+  <tr><td><code>ship-to FILE</code></td><td>Reads the recipient's name from a shipping label.</td></tr>
+  <tr><td><code>stock QUERY</code></td><td>Finds label stock by product number, brand, use, or size.</td></tr>
+  <tr><td><code>templates</code></td><td>Lists the built-in templates and your saved templates.</td></tr>
+  <tr><td><code>align-test</code></td><td>Prints the alignment test page.</td></tr>
+  <tr><td><code>settings</code></td><td>Shows the settings commands start from, and where they are saved.</td></tr>
+</table></div>
+
+<h2 id="scripts">Using it in scripts</h2>
+<p>Add <code>--json</code> to any command to get its result as JSON. The exit status is <code>0</code> when the command worked, <code>1</code> when it failed (nothing more was printed), and <code>2</code> when the command was typed wrongly. With <code>--json</code>, standard output holds only the JSON; messages for people go to standard error.</p>
+<pre><code># Linux and macOS: print every label from today's orders, and stop at the first problem
+for label in orders/*.pdf; do
+  thermalprint print "$label" --printer Zebra || exit 1
+done
+
+# Windows PowerShell: list printer names
+(thermalprint printers --json | ConvertFrom-Json).printers.name</code></pre>
+
+<h2 id="ai-apps">Using ThermalPrint from AI apps</h2>
+<p>The command <code>thermalprint mcp</code> runs ThermalPrint's MCP server. You don't run it yourself: you tell your AI app about it once, and the app starts it whenever it needs it. The AI app can then list your printers, look at a label, show you a preview in the chat, print, export, create designs, print a folder of labels, and reprint from history.</p>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<ol>
+  <li>In Claude Desktop, open <strong>Settings → Developer</strong> and click <strong>Edit Config</strong>. This opens <code>claude_desktop_config.json</code>.</li>
+  <li>Add ThermalPrint under <code>mcpServers</code> and save the file:
+<pre><code>{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre></li>
+  <li>On a Mac, write the full path as the command: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>. Apps opened from the Dock do not see the links in <code>/usr/local/bin</code>.</li>
+  <li>Quit Claude Desktop completely and open it again. ThermalPrint's tools appear in the tools menu of a new chat.</li>
+</ol>
+<h3 id="claude-code">Claude Code</h3>
+<pre><code>claude mcp add thermalprint -- thermalprint mcp</code></pre>
+<p>Add <code>--scope user</code> after <code>add</code> to use it in every project. On a Mac without the link in <code>/usr/local/bin</code>, use the full path instead of the second <code>thermalprint</code>.</p>
+<h3 id="other-ai-apps">Other AI apps</h3>
+<p>Any app that takes a local (“stdio”) MCP server works: give it the command <code>thermalprint</code> with the argument <code>mcp</code>. If the app cannot find the command, give its full path:</p>
+<div class="table"><table>
+  <tr><th>Installed with</th><th>Full path</th></tr>
+  <tr><td>APT or Fedora</td><td><code>/usr/bin/thermalprint</code></td></tr>
+  <tr><td>Snap</td><td><code>/snap/bin/thermalprint</code></td></tr>
+  <tr><td>Mac disk image</td><td><code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code></td></tr>
+  <tr><td>Microsoft Store</td><td><code>%LOCALAPPDATA%\Microsoft\WindowsApps\thermalprint.exe</code></td></tr>
+</table></div>
+<h3 id="what-to-ask">What to ask</h3>
+<ul>
+  <li>“Which printers do I have, and what label sizes does the Zebra take?”</li>
+  <li>“Show me a preview of the newest PDF in my Downloads folder, then print it on the Zebra.”</li>
+  <li>“Make a 2 × 1 inch label with the text Box ${number} and a barcode of the same number, and print boxes 1 to 20.”</li>
+  <li>“Print one name badge per row of ~/Documents/guests.xlsx.”</li>
+  <li>“Print the labels in ~/Downloads/orders and file them by recipient.”</li>
+  <li>“Reprint the last label I printed.”</li>
+</ul>
+<div class="callout important"><p>Printing uses real labels. AI apps ask before they use a tool; read which file, printer, and number of copies a print tool will use before you allow it. You can ask for a preview first, or for a dry run that checks everything and prints nothing.</p></div>
+<h3 id="mcp-tools">The tools</h3>
+<div class="table"><table>
+  <tr><th>Tool</th><th>What it does</th></tr>
+  <tr><td><code>list_printers</code>, <code>printer_status</code></td><td>Printers with media and saved settings; a printer's queue.</td></tr>
+  <tr><td><code>inspect_label</code>, <code>read_ship_to</code></td><td>What a label file is; the recipient's name.</td></tr>
+  <tr><td><code>preview_label</code></td><td>A picture of the label as it will print, shown in the chat.</td></tr>
+  <tr><td><code>print_labels</code></td><td>Prints files and designs, with every option of <code>thermalprint print</code>.</td></tr>
+  <tr><td><code>export_labels</code></td><td>Saves labels as PNG, PDF, SVG, ZPL, or TSPL.</td></tr>
+  <tr><td><code>create_design</code>, <code>quick_label</code></td><td>Makes a design with text, barcodes, and QR codes; or makes and prints one in one step.</td></tr>
+  <tr><td><code>search_stock</code>, <code>list_templates</code></td><td>Label stock by product number; templates.</td></tr>
+  <tr><td><code>process_folder</code></td><td>Prints the labels in a folder once, with the automatic printing rules.</td></tr>
+  <tr><td><code>print_history</code>, <code>reprint</code></td><td>Recent prints; print one again.</td></tr>
+  <tr><td><code>show_settings</code>, <code>print_alignment_test</code></td><td>The settings printing starts from; the alignment test page.</td></tr>
+</table></div>
+<p>The server works with AI apps that use any version of the protocol from 2024-11-05 to 2026-07-28.</p>
+
+<h2 id="troubleshooting-commands">If something goes wrong</h2>
+<ul>
+  <li><strong>“command not found” or “not recognized”.</strong> On Windows, turn on the alias as described in <a href="#setup-windows">Windows 11</a> and open a new terminal. On a Mac, add the link described in <a href="#setup-macos">macOS</a>. With the Snap, check that <code>/snap/bin</code> is on your path.</li>
+  <li><strong>The AI app shows no ThermalPrint tools.</strong> Use the full path from the table above as the command, check that the configuration file is valid JSON, and restart the AI app completely. Run <code>thermalprint mcp</code> in a terminal: it should wait silently for input (press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop it).</li>
+  <li><strong>A file cannot be found.</strong> Give the full path. With the Snap, keep files in your home folder or on removable media.</li>
+  <li><strong>“Choose media with --media”.</strong> No printer media matches the label size. Run <code>thermalprint printers</code> and pass one of the codes it lists.</li>
+  <li><strong>More detail.</strong> Set <code>RUST_LOG=thermalprint=debug</code> before a command to see what it does. See also <a href="troubleshooting.html">Troubleshooting</a>.</li>
+</ul>
