@@ -26,8 +26,12 @@
     <Resource Language="it" />
   </Resources>
   <Applications>
+    <!-- The Store refuses a second, hidden application ("headless app") without a waiver, so the
+         command line is an alias of this application that starts its own console program.
+         MakeAppx needs SupportsMultipleInstances for a console alias. -->
     <Application Id="ThermalPrint" Executable="thermalprint.exe"
-                 uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL">
+                 uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL"
+                 desktop4:SupportsMultipleInstances="true">
       <uap:VisualElements DisplayName="ThermalPrint" Description="Design, prepare and print thermal labels."
                           Square150x150Logo="Assets\Square150x150Logo.png"
                           Square44x44Logo="Assets\Square44x44Logo.png" BackgroundColor="transparent" />
@@ -43,18 +47,8 @@
             </uap:SupportedFileTypes>
           </uap:FileTypeAssociation>
         </uap:Extension>
-      </Extensions>
-    </Application>
-    <!-- The command line and MCP server: `thermalprint` in a terminal runs this console
-         program, which starts the app above when it is given no command. -->
-    <Application Id="ThermalPrintCommandLine" Executable="thermalprint-cli.exe"
-                 uap10:RuntimeBehavior="packagedClassicApp" uap10:TrustLevel="mediumIL"
-                 desktop4:SupportsMultipleInstances="true">
-      <uap:VisualElements DisplayName="ThermalPrint command line" Description="Print labels from a terminal or an AI app."
-                          Square150x150Logo="Assets\Square150x150Logo.png"
-                          Square44x44Logo="Assets\Square44x44Logo.png" BackgroundColor="transparent"
-                          AppListEntry="none" />
-      <Extensions>
+        <!-- `thermalprint` in a terminal runs the command line and MCP server, which starts
+             the app when it is given no command. -->
         <uap5:Extension Category="windows.appExecutionAlias" Executable="thermalprint-cli.exe" EntryPoint="Windows.FullTrustApplication">
           <uap5:AppExecutionAlias desktop4:Subsystem="console">
             <uap5:ExecutionAlias Alias="thermalprint.exe" />

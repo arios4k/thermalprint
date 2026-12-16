@@ -104,6 +104,33 @@ jobs:
               'MSIX_KIND=development' >> $env:GITHUB_ENV
           }
           ./packaging/windows/package.ps1 -Executable target/x86_64-pc-windows-msvc/release/thermalprint.exe -PdfiumDirectory target/pdfium -OutputDirectory target/msix @identity
+      - name: Check the installed thermalprint command
+        # Installs the packaged files and runs `thermalprint` through its app execution alias,
+        # the way Store users run it, so a manifest change cannot break the command unnoticed.
+        shell: pwsh
+        run: |
+          reg add 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock' /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f | Out-Null
+          $makeappx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" | Sort-Object FullName | Select-Object -Last 1
+          $msix = Get-ChildItem target/msix -Filter *.msix | Select-Object -First 1
+          $layout = Join-Path $env:RUNNER_TEMP 'msix-layout'
+          & $makeappx.FullName unpack /p $msix.FullName /d $layout /o | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'makeappx unpack failed' }
+          Add-AppxPackage -Register (Join-Path $layout 'AppxManifest.xml')
+          $package = Get-AppxPackage | Where-Object { $_.InstallLocation -eq (Resolve-Path $layout).Path }
+          $apps = @((Get-AppxPackageManifest $package).Package.Applications.Application)
+          if ($apps.Count -ne 1) { throw "Expected one application in the package (the Store refuses hidden ones), found $($apps.Count)" }
+          $alias = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\thermalprint.exe'
+          for ($i = 0; $i -lt 20 -and !(Test-Path $alias); $i++) { Start-Sleep -Seconds 1 }
+          if (!(Test-Path $alias)) { throw "The thermalprint alias was not created at $alias" }
+          & $alias --version
+          if ($LASTEXITCODE -ne 0) { throw 'thermalprint --version failed through the alias' }
+          & $alias stock dk1201
+          if ($LASTEXITCODE -ne 0) { throw 'thermalprint stock failed through the alias' }
+          $request = '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}'
+          $reply = $request | & $alias mcp
+          $reply
+          if (-not ($reply -match '"serverInfo"')) { throw 'The MCP server did not answer initialize through the alias' }
+          Remove-AppxPackage $package.PackageFullName
       - uses: actions/upload-artifact@v4
         with:
           name: ThermalPrint-Windows-x64-${{ env.MSIX_KIND }}
