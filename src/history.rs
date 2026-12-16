@@ -146,6 +146,10 @@ pub fn load() -> Vec<Entry> {
 
 /// Add an entry at the top, replacing an older entry for the same label.
 pub fn record_to(path: &Path, entry: Entry) -> Result<()> {
+    // The app and the command line can record at the same moment.
+    crate::duplicates::locked(path, || record_unlocked(path, entry))
+}
+fn record_unlocked(path: &Path, entry: Entry) -> Result<()> {
     let mut entries = load_from(path);
     entries.retain(|e| {
         !(e.kind == entry.kind
@@ -189,6 +193,9 @@ pub fn relocate(old: &Path, new: &Path) -> Result<()> {
     relocate_in(&path, old, new)
 }
 fn relocate_in(path: &Path, old: &Path, new: &Path) -> Result<()> {
+    crate::duplicates::locked(path, || relocate_unlocked(path, old, new))
+}
+fn relocate_unlocked(path: &Path, old: &Path, new: &Path) -> Result<()> {
     let mut entries = load_from(path);
     let mut changed = false;
     for entry in &mut entries {
@@ -204,7 +211,7 @@ fn relocate_in(path: &Path, old: &Path, new: &Path) -> Result<()> {
 }
 pub fn clear() {
     if let Some(path) = history_path() {
-        let _ = std::fs::remove_file(path);
+        let _ = crate::duplicates::locked(&path, || Ok(std::fs::remove_file(&path)?));
     }
 }
 
@@ -214,6 +221,20 @@ mod tests {
 
     fn entry(title: &str) -> Entry {
         import_entry(Path::new(&format!("/tmp/{title}.pdf")), 0, "ORGSTA", 1)
+    }
+
+    #[test]
+    fn prints_recorded_at_the_same_moment_are_all_kept() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.json");
+        let writers: Vec<_> = (0..8)
+            .map(|i| {
+                let path = path.clone();
+                std::thread::spawn(move || record_to(&path, entry(&format!("label {i}"))).unwrap())
+            })
+            .collect();
+        writers.into_iter().for_each(|t| t.join().unwrap());
+        assert_eq!(load_from(&path).len(), 8);
     }
 
     #[test]

@@ -60,6 +60,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.3.1" date="2026-12-16">
+      <description>
+        <p>The app and the command line now share their records safely.</p>
+        <ul>
+          <li>When the app prints a watched folder while a command or an AI app processes the same labels, each label prints only once, and history keeps every print.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-12-16">
       <description>
         <p>ThermalPrint can now be used from the command line and from AI apps.</p>
