@@ -50,7 +50,7 @@ summary: Chiedi a Claude o a un'altra app di IA, con parole tue, di progettare, 
 <h3 id="claude-desktop">Claude Desktop</h3>
 <p>Claude Desktop funziona su Windows e macOS, e in beta su Ubuntu e Debian.</p>
 <ol>
-  <li>Apri <strong>Settings → Developer</strong> e fai clic su <strong>Edit Config</strong>. Si apre <code>claude_desktop_config.json</code>.</li>
+  <li>Chiudi completamente Claude Desktop, anche dall'icona nell'area di notifica o nella barra dei menu. Poi apri il file <code>claude_desktop_config.json</code> in un editor di testo, o crealo se non esiste:<ul><li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code> (incolla <code>%APPDATA%\Claude</code> nella barra degli indirizzi di Esplora file)</li><li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (nel Finder premi <kbd>Maiusc</kbd>+<kbd>Cmd</kbd>+<kbd>G</kbd> e incolla la cartella)</li><li>Linux: <code>~/.config/Claude/claude_desktop_config.json</code> (<code>~/.config</code> è nascosta; nell'app File premi <kbd>Ctrl</kbd>+<kbd>H</kbd> per mostrarla)</li></ul></li>
   <li>Aggiungi ThermalPrint sotto <code>mcpServers</code> e salva il file:
 <pre><code>{
   "mcpServers": {
@@ -59,10 +59,11 @@ summary: Chiedi a Claude o a un'altra app di IA, con parole tue, di progettare, 
       "args": ["mcp"]
     }
   }
-}</code></pre></li>
+}</code></pre> Se il file ha già una sezione <code>mcpServers</code>, aggiungi solo la voce <code>thermalprint</code> al suo interno, con una virgola dopo la voce precedente.</li>
   <li>Su un Mac, scrivi il percorso completo come comando: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>.</li>
-  <li>Chiudi completamente Claude Desktop e riaprilo. Gli strumenti di ThermalPrint compaiono nel menu degli strumenti di una nuova chat.</li>
+  <li>Riapri Claude Desktop. ThermalPrint compare in <strong>Settings → Desktop app → Extensions</strong>, sotto <strong>Local MCP servers</strong>, e i suoi strumenti compaiono in una nuova chat con il pulsante <strong>+</strong> → <strong>Connectors</strong>.</li>
 </ol>
+<p>Le versioni precedenti di Claude Desktop aprono questo file anche da <strong>Settings → Developer → Edit Config</strong>. Su Windows, se ThermalPrint non compare, Claude Desktop potrebbe leggere una propria copia del file in <code>%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\</code>; se quella cartella esiste, aggiungi la stessa voce al file che si trova lì.</p>
 <h3 id="claude-code">Claude Code</h3>
 <p>Claude Code funziona su Linux, Windows e macOS. Esegui questo comando una volta in un terminale:</p>
 <pre><code>claude mcp add --scope user thermalprint -- thermalprint mcp</code></pre>

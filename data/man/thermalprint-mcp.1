@@ -84,9 +84,15 @@ Add
 .B \-\-scope user
 to use it in every project.
 .SS Claude Desktop
-Open Settings > Developer > Edit Config and add ThermalPrint to
-.IR claude_desktop_config.json ,
-then restart Claude Desktop:
+Quit Claude Desktop, add ThermalPrint to
+.I claude_desktop_config.json
+(Linux:
+.IR ~/.config/Claude/ ,
+macOS:
+.IR "~/Library/Application Support/Claude/" ,
+Windows:
+.IR %APPDATA%\eClaude\e ),
+then open Claude Desktop again:
 .PP
 .RS
 .nf
