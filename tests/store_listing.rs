@@ -201,7 +201,10 @@ fn every_listing_leads_with_the_ai_labels_feature() {
             intro.contains("Claude") && intro.contains("MCP"),
             "{language} descriptionIntro should name Claude and MCP"
         );
-        assert!(intro.chars().count() <= 2_000, "{language} descriptionIntro is too long");
+        assert!(
+            intro.chars().count() <= 2_000,
+            "{language} descriptionIntro is too long"
+        );
         let feature = entry["leadFeature"]
             .as_str()
             .unwrap_or_else(|| panic!("{language} needs leadFeature"));
