@@ -27,8 +27,14 @@ jobs:
     # workflows would deploy the site for the same commit, and GitHub Pages treats a second
     # deployment of the same commit as already done, so whichever ran second was silently
     # ignored. The landing page ran first with the old package index, and the new version
-    # never went live. Release commits are named "Release x.y.z: ...".
-    if: ${{ !(github.event_name == 'push' && startsWith(github.event.head_commit.message, 'Release ')) }}
+    # never went live. Release commits are named "Release x.y.z: ...", either directly
+    # (squash merge) or on the third line of a "Merge pull request" commit.
+    if: >-
+      ${{ !(github.event_name == 'push' && (
+        startsWith(github.event.head_commit.message, 'Release ') ||
+        (startsWith(github.event.head_commit.message, 'Merge pull request ') &&
+         contains(github.event.head_commit.message, format('{0}{0}Release ', fromJSON('"\n"'))))
+      )) }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
