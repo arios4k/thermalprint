@@ -1,0 +1,98 @@
+<!--
+title: Criar etiquetas com IA
+group: Start here
+summary: Peça ao Claude ou a outro app de IA, com suas próprias palavras, que crie, pré-visualize e imprima qualquer etiqueta para você.
+-->
+<div class="callout spotlight"><p><strong>Descreva a etiqueta que você quer e deixe a IA criá-la.</strong> Conecte o ThermalPrint ao Claude ou a outro app de IA uma vez e depois peça em palavras simples: “faça 40 etiquetas de prateleira para os corredores A a D com um código de barras em cada uma”, “imprima a etiqueta de envio que acabei de baixar” ou “um adesivo redondo escrito Fresquinho de hoje com um código QR para a minha loja”. A IA cria a etiqueta, mostra uma pré-visualização no chat e a imprime na sua impressora quando você mandar.</p></div>
+<p>Isso funciona porque o ThermalPrint inclui um <strong>servidor MCP</strong>. MCP, o Model Context Protocol, é a forma padrão de os apps de IA usarem ferramentas no seu computador. O servidor do ThermalPrint dá à IA as mesmas possibilidades que você tem no app: ela vê suas impressoras e os tamanhos de etiqueta delas, procura estoques de etiquetas, começa de um modelo, coloca texto, códigos de barras e códigos QR, mostra uma pré-visualização e imprime. Funciona no Linux, no Windows 11 e no macOS, e faz parte de toda instalação do ThermalPrint desde a versão 1.3.0, sem nada extra para baixar.</p>
+<ul>
+  <li><strong>Funciona com o Claude:</strong> Claude Desktop e Claude Code, configurados em dois minutos abaixo.</li>
+  <li><strong>Deve funcionar com outros apps de IA</strong> que executam servidores MCP locais, como o app para desktop do ChatGPT, o GitHub Copilot no VS Code, o Cursor e o Windsurf. Veja <a href="#other-ai-apps">a lista</a>.</li>
+  <li><strong>Fica no seu computador.</strong> O app de IA inicia o ThermalPrint no seu próprio computador. O ThermalPrint não abre nenhuma conexão de rede, e nada é impresso até você permitir.</li>
+</ul>
+
+<h2 id="what-you-can-make">O que você pode criar</h2>
+<p>Tudo o que o ThermalPrint consegue imprimir, agora você pode pedir. A IA escolhe o tamanho pela sua impressora, pelo seu estoque de etiquetas ou por um modelo, e organiza o texto, os códigos de barras e os códigos QR para você. Algumas ideias para experimentar:</p>
+<div class="table"><table>
+  <tr><th>Etiqueta</th><th>Você pode pedir</th></tr>
+  <tr><td>Etiquetas de envio</td><td>“Imprima o PDF mais recente da minha pasta Downloads na Zebra. Mostre uma pré-visualização antes.”</td></tr>
+  <tr><td>Etiquetas de prateleira e caixas</td><td>“Faça etiquetas de prateleira de A-01 a A-24, com texto grande e um código de barras Code 128 do mesmo código, em etiquetas de 4 × 2 polegadas.”</td></tr>
+  <tr><td>Etiquetas de preço</td><td>“Etiquetas de preço a partir de ~/Documentos/precos.xlsx: nome do produto, preço em texto grande e negrito, e o SKU como código de barras.”</td></tr>
+  <tr><td>Códigos de barras de produtos</td><td>“Uma etiqueta EAN-13 para 4006381333931 com o nome do produto em cima, 10 cópias.”</td></tr>
+  <tr><td>Etiquetas de patrimônio e inventário</td><td>“50 etiquetas de patrimônio numeradas de IT-1001 a IT-1050, cada uma com um código QR do seu número.”</td></tr>
+  <tr><td>Crachás com nome</td><td>“Um crachá por convidado de convidados.xlsx, com o nome grande e centralizado e a empresa embaixo.”</td></tr>
+  <tr><td>Etiquetas de endereço e remetente</td><td>“Etiquetas de remetente em folhas Avery 5160 para a minha impressora a laser, uma folha completa de 30.”</td></tr>
+  <tr><td>Etiquetas de alimentos e despensa</td><td>“Uma etiqueta escrito Sopa de frango, feita hoje, consumir em até 4 dias, com a data de hoje.”</td></tr>
+  <tr><td>Adesivos com código QR</td><td>“Um adesivo redondo de 2 polegadas com um código QR para https://example.com e Escaneie para ver o cardápio embaixo.”</td></tr>
+  <tr><td>Bandeiras de cabos e avisos</td><td>“Bandeiras de cabo de PORT-01 a PORT-16” ou “dez etiquetas FRÁGIL de 4 × 2 polegadas.”</td></tr>
+  <tr><td>Pastas de pedidos</td><td>“Imprima uma vez cada etiqueta de ~/Downloads/pedidos e organize-as por destinatário.”</td></tr>
+</table></div>
+<p>A IA monta etiquetas com texto, os <a href="barcodes.html">tipos de código de barras</a> que o ThermalPrint suporta e códigos QR, em qualquer tamanho ou estoque de etiquetas que o ThermalPrint conheça. Ela salva cada design como um arquivo <code>.thermalprint</code>, então você pode abri-lo no <a href="designer.html">Editor de etiquetas</a> para adicionar uma imagem, uma linha ou uma forma, ou ajustar o layout, e imprimi-lo de novo mais tarde pelo app.</p>
+
+<h2 id="how-it-works">O que a IA pode fazer</h2>
+<p>O ThermalPrint dá à IA 16 ferramentas. Seu app de IA mostra os nomes delas quando pede para usar uma.</p>
+<div class="table"><table>
+  <tr><th>Tarefa</th><th>Ferramentas</th></tr>
+  <tr><td>Conhecer sua configuração</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
+  <tr><td>Criar etiquetas</td><td><code>create_design</code> salva um design; <code>quick_label</code> cria uma etiqueta simples e a imprime em um só passo</td></tr>
+  <tr><td>Conferir antes de imprimir</td><td><code>preview_label</code> mostra a etiqueta no chat exatamente como será impressa; <code>inspect_label</code> descreve um arquivo de etiqueta; <code>read_ship_to</code> lê o destinatário de uma etiqueta de envio</td></tr>
+  <tr><td>Imprimir e salvar</td><td><code>print_labels</code> (designs, linhas de planilhas, séries numeradas, PDFs, imagens e ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL ou TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
+  <tr><td>Histórico</td><td><code>print_history</code> e <code>reprint</code></td></tr>
+</table></div>
+<p>A impressão segue as mesmas regras do app: são usados a impressora, a mídia e o alinhamento que você escolheu na <a href="print-center.html">Central de impressão</a>, uma etiqueta que sairia cortada não é impressa, cada linha de uma planilha é conferida antes de a primeira etiqueta ser enviada, e cada impressão é adicionada ao histórico do app. A IA nunca altera as configurações do app.</p>
+
+<h2 id="set-up">Configure</h2>
+<ol>
+  <li><strong>Instale o ThermalPrint e imprima uma etiqueta pelo app</strong>, para que sua impressora e o tamanho da etiqueta fiquem configurados. Veja <a href="install.html">Primeiros passos</a>.</li>
+  <li><strong>Confira se o comando <code>thermalprint</code> funciona</strong>: no Linux e no Windows 11 ele fica pronto após a instalação; no Mac, use o caminho completo mostrado abaixo. Veja <a href="command-line.html#setup">Configurar o comando</a>.</li>
+  <li><strong>Adicione o ThermalPrint ao seu app de IA</strong> como mostrado abaixo. O app inicia o ThermalPrint sozinho sempre que precisa.</li>
+</ol>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>O Claude Desktop funciona no Windows e no macOS, e em beta no Ubuntu e no Debian.</p>
+<ol>
+  <li>Abra <strong>Settings → Developer</strong> e clique em <strong>Edit Config</strong>. Isso abre o <code>claude_desktop_config.json</code>.</li>
+  <li>Adicione o ThermalPrint em <code>mcpServers</code> e salve o arquivo:
+<pre><code>{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre></li>
+  <li>No Mac, escreva o caminho completo como comando: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>.</li>
+  <li>Feche o Claude Desktop por completo e abra-o de novo. As ferramentas do ThermalPrint aparecem no menu de ferramentas de um chat novo.</li>
+</ol>
+<h3 id="claude-code">Claude Code</h3>
+<p>O Claude Code funciona no Linux, no Windows e no macOS. Execute isto uma vez em um terminal:</p>
+<pre><code>claude mcp add --scope user thermalprint -- thermalprint mcp</code></pre>
+<p>No Mac, use o caminho completo no lugar do segundo <code>thermalprint</code>. Depois inicie o <code>claude</code> e peça uma etiqueta.</p>
+<h3 id="other-ai-apps">Outros apps de IA que devem funcionar</h3>
+<p>Qualquer app de IA que consiga executar um servidor MCP local (“stdio”) deve funcionar: informe o comando <code>thermalprint</code> com o argumento <code>mcp</code>. Estes apps suportam servidores MCP locais hoje. O ThermalPrint não foi testado com cada um deles, então os menus podem ser diferentes destas notas. Se algum funcionar para você, ou não, <a href="https://github.com/arios4k/thermalprint/issues">conte para nós</a>.</p>
+<div class="table"><table>
+  <tr><th>App de IA</th><th>Onde adicionar o ThermalPrint</th></tr>
+  <tr><td>App para desktop do ChatGPT e Codex (OpenAI)</td><td>Execute <code>codex mcp add thermalprint -- thermalprint mcp</code>. O app para desktop do ChatGPT, a linha de comando do Codex e a extensão para editores compartilham essa configuração. O site do ChatGPT não consegue acessar programas no seu computador.</td></tr>
+  <tr><td>GitHub Copilot no Visual Studio Code</td><td>Execute <strong>MCP: Open User Configuration</strong> pela paleta de comandos e adicione <code>"thermalprint": {"type": "stdio", "command": "thermalprint", "args": ["mcp"]}</code> em <code>servers</code>.</td></tr>
+  <tr><td>Cursor, Windsurf, LM Studio e Cline</td><td>As configurações de MCP deles abrem um arquivo <code>mcp.json</code> (<code>mcp_config.json</code> no Windsurf). Adicione a mesma entrada de <code>mcpServers</code> usada no Claude Desktop.</td></tr>
+  <tr><td>Zed, JetBrains AI Assistant, Goose e Continue</td><td>Adicione um servidor MCP local ou stdio nas configurações deles, com o comando <code>thermalprint</code> e o argumento <code>mcp</code>.</td></tr>
+</table></div>
+<p>Se um app não encontrar o comando, informe o caminho completo: <code>/usr/bin/thermalprint</code> para APT e Fedora, <code>/snap/bin/thermalprint</code> para o Snap, <code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code> no Mac e <code>%LOCALAPPDATA%\Microsoft\WindowsApps\thermalprint.exe</code> para a versão da Microsoft Store.</p>
+<div class="callout tip"><p>A qualidade das etiquetas criadas por uma IA depende do modelo de IA. O uso de ferramentas funciona melhor com modelos mais capazes; modelos pequenos executados no seu próprio computador podem escolher a ferramenta errada ou deixar detalhes de fora.</p></div>
+
+<h2 id="tips">Dicas para bons resultados</h2>
+<ul>
+  <li><strong>Diga o tamanho ou o estoque</strong>, como “2 × 1 polegadas”, “4 × 6”, “DK-1201” ou “Avery 5160”. Caso contrário, a IA usa o tamanho escolhido no app.</li>
+  <li><strong>Peça uma pré-visualização primeiro.</strong> “Mostre uma pré-visualização” traz uma imagem da etiqueta para o chat antes de qualquer impressão, e “faça um teste sem imprimir” confere uma impressão inteira sem gastar etiquetas.</li>
+  <li><strong>Diga qual impressora</strong> quando tiver mais de uma: “na Zebra” ou “na impressora a laser”.</li>
+  <li><strong>Indique seus dados.</strong> Informe o caminho de um arquivo CSV, Excel ou LibreOffice para imprimir uma etiqueta por linha, ou diga “numeradas de 1 a 50” para uma série numerada.</li>
+  <li><strong>Guarde o design.</strong> Peça à IA para salvá-lo, como “salve como ~/Etiquetas/prateleira.thermalprint”, e reutilize-o no app ou peça-o de novo pelo nome.</li>
+  <li><strong>Ajuste com suas palavras.</strong> “Aumente o preço”, “coloque o código de barras embaixo” ou “use um código QR no lugar” funcionam; a IA atualiza o design e mostra uma nova pré-visualização.</li>
+</ul>
+
+<h2 id="safety-and-privacy">Segurança e privacidade</h2>
+<div class="callout important"><p>Imprimir usa etiquetas de verdade. Os apps de IA perguntam antes de usar uma ferramenta: confira o arquivo, a impressora e o número de cópias antes de permitir uma impressão. Você pode ativar “sempre permitir” para as ferramentas que só leem, como as pré-visualizações, e continuar confirmando as que imprimem.</p></div>
+<ul>
+  <li>O servidor MCP do ThermalPrint roda no seu computador, iniciado pelo app de IA. Ele não abre nenhuma porta de rede e não envia seus arquivos de etiqueta para lugar nenhum.</li>
+  <li>O que você digita no chat, e as pré-visualizações e resultados que as ferramentas devolvem, vão para o provedor do app de IA, como qualquer outra coisa que você compartilha nesse chat. Peça pré-visualizações só de etiquetas que você não se importa em compartilhar.</li>
+  <li>A referência completa de cada comando e ferramenta está em <a href="command-line.html#ai-apps">Linha de comando e apps de IA</a>, e em <code>man thermalprint-mcp</code> no Linux e no macOS.</li>
+</ul>

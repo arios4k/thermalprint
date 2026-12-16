@@ -1,0 +1,98 @@
+<!--
+title: Make labels with AI
+group: Start here
+summary: Ask Claude or another AI app, in your own words, to design, preview, and print any label for you.
+-->
+<div class="callout spotlight"><p><strong>Describe the label you want, and let AI make it.</strong> Connect ThermalPrint to Claude or another AI app once, then ask in plain words: “make 40 shelf labels for aisles A to D with a barcode on each”, “print the shipping label I just downloaded”, or “a round sticker that says Fresh today with a QR code to my shop”. The AI designs the label, shows you a preview in the chat, and prints it on your printer when you say so.</p></div>
+<p>This works because ThermalPrint includes an <strong>MCP server</strong>. MCP, the Model Context Protocol, is the standard way for AI apps to use tools on your computer. ThermalPrint's server gives the AI the same abilities you have in the app: it can see your printers and their label sizes, look up label stock, start from a template, place text, barcodes, and QR codes, show a preview, and print. It works on Linux, Windows 11, and macOS, and it is part of every ThermalPrint install since version 1.3.0, with nothing extra to download.</p>
+<ul>
+  <li><strong>Works with Claude:</strong> Claude Desktop and Claude Code, set up in two minutes below.</li>
+  <li><strong>Should work with other AI apps</strong> that run local MCP servers, such as ChatGPT's desktop app, GitHub Copilot in VS Code, Cursor, and Windsurf. See <a href="#other-ai-apps">the list</a>.</li>
+  <li><strong>Stays on your computer.</strong> The AI app starts ThermalPrint on your own computer. ThermalPrint opens no network connection, and nothing prints until you allow it.</li>
+</ul>
+
+<h2 id="what-you-can-make">What you can make</h2>
+<p>Anything ThermalPrint can print, you can now ask for. The AI picks the size from your printer, your label stock, or a template, and lays out the text, barcodes, and QR codes for you. Some ideas to try:</p>
+<div class="table"><table>
+  <tr><th>Label</th><th>You could ask</th></tr>
+  <tr><td>Shipping labels</td><td>“Print the newest PDF in my Downloads folder on the Zebra. Show me a preview first.”</td></tr>
+  <tr><td>Shelf and bin labels</td><td>“Make shelf labels for A-01 to A-24, big text with a Code 128 barcode of the same code, on 4 × 2 inch labels.”</td></tr>
+  <tr><td>Price tags</td><td>“Price tags from ~/Documents/prices.xlsx: product name, price in large bold text, and the SKU as a barcode.”</td></tr>
+  <tr><td>Product barcodes</td><td>“An EAN-13 label for 4006381333931 with the product name above it, 10 copies.”</td></tr>
+  <tr><td>Asset and inventory tags</td><td>“50 asset tags numbered IT-1001 to IT-1050, each with a QR code of its number.”</td></tr>
+  <tr><td>Name badges</td><td>“One name badge per guest in guests.xlsx, with the name large and centered and the company below it.”</td></tr>
+  <tr><td>Address and return labels</td><td>“Return address labels on Avery 5160 sheets for my laser printer, a full sheet of 30.”</td></tr>
+  <tr><td>Food, pantry, and prep labels</td><td>“A label that says Chicken soup, made today, use within 4 days, with today's date.”</td></tr>
+  <tr><td>QR code stickers</td><td>“A 2 inch round sticker with a QR code to https://example.com and Scan for the menu underneath.”</td></tr>
+  <tr><td>Cable flags and warnings</td><td>“Cable flags for PORT-01 to PORT-16” or “ten FRAGILE labels, 4 × 2 inches.”</td></tr>
+  <tr><td>Folders of orders</td><td>“Print every label in ~/Downloads/orders once, and file them by recipient.”</td></tr>
+</table></div>
+<p>The AI builds labels from text, the <a href="barcodes.html">barcode types</a> ThermalPrint supports, and QR codes, on any label size or stock that ThermalPrint knows. It saves each design as a <code>.thermalprint</code> file, so you can open it in the <a href="designer.html">Label Designer</a> to add a picture, a line, or a shape, or to fine-tune the layout, and print it again later from the app.</p>
+
+<h2 id="how-it-works">What the AI can do</h2>
+<p>ThermalPrint gives the AI 16 tools. Your AI app shows their names when it asks to use one.</p>
+<div class="table"><table>
+  <tr><th>Task</th><th>Tools</th></tr>
+  <tr><td>Know your setup</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
+  <tr><td>Make labels</td><td><code>create_design</code> saves a design; <code>quick_label</code> makes a simple label and prints it in one step</td></tr>
+  <tr><td>Check before printing</td><td><code>preview_label</code> shows the label in the chat exactly as it will print; <code>inspect_label</code> describes a label file; <code>read_ship_to</code> reads the recipient of a shipping label</td></tr>
+  <tr><td>Print and save</td><td><code>print_labels</code> (designs, spreadsheet rows, numbered runs, PDFs, pictures, and ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL, or TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
+  <tr><td>History</td><td><code>print_history</code> and <code>reprint</code></td></tr>
+</table></div>
+<p>Printing follows the same rules as the app: the printer, media, and alignment you chose in <a href="print-center.html">Print Center</a> are used, a label that would be cut off is not printed, every row of a spreadsheet is checked before the first label is sent, and every print is added to the app's history. The AI never changes the app's settings.</p>
+
+<h2 id="set-up">Set it up</h2>
+<ol>
+  <li><strong>Install ThermalPrint and print one label from the app</strong>, so your printer and label size are set. See <a href="install.html">Getting started</a>.</li>
+  <li><strong>Make sure the <code>thermalprint</code> command works</strong>: on Linux and Windows 11 it is ready after installing; on a Mac, use the full path shown below. See <a href="command-line.html#setup">Setting up the command</a>.</li>
+  <li><strong>Add ThermalPrint to your AI app</strong> as shown below. The app starts ThermalPrint by itself whenever it needs it.</li>
+</ol>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>Claude Desktop runs on Windows and macOS, and in beta on Ubuntu and Debian.</p>
+<ol>
+  <li>Open <strong>Settings → Developer</strong> and click <strong>Edit Config</strong>. This opens <code>claude_desktop_config.json</code>.</li>
+  <li>Add ThermalPrint under <code>mcpServers</code> and save the file:
+<pre><code>{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre></li>
+  <li>On a Mac, write the full path as the command: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>.</li>
+  <li>Quit Claude Desktop completely and open it again. ThermalPrint's tools appear in the tools menu of a new chat.</li>
+</ol>
+<h3 id="claude-code">Claude Code</h3>
+<p>Claude Code runs on Linux, Windows, and macOS. Run this once in a terminal:</p>
+<pre><code>claude mcp add --scope user thermalprint -- thermalprint mcp</code></pre>
+<p>On a Mac, use the full path instead of the second <code>thermalprint</code>. Then start <code>claude</code> and ask for a label.</p>
+<h3 id="other-ai-apps">Other AI apps that should work</h3>
+<p>Any AI app that can run a local (“stdio”) MCP server should work: give it the command <code>thermalprint</code> with the argument <code>mcp</code>. These apps support local MCP servers today. ThermalPrint has not been tested with each of them, so their menus may differ from the notes here. If one works for you, or does not, please <a href="https://github.com/arios4k/thermalprint/issues">tell us</a>.</p>
+<div class="table"><table>
+  <tr><th>AI app</th><th>Where to add ThermalPrint</th></tr>
+  <tr><td>ChatGPT desktop app and Codex (OpenAI)</td><td>Run <code>codex mcp add thermalprint -- thermalprint mcp</code>. The ChatGPT desktop app, the Codex command line, and its editor extension share this setting. The ChatGPT website cannot reach programs on your computer.</td></tr>
+  <tr><td>GitHub Copilot in Visual Studio Code</td><td>Run <strong>MCP: Open User Configuration</strong> from the Command Palette and add <code>"thermalprint": {"type": "stdio", "command": "thermalprint", "args": ["mcp"]}</code> under <code>servers</code>.</td></tr>
+  <tr><td>Cursor, Windsurf, LM Studio, and Cline</td><td>Their MCP settings open an <code>mcp.json</code> file (<code>mcp_config.json</code> in Windsurf). Add the same <code>mcpServers</code> entry as for Claude Desktop.</td></tr>
+  <tr><td>Zed, JetBrains AI Assistant, Goose, and Continue</td><td>Add a local or stdio MCP server in their settings, with the command <code>thermalprint</code> and the argument <code>mcp</code>.</td></tr>
+</table></div>
+<p>If an app cannot find the command, give its full path: <code>/usr/bin/thermalprint</code> for APT and Fedora, <code>/snap/bin/thermalprint</code> for the Snap, <code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code> on a Mac, and <code>%LOCALAPPDATA%\Microsoft\WindowsApps\thermalprint.exe</code> for the Microsoft Store version.</p>
+<div class="callout tip"><p>How well an AI designs labels depends on the AI model. Tool use works best with capable models; small models running on your own computer may pick the wrong tool or leave out details.</p></div>
+
+<h2 id="tips">Tips for good results</h2>
+<ul>
+  <li><strong>Say the size or the stock</strong>, such as “2 × 1 inch”, “4 × 6”, “DK-1201”, or “Avery 5160”. Otherwise the AI uses the size chosen in the app.</li>
+  <li><strong>Ask for a preview first.</strong> “Show me a preview” gets a picture of the label in the chat before anything prints, and “do a dry run” checks a whole print without using labels.</li>
+  <li><strong>Name the printer</strong> when you have more than one: “on the Zebra” or “on the laser printer”.</li>
+  <li><strong>Point to your data.</strong> Give the path of a CSV, Excel, or LibreOffice file to print one label per row, or say “numbered 1 to 50” for a run of numbered labels.</li>
+  <li><strong>Keep the design.</strong> Ask the AI to save it, such as “save it as ~/Labels/shelf.thermalprint”, then reuse it from the app or ask for it again by name.</li>
+  <li><strong>Refine in your own words.</strong> “Make the price bigger”, “move the barcode to the bottom”, or “use a QR code instead” all work; the AI updates the design and shows a new preview.</li>
+</ul>
+
+<h2 id="safety-and-privacy">Safety and privacy</h2>
+<div class="callout important"><p>Printing uses real labels. AI apps ask before they use a tool: check the file, printer, and number of copies before you allow a print. You can turn on “always allow” for tools that only read, such as previews, and keep asking for the ones that print.</p></div>
+<ul>
+  <li>ThermalPrint's MCP server runs on your computer, started by the AI app. It opens no network port and sends your label files nowhere.</li>
+  <li>What you type in the chat, and the previews and results the tools return, go to the AI app's provider, as with anything else you share in that chat. Ask for a preview only of labels you are happy to share.</li>
+  <li>The full reference for every command and tool is in <a href="command-line.html#ai-apps">Command line and AI apps</a>, and in <code>man thermalprint-mcp</code> on Linux and macOS.</li>
+</ul>

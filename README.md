@@ -17,7 +17,7 @@ Design custom labels, prepare downloaded PDFs, and print on thermal stock—all 
 [![Snap Store](https://snapcraft.io/thermalprint/badge.svg)](https://snapcraft.io/thermalprint)
 [![License: MIT](https://img.shields.io/badge/license-MIT-3187e7)](LICENSE)
 
-[User manual](https://arios4k.github.io/thermalprint/manual/) · [Install on Mac](#macos) · [Install on Fedora](#fedora) · [Install on Debian / Ubuntu](#debian--ubuntu) · [Download packages](https://github.com/arios4k/thermalprint/releases/latest)
+[User manual](https://arios4k.github.io/thermalprint/manual/) · [Make labels with AI](#make-labels-with-ai) · [Install on Mac](#macos) · [Install on Fedora](#fedora) · [Install on Debian / Ubuntu](#debian--ubuntu) · [Download packages](https://github.com/arios4k/thermalprint/releases/latest)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/designer-dark.png">
@@ -27,6 +27,22 @@ Design custom labels, prepare downloaded PDFs, and print on thermal stock—all 
 <sub>Actual app screenshots from the current source, with fictional sample data. The demo label is not postage. Light and dark images follow your GitHub theme.</sub>
 
 </div>
+
+## Make labels with AI
+
+**Describe the label you want, and let AI make it.** ThermalPrint includes a local [MCP](https://modelcontextprotocol.io) server, so Claude and other AI apps can design, preview, and print any label for you on Linux, Windows 11, and macOS. Ask in plain words:
+
+- *"Make shelf labels for A-01 to A-24 with a Code 128 barcode on each, on 4 × 2 inch labels."*
+- *"Price tags from prices.xlsx: product name, the price large and bold, and the SKU as a barcode."*
+- *"A 2 inch round sticker with a QR code to my shop. Show me a preview, then print 20."*
+- *"Print the newest shipping label in my Downloads folder on the Zebra."*
+
+The AI picks the size from your printer, label stock, or a template, lays out text, barcodes, and QR codes, shows a preview in the chat, and prints only when you allow it. Every design is saved as a `.thermalprint` file you can finish in the Label Designer. Everything runs on your computer; ThermalPrint opens no network port.
+
+- **Works with Claude:** Claude Desktop and Claude Code (`claude mcp add --scope user thermalprint -- thermalprint mcp`).
+- **Should work with** other apps that run local MCP servers, such as the ChatGPT desktop app and Codex, GitHub Copilot in VS Code, Cursor, Windsurf, Cline, Zed, JetBrains AI Assistant, LM Studio, Goose, and Continue (not yet tested with each).
+
+[Make labels with AI: setup and ideas](https://arios4k.github.io/thermalprint/manual/ai-labels.html)
 
 ## A workspace for everyday labels
 
@@ -188,7 +204,7 @@ For Claude Desktop, add this under `mcpServers` in `claude_desktop_config.json` 
 - **Windows 11:** the Microsoft Store version adds the `thermalprint` command to Windows Terminal, PowerShell, and Command Prompt.
 - **macOS:** the command is `/Applications/ThermalPrint.app/Contents/MacOS/thermalprint`; the manual shows how to link it and its man pages into `/usr/local`.
 
-The [command line and AI apps](https://arios4k.github.io/thermalprint/manual/command-line.html) page of the manual covers every command, option, and MCP tool, with setup for each platform. The man pages are in [`data/man`](data/man).
+The [command line and AI apps](https://arios4k.github.io/thermalprint/manual/command-line.html) page of the manual covers every command, option, and MCP tool, with setup for each platform. For what to ask and more AI apps, see [Make labels with AI](https://arios4k.github.io/thermalprint/manual/ai-labels.html). The man pages are in [`data/man`](data/man).
 
 ## Formats and compatibility
 

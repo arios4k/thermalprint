@@ -1,0 +1,98 @@
+<!--
+title: Etiketten mit KI erstellen
+group: Start here
+summary: Bitten Sie Claude oder eine andere KI-App in Ihren eigenen Worten, jedes Etikett für Sie zu gestalten, in der Vorschau zu zeigen und zu drucken.
+-->
+<div class="callout spotlight"><p><strong>Beschreiben Sie das gewünschte Etikett, und die KI erstellt es.</strong> Verbinden Sie ThermalPrint einmal mit Claude oder einer anderen KI-App und bitten Sie dann in einfachen Worten: „Mach 40 Regaletiketten für die Gänge A bis D mit je einem Barcode“, „Drucke das Versandetikett, das ich gerade heruntergeladen habe“ oder „Ein runder Aufkleber mit Frisch von heute und einem QR-Code zu meinem Shop“. Die KI gestaltet das Etikett, zeigt Ihnen eine Vorschau im Chat und druckt es auf Ihrem Drucker, sobald Sie es sagen.</p></div>
+<p>Das funktioniert, weil ThermalPrint einen <strong>MCP-Server</strong> enthält. MCP, das Model Context Protocol, ist der Standardweg, auf dem KI-Apps Werkzeuge auf Ihrem Computer verwenden. Der Server von ThermalPrint gibt der KI dieselben Möglichkeiten, die Sie in der App haben: Sie sieht Ihre Drucker und deren Etikettengrößen, sucht Etikettenmaterial, beginnt mit einer Vorlage, setzt Text, Barcodes und QR-Codes, zeigt eine Vorschau und druckt. Es funktioniert unter Linux, Windows 11 und macOS und gehört seit Version 1.3.0 zu jeder ThermalPrint-Installation, ohne zusätzlichen Download.</p>
+<ul>
+  <li><strong>Funktioniert mit Claude:</strong> Claude Desktop und Claude Code, unten in zwei Minuten eingerichtet.</li>
+  <li><strong>Sollte mit anderen KI-Apps funktionieren</strong>, die lokale MCP-Server ausführen, etwa der Desktop-App von ChatGPT, GitHub Copilot in VS Code, Cursor und Windsurf. Siehe <a href="#other-ai-apps">die Liste</a>.</li>
+  <li><strong>Bleibt auf Ihrem Computer.</strong> Die KI-App startet ThermalPrint auf Ihrem eigenen Computer. ThermalPrint öffnet keine Netzwerkverbindung, und nichts wird gedruckt, bevor Sie es erlauben.</li>
+</ul>
+
+<h2 id="what-you-can-make">Was Sie erstellen können</h2>
+<p>Alles, was ThermalPrint drucken kann, können Sie jetzt anfordern. Die KI wählt die Größe nach Ihrem Drucker, Ihrem Etikettenmaterial oder einer Vorlage und ordnet Text, Barcodes und QR-Codes für Sie an. Einige Ideen zum Ausprobieren:</p>
+<div class="table"><table>
+  <tr><th>Etikett</th><th>Sie könnten fragen</th></tr>
+  <tr><td>Versandetiketten</td><td>„Drucke das neueste PDF in meinem Ordner Downloads auf dem Zebra. Zeig mir zuerst eine Vorschau.“</td></tr>
+  <tr><td>Regal- und Behälteretiketten</td><td>„Mach Regaletiketten von A-01 bis A-24, große Schrift mit einem Code-128-Barcode desselben Codes, auf 4 × 2 Zoll großen Etiketten.“</td></tr>
+  <tr><td>Preisschilder</td><td>„Preisschilder aus ~/Dokumente/preise.xlsx: Produktname, Preis in großer fetter Schrift und die Artikelnummer als Barcode.“</td></tr>
+  <tr><td>Produkt-Barcodes</td><td>„Ein EAN-13-Etikett für 4006381333931 mit dem Produktnamen darüber, 10 Exemplare.“</td></tr>
+  <tr><td>Inventar- und Anlagenetiketten</td><td>„50 Inventaretiketten, nummeriert von IT-1001 bis IT-1050, jedes mit einem QR-Code seiner Nummer.“</td></tr>
+  <tr><td>Namensschilder</td><td>„Ein Namensschild pro Gast aus gaeste.xlsx, mit dem Namen groß und zentriert und der Firma darunter.“</td></tr>
+  <tr><td>Adress- und Absenderetiketten</td><td>„Absenderetiketten auf Avery-5160-Bögen für meinen Laserdrucker, ein voller Bogen mit 30.“</td></tr>
+  <tr><td>Etiketten für Lebensmittel und Vorrat</td><td>„Ein Etikett mit Hühnersuppe, heute gekocht, innerhalb von 4 Tagen verbrauchen, mit dem heutigen Datum.“</td></tr>
+  <tr><td>QR-Code-Aufkleber</td><td>„Ein runder 2-Zoll-Aufkleber mit einem QR-Code zu https://example.com und darunter Scannen für die Speisekarte.“</td></tr>
+  <tr><td>Kabelfahnen und Warnhinweise</td><td>„Kabelfahnen für PORT-01 bis PORT-16“ oder „zehn ZERBRECHLICH-Etiketten, 4 × 2 Zoll.“</td></tr>
+  <tr><td>Ordner mit Bestellungen</td><td>„Drucke jedes Etikett in ~/Downloads/bestellungen einmal und lege sie nach Empfänger ab.“</td></tr>
+</table></div>
+<p>Die KI baut Etiketten aus Text, den <a href="barcodes.html">Barcode-Typen</a>, die ThermalPrint unterstützt, und QR-Codes, in jeder Etikettengröße und auf jedem Material, das ThermalPrint kennt. Sie speichert jedes Design als <code>.thermalprint</code>-Datei, sodass Sie es im <a href="designer.html">Etikettendesigner</a> öffnen können, um ein Bild, eine Linie oder eine Form hinzuzufügen oder das Layout fein abzustimmen, und es später aus der App erneut drucken können.</p>
+
+<h2 id="how-it-works">Was die KI tun kann</h2>
+<p>ThermalPrint gibt der KI 16 Werkzeuge. Ihre KI-App zeigt deren Namen, wenn sie fragt, ob sie eines verwenden darf.</p>
+<div class="table"><table>
+  <tr><th>Aufgabe</th><th>Werkzeuge</th></tr>
+  <tr><td>Ihre Einrichtung kennen</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
+  <tr><td>Etiketten erstellen</td><td><code>create_design</code> speichert ein Design; <code>quick_label</code> erstellt ein einfaches Etikett und druckt es in einem Schritt</td></tr>
+  <tr><td>Vor dem Druck prüfen</td><td><code>preview_label</code> zeigt das Etikett im Chat genau so, wie es gedruckt wird; <code>inspect_label</code> beschreibt eine Etikettendatei; <code>read_ship_to</code> liest den Empfänger eines Versandetiketts</td></tr>
+  <tr><td>Drucken und speichern</td><td><code>print_labels</code> (Designs, Tabellenzeilen, nummerierte Serien, PDFs, Bilder und ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL oder TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
+  <tr><td>Verlauf</td><td><code>print_history</code> und <code>reprint</code></td></tr>
+</table></div>
+<p>Gedruckt wird nach denselben Regeln wie in der App: Drucker, Medium und Ausrichtung aus dem <a href="print-center.html">Druckcenter</a> werden verwendet, ein Etikett, das abgeschnitten würde, wird nicht gedruckt, jede Zeile einer Tabelle wird geprüft, bevor das erste Etikett gesendet wird, und jeder Druck wird dem Verlauf der App hinzugefügt. Die KI ändert niemals die Einstellungen der App.</p>
+
+<h2 id="set-up">Einrichten</h2>
+<ol>
+  <li><strong>Installieren Sie ThermalPrint und drucken Sie ein Etikett aus der App</strong>, damit Drucker und Etikettengröße eingestellt sind. Siehe <a href="install.html">Erste Schritte</a>.</li>
+  <li><strong>Prüfen Sie, ob der Befehl <code>thermalprint</code> funktioniert</strong>: Unter Linux und Windows 11 ist er nach der Installation bereit; auf einem Mac verwenden Sie den unten gezeigten vollständigen Pfad. Siehe <a href="command-line.html#setup">Den Befehl einrichten</a>.</li>
+  <li><strong>Fügen Sie ThermalPrint Ihrer KI-App hinzu</strong>, wie unten gezeigt. Die App startet ThermalPrint selbst, wann immer sie es braucht.</li>
+</ol>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>Claude Desktop läuft unter Windows und macOS sowie als Beta unter Ubuntu und Debian.</p>
+<ol>
+  <li>Öffnen Sie <strong>Settings → Developer</strong> und klicken Sie auf <strong>Edit Config</strong>. Dadurch wird <code>claude_desktop_config.json</code> geöffnet.</li>
+  <li>Fügen Sie ThermalPrint unter <code>mcpServers</code> hinzu und speichern Sie die Datei:
+<pre><code>{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre></li>
+  <li>Auf einem Mac schreiben Sie den vollständigen Pfad als Befehl: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>.</li>
+  <li>Beenden Sie Claude Desktop vollständig und öffnen Sie es erneut. Die Werkzeuge von ThermalPrint erscheinen im Werkzeugmenü eines neuen Chats.</li>
+</ol>
+<h3 id="claude-code">Claude Code</h3>
+<p>Claude Code läuft unter Linux, Windows und macOS. Führen Sie dies einmal in einem Terminal aus:</p>
+<pre><code>claude mcp add --scope user thermalprint -- thermalprint mcp</code></pre>
+<p>Auf einem Mac verwenden Sie statt des zweiten <code>thermalprint</code> den vollständigen Pfad. Starten Sie dann <code>claude</code> und bitten Sie um ein Etikett.</p>
+<h3 id="other-ai-apps">Weitere KI-Apps, die funktionieren sollten</h3>
+<p>Jede KI-App, die einen lokalen („stdio“) MCP-Server ausführen kann, sollte funktionieren: Geben Sie ihr den Befehl <code>thermalprint</code> mit dem Argument <code>mcp</code>. Diese Apps unterstützen heute lokale MCP-Server. ThermalPrint wurde nicht mit jeder von ihnen getestet, daher können ihre Menüs von diesen Hinweisen abweichen. Wenn eine bei Ihnen funktioniert oder nicht, <a href="https://github.com/arios4k/thermalprint/issues">sagen Sie es uns</a>.</p>
+<div class="table"><table>
+  <tr><th>KI-App</th><th>Wo Sie ThermalPrint hinzufügen</th></tr>
+  <tr><td>ChatGPT-Desktop-App und Codex (OpenAI)</td><td>Führen Sie <code>codex mcp add thermalprint -- thermalprint mcp</code> aus. Die ChatGPT-Desktop-App, die Codex-Befehlszeile und ihre Editor-Erweiterung teilen sich diese Einstellung. Die ChatGPT-Website kann keine Programme auf Ihrem Computer erreichen.</td></tr>
+  <tr><td>GitHub Copilot in Visual Studio Code</td><td>Führen Sie <strong>MCP: Open User Configuration</strong> aus der Befehlspalette aus und fügen Sie <code>"thermalprint": {"type": "stdio", "command": "thermalprint", "args": ["mcp"]}</code> unter <code>servers</code> hinzu.</td></tr>
+  <tr><td>Cursor, Windsurf, LM Studio und Cline</td><td>Ihre MCP-Einstellungen öffnen eine Datei <code>mcp.json</code> (<code>mcp_config.json</code> in Windsurf). Fügen Sie denselben <code>mcpServers</code>-Eintrag wie für Claude Desktop hinzu.</td></tr>
+  <tr><td>Zed, JetBrains AI Assistant, Goose und Continue</td><td>Fügen Sie in deren Einstellungen einen lokalen oder stdio-MCP-Server hinzu, mit dem Befehl <code>thermalprint</code> und dem Argument <code>mcp</code>.</td></tr>
+</table></div>
+<p>Wenn eine App den Befehl nicht findet, geben Sie den vollständigen Pfad an: <code>/usr/bin/thermalprint</code> für APT und Fedora, <code>/snap/bin/thermalprint</code> für den Snap, <code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code> auf einem Mac und <code>%LOCALAPPDATA%\Microsoft\WindowsApps\thermalprint.exe</code> für die Microsoft-Store-Version.</p>
+<div class="callout tip"><p>Wie gut eine KI Etiketten gestaltet, hängt vom KI-Modell ab. Werkzeuge funktionieren am besten mit leistungsfähigen Modellen; kleine Modelle, die auf Ihrem eigenen Computer laufen, wählen eventuell das falsche Werkzeug oder lassen Details weg.</p></div>
+
+<h2 id="tips">Tipps für gute Ergebnisse</h2>
+<ul>
+  <li><strong>Nennen Sie die Größe oder das Material</strong>, etwa „2 × 1 Zoll“, „4 × 6“, „DK-1201“ oder „Avery 5160“. Sonst verwendet die KI die in der App gewählte Größe.</li>
+  <li><strong>Bitten Sie zuerst um eine Vorschau.</strong> „Zeig mir eine Vorschau“ bringt ein Bild des Etiketts in den Chat, bevor etwas gedruckt wird, und „mach einen Probelauf“ prüft einen ganzen Druck, ohne Etiketten zu verbrauchen.</li>
+  <li><strong>Nennen Sie den Drucker</strong>, wenn Sie mehrere haben: „auf dem Zebra“ oder „auf dem Laserdrucker“.</li>
+  <li><strong>Verweisen Sie auf Ihre Daten.</strong> Geben Sie den Pfad einer CSV-, Excel- oder LibreOffice-Datei an, um ein Etikett pro Zeile zu drucken, oder sagen Sie „nummeriert von 1 bis 50“ für eine nummerierte Serie.</li>
+  <li><strong>Behalten Sie das Design.</strong> Bitten Sie die KI, es zu speichern, etwa „speichere es als ~/Etiketten/regal.thermalprint“, und verwenden Sie es dann in der App wieder oder fordern Sie es erneut beim Namen an.</li>
+  <li><strong>Verfeinern Sie in Ihren eigenen Worten.</strong> „Mach den Preis größer“, „setz den Barcode nach unten“ oder „nimm stattdessen einen QR-Code“ funktionieren; die KI aktualisiert das Design und zeigt eine neue Vorschau.</li>
+</ul>
+
+<h2 id="safety-and-privacy">Sicherheit und Datenschutz</h2>
+<div class="callout important"><p>Drucken verbraucht echte Etiketten. KI-Apps fragen, bevor sie ein Werkzeug verwenden: Prüfen Sie Datei, Drucker und Anzahl der Exemplare, bevor Sie einen Druck erlauben. Für Werkzeuge, die nur lesen, wie Vorschauen, können Sie „immer erlauben“ einschalten und bei den druckenden weiterhin nachfragen lassen.</p></div>
+<ul>
+  <li>Der MCP-Server von ThermalPrint läuft auf Ihrem Computer und wird von der KI-App gestartet. Er öffnet keinen Netzwerkport und sendet Ihre Etikettendateien nirgendwohin.</li>
+  <li>Was Sie im Chat schreiben, sowie die Vorschauen und Ergebnisse der Werkzeuge gehen an den Anbieter der KI-App, wie alles andere, was Sie in diesem Chat teilen. Fordern Sie Vorschauen nur für Etiketten an, die Sie teilen möchten.</li>
+  <li>Die vollständige Referenz aller Befehle und Werkzeuge steht unter <a href="command-line.html#ai-apps">Befehlszeile und KI-Apps</a> und unter Linux und macOS in <code>man thermalprint-mcp</code>.</li>
+</ul>
