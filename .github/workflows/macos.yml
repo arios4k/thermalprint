@@ -83,8 +83,17 @@ jobs:
           security set-key-partition-list -S apple-tool:,apple: -k "$password" "$keychain"
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
           rm "$RUNNER_TEMP/certificate.p12"
+      # A rebuild of an older tag packages it with this workflow's copy of the build script,
+      # so packaging fixes reach releases that were tagged before them.
+      - uses: actions/checkout@v4
+        with:
+          path: .ci
+          sparse-checkout: packaging/macos/build-app.sh
+          sparse-checkout-cone-mode: false
       - name: Build the universal app and disk image
         run: |
+          cp .ci/packaging/macos/build-app.sh packaging/macos/build-app.sh
+          rm -rf .ci
           if [ -z "$MACOS_CERTIFICATE" ]; then unset MACOS_SIGNING_IDENTITY; fi
           bash packaging/macos/build-app.sh
       - name: Test with bundled PDFium

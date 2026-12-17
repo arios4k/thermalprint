@@ -95,7 +95,11 @@ rm -rf "$STAGING"
 mkdir -p "$STAGING"
 cp -R "$APP" "$STAGING/"
 ln -s /Applications "$STAGING/Applications"
-hdiutil create -volname "ThermalPrint $VERSION" -srcfolder "$STAGING" -ov -format UDZO "$DMG"
+# hdiutil's own size estimate can come out too small for the app and fail with "No space
+# left on device", so give it the app's size plus room to spare.
+SIZE_MB=$(( $(du -sm "$STAGING" | cut -f1) * 13 / 10 + 50 ))
+hdiutil create -volname "ThermalPrint $VERSION" -srcfolder "$STAGING" -fs HFS+ -size "${SIZE_MB}m" \
+    -ov -format UDZO "$DMG"
 rm -rf "$STAGING"
 
 if [ -n "${MACOS_SIGNING_IDENTITY:-}" ]; then

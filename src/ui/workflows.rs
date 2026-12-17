@@ -10,6 +10,80 @@ impl ThermalPrint {
         ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
     }
 
+    /// Hide the window and keep running in the tray, as background printing asks.
+    pub(super) fn hide_to_tray(&mut self, ctx: &egui::Context) {
+        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+        self.background_hidden = true;
+    }
+
+    /// The first close with background printing on explains that ThermalPrint keeps
+    /// running in the tray, and offers to quit instead. Keeping it running is remembered.
+    pub(super) fn close_to_tray_dialog(&mut self, ctx: &egui::Context) {
+        if !self.close_to_tray_prompt {
+            return;
+        }
+        use crate::i18n::tr;
+        let mut keep = false;
+        let mut quit = false;
+        let response = egui::Modal::new(egui::Id::unique("close-to-tray"))
+            .frame(
+                egui::Frame::window(&ctx.global_style())
+                    .inner_margin(24)
+                    .corner_radius(16),
+            )
+            .show(ctx, |ui| {
+                ui.set_width((ctx.content_rect().width() - 96.).clamp(240., 460.));
+                ui.heading(tr("Keep ThermalPrint running?"));
+                ui.add_space(6.);
+                ui.label(tr(
+                    "Background printing is on, so closing the window keeps ThermalPrint running in the tray to print labels that arrive in the watch folder.",
+                ));
+                ui.add_space(4.);
+                ui.label(tr(
+                    "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
+                ));
+                ui.add_space(14.);
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if crate::designer_ui::icon_button_styled(
+                        ui,
+                        true,
+                        "Hide",
+                        tr("Keep running in the tray"),
+                        true,
+                        Vec2::new(96., 38.),
+                    )
+                    .clicked()
+                    {
+                        keep = true;
+                    }
+                    if crate::designer_ui::icon_button_styled(
+                        ui,
+                        true,
+                        "Quit",
+                        tr("Quit ThermalPrint"),
+                        false,
+                        Vec2::new(96., 38.),
+                    )
+                    .clicked()
+                    {
+                        quit = true;
+                    }
+                });
+            });
+        if keep {
+            self.close_to_tray_prompt = false;
+            self.settings.close_to_tray_confirmed = true;
+            self.persist();
+            self.hide_to_tray(ctx);
+        } else if quit {
+            self.close_to_tray_prompt = false;
+            self.explicit_quit = true;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        } else if response.should_close() {
+            self.close_to_tray_prompt = false;
+        }
+    }
+
     pub(super) fn maintain_tray(&mut self, ctx: &egui::Context) {
         if !self.settings.background_printing {
             self.tray = None;

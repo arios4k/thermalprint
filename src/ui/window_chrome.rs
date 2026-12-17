@@ -64,7 +64,9 @@ pub(super) fn flat_button(ui: &mut egui::Ui, center: Pos2, label: &str) -> egui:
 /// the platform does: Windows' wide caption buttons, the close one turning red, or small
 /// rounded squares on Linux. Returns the left edge of the group. On macOS the native
 /// buttons stay at the left, so nothing is drawn and the group is empty.
-pub(super) fn controls(ui: &mut egui::Ui, bar: Rect) -> f32 {
+/// With `closes_to_tray`, the close button keeps ThermalPrint running in the tray, and its
+/// tooltip says so.
+pub(super) fn controls(ui: &mut egui::Ui, bar: Rect, closes_to_tray: bool) -> f32 {
     // macOS draws its own buttons at the left; see `LEADING_INSET`.
     if cfg!(target_os = "macos") {
         return bar.right();
@@ -81,7 +83,11 @@ pub(super) fn controls(ui: &mut egui::Ui, bar: Rect) -> f32 {
     for (kind, label, command) in [
         (
             "close",
-            crate::i18n::tr("Close window"),
+            if closes_to_tray {
+                crate::i18n::tr("Close window · ThermalPrint keeps running in the tray")
+            } else {
+                crate::i18n::tr("Close window")
+            },
             egui::ViewportCommand::Close,
         ),
         (

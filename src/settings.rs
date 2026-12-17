@@ -117,6 +117,9 @@ pub struct Settings {
     /// Print labels that land in the watch folder by themselves. Off until you turn it on.
     pub auto_print: bool,
     pub background_printing: bool,
+    /// Closing the window with background printing on was explained once and the person
+    /// chose to keep ThermalPrint running in the tray, so later closes hide it silently.
+    pub close_to_tray_confirmed: bool,
     pub start_at_login: bool,
     pub stock_profiles: BTreeMap<String, StockProfile>,
     /// The stock profile last loaded or saved, shown as the active one.
@@ -209,6 +212,7 @@ impl Default for Settings {
             setup_dismissed: false,
             auto_print: false,
             background_printing: false,
+            close_to_tray_confirmed: false,
             start_at_login: false,
             stock_profiles: BTreeMap::new(),
             active_stock: None,

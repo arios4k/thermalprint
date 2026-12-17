@@ -1194,6 +1194,26 @@ fn voice_settings(ui: &mut egui::Ui, window: &mut SettingsWindow) {
             }
         }
     });
+    // Say why the second choice is off, and how to turn it on.
+    if cloud.is_none() {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(
+                RichText::new(crate::i18n::tr(
+                    "\"With a connected AI\" needs OpenAI, Gemini or Grok: Claude and AI apps on this computer can't turn speech into text.",
+                ))
+                .small()
+                .weak(),
+            );
+            if !window.adding
+                && !window.providers.is_empty()
+                && ui
+                    .link(RichText::new(crate::i18n::tr("Add one…")).small())
+                    .clicked()
+            {
+                window.adding = true;
+            }
+        });
+    }
     if window.voice_cloud && cloud.is_some() {
         ui.label(
             RichText::new(crate::i18n::tr(

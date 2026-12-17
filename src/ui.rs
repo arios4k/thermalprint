@@ -141,6 +141,9 @@ pub struct ThermalPrint {
     stock_name: String,
     reprint_entry: Option<crate::history::Entry>,
     duplicate_clear: bool,
+    /// The window's X was pressed with background printing on, and the person has not yet
+    /// chosen to keep ThermalPrint running in the tray.
+    close_to_tray_prompt: bool,
     area: Area,
     designer: Designer,
     page: Option<Arc<Page>>,
@@ -317,6 +320,7 @@ impl ThermalPrint {
             stock_name: String::new(),
             reprint_entry: None,
             duplicate_clear: false,
+            close_to_tray_prompt: false,
             watcher: None,
             history: vec![],
             history_stamp: None,
@@ -4044,8 +4048,13 @@ impl eframe::App for ThermalPrint {
                 && self.tray_ready
             {
                 ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
-                ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
-                self.background_hidden = true;
+                // The first time, say why the window goes away and how to quit instead.
+                if self.settings.close_to_tray_confirmed {
+                    self.hide_to_tray(ctx);
+                } else {
+                    self.close_to_tray_prompt = true;
+                    self.show_window(ctx);
+                }
             } else {
                 self.designer.protect_window_close(ctx);
             }
@@ -4223,7 +4232,8 @@ impl eframe::App for ThermalPrint {
                     Pos2::new(title_left, content.center().y),
                     crate::i18n::tr(page_title),
                 );
-                let controls_left = window_chrome::controls(ui, bar);
+                let closes_to_tray = self.settings.background_printing && self.tray_ready;
+                let controls_left = window_chrome::controls(ui, bar, closes_to_tray);
 
                 let menu = window_chrome::flat_button(ui, menu_center, "Main menu")
                     .on_hover_text(crate::i18n::tr("Main menu"));
@@ -4624,6 +4634,7 @@ impl eframe::App for ThermalPrint {
             }
         }
         self.designer.confirm_pending(&ctx);
+        self.close_to_tray_dialog(&ctx);
         window_chrome::resize_edges(&ctx);
         self.save_selection();
         if self.dirty && !self.busy && self.drag.is_none() {
