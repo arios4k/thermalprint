@@ -54,6 +54,8 @@ export CARGO_BUILD_JOBS=%{_smp_build_ncpus}
 export RUSTFLAGS="%{?build_rustflags}"
 # Portable CPU code for whisper.cpp, not tuned to the build machine.
 export GGML_NATIVE=OFF
+# Use whisper-rs-sys's bundled Linux bindings instead of running libclang.
+export WHISPER_DONT_GENERATE_BINDINGS=1
 cargo build --release --frozen
 
 %install

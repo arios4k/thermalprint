@@ -95,6 +95,9 @@ parts:
     # Otherwise a newer rustup snap can load the SDK's incompatible libc.
     build-environment:
       - LD_LIBRARY_PATH: ''
+      # whisper.cpp: portable CPU code, and whisper-rs-sys's bundled bindings (no libclang).
+      - GGML_NATIVE: 'OFF'
+      - WHISPER_DONT_GENERATE_BINDINGS: '1'
     build-packages:
       - pkg-config
       # whisper.cpp, for speech recognition on the computer
