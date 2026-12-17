@@ -634,7 +634,17 @@ impl Designer {
                 for (index, bubble) in self.ai.bubbles.iter().enumerate() {
                     let last = index + 1 == count;
                     bubble_ui(ui, bubble, width, &ctx, provider.kind);
-                    if last && bubble.error && provider.kind == Kind::CommandLine && ai::command_line::sign_in_words(&provider.command).is_some() {
+                    if last
+                        && bubble.error
+                        && provider.kind == Kind::CommandLine
+                        && ai::command_line::sign_in_words(&provider.command).is_some()
+                        // Only for the not-signed-in explanation, not for every failure.
+                        && bubble.text
+                            == crate::i18n::trf!(
+                                "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+                                name = provider.name
+                            )
+                    {
                         ui.horizontal(|ui| {
                             ui.add_space(26.);
                             if primary_button(ui, true, "External link", &crate::i18n::trf!("Sign in to {name}", name = provider.name), Vec2::ZERO).clicked()
