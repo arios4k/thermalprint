@@ -17,7 +17,7 @@ summary: Connect your own AI (Claude, ChatGPT, Gemini, Grok, a local model, or a
 
 <h2 id="set-up">Set up your AI, step by step</h2>
 <p>Open the Label Designer, press <strong>Ask AI</strong> at the top right, and press <strong>Set up an AI service…</strong> (or the ⚙ button in the AI panel). The <strong>AI settings</strong> window asks <strong>Which AI do you use?</strong></p>
-{{figure:ai-choose|The AI settings window asking Which AI do you use, with a card for Claude, ChatGPT / OpenAI, Gemini, Grok, Local AI or another service, and An AI app on this computer|Pick the AI you already have an account with. You can add more later.}}
+{{figure:ai-choose|The AI settings window asking Which AI do you use, with a card for Local AI or another service, An AI app on this computer, Claude, ChatGPT / OpenAI, Gemini, and Grok|Pick the AI you want to use. The choices that run on this computer come first. You can add more later.}}
 <p>Pick your AI, then follow the numbered steps in the window. For most services they are the same three steps:</p>
 {{figure:ai-settings|The Connect Claude steps: Open the Claude key page, paste your key, and Connect, followed by Connected and ready|The three steps for an AI service with a key. After Connect, the window says Connected and ready.}}
 <ol>
@@ -60,7 +60,7 @@ summary: Connect your own AI (Claude, ChatGPT, Gemini, Grok, a local model, or a
 <h3 id="ai-app">An AI app on this computer (Claude Code, Codex, Gemini CLI)</h3>
 <p>If you already use an AI command line tool and are signed in to it, ThermalPrint can use it with your existing plan, with no API key. The tool edits the label through ThermalPrint's MCP server.</p>
 <ol>
-  <li>Install the tool and open it once in a terminal to sign in. The window has links to each tool's install page.</li>
+  <li>Install the tool and sign in to it: press <strong>Sign in…</strong> in the window, which opens a terminal with the tool's sign-in, or open it once in a terminal yourself. The window also has links to each tool's install page.</li>
   <li>Choose <strong>An AI app on this computer</strong>, pick <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Gemini CLI</strong>, and press <strong>Connect</strong>. ThermalPrint checks that the tool starts.</li>
 </ol>
 <p>Command line tools answer when they finish rather than word by word, and each request starts the tool again, so they are slower than a direct connection. The Snap version cannot start programs installed outside the Snap: there, use a key, or install ThermalPrint from <a href="install.html">APT or Fedora</a>.</p>
@@ -111,7 +111,7 @@ summary: Connect your own AI (Claude, ChatGPT, Gemini, Grok, a local model, or a
   <tr><td>Your account has no credit or reached its limit</td><td>Add credits or a payment method on the service's website, or wait for the limit to reset.</td></tr>
   <tr><td>The model was not found</td><td>Open Advanced, press Choose, and pick a model your account offers.</td></tr>
   <tr><td>ThermalPrint couldn't reach the service</td><td>Check your internet connection. For Ollama or LM Studio, make sure the program and its server are running.</td></tr>
-  <tr><td>ThermalPrint couldn't start the AI app</td><td>Install the tool, open it once in a terminal to sign in, then press Connect again.</td></tr>
+  <tr><td>ThermalPrint couldn't start the AI app</td><td>Install the tool, then press Connect again. If the message says you're not signed in, press <strong>Sign in</strong> and finish in the window that opens.</td></tr>
   <tr><td>No sound was recorded</td><td>Allow the microphone for ThermalPrint in your system's privacy settings, and check the input device in its sound settings.</td></tr>
 </table></div>
 <p>To use ThermalPrint from Claude Desktop, ChatGPT, or other AI apps instead, see <a href="ai-labels.html">Make labels with AI</a>. Both work at the same time.</p>

@@ -17,7 +17,7 @@ summary: Connectez votre propre IA (Claude, ChatGPT, Gemini, Grok, un modèle lo
 
 <h2 id="set-up">Configurer votre IA, étape par étape</h2>
 <p>Ouvrez le Concepteur d’étiquettes, appuyez sur <strong>Demander à l’IA</strong> en haut à droite, puis sur <strong>Configurer un service d’IA…</strong> (ou sur le bouton ⚙ du panneau IA). La fenêtre <strong>Réglages IA</strong> demande <strong>Quelle IA utilisez-vous ?</strong></p>
-{{figure:ai-choose-fr|La fenêtre Réglages IA demandant quelle IA vous utilisez, avec une carte pour Claude, ChatGPT / OpenAI, Gemini, Grok, IA locale ou autre service, et Une app d’IA sur cet ordinateur|Choisissez l’IA chez laquelle vous avez déjà un compte. Vous pourrez en ajouter d’autres plus tard.}}
+{{figure:ai-choose-fr|La fenêtre Réglages IA demandant quelle IA vous utilisez, avec une carte pour IA locale ou autre service, Une app d’IA sur cet ordinateur, Claude, ChatGPT / OpenAI, Gemini et Grok|Choisissez l’IA que vous voulez utiliser. Les choix qui tournent sur cet ordinateur viennent en premier. Vous pourrez en ajouter d’autres plus tard.}}
 <p>Choisissez votre IA, puis suivez les étapes numérotées de la fenêtre. Pour la plupart des services, ce sont les trois mêmes étapes :</p>
 {{figure:ai-settings-fr|Les étapes pour connecter Claude : ouvrir la page des clés de Claude, coller la clé et Connecter, suivies de Connecté et prêt|Les trois étapes pour un service d’IA avec clé. Après Connecter, la fenêtre indique Connecté et prêt.}}
 <ol>
@@ -60,7 +60,7 @@ summary: Connectez votre propre IA (Claude, ChatGPT, Gemini, Grok, un modèle lo
 <h3 id="ai-app">Une app d’IA sur cet ordinateur (Claude Code, Codex, Gemini CLI)</h3>
 <p>Si vous utilisez déjà un outil d’IA en ligne de commande et y êtes connecté, ThermalPrint peut l’utiliser avec votre forfait actuel, sans clé d’API. L’outil modifie l’étiquette via le serveur MCP de ThermalPrint.</p>
 <ol>
-  <li>Installez l’outil et ouvrez-le une fois dans un terminal pour vous connecter. La fenêtre contient des liens vers la page d’installation de chaque outil.</li>
+  <li>Installez l’outil et connectez-vous : appuyez sur <strong>Se connecter…</strong> dans la fenêtre, qui ouvre un terminal avec la connexion de l’outil, ou ouvrez-le vous-même une fois dans un terminal. La fenêtre contient aussi des liens vers la page d’installation de chaque outil.</li>
   <li>Choisissez <strong>Une app d’IA sur cet ordinateur</strong>, sélectionnez <strong>Claude Code</strong>, <strong>Codex</strong> ou <strong>Gemini CLI</strong>, et appuyez sur <strong>Connecter</strong>. ThermalPrint vérifie que l’outil démarre.</li>
 </ol>
 <p>Les outils en ligne de commande répondent une fois terminé plutôt que mot par mot, et chaque demande relance l’outil : ils sont donc plus lents qu’une connexion directe. La version Snap ne peut pas lancer de programmes installés hors du Snap : utilisez alors une clé, ou installez ThermalPrint depuis <a href="install.html">APT ou Fedora</a>.</p>
@@ -111,7 +111,7 @@ summary: Connectez votre propre IA (Claude, ChatGPT, Gemini, Grok, un modèle lo
   <tr><td>Votre compte n’a plus de crédit ou a atteint sa limite</td><td>Ajoutez des crédits ou un moyen de paiement sur le site du service, ou attendez la réinitialisation de la limite.</td></tr>
   <tr><td>Le modèle est introuvable</td><td>Ouvrez Avancé, appuyez sur Choisir et sélectionnez un modèle proposé par votre compte.</td></tr>
   <tr><td>ThermalPrint n’a pas pu joindre le service</td><td>Vérifiez votre connexion internet. Pour Ollama ou LM Studio, assurez-vous que le programme et son serveur tournent.</td></tr>
-  <tr><td>ThermalPrint n’a pas pu lancer l’app d’IA</td><td>Installez l’outil, ouvrez-le une fois dans un terminal pour vous connecter, puis appuyez de nouveau sur Connecter.</td></tr>
+  <tr><td>ThermalPrint n’a pas pu lancer l’app d’IA</td><td>Installez l’outil, puis appuyez de nouveau sur Connecter. Si le message indique que vous n’êtes pas connecté, appuyez sur <strong>Se connecter</strong> et terminez dans la fenêtre qui s’ouvre.</td></tr>
   <tr><td>Aucun son n’a été enregistré</td><td>Autorisez le micro pour ThermalPrint dans les réglages de confidentialité du système et vérifiez le périphérique d’entrée dans ses réglages de son.</td></tr>
 </table></div>
 <p>Pour utiliser ThermalPrint depuis Claude Desktop, ChatGPT ou d’autres apps d’IA, consultez <a href="ai-labels.html">Créer des étiquettes avec l’IA</a>. Les deux fonctionnent en même temps.</p>

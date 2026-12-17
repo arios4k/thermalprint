@@ -17,7 +17,7 @@ summary: Verbinden Sie Ihre eigene KI (Claude, ChatGPT, Gemini, Grok, ein lokale
 
 <h2 id="set-up">Ihre KI einrichten, Schritt für Schritt</h2>
 <p>Öffnen Sie den Etikettendesigner, drücken Sie oben rechts <strong>KI fragen</strong> und dann <strong>KI-Dienst einrichten…</strong> (oder die Schaltfläche ⚙ im KI-Feld). Das Fenster <strong>KI-Einstellungen</strong> fragt <strong>Welche KI verwendest du?</strong></p>
-{{figure:ai-choose-de|Das Fenster KI-Einstellungen mit der Frage, welche KI Sie verwenden, und je einer Karte für Claude, ChatGPT / OpenAI, Gemini, Grok, Lokale KI oder anderer Dienst und Eine KI-App auf diesem Computer|Wählen Sie die KI, bei der Sie bereits ein Konto haben. Weitere können Sie später hinzufügen.}}
+{{figure:ai-choose-de|Das Fenster KI-Einstellungen mit der Frage, welche KI Sie verwenden, und je einer Karte für Lokale KI oder anderer Dienst, Eine KI-App auf diesem Computer, Claude, ChatGPT / OpenAI, Gemini und Grok|Wählen Sie die KI, die Sie verwenden möchten. Was auf diesem Computer läuft, steht zuerst. Weitere können Sie später hinzufügen.}}
 <p>Wählen Sie Ihre KI und folgen Sie den nummerierten Schritten im Fenster. Bei den meisten Diensten sind es dieselben drei Schritte:</p>
 {{figure:ai-settings-de|Die Schritte zum Verbinden von Claude: Schlüsselseite von Claude öffnen, Schlüssel einfügen und Verbinden, danach Verbunden und bereit|Die drei Schritte für einen KI-Dienst mit Schlüssel. Nach Verbinden meldet das Fenster Verbunden und bereit.}}
 <ol>
@@ -60,7 +60,7 @@ summary: Verbinden Sie Ihre eigene KI (Claude, ChatGPT, Gemini, Grok, ein lokale
 <h3 id="ai-app">Eine KI-App auf diesem Computer (Claude Code, Codex, Gemini CLI)</h3>
 <p>Wenn Sie bereits ein KI-Kommandozeilenwerkzeug nutzen und dort angemeldet sind, kann ThermalPrint es mit Ihrem bestehenden Abo verwenden, ohne API-Schlüssel. Das Werkzeug bearbeitet das Etikett über den MCP-Server von ThermalPrint.</p>
 <ol>
-  <li>Installieren Sie das Werkzeug und öffnen Sie es einmal in einem Terminal, um sich anzumelden. Das Fenster enthält Links zur Installationsseite jedes Werkzeugs.</li>
+  <li>Installieren Sie das Werkzeug und melden Sie sich an: Drücken Sie im Fenster <strong>Anmelden…</strong>, das ein Terminal mit der Anmeldung des Werkzeugs öffnet, oder öffnen Sie es selbst einmal in einem Terminal. Das Fenster enthält auch Links zur Installationsseite jedes Werkzeugs.</li>
   <li>Wählen Sie <strong>Eine KI-App auf diesem Computer</strong>, dann <strong>Claude Code</strong>, <strong>Codex</strong> oder <strong>Gemini CLI</strong>, und drücken Sie <strong>Verbinden</strong>. ThermalPrint prüft, ob das Werkzeug startet.</li>
 </ol>
 <p>Kommandozeilenwerkzeuge antworten erst am Ende statt Wort für Wort, und jede Anfrage startet das Werkzeug neu, daher sind sie langsamer als eine direkte Verbindung. Die Snap-Version kann keine Programme starten, die außerhalb des Snaps installiert sind: Verwenden Sie dort einen Schlüssel oder installieren Sie ThermalPrint über <a href="install.html">APT oder Fedora</a>.</p>
@@ -111,7 +111,7 @@ summary: Verbinden Sie Ihre eigene KI (Claude, ChatGPT, Gemini, Grok, ein lokale
   <tr><td>Ihr Konto hat kein Guthaben oder hat sein Limit erreicht</td><td>Laden Sie auf der Website des Dienstes Guthaben auf oder hinterlegen Sie eine Zahlungsmethode, oder warten Sie, bis das Limit zurückgesetzt wird.</td></tr>
   <tr><td>Das Modell wurde nicht gefunden</td><td>Öffnen Sie Erweitert, drücken Sie Auswählen und wählen Sie ein Modell, das Ihr Konto anbietet.</td></tr>
   <tr><td>ThermalPrint konnte den Dienst nicht erreichen</td><td>Prüfen Sie Ihre Internetverbindung. Bei Ollama oder LM Studio achten Sie darauf, dass das Programm und sein Server laufen.</td></tr>
-  <tr><td>ThermalPrint konnte die KI-App nicht starten</td><td>Installieren Sie das Werkzeug, öffnen Sie es einmal in einem Terminal, um sich anzumelden, und drücken Sie dann erneut Verbinden.</td></tr>
+  <tr><td>ThermalPrint konnte die KI-App nicht starten</td><td>Installieren Sie das Werkzeug und drücken Sie erneut Verbinden. Sagt die Meldung, dass Sie nicht angemeldet sind, drücken Sie <strong>Anmelden</strong> und schließen Sie die Anmeldung im geöffneten Fenster ab.</td></tr>
   <tr><td>Es wurde kein Ton aufgenommen</td><td>Erlauben Sie ThermalPrint das Mikrofon in den Datenschutzeinstellungen Ihres Systems und prüfen Sie das Eingabegerät in den Toneinstellungen.</td></tr>
 </table></div>
 <p>Um ThermalPrint stattdessen aus Claude Desktop, ChatGPT oder anderen KI-Apps zu verwenden, siehe <a href="ai-labels.html">Etiketten mit KI erstellen</a>. Beides funktioniert gleichzeitig.</p>

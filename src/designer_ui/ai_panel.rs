@@ -1055,7 +1055,7 @@ impl SettingsWindow {
 fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
     ui.heading(crate::i18n::tr("Which AI do you use?"));
     ui.label(crate::i18n::tr(
-        "Pick the AI you already have an account with. You can add more later.",
+        "Pick the AI you want to use. An AI on this computer can be free; the others use your own account. You can add more later.",
     ));
     ui.add_space(12.);
     // What runs on this computer comes first: no account or key to buy.
