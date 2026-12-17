@@ -1334,7 +1334,6 @@ fn test_provider(p: &Provider) -> Result<(String, Vec<String>), String> {
 
 fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context) {
     let visuals = ui.visuals().clone();
-    let accent = crate::ui::theme::accent(&visuals);
     let (fill, text_color) = if bubble.from_ai {
         (
             visuals.faint_bg_color,
@@ -1345,7 +1344,8 @@ fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context
             },
         )
     } else {
-        (accent, Color32::WHITE)
+        // The same deep green as the Send button, so white text reads well in both themes.
+        (crate::ui::theme::ACCENT_LIGHT, Color32::WHITE)
     };
     // A column at most 86% as wide as the chat, at the left for the AI and at the right for
     // the person; the bubble hugs its text inside it.

@@ -4,6 +4,7 @@ group: Start here
 summary: Bitten Sie Claude oder eine andere KI-App in Ihren eigenen Worten, jedes Etikett für Sie zu gestalten, in der Vorschau zu zeigen und zu drucken.
 -->
 <div class="callout spotlight"><p><strong>Beschreiben Sie das gewünschte Etikett, und die KI erstellt es.</strong> Verbinden Sie ThermalPrint einmal mit Claude oder einer anderen KI-App und bitten Sie dann in einfachen Worten: „Mach 40 Regaletiketten für die Gänge A bis D mit je einem Barcode“, „Drucke das Versandetikett, das ich gerade heruntergeladen habe“ oder „Ein runder Aufkleber mit Frisch von heute und einem QR-Code zu meinem Shop“. Die KI gestaltet das Etikett, zeigt Ihnen eine Vorschau im Chat und druckt es auf Ihrem Drucker, sobald Sie es sagen.</p></div>
+<div class="callout tip"><p>Lieber in ThermalPrint bleiben? Seit Version 1.4.0 können Sie direkt im Etikettendesigner mit Ihrer eigenen KI chatten. Siehe <a href="ai-assistant.html">KI-Assistent im Etikettendesigner</a>.</p></div>
 <p>Das funktioniert, weil ThermalPrint einen <strong>MCP-Server</strong> enthält. MCP, das Model Context Protocol, ist der Standardweg, auf dem KI-Apps Werkzeuge auf Ihrem Computer verwenden. Der Server von ThermalPrint gibt der KI dieselben Möglichkeiten, die Sie in der App haben: Sie sieht Ihre Drucker und deren Etikettengrößen, sucht Etikettenmaterial, beginnt mit einer Vorlage, setzt Text, Barcodes und QR-Codes, zeigt eine Vorschau und druckt. Es funktioniert unter Linux, Windows 11 und macOS und gehört seit Version 1.3.0 zu jeder ThermalPrint-Installation, ohne zusätzlichen Download.</p>
 <ul>
   <li><strong>Funktioniert mit Claude:</strong> Claude Desktop und Claude Code, unten in zwei Minuten eingerichtet.</li>
@@ -30,11 +31,11 @@ summary: Bitten Sie Claude oder eine andere KI-App in Ihren eigenen Worten, jede
 <p>Die KI baut Etiketten aus Text, den <a href="barcodes.html">Barcode-Typen</a>, die ThermalPrint unterstützt, und QR-Codes, in jeder Etikettengröße und auf jedem Material, das ThermalPrint kennt. Sie speichert jedes Design als <code>.thermalprint</code>-Datei, sodass Sie es im <a href="designer.html">Etikettendesigner</a> öffnen können, um ein Bild, eine Linie oder eine Form hinzuzufügen oder das Layout fein abzustimmen, und es später aus der App erneut drucken können.</p>
 
 <h2 id="how-it-works">Was die KI tun kann</h2>
-<p>ThermalPrint gibt der KI 16 Werkzeuge. Ihre KI-App zeigt deren Namen, wenn sie fragt, ob sie eines verwenden darf.</p>
+<p>ThermalPrint gibt der KI 17 Werkzeuge. Ihre KI-App zeigt deren Namen, wenn sie fragt, ob sie eines verwenden darf.</p>
 <div class="table"><table>
   <tr><th>Aufgabe</th><th>Werkzeuge</th></tr>
   <tr><td>Ihre Einrichtung kennen</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
-  <tr><td>Etiketten erstellen</td><td><code>create_design</code> speichert ein Design; <code>quick_label</code> erstellt ein einfaches Etikett und druckt es in einem Schritt</td></tr>
+  <tr><td>Etiketten erstellen</td><td><code>create_design</code> speichert ein Design; <code>quick_label</code> erstellt ein einfaches Etikett und druckt es in einem Schritt; <code>edit_design</code> ändert ein gespeichertes Design Schritt für Schritt</td></tr>
   <tr><td>Vor dem Druck prüfen</td><td><code>preview_label</code> zeigt das Etikett im Chat genau so, wie es gedruckt wird; <code>inspect_label</code> beschreibt eine Etikettendatei; <code>read_ship_to</code> liest den Empfänger eines Versandetiketts</td></tr>
   <tr><td>Drucken und speichern</td><td><code>print_labels</code> (Designs, Tabellenzeilen, nummerierte Serien, PDFs, Bilder und ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL oder TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
   <tr><td>Verlauf</td><td><code>print_history</code> und <code>reprint</code></td></tr>

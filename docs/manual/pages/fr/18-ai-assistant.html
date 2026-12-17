@@ -1,0 +1,117 @@
+<!--
+title: Assistant IA dans le Concepteur d’étiquettes
+group: Start here
+summary: Connectez votre propre IA (Claude, ChatGPT, Gemini, Grok, un modèle local ou un outil d’IA en ligne de commande) et créez des étiquettes en discutant, étape par étape.
+-->
+<div class="callout spotlight"><p><strong>Apportez votre propre IA dans le Concepteur d’étiquettes.</strong> Appuyez sur <strong>Demander à l’IA</strong>, décrivez l’étiquette ou la modification voulue, et regardez l’étiquette changer pendant que l’IA travaille. Utilisez le service d’IA que vous avez déjà : Claude, ChatGPT / OpenAI, Gemini, Grok, un modèle local ou une app d’IA à laquelle vous êtes connecté sur cet ordinateur. Nouveau dans la version 1.4.0, sous Linux, Windows 11 et macOS.</p></div>
+{{figure:ai-assistant-fr|L’assistant IA à côté de la zone de dessin du Concepteur d’étiquettes, avec une demande, la réponse de l’IA et sa liste de modifications, et l’étiquette déjà mise à jour|L’assistant IA. La personne a demandé un numéro de commande en gras et un cadre FRAGILE, et l’étiquette a changé pendant que l’IA répondait.}}
+<p>L’assistant utilise les mêmes outils d’étiquettes que le <a href="ai-labels.html">serveur MCP</a> de ThermalPrint : il peut lire l’étiquette ouverte, ajouter et modifier du texte, des codes-barres, des codes QR et des formes, les déplacer et les aligner, changer la taille ou le support de l’étiquette, partir d’un modèle et vérifier les codes-barres. Chaque réponse indique ce qui a changé.</p>
+
+<h2 id="before-you-start">Avant de commencer</h2>
+<ul>
+  <li><strong>Il vous faut un compte auprès d’un service d’IA</strong> ou un programme d’IA local. ThermalPrint ne vend pas d’IA et n’en contient pas.</li>
+  <li><strong>Vos demandes vont directement au service choisi</strong>, avec votre propre compte, et ce service vous facture ce que vous utilisez, comme pour toute autre app. L’étiquette sur laquelle vous travaillez et les fichiers joints sont envoyés avec chaque demande. Rien ne va à ThermalPrint.</li>
+  <li><strong>Votre clé reste privée.</strong> ThermalPrint garde les clés d’API dans le gestionnaire de mots de passe du système : le Gestionnaire d’identification de Windows, le Trousseau de macOS ou le Secret Service (GNOME Keyring ou KWallet) sous Linux. Les clés ne sont jamais écrites dans les fichiers de réglages ni dans les journaux. Si un système Linux n’a pas de gestionnaire de mots de passe, la clé n’est gardée que jusqu’à la fermeture de ThermalPrint, et la fenêtre de réglages vous le signale.</li>
+  <li><strong>La conversation ne s’active qu’après un test de connexion réussi.</strong> D’ici là, le panneau affiche <strong>Configurer un service d’IA…</strong>.</li>
+</ul>
+
+<h2 id="set-up">Configurer votre IA, étape par étape</h2>
+<p>Ouvrez le Concepteur d’étiquettes, appuyez sur <strong>Demander à l’IA</strong> en haut à droite, puis sur <strong>Configurer un service d’IA…</strong> (ou sur le bouton ⚙ du panneau IA). La fenêtre <strong>Réglages IA</strong> demande <strong>Quelle IA utilisez-vous ?</strong></p>
+{{figure:ai-choose-fr|La fenêtre Réglages IA demandant quelle IA vous utilisez, avec une carte pour Claude, ChatGPT / OpenAI, Gemini, Grok, IA locale ou autre service, et Une app d’IA sur cet ordinateur|Choisissez l’IA chez laquelle vous avez déjà un compte. Vous pourrez en ajouter d’autres plus tard.}}
+<p>Choisissez votre IA, puis suivez les étapes numérotées de la fenêtre. Pour la plupart des services, ce sont les trois mêmes étapes :</p>
+{{figure:ai-settings-fr|Les étapes pour connecter Claude : ouvrir la page des clés de Claude, coller la clé et Connecter, suivies de Connecté et prêt|Les trois étapes pour un service d’IA avec clé. Après Connecter, la fenêtre indique Connecté et prêt.}}
+<ol>
+  <li><strong>Obtenez votre clé.</strong> Appuyez sur <strong>Ouvrir la page des clés de …</strong>. Votre navigateur ouvre la page des clés du service : connectez-vous, créez une clé et copiez-la.</li>
+  <li><strong>Collez votre clé</strong> dans le champ. Elle est enregistrée dans le gestionnaire de mots de passe du système, et le champ n’affiche ensuite que ses premiers et derniers caractères.</li>
+  <li><strong>Appuyez sur Connecter.</strong> ThermalPrint vérifie la clé et le modèle sans rien dépenser. Quand il indique <strong>Connecté et prêt</strong>, fermez la fenêtre : la conversation est active.</li>
+</ol>
+<p>La première IA connectée est celle qu’utilise l’assistant. Si vous en avez plusieurs, choisissez-en une dans la fenêtre et appuyez sur <strong>Utiliser cette IA dans l’assistant</strong>, ou sélectionnez-la dans la liste en haut du panneau IA.</p>
+<h3 id="claude">Claude (Anthropic)</h3>
+<ol>
+  <li>Choisissez <strong>Claude</strong>. La page des clés est la Claude Console (<code>platform.claude.com</code>). Une clé d’API est distincte d’un abonnement de discussion Claude.ai : la Console facture à l’usage, ajoutez-y donc d’abord un moyen de paiement ou des crédits.</li>
+  <li>Créez une clé, collez-la et appuyez sur <strong>Connecter</strong>. Le modèle recommandé est choisi pour vous.</li>
+</ol>
+<p>Vous payez déjà Claude Pro ou Max et utilisez Claude Code ? Choisissez plutôt <a href="#ai-app">Une app d’IA sur cet ordinateur</a> : aucune clé n’est nécessaire.</p>
+<h3 id="openai">ChatGPT / OpenAI</h3>
+<ol>
+  <li>Choisissez <strong>ChatGPT / OpenAI</strong>. La page des clés est l’OpenAI Platform (<code>platform.openai.com</code>). Un abonnement ChatGPT n’inclut pas l’usage de l’API : ajoutez des crédits dans les réglages de facturation de la Platform.</li>
+  <li>Créez une clé secrète, collez-la et appuyez sur <strong>Connecter</strong>.</li>
+</ol>
+<p>Avec un forfait ChatGPT et la ligne de commande Codex, vous pouvez utiliser <a href="#ai-app">Une app d’IA sur cet ordinateur</a> à la place.</p>
+<h3 id="gemini">Gemini (Google)</h3>
+<ol>
+  <li>Choisissez <strong>Gemini</strong>. La page des clés est Google AI Studio (<code>aistudio.google.com</code>). Connectez-vous avec votre compte Google et créez une clé d’API ; Google propose un niveau gratuit avec des limites.</li>
+  <li>Collez la clé et appuyez sur <strong>Connecter</strong>.</li>
+</ol>
+<h3 id="grok">Grok (xAI)</h3>
+<ol>
+  <li>Choisissez <strong>Grok</strong>. La page des clés est la xAI Console (<code>console.x.ai</code>). Ajoutez des crédits, puis créez une clé d’API.</li>
+  <li>Collez la clé et appuyez sur <strong>Connecter</strong>.</li>
+</ol>
+<h3 id="local">Une IA locale, OpenRouter ou un autre service</h3>
+<p>Choisissez <strong>IA locale ou autre service</strong> pour tout service compatible avec l’API d’OpenAI. La fenêtre propose des réglages tout prêts :</p>
+<ul>
+  <li><strong>Ollama</strong> (gratuit, tourne sur votre ordinateur) : installez Ollama, téléchargez un modèle capable d’utiliser des outils, comme Qwen 3 ou Llama 3.1 et plus récent, avec <code>ollama pull qwen3</code>, et laissez Ollama ouvert. Appuyez ensuite sur <strong>Ollama</strong> puis <strong>Connecter</strong>. Aucune clé n’est nécessaire.</li>
+  <li><strong>LM Studio</strong> (gratuit, tourne sur votre ordinateur) : téléchargez un modèle, ouvrez l’onglet <strong>Developer</strong> et démarrez le serveur local, puis appuyez sur <strong>LM Studio</strong> et <strong>Connecter</strong>.</li>
+  <li><strong>OpenRouter</strong> (une seule clé pour de nombreux modèles d’IA) : créez une clé sur <code>openrouter.ai</code>, appuyez sur <strong>OpenRouter</strong>, collez la clé et appuyez sur <strong>Connecter</strong>.</li>
+  <li><strong>Un autre service :</strong> ouvrez <strong>Avancé</strong> et saisissez son adresse (se terminant par <code>/v1</code>), puis la clé s’il en faut une.</li>
+</ul>
+<div class="callout tip"><p>Les petits modèles qui tournent sur votre propre ordinateur peuvent choisir le mauvais outil ou oublier des détails. Si les résultats sont décevants, essayez un modèle plus grand ou l’un des services en ligne.</p></div>
+<h3 id="ai-app">Une app d’IA sur cet ordinateur (Claude Code, Codex, Gemini CLI)</h3>
+<p>Si vous utilisez déjà un outil d’IA en ligne de commande et y êtes connecté, ThermalPrint peut l’utiliser avec votre forfait actuel, sans clé d’API. L’outil modifie l’étiquette via le serveur MCP de ThermalPrint.</p>
+<ol>
+  <li>Installez l’outil et ouvrez-le une fois dans un terminal pour vous connecter. La fenêtre contient des liens vers la page d’installation de chaque outil.</li>
+  <li>Choisissez <strong>Une app d’IA sur cet ordinateur</strong>, sélectionnez <strong>Claude Code</strong>, <strong>Codex</strong> ou <strong>Gemini CLI</strong>, et appuyez sur <strong>Connecter</strong>. ThermalPrint vérifie que l’outil démarre.</li>
+</ol>
+<p>Les outils en ligne de commande répondent une fois terminé plutôt que mot par mot, et chaque demande relance l’outil : ils sont donc plus lents qu’une connexion directe. La version Snap ne peut pas lancer de programmes installés hors du Snap : utilisez alors une clé, ou installez ThermalPrint depuis <a href="install.html">APT ou Fedora</a>.</p>
+<h3 id="advanced">Avancé : modèle, adresse et nom</h3>
+<p>Tout ce qui est technique se trouve sous <strong>Avancé</strong>, vous n’en avez jamais besoin pour commencer. Vous pouvez y renommer la connexion, saisir un autre <strong>Modèle</strong> ou appuyer sur <strong>Choisir</strong> pour lister tous les modèles de votre compte (après la connexion), changer l’<strong>Adresse</strong>, régler le <strong>Modèle vocal</strong> utilisé pour la <a href="#voice">saisie vocale</a>, ou modifier la commande d’une app d’IA. Changer le modèle, l’adresse ou la commande désactive la conversation jusqu’à ce que vous appuyiez de nouveau sur <strong>Connecter</strong>.</p>
+
+<h2 id="first-request">Votre première demande</h2>
+<ol>
+  <li>Ouvrez ou créez une étiquette dans le Concepteur d’étiquettes et appuyez sur <strong>Demander à l’IA</strong>. Le panneau s’ouvre à côté de la zone de dessin.</li>
+  <li>Écrivez ce que vous voulez, par exemple « Fais une étiquette de 2 × 1 pouce avec le nom du produit et un code-barres Code 128 pour SKU-1042 », ou appuyez sur l’un des exemples sous <strong>Essayez par exemple :</strong>.</li>
+  <li>Appuyez sur <kbd>Entrée</kbd> ou <strong>Envoyer</strong>. La réponse s’affiche au fur et à mesure, et l’étiquette change sur la zone de dessin pendant que l’IA travaille. Une ligne sous la réponse liste chaque modification, par exemple <strong>Ajouté : Code-barres</strong>.</li>
+  <li>Continuez avec vos propres mots : « agrandis le texte », « descends le code-barres de 2 mm », « mets plutôt un code QR ». L’IA se souvient de la conversation et voit aussi vos propres modifications, y compris les objets sélectionnés.</li>
+</ol>
+<p>Comme dans les autres conversations d’IA : <kbd>Maj</kbd>+<kbd>Entrée</kbd> commence une nouvelle ligne, <strong>Arrêter</strong> termine une réponse plus tôt (les modifications déjà faites restent), <strong>Copier</strong> copie une réponse, et le bouton <strong>Nouvelle conversation</strong> en haut recommence à zéro. L’étiquette sur laquelle vous travaillez est toujours incluse, une nouvelle conversation ne la perd donc pas.</p>
+
+<h2 id="attachments">Joindre des fichiers</h2>
+<p>Joindre des fichiers est facultatif. Pour donner plus de contexte à l’IA, appuyez sur le bouton 📎 pour joindre, ou déposez des fichiers sur la fenêtre pendant que le panneau IA est ouvert. Chaque fichier apparaît comme une pastille au-dessus de la zone de message ; appuyez sur × pour le retirer. Jusqu’à 10 fichiers de 20 Mo chacun au maximum :</p>
+<ul>
+  <li><strong>Images</strong> (PNG, JPEG, WebP, GIF, BMP, TIFF) : la photo d’une ancienne étiquette à reproduire, un logo ou un croquis.</li>
+  <li><strong>PDF</strong> : envoyés comme document si le service lit les PDF, sinon sous forme de texte et d’une image de la première page.</li>
+  <li><strong>Tableurs et texte</strong> : CSV, Excel, LibreOffice, TXT, JSON et code d’étiquette comme ZPL ou TSPL, envoyés comme texte.</li>
+</ul>
+<p>Si un modèle ne peut pas lire un type de fichier, par exemple un modèle local texte seul et une image, la réponse le dit simplement.</p>
+
+<h2 id="voice">Saisie vocale</h2>
+<p>La saisie vocale est facultative. Appuyez sur le bouton micro 🎤 à côté du bouton pour joindre et parlez. Pendant l’enregistrement, le bouton affiche <strong>■ Terminé</strong> avec la durée et un petit indicateur de niveau. Appuyez dessus quand vous avez fini : vos mots apparaissent dans la zone de message, où vous pouvez les vérifier et les modifier avant d’envoyer. <kbd>Échap</kbd> abandonne un enregistrement, et un enregistrement s’arrête de lui-même au bout de 3 minutes.</p>
+<ul>
+  <li><strong>Qui transcrit vos paroles :</strong> OpenAI, Gemini ou Grok, ou un service compatible OpenAI avec un <strong>Modèle vocal</strong> réglé sous Avancé (comme Groq ou un serveur Whisper local). Claude et les outils d’IA en ligne de commande ne savent pas transformer la parole en texte ; si votre conversation utilise l’un d’eux, connectez aussi l’un de ces services, et ThermalPrint l’utilisera pour la saisie vocale tandis que la conversation continue avec votre IA. La fenêtre Réglages IA indique quel service transcrit votre voix.</li>
+  <li><strong>Confidentialité :</strong> ThermalPrint n’écoute qu’après un appui sur le micro, garde l’enregistrement en mémoire et ne l’envoie qu’à ce service.</li>
+  <li><strong>Windows 11 :</strong> la première fois, autorisez ThermalPrint dans <strong>Paramètres → Confidentialité et sécurité → Microphone</strong> si Windows le demande.</li>
+  <li><strong>macOS :</strong> la première fois, macOS demande s’il peut laisser ThermalPrint utiliser le micro. Si vous avez refusé, activez-le dans <strong>Réglages Système → Confidentialité et sécurité → Microphone</strong>.</li>
+  <li><strong>Linux :</strong> fonctionne avec PipeWire ou PulseAudio, utilisés par la plupart des bureaux. Pour le Snap, exécutez une fois <code>sudo snap connect thermalprint:audio-record</code>.</li>
+</ul>
+
+<h2 id="safety">Annuler, revenir en arrière et imprimer</h2>
+<ul>
+  <li><strong>Une demande, une étape d’annulation.</strong> Tout ce que l’IA a changé pour une demande s’annule avec un seul <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> sur Mac).</li>
+  <li><strong>Annuler toutes les modifications de l’IA</strong> remet l’étiquette dans l’état où elle était avant la première modification de l’IA dans cette conversation. Vos propres modifications depuis sont aussi annulées ; <kbd>Ctrl</kbd>+<kbd>Z</kbd> rétablit tout.</li>
+  <li><strong>Rien ne s’imprime tout seul.</strong> Quand l’IA veut imprimer, une carte indique le nombre de copies et l’imprimante, et seul <strong>Imprimer</strong> lance l’impression. <strong>Ne pas imprimer</strong> répond non à l’IA.</li>
+  <li><strong>L’IA ne travaille que sur cette étiquette.</strong> Elle ne supprime pas de fichiers, ne change pas les réglages de ThermalPrint et n’envoie rien ailleurs qu’à votre service d’IA. Les objets verrouillés restent tels quels.</li>
+</ul>
+
+<h2 id="troubleshooting">En cas de problème</h2>
+<p>Les erreurs s’affichent en mots simples, avec ce qu’il faut faire. Les plus courantes :</p>
+<div class="table"><table>
+  <tr><th>Le message dit</th><th>Que faire</th></tr>
+  <tr><td>La clé n’a pas été acceptée</td><td>Copiez de nouveau la clé depuis la page des clés du service, collez-la et appuyez sur Connecter. Les clés peuvent être révoquées ou expirer.</td></tr>
+  <tr><td>Votre compte n’a plus de crédit ou a atteint sa limite</td><td>Ajoutez des crédits ou un moyen de paiement sur le site du service, ou attendez la réinitialisation de la limite.</td></tr>
+  <tr><td>Le modèle est introuvable</td><td>Ouvrez Avancé, appuyez sur Choisir et sélectionnez un modèle proposé par votre compte.</td></tr>
+  <tr><td>ThermalPrint n’a pas pu joindre le service</td><td>Vérifiez votre connexion internet. Pour Ollama ou LM Studio, assurez-vous que le programme et son serveur tournent.</td></tr>
+  <tr><td>ThermalPrint n’a pas pu lancer l’app d’IA</td><td>Installez l’outil, ouvrez-le une fois dans un terminal pour vous connecter, puis appuyez de nouveau sur Connecter.</td></tr>
+  <tr><td>Aucun son n’a été enregistré</td><td>Autorisez le micro pour ThermalPrint dans les réglages de confidentialité du système et vérifiez le périphérique d’entrée dans ses réglages de son.</td></tr>
+</table></div>
+<p>Pour utiliser ThermalPrint depuis Claude Desktop, ChatGPT ou d’autres apps d’IA, consultez <a href="ai-labels.html">Créer des étiquettes avec l’IA</a>. Les deux fonctionnent en même temps.</p>

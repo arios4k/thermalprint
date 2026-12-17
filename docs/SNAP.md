@@ -85,6 +85,13 @@ Snap's permitted locations may require selection through the file chooser or
 an appropriate interface connection. Snap preferences live in the Snap's own
 user-data directories; the native package's preferences are not imported.
 
+Voice typing in the AI assistant needs the microphone, which Snap does not
+connect automatically:
+
+```sh
+sudo snap connect thermalprint:audio-record
+```
+
 ## Saved-design associations
 
 The exported desktop launcher advertises `application/x-thermalprint`, and

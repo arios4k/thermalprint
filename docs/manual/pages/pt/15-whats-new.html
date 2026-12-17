@@ -1,10 +1,21 @@
 <!--
 title: Novidades
 group: Reference
-summary: Mudanças nas versões 0.6.0 a 1.3.2, como funcionam e onde ler mais.
+summary: Mudanças nas versões 0.6.0 a 1.4.0, como funcionam e onde ler mais.
 -->
 <p>Esta página lista o que mudou recentemente e links para a explicação completa de cada ferramenta. Sua versão é mostrada em <strong>☰ → Sobre ThermalPrint</strong>.</p>
-<div class="callout spotlight"><p><strong>Novo neste manual: <a href="ai-labels.html">Criar etiquetas com IA</a>.</strong> Desde a versão 1.3.0, o Claude e outros apps de IA podem criar, pré-visualizar e imprimir qualquer etiqueta para você. A nova página mostra o que pedir, quais apps de IA funcionam e como configurá-los em dois minutos.</p></div>
+<div class="callout spotlight"><p><strong>Novo na 1.4.0: <a href="ai-assistant.html">assistente de IA no Editor de etiquetas</a>.</strong> Conecte Claude, ChatGPT, Gemini, Grok, um modelo local ou um app de IA que você já usa, e crie etiquetas conversando, ao lado da tela de desenho. A página explica a configuração passo a passo para cada IA.</p></div>
+
+<h2 id="version-1-4-0">Versão 1.4.0</h2>
+<p>Traga sua própria IA: um assistente de IA no Editor de etiquetas.</p>
+<ul>
+  <li><strong>Pedir à IA.</strong> Um novo botão no Editor de etiquetas abre um chat ao lado da tela de desenho. Descreva uma etiqueta ou uma alteração com suas palavras, e a etiqueta muda enquanto a IA trabalha. Veja <a href="ai-assistant.html">Assistente de IA no Editor de etiquetas</a>.</li>
+  <li><strong>Sua própria IA.</strong> Claude, ChatGPT / OpenAI, Gemini, Grok, Ollama, LM Studio, OpenRouter e outros serviços compatíveis com OpenAI, ou uma ferramenta de IA de linha de comando em que você já entrou (Claude Code, Codex, Gemini CLI). As solicitações vão direto para esse serviço, na sua conta e com seus custos.</li>
+  <li><strong>Configuração guiada.</strong> Escolha sua IA pelo nome, abra a página de chaves, cole a chave e clique em Conectar. As chaves ficam no cofre de senhas do sistema, e o chat fica desativado até o teste de conexão passar.</li>
+  <li><strong>Um chat conhecido.</strong> As respostas aparecem enquanto são escritas, <kbd>Enter</kbd> envia, Parar, Nova conversa, Copiar, anexos opcionais (imagens, PDFs, planilhas, CSV, ZPL) e ditado por voz opcional com o botão do microfone.</li>
+  <li><strong>Seguro para experimentar.</strong> Cada solicitação é um passo de desfazer, <strong>Reverter todas as alterações da IA</strong> devolve a etiqueta, e nada é impresso até você clicar em Imprimir.</li>
+  <li><strong>Os apps de IA continuam funcionando.</strong> A linha de comando e o servidor MCP funcionam exatamente como na 1.3, com uma ferramenta nova, <code>edit_design</code>, que altera um design salvo passo a passo.</li>
+</ul>
 
 <h2 id="version-1-3-2">Versão 1.3.2</h2>
 <p>A versão para Windows volta a chegar à Microsoft Store.</p>
@@ -72,7 +83,7 @@ summary: Mudanças nas versões 0.6.0 a 1.3.2, como funcionam e onde ler mais.
 <h2 id="version-0-23-0">Versão 0.23.0</h2>
 <p>Cópias ao lado de Imprimir e botões de centralização que fazem o que seus ícones mostram.</p>
 <ul>
-  <li><strong>Cópias ao lado de Imprimir.</strong> A barra de ferramentas do Designer de etiquetas tem uma caixa <strong>Cópias</strong> logo ao lado de <strong>Imprimir</strong>, para você escolher quantas cópias imprimir onde imprime. É o mesmo valor da caixa Cópias da guia Etiqueta: alterar uma altera as duas. Consulte <a href="designer.html#toolbar">A barra de ferramentas</a>.</li>
+  <li><strong>Cópias ao lado de Imprimir.</strong> A barra de ferramentas do Editor de etiquetas tem uma caixa <strong>Cópias</strong> logo ao lado de <strong>Imprimir</strong>, para você escolher quantas cópias imprimir onde imprime. É o mesmo valor da caixa Cópias da guia Etiqueta: alterar uma altera as duas. Consulte <a href="designer.html#toolbar">A barra de ferramentas</a>.</li>
   <li><strong>Centralizar na etiqueta corrigido.</strong> Os dois botões <strong>Centralizar na etiqueta</strong> faziam o trabalho um do outro. O botão com o ícone alto agora centraliza de cima para baixo (verticalmente) e o do ícone largo da esquerda para a direita (horizontalmente), tanto para um objeto quanto para vários objetos selecionados.</li>
   <li><strong>Nada mais muda.</strong> Designs salvos, etiquetas importadas e a impressão funcionam exatamente como antes.</li>
 </ul>

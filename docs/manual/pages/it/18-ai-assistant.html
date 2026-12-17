@@ -1,0 +1,117 @@
+<!--
+title: Assistente IA nell’Editor etichette
+group: Start here
+summary: Collega la tua IA (Claude, ChatGPT, Gemini, Grok, un modello locale o uno strumento di IA a riga di comando) e crea etichette chattando, passo dopo passo.
+-->
+<div class="callout spotlight"><p><strong>Porta la tua IA nell’Editor etichette.</strong> Premi <strong>Chiedi all’IA</strong>, descrivi l’etichetta o la modifica che vuoi e guarda l’etichetta cambiare mentre l’IA lavora. Usa il servizio di IA che hai già: Claude, ChatGPT / OpenAI, Gemini, Grok, un modello locale o un’app di IA a cui hai effettuato l’accesso su questo computer. Novità della versione 1.4.0, su Linux, Windows 11 e macOS.</p></div>
+{{figure:ai-assistant-it|L’assistente IA accanto all’area di disegno dell’Editor etichette, con una richiesta, la risposta dell’IA e il suo elenco di modifiche, e l’etichetta già aggiornata|L’assistente IA. È stato chiesto un numero d’ordine in grassetto e un riquadro FRAGILE, e l’etichetta è cambiata mentre l’IA rispondeva.}}
+<p>L’assistente usa gli stessi strumenti per etichette del <a href="ai-labels.html">server MCP</a> di ThermalPrint: può leggere l’etichetta aperta, aggiungere e modificare testo, codici a barre, codici QR e forme, spostarli e allinearli, cambiare il formato o il supporto dell’etichetta, partire da un modello e controllare i codici a barre. Ogni risposta elenca cosa ha cambiato.</p>
+
+<h2 id="before-you-start">Prima di iniziare</h2>
+<ul>
+  <li><strong>Ti serve un account presso un servizio di IA</strong> o un programma di IA locale. ThermalPrint non vende IA e non ne include.</li>
+  <li><strong>Le tue richieste vanno direttamente al servizio che scegli</strong>, con il tuo account, e quel servizio ti addebita ciò che usi, come per qualsiasi altra app. L’etichetta su cui lavori e i file che alleghi vengono inviati con ogni richiesta. Nulla va a ThermalPrint.</li>
+  <li><strong>La tua chiave resta privata.</strong> ThermalPrint conserva le chiavi API nell’archivio password del sistema: Gestione credenziali di Windows, il Portachiavi di macOS o il Secret Service (GNOME Keyring o KWallet) su Linux. Le chiavi non vengono mai scritte nei file di impostazioni né nei log. Se un sistema Linux non ha un archivio password, la chiave viene conservata solo finché ThermalPrint resta aperto, e la finestra delle impostazioni lo segnala.</li>
+  <li><strong>La chat si attiva solo dopo che un test di connessione è riuscito.</strong> Fino ad allora il pannello mostra <strong>Configura un servizio di IA…</strong>.</li>
+</ul>
+
+<h2 id="set-up">Configura la tua IA, passo dopo passo</h2>
+<p>Apri l’Editor etichette, premi <strong>Chiedi all’IA</strong> in alto a destra e premi <strong>Configura un servizio di IA…</strong> (o il pulsante ⚙ nel pannello IA). La finestra <strong>Impostazioni IA</strong> chiede <strong>Quale IA usi?</strong></p>
+{{figure:ai-choose-it|La finestra Impostazioni IA che chiede quale IA usi, con una scheda per Claude, ChatGPT / OpenAI, Gemini, Grok, IA locale o altro servizio, e Un’app di IA su questo computer|Scegli l’IA presso cui hai già un account. Puoi aggiungerne altre in seguito.}}
+<p>Scegli la tua IA, poi segui i passaggi numerati nella finestra. Per la maggior parte dei servizi sono gli stessi tre passaggi:</p>
+{{figure:ai-settings-it|I passaggi per collegare Claude: aprire la pagina delle chiavi di Claude, incollare la chiave e Collega, seguiti da Collegato e pronto|I tre passaggi per un servizio di IA con chiave. Dopo Collega, la finestra dice Collegato e pronto.}}
+<ol>
+  <li><strong>Ottieni la tua chiave.</strong> Premi <strong>Apri la pagina delle chiavi di …</strong>. Il browser apre la pagina delle chiavi del servizio: accedi, crea una chiave e copiala.</li>
+  <li><strong>Incolla la tua chiave</strong> nella casella. Viene salvata nell’archivio password del sistema, e poi la casella mostra solo i primi e gli ultimi caratteri.</li>
+  <li><strong>Premi Collega.</strong> ThermalPrint controlla la chiave e il modello senza spendere nulla. Quando compare <strong>Collegato e pronto</strong>, chiudi la finestra: la chat è attiva.</li>
+</ol>
+<p>La prima IA che colleghi è quella usata dall’assistente. Se ne hai più di una, scegline una nella finestra e premi <strong>Usa questa IA nell’assistente</strong>, oppure selezionala nell’elenco in cima al pannello IA.</p>
+<h3 id="claude">Claude (Anthropic)</h3>
+<ol>
+  <li>Scegli <strong>Claude</strong>. La pagina delle chiavi è la Claude Console (<code>platform.claude.com</code>). Una chiave API è separata da un abbonamento alla chat di Claude.ai: la Console addebita in base all’uso, quindi aggiungi prima lì un metodo di pagamento o dei crediti.</li>
+  <li>Crea una chiave, incollala e premi <strong>Collega</strong>. Il modello consigliato viene scelto per te.</li>
+</ol>
+<p>Paghi già Claude Pro o Max e usi Claude Code? Scegli invece <a href="#ai-app">Un’app di IA su questo computer</a>: non serve nessuna chiave.</p>
+<h3 id="openai">ChatGPT / OpenAI</h3>
+<ol>
+  <li>Scegli <strong>ChatGPT / OpenAI</strong>. La pagina delle chiavi è la OpenAI Platform (<code>platform.openai.com</code>). Un abbonamento a ChatGPT non include l’uso dell’API: aggiungi crediti nelle impostazioni di fatturazione della Platform.</li>
+  <li>Crea una chiave segreta, incollala e premi <strong>Collega</strong>.</li>
+</ol>
+<p>Con un piano ChatGPT e la riga di comando di Codex, puoi usare invece <a href="#ai-app">Un’app di IA su questo computer</a>.</p>
+<h3 id="gemini">Gemini (Google)</h3>
+<ol>
+  <li>Scegli <strong>Gemini</strong>. La pagina delle chiavi è Google AI Studio (<code>aistudio.google.com</code>). Accedi con il tuo account Google e crea una chiave API; Google offre un livello gratuito con dei limiti.</li>
+  <li>Incolla la chiave e premi <strong>Collega</strong>.</li>
+</ol>
+<h3 id="grok">Grok (xAI)</h3>
+<ol>
+  <li>Scegli <strong>Grok</strong>. La pagina delle chiavi è la xAI Console (<code>console.x.ai</code>). Aggiungi crediti, poi crea una chiave API.</li>
+  <li>Incolla la chiave e premi <strong>Collega</strong>.</li>
+</ol>
+<h3 id="local">Un’IA locale, OpenRouter o un altro servizio</h3>
+<p>Scegli <strong>IA locale o altro servizio</strong> per qualsiasi servizio compatibile con l’API di OpenAI. La finestra offre impostazioni già pronte:</p>
+<ul>
+  <li><strong>Ollama</strong> (gratuito, gira sul tuo computer): installa Ollama, scarica un modello in grado di usare strumenti, come Qwen 3 o Llama 3.1 e successivi, con <code>ollama pull qwen3</code>, e lascia Ollama in esecuzione. Poi premi <strong>Ollama</strong> e <strong>Collega</strong>. Non serve una chiave.</li>
+  <li><strong>LM Studio</strong> (gratuito, gira sul tuo computer): scarica un modello, apri la scheda <strong>Developer</strong> e avvia il server locale, poi premi <strong>LM Studio</strong> e <strong>Collega</strong>.</li>
+  <li><strong>OpenRouter</strong> (una chiave per molti modelli di IA): crea una chiave su <code>openrouter.ai</code>, premi <strong>OpenRouter</strong>, incolla la chiave e premi <strong>Collega</strong>.</li>
+  <li><strong>Un altro servizio:</strong> apri <strong>Avanzate</strong> e inserisci il suo indirizzo (che termina con <code>/v1</code>), poi la chiave se serve.</li>
+</ul>
+<div class="callout tip"><p>I modelli piccoli che girano sul tuo computer possono scegliere lo strumento sbagliato o tralasciare dettagli. Se i risultati sono scarsi, prova un modello più grande o uno dei servizi cloud.</p></div>
+<h3 id="ai-app">Un’app di IA su questo computer (Claude Code, Codex, Gemini CLI)</h3>
+<p>Se usi già uno strumento di IA a riga di comando e hai effettuato l’accesso, ThermalPrint può usarlo con il tuo piano attuale, senza chiave API. Lo strumento modifica l’etichetta tramite il server MCP di ThermalPrint.</p>
+<ol>
+  <li>Installa lo strumento e aprilo una volta in un terminale per accedere. La finestra ha i link alla pagina di installazione di ogni strumento.</li>
+  <li>Scegli <strong>Un’app di IA su questo computer</strong>, seleziona <strong>Claude Code</strong>, <strong>Codex</strong> o <strong>Gemini CLI</strong> e premi <strong>Collega</strong>. ThermalPrint controlla che lo strumento si avvii.</li>
+</ol>
+<p>Gli strumenti a riga di comando rispondono quando hanno finito invece che parola per parola, e ogni richiesta riavvia lo strumento, quindi sono più lenti di un collegamento diretto. La versione Snap non può avviare programmi installati fuori dallo Snap: in quel caso usa una chiave o installa ThermalPrint da <a href="install.html">APT o Fedora</a>.</p>
+<h3 id="advanced">Avanzate: modello, indirizzo e nome</h3>
+<p>Tutto ciò che è tecnico si trova in <strong>Avanzate</strong>, quindi non ti serve mai per iniziare. Lì puoi rinominare il collegamento, scrivere un altro <strong>Modello</strong> o premere <strong>Scegli</strong> per elencare tutti i modelli del tuo account (dopo il collegamento), cambiare l’<strong>Indirizzo</strong>, impostare il <strong>Modello vocale</strong> usato per la <a href="#voice">dettatura vocale</a> o modificare il comando di un’app di IA. Cambiare il modello, l’indirizzo o il comando disattiva la chat finché non premi di nuovo <strong>Collega</strong>.</p>
+
+<h2 id="first-request">La tua prima richiesta</h2>
+<ol>
+  <li>Apri o crea un’etichetta nell’Editor etichette e premi <strong>Chiedi all’IA</strong>. Il pannello si apre accanto all’area di disegno.</li>
+  <li>Scrivi cosa vuoi, ad esempio «Fai un’etichetta da 2 × 1 pollici con il nome del prodotto e un codice a barre Code 128 per SKU-1042», oppure premi uno degli esempi sotto <strong>Prova a chiedere:</strong>.</li>
+  <li>Premi <kbd>Invio</kbd> o <strong>Invia</strong>. La risposta compare mentre viene scritta, e l’etichetta cambia nell’area di disegno mentre l’IA lavora. Una riga sotto la risposta elenca ogni modifica, ad esempio <strong>Aggiunto: Codice a barre</strong>.</li>
+  <li>Continua con parole tue: «ingrandisci il testo», «sposta il codice a barre 2 mm più in basso», «usa invece un codice QR». L’IA ricorda la conversazione e vede anche le tue modifiche, compresi gli oggetti selezionati.</li>
+</ol>
+<p>Come nelle altre chat di IA: <kbd>Maiusc</kbd>+<kbd>Invio</kbd> va a capo, <strong>Ferma</strong> interrompe una risposta (le modifiche già fatte restano), <strong>Copia</strong> copia una risposta e il pulsante <strong>Nuova chat</strong> in alto ricomincia da capo. L’etichetta su cui lavori è sempre inclusa, quindi una nuova chat non la perde.</p>
+
+<h2 id="attachments">Allegare file</h2>
+<p>Allegare è facoltativo. Per dare più contesto all’IA, premi il pulsante 📎 per allegare o trascina i file sulla finestra mentre il pannello IA è aperto. Ogni file compare come un’etichetta sopra la casella del messaggio; premi × per toglierlo. Fino a 10 file da 20 MB ciascuno al massimo:</p>
+<ul>
+  <li><strong>Immagini</strong> (PNG, JPEG, WebP, GIF, BMP, TIFF): la foto di una vecchia etichetta da copiare, un logo o uno schizzo.</li>
+  <li><strong>PDF</strong>: inviati come documento se il servizio legge i PDF, altrimenti come testo e un’immagine della prima pagina.</li>
+  <li><strong>Fogli di calcolo e testo</strong>: CSV, Excel, LibreOffice, TXT, JSON e codice per etichette come ZPL o TSPL, inviati come testo.</li>
+</ul>
+<p>Se un modello non riesce a leggere un tipo di file, ad esempio un modello locale solo testo con un’immagine, la risposta lo dice con parole semplici.</p>
+
+<h2 id="voice">Dettatura vocale</h2>
+<p>La dettatura vocale è facoltativa. Premi il pulsante 🎤 del microfono accanto a quello per allegare e parla. Durante la registrazione il pulsante mostra <strong>■ Fatto</strong> con il tempo e un piccolo indicatore di livello. Premilo quando hai finito: le tue parole compaiono nella casella del messaggio, dove puoi controllarle e modificarle prima di inviare. <kbd>Esc</kbd> scarta una registrazione, e una registrazione si ferma da sola dopo 3 minuti.</p>
+<ul>
+  <li><strong>Chi trascrive le tue parole:</strong> OpenAI, Gemini o Grok, oppure un servizio compatibile con OpenAI con un <strong>Modello vocale</strong> impostato in Avanzate (come Groq o un server Whisper locale). Claude e gli strumenti di IA a riga di comando non sanno trasformare la voce in testo; se la tua chat usa uno di questi, collega anche uno di quei servizi, e ThermalPrint lo userà per la dettatura mentre la chat continua a usare la tua IA. La finestra Impostazioni IA indica quale servizio trascrive la tua voce.</li>
+  <li><strong>Privacy:</strong> ThermalPrint ascolta solo dopo che hai premuto il microfono, tiene la registrazione in memoria e la invia solo a quel servizio.</li>
+  <li><strong>Windows 11:</strong> la prima volta, consenti ThermalPrint in <strong>Impostazioni → Privacy e sicurezza → Microfono</strong> se Windows lo chiede.</li>
+  <li><strong>macOS:</strong> la prima volta, macOS chiede se ThermalPrint può usare il microfono. Se hai detto di no, attivalo in <strong>Impostazioni di Sistema → Privacy e sicurezza → Microfono</strong>.</li>
+  <li><strong>Linux:</strong> funziona con PipeWire o PulseAudio, usati dalla maggior parte dei desktop. Per lo Snap, esegui una volta <code>sudo snap connect thermalprint:audio-record</code>.</li>
+</ul>
+
+<h2 id="safety">Annullare, ripristinare e stampare</h2>
+<ul>
+  <li><strong>Una richiesta, un passo di annullamento.</strong> Tutto ciò che l’IA ha cambiato per una richiesta si annulla con un solo <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> su Mac).</li>
+  <li><strong>Annulla tutte le modifiche dell’IA</strong> riporta l’etichetta com’era prima della prima modifica dell’IA in questa chat. Anche le tue modifiche successive vengono annullate; <kbd>Ctrl</kbd>+<kbd>Z</kbd> riporta tutto indietro.</li>
+  <li><strong>Niente viene stampato da solo.</strong> Quando l’IA vuole stampare, una scheda mostra il numero di copie e la stampante, e solo <strong>Stampa</strong> invia la stampa. <strong>Non stampare</strong> dice di no all’IA.</li>
+  <li><strong>L’IA lavora solo su questa etichetta.</strong> Non elimina file, non cambia le impostazioni di ThermalPrint e non invia nulla da nessuna parte se non al tuo servizio di IA. Gli oggetti bloccati restano come sono.</li>
+</ul>
+
+<h2 id="troubleshooting">Se qualcosa va storto</h2>
+<p>Gli errori vengono mostrati con parole semplici, insieme a cosa fare. I più comuni:</p>
+<div class="table"><table>
+  <tr><th>Il messaggio dice</th><th>Cosa fare</th></tr>
+  <tr><td>La chiave non è stata accettata</td><td>Copia di nuovo la chiave dalla pagina delle chiavi del servizio, incollala e premi Collega. Le chiavi possono essere revocate o scadere.</td></tr>
+  <tr><td>Il tuo account non ha credito o ha raggiunto il limite</td><td>Aggiungi crediti o un metodo di pagamento sul sito del servizio, oppure attendi che il limite si azzeri.</td></tr>
+  <tr><td>Il modello non è stato trovato</td><td>Apri Avanzate, premi Scegli e seleziona un modello offerto dal tuo account.</td></tr>
+  <tr><td>ThermalPrint non è riuscito a raggiungere il servizio</td><td>Controlla la connessione a internet. Per Ollama o LM Studio, assicurati che il programma e il suo server siano in esecuzione.</td></tr>
+  <tr><td>ThermalPrint non è riuscito ad avviare l’app di IA</td><td>Installa lo strumento, aprilo una volta in un terminale per accedere, poi premi di nuovo Collega.</td></tr>
+  <tr><td>Non è stato registrato alcun suono</td><td>Consenti il microfono a ThermalPrint nelle impostazioni della privacy del sistema e controlla il dispositivo di ingresso nelle impostazioni audio.</td></tr>
+</table></div>
+<p>Per usare ThermalPrint da Claude Desktop, ChatGPT o altre app di IA, vedi <a href="ai-labels.html">Creare etichette con l’IA</a>. Entrambi i modi funzionano contemporaneamente.</p>

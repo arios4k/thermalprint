@@ -4,6 +4,7 @@ group: Start here
 summary: Demandez à Claude ou à une autre app d'IA, avec vos propres mots, de concevoir, prévisualiser et imprimer n'importe quelle étiquette pour vous.
 -->
 <div class="callout spotlight"><p><strong>Décrivez l'étiquette que vous voulez, et l'IA la crée.</strong> Connectez ThermalPrint à Claude ou à une autre app d'IA une seule fois, puis demandez simplement : « fais 40 étiquettes d'étagère pour les allées A à D avec un code-barres sur chacune », « imprime l'étiquette d'expédition que je viens de télécharger » ou « un autocollant rond qui dit Frais du jour avec un code QR vers ma boutique ». L'IA conçoit l'étiquette, vous montre un aperçu dans la conversation et l'imprime sur votre imprimante quand vous le dites.</p></div>
+<div class="callout tip"><p>Vous préférez rester dans ThermalPrint ? Depuis la version 1.4.0, vous pouvez discuter avec votre propre IA directement dans le Concepteur d’étiquettes. Voir <a href="ai-assistant.html">Assistant IA dans le Concepteur d’étiquettes</a>.</p></div>
 <p>Cela fonctionne parce que ThermalPrint comprend un <strong>serveur MCP</strong>. MCP, le Model Context Protocol, est la façon standard dont les apps d'IA utilisent les outils de votre ordinateur. Le serveur de ThermalPrint donne à l'IA les mêmes possibilités que vous avez dans l'app : elle voit vos imprimantes et leurs tailles d'étiquettes, cherche des rouleaux et planches d'étiquettes, part d'un modèle, place du texte, des codes-barres et des codes QR, montre un aperçu et imprime. Cela fonctionne sous Linux, Windows 11 et macOS, et fait partie de chaque installation de ThermalPrint depuis la version 1.3.0, sans rien à télécharger en plus.</p>
 <ul>
   <li><strong>Fonctionne avec Claude :</strong> Claude Desktop et Claude Code, configurés en deux minutes ci-dessous.</li>
@@ -30,11 +31,11 @@ summary: Demandez à Claude ou à une autre app d'IA, avec vos propres mots, de 
 <p>L'IA compose les étiquettes avec du texte, les <a href="barcodes.html">types de codes-barres</a> pris en charge par ThermalPrint et des codes QR, sur toute taille ou référence d'étiquettes connue de ThermalPrint. Elle enregistre chaque modèle dans un fichier <code>.thermalprint</code> : vous pouvez l'ouvrir dans le <a href="designer.html">Concepteur d’étiquettes</a> pour ajouter une image, une ligne ou une forme, ou peaufiner la mise en page, puis le réimprimer plus tard depuis l'app.</p>
 
 <h2 id="how-it-works">Ce que l'IA peut faire</h2>
-<p>ThermalPrint donne à l'IA 16 outils. Votre app d'IA affiche leur nom quand elle demande à en utiliser un.</p>
+<p>ThermalPrint donne à l'IA 17 outils. Votre app d'IA affiche leur nom quand elle demande à en utiliser un.</p>
 <div class="table"><table>
   <tr><th>Tâche</th><th>Outils</th></tr>
   <tr><td>Connaître votre configuration</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
-  <tr><td>Créer des étiquettes</td><td><code>create_design</code> enregistre un modèle ; <code>quick_label</code> crée une étiquette simple et l'imprime en une étape</td></tr>
+  <tr><td>Créer des étiquettes</td><td><code>create_design</code> enregistre un modèle ; <code>quick_label</code> crée une étiquette simple et l'imprime en une étape ; <code>edit_design</code> modifie pas à pas un modèle enregistré</td></tr>
   <tr><td>Vérifier avant d'imprimer</td><td><code>preview_label</code> montre l'étiquette dans la conversation exactement comme elle sera imprimée ; <code>inspect_label</code> décrit un fichier d'étiquette ; <code>read_ship_to</code> lit le destinataire d'une étiquette d'expédition</td></tr>
   <tr><td>Imprimer et enregistrer</td><td><code>print_labels</code> (modèles, lignes de tableur, séries numérotées, PDF, images et ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL ou TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
   <tr><td>Historique</td><td><code>print_history</code> et <code>reprint</code></td></tr>
