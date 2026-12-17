@@ -1,0 +1,118 @@
+<!--
+title: AI assistant in the Label Designer
+group: Start here
+summary: Connect your own AI (Claude, ChatGPT, Gemini, Grok, a local model, or an AI command line tool) and design labels by chatting, step by step.
+-->
+<div class="callout spotlight"><p><strong>Bring your own AI into the Label Designer.</strong> Press <strong>Ask AI</strong>, describe the label or the change you want, and watch the label change as the AI works. Use the AI service you already have: Claude, ChatGPT / OpenAI, Gemini, Grok, a local model, or an AI app you are signed in to on this computer. New in version 1.4.0, on Linux, Windows 11, and macOS.</p></div>
+{{figure:ai-assistant|The AI assistant beside the Label Designer canvas, with a request, the AI's answer and its list of changes, and the label already updated|The AI assistant. The person asked for a bold order number and a FRAGILE box, and the label changed while the AI answered.}}
+<p>The assistant uses the same label tools as ThermalPrint's <a href="ai-labels.html">MCP server</a>: it can read the open label, add and change text, barcodes, QR codes, and shapes, move and align them, change the label size or stock, start from a template, and check barcodes. Each answer lists what it changed.</p>
+
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+  <li><strong>You need an account with an AI service</strong>, or a local AI program. ThermalPrint does not sell AI or include one.</li>
+  <li><strong>Your requests go straight to the service you choose</strong>, under your own account, and that service bills you for what you use, as it would for any other app. The label you are working on and any files you attach are sent with each request. Nothing goes to ThermalPrint.</li>
+  <li><strong>Your key stays private.</strong> ThermalPrint keeps API keys in your system's password store: Windows Credential Manager, the macOS Keychain, or the Secret Service (GNOME Keyring or KWallet) on Linux. Keys are never written to settings files or logs. If a Linux system has no password store, the key is kept only until ThermalPrint closes, and the settings window tells you so.</li>
+  <li><strong>The chat turns on only after a connection test passes.</strong> Until then the panel shows <strong>Set up an AI service…</strong>.</li>
+</ul>
+
+<h2 id="set-up">Set up your AI, step by step</h2>
+<p>Open the Label Designer, press <strong>Ask AI</strong> at the top right, and press <strong>Set up an AI service…</strong> (or the ⚙ button in the AI panel). The <strong>AI settings</strong> window asks <strong>Which AI do you use?</strong></p>
+{{figure:ai-choose|The AI settings window asking Which AI do you use, with a card for An AI app on this computer, Local AI or another service, Claude, ChatGPT / OpenAI, Gemini, and Grok|Pick the AI you want to use. The choices that run on this computer come first. You can add more later.}}
+<p>Pick your AI, then follow the numbered steps in the window. For most services they are the same three steps:</p>
+{{figure:ai-settings|The Connect Claude steps: Open the Claude key page, paste your key, and Connect, followed by Connected and ready|The three steps for an AI service with a key. After Connect, the window says Connected and ready.}}
+<ol>
+  <li><strong>Get your key.</strong> Press <strong>Open the … key page</strong>. Your browser opens the service's key page: sign in, create a key, and copy it.</li>
+  <li><strong>Paste your key</strong> into the box. It is saved to your system's password store, and the box then shows only its first and last characters.</li>
+  <li><strong>Press Connect.</strong> ThermalPrint checks the key and the model without spending anything. When it says <strong>Connected and ready</strong>, close the window: the chat is on.</li>
+</ol>
+<p>The first AI you connect is the one the assistant uses. With several, choose one in the window and press <strong>Use this AI in the assistant</strong>, or pick it from the list at the top of the AI panel.</p>
+<h3 id="claude">Claude (Anthropic)</h3>
+<ol>
+  <li>Choose <strong>Claude</strong>. The key page is the Claude Console (<code>platform.claude.com</code>). An API key is separate from a Claude.ai chat subscription: the Console bills by use, so add a payment method or credits there first.</li>
+  <li>Create a key, paste it, and press <strong>Connect</strong>. The recommended model is chosen for you.</li>
+</ol>
+<p>Already pay for Claude Pro or Max and use Claude Code? Choose <a href="#ai-app">An AI app on this computer</a> instead, and no key is needed.</p>
+<h3 id="openai">ChatGPT / OpenAI</h3>
+<ol>
+  <li>Choose <strong>ChatGPT / OpenAI</strong>. The key page is the OpenAI Platform (<code>platform.openai.com</code>). A ChatGPT subscription does not include API use: add credits in the Platform's billing settings.</li>
+  <li>Create a secret key, paste it, and press <strong>Connect</strong>.</li>
+</ol>
+<p>With a ChatGPT plan and the Codex command line, you can use <a href="#ai-app">An AI app on this computer</a> instead.</p>
+<h3 id="gemini">Gemini (Google)</h3>
+<ol>
+  <li>Choose <strong>Gemini</strong>. The key page is Google AI Studio (<code>aistudio.google.com</code>). Sign in with your Google account and create an API key; Google offers a free tier with limits.</li>
+  <li>Paste the key and press <strong>Connect</strong>.</li>
+</ol>
+<h3 id="grok">Grok (xAI)</h3>
+<ol>
+  <li>Choose <strong>Grok</strong>. The key page is the xAI Console (<code>console.x.ai</code>). Add credits, then create an API key.</li>
+  <li>Paste the key and press <strong>Connect</strong>.</li>
+</ol>
+<h3 id="local">A local AI, OpenRouter, or another service</h3>
+<p>Choose <strong>Local AI or another service</strong> for any service that speaks the OpenAI API. The window offers ready-made settings:</p>
+<ul>
+  <li><strong>Ollama</strong> (free, runs on your computer): install Ollama, download a model that can use tools, such as Qwen 3 or Llama 3.1 and newer, with <code>ollama pull qwen3</code>, and keep Ollama running. Then press <strong>Ollama</strong> and <strong>Connect</strong>. No key is needed.</li>
+  <li><strong>LM Studio</strong> (free, runs on your computer): download a model, open the <strong>Developer</strong> tab and start the local server, then press <strong>LM Studio</strong> and <strong>Connect</strong>.</li>
+  <li><strong>OpenRouter</strong> (one key for many AI models): create a key at <code>openrouter.ai</code>, press <strong>OpenRouter</strong>, paste the key, and <strong>Connect</strong>.</li>
+  <li><strong>Another service:</strong> open <strong>Advanced</strong> and enter its address (ending in <code>/v1</code>), then the key if it needs one.</li>
+</ul>
+<div class="callout tip"><p>Small models running on your own computer may pick the wrong tool or leave out details. If results are poor, try a larger model or one of the cloud services.</p></div>
+<h3 id="ai-app">An AI app on this computer (Claude Code, Codex, Gemini CLI)</h3>
+<p>If you already use an AI command line tool and are signed in to it, ThermalPrint can use it with your existing plan, with no API key. The tool edits the label through ThermalPrint's MCP server.</p>
+<ol>
+  <li>Install the tool and sign in to it: press <strong>Sign in…</strong> in the window, which opens a terminal with the tool's sign-in, or open it once in a terminal yourself. The window also has links to each tool's install page.</li>
+  <li>Choose <strong>An AI app on this computer</strong>, pick <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Gemini CLI</strong>, and press <strong>Connect</strong>. ThermalPrint checks that the tool starts.</li>
+</ol>
+<p>Command line tools answer when they finish rather than word by word, and each request starts the tool again, so they are slower than a direct connection. The Snap version cannot start programs installed outside the Snap: there, use a key, or install ThermalPrint from <a href="install.html">APT or Fedora</a>.</p>
+<h3 id="advanced">Choose the model, and advanced settings</h3>
+<p>Every AI has a <strong>Model</strong> list right under its steps, with its own choice kept for each AI. It starts on the recommended model, and after <strong>Connect</strong> it lists every model your account offers, such as every model installed in Ollama. Pick <strong>Other model…</strong> to type a name yourself. For an AI app, the list starts on <strong>The app's own default</strong> and offers the models the app knows (for Claude Code: opus, sonnet, and haiku); ThermalPrint passes your choice to the app. Under <strong>Advanced</strong> you can rename the connection, change the <strong>Address</strong>, set the <strong>Speech model</strong> used when <a href="#voice">voice typing</a> goes through that service, or edit the command of an AI app. Changing a service's model, the address, or the command turns the chat off until you press <strong>Connect</strong> again.</p>
+
+<h2 id="first-request">Your first request</h2>
+<ol>
+  <li>Open or create a label in the Label Designer and press <strong>Ask AI</strong>. The panel opens beside the canvas.</li>
+  <li>Type what you want, such as “Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042”, or press one of the examples under <strong>Try asking</strong>.</li>
+  <li>Press <kbd>Enter</kbd> or <strong>Send</strong>. The answer appears as it is written, and the label changes on the canvas while the AI works. A line under the answer lists each change, such as <strong>Added Barcode</strong>.</li>
+  <li>Keep going in your own words: “make the text bigger”, “move the barcode down 2 mm”, “use a QR code instead”. The AI remembers the conversation and sees your own edits too, including the objects you have selected.</li>
+</ol>
+<p>Like other AI chats: <kbd>Shift</kbd>+<kbd>Enter</kbd> starts a new line, <strong>Stop</strong> ends an answer early (changes already made stay), <strong>Copy</strong> copies an answer, and the <strong>New chat</strong> button at the top starts over. The label you are working on is always included, so a new chat does not lose it.</p>
+
+<h2 id="attachments">Attach files</h2>
+<p>Attaching is optional. To give the AI more context, press the 📎 <strong>Attach</strong> button or drop files on the window while the AI panel is open. Each file shows as a chip above the message box; press × to remove it. Up to 10 files of up to 20 MB each:</p>
+<ul>
+  <li><strong>Pictures</strong> (PNG, JPEG, WebP, GIF, BMP, TIFF): a photo of an old label to copy, a logo, or a sketch.</li>
+  <li><strong>PDFs</strong>: sent as a document where the service reads PDFs, otherwise as its text and a picture of the first page.</li>
+  <li><strong>Spreadsheets and text</strong>: CSV, Excel, LibreOffice, TXT, JSON, and label code such as ZPL or TSPL, sent as text.</li>
+</ul>
+<p>If a model cannot read a kind of file, for example a text-only local model and a picture, the answer says so in plain words.</p>
+
+<h2 id="voice">Voice typing</h2>
+<p>Voice typing is optional and works with every AI, Claude and the AI apps on this computer included. Press the microphone button beside <strong>Attach</strong> and speak. While it records, the button shows <strong>■ Done</strong> with the time and a small level meter. Press it when you finish: your words appear in the message box, where you can check and change them before you send. <kbd>Esc</kbd> throws a recording away, and a recording stops by itself after 3 minutes.</p>
+{{figure:ai-voice|The AI panel offering to turn on voice typing, with a one-time 57 MB download of the speech model, and Download and Not now buttons|The first time you press the microphone, ThermalPrint offers the one-time download of its speech model.}}
+<ul>
+  <li><strong>Speech recognition on this computer:</strong> the first time you press the microphone, ThermalPrint offers a one-time download of its speech model (57 MB, the Whisper "base" model from the whisper.cpp project). Press <strong>Download</strong>: a progress bar shows the download, and recording starts when it is ready. From then on, voice typing works offline, recognizes about 100 languages, needs no key, and costs nothing. To free the space, press <strong>Delete the model</strong> under <strong>Voice typing</strong> in AI settings.</li>
+  <li><strong>Or let your AI service write it down:</strong> under <strong>Voice typing</strong> in AI settings, choose <strong>With OpenAI</strong>, Gemini, or Grok when one is connected (an OpenAI-compatible service needs a <strong>Speech model</strong> under Advanced). <strong>Privacy:</strong> ThermalPrint listens only after you press the microphone and keeps the recording in memory. With speech recognition on this computer, it never leaves the computer; otherwise it goes only to the service you chose.</li>
+  <li><strong>Windows 11:</strong> the first time, allow ThermalPrint in <strong>Settings → Privacy &amp; security → Microphone</strong> if Windows asks.</li>
+  <li><strong>macOS:</strong> the first time, macOS asks to let ThermalPrint use the microphone. If you said no, turn it on in <strong>System Settings → Privacy &amp; Security → Microphone</strong>.</li>
+  <li><strong>Linux:</strong> works with PipeWire or PulseAudio, which most desktops use. For the Snap, run <code>sudo snap connect thermalprint:audio-record</code> once.</li>
+</ul>
+
+<h2 id="safety">Undo, revert, and printing</h2>
+<ul>
+  <li><strong>One request, one undo step.</strong> Everything the AI changed for a request goes back with one <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> on a Mac).</li>
+  <li><strong>Revert all AI changes</strong> returns the label to how it was before the AI's first change in this chat. Your own edits since then are undone too; <kbd>Ctrl</kbd>+<kbd>Z</kbd> brings everything back.</li>
+  <li><strong>Nothing prints by itself.</strong> When the AI wants to print, a card shows the number of copies and the printer, and only <strong>Print</strong> sends it. <strong>Don't print</strong> tells the AI no.</li>
+  <li><strong>The AI works only on this label.</strong> It does not delete files, change ThermalPrint's settings, or send anything anywhere except to your AI service. Locked objects stay as they are.</li>
+</ul>
+
+<h2 id="troubleshooting">If something goes wrong</h2>
+<p>Errors are shown in plain words with what to do. The most common:</p>
+<div class="table"><table>
+  <tr><th>The message says</th><th>What to do</th></tr>
+  <tr><td>The key was not accepted</td><td>Copy the key again from the service's key page, paste it, and press Connect. Keys can be revoked or expire.</td></tr>
+  <tr><td>Your account has no credit or reached its limit</td><td>Add credits or a payment method on the service's website, or wait for the limit to reset.</td></tr>
+  <tr><td>The model was not found</td><td>Open AI settings and pick a model your account offers from the Model list.</td></tr>
+  <tr><td>ThermalPrint couldn't reach the service</td><td>Check your internet connection. For Ollama or LM Studio, make sure the program and its server are running.</td></tr>
+  <tr><td>ThermalPrint couldn't start the AI app</td><td>Install the tool, then press Connect again. If the message says you're not signed in, press <strong>Sign in</strong> and finish in the window that opens.</td></tr>
+  <tr><td>No sound was recorded</td><td>Allow the microphone for ThermalPrint in your system's privacy settings, and check the input device in its sound settings.</td></tr>
+</table></div>
+<p>To use ThermalPrint from Claude Desktop, ChatGPT, or other AI apps instead, see <a href="ai-labels.html">Make labels with AI</a>. Both work at the same time.</p>

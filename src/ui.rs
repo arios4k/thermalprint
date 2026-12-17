@@ -4096,7 +4096,13 @@ impl eframe::App for ThermalPrint {
                     .map(|f| f.path().to_path_buf())
                     .collect::<Vec<_>>()
             });
-            if dropped.len() == 1 && design::is_design_path(&dropped[0]) {
+            if !dropped.is_empty()
+                && self.area == Area::Designer
+                && self.designer.ai_takes_dropped_files(&self.settings)
+            {
+                // With the AI assistant open, dropped files are attached to the message.
+                self.designer.ai_attach(dropped);
+            } else if dropped.len() == 1 && design::is_design_path(&dropped[0]) {
                 self.open_path(dropped[0].clone());
             } else if !dropped.is_empty() {
                 self.area = Area::Import;
@@ -4514,6 +4520,15 @@ impl eframe::App for ThermalPrint {
                 }
                 if let Some(media) = self.designer.media_request.take() {
                     self.settings.media = media;
+                    self.persist();
+                }
+                if let Some((providers, default)) = self.designer.ai_settings_request.take() {
+                    self.settings.ai_providers = providers;
+                    self.settings.ai_default = default;
+                    self.persist();
+                }
+                if let Some(cloud) = self.designer.ai_voice_request.take() {
+                    self.settings.ai_voice_cloud = cloud;
                     self.persist();
                 }
                 if std::mem::take(&mut self.designer.printable_note_dismiss_request) {

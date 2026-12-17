@@ -4,6 +4,7 @@ group: Start here
 summary: Peça ao Claude ou a outro app de IA, com suas próprias palavras, que crie, pré-visualize e imprima qualquer etiqueta para você.
 -->
 <div class="callout spotlight"><p><strong>Descreva a etiqueta que você quer e deixe a IA criá-la.</strong> Conecte o ThermalPrint ao Claude ou a outro app de IA uma vez e depois peça em palavras simples: “faça 40 etiquetas de prateleira para os corredores A a D com um código de barras em cada uma”, “imprima a etiqueta de envio que acabei de baixar” ou “um adesivo redondo escrito Fresquinho de hoje com um código QR para a minha loja”. A IA cria a etiqueta, mostra uma pré-visualização no chat e a imprime na sua impressora quando você mandar.</p></div>
+<div class="callout tip"><p>Prefere ficar no ThermalPrint? Desde a versão 1.4.0 você pode conversar com sua própria IA direto no Editor de etiquetas. Veja <a href="ai-assistant.html">Assistente de IA no Editor de etiquetas</a>.</p></div>
 <p>Isso funciona porque o ThermalPrint inclui um <strong>servidor MCP</strong>. MCP, o Model Context Protocol, é a forma padrão de os apps de IA usarem ferramentas no seu computador. O servidor do ThermalPrint dá à IA as mesmas possibilidades que você tem no app: ela vê suas impressoras e os tamanhos de etiqueta delas, procura estoques de etiquetas, começa de um modelo, coloca texto, códigos de barras e códigos QR, mostra uma pré-visualização e imprime. Funciona no Linux, no Windows 11 e no macOS, e faz parte de toda instalação do ThermalPrint desde a versão 1.3.0, sem nada extra para baixar.</p>
 <ul>
   <li><strong>Funciona com o Claude:</strong> Claude Desktop e Claude Code, configurados em dois minutos abaixo.</li>
@@ -30,11 +31,11 @@ summary: Peça ao Claude ou a outro app de IA, com suas próprias palavras, que 
 <p>A IA monta etiquetas com texto, os <a href="barcodes.html">tipos de código de barras</a> que o ThermalPrint suporta e códigos QR, em qualquer tamanho ou estoque de etiquetas que o ThermalPrint conheça. Ela salva cada design como um arquivo <code>.thermalprint</code>, então você pode abri-lo no <a href="designer.html">Editor de etiquetas</a> para adicionar uma imagem, uma linha ou uma forma, ou ajustar o layout, e imprimi-lo de novo mais tarde pelo app.</p>
 
 <h2 id="how-it-works">O que a IA pode fazer</h2>
-<p>O ThermalPrint dá à IA 16 ferramentas. Seu app de IA mostra os nomes delas quando pede para usar uma.</p>
+<p>O ThermalPrint dá à IA 17 ferramentas. Seu app de IA mostra os nomes delas quando pede para usar uma.</p>
 <div class="table"><table>
   <tr><th>Tarefa</th><th>Ferramentas</th></tr>
   <tr><td>Conhecer sua configuração</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
-  <tr><td>Criar etiquetas</td><td><code>create_design</code> salva um design; <code>quick_label</code> cria uma etiqueta simples e a imprime em um só passo</td></tr>
+  <tr><td>Criar etiquetas</td><td><code>create_design</code> salva um design; <code>quick_label</code> cria uma etiqueta simples e a imprime em um só passo; <code>edit_design</code> altera um design salvo passo a passo</td></tr>
   <tr><td>Conferir antes de imprimir</td><td><code>preview_label</code> mostra a etiqueta no chat exatamente como será impressa; <code>inspect_label</code> descreve um arquivo de etiqueta; <code>read_ship_to</code> lê o destinatário de uma etiqueta de envio</td></tr>
   <tr><td>Imprimir e salvar</td><td><code>print_labels</code> (designs, linhas de planilhas, séries numeradas, PDFs, imagens e ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL ou TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
   <tr><td>Histórico</td><td><code>print_history</code> e <code>reprint</code></td></tr>

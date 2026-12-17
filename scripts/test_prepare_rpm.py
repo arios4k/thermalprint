@@ -51,6 +51,11 @@ class PrepareRpmTests(unittest.TestCase):
                 self.assertIsNotNone(archive.getmember(f"thermalprint-1.2.3/{name}"))
             self.assertTrue(all(entry.uid == 0 and entry.gid == 0 and entry.mtime == 0 for entry in archive.getmembers()))
 
+    def test_crate_versions_become_valid_rpm_versions(self):
+        self.assertEqual(module.rpm_version("1.0.0"), "1.0.0")
+        self.assertEqual(module.rpm_version("0.11.1+wasi-snapshot-preview1"), "0.11.1")
+        self.assertEqual(module.rpm_version("0.14.0-rc.1"), "0.14.0~rc.1")
+
     def test_archive_contains_the_store_files_the_tests_read(self):
         listing = self.project / "packaging/windows/store-listing.json"
         listing.parent.mkdir(parents=True)

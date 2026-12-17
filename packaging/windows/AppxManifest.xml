@@ -59,5 +59,7 @@
   </Applications>
   <Capabilities>
     <rescap:Capability Name="runFullTrust" />
+    <!-- Voice typing in the AI assistant; Windows asks the person first. -->
+    <DeviceCapability Name="microphone" />
   </Capabilities>
 </Package>

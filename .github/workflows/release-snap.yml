@@ -28,7 +28,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # A release build plus a release test build of the app and whisper.cpp.
+    timeout-minutes: 120
     outputs:
       snap-name: ${{ steps.name.outputs.file }}
     steps:

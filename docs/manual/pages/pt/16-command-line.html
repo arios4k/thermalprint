@@ -55,7 +55,7 @@ thermalprint print order.pdf --pages 2 --crop full --size 4x6in</code></pre>
 <p>Como no app, nada é impresso se uma etiqueta ficar cortada. Quando o recorte automático não tem certeza, por exemplo em uma página com uma lista de embalagem ao lado da etiqueta, o comando para e explica o motivo. Veja a etiqueta com <code>thermalprint preview</code> e depois imprima-a com <code>--crop full</code>, seu próprio recorte ou <code>--force</code>. Confira o que foi enviado com <code>thermalprint status</code>.</p>
 
 <h2 id="printing-designs">Imprimir designs</h2>
-<p>Os designs que você salvou no <a href="designer.html">Designer de etiquetas</a> (arquivos <code>.thermalprint</code>) são impressos com as mesmas verificações do app. Preencha os marcadores <code>${name}</code> de um design, imprima uma etiqueta por linha de uma planilha ou imprima uma série numerada:</p>
+<p>Os designs que você salvou no <a href="designer.html">Editor de etiquetas</a> (arquivos <code>.thermalprint</code>) são impressos com as mesmas verificações do app. Preencha os marcadores <code>${name}</code> de um design, imprima uma etiqueta por linha de uma planilha ou imprima uma série numerada:</p>
 <pre><code>thermalprint print badge.thermalprint --set name="Ana Rivera" --set role=Guest
 thermalprint print product.thermalprint --data products.xlsx --sheet Labels --rows 1-20
 thermalprint print asset.thermalprint --count 50 --serial-start 1001
@@ -69,7 +69,7 @@ thermalprint print address.thermalprint --stock "Avery 5160" --count 30</code></
 </ul>
 
 <h2 id="making-designs">Criar designs</h2>
-<p><code>new</code> cria um design que você pode imprimir na hora ou abrir no Designer de etiquetas para terminar. Comece por um modelo, um material de etiquetas ou um tamanho, e adicione texto, códigos de barras e códigos QR; eles são empilhados de cima para baixo na etiqueta na ordem em que você os informa, e o texto diminui para caber.</p>
+<p><code>new</code> cria um design que você pode imprimir na hora ou abrir no Editor de etiquetas para terminar. Comece por um modelo, um material de etiquetas ou um tamanho, e adicione texto, códigos de barras e códigos QR; eles são empilhados de cima para baixo na etiqueta na ordem em que você os informa, e o texto diminui para caber.</p>
 <pre><code>thermalprint templates
 thermalprint stock dk1201
 thermalprint new shelf.thermalprint --stock DK-1201 --text 'Shelf ${shelf}' --barcode 'SHELF-${shelf}'
@@ -171,6 +171,7 @@ done
   <tr><td><code>print_labels</code></td><td>Imprime arquivos e designs, com todas as opções de <code>thermalprint print</code>.</td></tr>
   <tr><td><code>export_labels</code></td><td>Salva etiquetas como PNG, PDF, SVG, ZPL ou TSPL.</td></tr>
   <tr><td><code>create_design</code>, <code>quick_label</code></td><td>Cria um design com texto, códigos de barras e códigos QR; ou cria um e o imprime em um passo.</td></tr>
+  <tr><td><code>edit_design</code></td><td>Altera um design salvo passo a passo: adiciona, altera, move, alinha ou remove objetos, ou muda o tamanho da etiqueta. Novo na 1.4.0.</td></tr>
   <tr><td><code>search_stock</code>, <code>list_templates</code></td><td>Material de etiquetas por número do produto; modelos.</td></tr>
   <tr><td><code>process_folder</code></td><td>Imprime uma vez as etiquetas de uma pasta, com as regras da impressão automática.</td></tr>
   <tr><td><code>print_history</code>, <code>reprint</code></td><td>Impressões recentes; imprimir uma de novo.</td></tr>

@@ -4,6 +4,7 @@ group: Start here
 summary: Ask Claude or another AI app, in your own words, to design, preview, and print any label for you.
 -->
 <div class="callout spotlight"><p><strong>Describe the label you want, and let AI make it.</strong> Connect ThermalPrint to Claude or another AI app once, then ask in plain words: “make 40 shelf labels for aisles A to D with a barcode on each”, “print the shipping label I just downloaded”, or “a round sticker that says Fresh today with a QR code to my shop”. The AI designs the label, shows you a preview in the chat, and prints it on your printer when you say so.</p></div>
+<div class="callout tip"><p>Prefer to stay in ThermalPrint? Since version 1.4.0 you can chat with your own AI right in the Label Designer. See <a href="ai-assistant.html">AI assistant in the Label Designer</a>.</p></div>
 <p>This works because ThermalPrint includes an <strong>MCP server</strong>. MCP, the Model Context Protocol, is the standard way for AI apps to use tools on your computer. ThermalPrint's server gives the AI the same abilities you have in the app: it can see your printers and their label sizes, look up label stock, start from a template, place text, barcodes, and QR codes, show a preview, and print. It works on Linux, Windows 11, and macOS, and it is part of every ThermalPrint install since version 1.3.0, with nothing extra to download.</p>
 <ul>
   <li><strong>Works with Claude:</strong> Claude Desktop and Claude Code, set up in two minutes below.</li>
@@ -30,11 +31,11 @@ summary: Ask Claude or another AI app, in your own words, to design, preview, an
 <p>The AI builds labels from text, the <a href="barcodes.html">barcode types</a> ThermalPrint supports, and QR codes, on any label size or stock that ThermalPrint knows. It saves each design as a <code>.thermalprint</code> file, so you can open it in the <a href="designer.html">Label Designer</a> to add a picture, a line, or a shape, or to fine-tune the layout, and print it again later from the app.</p>
 
 <h2 id="how-it-works">What the AI can do</h2>
-<p>ThermalPrint gives the AI 16 tools. Your AI app shows their names when it asks to use one.</p>
+<p>ThermalPrint gives the AI 17 tools. Your AI app shows their names when it asks to use one.</p>
 <div class="table"><table>
   <tr><th>Task</th><th>Tools</th></tr>
   <tr><td>Know your setup</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
-  <tr><td>Make labels</td><td><code>create_design</code> saves a design; <code>quick_label</code> makes a simple label and prints it in one step</td></tr>
+  <tr><td>Make labels</td><td><code>create_design</code> saves a design; <code>quick_label</code> makes a simple label and prints it in one step; <code>edit_design</code> changes a saved design step by step</td></tr>
   <tr><td>Check before printing</td><td><code>preview_label</code> shows the label in the chat exactly as it will print; <code>inspect_label</code> describes a label file; <code>read_ship_to</code> reads the recipient of a shipping label</td></tr>
   <tr><td>Print and save</td><td><code>print_labels</code> (designs, spreadsheet rows, numbered runs, PDFs, pictures, and ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL, or TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
   <tr><td>History</td><td><code>print_history</code> and <code>reprint</code></td></tr>

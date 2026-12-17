@@ -8,7 +8,7 @@
 //! `initialize`, and 2026-07-28 clients send the version with each request and may ask
 //! `server/discover` first.
 use crate::commands::{self, FolderOptions, JobOptions, NewDesign};
-use anyhow::{Context, Result, anyhow, bail};
+use anyhow::{Context, Result, anyhow, bail, ensure};
 use serde_json::{Map, Value, json};
 use std::{
     io::{BufRead, Write},
@@ -306,7 +306,7 @@ fn annotations(title: &str, read_only: bool, idempotent: bool) -> Value {
     })
 }
 
-fn design_object_schema() -> Value {
+pub(crate) fn design_object_schema() -> Value {
     json!({
         "type": "object",
         "properties": {
@@ -325,7 +325,7 @@ fn design_object_schema() -> Value {
     })
 }
 
-fn design_properties() -> Map<String, Value> {
+pub(crate) fn design_properties() -> Map<String, Value> {
     props(&[
         (
             "template",
@@ -498,7 +498,76 @@ pub fn tools() -> Vec<Value> {
             ])),
             "annotations": annotations("Print an alignment test", false, false),
         }),
+        json!({
+            "name": "edit_design",
+            "title": "Edit a label design",
+            "description": edit_design_description(),
+            "inputSchema": object_schema(&["path", "operations"], props(&[
+                ("path", string("The .thermalprint design to change.")),
+                ("operations", json!({
+                    "type": "array",
+                    "description": "Steps to run in order. Each names a tool and its arguments.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "tool": {"type": "string", "enum": crate::ai::tools::definitions().iter().map(|t| t["name"].clone()).collect::<Vec<_>>()},
+                            "arguments": {"type": "object", "description": "The tool's arguments; see the tool list in the description of each step tool below."},
+                        },
+                        "required": ["tool"],
+                        "additionalProperties": false,
+                    },
+                })),
+            ])),
+            "annotations": annotations("Edit a label design", false, false),
+        }),
     ]
+}
+
+/// The edit_design description lists every step tool with its arguments, so an AI app
+/// can call it without another lookup.
+fn edit_design_description() -> String {
+    let mut text = String::from(
+        "Change a saved .thermalprint design step by step with the same label tools the AI assistant in ThermalPrint's Label Designer uses. Measurements are millimeters from the label's top left corner. The file is saved once, only if every step succeeds. Step tools and their arguments:",
+    );
+    for tool in crate::ai::tools::definitions() {
+        let schema = &tool["inputSchema"];
+        let required: Vec<&str> = schema["required"]
+            .as_array()
+            .map(|r| r.iter().filter_map(Value::as_str).collect())
+            .unwrap_or_default();
+        let args: Vec<String> = schema["properties"]
+            .as_object()
+            .map(|p| {
+                p.keys()
+                    .map(|k| {
+                        if required.contains(&k.as_str()) {
+                            k.clone()
+                        } else {
+                            format!("{k}?")
+                        }
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        text.push_str(&format!(
+            "\n- {}({}): {}",
+            tool["name"].as_str().unwrap_or_default(),
+            args.join(", "),
+            tool["description"].as_str().unwrap_or_default()
+        ));
+    }
+    text.push_str("\nadd_objects objects take type (text, barcode, qr, rectangle, ellipse, line), content, barcode, font_pt, bold, align, x_mm, y_mm, width_mm, height_mm, stroke_mm and filled.");
+    text
+}
+
+/// Run one of the read-only MCP tools for the Label Designer's AI assistant, with the same
+/// code and answers the MCP server gives.
+pub fn call_shared(name: &str, args: Map<String, Value>) -> Result<Value> {
+    ensure!(
+        crate::ai::agent::SHARED_TOOLS.contains(&name),
+        "{name} is not available to the assistant"
+    );
+    Ok(run_tool(name, args)?.value)
 }
 
 /// `~` and `~/…` mean the home folder; other paths are used as given.
@@ -765,6 +834,16 @@ fn run_tool(name: &str, mut args: Map<String, Value>) -> Result<ToolOutput> {
             commands::show_settings()?.into()
         }
         "print_alignment_test" => commands::alignment_test(&job_options(args)?)?.into(),
+        "edit_design" => {
+            let path = require_path(&mut args, "path")?;
+            let operations = match take(&mut args, "operations") {
+                Some(Value::Array(items)) => items,
+                _ => bail!("operations is required: a list of steps"),
+            };
+            no_more(&args)?;
+            crate::ai::tools::edit_file(&path, &operations, crate::settings::Settings::load().dpi)?
+                .into()
+        }
         other => bail!("Unknown tool: {other}"),
     })
 }

@@ -11,6 +11,13 @@ import tempfile
 import tomllib
 
 
+def rpm_version(version: str) -> str:
+    """Turn a crate's SemVer into an RPM version, as Fedora's rust2rpm does:
+    RPM rejects '-' and '+', so build metadata is dropped and a pre-release
+    sorts before its release with '~'."""
+    return version.split("+", 1)[0].replace("-", "~")
+
+
 def prepare(project: Path, output: Path, offline: bool = False) -> Path:
     manifest = tomllib.loads((project / "Cargo.toml").read_text())
     version = manifest["package"]["version"]
@@ -54,7 +61,7 @@ def prepare(project: Path, output: Path, offline: bool = False) -> Path:
             # Older manifests use a slash to mean dual licensing.
             license_expression = re.sub(r"\s*/\s*", " OR ", license_expression)
             licenses.add(license_expression)
-            provides.append(f"Provides:       bundled(crate({name})) = {crate_version}")
+            provides.append(f"Provides:       bundled(crate({name})) = {rpm_version(crate_version)}")
             inventory.append(f"{name} {crate_version}: {license_expression}")
             destination = stage / "vendor-licenses" / crate.name
             for entry in sorted(crate.rglob("*")):

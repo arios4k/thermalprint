@@ -8,6 +8,8 @@ Use Rust with the `x86_64-pc-windows-msvc` target, Visual Studio C++ Build Tools
 
 ```powershell
 $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS = '-C target-feature=+crt-static'
+$env:CMAKE_POLICY_DEFAULT_CMP0091 = 'NEW'
+$env:CMAKE_MSVC_RUNTIME_LIBRARY = 'MultiThreaded'
 cargo build --release --locked --target x86_64-pc-windows-msvc
 ./packaging/windows/get-pdfium.ps1 -Destination target/pdfium
 ./packaging/windows/package.ps1 -Executable target/x86_64-pc-windows-msvc/release/thermalprint.exe -PdfiumDirectory target/pdfium -OutputDirectory target/msix

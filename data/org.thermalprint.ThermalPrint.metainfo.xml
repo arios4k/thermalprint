@@ -60,6 +60,19 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.4.0" date="2026-12-17">
+      <description>
+        <p>Bring your own AI: an AI assistant in the Label Designer.</p>
+        <ul>
+          <li>Connect your own Claude, ChatGPT (OpenAI), Gemini, Grok, a local AI such as Ollama or LM Studio, or an AI command line tool, and describe a label in your own words. Changes appear on the label as the AI works.</li>
+          <li>A guided setup: pick your AI, open its key page, paste the key and connect. Keys are kept in the system password store.</li>
+          <li>The chat works like other AI apps: answers stream in, Enter sends, Stop, New chat, Copy, and files such as pictures, PDFs, spreadsheets, CSV or ZPL can be attached.</li>
+          <li>Voice typing with every AI: speech is recognized on this computer after a one-time download of a speech model, and recordings never leave the computer.</li>
+          <li>Each request is one undo step, Revert all AI changes takes the label back, and nothing prints without your OK.</li>
+          <li>The command line and the MCP server work as before, with a new edit_design tool.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.3.2" date="2026-12-16">
       <description>
         <p>The Windows version can be published to the Microsoft Store again.</p>

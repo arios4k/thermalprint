@@ -19,6 +19,9 @@ jobs:
     runs-on: windows-latest
     env:
       CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS: '-C target-feature=+crt-static'
+      # Build whisper.cpp against the same static C runtime as the app.
+      CMAKE_POLICY_DEFAULT_CMP0091: NEW
+      CMAKE_MSVC_RUNTIME_LIBRARY: MultiThreaded
       STORE_IDENTITY_NAME: ${{ vars.THERMALPRINT_STORE_IDENTITY_NAME }}
       STORE_PUBLISHER: ${{ vars.THERMALPRINT_STORE_PUBLISHER }}
       STORE_PUBLISHER_DISPLAY_NAME: ${{ vars.THERMALPRINT_STORE_PUBLISHER_DISPLAY_NAME }}

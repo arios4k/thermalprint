@@ -59,6 +59,8 @@ pub const MAX_SAFE_MARGIN_MM: f32 = 10.;
 /// The largest alignment correction, in millimeters, in either direction.
 pub const MAX_OFFSET_MM: f32 = 10.;
 pub const MAX_PROFILES: usize = 50;
+/// The most AI services kept in AI settings.
+pub const MAX_AI_PROVIDERS: usize = 20;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -138,6 +140,15 @@ pub struct Settings {
     pub latest_release: String,
     /// A newer version whose notice was clicked, so it is not offered again.
     pub dismissed_release: String,
+    /// The AI services set up for the Label Designer's assistant. Their API keys are kept
+    /// in the operating system's credential store, never here.
+    pub ai_providers: Vec<crate::ai::Provider>,
+    /// The id of the provider the assistant uses.
+    pub ai_default: String,
+    /// Voice typing goes to a connected AI's speech service instead of being recognized on
+    /// this computer.
+    #[serde(default)]
+    pub ai_voice_cloud: bool,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StockProfile {
@@ -210,10 +221,17 @@ impl Default for Settings {
             update_checked_at: None,
             latest_release: String::new(),
             dismissed_release: String::new(),
+            ai_providers: vec![],
+            ai_default: String::new(),
+            ai_voice_cloud: false,
         }
     }
 }
 impl Settings {
+    /// The AI service the assistant uses, if one is chosen.
+    pub fn ai_provider(&self) -> Option<&crate::ai::Provider> {
+        self.ai_providers.iter().find(|p| p.id == self.ai_default)
+    }
     fn path() -> Option<PathBuf> {
         directories::ProjectDirs::from("org", "ThermalPrint", "ThermalPrint")
             .map(|p| p.config_dir().join("settings.json"))
@@ -247,6 +265,7 @@ impl Settings {
                 s.copies = s.copies.clamp(1, 999);
                 s.recent.truncate(8);
                 s.print_history.truncate(50);
+                s.ai_providers.truncate(MAX_AI_PROVIDERS);
                 s.offset_x_mm = finite(s.offset_x_mm, 0.).clamp(-MAX_OFFSET_MM, MAX_OFFSET_MM);
                 s.offset_y_mm = finite(s.offset_y_mm, 0.).clamp(-MAX_OFFSET_MM, MAX_OFFSET_MM);
                 s.safe_margin_mm = finite(s.safe_margin_mm, 0.).clamp(0., MAX_SAFE_MARGIN_MM);

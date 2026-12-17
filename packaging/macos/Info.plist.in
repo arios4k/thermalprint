@@ -47,6 +47,8 @@
 	<string>ThermalPrint opens and saves label designs and labels in the folders you choose.</string>
 	<key>NSDesktopFolderUsageDescription</key>
 	<string>ThermalPrint opens and saves label designs and labels in the folders you choose.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>ThermalPrint listens only while you press the microphone button in the AI assistant, so you can dictate a message instead of typing it.</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>

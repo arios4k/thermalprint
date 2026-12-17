@@ -81,6 +81,9 @@ apps:
       - home
       - network
       - removable-media
+      # Voice typing in the AI assistant (connect with: snap connect thermalprint:audio-record).
+      - audio-playback
+      - audio-record
 
 parts:
   thermalprint:
@@ -92,8 +95,14 @@ parts:
     # Otherwise a newer rustup snap can load the SDK's incompatible libc.
     build-environment:
       - LD_LIBRARY_PATH: ''
+      # whisper.cpp: portable CPU code, and whisper-rs-sys's bundled bindings (no libclang).
+      - GGML_NATIVE: 'OFF'
+      - WHISPER_DONT_GENERATE_BINDINGS: '1'
     build-packages:
       - pkg-config
+      # whisper.cpp, for speech recognition on the computer
+      - cmake
+      - g++
       - libssl-dev
       - python3
       - shared-mime-info
@@ -124,4 +133,5 @@ parts:
       install -Dm644 assets/fonts/LICENSE.txt "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/FONT-LICENSE.txt"
       install -Dm644 assets/fonts/LICENSE-Noto.txt "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/FONT-LICENSE-Noto.txt"
       install -Dm644 assets/fonts/LICENSE-VarelaRound.txt "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/FONT-LICENSE-VarelaRound.txt"
+      install -Dm644 assets/ai/LICENSE-lobe-icons "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/LICENSE-lobe-icons.txt"
       install -Dm755 snap/local/register-mime.sh "$CRAFT_PART_INSTALL/usr/share/doc/thermalprint/register-mime.sh"

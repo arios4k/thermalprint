@@ -1,0 +1,118 @@
+<!--
+title: KI-Assistent im Etikettendesigner
+group: Start here
+summary: Verbinden Sie Ihre eigene KI (Claude, ChatGPT, Gemini, Grok, ein lokales Modell oder ein KI-Kommandozeilenwerkzeug) und gestalten Sie Etiketten im Chat, Schritt für Schritt.
+-->
+<div class="callout spotlight"><p><strong>Bringen Sie Ihre eigene KI in den Etikettendesigner.</strong> Drücken Sie <strong>KI fragen</strong>, beschreiben Sie das gewünschte Etikett oder die Änderung, und sehen Sie zu, wie sich das Etikett ändert, während die KI arbeitet. Nutzen Sie den KI-Dienst, den Sie schon haben: Claude, ChatGPT / OpenAI, Gemini, Grok, ein lokales Modell oder eine KI-App, bei der Sie auf diesem Computer angemeldet sind. Neu in Version 1.4.0, unter Linux, Windows 11 und macOS.</p></div>
+{{figure:ai-assistant-de|Der KI-Assistent neben der Arbeitsfläche des Etikettendesigners, mit einer Anfrage, der Antwort der KI und ihrer Liste von Änderungen, und das Etikett ist bereits aktualisiert|Der KI-Assistent. Gewünscht waren eine fette Bestellnummer und ein Kasten ZERBRECHLICH, und das Etikett änderte sich, während die KI antwortete.}}
+<p>Der Assistent nutzt dieselben Etikettenwerkzeuge wie der <a href="ai-labels.html">MCP-Server</a> von ThermalPrint: Er kann das geöffnete Etikett lesen, Text, Barcodes, QR-Codes und Formen hinzufügen und ändern, sie verschieben und ausrichten, die Etikettengröße oder das Etikettenmaterial ändern, mit einer Vorlage beginnen und Barcodes prüfen. Jede Antwort listet auf, was geändert wurde.</p>
+
+<h2 id="before-you-start">Bevor Sie beginnen</h2>
+<ul>
+  <li><strong>Sie brauchen ein Konto bei einem KI-Dienst</strong> oder ein lokales KI-Programm. ThermalPrint verkauft keine KI und enthält keine.</li>
+  <li><strong>Ihre Anfragen gehen direkt an den gewählten Dienst</strong>, über Ihr eigenes Konto, und dieser Dienst berechnet Ihnen die Nutzung wie bei jeder anderen App. Das Etikett, an dem Sie arbeiten, und angehängte Dateien werden mit jeder Anfrage gesendet. Nichts geht an ThermalPrint.</li>
+  <li><strong>Ihr Schlüssel bleibt privat.</strong> ThermalPrint speichert API-Schlüssel im Passwortspeicher Ihres Systems: in der Windows-Anmeldeinformationsverwaltung, im macOS-Schlüsselbund oder im Secret Service (GNOME Keyring oder KWallet) unter Linux. Schlüssel werden nie in Einstellungsdateien oder Protokolle geschrieben. Hat ein Linux-System keinen Passwortspeicher, wird der Schlüssel nur bis zum Schließen von ThermalPrint behalten, und das Einstellungsfenster weist darauf hin.</li>
+  <li><strong>Der Chat wird erst nach einem erfolgreichen Verbindungstest aktiv.</strong> Bis dahin zeigt das Feld <strong>KI-Dienst einrichten…</strong>.</li>
+</ul>
+
+<h2 id="set-up">Ihre KI einrichten, Schritt für Schritt</h2>
+<p>Öffnen Sie den Etikettendesigner, drücken Sie oben rechts <strong>KI fragen</strong> und dann <strong>KI-Dienst einrichten…</strong> (oder die Schaltfläche ⚙ im KI-Feld). Das Fenster <strong>KI-Einstellungen</strong> fragt <strong>Welche KI verwendest du?</strong></p>
+{{figure:ai-choose-de|Das Fenster KI-Einstellungen mit der Frage, welche KI Sie verwenden, und je einer Karte für Eine KI-App auf diesem Computer, Lokale KI oder anderer Dienst, Claude, ChatGPT / OpenAI, Gemini und Grok|Wählen Sie die KI, die Sie verwenden möchten. Was auf diesem Computer läuft, steht zuerst. Weitere können Sie später hinzufügen.}}
+<p>Wählen Sie Ihre KI und folgen Sie den nummerierten Schritten im Fenster. Bei den meisten Diensten sind es dieselben drei Schritte:</p>
+{{figure:ai-settings-de|Die Schritte zum Verbinden von Claude: Schlüsselseite von Claude öffnen, Schlüssel einfügen und Verbinden, danach Verbunden und bereit|Die drei Schritte für einen KI-Dienst mit Schlüssel. Nach Verbinden meldet das Fenster Verbunden und bereit.}}
+<ol>
+  <li><strong>Schlüssel holen.</strong> Drücken Sie <strong>Schlüsselseite von … öffnen</strong>. Ihr Browser öffnet die Schlüsselseite des Dienstes: Melden Sie sich an, erstellen Sie einen Schlüssel und kopieren Sie ihn.</li>
+  <li><strong>Schlüssel einfügen</strong> in das Feld. Er wird im Passwortspeicher Ihres Systems gespeichert, und das Feld zeigt danach nur noch die ersten und letzten Zeichen.</li>
+  <li><strong>Verbinden drücken.</strong> ThermalPrint prüft Schlüssel und Modell, ohne etwas zu verbrauchen. Wenn <strong>Verbunden und bereit</strong> erscheint, schließen Sie das Fenster: Der Chat ist aktiv.</li>
+</ol>
+<p>Die erste KI, die Sie verbinden, verwendet der Assistent. Bei mehreren wählen Sie eine im Fenster aus und drücken <strong>Diese KI im Assistenten verwenden</strong>, oder Sie wählen sie in der Liste oben im KI-Feld.</p>
+<h3 id="claude">Claude (Anthropic)</h3>
+<ol>
+  <li>Wählen Sie <strong>Claude</strong>. Die Schlüsselseite ist die Claude Console (<code>platform.claude.com</code>). Ein API-Schlüssel ist unabhängig von einem Claude.ai-Chat-Abo: Die Console rechnet nach Nutzung ab, hinterlegen Sie dort also zuerst eine Zahlungsmethode oder Guthaben.</li>
+  <li>Erstellen Sie einen Schlüssel, fügen Sie ihn ein und drücken Sie <strong>Verbinden</strong>. Das empfohlene Modell wird für Sie ausgewählt.</li>
+</ol>
+<p>Sie zahlen bereits für Claude Pro oder Max und nutzen Claude Code? Wählen Sie stattdessen <a href="#ai-app">Eine KI-App auf diesem Computer</a>, dann ist kein Schlüssel nötig.</p>
+<h3 id="openai">ChatGPT / OpenAI</h3>
+<ol>
+  <li>Wählen Sie <strong>ChatGPT / OpenAI</strong>. Die Schlüsselseite ist die OpenAI Platform (<code>platform.openai.com</code>). Ein ChatGPT-Abo umfasst keine API-Nutzung: Laden Sie in den Abrechnungseinstellungen der Platform Guthaben auf.</li>
+  <li>Erstellen Sie einen geheimen Schlüssel, fügen Sie ihn ein und drücken Sie <strong>Verbinden</strong>.</li>
+</ol>
+<p>Mit einem ChatGPT-Abo und der Codex-Kommandozeile können Sie stattdessen <a href="#ai-app">Eine KI-App auf diesem Computer</a> verwenden.</p>
+<h3 id="gemini">Gemini (Google)</h3>
+<ol>
+  <li>Wählen Sie <strong>Gemini</strong>. Die Schlüsselseite ist Google AI Studio (<code>aistudio.google.com</code>). Melden Sie sich mit Ihrem Google-Konto an und erstellen Sie einen API-Schlüssel; Google bietet eine kostenlose Stufe mit Grenzen.</li>
+  <li>Fügen Sie den Schlüssel ein und drücken Sie <strong>Verbinden</strong>.</li>
+</ol>
+<h3 id="grok">Grok (xAI)</h3>
+<ol>
+  <li>Wählen Sie <strong>Grok</strong>. Die Schlüsselseite ist die xAI Console (<code>console.x.ai</code>). Laden Sie Guthaben auf und erstellen Sie dann einen API-Schlüssel.</li>
+  <li>Fügen Sie den Schlüssel ein und drücken Sie <strong>Verbinden</strong>.</li>
+</ol>
+<h3 id="local">Eine lokale KI, OpenRouter oder ein anderer Dienst</h3>
+<p>Wählen Sie <strong>Lokale KI oder anderer Dienst</strong> für jeden Dienst, der die OpenAI-API spricht. Das Fenster bietet fertige Einstellungen an:</p>
+<ul>
+  <li><strong>Ollama</strong> (kostenlos, läuft auf Ihrem Computer): Installieren Sie Ollama, laden Sie ein Modell, das Werkzeuge nutzen kann, etwa Qwen 3 oder Llama 3.1 und neuer, mit <code>ollama pull qwen3</code> herunter und lassen Sie Ollama laufen. Drücken Sie dann <strong>Ollama</strong> und <strong>Verbinden</strong>. Kein Schlüssel nötig.</li>
+  <li><strong>LM Studio</strong> (kostenlos, läuft auf Ihrem Computer): Laden Sie ein Modell herunter, öffnen Sie den Reiter <strong>Developer</strong> und starten Sie den lokalen Server, dann drücken Sie <strong>LM Studio</strong> und <strong>Verbinden</strong>.</li>
+  <li><strong>OpenRouter</strong> (ein Schlüssel für viele KI-Modelle): Erstellen Sie einen Schlüssel auf <code>openrouter.ai</code>, drücken Sie <strong>OpenRouter</strong>, fügen Sie den Schlüssel ein und drücken Sie <strong>Verbinden</strong>.</li>
+  <li><strong>Ein anderer Dienst:</strong> Öffnen Sie <strong>Erweitert</strong> und geben Sie seine Adresse (endet auf <code>/v1</code>) ein, dann den Schlüssel, falls er einen braucht.</li>
+</ul>
+<div class="callout tip"><p>Kleine Modelle auf Ihrem eigenen Computer wählen manchmal das falsche Werkzeug oder lassen Details weg. Sind die Ergebnisse schwach, versuchen Sie ein größeres Modell oder einen der Cloud-Dienste.</p></div>
+<h3 id="ai-app">Eine KI-App auf diesem Computer (Claude Code, Codex, Gemini CLI)</h3>
+<p>Wenn Sie bereits ein KI-Kommandozeilenwerkzeug nutzen und dort angemeldet sind, kann ThermalPrint es mit Ihrem bestehenden Abo verwenden, ohne API-Schlüssel. Das Werkzeug bearbeitet das Etikett über den MCP-Server von ThermalPrint.</p>
+<ol>
+  <li>Installieren Sie das Werkzeug und melden Sie sich an: Drücken Sie im Fenster <strong>Anmelden…</strong>, das ein Terminal mit der Anmeldung des Werkzeugs öffnet, oder öffnen Sie es selbst einmal in einem Terminal. Das Fenster enthält auch Links zur Installationsseite jedes Werkzeugs.</li>
+  <li>Wählen Sie <strong>Eine KI-App auf diesem Computer</strong>, dann <strong>Claude Code</strong>, <strong>Codex</strong> oder <strong>Gemini CLI</strong>, und drücken Sie <strong>Verbinden</strong>. ThermalPrint prüft, ob das Werkzeug startet.</li>
+</ol>
+<p>Kommandozeilenwerkzeuge antworten erst am Ende statt Wort für Wort, und jede Anfrage startet das Werkzeug neu, daher sind sie langsamer als eine direkte Verbindung. Die Snap-Version kann keine Programme starten, die außerhalb des Snaps installiert sind: Verwenden Sie dort einen Schlüssel oder installieren Sie ThermalPrint über <a href="install.html">APT oder Fedora</a>.</p>
+<h3 id="advanced">Modell wählen und erweiterte Einstellungen</h3>
+<p>Jede KI hat direkt unter ihren Schritten eine Liste <strong>Modell</strong>, und jede KI behält ihre eigene Wahl. Sie beginnt mit dem empfohlenen Modell und zeigt nach <strong>Verbinden</strong> alle Modelle, die Ihr Konto anbietet, zum Beispiel alle in Ollama installierten Modelle. Wählen Sie <strong>Anderes Modell…</strong>, um selbst einen Namen einzugeben. Bei einer KI-App beginnt die Liste mit <strong>Standard der App</strong> und bietet die Modelle an, die die App kennt (für Claude Code: opus, sonnet und haiku); ThermalPrint gibt Ihre Wahl an die App weiter. Unter <strong>Erweitert</strong> können Sie die Verbindung umbenennen, die <strong>Adresse</strong> ändern, das <strong>Sprachmodell</strong> festlegen, das verwendet wird, wenn die <a href="#voice">Spracheingabe</a> über diesen Dienst läuft, oder den Befehl einer KI-App bearbeiten. Wenn Sie das Modell eines Dienstes, die Adresse oder den Befehl ändern, ist der Chat aus, bis Sie erneut <strong>Verbinden</strong> drücken.</p>
+
+<h2 id="first-request">Ihre erste Anfrage</h2>
+<ol>
+  <li>Öffnen oder erstellen Sie ein Etikett im Etikettendesigner und drücken Sie <strong>KI fragen</strong>. Das Feld öffnet sich neben der Arbeitsfläche.</li>
+  <li>Schreiben Sie, was Sie möchten, etwa „Mach ein Etikett 2 × 1 Zoll mit dem Produktnamen und einem Code-128-Barcode für SKU-1042“, oder drücken Sie eines der Beispiele unter <strong>Probiere zum Beispiel:</strong>.</li>
+  <li>Drücken Sie <kbd>Enter</kbd> oder <strong>Senden</strong>. Die Antwort erscheint, während sie geschrieben wird, und das Etikett ändert sich auf der Arbeitsfläche, während die KI arbeitet. Eine Zeile unter der Antwort listet jede Änderung auf, etwa <strong>Hinzugefügt: Barcode</strong>.</li>
+  <li>Machen Sie mit eigenen Worten weiter: „mach den Text größer“, „schieb den Barcode 2 mm nach unten“, „nimm stattdessen einen QR-Code“. Die KI merkt sich das Gespräch und sieht auch Ihre eigenen Änderungen, einschließlich der ausgewählten Objekte.</li>
+</ol>
+<p>Wie in anderen KI-Chats: <kbd>Umschalt</kbd>+<kbd>Enter</kbd> beginnt eine neue Zeile, <strong>Anhalten</strong> beendet eine Antwort vorzeitig (bereits vorgenommene Änderungen bleiben), <strong>Kopieren</strong> kopiert eine Antwort, und die Schaltfläche <strong>Neuer Chat</strong> oben beginnt von vorn. Das Etikett, an dem Sie arbeiten, ist immer dabei, ein neuer Chat verliert es also nicht.</p>
+
+<h2 id="attachments">Dateien anhängen</h2>
+<p>Anhänge sind optional. Um der KI mehr Kontext zu geben, drücken Sie die Schaltfläche 📎 zum Anhängen oder ziehen Sie Dateien auf das Fenster, während das KI-Feld offen ist. Jede Datei erscheint als Chip über dem Nachrichtenfeld; mit × entfernen Sie sie. Bis zu 10 Dateien mit je bis zu 20 MB:</p>
+<ul>
+  <li><strong>Bilder</strong> (PNG, JPEG, WebP, GIF, BMP, TIFF): ein Foto eines alten Etiketts zum Nachbauen, ein Logo oder eine Skizze.</li>
+  <li><strong>PDFs</strong>: als Dokument gesendet, wenn der Dienst PDFs liest, sonst als Text und Bild der ersten Seite.</li>
+  <li><strong>Tabellen und Text</strong>: CSV, Excel, LibreOffice, TXT, JSON und Etikettencode wie ZPL oder TSPL, als Text gesendet.</li>
+</ul>
+<p>Kann ein Modell eine Dateiart nicht lesen, etwa ein lokales Nur-Text-Modell ein Bild, sagt die Antwort das in einfachen Worten.</p>
+
+<h2 id="voice">Spracheingabe</h2>
+<p>Die Spracheingabe ist optional und funktioniert mit jeder KI, auch mit Claude und den KI-Apps auf diesem Computer. Drücken Sie die Mikrofontaste neben der Anhang-Taste und sprechen Sie. Während der Aufnahme zeigt die Taste <strong>■ Fertig</strong> mit der Zeit und einer kleinen Pegelanzeige. Drücken Sie sie, wenn Sie fertig sind: Ihre Worte erscheinen im Nachrichtenfeld, wo Sie sie vor dem Senden prüfen und ändern können. <kbd>Esc</kbd> verwirft eine Aufnahme, und eine Aufnahme endet nach 3 Minuten von selbst.</p>
+{{figure:ai-voice-de|Der KI-Bereich bietet an, die Spracheingabe einzuschalten, mit einem einmaligen Download des Sprachmodells von 57 MB und den Tasten Herunterladen und Nicht jetzt|Beim ersten Druck auf das Mikrofon bietet ThermalPrint den einmaligen Download seines Sprachmodells an.}}
+<ul>
+  <li><strong>Spracherkennung auf diesem Computer:</strong> Beim ersten Druck auf das Mikrofon bietet ThermalPrint an, einmalig sein Sprachmodell herunterzuladen (57 MB, das Whisper-Modell „base“ des Projekts whisper.cpp). Drücken Sie <strong>Herunterladen</strong>: Ein Balken zeigt den Fortschritt, und die Aufnahme beginnt, sobald es fertig ist. Danach funktioniert die Spracheingabe offline, erkennt etwa 100 Sprachen, braucht keinen Schlüssel und kostet nichts. Um den Platz freizugeben, drücken Sie in den KI-Einstellungen unter <strong>Spracheingabe</strong> auf <strong>Modell löschen</strong>.</li>
+  <li><strong>Oder Ihr KI-Dienst schreibt mit:</strong> Wählen Sie in den KI-Einstellungen unter <strong>Spracheingabe</strong> <strong>Mit OpenAI</strong>, Gemini oder Grok, wenn einer verbunden ist (ein OpenAI-kompatibler Dienst braucht unter Erweitert ein <strong>Sprachmodell</strong>). <strong>Datenschutz:</strong> ThermalPrint hört erst zu, nachdem Sie das Mikrofon gedrückt haben, und hält die Aufnahme nur im Speicher. Mit der Spracherkennung auf diesem Computer verlässt sie den Computer nie; sonst geht sie nur an den gewählten Dienst.</li>
+  <li><strong>Windows 11:</strong> Erlauben Sie ThermalPrint beim ersten Mal unter <strong>Einstellungen → Datenschutz und Sicherheit → Mikrofon</strong>, falls Windows fragt.</li>
+  <li><strong>macOS:</strong> Beim ersten Mal fragt macOS, ob ThermalPrint das Mikrofon verwenden darf. Haben Sie abgelehnt, schalten Sie es unter <strong>Systemeinstellungen → Datenschutz &amp; Sicherheit → Mikrofon</strong> ein.</li>
+  <li><strong>Linux:</strong> funktioniert mit PipeWire oder PulseAudio, die die meisten Desktops verwenden. Für den Snap führen Sie einmal <code>sudo snap connect thermalprint:audio-record</code> aus.</li>
+</ul>
+
+<h2 id="safety">Rückgängig, zurücknehmen und drucken</h2>
+<ul>
+  <li><strong>Eine Anfrage, ein Rückgängig-Schritt.</strong> Alles, was die KI für eine Anfrage geändert hat, nimmt ein einziges <kbd>Strg</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> auf dem Mac) zurück.</li>
+  <li><strong>Alle KI-Änderungen zurücknehmen</strong> setzt das Etikett auf den Stand vor der ersten Änderung der KI in diesem Chat zurück. Ihre eigenen Änderungen seitdem werden ebenfalls rückgängig gemacht; <kbd>Strg</kbd>+<kbd>Z</kbd> holt alles zurück.</li>
+  <li><strong>Nichts wird von selbst gedruckt.</strong> Will die KI drucken, zeigt eine Karte die Anzahl der Kopien und den Drucker, und erst <strong>Drucken</strong> schickt den Auftrag ab. <strong>Nicht drucken</strong> sagt der KI Nein.</li>
+  <li><strong>Die KI arbeitet nur an diesem Etikett.</strong> Sie löscht keine Dateien, ändert keine Einstellungen von ThermalPrint und sendet nichts irgendwohin außer an Ihren KI-Dienst. Gesperrte Objekte bleiben, wie sie sind.</li>
+</ul>
+
+<h2 id="troubleshooting">Wenn etwas schiefgeht</h2>
+<p>Fehler werden in einfachen Worten angezeigt, zusammen mit dem, was zu tun ist. Die häufigsten:</p>
+<div class="table"><table>
+  <tr><th>Die Meldung sagt</th><th>Was tun</th></tr>
+  <tr><td>Der Schlüssel wurde nicht akzeptiert</td><td>Kopieren Sie den Schlüssel erneut von der Schlüsselseite des Dienstes, fügen Sie ihn ein und drücken Sie Verbinden. Schlüssel können widerrufen werden oder ablaufen.</td></tr>
+  <tr><td>Ihr Konto hat kein Guthaben oder hat sein Limit erreicht</td><td>Laden Sie auf der Website des Dienstes Guthaben auf oder hinterlegen Sie eine Zahlungsmethode, oder warten Sie, bis das Limit zurückgesetzt wird.</td></tr>
+  <tr><td>Das Modell wurde nicht gefunden</td><td>Öffnen Sie die KI-Einstellungen und wählen Sie in der Liste Modell eines, das Ihr Konto anbietet.</td></tr>
+  <tr><td>ThermalPrint konnte den Dienst nicht erreichen</td><td>Prüfen Sie Ihre Internetverbindung. Bei Ollama oder LM Studio achten Sie darauf, dass das Programm und sein Server laufen.</td></tr>
+  <tr><td>ThermalPrint konnte die KI-App nicht starten</td><td>Installieren Sie das Werkzeug und drücken Sie erneut Verbinden. Sagt die Meldung, dass Sie nicht angemeldet sind, drücken Sie <strong>Anmelden</strong> und schließen Sie die Anmeldung im geöffneten Fenster ab.</td></tr>
+  <tr><td>Es wurde kein Ton aufgenommen</td><td>Erlauben Sie ThermalPrint das Mikrofon in den Datenschutzeinstellungen Ihres Systems und prüfen Sie das Eingabegerät in den Toneinstellungen.</td></tr>
+</table></div>
+<p>Um ThermalPrint stattdessen aus Claude Desktop, ChatGPT oder anderen KI-Apps zu verwenden, siehe <a href="ai-labels.html">Etiketten mit KI erstellen</a>. Beides funktioniert gleichzeitig.</p>

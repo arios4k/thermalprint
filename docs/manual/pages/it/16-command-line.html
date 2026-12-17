@@ -55,7 +55,7 @@ thermalprint print order.pdf --pages 2 --crop full --size 4x6in</code></pre>
 <p>Come nell'app, non viene stampato nulla se un'etichetta risulterebbe tagliata. Quando il ritaglio automatico non è sicuro, per esempio su una pagina con una distinta di imballaggio accanto all'etichetta, il comando si ferma e spiega perché. Guarda l'etichetta con <code>thermalprint preview</code>, poi stampala con <code>--crop full</code>, un tuo ritaglio o <code>--force</code>. Controlla cosa è stato inviato con <code>thermalprint status</code>.</p>
 
 <h2 id="printing-designs">Stampare design</h2>
-<p>I design salvati dal <a href="designer.html">Designer di etichette</a> (file <code>.thermalprint</code>) vengono stampati con gli stessi controlli dell'app. Compila i segnaposto <code>${name}</code> di un design, stampa un'etichetta per ogni riga di un foglio di calcolo o stampa una serie numerata:</p>
+<p>I design salvati dal <a href="designer.html">Editor etichette</a> (file <code>.thermalprint</code>) vengono stampati con gli stessi controlli dell'app. Compila i segnaposto <code>${name}</code> di un design, stampa un'etichetta per ogni riga di un foglio di calcolo o stampa una serie numerata:</p>
 <pre><code>thermalprint print badge.thermalprint --set name="Ana Rivera" --set role=Guest
 thermalprint print product.thermalprint --data products.xlsx --sheet Labels --rows 1-20
 thermalprint print asset.thermalprint --count 50 --serial-start 1001
@@ -69,7 +69,7 @@ thermalprint print address.thermalprint --stock "Avery 5160" --count 30</code></
 </ul>
 
 <h2 id="making-designs">Creare design</h2>
-<p><code>new</code> crea un design che puoi stampare subito o aprire nel Designer di etichette per completarlo. Parti da un modello, da un materiale per etichette o da una dimensione, e aggiungi testo, codici a barre e codici QR; vengono impilati dall'alto in basso sull'etichetta nell'ordine indicato, e il testo si riduce per starci.</p>
+<p><code>new</code> crea un design che puoi stampare subito o aprire nell’Editor etichette per completarlo. Parti da un modello, da un materiale per etichette o da una dimensione, e aggiungi testo, codici a barre e codici QR; vengono impilati dall'alto in basso sull'etichetta nell'ordine indicato, e il testo si riduce per starci.</p>
 <pre><code>thermalprint templates
 thermalprint stock dk1201
 thermalprint new shelf.thermalprint --stock DK-1201 --text 'Shelf ${shelf}' --barcode 'SHELF-${shelf}'
@@ -171,6 +171,7 @@ done
   <tr><td><code>print_labels</code></td><td>Stampa file e design, con tutte le opzioni di <code>thermalprint print</code>.</td></tr>
   <tr><td><code>export_labels</code></td><td>Salva le etichette come PNG, PDF, SVG, ZPL o TSPL.</td></tr>
   <tr><td><code>create_design</code>, <code>quick_label</code></td><td>Crea un design con testo, codici a barre e codici QR; oppure ne crea uno e lo stampa in un passaggio.</td></tr>
+  <tr><td><code>edit_design</code></td><td>Modifica passo per passo un design salvato: aggiunge, modifica, sposta, allinea o rimuove oggetti, o cambia la dimensione dell’etichetta. Novità della 1.4.0.</td></tr>
   <tr><td><code>search_stock</code>, <code>list_templates</code></td><td>Materiale per etichette per codice prodotto; modelli.</td></tr>
   <tr><td><code>process_folder</code></td><td>Stampa una volta le etichette di una cartella, con le regole della stampa automatica.</td></tr>
   <tr><td><code>print_history</code>, <code>reprint</code></td><td>Stampe recenti; ristamparne una.</td></tr>

@@ -1,0 +1,5 @@
+# whisper.cpp (local voice typing) would otherwise be built for the build machine's own
+# CPU (-march=native), and the app could crash on older processors. With this off it
+# targets AVX2-era x86 CPUs (2013 and later) and every Apple silicon Mac.
+[env]
+GGML_NATIVE = "OFF"
