@@ -1435,16 +1435,24 @@ pub fn build_design(spec: &NewDesign) -> Result<LabelDocument> {
     if let Some(title) = &spec.title {
         doc.title = title.trim().chars().take(100).collect();
     }
+    place_objects(&mut doc, &spec.objects)?;
+    doc.validate()?;
+    Ok(doc)
+}
+
+/// Add objects to a design, as `create_design` places them: objects without a position are
+/// stacked down the label in order. Returns the ids of the new objects.
+pub fn place_objects(doc: &mut LabelDocument, objects: &[NewObject]) -> Result<Vec<u64>> {
+    let mut ids = Vec::new();
     let margin = (doc.width_mm.min(doc.height_mm) * 0.06).clamp(1.5, 5.);
-    let unplaced = spec
-        .objects
+    let unplaced = objects
         .iter()
         .filter(|o| o.x_mm.is_none() && o.y_mm.is_none())
         .count()
         .max(1) as f32;
     let row = (doc.height_mm - 2. * margin) / unplaced;
     let mut next_y = margin;
-    for object in &spec.objects {
+    for object in objects {
         let element = match object.kind.trim().to_ascii_lowercase().as_str() {
             "text" => Element::Text {
                 text: object.content.clone(),
@@ -1512,6 +1520,7 @@ pub fn build_design(spec: &NewDesign) -> Result<LabelDocument> {
             }
         };
         let id = doc.add(element, x, y, width, height);
+        ids.push(id);
         if let Some(added) = doc.objects.iter_mut().find(|o| o.id == id)
             && matches!(added.element, Element::Text { .. })
         {
@@ -1519,8 +1528,7 @@ pub fn build_design(spec: &NewDesign) -> Result<LabelDocument> {
             added.options.wrap = true;
         }
     }
-    doc.validate()?;
-    Ok(doc)
+    Ok(ids)
 }
 
 /// Save a new design, from a template, stock or size, with optional objects.

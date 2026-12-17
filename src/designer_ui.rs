@@ -1,3 +1,5 @@
+mod ai_panel;
+
 use crate::symbols::Symbol;
 use crate::{
     design::{
@@ -304,6 +306,10 @@ pub struct Designer {
     recovery_dir: Option<PathBuf>,
     recovery_written: Option<LabelDocument>,
     recovery_at: Option<std::time::Instant>,
+    /// The AI assistant panel and its settings window.
+    pub(crate) ai: ai_panel::AiPanel,
+    /// AI settings were changed here: the providers and the default, for the app to save.
+    pub ai_settings_request: Option<(Vec<crate::ai::Provider>, String)>,
 }
 impl Default for Designer {
     fn default() -> Self {
@@ -388,6 +394,8 @@ impl Designer {
             recovery_dir: None,
             recovery_written: None,
             recovery_at: None,
+            ai: Default::default(),
+            ai_settings_request: None,
         }
     }
     /// Select the first text object and open the font chooser with a search typed in
@@ -2870,6 +2878,7 @@ impl Designer {
             .unwrap_or_default();
         self.poll(&ctx);
         self.poll_job(&ctx);
+        self.ai_poll(&ctx, settings);
         self.autosave(&ctx);
         self.recovery_banner(root);
         egui::Panel::top("designer-toolbar").show(root, |ui| {
@@ -2896,6 +2905,24 @@ impl Designer {
                     ))
                     .accessible_name(crate::i18n::tr("Copies of this label to print"));
                 ui.label(crate::i18n::tr("Copies"));
+                ui.separator();
+                // The AI assistant opens beside the canvas, like a chat in other apps.
+                if icon_action(
+                    ui,
+                    "AI assistant",
+                    "Ask AI",
+                    "Open the AI assistant: describe a label in your own words and your own AI makes it",
+                    true,
+                    self.ai.open,
+                )
+                .clicked()
+                {
+                    self.ai.open = !self.ai.open;
+                    if self.ai.open {
+                        self.focus_canvas = false;
+                        self.ai.focus_input = true;
+                    }
+                }
                 // One row that scrolls sideways rather than wrapping: a wrapped row in this
                 // panel makes it as tall as the window and squeezes out the canvas.
                 let row = ui.spacing().interact_size.y + 8.0;
@@ -3134,6 +3161,7 @@ impl Designer {
         self.range_window(&ctx, settings, printers);
         self.sheet_window(&ctx, settings, printers);
         self.gallery_window(&ctx);
+        self.ai_settings_window(&ctx, settings);
         egui::Panel::left("designer-elements")
             .default_size(TOOL_STRIP_WIDTH)
             .size_range(TOOL_STRIP_WIDTH..=TOOL_STRIP_WIDTH)
@@ -3141,6 +3169,13 @@ impl Designer {
             .show(root, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| self.elements(ui));
             });
+        if self.ai.open && !self.focus_canvas {
+            egui::Panel::right("designer-ai")
+                .default_size(360.)
+                .size_range(300.0..=600.0)
+                .resizable(true)
+                .show(root, |ui| self.ai_panel(ui, settings, printers));
+        }
         if self.show_properties && !self.focus_canvas {
             egui::Panel::right("designer-properties")
                 .default_size(300.)
@@ -6279,6 +6314,53 @@ pub(crate) fn paint_tool_icon_scaled(
             painter.circle_stroke(point(12., 12.), 9. * scale, stroke);
             path(&[(8.5, 8.5), (15.5, 15.5)]);
             path(&[(15.5, 8.5), (8.5, 15.5)]);
+        }
+        "Attach" => {
+            path(&[
+                (15.5, 7.),
+                (8.5, 14.),
+                (8.3, 16.2),
+                (10., 17.8),
+                (12.2, 17.6),
+                (19.5, 10.3),
+                (19.7, 6.6),
+                (17.3, 4.3),
+                (13.7, 4.5),
+                (6., 12.2),
+                (5.5, 16.),
+                (8.2, 19.2),
+                (12., 19.5),
+                (18., 13.5),
+            ]);
+        }
+        "Microphone" => {
+            outline(9., 3., 6., 11., 3.);
+            path(&[
+                (5.5, 11.),
+                (5.5, 11.8),
+                (7.4, 16.),
+                (12., 17.8),
+                (16.6, 16.),
+                (18.5, 11.8),
+                (18.5, 11.),
+            ]);
+            path(&[(12., 17.8), (12., 21.)]);
+            path(&[(8.5, 21.), (15.5, 21.)]);
+        }
+        "AI assistant" => {
+            path(&[
+                (11., 3.5),
+                (12.9, 9.6),
+                (19., 11.5),
+                (12.9, 13.4),
+                (11., 19.5),
+                (9.1, 13.4),
+                (3., 11.5),
+                (9.1, 9.6),
+                (11., 3.5),
+            ]);
+            path(&[(18.5, 2.5), (18.5, 7.5)]);
+            path(&[(16., 5.), (21., 5.)]);
         }
         "Messages" => {
             path(&[

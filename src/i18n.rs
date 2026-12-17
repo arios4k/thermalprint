@@ -3641,6 +3641,357 @@ const ES: &[(&str, &str)] = &[
     ("Horizontally", "Horizontalmente"),
     ("Vertically", "Verticalmente"),
     ("Hide this note", "Ocultar esta nota"),
+    (
+        "A message can carry up to 10 files.",
+        "Un mensaje puede llevar hasta 10 archivos.",
+    ),
+    ("AI assistant", "Asistente de IA"),
+    (
+        "AI changes reverted. Ctrl+Z brings them back.",
+        "Cambios de la IA revertidos. Ctrl+Z los recupera.",
+    ),
+    ("AI settings", "Ajustes de IA"),
+    ("API key", "Clave de API"),
+    (
+        "Add a QR code for https://example.com in the bottom right corner",
+        "Añade un código QR de https://example.com en la esquina inferior derecha",
+    ),
+    ("Add another AI", "Añadir otra IA"),
+    ("Advanced", "Avanzado"),
+    ("An AI app on this computer", "Una app de IA en este equipo"),
+    (
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
+        "Adjuntar archivos: imágenes, PDF, texto, CSV, hojas de cálculo o ZPL. También puedes soltarlos en la ventana.",
+    ),
+    (
+        "Center everything and make the title bold",
+        "Centra todo y pon el título en negrita",
+    ),
+    ("Changing the label…", "Cambiando la etiqueta…"),
+    ("Choose what you use", "Elige lo que usas"),
+    ("Choose your AI app", "Elige tu app de IA"),
+    ("Choose", "Elegir"),
+    (
+        "Claude Code, Codex or Gemini CLI, already signed in",
+        "Claude Code, Codex o Gemini CLI, con la sesión ya iniciada",
+    ),
+    ("Close the AI assistant", "Cerrar el asistente de IA"),
+    ("Command", "Comando"),
+    ("Connect your own AI", "Conecta tu propia IA"),
+    ("Connect {name}", "Conectar {name}"),
+    ("Connect", "Conectar"),
+    (
+        "Connected to {name}. The AI assistant is ready.",
+        "Conectado a {name}. El asistente de IA está listo.",
+    ),
+    (
+        "Connected, but there are no models yet. Download a model in your AI program, then press Connect again.",
+        "Conectado, pero todavía no hay modelos. Descarga un modelo en tu programa de IA y pulsa Conectar de nuevo.",
+    ),
+    (
+        "Connected, but your account doesn't offer the model \"{model}\". Open Advanced and choose a model from the list.",
+        "Conectado, pero tu cuenta no ofrece el modelo \"{model}\". Abre Avanzado y elige un modelo de la lista.",
+    ),
+    ("Connecting…", "Conectando…"),
+    ("Copy this reply", "Copiar esta respuesta"),
+    ("Copy", "Copiar"),
+    (
+        "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
+        "Describe una etiqueta con tus palabras y tu IA la crea aquí. Usa el servicio de IA que ya pagas: Claude, OpenAI, Gemini, Grok, un modelo local o una herramienta de IA de línea de comandos. Configura uno y prueba la conexión para activar el chat.",
+    ),
+    (
+        "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
+        "Describe una etiqueta o un cambio… (Intro envía, Mayús+Intro añade una línea)",
+    ),
+    ("Don't print", "No imprimir"),
+    (
+        "Done. The changes are on the label.",
+        "Listo. Los cambios están en la etiqueta.",
+    ),
+    ("Done.", "Listo."),
+    ("Files for the AI", "Archivos para la IA"),
+    (
+        "Found {tool}. The AI assistant is ready.",
+        "Se encontró {tool}. El asistente de IA está listo.",
+    ),
+    ("From Anthropic", "De Anthropic"),
+    ("From Google", "De Google"),
+    ("From xAI", "De xAI"),
+    (
+        "GPT models, including Codex models",
+        "Modelos GPT, incluidos los de Codex",
+    ),
+    ("Get your key", "Consigue tu clave"),
+    ("Local AI or another service", "IA local u otro servicio"),
+    (
+        "Local AI runs on this computer for free; start Ollama or LM Studio and download a model that supports tools first. For other services, enter their address under Advanced.",
+        "La IA local funciona gratis en este equipo; primero abre Ollama o LM Studio y descarga un modelo que admita herramientas. Para otros servicios, escribe su dirección en Avanzado.",
+    ),
+    ("Looking things up…", "Buscando información…"),
+    (
+        "Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042",
+        "Haz una etiqueta de 2 × 1 pulgadas con el nombre del producto y un código de barras Code 128 para SKU-1042",
+    ),
+    (
+        "Make sure it is installed and signed in",
+        "Asegúrate de que está instalada y con la sesión iniciada",
+    ),
+    ("Message to the AI", "Mensaje para la IA"),
+    ("Model", "Modelo"),
+    ("New chat", "Nuevo chat"),
+    (
+        "Ollama, LM Studio, OpenRouter and others",
+        "Ollama, LM Studio, OpenRouter y otros",
+    ),
+    (
+        "Open a terminal, start the app once and sign in with your account. ThermalPrint then uses it with your subscription, with no API key.",
+        "Abre una terminal, inicia la app una vez e inicia sesión con tu cuenta. Después ThermalPrint la usa con tu suscripción, sin clave de API.",
+    ),
+    (
+        "Open the {name} key page",
+        "Abrir la página de claves de {name}",
+    ),
+    ("Paste your key first.", "Primero pega tu clave."),
+    ("Paste your key here", "Pega tu clave aquí"),
+    ("Paste your key", "Pega tu clave"),
+    (
+        "Paste your key, if the service needs one",
+        "Pega tu clave, si el servicio la pide",
+    ),
+    (
+        "Pick the AI you already have an account with. You can add more later.",
+        "Elige la IA en la que ya tienes cuenta. Puedes añadir más después.",
+    ),
+    ("Reading the label…", "Leyendo la etiqueta…"),
+    ("Remove key", "Quitar clave"),
+    ("Remove this AI", "Quitar esta IA"),
+    ("Remove this file", "Quitar este archivo"),
+    (
+        "Requests go to {provider} under your own account and costs.",
+        "Las solicitudes van a {provider} con tu propia cuenta y a tu costo.",
+    ),
+    (
+        "Return the label to how it was before the AI's first change in this chat. Your own edits since then are undone too; Ctrl+Z brings everything back.",
+        "Devuelve la etiqueta a como estaba antes del primer cambio de la IA en este chat. También se deshacen tus propias ediciones desde entonces; Ctrl+Z lo recupera todo.",
+    ),
+    (
+        "Revert all AI changes",
+        "Revertir todos los cambios de la IA",
+    ),
+    ("Saved key {key}", "Clave guardada {key}"),
+    ("Send", "Enviar"),
+    (
+        "Sent {copies} copies to the printer",
+        "Se enviaron {copies} copias a la impresora",
+    ),
+    ("Set up an AI service…", "Configurar un servicio de IA…"),
+    (
+        "Sign in, create a key, and copy it.",
+        "Inicia sesión, crea una clave y cópiala.",
+    ),
+    (
+        "Stop the AI. Changes already made stay on the label.",
+        "Detener la IA. Los cambios ya hechos se quedan en la etiqueta.",
+    ),
+    ("Stop", "Detener"),
+    ("Stopped.", "Detenido."),
+    (
+        "The AI wants to print {copies} copies on {printer}.",
+        "La IA quiere imprimir {copies} copias en {printer}.",
+    ),
+    (
+        "The chat turns on once an AI service passes Test connection",
+        "El chat se activa cuando un servicio de IA supera la prueba de conexión",
+    ),
+    (
+        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
+        "Se elige el modelo recomendado por ti. Después de conectar, Elegir muestra todos los modelos que ofrece tu cuenta.",
+    ),
+    (
+        "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
+        "ThermalPrint no pudo conectar con {address}. Asegúrate de que el programa de IA está abierto e inténtalo de nuevo.",
+    ),
+    (
+        "ThermalPrint couldn't reach {name}. Check your internet connection and try again.",
+        "ThermalPrint no pudo conectar con {name}. Revisa tu conexión a internet e inténtalo de nuevo.",
+    ),
+    (
+        "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
+        "ThermalPrint no pudo iniciar {name}. Instálalo, ábrelo una vez en una terminal para iniciar sesión y pulsa Conectar de nuevo.",
+    ),
+    (
+        "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
+        "ThermalPrint envía la solicitud por la entrada estándar. {mcp_config} es un archivo que conecta el servidor MCP de ThermalPrint, {thermalprint} es el comando de ThermalPrint y {label} es el archivo de la etiqueta.",
+    ),
+    ("Thinking…", "Pensando…"),
+    (
+        "This computer has no password store ThermalPrint can use, so the key is kept only until ThermalPrint closes.",
+        "Este equipo no tiene un almacén de contraseñas que ThermalPrint pueda usar, así que la clave solo se guarda hasta que cierres ThermalPrint.",
+    ),
+    (
+        "This key isn't allowed to use {name} yet. Check the key's permissions or billing on the {name} website.",
+        "Esta clave aún no puede usar {name}. Revisa los permisos de la clave o la facturación en el sitio web de {name}.",
+    ),
+    (
+        "This key isn't valid. Copy it again from the {name} website and paste it here.",
+        "Esta clave no es válida. Cópiala de nuevo desde el sitio web de {name} y pégala aquí.",
+    ),
+    (
+        "This model can't read one of the attached files. Remove the attachment, or choose a model that reads pictures and PDFs. ({name}: {message})",
+        "Este modelo no puede leer uno de los archivos adjuntos. Quita el adjunto o elige un modelo que lea imágenes y PDF. ({name}: {message})",
+    ),
+    ("Try asking:", "Prueba a pedir:"),
+    ("Updated the label", "Se actualizó la etiqueta"),
+    (
+        "Use this AI in the assistant",
+        "Usar esta IA en el asistente",
+    ),
+    (
+        "Waiting for you to confirm printing…",
+        "Esperando a que confirmes la impresión…",
+    ),
+    ("Which AI do you use?", "¿Qué IA usas?"),
+    ("Writing…", "Escribiendo…"),
+    ("Your AI services", "Tus servicios de IA"),
+    (
+        "Your requests and the label go straight from this computer to the AI you choose, under your own account, and that service bills you for what you use. Nothing goes to ThermalPrint. Keys are kept in your system's password store.",
+        "Tus solicitudes y la etiqueta van directamente de este equipo a la IA que elijas, con tu propia cuenta, y ese servicio te cobra lo que uses. Nada pasa por ThermalPrint. Las claves se guardan en el almacén de contraseñas del sistema.",
+    ),
+    (
+        "Your {name} account is out of credit or busy right now. Check your plan on the {name} website, or wait a minute and try again.",
+        "Tu cuenta de {name} no tiene crédito o está ocupada ahora. Revisa tu plan en el sitio web de {name} o espera un minuto e inténtalo de nuevo.",
+    ),
+    ("command line", "línea de comandos"),
+    ("used by the assistant", "usada por el asistente"),
+    ("{name} answered: {message}", "{name} respondió: {message}"),
+    (
+        "{name} doesn't offer the model \"{model}\". Choose another model under Advanced.",
+        "{name} no ofrece el modelo \"{model}\". Elige otro modelo en Avanzado.",
+    ),
+    (
+        "{name} is having trouble right now. Try again in a few minutes.",
+        "{name} tiene problemas ahora mismo. Inténtalo de nuevo en unos minutos.",
+    ),
+    ("✓ Connected and ready.", "✓ Conectado y listo."),
+    (
+        "✓ The assistant uses this AI.",
+        "✓ El asistente usa esta IA.",
+    ),
+    ("Claude (Anthropic)", "Claude (Anthropic)"),
+    ("OpenAI (GPT, Codex models)", "OpenAI (modelos GPT y Codex)"),
+    ("Gemini (Google)", "Gemini (Google)"),
+    ("Grok (xAI)", "Grok (xAI)"),
+    (
+        "OpenAI-compatible or local",
+        "Compatible con OpenAI o local",
+    ),
+    (
+        "AI command line tool",
+        "Herramienta de IA de línea de comandos",
+    ),
+    (
+        "Enter the command that runs the AI tool.",
+        "Escribe el comando que abre la herramienta de IA.",
+    ),
+    ("Choose a model.", "Elige un modelo."),
+    ("Add your API key.", "Añade tu clave de API."),
+    ("Picture", "Imagen"),
+    ("PDF", "PDF"),
+    ("Ask AI", "Pedir a la IA"),
+    (
+        "Open the AI assistant: describe a label in your own words and your own AI makes it",
+        "Abrir el asistente de IA: describe una etiqueta con tus palabras y tu propia IA la crea",
+    ),
+    (
+        "The microphone did not respond.",
+        "El micrófono no respondió.",
+    ),
+    (
+        "The recording is too short. Speak a little longer before pressing Done.",
+        "La grabación es demasiado corta. Habla un poco más antes de pulsar Listo.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in System Settings → Privacy & Security → Microphone, and that the right microphone is chosen in System Settings → Sound.",
+        "No se grabó ningún sonido. Comprueba que ThermalPrint puede usar el micrófono en Ajustes del Sistema → Privacidad y seguridad → Micrófono, y que el micrófono correcto está elegido en Ajustes del Sistema → Sonido.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in Settings → Privacy & security → Microphone, and that the right microphone is chosen in Settings → System → Sound.",
+        "No se grabó ningún sonido. Comprueba que ThermalPrint puede usar el micrófono en Configuración → Privacidad y seguridad → Micrófono, y que el micrófono correcto está elegido en Configuración → Sistema → Sonido.",
+    ),
+    (
+        "No sound was recorded. Check that the microphone is on and chosen as the input in your system's sound settings.",
+        "No se grabó ningún sonido. Comprueba que el micrófono está encendido y elegido como entrada en los ajustes de sonido del sistema.",
+    ),
+    (
+        "No words were recognized. Try again a little closer to the microphone.",
+        "No se reconoció ninguna palabra. Inténtalo de nuevo un poco más cerca del micrófono.",
+    ),
+    (
+        "No microphone was found. Connect one, or choose it as the input in your system's sound settings.",
+        "No se encontró ningún micrófono. Conecta uno o elígelo como entrada en los ajustes de sonido del sistema.",
+    ),
+    (
+        "The microphone could not be opened.",
+        "No se pudo abrir el micrófono.",
+    ),
+    (
+        "The sound system could not be reached. Voice typing needs PipeWire or PulseAudio, which most Linux desktops use. In the Snap, also run: sudo snap connect thermalprint:audio-record",
+        "No se pudo conectar con el sistema de sonido. El dictado por voz necesita PipeWire o PulseAudio, que usan la mayoría de escritorios Linux. En el Snap, ejecuta también: sudo snap connect thermalprint:audio-record",
+    ),
+    ("■ Done {time}", "■ Listo {time}"),
+    (
+        "Stop recording and write down what you said. Escape throws the recording away.",
+        "Detén la grabación y escribe lo que dijiste. Escape descarta la grabación.",
+    ),
+    ("Writing down what you said…", "Escribiendo lo que dijiste…"),
+    (
+        "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
+        "Dicta tu mensaje en lugar de escribirlo. Lo que dices se envía a {name} para convertirlo en texto, y puedes revisarlo antes de enviarlo.",
+    ),
+    (
+        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
+        "El dictado por voz necesita OpenAI, Gemini o Grok conectado, o un servicio compatible con OpenAI con un modelo de voz. Claude y las herramientas de IA de línea de comandos no convierten voz en texto. Añade uno en Ajustes de IA; el chat puede seguir usando tu IA actual.",
+    ),
+    ("Speech model", "Modelo de voz"),
+    (
+        "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
+        "Para el dictado por voz: el modelo que convierte la voz en texto. Déjalo vacío para usar el predeterminado de OpenAI; en otros servicios, escribe uno que ofrezcan para activar el dictado.",
+    ),
+    (
+        "Voice typing: {name} turns what you say into text.",
+        "Dictado por voz: {name} convierte lo que dices en texto.",
+    ),
+    (
+        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
+        "Dictado por voz: conecta OpenAI, Gemini o Grok para dictar tus mensajes. Claude y las herramientas de IA de línea de comandos no convierten voz en texto.",
+    ),
+    (
+        "Changed the label settings",
+        "Se cambió la configuración de la etiqueta",
+    ),
+    (
+        "Started a new label: {name} ({size})",
+        "Nueva etiqueta: {name} ({size})",
+    ),
+    ("Added {names}", "Se añadió {names}"),
+    ("Changed {names}", "Se cambió {names}"),
+    ("Removed {names}", "Se quitó {names}"),
+    ("Moved {names}", "Se movió {names}"),
+    ("Aligned {names}", "Se alineó {names}"),
+    ("Spaced out {names}", "Se distribuyó {names}"),
+    (
+        "FRAGILE · HANDLE WITH CARE",
+        "FRÁGIL · MANIPULAR CON CUIDADO",
+    ),
+    (
+        "Make the order number bold, and turn the bottom line into a FRAGILE warning in a box.",
+        "Pon el número de pedido en negrita y convierte la línea de abajo en un aviso de FRÁGIL dentro de un recuadro.",
+    ),
+    (
+        "Done. The order line is bold, and the bottom line now reads FRAGILE · HANDLE WITH CARE in 11 pt bold, inside a box across the label. The barcode and the address didn't move. Want me to print one?",
+        "Listo. La línea del pedido está en negrita y la de abajo ahora dice FRÁGIL · MANIPULAR CON CUIDADO en negrita de 11 pt, dentro de un recuadro a lo ancho de la etiqueta. El código de barras y la dirección no se movieron. ¿Quieres que imprima una?",
+    ),
+    ("Print 3 copies", "Imprime 3 copias"),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -7012,6 +7363,357 @@ const DE: &[(&str, &str)] = &[
     ("Horizontally", "Horizontal"),
     ("Vertically", "Vertikal"),
     ("Hide this note", "Diesen Hinweis ausblenden"),
+    (
+        "A message can carry up to 10 files.",
+        "Eine Nachricht kann bis zu 10 Dateien enthalten.",
+    ),
+    ("AI assistant", "KI-Assistent"),
+    (
+        "AI changes reverted. Ctrl+Z brings them back.",
+        "KI-Änderungen zurückgenommen. Strg+Z stellt sie wieder her.",
+    ),
+    ("AI settings", "KI-Einstellungen"),
+    ("API key", "API-Schlüssel"),
+    (
+        "Add a QR code for https://example.com in the bottom right corner",
+        "Füge unten rechts einen QR-Code für https://example.com hinzu",
+    ),
+    ("Add another AI", "Weitere KI hinzufügen"),
+    ("Advanced", "Erweitert"),
+    (
+        "An AI app on this computer",
+        "Eine KI-App auf diesem Computer",
+    ),
+    (
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
+        "Dateien anhängen: Bilder, PDFs, Text, CSV, Tabellen oder ZPL. Du kannst Dateien auch ins Fenster ziehen.",
+    ),
+    (
+        "Center everything and make the title bold",
+        "Zentriere alles und setze den Titel fett",
+    ),
+    ("Changing the label…", "Etikett wird geändert…"),
+    ("Choose what you use", "Wähle, was du verwendest"),
+    ("Choose your AI app", "Wähle deine KI-App"),
+    ("Choose", "Auswählen"),
+    (
+        "Claude Code, Codex or Gemini CLI, already signed in",
+        "Claude Code, Codex oder Gemini CLI, bereits angemeldet",
+    ),
+    ("Close the AI assistant", "KI-Assistent schließen"),
+    ("Command", "Befehl"),
+    ("Connect your own AI", "Verbinde deine eigene KI"),
+    ("Connect {name}", "{name} verbinden"),
+    ("Connect", "Verbinden"),
+    (
+        "Connected to {name}. The AI assistant is ready.",
+        "Mit {name} verbunden. Der KI-Assistent ist bereit.",
+    ),
+    (
+        "Connected, but there are no models yet. Download a model in your AI program, then press Connect again.",
+        "Verbunden, aber es gibt noch keine Modelle. Lade in deinem KI-Programm ein Modell herunter und klicke erneut auf Verbinden.",
+    ),
+    (
+        "Connected, but your account doesn't offer the model \"{model}\". Open Advanced and choose a model from the list.",
+        "Verbunden, aber dein Konto bietet das Modell \"{model}\" nicht an. Öffne Erweitert und wähle ein Modell aus der Liste.",
+    ),
+    ("Connecting…", "Verbindung wird hergestellt…"),
+    ("Copy this reply", "Diese Antwort kopieren"),
+    ("Copy", "Kopieren"),
+    (
+        "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
+        "Beschreibe ein Etikett mit deinen eigenen Worten, und deine KI erstellt es hier. Nutze den KI-Dienst, für den du schon bezahlst: Claude, OpenAI, Gemini, Grok, ein lokales Modell oder ein KI-Befehlszeilenwerkzeug. Richte einen ein und teste die Verbindung, um den Chat einzuschalten.",
+    ),
+    (
+        "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
+        "Beschreibe ein Etikett oder eine Änderung… (Eingabe sendet, Umschalt+Eingabe fügt eine Zeile ein)",
+    ),
+    ("Don't print", "Nicht drucken"),
+    (
+        "Done. The changes are on the label.",
+        "Fertig. Die Änderungen sind auf dem Etikett.",
+    ),
+    ("Done.", "Fertig."),
+    ("Files for the AI", "Dateien für die KI"),
+    (
+        "Found {tool}. The AI assistant is ready.",
+        "{tool} gefunden. Der KI-Assistent ist bereit.",
+    ),
+    ("From Anthropic", "Von Anthropic"),
+    ("From Google", "Von Google"),
+    ("From xAI", "Von xAI"),
+    (
+        "GPT models, including Codex models",
+        "GPT-Modelle, auch Codex-Modelle",
+    ),
+    ("Get your key", "Hol dir deinen Schlüssel"),
+    (
+        "Local AI or another service",
+        "Lokale KI oder anderer Dienst",
+    ),
+    (
+        "Local AI runs on this computer for free; start Ollama or LM Studio and download a model that supports tools first. For other services, enter their address under Advanced.",
+        "Lokale KI läuft kostenlos auf diesem Computer; starte zuerst Ollama oder LM Studio und lade ein Modell herunter, das Werkzeuge unterstützt. Für andere Dienste gib ihre Adresse unter Erweitert ein.",
+    ),
+    ("Looking things up…", "Informationen werden gesucht…"),
+    (
+        "Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042",
+        "Erstelle ein Etikett mit 2 × 1 Zoll mit dem Produktnamen und einem Code-128-Barcode für SKU-1042",
+    ),
+    (
+        "Make sure it is installed and signed in",
+        "Stelle sicher, dass sie installiert und angemeldet ist",
+    ),
+    ("Message to the AI", "Nachricht an die KI"),
+    ("Model", "Modell"),
+    ("New chat", "Neuer Chat"),
+    (
+        "Ollama, LM Studio, OpenRouter and others",
+        "Ollama, LM Studio, OpenRouter und andere",
+    ),
+    (
+        "Open a terminal, start the app once and sign in with your account. ThermalPrint then uses it with your subscription, with no API key.",
+        "Öffne ein Terminal, starte die App einmal und melde dich mit deinem Konto an. Danach nutzt ThermalPrint sie mit deinem Abo, ohne API-Schlüssel.",
+    ),
+    (
+        "Open the {name} key page",
+        "Schlüsselseite von {name} öffnen",
+    ),
+    ("Paste your key first.", "Füge zuerst deinen Schlüssel ein."),
+    ("Paste your key here", "Schlüssel hier einfügen"),
+    ("Paste your key", "Füge deinen Schlüssel ein"),
+    (
+        "Paste your key, if the service needs one",
+        "Füge deinen Schlüssel ein, falls der Dienst einen braucht",
+    ),
+    (
+        "Pick the AI you already have an account with. You can add more later.",
+        "Wähle die KI, bei der du schon ein Konto hast. Weitere kannst du später hinzufügen.",
+    ),
+    ("Reading the label…", "Etikett wird gelesen…"),
+    ("Remove key", "Schlüssel entfernen"),
+    ("Remove this AI", "Diese KI entfernen"),
+    ("Remove this file", "Diese Datei entfernen"),
+    (
+        "Requests go to {provider} under your own account and costs.",
+        "Anfragen gehen an {provider}, über dein eigenes Konto und auf deine Kosten.",
+    ),
+    (
+        "Return the label to how it was before the AI's first change in this chat. Your own edits since then are undone too; Ctrl+Z brings everything back.",
+        "Setzt das Etikett auf den Stand vor der ersten KI-Änderung in diesem Chat zurück. Deine eigenen Änderungen seitdem werden ebenfalls rückgängig gemacht; Strg+Z stellt alles wieder her.",
+    ),
+    ("Revert all AI changes", "Alle KI-Änderungen zurücknehmen"),
+    ("Saved key {key}", "Gespeicherter Schlüssel {key}"),
+    ("Send", "Senden"),
+    (
+        "Sent {copies} copies to the printer",
+        "{copies} Kopien an den Drucker gesendet",
+    ),
+    ("Set up an AI service…", "KI-Dienst einrichten…"),
+    (
+        "Sign in, create a key, and copy it.",
+        "Melde dich an, erstelle einen Schlüssel und kopiere ihn.",
+    ),
+    (
+        "Stop the AI. Changes already made stay on the label.",
+        "KI anhalten. Bereits vorgenommene Änderungen bleiben auf dem Etikett.",
+    ),
+    ("Stop", "Anhalten"),
+    ("Stopped.", "Angehalten."),
+    (
+        "The AI wants to print {copies} copies on {printer}.",
+        "Die KI möchte {copies} Kopien auf {printer} drucken.",
+    ),
+    (
+        "The chat turns on once an AI service passes Test connection",
+        "Der Chat wird aktiv, sobald ein KI-Dienst den Verbindungstest besteht",
+    ),
+    (
+        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
+        "Das empfohlene Modell ist schon ausgewählt. Nach dem Verbinden zeigt Auswählen alle Modelle deines Kontos.",
+    ),
+    (
+        "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
+        "ThermalPrint konnte {address} nicht erreichen. Stelle sicher, dass das KI-Programm läuft, und versuche es erneut.",
+    ),
+    (
+        "ThermalPrint couldn't reach {name}. Check your internet connection and try again.",
+        "ThermalPrint konnte {name} nicht erreichen. Prüfe deine Internetverbindung und versuche es erneut.",
+    ),
+    (
+        "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
+        "ThermalPrint konnte {name} nicht starten. Installiere es, öffne es einmal in einem Terminal, um dich anzumelden, und klicke dann erneut auf Verbinden.",
+    ),
+    (
+        "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
+        "ThermalPrint sendet die Anfrage über die Standardeingabe. {mcp_config} ist eine Datei, die den MCP-Server von ThermalPrint verbindet, {thermalprint} ist der ThermalPrint-Befehl und {label} die Etikettendatei.",
+    ),
+    ("Thinking…", "Denkt nach…"),
+    (
+        "This computer has no password store ThermalPrint can use, so the key is kept only until ThermalPrint closes.",
+        "Dieser Computer hat keinen Passwortspeicher, den ThermalPrint nutzen kann, daher wird der Schlüssel nur bis zum Schließen von ThermalPrint behalten.",
+    ),
+    (
+        "This key isn't allowed to use {name} yet. Check the key's permissions or billing on the {name} website.",
+        "Dieser Schlüssel darf {name} noch nicht nutzen. Prüfe die Berechtigungen des Schlüssels oder die Abrechnung auf der Website von {name}.",
+    ),
+    (
+        "This key isn't valid. Copy it again from the {name} website and paste it here.",
+        "Dieser Schlüssel ist ungültig. Kopiere ihn erneut von der Website von {name} und füge ihn hier ein.",
+    ),
+    (
+        "This model can't read one of the attached files. Remove the attachment, or choose a model that reads pictures and PDFs. ({name}: {message})",
+        "Dieses Modell kann eine der angehängten Dateien nicht lesen. Entferne den Anhang oder wähle ein Modell, das Bilder und PDFs liest. ({name}: {message})",
+    ),
+    ("Try asking:", "Probiere zum Beispiel:"),
+    ("Updated the label", "Etikett aktualisiert"),
+    (
+        "Use this AI in the assistant",
+        "Diese KI im Assistenten verwenden",
+    ),
+    (
+        "Waiting for you to confirm printing…",
+        "Warte auf deine Bestätigung zum Drucken…",
+    ),
+    ("Which AI do you use?", "Welche KI verwendest du?"),
+    ("Writing…", "Schreibt…"),
+    ("Your AI services", "Deine KI-Dienste"),
+    (
+        "Your requests and the label go straight from this computer to the AI you choose, under your own account, and that service bills you for what you use. Nothing goes to ThermalPrint. Keys are kept in your system's password store.",
+        "Deine Anfragen und das Etikett gehen direkt von diesem Computer an die gewählte KI, über dein eigenes Konto, und dieser Dienst berechnet dir, was du nutzt. Nichts geht an ThermalPrint. Schlüssel werden im Passwortspeicher deines Systems aufbewahrt.",
+    ),
+    (
+        "Your {name} account is out of credit or busy right now. Check your plan on the {name} website, or wait a minute and try again.",
+        "Dein {name}-Konto hat kein Guthaben mehr oder ist gerade ausgelastet. Prüfe deinen Tarif auf der Website von {name} oder warte eine Minute und versuche es erneut.",
+    ),
+    ("command line", "Befehlszeile"),
+    ("used by the assistant", "vom Assistenten verwendet"),
+    ("{name} answered: {message}", "{name} antwortete: {message}"),
+    (
+        "{name} doesn't offer the model \"{model}\". Choose another model under Advanced.",
+        "{name} bietet das Modell \"{model}\" nicht an. Wähle unter Erweitert ein anderes Modell.",
+    ),
+    (
+        "{name} is having trouble right now. Try again in a few minutes.",
+        "{name} hat gerade Probleme. Versuche es in ein paar Minuten erneut.",
+    ),
+    ("✓ Connected and ready.", "✓ Verbunden und bereit."),
+    (
+        "✓ The assistant uses this AI.",
+        "✓ Der Assistent verwendet diese KI.",
+    ),
+    ("Claude (Anthropic)", "Claude (Anthropic)"),
+    (
+        "OpenAI (GPT, Codex models)",
+        "OpenAI (GPT- und Codex-Modelle)",
+    ),
+    ("Gemini (Google)", "Gemini (Google)"),
+    ("Grok (xAI)", "Grok (xAI)"),
+    ("OpenAI-compatible or local", "OpenAI-kompatibel oder lokal"),
+    ("AI command line tool", "KI-Befehlszeilenwerkzeug"),
+    (
+        "Enter the command that runs the AI tool.",
+        "Gib den Befehl ein, der das KI-Werkzeug startet.",
+    ),
+    ("Choose a model.", "Wähle ein Modell."),
+    ("Add your API key.", "Füge deinen API-Schlüssel hinzu."),
+    ("Picture", "Bild"),
+    ("PDF", "PDF"),
+    ("Ask AI", "KI fragen"),
+    (
+        "Open the AI assistant: describe a label in your own words and your own AI makes it",
+        "KI-Assistent öffnen: Beschreibe ein Etikett mit deinen Worten, und deine eigene KI erstellt es",
+    ),
+    (
+        "The microphone did not respond.",
+        "Das Mikrofon hat nicht reagiert.",
+    ),
+    (
+        "The recording is too short. Speak a little longer before pressing Done.",
+        "Die Aufnahme ist zu kurz. Sprich etwas länger, bevor du auf Fertig klickst.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in System Settings → Privacy & Security → Microphone, and that the right microphone is chosen in System Settings → Sound.",
+        "Es wurde kein Ton aufgenommen. Prüfe, ob ThermalPrint das Mikrofon unter Systemeinstellungen → Datenschutz & Sicherheit → Mikrofon verwenden darf und ob unter Systemeinstellungen → Ton das richtige Mikrofon ausgewählt ist.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in Settings → Privacy & security → Microphone, and that the right microphone is chosen in Settings → System → Sound.",
+        "Es wurde kein Ton aufgenommen. Prüfe, ob ThermalPrint das Mikrofon unter Einstellungen → Datenschutz und Sicherheit → Mikrofon verwenden darf und ob unter Einstellungen → System → Sound das richtige Mikrofon ausgewählt ist.",
+    ),
+    (
+        "No sound was recorded. Check that the microphone is on and chosen as the input in your system's sound settings.",
+        "Es wurde kein Ton aufgenommen. Prüfe, ob das Mikrofon eingeschaltet und in den Toneinstellungen deines Systems als Eingang ausgewählt ist.",
+    ),
+    (
+        "No words were recognized. Try again a little closer to the microphone.",
+        "Es wurden keine Wörter erkannt. Versuche es etwas näher am Mikrofon noch einmal.",
+    ),
+    (
+        "No microphone was found. Connect one, or choose it as the input in your system's sound settings.",
+        "Es wurde kein Mikrofon gefunden. Schließe eines an oder wähle es in den Toneinstellungen deines Systems als Eingang aus.",
+    ),
+    (
+        "The microphone could not be opened.",
+        "Das Mikrofon konnte nicht geöffnet werden.",
+    ),
+    (
+        "The sound system could not be reached. Voice typing needs PipeWire or PulseAudio, which most Linux desktops use. In the Snap, also run: sudo snap connect thermalprint:audio-record",
+        "Das Soundsystem ist nicht erreichbar. Spracheingabe braucht PipeWire oder PulseAudio, die die meisten Linux-Desktops verwenden. Im Snap führe außerdem aus: sudo snap connect thermalprint:audio-record",
+    ),
+    ("■ Done {time}", "■ Fertig {time}"),
+    (
+        "Stop recording and write down what you said. Escape throws the recording away.",
+        "Aufnahme beenden und das Gesagte aufschreiben. Escape verwirft die Aufnahme.",
+    ),
+    (
+        "Writing down what you said…",
+        "Das Gesagte wird aufgeschrieben…",
+    ),
+    (
+        "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
+        "Diktiere deine Nachricht, statt sie zu tippen. Was du sagst, geht an {name}, um es in Text umzuwandeln, und du kannst es vor dem Senden prüfen.",
+    ),
+    (
+        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
+        "Spracheingabe braucht ein verbundenes OpenAI, Gemini oder Grok oder einen OpenAI-kompatiblen Dienst mit Sprachmodell. Claude und KI-Befehlszeilentools können Sprache nicht in Text umwandeln. Füge einen in den KI-Einstellungen hinzu; der Chat kann weiter deine jetzige KI nutzen.",
+    ),
+    ("Speech model", "Sprachmodell"),
+    (
+        "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
+        "Für die Spracheingabe: das Modell, das Sprache in Text umwandelt. Leer lassen für den Standard von OpenAI; bei anderen Diensten eines eintragen, das sie anbieten, um die Spracheingabe einzuschalten.",
+    ),
+    (
+        "Voice typing: {name} turns what you say into text.",
+        "Spracheingabe: {name} wandelt das Gesagte in Text um.",
+    ),
+    (
+        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
+        "Spracheingabe: Verbinde OpenAI, Gemini oder Grok, um Nachrichten zu diktieren. Claude und KI-Befehlszeilentools können Sprache nicht in Text umwandeln.",
+    ),
+    (
+        "Changed the label settings",
+        "Etiketteinstellungen geändert",
+    ),
+    (
+        "Started a new label: {name} ({size})",
+        "Neues Etikett: {name} ({size})",
+    ),
+    ("Added {names}", "Hinzugefügt: {names}"),
+    ("Changed {names}", "Geändert: {names}"),
+    ("Removed {names}", "Entfernt: {names}"),
+    ("Moved {names}", "Verschoben: {names}"),
+    ("Aligned {names}", "Ausgerichtet: {names}"),
+    ("Spaced out {names}", "Gleichmäßig verteilt: {names}"),
+    ("FRAGILE · HANDLE WITH CARE", "ZERBRECHLICH · VORSICHT"),
+    (
+        "Make the order number bold, and turn the bottom line into a FRAGILE warning in a box.",
+        "Setze die Bestellnummer fett und mach aus der unteren Zeile einen ZERBRECHLICH-Hinweis in einem Kasten.",
+    ),
+    (
+        "Done. The order line is bold, and the bottom line now reads FRAGILE · HANDLE WITH CARE in 11 pt bold, inside a box across the label. The barcode and the address didn't move. Want me to print one?",
+        "Erledigt. Die Bestellzeile ist fett, und unten steht jetzt ZERBRECHLICH · VORSICHT in 11 pt fett, in einem Kasten über die ganze Breite. Barcode und Adresse sind unverändert. Soll ich eines drucken?",
+    ),
+    ("Print 3 copies", "Drucke 3 Kopien"),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -10473,6 +11175,360 @@ const FR: &[(&str, &str)] = &[
     ("Horizontally", "Horizontalement"),
     ("Vertically", "Verticalement"),
     ("Hide this note", "Masquer cette note"),
+    (
+        "A message can carry up to 10 files.",
+        "Un message peut contenir jusqu’à 10 fichiers.",
+    ),
+    ("AI assistant", "Assistant IA"),
+    (
+        "AI changes reverted. Ctrl+Z brings them back.",
+        "Modifications de l’IA annulées. Ctrl+Z les rétablit.",
+    ),
+    ("AI settings", "Réglages IA"),
+    ("API key", "Clé API"),
+    (
+        "Add a QR code for https://example.com in the bottom right corner",
+        "Ajoute un QR code vers https://example.com dans le coin inférieur droit",
+    ),
+    ("Add another AI", "Ajouter une autre IA"),
+    ("Advanced", "Avancé"),
+    (
+        "An AI app on this computer",
+        "Une app d’IA sur cet ordinateur",
+    ),
+    (
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
+        "Joindre des fichiers : images, PDF, texte, CSV, tableurs ou ZPL. Vous pouvez aussi les déposer sur la fenêtre.",
+    ),
+    (
+        "Center everything and make the title bold",
+        "Centre tout et mets le titre en gras",
+    ),
+    ("Changing the label…", "Modification de l’étiquette…"),
+    ("Choose what you use", "Choisissez ce que vous utilisez"),
+    ("Choose your AI app", "Choisissez votre app d’IA"),
+    ("Choose", "Choisir"),
+    (
+        "Claude Code, Codex or Gemini CLI, already signed in",
+        "Claude Code, Codex ou Gemini CLI, déjà connecté",
+    ),
+    ("Close the AI assistant", "Fermer l’assistant IA"),
+    ("Command", "Commande"),
+    ("Connect your own AI", "Connectez votre propre IA"),
+    ("Connect {name}", "Connecter {name}"),
+    ("Connect", "Connecter"),
+    (
+        "Connected to {name}. The AI assistant is ready.",
+        "Connecté à {name}. L’assistant IA est prêt.",
+    ),
+    (
+        "Connected, but there are no models yet. Download a model in your AI program, then press Connect again.",
+        "Connecté, mais aucun modèle pour l’instant. Téléchargez un modèle dans votre programme d’IA, puis appuyez de nouveau sur Connecter.",
+    ),
+    (
+        "Connected, but your account doesn't offer the model \"{model}\". Open Advanced and choose a model from the list.",
+        "Connecté, mais votre compte ne propose pas le modèle \"{model}\". Ouvrez Avancé et choisissez un modèle dans la liste.",
+    ),
+    ("Connecting…", "Connexion…"),
+    ("Copy this reply", "Copier cette réponse"),
+    ("Copy", "Copier"),
+    (
+        "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
+        "Décrivez une étiquette avec vos mots et votre IA la crée ici. Utilisez le service d’IA que vous payez déjà : Claude, OpenAI, Gemini, Grok, un modèle local ou un outil d’IA en ligne de commande. Configurez-en un et testez la connexion pour activer le chat.",
+    ),
+    (
+        "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
+        "Décrivez une étiquette ou une modification… (Entrée envoie, Maj+Entrée ajoute une ligne)",
+    ),
+    ("Don't print", "Ne pas imprimer"),
+    (
+        "Done. The changes are on the label.",
+        "Terminé. Les modifications sont sur l’étiquette.",
+    ),
+    ("Done.", "Terminé."),
+    ("Files for the AI", "Fichiers pour l’IA"),
+    (
+        "Found {tool}. The AI assistant is ready.",
+        "{tool} trouvé. L’assistant IA est prêt.",
+    ),
+    ("From Anthropic", "D’Anthropic"),
+    ("From Google", "De Google"),
+    ("From xAI", "De xAI"),
+    (
+        "GPT models, including Codex models",
+        "Modèles GPT, y compris les modèles Codex",
+    ),
+    ("Get your key", "Obtenez votre clé"),
+    ("Local AI or another service", "IA locale ou autre service"),
+    (
+        "Local AI runs on this computer for free; start Ollama or LM Studio and download a model that supports tools first. For other services, enter their address under Advanced.",
+        "L’IA locale fonctionne gratuitement sur cet ordinateur ; lancez d’abord Ollama ou LM Studio et téléchargez un modèle qui prend en charge les outils. Pour d’autres services, saisissez leur adresse dans Avancé.",
+    ),
+    ("Looking things up…", "Recherche en cours…"),
+    (
+        "Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042",
+        "Crée une étiquette de 2 × 1 pouces avec le nom du produit et un code-barres Code 128 pour SKU-1042",
+    ),
+    (
+        "Make sure it is installed and signed in",
+        "Vérifiez qu’elle est installée et connectée",
+    ),
+    ("Message to the AI", "Message pour l’IA"),
+    ("Model", "Modèle"),
+    ("New chat", "Nouvelle conversation"),
+    (
+        "Ollama, LM Studio, OpenRouter and others",
+        "Ollama, LM Studio, OpenRouter et d’autres",
+    ),
+    (
+        "Open a terminal, start the app once and sign in with your account. ThermalPrint then uses it with your subscription, with no API key.",
+        "Ouvrez un terminal, lancez l’app une fois et connectez-vous avec votre compte. ThermalPrint l’utilise ensuite avec votre abonnement, sans clé API.",
+    ),
+    (
+        "Open the {name} key page",
+        "Ouvrir la page des clés de {name}",
+    ),
+    ("Paste your key first.", "Collez d’abord votre clé."),
+    ("Paste your key here", "Collez votre clé ici"),
+    ("Paste your key", "Collez votre clé"),
+    (
+        "Paste your key, if the service needs one",
+        "Collez votre clé, si le service en demande une",
+    ),
+    (
+        "Pick the AI you already have an account with. You can add more later.",
+        "Choisissez l’IA pour laquelle vous avez déjà un compte. Vous pourrez en ajouter d’autres plus tard.",
+    ),
+    ("Reading the label…", "Lecture de l’étiquette…"),
+    ("Remove key", "Supprimer la clé"),
+    ("Remove this AI", "Supprimer cette IA"),
+    ("Remove this file", "Retirer ce fichier"),
+    (
+        "Requests go to {provider} under your own account and costs.",
+        "Les demandes vont à {provider}, avec votre propre compte et à vos frais.",
+    ),
+    (
+        "Return the label to how it was before the AI's first change in this chat. Your own edits since then are undone too; Ctrl+Z brings everything back.",
+        "Remet l’étiquette dans l’état où elle était avant la première modification de l’IA dans cette conversation. Vos propres modifications depuis sont aussi annulées ; Ctrl+Z rétablit tout.",
+    ),
+    (
+        "Revert all AI changes",
+        "Annuler toutes les modifications de l’IA",
+    ),
+    ("Saved key {key}", "Clé enregistrée {key}"),
+    ("Send", "Envoyer"),
+    (
+        "Sent {copies} copies to the printer",
+        "{copies} copies envoyées à l’imprimante",
+    ),
+    ("Set up an AI service…", "Configurer un service d’IA…"),
+    (
+        "Sign in, create a key, and copy it.",
+        "Connectez-vous, créez une clé et copiez-la.",
+    ),
+    (
+        "Stop the AI. Changes already made stay on the label.",
+        "Arrêter l’IA. Les modifications déjà faites restent sur l’étiquette.",
+    ),
+    ("Stop", "Arrêter"),
+    ("Stopped.", "Arrêté."),
+    (
+        "The AI wants to print {copies} copies on {printer}.",
+        "L’IA veut imprimer {copies} copies sur {printer}.",
+    ),
+    (
+        "The chat turns on once an AI service passes Test connection",
+        "Le chat s’active dès qu’un service d’IA réussit le test de connexion",
+    ),
+    (
+        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
+        "Le modèle recommandé est choisi pour vous. Après la connexion, Choisir liste tous les modèles de votre compte.",
+    ),
+    (
+        "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
+        "ThermalPrint n’a pas pu joindre {address}. Vérifiez que le programme d’IA est lancé, puis réessayez.",
+    ),
+    (
+        "ThermalPrint couldn't reach {name}. Check your internet connection and try again.",
+        "ThermalPrint n’a pas pu joindre {name}. Vérifiez votre connexion Internet et réessayez.",
+    ),
+    (
+        "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
+        "ThermalPrint n’a pas pu lancer {name}. Installez-le, ouvrez-le une fois dans un terminal pour vous connecter, puis appuyez de nouveau sur Connecter.",
+    ),
+    (
+        "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
+        "ThermalPrint envoie la demande sur l’entrée standard. {mcp_config} est un fichier qui connecte le serveur MCP de ThermalPrint, {thermalprint} est la commande ThermalPrint et {label} le fichier de l’étiquette.",
+    ),
+    ("Thinking…", "Réflexion…"),
+    (
+        "This computer has no password store ThermalPrint can use, so the key is kept only until ThermalPrint closes.",
+        "Cet ordinateur n’a pas de trousseau de mots de passe utilisable par ThermalPrint ; la clé n’est donc gardée que jusqu’à la fermeture de ThermalPrint.",
+    ),
+    (
+        "This key isn't allowed to use {name} yet. Check the key's permissions or billing on the {name} website.",
+        "Cette clé n’a pas encore le droit d’utiliser {name}. Vérifiez ses autorisations ou la facturation sur le site de {name}.",
+    ),
+    (
+        "This key isn't valid. Copy it again from the {name} website and paste it here.",
+        "Cette clé n’est pas valide. Copiez-la de nouveau depuis le site de {name} et collez-la ici.",
+    ),
+    (
+        "This model can't read one of the attached files. Remove the attachment, or choose a model that reads pictures and PDFs. ({name}: {message})",
+        "Ce modèle ne peut pas lire l’un des fichiers joints. Retirez la pièce jointe ou choisissez un modèle qui lit les images et les PDF. ({name} : {message})",
+    ),
+    ("Try asking:", "Essayez par exemple :"),
+    ("Updated the label", "Étiquette mise à jour"),
+    (
+        "Use this AI in the assistant",
+        "Utiliser cette IA dans l’assistant",
+    ),
+    (
+        "Waiting for you to confirm printing…",
+        "En attente de votre confirmation d’impression…",
+    ),
+    ("Which AI do you use?", "Quelle IA utilisez-vous ?"),
+    ("Writing…", "Rédaction…"),
+    ("Your AI services", "Vos services d’IA"),
+    (
+        "Your requests and the label go straight from this computer to the AI you choose, under your own account, and that service bills you for what you use. Nothing goes to ThermalPrint. Keys are kept in your system's password store.",
+        "Vos demandes et l’étiquette partent directement de cet ordinateur vers l’IA choisie, avec votre propre compte, et ce service vous facture ce que vous utilisez. Rien ne passe par ThermalPrint. Les clés sont conservées dans le trousseau de votre système.",
+    ),
+    (
+        "Your {name} account is out of credit or busy right now. Check your plan on the {name} website, or wait a minute and try again.",
+        "Votre compte {name} n’a plus de crédit ou est occupé. Vérifiez votre forfait sur le site de {name}, ou attendez une minute et réessayez.",
+    ),
+    ("command line", "ligne de commande"),
+    ("used by the assistant", "utilisée par l’assistant"),
+    ("{name} answered: {message}", "{name} a répondu : {message}"),
+    (
+        "{name} doesn't offer the model \"{model}\". Choose another model under Advanced.",
+        "{name} ne propose pas le modèle \"{model}\". Choisissez un autre modèle dans Avancé.",
+    ),
+    (
+        "{name} is having trouble right now. Try again in a few minutes.",
+        "{name} rencontre des difficultés. Réessayez dans quelques minutes.",
+    ),
+    ("✓ Connected and ready.", "✓ Connecté et prêt."),
+    (
+        "✓ The assistant uses this AI.",
+        "✓ L’assistant utilise cette IA.",
+    ),
+    ("Claude (Anthropic)", "Claude (Anthropic)"),
+    (
+        "OpenAI (GPT, Codex models)",
+        "OpenAI (modèles GPT et Codex)",
+    ),
+    ("Gemini (Google)", "Gemini (Google)"),
+    ("Grok (xAI)", "Grok (xAI)"),
+    ("OpenAI-compatible or local", "Compatible OpenAI ou locale"),
+    ("AI command line tool", "Outil d’IA en ligne de commande"),
+    (
+        "Enter the command that runs the AI tool.",
+        "Saisissez la commande qui lance l’outil d’IA.",
+    ),
+    ("Choose a model.", "Choisissez un modèle."),
+    ("Add your API key.", "Ajoutez votre clé API."),
+    ("Picture", "Image"),
+    ("PDF", "PDF"),
+    ("Ask AI", "Demander à l’IA"),
+    (
+        "Open the AI assistant: describe a label in your own words and your own AI makes it",
+        "Ouvrir l’assistant IA : décrivez une étiquette avec vos mots et votre propre IA la crée",
+    ),
+    (
+        "The microphone did not respond.",
+        "Le micro n’a pas répondu.",
+    ),
+    (
+        "The recording is too short. Speak a little longer before pressing Done.",
+        "L’enregistrement est trop court. Parlez un peu plus longtemps avant d’appuyer sur Terminé.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in System Settings → Privacy & Security → Microphone, and that the right microphone is chosen in System Settings → Sound.",
+        "Aucun son n’a été enregistré. Vérifiez que ThermalPrint peut utiliser le micro dans Réglages Système → Confidentialité et sécurité → Micro, et que le bon micro est choisi dans Réglages Système → Son.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in Settings → Privacy & security → Microphone, and that the right microphone is chosen in Settings → System → Sound.",
+        "Aucun son n’a été enregistré. Vérifiez que ThermalPrint peut utiliser le micro dans Paramètres → Confidentialité et sécurité → Microphone, et que le bon micro est choisi dans Paramètres → Système → Son.",
+    ),
+    (
+        "No sound was recorded. Check that the microphone is on and chosen as the input in your system's sound settings.",
+        "Aucun son n’a été enregistré. Vérifiez que le micro est allumé et choisi comme entrée dans les réglages du son de votre système.",
+    ),
+    (
+        "No words were recognized. Try again a little closer to the microphone.",
+        "Aucun mot n’a été reconnu. Réessayez un peu plus près du micro.",
+    ),
+    (
+        "No microphone was found. Connect one, or choose it as the input in your system's sound settings.",
+        "Aucun micro n’a été trouvé. Branchez-en un ou choisissez-le comme entrée dans les réglages du son de votre système.",
+    ),
+    (
+        "The microphone could not be opened.",
+        "Impossible d’ouvrir le micro.",
+    ),
+    (
+        "The sound system could not be reached. Voice typing needs PipeWire or PulseAudio, which most Linux desktops use. In the Snap, also run: sudo snap connect thermalprint:audio-record",
+        "Impossible de joindre le système audio. La dictée vocale a besoin de PipeWire ou PulseAudio, utilisés par la plupart des bureaux Linux. Dans le Snap, lancez aussi : sudo snap connect thermalprint:audio-record",
+    ),
+    ("■ Done {time}", "■ Terminé {time}"),
+    (
+        "Stop recording and write down what you said. Escape throws the recording away.",
+        "Arrêter l’enregistrement et écrire ce que vous avez dit. Échap supprime l’enregistrement.",
+    ),
+    (
+        "Writing down what you said…",
+        "Transcription de ce que vous avez dit…",
+    ),
+    (
+        "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
+        "Dictez votre message au lieu de le taper. Ce que vous dites est envoyé à {name} pour le transformer en texte, et vous pouvez le vérifier avant l’envoi.",
+    ),
+    (
+        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
+        "La dictée vocale a besoin d’OpenAI, Gemini ou Grok connecté, ou d’un service compatible OpenAI avec un modèle vocal. Claude et les outils d’IA en ligne de commande ne transforment pas la voix en texte. Ajoutez-en un dans les réglages IA ; le chat peut continuer à utiliser votre IA actuelle.",
+    ),
+    ("Speech model", "Modèle vocal"),
+    (
+        "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
+        "Pour la dictée vocale : le modèle qui transforme la voix en texte. Laissez vide pour le modèle par défaut d’OpenAI ; pour les autres services, saisissez-en un qu’ils proposent pour activer la dictée.",
+    ),
+    (
+        "Voice typing: {name} turns what you say into text.",
+        "Dictée vocale : {name} transforme ce que vous dites en texte.",
+    ),
+    (
+        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
+        "Dictée vocale : connectez OpenAI, Gemini ou Grok pour dicter vos messages. Claude et les outils d’IA en ligne de commande ne transforment pas la voix en texte.",
+    ),
+    (
+        "Changed the label settings",
+        "Réglages de l’étiquette modifiés",
+    ),
+    (
+        "Started a new label: {name} ({size})",
+        "Nouvelle étiquette : {name} ({size})",
+    ),
+    ("Added {names}", "Ajouté : {names}"),
+    ("Changed {names}", "Modifié : {names}"),
+    ("Removed {names}", "Supprimé : {names}"),
+    ("Moved {names}", "Déplacé : {names}"),
+    ("Aligned {names}", "Aligné : {names}"),
+    ("Spaced out {names}", "Réparti : {names}"),
+    (
+        "FRAGILE · HANDLE WITH CARE",
+        "FRAGILE · MANIPULER AVEC SOIN",
+    ),
+    (
+        "Make the order number bold, and turn the bottom line into a FRAGILE warning in a box.",
+        "Mets le numéro de commande en gras et transforme la ligne du bas en avertissement FRAGILE dans un cadre.",
+    ),
+    (
+        "Done. The order line is bold, and the bottom line now reads FRAGILE · HANDLE WITH CARE in 11 pt bold, inside a box across the label. The barcode and the address didn't move. Want me to print one?",
+        "C’est fait. La ligne de commande est en gras, et la ligne du bas indique maintenant FRAGILE · MANIPULER AVEC SOIN en gras 11 pt, dans un cadre sur toute la largeur. Le code-barres et l’adresse n’ont pas bougé. Voulez-vous que j’en imprime une ?",
+    ),
+    ("Print 3 copies", "Imprime 3 exemplaires"),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -13893,6 +14949,360 @@ const PT: &[(&str, &str)] = &[
     ("Horizontally", "Horizontalmente"),
     ("Vertically", "Verticalmente"),
     ("Hide this note", "Ocultar esta nota"),
+    (
+        "A message can carry up to 10 files.",
+        "Uma mensagem pode levar até 10 arquivos.",
+    ),
+    ("AI assistant", "Assistente de IA"),
+    (
+        "AI changes reverted. Ctrl+Z brings them back.",
+        "Alterações da IA revertidas. Ctrl+Z as traz de volta.",
+    ),
+    ("AI settings", "Configurações de IA"),
+    ("API key", "Chave de API"),
+    (
+        "Add a QR code for https://example.com in the bottom right corner",
+        "Adicione um QR code para https://example.com no canto inferior direito",
+    ),
+    ("Add another AI", "Adicionar outra IA"),
+    ("Advanced", "Avançado"),
+    (
+        "An AI app on this computer",
+        "Um app de IA neste computador",
+    ),
+    (
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
+        "Anexar arquivos: imagens, PDFs, texto, CSV, planilhas ou ZPL. Você também pode soltar arquivos na janela.",
+    ),
+    (
+        "Center everything and make the title bold",
+        "Centralize tudo e deixe o título em negrito",
+    ),
+    ("Changing the label…", "Alterando a etiqueta…"),
+    ("Choose what you use", "Escolha o que você usa"),
+    ("Choose your AI app", "Escolha seu app de IA"),
+    ("Choose", "Escolher"),
+    (
+        "Claude Code, Codex or Gemini CLI, already signed in",
+        "Claude Code, Codex ou Gemini CLI, já com login feito",
+    ),
+    ("Close the AI assistant", "Fechar o assistente de IA"),
+    ("Command", "Comando"),
+    ("Connect your own AI", "Conecte sua própria IA"),
+    ("Connect {name}", "Conectar {name}"),
+    ("Connect", "Conectar"),
+    (
+        "Connected to {name}. The AI assistant is ready.",
+        "Conectado a {name}. O assistente de IA está pronto.",
+    ),
+    (
+        "Connected, but there are no models yet. Download a model in your AI program, then press Connect again.",
+        "Conectado, mas ainda não há modelos. Baixe um modelo no seu programa de IA e clique em Conectar de novo.",
+    ),
+    (
+        "Connected, but your account doesn't offer the model \"{model}\". Open Advanced and choose a model from the list.",
+        "Conectado, mas sua conta não oferece o modelo \"{model}\". Abra Avançado e escolha um modelo da lista.",
+    ),
+    ("Connecting…", "Conectando…"),
+    ("Copy this reply", "Copiar esta resposta"),
+    ("Copy", "Copiar"),
+    (
+        "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
+        "Descreva uma etiqueta com suas palavras e sua IA a cria aqui. Use o serviço de IA que você já paga: Claude, OpenAI, Gemini, Grok, um modelo local ou uma ferramenta de IA de linha de comando. Configure um e teste a conexão para ativar o chat.",
+    ),
+    (
+        "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
+        "Descreva uma etiqueta ou uma alteração… (Enter envia, Shift+Enter adiciona uma linha)",
+    ),
+    ("Don't print", "Não imprimir"),
+    (
+        "Done. The changes are on the label.",
+        "Pronto. As alterações estão na etiqueta.",
+    ),
+    ("Done.", "Pronto."),
+    ("Files for the AI", "Arquivos para a IA"),
+    (
+        "Found {tool}. The AI assistant is ready.",
+        "{tool} encontrado. O assistente de IA está pronto.",
+    ),
+    ("From Anthropic", "Da Anthropic"),
+    ("From Google", "Do Google"),
+    ("From xAI", "Da xAI"),
+    (
+        "GPT models, including Codex models",
+        "Modelos GPT, incluindo os do Codex",
+    ),
+    ("Get your key", "Obtenha sua chave"),
+    ("Local AI or another service", "IA local ou outro serviço"),
+    (
+        "Local AI runs on this computer for free; start Ollama or LM Studio and download a model that supports tools first. For other services, enter their address under Advanced.",
+        "A IA local roda de graça neste computador; primeiro abra o Ollama ou o LM Studio e baixe um modelo que suporte ferramentas. Para outros serviços, digite o endereço em Avançado.",
+    ),
+    ("Looking things up…", "Pesquisando…"),
+    (
+        "Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042",
+        "Crie uma etiqueta de 2 × 1 polegadas com o nome do produto e um código de barras Code 128 para SKU-1042",
+    ),
+    (
+        "Make sure it is installed and signed in",
+        "Verifique se está instalado e com login feito",
+    ),
+    ("Message to the AI", "Mensagem para a IA"),
+    ("Model", "Modelo"),
+    ("New chat", "Nova conversa"),
+    (
+        "Ollama, LM Studio, OpenRouter and others",
+        "Ollama, LM Studio, OpenRouter e outros",
+    ),
+    (
+        "Open a terminal, start the app once and sign in with your account. ThermalPrint then uses it with your subscription, with no API key.",
+        "Abra um terminal, inicie o app uma vez e faça login com sua conta. Depois o ThermalPrint o usa com sua assinatura, sem chave de API.",
+    ),
+    (
+        "Open the {name} key page",
+        "Abrir a página de chaves do {name}",
+    ),
+    ("Paste your key first.", "Cole sua chave primeiro."),
+    ("Paste your key here", "Cole sua chave aqui"),
+    ("Paste your key", "Cole sua chave"),
+    (
+        "Paste your key, if the service needs one",
+        "Cole sua chave, se o serviço pedir",
+    ),
+    (
+        "Pick the AI you already have an account with. You can add more later.",
+        "Escolha a IA em que você já tem conta. Você pode adicionar outras depois.",
+    ),
+    ("Reading the label…", "Lendo a etiqueta…"),
+    ("Remove key", "Remover chave"),
+    ("Remove this AI", "Remover esta IA"),
+    ("Remove this file", "Remover este arquivo"),
+    (
+        "Requests go to {provider} under your own account and costs.",
+        "As solicitações vão para {provider}, na sua própria conta e com seus custos.",
+    ),
+    (
+        "Return the label to how it was before the AI's first change in this chat. Your own edits since then are undone too; Ctrl+Z brings everything back.",
+        "Volta a etiqueta para como estava antes da primeira alteração da IA nesta conversa. Suas próprias edições desde então também são desfeitas; Ctrl+Z traz tudo de volta.",
+    ),
+    (
+        "Revert all AI changes",
+        "Reverter todas as alterações da IA",
+    ),
+    ("Saved key {key}", "Chave salva {key}"),
+    ("Send", "Enviar"),
+    (
+        "Sent {copies} copies to the printer",
+        "{copies} cópias enviadas à impressora",
+    ),
+    ("Set up an AI service…", "Configurar um serviço de IA…"),
+    (
+        "Sign in, create a key, and copy it.",
+        "Faça login, crie uma chave e copie-a.",
+    ),
+    (
+        "Stop the AI. Changes already made stay on the label.",
+        "Parar a IA. As alterações já feitas ficam na etiqueta.",
+    ),
+    ("Stop", "Parar"),
+    ("Stopped.", "Parado."),
+    (
+        "The AI wants to print {copies} copies on {printer}.",
+        "A IA quer imprimir {copies} cópias em {printer}.",
+    ),
+    (
+        "The chat turns on once an AI service passes Test connection",
+        "O chat é ativado quando um serviço de IA passa no teste de conexão",
+    ),
+    (
+        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
+        "O modelo recomendado já vem escolhido. Depois de conectar, Escolher lista todos os modelos da sua conta.",
+    ),
+    (
+        "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
+        "O ThermalPrint não conseguiu acessar {address}. Verifique se o programa de IA está aberto e tente de novo.",
+    ),
+    (
+        "ThermalPrint couldn't reach {name}. Check your internet connection and try again.",
+        "O ThermalPrint não conseguiu acessar {name}. Verifique sua conexão com a internet e tente de novo.",
+    ),
+    (
+        "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
+        "O ThermalPrint não conseguiu iniciar {name}. Instale-o, abra-o uma vez em um terminal para fazer login e clique em Conectar de novo.",
+    ),
+    (
+        "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
+        "O ThermalPrint envia a solicitação pela entrada padrão. {mcp_config} é um arquivo que conecta o servidor MCP do ThermalPrint, {thermalprint} é o comando do ThermalPrint e {label} é o arquivo da etiqueta.",
+    ),
+    ("Thinking…", "Pensando…"),
+    (
+        "This computer has no password store ThermalPrint can use, so the key is kept only until ThermalPrint closes.",
+        "Este computador não tem um cofre de senhas que o ThermalPrint possa usar, então a chave só fica guardada até o ThermalPrint fechar.",
+    ),
+    (
+        "This key isn't allowed to use {name} yet. Check the key's permissions or billing on the {name} website.",
+        "Esta chave ainda não pode usar o {name}. Verifique as permissões da chave ou o faturamento no site do {name}.",
+    ),
+    (
+        "This key isn't valid. Copy it again from the {name} website and paste it here.",
+        "Esta chave não é válida. Copie-a de novo do site do {name} e cole aqui.",
+    ),
+    (
+        "This model can't read one of the attached files. Remove the attachment, or choose a model that reads pictures and PDFs. ({name}: {message})",
+        "Este modelo não consegue ler um dos arquivos anexados. Remova o anexo ou escolha um modelo que leia imagens e PDFs. ({name}: {message})",
+    ),
+    ("Try asking:", "Experimente pedir:"),
+    ("Updated the label", "Etiqueta atualizada"),
+    ("Use this AI in the assistant", "Usar esta IA no assistente"),
+    (
+        "Waiting for you to confirm printing…",
+        "Aguardando você confirmar a impressão…",
+    ),
+    ("Which AI do you use?", "Qual IA você usa?"),
+    ("Writing…", "Escrevendo…"),
+    ("Your AI services", "Seus serviços de IA"),
+    (
+        "Your requests and the label go straight from this computer to the AI you choose, under your own account, and that service bills you for what you use. Nothing goes to ThermalPrint. Keys are kept in your system's password store.",
+        "Suas solicitações e a etiqueta vão direto deste computador para a IA escolhida, na sua própria conta, e esse serviço cobra pelo que você usar. Nada vai para o ThermalPrint. As chaves ficam no cofre de senhas do sistema.",
+    ),
+    (
+        "Your {name} account is out of credit or busy right now. Check your plan on the {name} website, or wait a minute and try again.",
+        "Sua conta do {name} está sem crédito ou ocupada agora. Verifique seu plano no site do {name} ou espere um minuto e tente de novo.",
+    ),
+    ("command line", "linha de comando"),
+    ("used by the assistant", "usada pelo assistente"),
+    ("{name} answered: {message}", "{name} respondeu: {message}"),
+    (
+        "{name} doesn't offer the model \"{model}\". Choose another model under Advanced.",
+        "O {name} não oferece o modelo \"{model}\". Escolha outro modelo em Avançado.",
+    ),
+    (
+        "{name} is having trouble right now. Try again in a few minutes.",
+        "O {name} está com problemas agora. Tente de novo em alguns minutos.",
+    ),
+    ("✓ Connected and ready.", "✓ Conectado e pronto."),
+    (
+        "✓ The assistant uses this AI.",
+        "✓ O assistente usa esta IA.",
+    ),
+    ("Claude (Anthropic)", "Claude (Anthropic)"),
+    ("OpenAI (GPT, Codex models)", "OpenAI (modelos GPT e Codex)"),
+    ("Gemini (Google)", "Gemini (Google)"),
+    ("Grok (xAI)", "Grok (xAI)"),
+    (
+        "OpenAI-compatible or local",
+        "Compatível com OpenAI ou local",
+    ),
+    (
+        "AI command line tool",
+        "Ferramenta de IA de linha de comando",
+    ),
+    (
+        "Enter the command that runs the AI tool.",
+        "Digite o comando que inicia a ferramenta de IA.",
+    ),
+    ("Choose a model.", "Escolha um modelo."),
+    ("Add your API key.", "Adicione sua chave de API."),
+    ("Picture", "Imagem"),
+    ("PDF", "PDF"),
+    ("Ask AI", "Pedir à IA"),
+    (
+        "Open the AI assistant: describe a label in your own words and your own AI makes it",
+        "Abrir o assistente de IA: descreva uma etiqueta com suas palavras e sua própria IA a cria",
+    ),
+    (
+        "The microphone did not respond.",
+        "O microfone não respondeu.",
+    ),
+    (
+        "The recording is too short. Speak a little longer before pressing Done.",
+        "A gravação é curta demais. Fale um pouco mais antes de clicar em Pronto.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in System Settings → Privacy & Security → Microphone, and that the right microphone is chosen in System Settings → Sound.",
+        "Nenhum som foi gravado. Verifique se o ThermalPrint pode usar o microfone em Ajustes do Sistema → Privacidade e Segurança → Microfone, e se o microfone certo está escolhido em Ajustes do Sistema → Som.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in Settings → Privacy & security → Microphone, and that the right microphone is chosen in Settings → System → Sound.",
+        "Nenhum som foi gravado. Verifique se o ThermalPrint pode usar o microfone em Configurações → Privacidade e segurança → Microfone, e se o microfone certo está escolhido em Configurações → Sistema → Som.",
+    ),
+    (
+        "No sound was recorded. Check that the microphone is on and chosen as the input in your system's sound settings.",
+        "Nenhum som foi gravado. Verifique se o microfone está ligado e escolhido como entrada nas configurações de som do sistema.",
+    ),
+    (
+        "No words were recognized. Try again a little closer to the microphone.",
+        "Nenhuma palavra foi reconhecida. Tente de novo um pouco mais perto do microfone.",
+    ),
+    (
+        "No microphone was found. Connect one, or choose it as the input in your system's sound settings.",
+        "Nenhum microfone foi encontrado. Conecte um ou escolha-o como entrada nas configurações de som do sistema.",
+    ),
+    (
+        "The microphone could not be opened.",
+        "Não foi possível abrir o microfone.",
+    ),
+    (
+        "The sound system could not be reached. Voice typing needs PipeWire or PulseAudio, which most Linux desktops use. In the Snap, also run: sudo snap connect thermalprint:audio-record",
+        "Não foi possível acessar o sistema de som. O ditado por voz precisa do PipeWire ou do PulseAudio, usados pela maioria dos desktops Linux. No Snap, execute também: sudo snap connect thermalprint:audio-record",
+    ),
+    ("■ Done {time}", "■ Pronto {time}"),
+    (
+        "Stop recording and write down what you said. Escape throws the recording away.",
+        "Parar a gravação e escrever o que você disse. Esc descarta a gravação.",
+    ),
+    (
+        "Writing down what you said…",
+        "Escrevendo o que você disse…",
+    ),
+    (
+        "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
+        "Dite sua mensagem em vez de digitá-la. O que você fala é enviado para {name} para virar texto, e você pode conferir antes de enviar.",
+    ),
+    (
+        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
+        "O ditado por voz precisa de OpenAI, Gemini ou Grok conectado, ou de um serviço compatível com OpenAI com um modelo de fala. Claude e as ferramentas de IA de linha de comando não transformam voz em texto. Adicione um nas Configurações de IA; o chat pode continuar usando sua IA atual.",
+    ),
+    ("Speech model", "Modelo de fala"),
+    (
+        "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
+        "Para o ditado por voz: o modelo que transforma fala em texto. Deixe vazio para o padrão da OpenAI; em outros serviços, digite um que eles ofereçam para ativar o ditado.",
+    ),
+    (
+        "Voice typing: {name} turns what you say into text.",
+        "Ditado por voz: {name} transforma o que você fala em texto.",
+    ),
+    (
+        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
+        "Ditado por voz: conecte OpenAI, Gemini ou Grok para ditar suas mensagens. Claude e as ferramentas de IA de linha de comando não transformam voz em texto.",
+    ),
+    (
+        "Changed the label settings",
+        "Configurações da etiqueta alteradas",
+    ),
+    (
+        "Started a new label: {name} ({size})",
+        "Nova etiqueta: {name} ({size})",
+    ),
+    ("Added {names}", "Adicionado: {names}"),
+    ("Changed {names}", "Alterado: {names}"),
+    ("Removed {names}", "Removido: {names}"),
+    ("Moved {names}", "Movido: {names}"),
+    ("Aligned {names}", "Alinhado: {names}"),
+    ("Spaced out {names}", "Distribuído: {names}"),
+    (
+        "FRAGILE · HANDLE WITH CARE",
+        "FRÁGIL · MANUSEAR COM CUIDADO",
+    ),
+    (
+        "Make the order number bold, and turn the bottom line into a FRAGILE warning in a box.",
+        "Deixe o número do pedido em negrito e transforme a linha de baixo em um aviso de FRÁGIL dentro de uma caixa.",
+    ),
+    (
+        "Done. The order line is bold, and the bottom line now reads FRAGILE · HANDLE WITH CARE in 11 pt bold, inside a box across the label. The barcode and the address didn't move. Want me to print one?",
+        "Pronto. A linha do pedido está em negrito e a de baixo agora diz FRÁGIL · MANUSEAR COM CUIDADO em negrito de 11 pt, dentro de uma caixa na largura da etiqueta. O código de barras e o endereço não mudaram. Quer que eu imprima uma?",
+    ),
+    ("Print 3 copies", "Imprima 3 cópias"),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -17349,6 +18759,363 @@ const IT: &[(&str, &str)] = &[
     ("Horizontally", "Orizzontalmente"),
     ("Vertically", "Verticalmente"),
     ("Hide this note", "Nascondi questa nota"),
+    (
+        "A message can carry up to 10 files.",
+        "Un messaggio può contenere fino a 10 file.",
+    ),
+    ("AI assistant", "Assistente IA"),
+    (
+        "AI changes reverted. Ctrl+Z brings them back.",
+        "Modifiche dell’IA annullate. Ctrl+Z le ripristina.",
+    ),
+    ("AI settings", "Impostazioni IA"),
+    ("API key", "Chiave API"),
+    (
+        "Add a QR code for https://example.com in the bottom right corner",
+        "Aggiungi un codice QR per https://example.com nell’angolo in basso a destra",
+    ),
+    ("Add another AI", "Aggiungi un’altra IA"),
+    ("Advanced", "Avanzate"),
+    (
+        "An AI app on this computer",
+        "Un’app di IA su questo computer",
+    ),
+    (
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
+        "Allega file: immagini, PDF, testo, CSV, fogli di calcolo o ZPL. Puoi anche trascinarli nella finestra.",
+    ),
+    (
+        "Center everything and make the title bold",
+        "Centra tutto e metti il titolo in grassetto",
+    ),
+    ("Changing the label…", "Modifica dell’etichetta…"),
+    ("Choose what you use", "Scegli cosa usi"),
+    ("Choose your AI app", "Scegli la tua app di IA"),
+    ("Choose", "Scegli"),
+    (
+        "Claude Code, Codex or Gemini CLI, already signed in",
+        "Claude Code, Codex o Gemini CLI, con accesso già effettuato",
+    ),
+    ("Close the AI assistant", "Chiudi l’assistente IA"),
+    ("Command", "Comando"),
+    ("Connect your own AI", "Collega la tua IA"),
+    ("Connect {name}", "Collega {name}"),
+    ("Connect", "Collega"),
+    (
+        "Connected to {name}. The AI assistant is ready.",
+        "Collegato a {name}. L’assistente IA è pronto.",
+    ),
+    (
+        "Connected, but there are no models yet. Download a model in your AI program, then press Connect again.",
+        "Collegato, ma non ci sono ancora modelli. Scarica un modello nel tuo programma di IA, poi premi di nuovo Collega.",
+    ),
+    (
+        "Connected, but your account doesn't offer the model \"{model}\". Open Advanced and choose a model from the list.",
+        "Collegato, ma il tuo account non offre il modello \"{model}\". Apri Avanzate e scegli un modello dall’elenco.",
+    ),
+    ("Connecting…", "Connessione…"),
+    ("Copy this reply", "Copia questa risposta"),
+    ("Copy", "Copia"),
+    (
+        "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
+        "Descrivi un’etichetta con parole tue e la tua IA la crea qui. Usa il servizio di IA che già paghi: Claude, OpenAI, Gemini, Grok, un modello locale o uno strumento di IA da riga di comando. Configurane uno e prova la connessione per attivare la chat.",
+    ),
+    (
+        "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
+        "Descrivi un’etichetta o una modifica… (Invio invia, Maiusc+Invio aggiunge una riga)",
+    ),
+    ("Don't print", "Non stampare"),
+    (
+        "Done. The changes are on the label.",
+        "Fatto. Le modifiche sono sull’etichetta.",
+    ),
+    ("Done.", "Fatto."),
+    ("Files for the AI", "File per l’IA"),
+    (
+        "Found {tool}. The AI assistant is ready.",
+        "Trovato {tool}. L’assistente IA è pronto.",
+    ),
+    ("From Anthropic", "Di Anthropic"),
+    ("From Google", "Di Google"),
+    ("From xAI", "Di xAI"),
+    (
+        "GPT models, including Codex models",
+        "Modelli GPT, compresi i modelli Codex",
+    ),
+    ("Get your key", "Ottieni la tua chiave"),
+    ("Local AI or another service", "IA locale o altro servizio"),
+    (
+        "Local AI runs on this computer for free; start Ollama or LM Studio and download a model that supports tools first. For other services, enter their address under Advanced.",
+        "L’IA locale funziona gratis su questo computer; avvia prima Ollama o LM Studio e scarica un modello che supporti gli strumenti. Per altri servizi, inserisci il loro indirizzo in Avanzate.",
+    ),
+    ("Looking things up…", "Ricerca in corso…"),
+    (
+        "Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042",
+        "Crea un’etichetta da 2 × 1 pollici con il nome del prodotto e un codice a barre Code 128 per SKU-1042",
+    ),
+    (
+        "Make sure it is installed and signed in",
+        "Assicurati che sia installata e con accesso effettuato",
+    ),
+    ("Message to the AI", "Messaggio per l’IA"),
+    ("Model", "Modello"),
+    ("New chat", "Nuova chat"),
+    (
+        "Ollama, LM Studio, OpenRouter and others",
+        "Ollama, LM Studio, OpenRouter e altri",
+    ),
+    (
+        "Open a terminal, start the app once and sign in with your account. ThermalPrint then uses it with your subscription, with no API key.",
+        "Apri un terminale, avvia l’app una volta e accedi con il tuo account. Poi ThermalPrint la usa con il tuo abbonamento, senza chiave API.",
+    ),
+    (
+        "Open the {name} key page",
+        "Apri la pagina delle chiavi di {name}",
+    ),
+    ("Paste your key first.", "Prima incolla la tua chiave."),
+    ("Paste your key here", "Incolla qui la tua chiave"),
+    ("Paste your key", "Incolla la tua chiave"),
+    (
+        "Paste your key, if the service needs one",
+        "Incolla la tua chiave, se il servizio la richiede",
+    ),
+    (
+        "Pick the AI you already have an account with. You can add more later.",
+        "Scegli l’IA con cui hai già un account. Potrai aggiungerne altre in seguito.",
+    ),
+    ("Reading the label…", "Lettura dell’etichetta…"),
+    ("Remove key", "Rimuovi chiave"),
+    ("Remove this AI", "Rimuovi questa IA"),
+    ("Remove this file", "Rimuovi questo file"),
+    (
+        "Requests go to {provider} under your own account and costs.",
+        "Le richieste vanno a {provider}, con il tuo account e a tue spese.",
+    ),
+    (
+        "Return the label to how it was before the AI's first change in this chat. Your own edits since then are undone too; Ctrl+Z brings everything back.",
+        "Riporta l’etichetta com’era prima della prima modifica dell’IA in questa chat. Anche le tue modifiche successive vengono annullate; Ctrl+Z ripristina tutto.",
+    ),
+    (
+        "Revert all AI changes",
+        "Annulla tutte le modifiche dell’IA",
+    ),
+    ("Saved key {key}", "Chiave salvata {key}"),
+    ("Send", "Invia"),
+    (
+        "Sent {copies} copies to the printer",
+        "{copies} copie inviate alla stampante",
+    ),
+    ("Set up an AI service…", "Configura un servizio di IA…"),
+    (
+        "Sign in, create a key, and copy it.",
+        "Accedi, crea una chiave e copiala.",
+    ),
+    (
+        "Stop the AI. Changes already made stay on the label.",
+        "Ferma l’IA. Le modifiche già fatte restano sull’etichetta.",
+    ),
+    ("Stop", "Ferma"),
+    ("Stopped.", "Fermato."),
+    (
+        "The AI wants to print {copies} copies on {printer}.",
+        "L’IA vuole stampare {copies} copie su {printer}.",
+    ),
+    (
+        "The chat turns on once an AI service passes Test connection",
+        "La chat si attiva quando un servizio di IA supera il test di connessione",
+    ),
+    (
+        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
+        "Il modello consigliato è già scelto. Dopo il collegamento, Scegli elenca tutti i modelli del tuo account.",
+    ),
+    (
+        "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
+        "ThermalPrint non è riuscito a raggiungere {address}. Assicurati che il programma di IA sia avviato, poi riprova.",
+    ),
+    (
+        "ThermalPrint couldn't reach {name}. Check your internet connection and try again.",
+        "ThermalPrint non è riuscito a raggiungere {name}. Controlla la connessione a Internet e riprova.",
+    ),
+    (
+        "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
+        "ThermalPrint non è riuscito ad avviare {name}. Installalo, aprilo una volta in un terminale per accedere, poi premi di nuovo Collega.",
+    ),
+    (
+        "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
+        "ThermalPrint invia la richiesta sullo standard input. {mcp_config} è un file che collega il server MCP di ThermalPrint, {thermalprint} è il comando di ThermalPrint e {label} è il file dell’etichetta.",
+    ),
+    ("Thinking…", "Sto pensando…"),
+    (
+        "This computer has no password store ThermalPrint can use, so the key is kept only until ThermalPrint closes.",
+        "Questo computer non ha un archivio password utilizzabile da ThermalPrint, quindi la chiave viene conservata solo fino alla chiusura di ThermalPrint.",
+    ),
+    (
+        "This key isn't allowed to use {name} yet. Check the key's permissions or billing on the {name} website.",
+        "Questa chiave non può ancora usare {name}. Controlla i permessi della chiave o la fatturazione sul sito di {name}.",
+    ),
+    (
+        "This key isn't valid. Copy it again from the {name} website and paste it here.",
+        "Questa chiave non è valida. Copiala di nuovo dal sito di {name} e incollala qui.",
+    ),
+    (
+        "This model can't read one of the attached files. Remove the attachment, or choose a model that reads pictures and PDFs. ({name}: {message})",
+        "Questo modello non può leggere uno dei file allegati. Rimuovi l’allegato o scegli un modello che legge immagini e PDF. ({name}: {message})",
+    ),
+    ("Try asking:", "Prova a chiedere:"),
+    ("Updated the label", "Etichetta aggiornata"),
+    (
+        "Use this AI in the assistant",
+        "Usa questa IA nell’assistente",
+    ),
+    (
+        "Waiting for you to confirm printing…",
+        "In attesa della tua conferma per stampare…",
+    ),
+    ("Which AI do you use?", "Quale IA usi?"),
+    ("Writing…", "Sto scrivendo…"),
+    ("Your AI services", "I tuoi servizi di IA"),
+    (
+        "Your requests and the label go straight from this computer to the AI you choose, under your own account, and that service bills you for what you use. Nothing goes to ThermalPrint. Keys are kept in your system's password store.",
+        "Le tue richieste e l’etichetta vanno direttamente da questo computer all’IA scelta, con il tuo account, e quel servizio ti addebita ciò che usi. Nulla passa da ThermalPrint. Le chiavi sono conservate nell’archivio password del sistema.",
+    ),
+    (
+        "Your {name} account is out of credit or busy right now. Check your plan on the {name} website, or wait a minute and try again.",
+        "Il tuo account {name} ha esaurito il credito o è occupato. Controlla il tuo piano sul sito di {name}, oppure attendi un minuto e riprova.",
+    ),
+    ("command line", "riga di comando"),
+    ("used by the assistant", "usata dall’assistente"),
+    (
+        "{name} answered: {message}",
+        "{name} ha risposto: {message}",
+    ),
+    (
+        "{name} doesn't offer the model \"{model}\". Choose another model under Advanced.",
+        "{name} non offre il modello \"{model}\". Scegli un altro modello in Avanzate.",
+    ),
+    (
+        "{name} is having trouble right now. Try again in a few minutes.",
+        "{name} ha problemi al momento. Riprova tra qualche minuto.",
+    ),
+    ("✓ Connected and ready.", "✓ Collegato e pronto."),
+    (
+        "✓ The assistant uses this AI.",
+        "✓ L’assistente usa questa IA.",
+    ),
+    ("Claude (Anthropic)", "Claude (Anthropic)"),
+    ("OpenAI (GPT, Codex models)", "OpenAI (modelli GPT e Codex)"),
+    ("Gemini (Google)", "Gemini (Google)"),
+    ("Grok (xAI)", "Grok (xAI)"),
+    (
+        "OpenAI-compatible or local",
+        "Compatibile con OpenAI o locale",
+    ),
+    ("AI command line tool", "Strumento di IA da riga di comando"),
+    (
+        "Enter the command that runs the AI tool.",
+        "Inserisci il comando che avvia lo strumento di IA.",
+    ),
+    ("Choose a model.", "Scegli un modello."),
+    ("Add your API key.", "Aggiungi la tua chiave API."),
+    ("Picture", "Immagine"),
+    ("PDF", "PDF"),
+    ("Ask AI", "Chiedi all’IA"),
+    (
+        "Open the AI assistant: describe a label in your own words and your own AI makes it",
+        "Apri l’assistente IA: descrivi un’etichetta con parole tue e la tua IA la crea",
+    ),
+    (
+        "The microphone did not respond.",
+        "Il microfono non ha risposto.",
+    ),
+    (
+        "The recording is too short. Speak a little longer before pressing Done.",
+        "La registrazione è troppo breve. Parla un po’ più a lungo prima di premere Fatto.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in System Settings → Privacy & Security → Microphone, and that the right microphone is chosen in System Settings → Sound.",
+        "Non è stato registrato alcun suono. Controlla che ThermalPrint possa usare il microfono in Impostazioni di Sistema → Privacy e sicurezza → Microfono e che sia scelto il microfono giusto in Impostazioni di Sistema → Suono.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in Settings → Privacy & security → Microphone, and that the right microphone is chosen in Settings → System → Sound.",
+        "Non è stato registrato alcun suono. Controlla che ThermalPrint possa usare il microfono in Impostazioni → Privacy e sicurezza → Microfono e che sia scelto il microfono giusto in Impostazioni → Sistema → Audio.",
+    ),
+    (
+        "No sound was recorded. Check that the microphone is on and chosen as the input in your system's sound settings.",
+        "Non è stato registrato alcun suono. Controlla che il microfono sia acceso e scelto come ingresso nelle impostazioni audio del sistema.",
+    ),
+    (
+        "No words were recognized. Try again a little closer to the microphone.",
+        "Nessuna parola riconosciuta. Riprova un po’ più vicino al microfono.",
+    ),
+    (
+        "No microphone was found. Connect one, or choose it as the input in your system's sound settings.",
+        "Nessun microfono trovato. Collegane uno o sceglilo come ingresso nelle impostazioni audio del sistema.",
+    ),
+    (
+        "The microphone could not be opened.",
+        "Impossibile aprire il microfono.",
+    ),
+    (
+        "The sound system could not be reached. Voice typing needs PipeWire or PulseAudio, which most Linux desktops use. In the Snap, also run: sudo snap connect thermalprint:audio-record",
+        "Impossibile raggiungere il sistema audio. La dettatura vocale richiede PipeWire o PulseAudio, usati dalla maggior parte dei desktop Linux. Nello Snap, esegui anche: sudo snap connect thermalprint:audio-record",
+    ),
+    ("■ Done {time}", "■ Fatto {time}"),
+    (
+        "Stop recording and write down what you said. Escape throws the recording away.",
+        "Ferma la registrazione e scrivi ciò che hai detto. Esc scarta la registrazione.",
+    ),
+    (
+        "Writing down what you said…",
+        "Trascrizione di ciò che hai detto…",
+    ),
+    (
+        "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
+        "Detta il messaggio invece di scriverlo. Ciò che dici viene inviato a {name} per trasformarlo in testo, e puoi controllarlo prima di inviarlo.",
+    ),
+    (
+        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
+        "La dettatura vocale richiede OpenAI, Gemini o Grok collegato, oppure un servizio compatibile con OpenAI con un modello vocale. Claude e gli strumenti di IA da riga di comando non trasformano la voce in testo. Aggiungine uno nelle impostazioni IA; la chat può continuare a usare la tua IA attuale.",
+    ),
+    ("Speech model", "Modello vocale"),
+    (
+        "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
+        "Per la dettatura vocale: il modello che trasforma la voce in testo. Lascialo vuoto per quello predefinito di OpenAI; per altri servizi, inseriscine uno che offrono per attivare la dettatura.",
+    ),
+    (
+        "Voice typing: {name} turns what you say into text.",
+        "Dettatura vocale: {name} trasforma ciò che dici in testo.",
+    ),
+    (
+        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
+        "Dettatura vocale: collega OpenAI, Gemini o Grok per dettare i messaggi. Claude e gli strumenti di IA da riga di comando non trasformano la voce in testo.",
+    ),
+    (
+        "Changed the label settings",
+        "Impostazioni dell’etichetta modificate",
+    ),
+    (
+        "Started a new label: {name} ({size})",
+        "Nuova etichetta: {name} ({size})",
+    ),
+    ("Added {names}", "Aggiunto: {names}"),
+    ("Changed {names}", "Modificato: {names}"),
+    ("Removed {names}", "Rimosso: {names}"),
+    ("Moved {names}", "Spostato: {names}"),
+    ("Aligned {names}", "Allineato: {names}"),
+    ("Spaced out {names}", "Distribuito: {names}"),
+    (
+        "FRAGILE · HANDLE WITH CARE",
+        "FRAGILE · MANEGGIARE CON CURA",
+    ),
+    (
+        "Make the order number bold, and turn the bottom line into a FRAGILE warning in a box.",
+        "Metti in grassetto il numero d’ordine e trasforma la riga in basso in un avviso FRAGILE dentro un riquadro.",
+    ),
+    (
+        "Done. The order line is bold, and the bottom line now reads FRAGILE · HANDLE WITH CARE in 11 pt bold, inside a box across the label. The barcode and the address didn't move. Want me to print one?",
+        "Fatto. La riga dell’ordine è in grassetto e quella in basso ora dice FRAGILE · MANEGGIARE CON CURA in grassetto da 11 pt, dentro un riquadro largo quanto l’etichetta. Codice a barre e indirizzo non si sono spostati. Vuoi che ne stampi una?",
+    ),
+    ("Print 3 copies", "Stampa 3 copie"),
 ];
 
 #[cfg(test)]

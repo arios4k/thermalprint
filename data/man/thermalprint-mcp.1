@@ -1,4 +1,4 @@
-.TH THERMALPRINT\-MCP 1 2026-12-16 "ThermalPrint 1.3.2" "User Commands"
+.TH THERMALPRINT\-MCP 1 2026-12-17 "ThermalPrint 1.4.0" "User Commands"
 .SH NAME
 thermalprint\-mcp \- let AI apps print labels with ThermalPrint through the Model Context Protocol
 .SH SYNOPSIS
@@ -70,6 +70,14 @@ The settings printing starts from.
 .TP
 .B print_alignment_test
 Print the alignment test page.
+.TP
+.B edit_design
+Change a saved
+.I .thermalprint
+design step by step with the label tools of the Label Designer's AI assistant:
+read the label, set its size or stock, start from a template, add, change, move,
+align, space out and remove objects, and check barcodes. The file is saved once,
+only if every step succeeds. New in 1.4.0; the other tools are unchanged.
 .SH SETUP
 Most AI apps take a server as a command and its arguments: the command is
 .B thermalprint

@@ -80,7 +80,9 @@ cp -R "$PDFIUM_DIR/arm64/licenses/." "$LICENSES/pdfium/"
 if [ -n "${MACOS_SIGNING_IDENTITY:-}" ]; then
     codesign --force --timestamp --options runtime --sign "$MACOS_SIGNING_IDENTITY" \
         "$APP/Contents/Frameworks/libpdfium.dylib"
-    codesign --force --timestamp --options runtime --sign "$MACOS_SIGNING_IDENTITY" "$APP"
+    # The hardened runtime blocks the microphone unless the app asks for it (voice typing).
+    codesign --force --timestamp --options runtime --entitlements packaging/macos/entitlements.plist \
+        --sign "$MACOS_SIGNING_IDENTITY" "$APP"
 else
     codesign --force --deep --sign - "$APP"
 fi

@@ -81,6 +81,9 @@ apps:
       - home
       - network
       - removable-media
+      # Voice typing in the AI assistant (connect with: snap connect thermalprint:audio-record).
+      - audio-playback
+      - audio-record
 
 parts:
   thermalprint:

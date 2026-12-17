@@ -54,6 +54,9 @@ const MANUAL_SCREENS: &[&str] = &[
     "designer-curved-text",
     "assist-crop",
     "label-check",
+    "ai-assistant",
+    "ai-settings",
+    "ai-choose",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -147,7 +150,10 @@ impl Capture {
                 | "designer-code-check"
                 | "designer-templates"
                 | "designer-round"
-                | "designer-curved-text" => Area::Designer,
+                | "designer-curved-text"
+                | "ai-assistant"
+                | "ai-settings"
+                | "ai-choose" => Area::Designer,
                 "import"
                 | "import-watch"
                 | "import-autoprint"
@@ -176,6 +182,28 @@ impl Capture {
                     }
                 }
                 "save-changes" => app.designer.request_new(),
+                "ai-choose" => {
+                    app.designer.ai.open = true;
+                    app.designer.ai_open_settings(&app.settings);
+                }
+                "ai-assistant" | "ai-settings" => {
+                    let mut claude = crate::ai::Provider::new(crate::ai::Kind::Claude);
+                    claude.id = "claude-demo".into();
+                    claude.verified = true;
+                    let mut gemini = crate::ai::Provider::new(crate::ai::Kind::Gemini);
+                    gemini.id = "gemini-demo".into();
+                    gemini.verified = true;
+                    crate::ai::keys::remember_for_session("claude-demo", "sk-ant-demo-0000000000000000demo");
+                    crate::ai::keys::remember_for_session("gemini-demo", "AIza-demo-00000000000000000demo");
+                    app.settings.ai_providers = vec![claude, gemini];
+                    app.settings.ai_default = "claude-demo".into();
+                    if scene == "ai-assistant" {
+                        app.designer.ai_demo(app.settings.dpi);
+                    } else {
+                        app.designer.ai.open = true;
+                        app.designer.ai_open_settings(&app.settings);
+                    }
+                }
                 "designer-text" => {
                     if let Some(id) = app
                         .designer
