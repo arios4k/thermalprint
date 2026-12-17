@@ -4078,6 +4078,29 @@ const ES: &[(&str, &str)] = &[
         "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
         "La primera vez que pulses el botón del micrófono, ThermalPrint te ofrecerá descargar su modelo de voz ({size} MB, una sola vez). Después funciona con cualquier IA, sin conexión, y nada de lo que dices sale de este equipo.",
     ),
+    (
+        "\"With a connected AI\" needs OpenAI, Gemini or Grok: Claude and AI apps on this computer can't turn speech into text.",
+        "«Con una IA conectada» necesita OpenAI, Gemini o Grok: Claude y las apps de IA de este equipo no convierten voz en texto.",
+    ),
+    ("Add one…", "Añadir uno…"),
+    (
+        "Close window · ThermalPrint keeps running in the tray",
+        "Cerrar ventana · ThermalPrint sigue en la bandeja",
+    ),
+    (
+        "Keep ThermalPrint running?",
+        "¿Mantener ThermalPrint en marcha?",
+    ),
+    ("Keep running in the tray", "Seguir en la bandeja"),
+    ("Quit ThermalPrint", "Salir de ThermalPrint"),
+    (
+        "Background printing is on, so closing the window keeps ThermalPrint running in the tray to print labels that arrive in the watch folder.",
+        "La impresión en segundo plano está activada, así que al cerrar la ventana ThermalPrint sigue en la bandeja para imprimir las etiquetas que lleguen a la carpeta vigilada.",
+    ),
+    (
+        "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
+        "Para salir más tarde, elige Salir en el menú de la bandeja o en el menú principal. Puedes desactivar la impresión en segundo plano en Importar y convertir, en la pestaña Automatización.",
+    ),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -7885,6 +7908,29 @@ const DE: &[(&str, &str)] = &[
     (
         "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
         "Beim ersten Druck auf die Mikrofontaste bietet ThermalPrint an, sein Sprachmodell herunterzuladen ({size} MB, einmalig). Danach funktioniert es mit jeder KI, offline, und nichts, was du sagst, verlässt diesen Computer.",
+    ),
+    (
+        "\"With a connected AI\" needs OpenAI, Gemini or Grok: Claude and AI apps on this computer can't turn speech into text.",
+        "„Mit einer verbundenen KI“ braucht OpenAI, Gemini oder Grok: Claude und KI-Apps auf diesem Computer können Sprache nicht in Text umwandeln.",
+    ),
+    ("Add one…", "Einen hinzufügen…"),
+    (
+        "Close window · ThermalPrint keeps running in the tray",
+        "Fenster schließen · ThermalPrint läuft im Infobereich weiter",
+    ),
+    (
+        "Keep ThermalPrint running?",
+        "ThermalPrint weiterlaufen lassen?",
+    ),
+    ("Keep running in the tray", "Im Infobereich weiterlaufen"),
+    ("Quit ThermalPrint", "ThermalPrint beenden"),
+    (
+        "Background printing is on, so closing the window keeps ThermalPrint running in the tray to print labels that arrive in the watch folder.",
+        "Das Drucken im Hintergrund ist an. Wenn du das Fenster schließt, läuft ThermalPrint im Infobereich weiter und druckt Etiketten, die im überwachten Ordner ankommen.",
+    ),
+    (
+        "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
+        "Zum Beenden wähle später Beenden im Menü des Infobereichs oder im Hauptmenü. Das Drucken im Hintergrund schaltest du unter Importieren auf dem Tab Automatisierung aus.",
     ),
 ];
 const FR: &[(&str, &str)] = &[
@@ -11781,6 +11827,29 @@ const FR: &[(&str, &str)] = &[
         "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
         "La première fois que vous appuyez sur le bouton du micro, ThermalPrint propose de télécharger son modèle vocal ({size} Mo, une seule fois). Ensuite, cela fonctionne avec toutes les IA, hors ligne, et rien de ce que vous dites ne quitte cet ordinateur.",
     ),
+    (
+        "\"With a connected AI\" needs OpenAI, Gemini or Grok: Claude and AI apps on this computer can't turn speech into text.",
+        "« Avec une IA connectée » nécessite OpenAI, Gemini ou Grok : Claude et les apps d’IA de cet ordinateur ne transcrivent pas la voix.",
+    ),
+    ("Add one…", "En ajouter un…"),
+    (
+        "Close window · ThermalPrint keeps running in the tray",
+        "Fermer la fenêtre · ThermalPrint reste actif dans la zone de notification",
+    ),
+    ("Keep ThermalPrint running?", "Laisser ThermalPrint actif ?"),
+    (
+        "Keep running in the tray",
+        "Rester dans la zone de notification",
+    ),
+    ("Quit ThermalPrint", "Quitter ThermalPrint"),
+    (
+        "Background printing is on, so closing the window keeps ThermalPrint running in the tray to print labels that arrive in the watch folder.",
+        "L’impression en arrière-plan est activée : fermer la fenêtre laisse ThermalPrint actif dans la zone de notification pour imprimer les étiquettes qui arrivent dans le dossier surveillé.",
+    ),
+    (
+        "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
+        "Pour quitter plus tard, choisissez Quitter dans le menu de la zone de notification ou dans le menu principal. Vous pouvez désactiver l’impression en arrière-plan dans Importer et convertir, onglet Automatisation.",
+    ),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -15631,6 +15700,29 @@ const PT: &[(&str, &str)] = &[
     (
         "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
         "Na primeira vez que você tocar no botão do microfone, o ThermalPrint oferece baixar o modelo de voz ({size} MB, uma única vez). Depois disso funciona com qualquer IA, offline, e nada do que você diz sai deste computador.",
+    ),
+    (
+        "\"With a connected AI\" needs OpenAI, Gemini or Grok: Claude and AI apps on this computer can't turn speech into text.",
+        "\"Com uma IA conectada\" precisa de OpenAI, Gemini ou Grok: o Claude e os apps de IA deste computador não convertem voz em texto.",
+    ),
+    ("Add one…", "Adicionar um…"),
+    (
+        "Close window · ThermalPrint keeps running in the tray",
+        "Fechar janela · O ThermalPrint continua na bandeja",
+    ),
+    (
+        "Keep ThermalPrint running?",
+        "Manter o ThermalPrint em execução?",
+    ),
+    ("Keep running in the tray", "Continuar na bandeja"),
+    ("Quit ThermalPrint", "Sair do ThermalPrint"),
+    (
+        "Background printing is on, so closing the window keeps ThermalPrint running in the tray to print labels that arrive in the watch folder.",
+        "A impressão em segundo plano está ativada, então ao fechar a janela o ThermalPrint continua na bandeja para imprimir as etiquetas que chegarem à pasta monitorada.",
+    ),
+    (
+        "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
+        "Para sair depois, escolha Sair no menu da bandeja ou no menu principal. Você pode desativar a impressão em segundo plano em Importar e converter, na aba Automação.",
     ),
 ];
 
@@ -19524,6 +19616,29 @@ const IT: &[(&str, &str)] = &[
     (
         "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
         "La prima volta che premi il pulsante del microfono, ThermalPrint propone di scaricare il suo modello vocale ({size} MB, una sola volta). Poi funziona con ogni IA, offline, e nulla di ciò che dici lascia questo computer.",
+    ),
+    (
+        "\"With a connected AI\" needs OpenAI, Gemini or Grok: Claude and AI apps on this computer can't turn speech into text.",
+        "«Con un’IA collegata» richiede OpenAI, Gemini o Grok: Claude e le app di IA di questo computer non trasformano la voce in testo.",
+    ),
+    ("Add one…", "Aggiungine uno…"),
+    (
+        "Close window · ThermalPrint keeps running in the tray",
+        "Chiudi finestra · ThermalPrint resta attivo nell’area di notifica",
+    ),
+    (
+        "Keep ThermalPrint running?",
+        "Lasciare attivo ThermalPrint?",
+    ),
+    ("Keep running in the tray", "Resta nell’area di notifica"),
+    ("Quit ThermalPrint", "Esci da ThermalPrint"),
+    (
+        "Background printing is on, so closing the window keeps ThermalPrint running in the tray to print labels that arrive in the watch folder.",
+        "La stampa in background è attiva, quindi chiudendo la finestra ThermalPrint resta attivo nell’area di notifica per stampare le etichette che arrivano nella cartella monitorata.",
+    ),
+    (
+        "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
+        "Per uscire in seguito, scegli Esci nel menu dell’area di notifica o nel menu principale. Puoi disattivare la stampa in background in Importa e converti, nella scheda Automazione.",
     ),
 ];
 

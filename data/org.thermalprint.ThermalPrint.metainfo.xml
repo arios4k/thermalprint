@@ -60,6 +60,15 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.4.1" date="2026-12-17">
+      <description>
+        <p>Voice typing settings explain themselves.</p>
+        <ul>
+          <li>The "With a connected AI" voice typing option now says why it is off (Claude and AI apps on the computer can't turn speech into text) and links to adding OpenAI, Gemini or Grok.</li>
+          <li>With background printing on, the first close of the window explains that ThermalPrint keeps running in the tray and offers to quit instead.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.0" date="2026-12-17">
       <description>
         <p>Bring your own AI: an AI assistant in the Label Designer.</p>
