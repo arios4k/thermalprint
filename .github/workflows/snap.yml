@@ -56,7 +56,8 @@ jobs:
     # A skipped job counts as passed for a required check.
     if: needs.changes.outputs.relevant == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # A release build plus a release test build of the app and whisper.cpp.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Install verification tools

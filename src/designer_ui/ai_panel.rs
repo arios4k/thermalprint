@@ -43,6 +43,7 @@ pub(crate) struct SettingsWindow {
     note: Option<(String, bool)>,
     models: std::collections::HashMap<String, Vec<String>>,
     test: Option<Test>,
+    voice_cloud: bool,
 }
 
 #[derive(Default)]
@@ -72,6 +73,9 @@ pub(crate) struct AiPanel {
     recording: Option<ai::voice::Recording>,
     transcribing: Option<mpsc::Receiver<Result<String, String>>>,
     voice_note: Option<String>,
+    /// Offering the one-time speech model download, and the download in progress.
+    speech_offer: bool,
+    speech_download: Option<ai::local_speech::Download>,
     /// How tall the controls under the conversation were last frame, so the conversation
     /// fills exactly the rest.
     composer_height: f32,
@@ -183,6 +187,19 @@ impl Designer {
                 Err(mpsc::TryRecvError::Disconnected) => self.ai.transcribing = None,
             }
         }
+        if let Some(download) = &self.ai.speech_download {
+            match download.finished() {
+                Some(Ok(())) => {
+                    self.ai.speech_download = None;
+                    self.ai_voice_start();
+                }
+                Some(Err(error)) => {
+                    self.ai.speech_download = None;
+                    self.ai.voice_note = Some(error);
+                }
+                None => ctx.request_repaint_after(std::time::Duration::from_millis(250)),
+            }
+        }
         if let Some(recording) = &self.ai.recording {
             if recording.finished() {
                 self.ai_voice_stop(ctx, settings);
@@ -205,12 +222,7 @@ impl Designer {
         let Some(recording) = self.ai.recording.take() else {
             return;
         };
-        let Some(provider) =
-            ai::voice::speech_provider(&settings.ai_providers, Some(&settings.ai_default)).cloned()
-        else {
-            recording.cancel();
-            return;
-        };
+        let provider = voice_provider(settings).cloned();
         let wav = match recording.finish() {
             Ok(wav) => wav,
             Err(error) => {
@@ -221,9 +233,20 @@ impl Designer {
         let (sender, receiver) = mpsc::channel();
         let repaint = ctx.clone();
         std::thread::spawn(move || {
-            let _ = sender.send(
-                ai::voice::transcribe(&provider, &wav).map_err(|e| ai::explain(&e, &provider)),
-            );
+            let text = match &provider {
+                Some(provider) => {
+                    ai::voice::transcribe(provider, &wav).map_err(|e| ai::explain(&e, provider))
+                }
+                None => ai::local_speech::transcribe(&wav)
+                    .and_then(|text| {
+                        if text.is_empty() {
+                            anyhow::bail!("{}", crate::i18n::tr("No words were recognized. Try again a little closer to the microphone."))
+                        }
+                        Ok(text)
+                    })
+                    .map_err(|e| format!("{e:#}")),
+            };
+            let _ = sender.send(text);
             repaint.request_repaint();
         });
         self.ai.transcribing = Some(receiver);
@@ -387,7 +410,14 @@ impl Designer {
             note: None,
             models: Default::default(),
             test: None,
+            voice_cloud: settings.ai_voice_cloud,
         });
+    }
+
+    /// The speech model download offer, as on the first press of the microphone
+    /// (documentation screenshots only).
+    pub(crate) fn ai_demo_voice_offer(&mut self) {
+        self.ai.speech_offer = true;
     }
 
     /// A finished sample conversation that really changed the label (documentation
@@ -570,7 +600,7 @@ impl Designer {
         };
         ui.add_space(2.);
         ui.horizontal(|ui| {
-            logo(ui, provider.kind, 18.);
+            provider_logo(ui, &provider, 18.);
             ui.label(
                 RichText::new(crate::i18n::trf!(
                     "Requests go to {provider} under your own account and costs.",
@@ -633,7 +663,7 @@ impl Designer {
                 let count = self.ai.bubbles.len();
                 for (index, bubble) in self.ai.bubbles.iter().enumerate() {
                     let last = index + 1 == count;
-                    bubble_ui(ui, bubble, width, &ctx, provider.kind);
+                    bubble_ui(ui, bubble, width, &ctx, &provider);
                     if last
                         && bubble.error
                         && provider.kind == Kind::CommandLine
@@ -791,6 +821,7 @@ impl Designer {
         if let Some(note) = &self.ai.voice_note {
             ui.colored_label(ui.visuals().error_fg_color, note);
         }
+        self.ai_speech_offer(ui, settings);
         // Escape throws a recording away.
         if self.ai.recording.is_some()
             && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape))
@@ -884,21 +915,83 @@ impl Designer {
             );
             return;
         }
-        let speaker =
-            ai::voice::speech_provider(&settings.ai_providers, Some(&settings.ai_default));
-        let button = icon_button_enabled(ui, speaker.is_some(), "Microphone", "");
+        if let Some(download) = &self.ai.speech_download {
+            let (done, total) = download.progress();
+            ui.add(
+                egui::ProgressBar::new(done as f32 / total as f32)
+                    .desired_width(120.)
+                    .text(format!(
+                        "{} / {} MB",
+                        ai::local_speech::megabytes(done),
+                        ai::local_speech::megabytes(total)
+                    )),
+            )
+            .on_hover_text(crate::i18n::tr(
+                "Downloading the speech model. Recording starts when it's ready.",
+            ));
+            if ui.small_button(crate::i18n::tr("Cancel")).clicked() {
+                download.cancel();
+            }
+            return;
+        }
+        let speaker = voice_provider(settings);
+        let button = icon_button(ui, "Microphone", "");
         let button = match speaker {
             Some(p) => button.on_hover_text(crate::i18n::trf!(
                 "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
                 name = p.name
             )),
-            None => button.on_disabled_hover_text(crate::i18n::tr(
-                "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
+            None => button.on_hover_text(crate::i18n::tr(
+                "Dictate your message instead of typing it. Speech is recognized on this computer, so it works with every AI and what you say never leaves this computer. You can check the text before sending.",
             )),
         };
         if button.clicked() {
-            self.ai_voice_start();
+            if speaker.is_none() && !ai::local_speech::installed() {
+                self.ai.voice_note = None;
+                self.ai.speech_offer = true;
+            } else {
+                self.ai_voice_start();
+            }
         }
+    }
+
+    /// The one-time offer to download the speech model, shown above the message box.
+    fn ai_speech_offer(&mut self, ui: &mut egui::Ui, settings: &Settings) {
+        if !self.ai.speech_offer {
+            return;
+        }
+        let size = ai::local_speech::model_megabytes();
+        crate::ui::theme::card(ui).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal(|ui| {
+                mic_icon(ui, 32.);
+                ui.vertical(|ui| {
+                    ui.label(RichText::new(crate::i18n::tr("Turn on voice typing")).strong().size(15.));
+                    ui.label(crate::i18n::trf!(
+                        "Speech is recognized right on this computer: it's free, works with every AI and what you say never leaves this computer. It needs a one-time download of a speech model ({size} MB).",
+                        size = size
+                    ));
+                });
+            });
+            ui.add_space(6.);
+            ui.horizontal_wrapped(|ui| {
+                if primary_button(ui, true, "Microphone", &crate::i18n::trf!("Download ({size} MB)", size = size), Vec2::ZERO).clicked() {
+                    self.ai.speech_offer = false;
+                    let repaint = ui.ctx().clone();
+                    self.ai.speech_download = Some(ai::local_speech::Download::start(move || repaint.request_repaint()));
+                }
+                if ui.button(crate::i18n::tr("Not now")).clicked() {
+                    self.ai.speech_offer = false;
+                }
+            });
+            if let Some(p) = ai::voice::speech_provider(&settings.ai_providers, Some(&settings.ai_default))
+                    && ui.link(crate::i18n::trf!("Use {name} instead", name = p.name)).clicked()
+            {
+                self.ai.speech_offer = false;
+                self.ai_voice_request = Some(true);
+            }
+        });
+        ui.add_space(4.);
     }
 
     /// The AI settings window: a guided setup in plain words. Pick your AI, get a key,
@@ -946,7 +1039,8 @@ impl Designer {
             .default_pos(window_start(ctx))
             .open(&mut open)
             .collapsible(false)
-            .default_width(700.)
+            .default_width(720.)
+            .frame(egui::Frame::window(&ctx.global_style()).inner_margin(egui::Margin::same(16)))
             .show(ctx, |ui| {
                 ui.horizontal_top(|ui| {
                     // Saved AI services, when there are any.
@@ -963,7 +1057,7 @@ impl Designer {
                                 }
                                 let clicked = ui
                                     .horizontal(|ui| {
-                                        logo(ui, p.kind, 20.);
+                                        provider_logo(ui, p, 20.);
                                         choice(ui, !window.adding && window.chosen == index, label).clicked()
                                     })
                                     .inner;
@@ -997,7 +1091,7 @@ impl Designer {
                         };
                         let before = p.clone();
                         provider_steps(ui, ctx, p, &mut window.key, &mut window.note, &mut window.test, &window.models);
-                        if p.kind != before.kind || p.base_url != before.base_url || p.model != before.model || p.command != before.command {
+                        if p.kind != before.kind || p.base_url != before.base_url || (p.model != before.model && p.kind != Kind::CommandLine) || p.command != before.command {
                             p.verified = false;
                         }
                         ui.add_space(8.);
@@ -1018,11 +1112,7 @@ impl Designer {
                 ui.add_space(10.);
                 ui.separator();
                 ui.add_space(4.);
-                let voice = match ai::voice::speech_provider(&window.providers, Some(&window.default)) {
-                    Some(p) => crate::i18n::trf!("Voice typing: {name} turns what you say into text.", name = p.name),
-                    None => crate::i18n::tr("Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.").to_owned(),
-                };
-                ui.label(RichText::new(voice).small());
+                voice_settings(ui, window);
                 ui.label(RichText::new(crate::i18n::tr(
                     "Your requests and the label go straight from this computer to the AI you choose, under your own account, and that service bills you for what you use. Nothing goes to ThermalPrint. Keys are kept in your system's password store.",
                 )).small().weak());
@@ -1040,6 +1130,9 @@ impl Designer {
             }
             window.chosen = window.chosen.min(window.providers.len().saturating_sub(1));
             window.note = None;
+        }
+        if window.voice_cloud != settings.ai_voice_cloud {
+            self.ai_voice_request = Some(window.voice_cloud);
         }
         if window.providers != settings.ai_providers || window.default != settings.ai_default {
             self.ai_settings_request = Some((window.providers.clone(), window.default.clone()));
@@ -1061,6 +1154,67 @@ impl SettingsWindow {
     }
 }
 
+/// The microphone, drawn like the toolbar icons (emoji fonts don't have it everywhere).
+fn mic_icon(ui: &mut egui::Ui, size: f32) {
+    let (rect, _) = ui.allocate_exact_size(Vec2::splat(size), egui::Sense::hover());
+    super::paint_tool_icon_scaled(
+        ui.painter(),
+        rect.center(),
+        crate::ui::theme::accent(ui.visuals()),
+        "Microphone",
+        size / 24.,
+    );
+}
+
+/// The AI that writes down dictation, or `None` when speech is recognized on this computer.
+fn voice_provider(settings: &Settings) -> Option<&Provider> {
+    settings
+        .ai_voice_cloud
+        .then(|| ai::voice::speech_provider(&settings.ai_providers, Some(&settings.ai_default)))
+        .flatten()
+}
+
+/// Voice typing in AI settings: on this computer (the default) or with a connected AI.
+fn voice_settings(ui: &mut egui::Ui, window: &mut SettingsWindow) {
+    ui.horizontal(|ui| {
+        mic_icon(ui, 20.);
+        ui.label(RichText::new(crate::i18n::tr("Voice typing")).strong());
+    });
+    let cloud = ai::voice::speech_provider(&window.providers, Some(&window.default));
+    let size = ai::local_speech::model_megabytes();
+    ui.horizontal_wrapped(|ui| {
+        ui.radio_value(&mut window.voice_cloud, false, crate::i18n::tr("On this computer (free, private)"));
+        match cloud {
+            Some(p) => {
+                ui.radio_value(&mut window.voice_cloud, true, crate::i18n::trf!("With {name}", name = p.name));
+            }
+            None => {
+                ui.add_enabled(false, egui::RadioButton::new(false, crate::i18n::tr("With a connected AI")))
+                    .on_disabled_hover_text(crate::i18n::tr("Connect OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model, to use its speech service instead."));
+            }
+        }
+    });
+    if window.voice_cloud && cloud.is_some() {
+        ui.label(
+            RichText::new(crate::i18n::tr(
+                "What you say is sent to that service to turn it into text, under your account.",
+            ))
+            .small()
+            .weak(),
+        );
+    } else if ai::local_speech::installed() {
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new(crate::i18n::trf!("✓ The speech model is on this computer ({size} MB). It works with every AI, and nothing you say leaves this computer.", size = size)).small());
+            if ui.small_button(crate::i18n::tr("Delete the model")).on_hover_text(crate::i18n::tr("Frees the space. It is downloaded again the next time you dictate.")).clicked() {
+                let _ = ai::local_speech::remove();
+            }
+        });
+    } else {
+        ui.label(RichText::new(crate::i18n::trf!("The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.", size = size)).small().weak());
+    }
+    ui.add_space(4.);
+}
+
 /// "Which AI do you use?": one large button per kind of AI.
 fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
     ui.heading(crate::i18n::tr("Which AI do you use?"));
@@ -1071,14 +1225,14 @@ fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
     // What runs on this computer comes first: no account or key to buy.
     let choices = [
         (
-            Kind::Compatible,
-            crate::i18n::tr("Local AI or another service"),
-            crate::i18n::tr("Ollama, LM Studio, OpenRouter and others"),
-        ),
-        (
             Kind::CommandLine,
             crate::i18n::tr("An AI app on this computer"),
             crate::i18n::tr("Claude Code, Codex or Gemini CLI, already signed in"),
+        ),
+        (
+            Kind::Compatible,
+            crate::i18n::tr("Local AI or another service"),
+            crate::i18n::tr("Ollama, LM Studio, OpenRouter and others"),
         ),
         (Kind::Claude, "Claude", crate::i18n::tr("From Anthropic")),
         (
@@ -1156,7 +1310,7 @@ fn provider_steps(
     models: &std::collections::HashMap<String, Vec<String>>,
 ) {
     ui.horizontal(|ui| {
-        logo(ui, p.kind, 28.);
+        provider_logo(ui, p, 28.);
         ui.heading(crate::i18n::trf!("Connect {name}", name = p.name));
     });
     ui.add_space(4.);
@@ -1169,6 +1323,7 @@ fn provider_steps(
             number += 1;
             ui.horizontal_wrapped(|ui| {
                 for (name, command) in ai::command_line::PRESETS {
+                    logo_named(ui, app_logo(command), 18.);
                     if choice(ui, p.command == command, name).clicked() {
                         p.command = command.into();
                         p.name = name.into();
@@ -1317,6 +1472,11 @@ fn provider_steps(
         }
         None => {}
     }
+    model_row(
+        ui,
+        p,
+        models.get(&p.id).map(Vec::as_slice).unwrap_or_default(),
+    );
     ui.add_space(4.);
     egui::CollapsingHeader::new(crate::i18n::tr("Advanced"))
         .id_salt(("ai-advanced", p.id.clone()))
@@ -1330,20 +1490,6 @@ fn provider_steps(
                     ui.add(egui::TextEdit::multiline(&mut p.command).desired_rows(2).desired_width(300.));
                     ui.end_row();
                 } else {
-                    ui.label(crate::i18n::tr("Model"));
-                    ui.horizontal(|ui| {
-                        ui.add(egui::TextEdit::singleline(&mut p.model).desired_width(200.));
-                        if let Some(list) = models.get(&p.id) {
-                            egui::ComboBox::from_id_salt("ai-models").selected_text(crate::i18n::tr("Choose")).show_ui(ui, |ui| {
-                                for model in list {
-                                    if choice(ui, p.model == *model, model.as_str()).clicked() {
-                                        p.model = model.clone();
-                                    }
-                                }
-                            });
-                        }
-                    });
-                    ui.end_row();
                     ui.label(crate::i18n::tr("Address"));
                     ui.add(egui::TextEdit::singleline(&mut p.base_url).desired_width(300.));
                     ui.end_row();
@@ -1363,10 +1509,88 @@ fn provider_steps(
                 ui.label(RichText::new(crate::i18n::tr(
                     "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
                 )).small().weak());
-            } else {
-                ui.label(RichText::new(crate::i18n::tr("The recommended model is chosen for you. After connecting, Choose lists every model your account offers.")).small().weak());
             }
         });
+}
+
+/// Which model this AI uses, in plain view: the recommended one, the ones the account
+/// offers (listed after Connect, such as the models installed in Ollama), or any other name.
+fn model_row(ui: &mut egui::Ui, p: &mut Provider, listed: &[String]) {
+    let mut options: Vec<(String, String)> = Vec::new();
+    if p.kind == Kind::CommandLine {
+        options.push((
+            String::new(),
+            crate::i18n::tr("The app's own default").to_owned(),
+        ));
+        for model in ai::command_line::suggested_models(&p.command) {
+            options.push(((*model).to_owned(), (*model).to_owned()));
+        }
+    } else {
+        let recommended = p.kind.default_model();
+        if !recommended.is_empty() {
+            options.push((
+                recommended.to_owned(),
+                crate::i18n::trf!("{model} (recommended)", model = recommended),
+            ));
+        }
+    }
+    for model in listed {
+        if !options.iter().any(|(m, _)| m == model) {
+            options.push((model.clone(), model.clone()));
+        }
+    }
+    // A model typed by hand stays in its own field; picking "Other model…" opens it.
+    let other_id = egui::Id::unique(("ai-model-other", p.id.clone()));
+    let listed_now = options.iter().any(|(m, _)| *m == p.model.trim());
+    let mut other = ui.data(|d| d.get_temp::<bool>(other_id)).unwrap_or(false) || !listed_now;
+    ui.add_space(6.);
+    ui.horizontal_wrapped(|ui| {
+        ui.label(RichText::new(crate::i18n::tr("Model")).strong());
+        let current = if other {
+            crate::i18n::tr("Other model…").to_owned()
+        } else {
+            options
+                .iter()
+                .find(|(m, _)| *m == p.model.trim())
+                .map(|(_, label)| label.clone())
+                .unwrap_or_default()
+        };
+        egui::ComboBox::from_id_salt(("ai-model", p.id.clone()))
+            .selected_text(current)
+            .width(260.)
+            .show_ui(ui, |ui| {
+                for (model, label) in &options {
+                    if choice(ui, !other && p.model.trim() == model, label.as_str()).clicked() {
+                        p.model = model.clone();
+                        other = false;
+                    }
+                }
+                ui.separator();
+                if choice(ui, other, crate::i18n::tr("Other model…")).clicked() {
+                    other = true;
+                }
+            });
+        if other {
+            ui.add(
+                egui::TextEdit::singleline(&mut p.model)
+                    .hint_text(crate::i18n::tr("Model name"))
+                    .desired_width(200.),
+            );
+        }
+    });
+    ui.data_mut(|d| d.insert_temp(other_id, other));
+    let hint = if p.kind == Kind::CommandLine {
+        crate::i18n::tr("Leave it on the app's default, or pick a model your plan includes.")
+    } else if listed.is_empty() {
+        crate::i18n::tr(
+            "The recommended model is chosen for you. After Connect, the list shows every model your account offers.",
+        )
+    } else {
+        crate::i18n::tr(
+            "The list shows every model your account offers. Changing it needs Connect again.",
+        )
+    };
+    ui.label(RichText::new(hint).small().weak());
 }
 
 fn key_row(
@@ -1439,7 +1663,13 @@ fn test_provider(p: &Provider) -> Result<(String, Vec<String>), String> {
     ))
 }
 
-fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context, kind: Kind) {
+fn bubble_ui(
+    ui: &mut egui::Ui,
+    bubble: &Bubble,
+    width: f32,
+    ctx: &egui::Context,
+    provider: &Provider,
+) {
     let visuals = ui.visuals().clone();
     let (fill, text_color) = if bubble.from_ai {
         (
@@ -1471,7 +1701,7 @@ fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context
     ui.with_layout(outer, |ui| {
         if bubble.from_ai {
             ui.add_space(2.);
-            logo(ui, kind, 18.);
+            provider_logo(ui, provider, 18.);
             ui.add_space(2.);
         }
         ui.allocate_ui_with_layout(Vec2::new(max, 0.), inner, |ui| {
@@ -1538,25 +1768,50 @@ fn choice(ui: &mut egui::Ui, selected: bool, text: impl Into<String>) -> egui::R
 /// The logo of a kind of AI, from the MIT-licensed Lobe Icons (assets/ai). One-color
 /// logos are drawn in the text color so they read in both themes.
 pub(crate) fn logo(ui: &mut egui::Ui, kind: Kind, size: f32) -> egui::Response {
-    let (name, bytes, colored): (&str, &[u8], bool) = match kind {
-        Kind::Claude => ("claude", include_bytes!("../../assets/ai/claude.png"), true),
-        Kind::OpenAi => (
-            "openai",
-            include_bytes!("../../assets/ai/openai.png"),
-            false,
-        ),
-        Kind::Gemini => ("gemini", include_bytes!("../../assets/ai/gemini.png"), true),
-        Kind::Grok => ("grok", include_bytes!("../../assets/ai/grok.png"), false),
-        Kind::Compatible => (
-            "ollama",
-            include_bytes!("../../assets/ai/ollama.png"),
-            false,
-        ),
-        Kind::CommandLine => (
-            "terminal",
-            include_bytes!("../../assets/ai/terminal.png"),
-            false,
-        ),
+    logo_named(
+        ui,
+        match kind {
+            Kind::Claude => "claude",
+            Kind::OpenAi => "openai",
+            Kind::Gemini => "gemini",
+            Kind::Grok => "grok",
+            Kind::Compatible => "ollama",
+            Kind::CommandLine => "terminal",
+        },
+        size,
+    )
+}
+
+/// The logo of one connected AI: for an AI app, the app's own logo when ThermalPrint
+/// knows it, otherwise a terminal.
+pub(crate) fn provider_logo(ui: &mut egui::Ui, p: &Provider, size: f32) -> egui::Response {
+    if p.kind == Kind::CommandLine {
+        logo_named(ui, app_logo(&p.command), size)
+    } else {
+        logo(ui, p.kind, size)
+    }
+}
+
+fn app_logo(command: &str) -> &'static str {
+    match ai::command_line::tool(command).as_deref() {
+        Some("claude") => "claudecode",
+        Some("codex") => "codex",
+        Some("gemini") => "geminicli",
+        _ => "terminal",
+    }
+}
+
+fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> egui::Response {
+    let (bytes, colored): (&[u8], bool) = match name {
+        "claude" => (include_bytes!("../../assets/ai/claude.png"), true),
+        "openai" => (include_bytes!("../../assets/ai/openai.png"), false),
+        "gemini" => (include_bytes!("../../assets/ai/gemini.png"), true),
+        "grok" => (include_bytes!("../../assets/ai/grok.png"), false),
+        "ollama" => (include_bytes!("../../assets/ai/ollama.png"), false),
+        "claudecode" => (include_bytes!("../../assets/ai/claudecode.png"), true),
+        "codex" => (include_bytes!("../../assets/ai/codex.png"), true),
+        "geminicli" => (include_bytes!("../../assets/ai/geminicli.png"), true),
+        _ => (include_bytes!("../../assets/ai/terminal.png"), false),
     };
     let id = egui::Id::unique(("ai-logo", name));
     let texture = ui

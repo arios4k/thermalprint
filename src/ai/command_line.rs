@@ -151,8 +151,10 @@ pub fn prompt(
 
 /// Run the tool on the label. `on_text` receives the tool's output as it is written.
 /// Returns the tool's answer and the changed label, if it changed.
+#[allow(clippy::too_many_arguments)]
 pub fn run(
     command: &str,
+    model: &str,
     doc: &LabelDocument,
     request: &str,
     attachments: &[super::attachments::Attachment],
@@ -191,7 +193,14 @@ pub fn run(
         ("mcp_config", mcp_config.as_path()),
     ];
     let program = resolve(&fill(&words[0], &values));
-    let args: Vec<String> = words[1..].iter().map(|w| fill(w, &values)).collect();
+    let mut args: Vec<String> = words[1..].iter().map(|w| fill(w, &values)).collect();
+    // Codex reads the request from "-" at the end, so the model goes before that.
+    let at = if args.last().is_some_and(|a| a == "-") {
+        args.len() - 1
+    } else {
+        args.len()
+    };
+    args.splice(at..at, model_words(command, model));
     let script = program
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("cmd") || e.eq_ignore_ascii_case("bat"));
@@ -320,6 +329,39 @@ pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
         "codex" => Some(vec![program, "login".into()]),
         "claude" | "gemini" => Some(vec![program]),
         _ => None,
+    }
+}
+
+/// Models to offer for a known AI tool. Claude Code takes these aliases for its latest
+/// models; for the others the app's own default or a typed name is used.
+pub fn suggested_models(command: &str) -> &'static [&'static str] {
+    match tool(command).as_deref() {
+        Some("claude") => &["opus", "sonnet", "haiku"],
+        _ => &[],
+    }
+}
+
+/// The name of the tool a command runs, such as `claude`, `codex` or `gemini`.
+pub fn tool(command: &str) -> Option<String> {
+    let words = split(command);
+    Some(
+        Path::new(words.first()?)
+            .file_stem()?
+            .to_string_lossy()
+            .to_lowercase(),
+    )
+}
+
+/// The words that choose `model` for a known tool, added after its command.
+pub fn model_words(command: &str, model: &str) -> Vec<String> {
+    let model = model.trim();
+    if model.is_empty() {
+        return vec![];
+    }
+    match tool(command).as_deref() {
+        Some("claude") => vec!["--model".into(), model.into()],
+        Some("codex") | Some("gemini") => vec!["-m".into(), model.into()],
+        _ => vec![],
     }
 }
 
@@ -477,6 +519,15 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_chosen_model_goes_to_each_tool_in_its_own_words() {
+        assert_eq!(model_words(PRESETS[0].1, "opus"), vec!["--model", "opus"]);
+        assert_eq!(model_words(PRESETS[1].1, "gpt-x"), vec!["-m", "gpt-x"]);
+        assert_eq!(model_words(PRESETS[2].1, " g "), vec!["-m", "g"]);
+        assert!(model_words(PRESETS[0].1, "").is_empty());
+        assert!(model_words("my-ai", "x").is_empty());
+    }
+
+    #[test]
     fn known_tools_have_a_sign_in_and_errors_that_need_one_are_recognised() {
         assert_eq!(sign_in_words(PRESETS[1].1).unwrap()[1], "login");
         assert_eq!(sign_in_words(PRESETS[0].1).unwrap(), vec!["claude"]);
@@ -517,6 +568,7 @@ mod tests {
         let mut streamed = String::new();
         let (answer, changed) = run(
             &format!("{} {{label}}", script.display()),
+            "",
             &doc,
             "rename it",
             &[],
@@ -537,6 +589,7 @@ mod tests {
         let stop = AtomicBool::new(false);
         let missing = run(
             "no-such-ai-tool-here",
+            "",
             &doc,
             "x",
             &[],
@@ -551,6 +604,7 @@ mod tests {
         );
         let failing = run(
             "sh -c \"echo nope >&2; exit 3\"",
+            "",
             &doc,
             "x",
             &[],

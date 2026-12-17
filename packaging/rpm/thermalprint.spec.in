@@ -14,6 +14,8 @@ BuildRequires:  cargo >= 1.96
 BuildRequires:  rust >= 1.96
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
+# whisper.cpp, for speech recognition on the computer
+BuildRequires:  cmake
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  pkgconfig(openssl)
 BuildRequires:  desktop-file-utils
@@ -50,6 +52,8 @@ print jobs through CUPS. All document processing takes place locally.
 export CARGO_HOME="$PWD/.cargo-home"
 export CARGO_BUILD_JOBS=%{_smp_build_ncpus}
 export RUSTFLAGS="%{?build_rustflags}"
+# Portable CPU code for whisper.cpp, not tuned to the build machine.
+export GGML_NATIVE=OFF
 cargo build --release --frozen
 
 %install

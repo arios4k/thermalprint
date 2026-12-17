@@ -97,6 +97,9 @@ parts:
       - LD_LIBRARY_PATH: ''
     build-packages:
       - pkg-config
+      # whisper.cpp, for speech recognition on the computer
+      - cmake
+      - g++
       - libssl-dev
       - python3
       - shared-mime-info

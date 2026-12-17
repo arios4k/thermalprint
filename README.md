@@ -48,7 +48,7 @@ New in 1.4: press **Ask AI** in the Label Designer and chat with the AI service 
 
 - **Your AI, your account:** Claude, ChatGPT / OpenAI, Gemini, Grok, a local model in Ollama or LM Studio, OpenRouter and other OpenAI-compatible services, or an AI command line tool you are already signed in to (Claude Code, Codex, Gemini CLI). Requests go straight from your computer to that service, billed to your account; nothing goes to ThermalPrint.
 - **Set up in a minute:** pick your AI by name, open its key page, paste the key, and press Connect. Keys are kept in the system password store (Windows Credential Manager, macOS Keychain, or the Secret Service on Linux).
-- **Works like the AI chats you know:** answers appear as they are written, Enter sends, Stop, New chat, and Copy. Attach pictures, PDFs, spreadsheets, CSV, or ZPL for context, or press the microphone and dictate (with OpenAI, Gemini, or Grok).
+- **Works like the AI chats you know:** answers appear as they are written, Enter sends, Stop, New chat, and Copy. Attach pictures, PDFs, spreadsheets, CSV, or ZPL for context, or press the microphone and dictate: speech is recognized on your computer, works with every AI, and needs a one-time 57 MB download.
 - **Safe to try:** each request is one undo step, **Revert all AI changes** takes the label back, and nothing prints until you press Print.
 
 [Set up the AI assistant, step by step](https://arios4k.github.io/thermalprint/manual/ai-assistant.html)

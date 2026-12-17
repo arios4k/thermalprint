@@ -4527,6 +4527,10 @@ impl eframe::App for ThermalPrint {
                     self.settings.ai_default = default;
                     self.persist();
                 }
+                if let Some(cloud) = self.designer.ai_voice_request.take() {
+                    self.settings.ai_voice_cloud = cloud;
+                    self.persist();
+                }
                 if std::mem::take(&mut self.designer.printable_note_dismiss_request) {
                     self.settings.printable_note_dismissed = true;
                     self.persist();

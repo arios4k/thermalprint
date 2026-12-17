@@ -3670,7 +3670,6 @@ const ES: &[(&str, &str)] = &[
     ("Changing the label…", "Cambiando la etiqueta…"),
     ("Choose what you use", "Elige lo que usas"),
     ("Choose your AI app", "Elige tu app de IA"),
-    ("Choose", "Elegir"),
     (
         "Claude Code, Codex or Gemini CLI, already signed in",
         "Claude Code, Codex o Gemini CLI, con la sesión ya iniciada",
@@ -3802,10 +3801,6 @@ const ES: &[(&str, &str)] = &[
     (
         "The chat turns on once an AI service passes Test connection",
         "El chat se activa cuando un servicio de IA supera la prueba de conexión",
-    ),
-    (
-        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
-        "Se elige el modelo recomendado por ti. Después de conectar, Elegir muestra todos los modelos que ofrece tu cuenta.",
     ),
     (
         "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
@@ -3948,22 +3943,10 @@ const ES: &[(&str, &str)] = &[
         "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
         "Dicta tu mensaje en lugar de escribirlo. Lo que dices se envía a {name} para convertirlo en texto, y puedes revisarlo antes de enviarlo.",
     ),
-    (
-        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
-        "El dictado por voz necesita OpenAI, Gemini o Grok conectado, o un servicio compatible con OpenAI con un modelo de voz. Claude y las herramientas de IA de línea de comandos no convierten voz en texto. Añade uno en Ajustes de IA; el chat puede seguir usando tu IA actual.",
-    ),
     ("Speech model", "Modelo de voz"),
     (
         "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
         "Para el dictado por voz: el modelo que convierte la voz en texto. Déjalo vacío para usar el predeterminado de OpenAI; en otros servicios, escribe uno que ofrezcan para activar el dictado.",
-    ),
-    (
-        "Voice typing: {name} turns what you say into text.",
-        "Dictado por voz: {name} convierte lo que dices en texto.",
-    ),
-    (
-        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
-        "Dictado por voz: conecta OpenAI, Gemini o Grok para dictar tus mensajes. Claude y las herramientas de IA de línea de comandos no convierten voz en texto.",
     ),
     (
         "Changed the label settings",
@@ -4005,6 +3988,95 @@ const ES: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina en la ventana que se abre y vuelve a enviar tu mensaje.",
+    ),
+    ("Hide labels", "Ocultar nombres"),
+    (
+        "Hide the button labels",
+        "Ocultar los nombres de los botones",
+    ),
+    (
+        "Show the button labels",
+        "Mostrar los nombres de los botones",
+    ),
+    (
+        "The app's own default",
+        "La opción predeterminada de la app",
+    ),
+    ("{model} (recommended)", "{model} (recomendado)"),
+    (
+        "Leave it on the app's default, or pick a model your plan includes.",
+        "Déjalo en la opción predeterminada de la app o elige un modelo que incluya tu plan.",
+    ),
+    (
+        "The recommended model is chosen for you. After Connect, the list shows every model your account offers.",
+        "El modelo recomendado se elige por ti. Después de Conectar, la lista muestra todos los modelos que ofrece tu cuenta.",
+    ),
+    (
+        "The list shows every model your account offers. Changing it needs Connect again.",
+        "La lista muestra todos los modelos que ofrece tu cuenta. Si lo cambias, pulsa Conectar de nuevo.",
+    ),
+    ("The download was cancelled.", "Se canceló la descarga."),
+    (
+        "The downloaded speech model is damaged. Please try again.",
+        "El modelo de voz descargado está dañado. Inténtalo de nuevo.",
+    ),
+    (
+        "The speech model isn't downloaded yet.",
+        "El modelo de voz aún no se ha descargado.",
+    ),
+    (
+        "Could not reach the download server: {error}",
+        "No se pudo conectar con el servidor de descarga: {error}",
+    ),
+    (
+        "The download server answered with error {status}.",
+        "El servidor de descarga respondió con el error {status}.",
+    ),
+    (
+        "Downloading the speech model. Recording starts when it's ready.",
+        "Descargando el modelo de voz. La grabación empieza cuando esté listo.",
+    ),
+    (
+        "Dictate your message instead of typing it. Speech is recognized on this computer, so it works with every AI and what you say never leaves this computer. You can check the text before sending.",
+        "Dicta tu mensaje en lugar de escribirlo. La voz se reconoce en este equipo, así que funciona con cualquier IA y lo que dices nunca sale de él. Puedes revisar el texto antes de enviarlo.",
+    ),
+    ("Turn on voice typing", "Activar el dictado por voz"),
+    ("Not now", "Ahora no"),
+    ("Voice typing", "Dictado por voz"),
+    (
+        "On this computer (free, private)",
+        "En este equipo (gratis, privado)",
+    ),
+    ("With a connected AI", "Con una IA conectada"),
+    (
+        "Connect OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model, to use its speech service instead.",
+        "Conecta OpenAI, Gemini o Grok, o un servicio compatible con OpenAI con un modelo de voz, para usar su servicio de voz.",
+    ),
+    (
+        "What you say is sent to that service to turn it into text, under your account.",
+        "Lo que dices se envía a ese servicio para convertirlo en texto, con tu cuenta.",
+    ),
+    ("Delete the model", "Eliminar el modelo"),
+    (
+        "Frees the space. It is downloaded again the next time you dictate.",
+        "Libera el espacio. Se vuelve a descargar la próxima vez que dictes.",
+    ),
+    (
+        "Speech is recognized right on this computer: it's free, works with every AI and what you say never leaves this computer. It needs a one-time download of a speech model ({size} MB).",
+        "La voz se reconoce en este mismo equipo: es gratis, funciona con cualquier IA y lo que dices nunca sale de él. Necesita descargar una sola vez un modelo de voz ({size} MB).",
+    ),
+    ("Download ({size} MB)", "Descargar ({size} MB)"),
+    ("Use {name} instead", "Usar {name} en su lugar"),
+    ("With {name}", "Con {name}"),
+    (
+        "✓ The speech model is on this computer ({size} MB). It works with every AI, and nothing you say leaves this computer.",
+        "✓ El modelo de voz está en este equipo ({size} MB). Funciona con cualquier IA y nada de lo que dices sale de él.",
+    ),
+    ("Other model…", "Otro modelo…"),
+    ("Model name", "Nombre del modelo"),
+    (
+        "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
+        "La primera vez que pulses el botón del micrófono, ThermalPrint te ofrecerá descargar su modelo de voz ({size} MB, una sola vez). Después funciona con cualquier IA, sin conexión, y nada de lo que dices sale de este equipo.",
     ),
 ];
 const DE: &[(&str, &str)] = &[
@@ -7409,7 +7481,6 @@ const DE: &[(&str, &str)] = &[
     ("Changing the label…", "Etikett wird geändert…"),
     ("Choose what you use", "Wähle, was du verwendest"),
     ("Choose your AI app", "Wähle deine KI-App"),
-    ("Choose", "Auswählen"),
     (
         "Claude Code, Codex or Gemini CLI, already signed in",
         "Claude Code, Codex oder Gemini CLI, bereits angemeldet",
@@ -7541,10 +7612,6 @@ const DE: &[(&str, &str)] = &[
     (
         "The chat turns on once an AI service passes Test connection",
         "Der Chat wird aktiv, sobald ein KI-Dienst den Verbindungstest besteht",
-    ),
-    (
-        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
-        "Das empfohlene Modell ist schon ausgewählt. Nach dem Verbinden zeigt Auswählen alle Modelle deines Kontos.",
     ),
     (
         "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
@@ -7687,22 +7754,10 @@ const DE: &[(&str, &str)] = &[
         "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
         "Diktiere deine Nachricht, statt sie zu tippen. Was du sagst, geht an {name}, um es in Text umzuwandeln, und du kannst es vor dem Senden prüfen.",
     ),
-    (
-        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
-        "Spracheingabe braucht ein verbundenes OpenAI, Gemini oder Grok oder einen OpenAI-kompatiblen Dienst mit Sprachmodell. Claude und KI-Befehlszeilentools können Sprache nicht in Text umwandeln. Füge einen in den KI-Einstellungen hinzu; der Chat kann weiter deine jetzige KI nutzen.",
-    ),
     ("Speech model", "Sprachmodell"),
     (
         "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
         "Für die Spracheingabe: das Modell, das Sprache in Text umwandelt. Leer lassen für den Standard von OpenAI; bei anderen Diensten eines eintragen, das sie anbieten, um die Spracheingabe einzuschalten.",
-    ),
-    (
-        "Voice typing: {name} turns what you say into text.",
-        "Spracheingabe: {name} wandelt das Gesagte in Text um.",
-    ),
-    (
-        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
-        "Spracheingabe: Verbinde OpenAI, Gemini oder Grok, um Nachrichten zu diktieren. Claude und KI-Befehlszeilentools können Sprache nicht in Text umwandeln.",
     ),
     (
         "Changed the label settings",
@@ -7741,6 +7796,95 @@ const DE: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Du bist bei {name} nicht angemeldet. Drücke Anmelden, schließe die Anmeldung im geöffneten Fenster ab und sende deine Nachricht erneut.",
+    ),
+    ("Hide labels", "Namen ausblenden"),
+    (
+        "Hide the button labels",
+        "Die Namen der Schaltflächen ausblenden",
+    ),
+    (
+        "Show the button labels",
+        "Die Namen der Schaltflächen anzeigen",
+    ),
+    ("The app's own default", "Standard der App"),
+    ("{model} (recommended)", "{model} (empfohlen)"),
+    (
+        "Leave it on the app's default, or pick a model your plan includes.",
+        "Lass den Standard der App oder wähle ein Modell, das dein Abo enthält.",
+    ),
+    (
+        "The recommended model is chosen for you. After Connect, the list shows every model your account offers.",
+        "Das empfohlene Modell ist schon ausgewählt. Nach Verbinden zeigt die Liste alle Modelle deines Kontos.",
+    ),
+    (
+        "The list shows every model your account offers. Changing it needs Connect again.",
+        "Die Liste zeigt alle Modelle deines Kontos. Nach einer Änderung drücke erneut Verbinden.",
+    ),
+    (
+        "The download was cancelled.",
+        "Der Download wurde abgebrochen.",
+    ),
+    (
+        "The downloaded speech model is damaged. Please try again.",
+        "Das heruntergeladene Sprachmodell ist beschädigt. Versuch es bitte noch einmal.",
+    ),
+    (
+        "The speech model isn't downloaded yet.",
+        "Das Sprachmodell ist noch nicht heruntergeladen.",
+    ),
+    (
+        "Could not reach the download server: {error}",
+        "Der Download-Server ist nicht erreichbar: {error}",
+    ),
+    (
+        "The download server answered with error {status}.",
+        "Der Download-Server meldete Fehler {status}.",
+    ),
+    (
+        "Downloading the speech model. Recording starts when it's ready.",
+        "Das Sprachmodell wird heruntergeladen. Die Aufnahme beginnt, sobald es fertig ist.",
+    ),
+    (
+        "Dictate your message instead of typing it. Speech is recognized on this computer, so it works with every AI and what you say never leaves this computer. You can check the text before sending.",
+        "Diktiere deine Nachricht, statt sie zu tippen. Die Sprache wird auf diesem Computer erkannt: Das funktioniert mit jeder KI, und was du sagst, verlässt den Computer nie. Du kannst den Text vor dem Senden prüfen.",
+    ),
+    ("Turn on voice typing", "Spracheingabe einschalten"),
+    ("Not now", "Nicht jetzt"),
+    ("Voice typing", "Spracheingabe"),
+    (
+        "On this computer (free, private)",
+        "Auf diesem Computer (kostenlos, privat)",
+    ),
+    ("With a connected AI", "Mit einer verbundenen KI"),
+    (
+        "Connect OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model, to use its speech service instead.",
+        "Verbinde OpenAI, Gemini oder Grok oder einen OpenAI-kompatiblen Dienst mit Sprachmodell, um dessen Spracherkennung zu nutzen.",
+    ),
+    (
+        "What you say is sent to that service to turn it into text, under your account.",
+        "Was du sagst, wird an diesen Dienst gesendet und dort mit deinem Konto in Text umgewandelt.",
+    ),
+    ("Delete the model", "Modell löschen"),
+    (
+        "Frees the space. It is downloaded again the next time you dictate.",
+        "Gibt den Speicherplatz frei. Es wird beim nächsten Diktieren erneut heruntergeladen.",
+    ),
+    (
+        "Speech is recognized right on this computer: it's free, works with every AI and what you say never leaves this computer. It needs a one-time download of a speech model ({size} MB).",
+        "Die Sprache wird direkt auf diesem Computer erkannt: kostenlos, mit jeder KI, und was du sagst, verlässt den Computer nie. Dafür wird einmalig ein Sprachmodell heruntergeladen ({size} MB).",
+    ),
+    ("Download ({size} MB)", "Herunterladen ({size} MB)"),
+    ("Use {name} instead", "Stattdessen {name} verwenden"),
+    ("With {name}", "Mit {name}"),
+    (
+        "✓ The speech model is on this computer ({size} MB). It works with every AI, and nothing you say leaves this computer.",
+        "✓ Das Sprachmodell ist auf diesem Computer ({size} MB). Es funktioniert mit jeder KI, und nichts, was du sagst, verlässt den Computer.",
+    ),
+    ("Other model…", "Anderes Modell…"),
+    ("Model name", "Modellname"),
+    (
+        "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
+        "Beim ersten Druck auf die Mikrofontaste bietet ThermalPrint an, sein Sprachmodell herunterzuladen ({size} MB, einmalig). Danach funktioniert es mit jeder KI, offline, und nichts, was du sagst, verlässt diesen Computer.",
     ),
 ];
 const FR: &[(&str, &str)] = &[
@@ -11235,7 +11379,6 @@ const FR: &[(&str, &str)] = &[
     ("Changing the label…", "Modification de l’étiquette…"),
     ("Choose what you use", "Choisissez ce que vous utilisez"),
     ("Choose your AI app", "Choisissez votre app d’IA"),
-    ("Choose", "Choisir"),
     (
         "Claude Code, Codex or Gemini CLI, already signed in",
         "Claude Code, Codex ou Gemini CLI, déjà connecté",
@@ -11367,10 +11510,6 @@ const FR: &[(&str, &str)] = &[
     (
         "The chat turns on once an AI service passes Test connection",
         "Le chat s’active dès qu’un service d’IA réussit le test de connexion",
-    ),
-    (
-        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
-        "Le modèle recommandé est choisi pour vous. Après la connexion, Choisir liste tous les modèles de votre compte.",
     ),
     (
         "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
@@ -11513,22 +11652,10 @@ const FR: &[(&str, &str)] = &[
         "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
         "Dictez votre message au lieu de le taper. Ce que vous dites est envoyé à {name} pour le transformer en texte, et vous pouvez le vérifier avant l’envoi.",
     ),
-    (
-        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
-        "La dictée vocale a besoin d’OpenAI, Gemini ou Grok connecté, ou d’un service compatible OpenAI avec un modèle vocal. Claude et les outils d’IA en ligne de commande ne transforment pas la voix en texte. Ajoutez-en un dans les réglages IA ; le chat peut continuer à utiliser votre IA actuelle.",
-    ),
     ("Speech model", "Modèle vocal"),
     (
         "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
         "Pour la dictée vocale : le modèle qui transforme la voix en texte. Laissez vide pour le modèle par défaut d’OpenAI ; pour les autres services, saisissez-en un qu’ils proposent pour activer la dictée.",
-    ),
-    (
-        "Voice typing: {name} turns what you say into text.",
-        "Dictée vocale : {name} transforme ce que vous dites en texte.",
-    ),
-    (
-        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
-        "Dictée vocale : connectez OpenAI, Gemini ou Grok pour dicter vos messages. Claude et les outils d’IA en ligne de commande ne transforment pas la voix en texte.",
     ),
     (
         "Changed the label settings",
@@ -11570,6 +11697,89 @@ const FR: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez dans la fenêtre qui s’ouvre, puis renvoyez votre message.",
+    ),
+    ("Hide labels", "Masquer les noms"),
+    ("Hide the button labels", "Masquer les noms des boutons"),
+    ("Show the button labels", "Afficher les noms des boutons"),
+    ("The app's own default", "Réglage par défaut de l’app"),
+    ("{model} (recommended)", "{model} (recommandé)"),
+    (
+        "Leave it on the app's default, or pick a model your plan includes.",
+        "Laissez le réglage par défaut de l’app ou choisissez un modèle inclus dans votre forfait.",
+    ),
+    (
+        "The recommended model is chosen for you. After Connect, the list shows every model your account offers.",
+        "Le modèle recommandé est choisi pour vous. Après Connecter, la liste affiche tous les modèles de votre compte.",
+    ),
+    (
+        "The list shows every model your account offers. Changing it needs Connect again.",
+        "La liste affiche tous les modèles de votre compte. Après un changement, appuyez de nouveau sur Connecter.",
+    ),
+    (
+        "The download was cancelled.",
+        "Le téléchargement a été annulé.",
+    ),
+    (
+        "The downloaded speech model is damaged. Please try again.",
+        "Le modèle vocal téléchargé est endommagé. Veuillez réessayer.",
+    ),
+    (
+        "The speech model isn't downloaded yet.",
+        "Le modèle vocal n’est pas encore téléchargé.",
+    ),
+    (
+        "Could not reach the download server: {error}",
+        "Impossible de joindre le serveur de téléchargement : {error}",
+    ),
+    (
+        "The download server answered with error {status}.",
+        "Le serveur de téléchargement a répondu avec l’erreur {status}.",
+    ),
+    (
+        "Downloading the speech model. Recording starts when it's ready.",
+        "Téléchargement du modèle vocal. L’enregistrement commence dès qu’il est prêt.",
+    ),
+    (
+        "Dictate your message instead of typing it. Speech is recognized on this computer, so it works with every AI and what you say never leaves this computer. You can check the text before sending.",
+        "Dictez votre message au lieu de le taper. La voix est reconnue sur cet ordinateur : cela fonctionne avec toutes les IA et ce que vous dites ne le quitte jamais. Vous pouvez vérifier le texte avant de l’envoyer.",
+    ),
+    ("Turn on voice typing", "Activer la saisie vocale"),
+    ("Not now", "Pas maintenant"),
+    ("Voice typing", "Saisie vocale"),
+    (
+        "On this computer (free, private)",
+        "Sur cet ordinateur (gratuit, privé)",
+    ),
+    ("With a connected AI", "Avec une IA connectée"),
+    (
+        "Connect OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model, to use its speech service instead.",
+        "Connectez OpenAI, Gemini ou Grok, ou un service compatible OpenAI avec un modèle vocal, pour utiliser son service vocal.",
+    ),
+    (
+        "What you say is sent to that service to turn it into text, under your account.",
+        "Ce que vous dites est envoyé à ce service pour être transcrit, avec votre compte.",
+    ),
+    ("Delete the model", "Supprimer le modèle"),
+    (
+        "Frees the space. It is downloaded again the next time you dictate.",
+        "Libère l’espace. Il sera retéléchargé la prochaine fois que vous dicterez.",
+    ),
+    (
+        "Speech is recognized right on this computer: it's free, works with every AI and what you say never leaves this computer. It needs a one-time download of a speech model ({size} MB).",
+        "La voix est reconnue directement sur cet ordinateur : c’est gratuit, cela fonctionne avec toutes les IA et ce que vous dites ne le quitte jamais. Un modèle vocal doit être téléchargé une seule fois ({size} Mo).",
+    ),
+    ("Download ({size} MB)", "Télécharger ({size} Mo)"),
+    ("Use {name} instead", "Utiliser {name} à la place"),
+    ("With {name}", "Avec {name}"),
+    (
+        "✓ The speech model is on this computer ({size} MB). It works with every AI, and nothing you say leaves this computer.",
+        "✓ Le modèle vocal est sur cet ordinateur ({size} Mo). Il fonctionne avec toutes les IA et rien de ce que vous dites ne le quitte.",
+    ),
+    ("Other model…", "Autre modèle…"),
+    ("Model name", "Nom du modèle"),
+    (
+        "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
+        "La première fois que vous appuyez sur le bouton du micro, ThermalPrint propose de télécharger son modèle vocal ({size} Mo, une seule fois). Ensuite, cela fonctionne avec toutes les IA, hors ligne, et rien de ce que vous dites ne quitte cet ordinateur.",
     ),
 ];
 
@@ -15023,7 +15233,6 @@ const PT: &[(&str, &str)] = &[
     ("Changing the label…", "Alterando a etiqueta…"),
     ("Choose what you use", "Escolha o que você usa"),
     ("Choose your AI app", "Escolha seu app de IA"),
-    ("Choose", "Escolher"),
     (
         "Claude Code, Codex or Gemini CLI, already signed in",
         "Claude Code, Codex ou Gemini CLI, já com login feito",
@@ -15155,10 +15364,6 @@ const PT: &[(&str, &str)] = &[
     (
         "The chat turns on once an AI service passes Test connection",
         "O chat é ativado quando um serviço de IA passa no teste de conexão",
-    ),
-    (
-        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
-        "O modelo recomendado já vem escolhido. Depois de conectar, Escolher lista todos os modelos da sua conta.",
     ),
     (
         "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
@@ -15301,22 +15506,10 @@ const PT: &[(&str, &str)] = &[
         "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
         "Dite sua mensagem em vez de digitá-la. O que você fala é enviado para {name} para virar texto, e você pode conferir antes de enviar.",
     ),
-    (
-        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
-        "O ditado por voz precisa de OpenAI, Gemini ou Grok conectado, ou de um serviço compatível com OpenAI com um modelo de fala. Claude e as ferramentas de IA de linha de comando não transformam voz em texto. Adicione um nas Configurações de IA; o chat pode continuar usando sua IA atual.",
-    ),
     ("Speech model", "Modelo de fala"),
     (
         "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
         "Para o ditado por voz: o modelo que transforma fala em texto. Deixe vazio para o padrão da OpenAI; em outros serviços, digite um que eles ofereçam para ativar o ditado.",
-    ),
-    (
-        "Voice typing: {name} turns what you say into text.",
-        "Ditado por voz: {name} transforma o que você fala em texto.",
-    ),
-    (
-        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
-        "Ditado por voz: conecte OpenAI, Gemini ou Grok para ditar suas mensagens. Claude e as ferramentas de IA de linha de comando não transformam voz em texto.",
     ),
     (
         "Changed the label settings",
@@ -15358,6 +15551,86 @@ const PT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e envie sua mensagem de novo.",
+    ),
+    ("Hide labels", "Ocultar nomes"),
+    ("Hide the button labels", "Ocultar os nomes dos botões"),
+    ("Show the button labels", "Mostrar os nomes dos botões"),
+    ("The app's own default", "Padrão do próprio app"),
+    ("{model} (recommended)", "{model} (recomendado)"),
+    (
+        "Leave it on the app's default, or pick a model your plan includes.",
+        "Deixe no padrão do app ou escolha um modelo incluído no seu plano.",
+    ),
+    (
+        "The recommended model is chosen for you. After Connect, the list shows every model your account offers.",
+        "O modelo recomendado já vem escolhido. Depois de Conectar, a lista mostra todos os modelos que sua conta oferece.",
+    ),
+    (
+        "The list shows every model your account offers. Changing it needs Connect again.",
+        "A lista mostra todos os modelos que sua conta oferece. Se mudar, pressione Conectar de novo.",
+    ),
+    ("The download was cancelled.", "O download foi cancelado."),
+    (
+        "The downloaded speech model is damaged. Please try again.",
+        "O modelo de voz baixado está danificado. Tente de novo.",
+    ),
+    (
+        "The speech model isn't downloaded yet.",
+        "O modelo de voz ainda não foi baixado.",
+    ),
+    (
+        "Could not reach the download server: {error}",
+        "Não foi possível acessar o servidor de download: {error}",
+    ),
+    (
+        "The download server answered with error {status}.",
+        "O servidor de download respondeu com o erro {status}.",
+    ),
+    (
+        "Downloading the speech model. Recording starts when it's ready.",
+        "Baixando o modelo de voz. A gravação começa quando ele estiver pronto.",
+    ),
+    (
+        "Dictate your message instead of typing it. Speech is recognized on this computer, so it works with every AI and what you say never leaves this computer. You can check the text before sending.",
+        "Dite sua mensagem em vez de digitá-la. A voz é reconhecida neste computador, então funciona com qualquer IA e o que você diz nunca sai dele. Você pode revisar o texto antes de enviar.",
+    ),
+    ("Turn on voice typing", "Ativar o ditado por voz"),
+    ("Not now", "Agora não"),
+    ("Voice typing", "Ditado por voz"),
+    (
+        "On this computer (free, private)",
+        "Neste computador (grátis, privado)",
+    ),
+    ("With a connected AI", "Com uma IA conectada"),
+    (
+        "Connect OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model, to use its speech service instead.",
+        "Conecte OpenAI, Gemini ou Grok, ou um serviço compatível com OpenAI com modelo de voz, para usar o serviço de voz dele.",
+    ),
+    (
+        "What you say is sent to that service to turn it into text, under your account.",
+        "O que você diz é enviado a esse serviço para virar texto, na sua conta.",
+    ),
+    ("Delete the model", "Excluir o modelo"),
+    (
+        "Frees the space. It is downloaded again the next time you dictate.",
+        "Libera o espaço. Ele é baixado de novo na próxima vez que você ditar.",
+    ),
+    (
+        "Speech is recognized right on this computer: it's free, works with every AI and what you say never leaves this computer. It needs a one-time download of a speech model ({size} MB).",
+        "A voz é reconhecida neste próprio computador: é grátis, funciona com qualquer IA e o que você diz nunca sai dele. É preciso baixar uma única vez um modelo de voz ({size} MB).",
+    ),
+    ("Download ({size} MB)", "Baixar ({size} MB)"),
+    ("Use {name} instead", "Usar {name} em vez disso"),
+    ("With {name}", "Com {name}"),
+    (
+        "✓ The speech model is on this computer ({size} MB). It works with every AI, and nothing you say leaves this computer.",
+        "✓ O modelo de voz está neste computador ({size} MB). Funciona com qualquer IA e nada do que você diz sai dele.",
+    ),
+    ("Other model…", "Outro modelo…"),
+    ("Model name", "Nome do modelo"),
+    (
+        "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
+        "Na primeira vez que você tocar no botão do microfone, o ThermalPrint oferece baixar o modelo de voz ({size} MB, uma única vez). Depois disso funciona com qualquer IA, offline, e nada do que você diz sai deste computador.",
     ),
 ];
 
@@ -18847,7 +19120,6 @@ const IT: &[(&str, &str)] = &[
     ("Changing the label…", "Modifica dell’etichetta…"),
     ("Choose what you use", "Scegli cosa usi"),
     ("Choose your AI app", "Scegli la tua app di IA"),
-    ("Choose", "Scegli"),
     (
         "Claude Code, Codex or Gemini CLI, already signed in",
         "Claude Code, Codex o Gemini CLI, con accesso già effettuato",
@@ -18979,10 +19251,6 @@ const IT: &[(&str, &str)] = &[
     (
         "The chat turns on once an AI service passes Test connection",
         "La chat si attiva quando un servizio di IA supera il test di connessione",
-    ),
-    (
-        "The recommended model is chosen for you. After connecting, Choose lists every model your account offers.",
-        "Il modello consigliato è già scelto. Dopo il collegamento, Scegli elenca tutti i modelli del tuo account.",
     ),
     (
         "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
@@ -19128,22 +19396,10 @@ const IT: &[(&str, &str)] = &[
         "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
         "Detta il messaggio invece di scriverlo. Ciò che dici viene inviato a {name} per trasformarlo in testo, e puoi controllarlo prima di inviarlo.",
     ),
-    (
-        "Voice typing needs a connected OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model. Claude and AI command line tools can't turn speech into text. Add one in AI settings; the chat can keep using your current AI.",
-        "La dettatura vocale richiede OpenAI, Gemini o Grok collegato, oppure un servizio compatibile con OpenAI con un modello vocale. Claude e gli strumenti di IA da riga di comando non trasformano la voce in testo. Aggiungine uno nelle impostazioni IA; la chat può continuare a usare la tua IA attuale.",
-    ),
     ("Speech model", "Modello vocale"),
     (
         "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
         "Per la dettatura vocale: il modello che trasforma la voce in testo. Lascialo vuoto per quello predefinito di OpenAI; per altri servizi, inseriscine uno che offrono per attivare la dettatura.",
-    ),
-    (
-        "Voice typing: {name} turns what you say into text.",
-        "Dettatura vocale: {name} trasforma ciò che dici in testo.",
-    ),
-    (
-        "Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.",
-        "Dettatura vocale: collega OpenAI, Gemini o Grok per dettare i messaggi. Claude e gli strumenti di IA da riga di comando non trasformano la voce in testo.",
     ),
     (
         "Changed the label settings",
@@ -19185,6 +19441,89 @@ const IT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi invia di nuovo il messaggio.",
+    ),
+    ("Hide labels", "Nascondi nomi"),
+    ("Hide the button labels", "Nascondi i nomi dei pulsanti"),
+    ("Show the button labels", "Mostra i nomi dei pulsanti"),
+    ("The app's own default", "Predefinito dell’app"),
+    ("{model} (recommended)", "{model} (consigliato)"),
+    (
+        "Leave it on the app's default, or pick a model your plan includes.",
+        "Lascia il predefinito dell’app o scegli un modello incluso nel tuo piano.",
+    ),
+    (
+        "The recommended model is chosen for you. After Connect, the list shows every model your account offers.",
+        "Il modello consigliato è già scelto. Dopo Collega, l’elenco mostra tutti i modelli offerti dal tuo account.",
+    ),
+    (
+        "The list shows every model your account offers. Changing it needs Connect again.",
+        "L’elenco mostra tutti i modelli del tuo account. Se lo cambi, premi di nuovo Collega.",
+    ),
+    (
+        "The download was cancelled.",
+        "Il download è stato annullato.",
+    ),
+    (
+        "The downloaded speech model is damaged. Please try again.",
+        "Il modello vocale scaricato è danneggiato. Riprova.",
+    ),
+    (
+        "The speech model isn't downloaded yet.",
+        "Il modello vocale non è ancora stato scaricato.",
+    ),
+    (
+        "Could not reach the download server: {error}",
+        "Impossibile raggiungere il server di download: {error}",
+    ),
+    (
+        "The download server answered with error {status}.",
+        "Il server di download ha risposto con l’errore {status}.",
+    ),
+    (
+        "Downloading the speech model. Recording starts when it's ready.",
+        "Download del modello vocale in corso. La registrazione inizia quando è pronto.",
+    ),
+    (
+        "Dictate your message instead of typing it. Speech is recognized on this computer, so it works with every AI and what you say never leaves this computer. You can check the text before sending.",
+        "Detta il messaggio invece di scriverlo. La voce viene riconosciuta su questo computer, quindi funziona con ogni IA e ciò che dici non lo lascia mai. Puoi controllare il testo prima di inviarlo.",
+    ),
+    ("Turn on voice typing", "Attiva la dettatura vocale"),
+    ("Not now", "Non ora"),
+    ("Voice typing", "Dettatura vocale"),
+    (
+        "On this computer (free, private)",
+        "Su questo computer (gratis, privato)",
+    ),
+    ("With a connected AI", "Con un’IA collegata"),
+    (
+        "Connect OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model, to use its speech service instead.",
+        "Collega OpenAI, Gemini o Grok, o un servizio compatibile con OpenAI con un modello vocale, per usare il suo servizio vocale.",
+    ),
+    (
+        "What you say is sent to that service to turn it into text, under your account.",
+        "Ciò che dici viene inviato a quel servizio per trasformarlo in testo, con il tuo account.",
+    ),
+    ("Delete the model", "Elimina il modello"),
+    (
+        "Frees the space. It is downloaded again the next time you dictate.",
+        "Libera lo spazio. Verrà scaricato di nuovo la prossima volta che detti.",
+    ),
+    (
+        "Speech is recognized right on this computer: it's free, works with every AI and what you say never leaves this computer. It needs a one-time download of a speech model ({size} MB).",
+        "La voce viene riconosciuta direttamente su questo computer: è gratis, funziona con ogni IA e ciò che dici non lo lascia mai. Serve scaricare una sola volta un modello vocale ({size} MB).",
+    ),
+    ("Download ({size} MB)", "Scarica ({size} MB)"),
+    ("Use {name} instead", "Usa invece {name}"),
+    ("With {name}", "Con {name}"),
+    (
+        "✓ The speech model is on this computer ({size} MB). It works with every AI, and nothing you say leaves this computer.",
+        "✓ Il modello vocale è su questo computer ({size} MB). Funziona con ogni IA e nulla di ciò che dici lo lascia.",
+    ),
+    ("Other model…", "Altro modello…"),
+    ("Model name", "Nome del modello"),
+    (
+        "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
+        "La prima volta che premi il pulsante del microfono, ThermalPrint propone di scaricare il suo modello vocale ({size} MB, una sola volta). Poi funziona con ogni IA, offline, e nulla di ciò che dici lascia questo computer.",
     ),
 ];
 

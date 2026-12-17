@@ -32,7 +32,7 @@ From version 1.4.0 the Label Designer has an optional AI assistant. It is off un
 
 API keys for these services are stored in the operating system's password store (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux) and are never written to settings files or logs. The chat history is kept in memory and is not saved to disk.
 
-Voice typing is optional. ThermalPrint uses the microphone only after the user presses the microphone button, keeps the recording in memory, and sends it only to the connected AI service that turns speech into text. Recordings are not saved. The operating system asks for microphone permission the first time.
+Voice typing is optional. ThermalPrint uses the microphone only after the user presses the microphone button and keeps the recording in memory; recordings are not saved. By default, speech is recognized on the user's computer with the open-source whisper.cpp engine, and the recording never leaves the computer. This needs a one-time download of a speech model (about 57 MB) from the whisper.cpp project's model repository on Hugging Face (huggingface.co), which the app asks the user to approve first; that download sends no personal data, and Hugging Face sees only an ordinary download request under its own privacy policy. If the user chooses a connected AI service for voice typing instead, the recording is sent only to that service, which turns it into text. The operating system asks for microphone permission the first time.
 
 ## Third-party services
 

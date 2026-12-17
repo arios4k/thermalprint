@@ -137,7 +137,7 @@ pub fn start(
             if provider.kind == Kind::CommandLine {
                 let earlier = transcript(&history);
                 let mut on_text = |piece: &str| send(Event::Text(piece.to_owned()));
-                let result = super::command_line::run(&provider.command, &doc, &request, &attachments, &earlier, &mut on_text, &flag);
+                let result = super::command_line::run(&provider.command, &provider.model, &doc, &request, &attachments, &earlier, &mut on_text, &flag);
                 history.push(Msg::User { text: turn, attachments: vec![] });
                 match result {
                     Ok((answer, changed)) => {

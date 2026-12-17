@@ -310,6 +310,8 @@ pub struct Designer {
     pub(crate) ai: ai_panel::AiPanel,
     /// AI settings were changed here: the providers and the default, for the app to save.
     pub ai_settings_request: Option<(Vec<crate::ai::Provider>, String)>,
+    /// Voice typing should (true) or shouldn't use a connected AI's speech service.
+    pub ai_voice_request: Option<bool>,
 }
 impl Default for Designer {
     fn default() -> Self {
@@ -396,6 +398,7 @@ impl Designer {
             recovery_at: None,
             ai: Default::default(),
             ai_settings_request: None,
+            ai_voice_request: None,
         }
     }
     /// Select the first text object and open the font chooser with a search typed in
@@ -3162,9 +3165,10 @@ impl Designer {
         self.sheet_window(&ctx, settings, printers);
         self.gallery_window(&ctx);
         self.ai_settings_window(&ctx, settings);
+        let strip = tool_strip_width(&ctx);
         egui::Panel::left("designer-elements")
-            .default_size(TOOL_STRIP_WIDTH)
-            .size_range(TOOL_STRIP_WIDTH..=TOOL_STRIP_WIDTH)
+            .default_size(strip)
+            .size_range(strip..=strip)
             .resizable(false)
             .show(root, |ui| {
                 egui::ScrollArea::vertical().show(ui, |ui| self.elements(ui));
@@ -3634,6 +3638,31 @@ impl Designer {
             let symbols = element_tool(ui, "Symbols and logos", "Symbols");
             egui::Popup::menu(&symbols).show(|ui| self.symbols_menu(ui));
             let templates = element_tool(ui, "Choose a label template", "Templates");
+            ui.separator();
+            let labels = tool_labels(ui.ctx());
+            let toggle = ui
+                .add(
+                    egui::Button::new(
+                        RichText::new(if labels {
+                            format!("‹ {}", crate::i18n::tr("Hide labels"))
+                        } else {
+                            "›".to_owned()
+                        })
+                        .size(11.)
+                        .weak(),
+                    )
+                    .frame(false)
+                    .min_size(Vec2::new(28., 22.)),
+                )
+                .on_hover_text(if labels {
+                    crate::i18n::tr("Hide the button labels")
+                } else {
+                    crate::i18n::tr("Show the button labels")
+                });
+            if toggle.clicked() {
+                ui.ctx()
+                    .data_mut(|d| d.insert_persisted(tool_labels_id(), !labels));
+            }
             if self.demo_templates {
                 egui::Popup::open_id(ui.ctx(), egui::Popup::default_response_id(&templates));
             }
@@ -5158,11 +5187,32 @@ fn resize_rotated(object: &mut DesignObject, initial: &DesignObject, delta: Vec2
 /// A shared 24-point outline grid keeps the tools visually balanced.
 /// Width of the Designer's tool strip, wide enough for a short caption under each icon.
 const TOOL_STRIP_WIDTH: f32 = 86.;
+/// The add-object strip with its button labels hidden: icons only.
+const TOOL_STRIP_ICONS_WIDTH: f32 = 48.;
+
+fn tool_labels_id() -> egui::Id {
+    egui::Id::unique("designer-tool-labels")
+}
+
+/// Whether the add-object buttons show their names under the icons. Remembered between
+/// sessions with the window layout.
+fn tool_labels(ctx: &egui::Context) -> bool {
+    ctx.data_mut(|d| *d.get_persisted_mut_or(tool_labels_id(), true))
+}
+
+fn tool_strip_width(ctx: &egui::Context) -> f32 {
+    if tool_labels(ctx) {
+        TOOL_STRIP_WIDTH
+    } else {
+        TOOL_STRIP_ICONS_WIDTH
+    }
+}
 
 /// A tool in the Designer's strip: its icon with a short caption underneath. `label`
 /// names the action for the tooltip and screen readers; `caption` is the visible name.
 fn element_tool(ui: &mut egui::Ui, label: &str, caption: &str) -> egui::Response {
-    let width = TOOL_STRIP_WIDTH - 12.;
+    let labels = tool_labels(ui.ctx());
+    let width = tool_strip_width(ui.ctx()) - 12.;
     let mut job = egui::text::LayoutJob::simple(
         crate::i18n::tr(caption).to_owned(),
         egui::FontId::proportional(11.),
@@ -5171,8 +5221,12 @@ fn element_tool(ui: &mut egui::Ui, label: &str, caption: &str) -> egui::Response
     );
     job.halign = egui::Align::Center;
     let galley = ui.painter().layout_job(job);
-    let (rect, response) =
-        ui.allocate_exact_size(Vec2::new(width, 26. + galley.size().y + 4.), Sense::click());
+    let height = if labels {
+        26. + galley.size().y + 4.
+    } else {
+        30.
+    };
+    let (rect, response) = ui.allocate_exact_size(Vec2::new(width, height), Sense::click());
     let response = response.on_hover_text(crate::help::tooltip(crate::i18n::tr(label)));
     response.widget_info(|| {
         egui::WidgetInfo::labeled(egui::Role::Button, ui.is_enabled(), crate::i18n::tr(label))
@@ -5193,15 +5247,17 @@ fn element_tool(ui: &mut egui::Ui, label: &str, caption: &str) -> egui::Response
     };
     paint_tool_icon(
         painter,
-        Pos2::new(rect.center().x, rect.top() + 14.),
+        Pos2::new(rect.center().x, rect.top() + if labels { 14. } else { 15. }),
         color,
         label,
     );
-    painter.galley_with_override_text_color(
-        Pos2::new(rect.center().x, rect.top() + 26.),
-        galley,
-        color,
-    );
+    if labels {
+        painter.galley_with_override_text_color(
+            Pos2::new(rect.center().x, rect.top() + 26.),
+            galley,
+            color,
+        );
+    }
     focus_ring(ui, &response);
     response
 }

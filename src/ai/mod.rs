@@ -7,6 +7,7 @@ pub mod agent;
 pub mod attachments;
 pub mod command_line;
 pub mod keys;
+pub mod local_speech;
 pub mod provider;
 pub mod tools;
 pub mod voice;

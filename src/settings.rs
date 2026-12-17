@@ -145,6 +145,10 @@ pub struct Settings {
     pub ai_providers: Vec<crate::ai::Provider>,
     /// The id of the provider the assistant uses.
     pub ai_default: String,
+    /// Voice typing goes to a connected AI's speech service instead of being recognized on
+    /// this computer.
+    #[serde(default)]
+    pub ai_voice_cloud: bool,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StockProfile {
@@ -219,6 +223,7 @@ impl Default for Settings {
             dismissed_release: String::new(),
             ai_providers: vec![],
             ai_default: String::new(),
+            ai_voice_cloud: false,
         }
     }
 }

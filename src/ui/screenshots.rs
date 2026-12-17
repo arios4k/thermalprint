@@ -57,6 +57,7 @@ const MANUAL_SCREENS: &[&str] = &[
     "ai-assistant",
     "ai-settings",
     "ai-choose",
+    "ai-voice",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -153,7 +154,8 @@ impl Capture {
                 | "designer-curved-text"
                 | "ai-assistant"
                 | "ai-settings"
-                | "ai-choose" => Area::Designer,
+                | "ai-choose"
+                | "ai-voice" => Area::Designer,
                 "import"
                 | "import-watch"
                 | "import-autoprint"
@@ -186,7 +188,7 @@ impl Capture {
                     app.designer.ai.open = true;
                     app.designer.ai_open_settings(&app.settings);
                 }
-                "ai-assistant" | "ai-settings" => {
+                "ai-assistant" | "ai-settings" | "ai-voice" => {
                     let mut claude = crate::ai::Provider::new(crate::ai::Kind::Claude);
                     claude.id = "claude-demo".into();
                     claude.verified = true;
@@ -199,6 +201,9 @@ impl Capture {
                     app.settings.ai_default = "claude-demo".into();
                     if scene == "ai-assistant" {
                         app.designer.ai_demo(app.settings.dpi);
+                    } else if scene == "ai-voice" {
+                        app.designer.ai_demo(app.settings.dpi);
+                        app.designer.ai_demo_voice_offer();
                     } else {
                         app.designer.ai.open = true;
                         app.designer.ai_open_settings(&app.settings);
