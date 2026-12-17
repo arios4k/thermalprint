@@ -3992,6 +3992,20 @@ const ES: &[(&str, &str)] = &[
         "Listo. La línea del pedido está en negrita y la de abajo ahora dice FRÁGIL · MANIPULAR CON CUIDADO en negrita de 11 pt, dentro de un recuadro a lo ancho de la etiqueta. El código de barras y la dirección no se movieron. ¿Quieres que imprima una?",
     ),
     ("Print 3 copies", "Imprime 3 copias"),
+    ("Sign in…", "Iniciar sesión…"),
+    (
+        "Opens a terminal window that signs you in to this AI app",
+        "Abre una ventana de terminal para iniciar sesión en esta app de IA",
+    ),
+    (
+        "Finish signing in in the window that opened, then press Connect.",
+        "Termina de iniciar sesión en la ventana que se abrió y luego pulsa Conectar.",
+    ),
+    ("Sign in to {name}", "Iniciar sesión en {name}"),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+        "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina en la ventana que se abre y vuelve a enviar tu mensaje.",
+    ),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -7714,6 +7728,20 @@ const DE: &[(&str, &str)] = &[
         "Erledigt. Die Bestellzeile ist fett, und unten steht jetzt ZERBRECHLICH · VORSICHT in 11 pt fett, in einem Kasten über die ganze Breite. Barcode und Adresse sind unverändert. Soll ich eines drucken?",
     ),
     ("Print 3 copies", "Drucke 3 Kopien"),
+    ("Sign in…", "Anmelden…"),
+    (
+        "Opens a terminal window that signs you in to this AI app",
+        "Öffnet ein Terminalfenster, in dem du dich bei dieser KI-App anmeldest",
+    ),
+    (
+        "Finish signing in in the window that opened, then press Connect.",
+        "Schließe die Anmeldung im geöffneten Fenster ab und drücke dann Verbinden.",
+    ),
+    ("Sign in to {name}", "Bei {name} anmelden"),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+        "Du bist bei {name} nicht angemeldet. Drücke Anmelden, schließe die Anmeldung im geöffneten Fenster ab und sende deine Nachricht erneut.",
+    ),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -11529,6 +11557,20 @@ const FR: &[(&str, &str)] = &[
         "C’est fait. La ligne de commande est en gras, et la ligne du bas indique maintenant FRAGILE · MANIPULER AVEC SOIN en gras 11 pt, dans un cadre sur toute la largeur. Le code-barres et l’adresse n’ont pas bougé. Voulez-vous que j’en imprime une ?",
     ),
     ("Print 3 copies", "Imprime 3 exemplaires"),
+    ("Sign in…", "Se connecter…"),
+    (
+        "Opens a terminal window that signs you in to this AI app",
+        "Ouvre une fenêtre de terminal pour vous connecter à cette app d’IA",
+    ),
+    (
+        "Finish signing in in the window that opened, then press Connect.",
+        "Terminez la connexion dans la fenêtre qui s’est ouverte, puis appuyez sur Connecter.",
+    ),
+    ("Sign in to {name}", "Se connecter à {name}"),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+        "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez dans la fenêtre qui s’ouvre, puis renvoyez votre message.",
+    ),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -15303,6 +15345,20 @@ const PT: &[(&str, &str)] = &[
         "Pronto. A linha do pedido está em negrito e a de baixo agora diz FRÁGIL · MANUSEAR COM CUIDADO em negrito de 11 pt, dentro de uma caixa na largura da etiqueta. O código de barras e o endereço não mudaram. Quer que eu imprima uma?",
     ),
     ("Print 3 copies", "Imprima 3 cópias"),
+    ("Sign in…", "Entrar…"),
+    (
+        "Opens a terminal window that signs you in to this AI app",
+        "Abre uma janela de terminal para você entrar neste app de IA",
+    ),
+    (
+        "Finish signing in in the window that opened, then press Connect.",
+        "Termine de entrar na janela que abriu e depois pressione Conectar.",
+    ),
+    ("Sign in to {name}", "Entrar no {name}"),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+        "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e envie sua mensagem de novo.",
+    ),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -19116,6 +19172,20 @@ const IT: &[(&str, &str)] = &[
         "Fatto. La riga dell’ordine è in grassetto e quella in basso ora dice FRAGILE · MANEGGIARE CON CURA in grassetto da 11 pt, dentro un riquadro largo quanto l’etichetta. Codice a barre e indirizzo non si sono spostati. Vuoi che ne stampi una?",
     ),
     ("Print 3 copies", "Stampa 3 copie"),
+    ("Sign in…", "Accedi…"),
+    (
+        "Opens a terminal window that signs you in to this AI app",
+        "Apre una finestra di terminale per accedere a questa app di IA",
+    ),
+    (
+        "Finish signing in in the window that opened, then press Connect.",
+        "Completa l’accesso nella finestra che si è aperta, poi premi Collega.",
+    ),
+    ("Sign in to {name}", "Accedi a {name}"),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+        "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi invia di nuovo il messaggio.",
+    ),
 ];
 
 #[cfg(test)]

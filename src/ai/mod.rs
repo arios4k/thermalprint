@@ -259,7 +259,14 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
             )
         };
     }
-    format!("{error:#}")
+    let text = format!("{error:#}");
+    if provider.kind == Kind::CommandLine && command_line::looks_signed_out(&text) {
+        return crate::i18n::trf!(
+            "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+            name = name
+        );
+    }
+    text
 }
 
 /// What the AI is told about ThermalPrint and the label it is working on.

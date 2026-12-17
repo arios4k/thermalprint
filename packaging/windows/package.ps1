@@ -42,6 +42,7 @@ try {
     foreach ($font in 'LICENSE.txt', 'LICENSE-Noto.txt', 'LICENSE-VarelaRound.txt') {
         Copy-Item -LiteralPath (Join-Path $repo "assets/fonts/$font") -Destination (Join-Path $stage "Fonts-$font")
     }
+    Copy-Item -LiteralPath (Join-Path $repo 'assets/ai/LICENSE-lobe-icons') -Destination (Join-Path $stage 'LICENSE-lobe-icons.txt')
 
     Add-Type -AssemblyName System.Drawing
     $icon = [System.Drawing.Image]::FromFile((Join-Path $repo 'data/org.thermalprint.ThermalPrint.png'))

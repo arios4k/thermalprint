@@ -91,13 +91,21 @@ pub fn apply(ctx: &egui::Context, compact: bool) {
             visuals.window_fill = Color32::from_rgb(36, 40, 44);
             visuals.extreme_bg_color = Color32::from_rgb(22, 25, 28);
             // egui's default grey text is just under the 4.5:1 contrast WCAG asks for.
-            visuals.override_text_color = Some(Color32::from_rgb(222, 226, 230));
+            set_text_color(visuals, Color32::from_rgb(222, 226, 230));
         } else {
             visuals.panel_fill = Color32::from_rgb(243, 245, 246);
             visuals.window_fill = Color32::WHITE;
-            visuals.override_text_color = Some(Color32::from_rgb(36, 41, 48));
+            set_text_color(visuals, Color32::from_rgb(36, 41, 48));
         }
     });
+}
+
+/// Sets the text of resting controls and labels. Not `override_text_color`: that would
+/// also replace the white text egui draws on the selection fill, leaving dark text on
+/// the accent color in the light theme.
+fn set_text_color(visuals: &mut egui::Visuals, color: Color32) {
+    visuals.widgets.noninteractive.fg_stroke.color = color;
+    visuals.widgets.inactive.fg_stroke.color = color;
 }
 
 /// The outline of a resting button, field or checkbox: at least 3:1 against the panel
@@ -288,6 +296,9 @@ mod tests {
             // White labels on the selection and on primary buttons.
             assert!(contrast(Color32::WHITE, v.selection.bg_fill) >= 4.5);
             assert!(contrast(Color32::WHITE, ACCENT_LIGHT) >= 4.5);
+            // Nothing may replace the selection's white text with the normal text color.
+            assert!(v.override_text_color.is_none());
+            assert_eq!(v.selection.stroke.color, Color32::WHITE);
         }
     }
 

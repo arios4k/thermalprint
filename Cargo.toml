@@ -94,4 +94,5 @@ assets = [
     ["assets/fonts/LICENSE.txt", "usr/share/doc/thermalprint/FONT-LICENSE-DejaVu.txt", "644"],
     ["assets/fonts/LICENSE-Noto.txt", "usr/share/doc/thermalprint/FONT-LICENSE-Noto.txt", "644"],
     ["assets/fonts/LICENSE-VarelaRound.txt", "usr/share/doc/thermalprint/FONT-LICENSE-VarelaRound.txt", "644"],
+    ["assets/ai/LICENSE-lobe-icons", "usr/share/doc/thermalprint/LICENSE-lobe-icons.txt", "644"],
 ]

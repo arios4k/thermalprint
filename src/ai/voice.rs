@@ -653,6 +653,25 @@ mod capture {
 mod tests {
     use super::*;
 
+    /// Records 4 seconds from the real default microphone. Run it on a computer with
+    /// one, while talking: `cargo test --release records_from_the_microphone -- --ignored --nocapture`
+    #[test]
+    #[ignore = "needs a microphone and someone talking"]
+    fn records_from_the_microphone() {
+        let recording = Recording::start().expect("the microphone should start");
+        let mut loudest = 0f32;
+        for _ in 0..40 {
+            std::thread::sleep(std::time::Duration::from_millis(100));
+            loudest = loudest.max(recording.level());
+        }
+        let wav = recording.finish().expect("the recording should have sound");
+        println!(
+            "loudest level {loudest:.2}, {} bytes of 16 kHz mono WAV",
+            wav.len()
+        );
+        assert!(wav.len() > 44 + 3 * RATE as usize * 2);
+    }
+
     #[test]
     fn resamples_and_mixes_to_mono() {
         // One second of stereo at 48 kHz becomes one second of mono at 16 kHz.

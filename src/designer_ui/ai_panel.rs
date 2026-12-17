@@ -510,9 +510,7 @@ impl Designer {
                                 p.model.as_str()
                             }
                         );
-                        if ui
-                            .selectable_label(settings.ai_default == p.id, label)
-                            .clicked()
+                        if choice(ui, settings.ai_default == p.id, label).clicked()
                             && settings.ai_default != p.id
                         {
                             self.ai_settings_request =
@@ -522,12 +520,31 @@ impl Designer {
                 });
         }
         let Some(provider) = provider else {
+            ui.add_space(20.);
+            ui.horizontal(|ui| {
+                ui.spacing_mut().item_spacing.x = 10.;
+                for kind in [
+                    Kind::Claude,
+                    Kind::OpenAi,
+                    Kind::Gemini,
+                    Kind::Grok,
+                    Kind::Compatible,
+                    Kind::CommandLine,
+                ] {
+                    logo(ui, kind, 24.).on_hover_text(crate::i18n::tr(kind.label()));
+                }
+            });
             ui.add_space(12.);
-            ui.label(RichText::new(crate::i18n::tr("Connect your own AI")).strong());
+            ui.label(
+                RichText::new(crate::i18n::tr("Connect your own AI"))
+                    .strong()
+                    .size(16.),
+            );
+            ui.add_space(4.);
             ui.label(crate::i18n::tr(
                 "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
             ));
-            ui.add_space(8.);
+            ui.add_space(14.);
             if primary_button(
                 ui,
                 true,
@@ -551,14 +568,19 @@ impl Designer {
             );
             return;
         };
-        ui.label(
-            RichText::new(crate::i18n::trf!(
-                "Requests go to {provider} under your own account and costs.",
-                provider = provider.name
-            ))
-            .small()
-            .weak(),
-        );
+        ui.add_space(2.);
+        ui.horizontal(|ui| {
+            logo(ui, provider.kind, 18.);
+            ui.label(
+                RichText::new(crate::i18n::trf!(
+                    "Requests go to {provider} under your own account and costs.",
+                    provider = provider.name
+                ))
+                .small()
+                .weak(),
+            );
+        });
+        ui.add_space(4.);
         ui.separator();
         // The composer and controls sit at the bottom; the conversation fills the rest.
         let composer_height = if self.ai.composer_height > 0. {
@@ -567,6 +589,7 @@ impl Designer {
             150.
         };
         let conversation = (ui.available_height() - composer_height - 4.).max(80.);
+        let mut sign_in_error: Option<String> = None;
         egui::ScrollArea::vertical()
             .id_salt("ai-chat")
             .max_height(conversation)
@@ -574,28 +597,53 @@ impl Designer {
             .auto_shrink([false, false])
             .show(ui, |ui| {
                 if self.ai.bubbles.is_empty() {
-                    ui.add_space(8.);
+                    ui.add_space(12.);
                     ui.label(RichText::new(crate::i18n::tr("Try asking:")).weak());
+                    ui.add_space(4.);
                     for example in [
                         crate::i18n::tr("Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042"),
                         crate::i18n::tr("Center everything and make the title bold"),
                         crate::i18n::tr("Add a QR code for https://example.com in the bottom right corner"),
                     ] {
                         // Wrapped, so a long example never widens the panel.
-                        let link = egui::Label::new(RichText::new(example).color(crate::ui::theme::accent(ui.visuals())))
-                            .wrap()
-                            .sense(egui::Sense::click());
-                        if ui.add(link).on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
+                        let visuals = ui.visuals().widgets.inactive;
+                        let card = egui::Frame::new()
+                            .fill(visuals.weak_bg_fill)
+                            .stroke(visuals.bg_stroke)
+                            .corner_radius(8.)
+                            .inner_margin(egui::Margin::symmetric(10, 8))
+                            .show(ui, |ui| {
+                                ui.set_width(ui.available_width());
+                                ui.add(egui::Label::new(RichText::new(example).color(crate::ui::theme::accent(ui.visuals()))).wrap());
+                            })
+                            .response
+                            .interact(egui::Sense::click())
+                            .on_hover_cursor(egui::CursorIcon::PointingHand);
+                        if card.hovered() {
+                            ui.painter().rect_stroke(card.rect, 8., egui::Stroke::new(1.5, crate::ui::theme::accent(ui.visuals())), egui::StrokeKind::Inside);
+                        }
+                        if card.clicked() {
                             self.ai.input = example.to_owned();
                             self.ai.focus_input = true;
                         }
+                        ui.add_space(4.);
                     }
                 }
                 let width = ui.available_width();
                 let count = self.ai.bubbles.len();
                 for (index, bubble) in self.ai.bubbles.iter().enumerate() {
                     let last = index + 1 == count;
-                    bubble_ui(ui, bubble, width, &ctx);
+                    bubble_ui(ui, bubble, width, &ctx, provider.kind);
+                    if last && bubble.error && provider.kind == Kind::CommandLine && ai::command_line::sign_in_words(&provider.command).is_some() {
+                        ui.horizontal(|ui| {
+                            ui.add_space(26.);
+                            if primary_button(ui, true, "External link", &crate::i18n::trf!("Sign in to {name}", name = provider.name), Vec2::ZERO).clicked()
+                                && let Err(error) = ai::command_line::open_sign_in(&provider.command)
+                            {
+                                sign_in_error = Some(format!("{error:#}"));
+                            }
+                        });
+                    }
                     if last && bubble.from_ai && self.ai.running.is_some() {
                         ui.horizontal(|ui| {
                             ui.add(egui::Spinner::new().size(14.));
@@ -607,9 +655,18 @@ impl Designer {
                             ui.label(RichText::new(line).weak());
                         });
                     }
-                    ui.add_space(6.);
+                    ui.add_space(10.);
                 }
             });
+        if let Some(text) = sign_in_error {
+            self.ai.bubbles.push(Bubble {
+                from_ai: true,
+                text,
+                files: vec![],
+                changes: vec![],
+                error: true,
+            });
+        }
         let composer_top = ui.cursor().top();
         if let Some((copies, _, _)) = &self.ai.print_request {
             let copies = *copies;
@@ -887,13 +944,21 @@ impl Designer {
                         ui.vertical(|ui| {
                             ui.set_width(180.);
                             ui.label(RichText::new(crate::i18n::tr("Your AI services")).strong());
+                            ui.add_space(6.);
                             for (index, p) in window.providers.iter().enumerate() {
                                 let mark = if p.ready() { "✓" } else { "○" };
-                                let mut label = format!("{mark} {}", p.name);
+                                let mut label = format!("{} {mark}", p.name);
                                 if p.id == window.default {
-                                    label.push_str(&format!("\n   {}", crate::i18n::tr("used by the assistant")));
+                                    label.push_str(&format!("\n{}", crate::i18n::tr("used by the assistant")));
                                 }
-                                if ui.selectable_label(!window.adding && window.chosen == index, label).clicked() {
+                                let clicked = ui
+                                    .horizontal(|ui| {
+                                        logo(ui, p.kind, 20.);
+                                        choice(ui, !window.adding && window.chosen == index, label).clicked()
+                                    })
+                                    .inner;
+                                ui.add_space(2.);
+                                if clicked {
                                     window.chosen = index;
                                     window.adding = false;
                                     window.key.clear();
@@ -908,10 +973,11 @@ impl Designer {
                         });
                         // A gap, not a separator: a vertical separator would stretch the
                         // window to the full height of the screen.
-                        ui.add_space(16.);
+                        ui.add_space(24.);
                     }
                     ui.vertical(|ui| {
-                        ui.set_min_width(440.);
+                        ui.set_min_width(460.);
+                        ui.spacing_mut().item_spacing.y = 6.;
                         if window.adding || window.providers.is_empty() {
                             choose_kind(ui, window);
                             return;
@@ -939,7 +1005,9 @@ impl Designer {
                         });
                     });
                 });
+                ui.add_space(10.);
                 ui.separator();
+                ui.add_space(4.);
                 let voice = match ai::voice::speech_provider(&window.providers, Some(&window.default)) {
                     Some(p) => crate::i18n::trf!("Voice typing: {name} turns what you say into text.", name = p.name),
                     None => crate::i18n::tr("Voice typing: connect OpenAI, Gemini or Grok to dictate your messages. Claude and AI command line tools can't turn speech into text.").to_owned(),
@@ -989,16 +1057,9 @@ fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
     ui.label(crate::i18n::tr(
         "Pick the AI you already have an account with. You can add more later.",
     ));
-    ui.add_space(8.);
+    ui.add_space(12.);
+    // What runs on this computer comes first: no account or key to buy.
     let choices = [
-        (Kind::Claude, "Claude", crate::i18n::tr("From Anthropic")),
-        (
-            Kind::OpenAi,
-            "ChatGPT / OpenAI",
-            crate::i18n::tr("GPT models, including Codex models"),
-        ),
-        (Kind::Gemini, "Gemini", crate::i18n::tr("From Google")),
-        (Kind::Grok, "Grok", crate::i18n::tr("From xAI")),
         (
             Kind::Compatible,
             crate::i18n::tr("Local AI or another service"),
@@ -1009,10 +1070,18 @@ fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
             crate::i18n::tr("An AI app on this computer"),
             crate::i18n::tr("Claude Code, Codex or Gemini CLI, already signed in"),
         ),
+        (Kind::Claude, "Claude", crate::i18n::tr("From Anthropic")),
+        (
+            Kind::OpenAi,
+            "ChatGPT / OpenAI",
+            crate::i18n::tr("GPT models, including Codex models"),
+        ),
+        (Kind::Gemini, "Gemini", crate::i18n::tr("From Google")),
+        (Kind::Grok, "Grok", crate::i18n::tr("From xAI")),
     ];
     egui::Grid::new("ai-kinds")
         .num_columns(2)
-        .spacing([10., 10.])
+        .spacing([14., 14.])
         .show(ui, |ui| {
             for (index, (kind, title, line)) in choices.into_iter().enumerate() {
                 // A card per AI: its name, and underneath who makes it, the same size for all.
@@ -1021,13 +1090,17 @@ fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
                     .fill(visuals.weak_bg_fill)
                     .stroke(visuals.bg_stroke)
                     .corner_radius(8.)
-                    .inner_margin(egui::Margin::symmetric(12, 8))
+                    .inner_margin(egui::Margin::symmetric(14, 12))
                     .show(ui, |ui| {
-                        ui.vertical(|ui| {
-                            ui.set_width(280.);
-                            ui.set_min_height(38.);
-                            ui.label(RichText::new(title).strong().size(15.));
-                            ui.add(egui::Label::new(RichText::new(line).small().weak()).wrap());
+                        ui.set_width(300.);
+                        ui.set_min_height(44.);
+                        ui.horizontal_top(|ui| {
+                            ui.spacing_mut().item_spacing.x = 12.;
+                            logo(ui, kind, 32.);
+                            ui.vertical(|ui| {
+                                ui.label(RichText::new(title).strong().size(15.));
+                                ui.add(egui::Label::new(RichText::new(line).small().weak()).wrap());
+                            });
                         });
                     })
                     .response
@@ -1058,7 +1131,7 @@ fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
 }
 
 fn step(ui: &mut egui::Ui, number: u8, title: &str) {
-    ui.add_space(6.);
+    ui.add_space(10.);
     ui.label(RichText::new(format!("{number}. {title}")).strong());
 }
 
@@ -1072,7 +1145,11 @@ fn provider_steps(
     test: &mut Option<Test>,
     models: &std::collections::HashMap<String, Vec<String>>,
 ) {
-    ui.heading(crate::i18n::trf!("Connect {name}", name = p.name));
+    ui.horizontal(|ui| {
+        logo(ui, p.kind, 28.);
+        ui.heading(crate::i18n::trf!("Connect {name}", name = p.name));
+    });
+    ui.add_space(4.);
     let saved_key = ai::keys::load(&p.id);
     let mut connect = false;
     let mut number = 1;
@@ -1082,7 +1159,7 @@ fn provider_steps(
             number += 1;
             ui.horizontal_wrapped(|ui| {
                 for (name, command) in ai::command_line::PRESETS {
-                    if ui.selectable_label(p.command == command, name).clicked() {
+                    if choice(ui, p.command == command, name).clicked() {
                         p.command = command.into();
                         p.name = name.into();
                     }
@@ -1102,6 +1179,26 @@ fn provider_steps(
                 ui.hyperlink_to("Codex CLI", "https://developers.openai.com/codex/cli");
                 ui.hyperlink_to("Gemini CLI", "https://github.com/google-gemini/gemini-cli");
             });
+            if ai::command_line::sign_in_words(&p.command).is_some() {
+                ui.add_space(4.);
+                if icon_button(ui, "External link", crate::i18n::tr("Sign in…"))
+                    .on_hover_text(crate::i18n::tr(
+                        "Opens a terminal window that signs you in to this AI app",
+                    ))
+                    .clicked()
+                {
+                    *note = Some(match ai::command_line::open_sign_in(&p.command) {
+                        Ok(()) => (
+                            crate::i18n::tr(
+                                "Finish signing in in the window that opened, then press Connect.",
+                            )
+                            .to_owned(),
+                            false,
+                        ),
+                        Err(error) => (format!("{error:#}"), true),
+                    });
+                }
+            }
         }
         Kind::Compatible => {
             step(ui, number, crate::i18n::tr("Choose what you use"));
@@ -1112,7 +1209,7 @@ fn provider_steps(
                     ("LM Studio", "http://localhost:1234/v1"),
                     ("OpenRouter", "https://openrouter.ai/api/v1"),
                 ] {
-                    if ui.selectable_label(p.base_url == address, name).clicked() {
+                    if choice(ui, p.base_url == address, name).clicked() {
                         p.base_url = address.into();
                         p.name = name.into();
                         p.model.clear();
@@ -1229,7 +1326,7 @@ fn provider_steps(
                         if let Some(list) = models.get(&p.id) {
                             egui::ComboBox::from_id_salt("ai-models").selected_text(crate::i18n::tr("Choose")).show_ui(ui, |ui| {
                                 for model in list {
-                                    if ui.selectable_label(p.model == *model, model).clicked() {
+                                    if choice(ui, p.model == *model, model.as_str()).clicked() {
                                         p.model = model.clone();
                                     }
                                 }
@@ -1332,7 +1429,7 @@ fn test_provider(p: &Provider) -> Result<(String, Vec<String>), String> {
     ))
 }
 
-fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context) {
+fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context, kind: Kind) {
     let visuals = ui.visuals().clone();
     let (fill, text_color) = if bubble.from_ai {
         (
@@ -1349,7 +1446,7 @@ fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context
     };
     // A column at most 86% as wide as the chat, at the left for the AI and at the right for
     // the person; the bubble hugs its text inside it.
-    let max = (width * 0.86).max(120.);
+    let max = (width * 0.86 - if bubble.from_ai { 26. } else { 0. }).max(120.);
     let (outer, inner) = if bubble.from_ai {
         (
             egui::Layout::left_to_right(egui::Align::TOP),
@@ -1362,11 +1459,16 @@ fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context
         )
     };
     ui.with_layout(outer, |ui| {
+        if bubble.from_ai {
+            ui.add_space(2.);
+            logo(ui, kind, 18.);
+            ui.add_space(2.);
+        }
         ui.allocate_ui_with_layout(Vec2::new(max, 0.), inner, |ui| {
             egui::Frame::new()
                 .fill(fill)
-                .corner_radius(10.)
-                .inner_margin(egui::Margin::symmetric(10, 7))
+                .corner_radius(12.)
+                .inner_margin(egui::Margin::symmetric(12, 9))
                 .show(ui, |ui| {
                     ui.set_max_width(max - 20.);
                     for file in &bubble.files {
@@ -1408,4 +1510,65 @@ fn bubble_ui(ui: &mut egui::Ui, bubble: &Bubble, width: f32, ctx: &egui::Context
                 });
         });
     });
+}
+
+/// A selectable row whose text stays readable on the accent fill: egui draws
+/// a selected label's text in the normal text color, which is dark on the
+/// green selection in the light theme.
+fn choice(ui: &mut egui::Ui, selected: bool, text: impl Into<String>) -> egui::Response {
+    let text = RichText::new(text.into());
+    let text = if selected {
+        text.color(egui::Color32::WHITE)
+    } else {
+        text
+    };
+    ui.selectable_label(selected, text)
+}
+
+/// The logo of a kind of AI, from the MIT-licensed Lobe Icons (assets/ai). One-color
+/// logos are drawn in the text color so they read in both themes.
+pub(crate) fn logo(ui: &mut egui::Ui, kind: Kind, size: f32) -> egui::Response {
+    let (name, bytes, colored): (&str, &[u8], bool) = match kind {
+        Kind::Claude => ("claude", include_bytes!("../../assets/ai/claude.png"), true),
+        Kind::OpenAi => (
+            "openai",
+            include_bytes!("../../assets/ai/openai.png"),
+            false,
+        ),
+        Kind::Gemini => ("gemini", include_bytes!("../../assets/ai/gemini.png"), true),
+        Kind::Grok => ("grok", include_bytes!("../../assets/ai/grok.png"), false),
+        Kind::Compatible => (
+            "ollama",
+            include_bytes!("../../assets/ai/ollama.png"),
+            false,
+        ),
+        Kind::CommandLine => (
+            "terminal",
+            include_bytes!("../../assets/ai/terminal.png"),
+            false,
+        ),
+    };
+    let id = egui::Id::unique(("ai-logo", name));
+    let texture = ui
+        .ctx()
+        .data(|d| d.get_temp::<egui::TextureHandle>(id))
+        .unwrap_or_else(|| {
+            let image = image::load_from_memory(bytes)
+                .map(|i| i.to_rgba8())
+                .unwrap_or_default();
+            let size = [image.width() as usize, image.height() as usize];
+            let texture = ui.ctx().load_texture(
+                format!("ai-logo-{name}"),
+                egui::ColorImage::from_rgba_unmultiplied(size, image.as_raw()),
+                egui::TextureOptions::LINEAR,
+            );
+            ui.ctx().data_mut(|d| d.insert_temp(id, texture.clone()));
+            texture
+        });
+    let tint = if colored {
+        Color32::WHITE
+    } else {
+        ui.visuals().strong_text_color()
+    };
+    ui.add(egui::Image::new((texture.id(), Vec2::splat(size))).tint(tint))
 }

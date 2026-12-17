@@ -306,6 +306,116 @@ pub fn run(
     Ok((answer.trim().to_owned(), changed))
 }
 
+/// The command that signs in to a known AI tool, for a terminal window. Codex has a
+/// login command; Claude Code and Gemini CLI ask to sign in when they first start
+/// (and Claude Code takes `/login` later).
+pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
+    let words = split(command);
+    let program = words.first()?.clone();
+    let name = Path::new(&program)
+        .file_stem()?
+        .to_string_lossy()
+        .to_lowercase();
+    match name.as_str() {
+        "codex" => Some(vec![program, "login".into()]),
+        "claude" | "gemini" => Some(vec![program]),
+        _ => None,
+    }
+}
+
+/// Whether an AI tool's error says it is not signed in.
+pub fn looks_signed_out(error: &str) -> bool {
+    let lower = error.to_lowercase();
+    [
+        "not logged in",
+        "log in",
+        "login",
+        "sign in",
+        "signed in",
+        "authenticat",
+        "unauthorized",
+        "401",
+        "credential",
+        "oauth",
+        "api key",
+    ]
+    .iter()
+    .any(|w| lower.contains(w))
+}
+
+/// Opens a terminal window that runs the tool's sign-in, so the person can finish it
+/// there (it may open their browser). The window stays open until they press Enter.
+pub fn open_sign_in(command: &str) -> Result<()> {
+    let words = sign_in_words(command).context(
+        "ThermalPrint doesn't know how this AI tool signs in. Open a terminal and sign in there",
+    )?;
+    let program = resolve(&words[0]);
+    let args = &words[1..];
+    #[cfg(windows)]
+    {
+        let mut process = Command::new("cmd.exe");
+        process
+            .args(["/D", "/C", "start", "", "cmd.exe", "/K"])
+            .arg(&program)
+            .args(args);
+        process
+            .spawn()
+            .map(drop)
+            .map_err(|e| anyhow!("Cannot open a terminal: {e}"))
+    }
+    #[cfg(not(windows))]
+    {
+        fn quote(word: &str) -> String {
+            format!("'{}'", word.replace('\'', "'\\''"))
+        }
+        let line = std::iter::once(program.to_string_lossy().into_owned())
+            .chain(args.iter().cloned())
+            .map(|w| quote(&w))
+            .collect::<Vec<_>>()
+            .join(" ");
+        let script = format!("{line}; echo; printf 'Press Enter to close this window. '; read _");
+        #[cfg(target_os = "macos")]
+        {
+            let apple = script.replace('\\', "\\\\").replace('"', "\\\"");
+            Command::new("osascript")
+                .arg("-e")
+                .arg(format!(
+                    "tell application \"Terminal\" to do script \"{apple}\""
+                ))
+                .arg("-e")
+                .arg("tell application \"Terminal\" to activate")
+                .spawn()
+                .map(drop)
+                .map_err(|e| anyhow!("Cannot open Terminal: {e}"))
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            let terminals: [(&str, &[&str]); 9] = [
+                ("x-terminal-emulator", &["-e"]),
+                ("gnome-terminal", &["--"]),
+                ("konsole", &["-e"]),
+                ("xfce4-terminal", &["-x"]),
+                ("kgx", &["--"]),
+                ("kitty", &[]),
+                ("alacritty", &["-e"]),
+                ("foot", &[]),
+                ("xterm", &["-e"]),
+            ];
+            for (terminal, flags) in terminals {
+                let started = Command::new(terminal)
+                    .args(flags)
+                    .args(["sh", "-c", &script])
+                    .stdin(Stdio::null())
+                    .spawn();
+                if started.is_ok() {
+                    return Ok(());
+                }
+            }
+            bail!("ThermalPrint couldn't find a terminal app. Open a terminal and run: {line}")
+        }
+    }
+}
+
 /// Test connection for a command line tool: run it with `--version` to show it is installed.
 pub fn check(command: &str) -> Result<String> {
     let words = split(command);
@@ -365,6 +475,19 @@ pub fn check(command: &str) -> Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn known_tools_have_a_sign_in_and_errors_that_need_one_are_recognised() {
+        assert_eq!(sign_in_words(PRESETS[1].1).unwrap()[1], "login");
+        assert_eq!(sign_in_words(PRESETS[0].1).unwrap(), vec!["claude"]);
+        assert_eq!(sign_in_words("/usr/local/bin/gemini -y").unwrap().len(), 1);
+        assert!(sign_in_words("my-ai --flag").is_none());
+        assert!(looks_signed_out("Error: Not logged in. Please run /login"));
+        assert!(looks_signed_out("401 Unauthorized"));
+        assert!(!looks_signed_out(
+            "The AI tool took longer than 15 minutes and was stopped"
+        ));
+    }
 
     #[test]
     fn commands_split_into_words_and_keep_single_quotes() {
