@@ -3999,6 +3999,10 @@ const ES: &[(&str, &str)] = &[
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina en la ventana que se abre y vuelve a enviar tu mensaje.",
     ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google ya no permite usar Gemini CLI con cuentas personales de Google, así que volver a iniciar sesión no servirá. Usa la tarjeta Gemini en los ajustes de IA con una clave gratuita de Google AI Studio, o cambia Gemini CLI a una clave de la API de Gemini (ejecuta gemini en una terminal, escribe /auth y elige Use Gemini API Key).",
+    ),
     ("Hide labels", "Ocultar nombres"),
     (
         "Hide the button labels",
@@ -7839,6 +7843,10 @@ const DE: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Du bist bei {name} nicht angemeldet. Drücke Anmelden, schließe die Anmeldung im geöffneten Fenster ab und sende deine Nachricht erneut.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google erlaubt Gemini CLI nicht mehr mit privaten Google-Konten, daher hilft erneutes Anmelden nicht. Nutze die Gemini-Karte in den KI-Einstellungen mit einem kostenlosen Schlüssel aus Google AI Studio oder stelle Gemini CLI auf einen Gemini-API-Schlüssel um (führe gemini in einem Terminal aus, tippe /auth und wähle Use Gemini API Key).",
     ),
     ("Hide labels", "Namen ausblenden"),
     (
@@ -11774,6 +11782,10 @@ const FR: &[(&str, &str)] = &[
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez dans la fenêtre qui s’ouvre, puis renvoyez votre message.",
     ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google ne permet plus d’utiliser Gemini CLI avec un compte Google personnel : se reconnecter n’y changera rien. Utilisez la carte Gemini dans les réglages IA avec une clé gratuite de Google AI Studio, ou passez Gemini CLI à une clé d’API Gemini (lancez gemini dans un terminal, tapez /auth et choisissez Use Gemini API Key).",
+    ),
     ("Hide labels", "Masquer les noms"),
     ("Hide the button labels", "Masquer les noms des boutons"),
     ("Show the button labels", "Afficher les noms des boutons"),
@@ -15660,6 +15672,10 @@ const PT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e envie sua mensagem de novo.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "O Google não permite mais usar o Gemini CLI com contas pessoais do Google, então entrar de novo não resolve. Use o cartão Gemini nas configurações de IA com uma chave gratuita do Google AI Studio, ou mude o Gemini CLI para uma chave da API Gemini (execute gemini em um terminal, digite /auth e escolha Use Gemini API Key).",
     ),
     ("Hide labels", "Ocultar nomes"),
     ("Hide the button labels", "Ocultar os nomes dos botões"),
@@ -19583,6 +19599,10 @@ const IT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi invia di nuovo il messaggio.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google non consente più di usare Gemini CLI con account Google personali, quindi accedere di nuovo non serve. Usa la scheda Gemini nelle impostazioni IA con una chiave gratuita di Google AI Studio, oppure passa Gemini CLI a una chiave API Gemini (esegui gemini in un terminale, digita /auth e scegli Use Gemini API Key).",
     ),
     ("Hide labels", "Nascondi nomi"),
     ("Hide the button labels", "Nascondi i nomi dei pulsanti"),

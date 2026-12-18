@@ -267,6 +267,9 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
         );
     }
     let text = format!("{error:#}");
+    if provider.kind == Kind::CommandLine && command_line::google_sign_in_retired(&text) {
+        return crate::i18n::tr("Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).").to_owned();
+    }
     if provider.kind == Kind::CommandLine && command_line::looks_signed_out(&text) {
         return crate::i18n::trf!(
             "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
@@ -297,6 +300,21 @@ How to work:
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn gemini_cli_turned_away_by_google_is_not_called_signed_out() {
+        let provider = Provider::new(Kind::CommandLine);
+        let error = anyhow::anyhow!(
+            "The AI tool stopped with exit status: 1. An unexpected critical error occurred: This client is no longer supported for Gemini Code Assist for individuals. See https://geminicli.com/docs/get-started/authentication/#set-gcp"
+        );
+        let text = explain(&error, &provider);
+        assert!(text.starts_with("Google no longer lets"), "{text}");
+        let signed_out = explain(&anyhow::anyhow!("Error: Not logged in"), &provider);
+        assert!(
+            signed_out.starts_with("You're not signed in"),
+            "{signed_out}"
+        );
+    }
 
     #[test]
     fn new_providers_start_with_working_defaults() {
