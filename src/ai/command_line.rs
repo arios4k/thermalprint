@@ -587,6 +587,8 @@ pub fn open_sign_in(command: &str) -> Result<()> {
         let (line, script) = sign_in_script(&program, args, search_path());
         #[cfg(target_os = "macos")]
         {
+            // Only the message for a missing terminal, elsewhere, shows the command line.
+            let _ = line;
             let apple = script.replace('\\', "\\\\").replace('"', "\\\"");
             Command::new("osascript")
                 .arg("-e")
