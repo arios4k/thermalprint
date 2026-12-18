@@ -1,5 +1,5 @@
 //! Using an AI command line tool that is already installed and signed in on this computer
-//! (Claude Code, Codex, Gemini CLI, or another) instead of an API key. ThermalPrint saves
+//! (Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, or another) instead of an API key. ThermalPrint saves
 //! the open label to a private temporary folder, starts the tool there with ThermalPrint's
 //! own MCP server (`thermalprint mcp`) connected, sends the request on standard input, and
 //! reads the label back when the tool finishes. The tool runs as an ordinary program the
@@ -43,11 +43,41 @@ impl std::fmt::Display for SignedOut {
 
 impl std::error::Error for SignedOut {}
 
+/// The person's organization doesn't let GitHub Copilot use MCP servers other than GitHub's
+/// own, so Copilot can't reach ThermalPrint's tools and can't change the label.
+#[derive(Debug)]
+pub struct McpBlocked;
+
+impl std::fmt::Display for McpBlocked {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Third-party MCP servers are disabled by the organization's Copilot policy")
+    }
+}
+
+impl std::error::Error for McpBlocked {}
+
+/// What GitHub Copilot CLI writes when an organization policy turns off MCP servers.
+const MCP_BLOCKED: &str = "third-party mcp servers are disabled";
+
+/// GitHub Copilot CLI uses `GH_TOKEN` or `GITHUB_TOKEN` before the account the person signed
+/// in with. A classic token (`ghp_…`), which `gh` and many scripts use, is refused by Copilot
+/// with an error in non-interactive runs, so it is left out and Copilot uses the sign-in.
+fn drop_classic_tokens(process: &mut Command, var: impl Fn(&str) -> Option<String>) {
+    for name in ["GH_TOKEN", "GITHUB_TOKEN"] {
+        if var(name).is_some_and(|token| token.trim().starts_with("ghp_")) {
+            process.env_remove(name);
+        }
+    }
+}
+
 /// Ready-made commands for the common tools. `{mcp_config}` is a file that connects
 /// ThermalPrint's MCP server, `{thermalprint}` is the ThermalPrint command and `{label}` is
 /// the label file. Gemini CLI reads the server from `.gemini/settings.json` in the folder it
-/// runs in, which ThermalPrint writes too.
-pub const PRESETS: [(&str, &str); 3] = [
+/// runs in, which ThermalPrint writes too. GitHub Copilot CLI reads the request from standard
+/// input when it is piped; `-s` keeps its output to the answer, `--allow-tool=thermalprint`
+/// lets it call ThermalPrint's tools without asking (it can't ask without a terminal), and
+/// its built-in GitHub server is left out because labels don't need it.
+pub const PRESETS: [(&str, &str); 4] = [
     (
         "Claude Code",
         "claude -p --mcp-config {mcp_config} --strict-mcp-config --allowedTools mcp__thermalprint",
@@ -59,6 +89,10 @@ pub const PRESETS: [(&str, &str); 3] = [
     (
         "Gemini CLI",
         "gemini --allowed-mcp-server-names thermalprint",
+    ),
+    (
+        "GitHub Copilot",
+        "copilot -s --no-color --no-ask-user --disable-builtin-mcps --additional-mcp-config @{mcp_config} --allow-tool=thermalprint",
     ),
 ];
 
@@ -311,9 +345,13 @@ pub fn run(
     let thermalprint = thermalprint_command();
     let server = json!({"command": thermalprint, "args": ["mcp"]});
     let mcp_config = dir.path().join("mcp.json");
+    // Claude Code and GitHub Copilot CLI both read this file. Copilot needs the type to know
+    // the server is a program to start rather than a web address.
+    let mut local = server.clone();
+    local["type"] = json!("stdio");
     std::fs::write(
         &mcp_config,
-        serde_json::to_vec_pretty(&json!({"mcpServers": {"thermalprint": server}}))?,
+        serde_json::to_vec_pretty(&json!({"mcpServers": {"thermalprint": local}}))?,
     )?;
     let gemini = dir.path().join(".gemini");
     std::fs::create_dir_all(&gemini)?;
@@ -337,7 +375,11 @@ pub fn run(
         args.len()
     };
     args.splice(at..at, model_words(command, model));
-    let mut child = tool_command(&program)
+    let mut process = tool_command(&program);
+    if tool(command).as_deref() == Some("copilot") {
+        drop_classic_tokens(&mut process, |name| std::env::var(name).ok());
+    }
+    let mut child = process
         .args(&args)
         .current_dir(dir.path())
         // Gemini CLI refuses to run without a prompt in a folder nobody has trusted. This
@@ -411,6 +453,16 @@ pub fn run(
         answer.push_str(&piece);
     }
     let errors = errors.join().unwrap_or_default();
+    let changed = LabelDocument::load(&label).ok().filter(|new| new != doc);
+    // Copilot still answers when its organization blocks MCP servers, but without
+    // ThermalPrint's tools it can't change the label.
+    if changed.is_none()
+        && format!("{errors}\n{answer}")
+            .to_lowercase()
+            .contains(MCP_BLOCKED)
+    {
+        return Err(McpBlocked.into());
+    }
     if !status.success() {
         let errors = strip_colors(&errors);
         let tail: String = errors
@@ -431,7 +483,6 @@ pub fn run(
             }
         );
     }
-    let changed = LabelDocument::load(&label).ok().filter(|new| new != doc);
     Ok((answer.trim().to_owned(), changed))
 }
 
@@ -457,8 +508,9 @@ fn strip_colors(text: &str) -> String {
     out
 }
 
-/// The command that signs in to a known AI tool, for a terminal window. Claude Code and
-/// Codex have a login command; Gemini CLI asks to sign in when it first starts.
+/// The command that signs in to a known AI tool, for a terminal window. Claude Code, Codex
+/// and GitHub Copilot CLI have a login command; Gemini CLI asks to sign in when it first
+/// starts.
 pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
     let words = split(command);
     let program = words.first()?.clone();
@@ -467,7 +519,7 @@ pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
         .to_string_lossy()
         .to_lowercase();
     match name.as_str() {
-        "codex" => Some(vec![program, "login".into()]),
+        "codex" | "copilot" => Some(vec![program, "login".into()]),
         "claude" => Some(vec![program, "auth".into(), "login".into()]),
         "gemini" => Some(vec![program]),
         _ => None,
@@ -475,10 +527,12 @@ pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
 }
 
 /// Models to offer for a known AI tool. Claude Code takes these aliases for its latest
-/// models; for the others the app's own default or a typed name is used.
+/// models, and GitHub Copilot CLI lets Copilot pick with `auto`; for the others the app's
+/// own default or a typed name is used.
 pub fn suggested_models(command: &str) -> &'static [&'static str] {
     match tool(command).as_deref() {
         Some("claude") => &["opus", "sonnet", "haiku"],
+        Some("copilot") => &["auto"],
         _ => &[],
     }
 }
@@ -501,7 +555,7 @@ pub fn model_words(command: &str, model: &str) -> Vec<String> {
         return vec![];
     }
     match tool(command).as_deref() {
-        Some("claude") => vec!["--model".into(), model.into()],
+        Some("claude") | Some("copilot") => vec!["--model".into(), model.into()],
         Some("codex") | Some("gemini") => vec!["-m".into(), model.into()],
         _ => vec![],
     }
@@ -652,6 +706,7 @@ mod tests {
         assert_eq!(model_words(PRESETS[0].1, "opus"), vec!["--model", "opus"]);
         assert_eq!(model_words(PRESETS[1].1, "gpt-x"), vec!["-m", "gpt-x"]);
         assert_eq!(model_words(PRESETS[2].1, " g "), vec!["-m", "g"]);
+        assert_eq!(model_words(PRESETS[3].1, "auto"), vec!["--model", "auto"]);
         assert!(model_words(PRESETS[0].1, "").is_empty());
         assert!(model_words("my-ai", "x").is_empty());
     }
@@ -664,6 +719,14 @@ mod tests {
             vec!["claude", "auth", "login"]
         );
         assert_eq!(sign_in_words("/usr/local/bin/gemini -y").unwrap().len(), 1);
+        assert_eq!(
+            sign_in_words(PRESETS[3].1).unwrap(),
+            vec!["copilot", "login"]
+        );
+        // GitHub Copilot CLI's answer when nobody is signed in.
+        assert!(looks_signed_out(
+            "Error: No authentication information found."
+        ));
         assert!(sign_in_words("my-ai --flag").is_none());
         assert!(looks_signed_out("Error: Not logged in. Please run /login"));
         assert!(looks_signed_out("401 Unauthorized"));
@@ -771,6 +834,83 @@ mod tests {
             "Gemini CLI is not running here"
         );
         assert_eq!(strip_colors("plain [31m"), "plain [31m");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn github_copilot_gets_the_mcp_server_file_and_the_model() {
+        let dir = tempfile::tempdir().unwrap();
+        // A stand-in `copilot`: it prints its words and the MCP server file it was given.
+        let copilot = dir.path().join("copilot");
+        std::fs::write(
+            &copilot,
+            "#!/bin/sh\ncat > /dev/null\necho \"$@\"\nfor w in \"$@\"; do case \"$w\" in @*) cat \"${w#@}\";; esac; done\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(
+            &copilot,
+            std::os::unix::fs::PermissionsExt::from_mode(0o755),
+        )
+        .unwrap();
+        let command = PRESETS[3]
+            .1
+            .replacen("copilot", &copilot.display().to_string(), 1);
+        let (answer, changed) = run(
+            &command,
+            "auto",
+            &LabelDocument::blank(50., 25.),
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        assert!(changed.is_none());
+        let words = answer.lines().next().unwrap();
+        assert!(words.contains("--allow-tool=thermalprint"), "{words}");
+        assert!(words.ends_with("--model auto"), "{words}");
+        assert!(!words.contains("{mcp_config}"), "{words}");
+        let config: serde_json::Value =
+            serde_json::from_str(answer.split_once('\n').unwrap().1).unwrap();
+        let server = &config["mcpServers"]["thermalprint"];
+        assert_eq!(server["type"], "stdio");
+        assert_eq!(server["args"], json!(["mcp"]));
+    }
+
+    #[test]
+    fn classic_github_tokens_are_kept_from_copilot() {
+        let mut process = Command::new("copilot");
+        drop_classic_tokens(&mut process, |name| {
+            Some(
+                if name == "GH_TOKEN" {
+                    "ghp_abc"
+                } else {
+                    "github_pat_x"
+                }
+                .into(),
+            )
+        });
+        let envs: Vec<_> = process.get_envs().collect();
+        assert_eq!(envs, vec![(std::ffi::OsStr::new("GH_TOKEN"), None)]);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn copilot_blocked_from_mcp_servers_by_its_organization_says_so() {
+        let doc = LabelDocument::blank(50., 25.);
+        let blocked = run(
+            "sh -c \"cat > /dev/null; echo 'Third-party MCP servers are disabled by your organization''s Copilot policy.' >&2; echo 'I could not reach the tool.'\"",
+            "",
+            &doc,
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap_err();
+        assert!(blocked.is::<McpBlocked>(), "{blocked:#}");
     }
 
     #[cfg(unix)]

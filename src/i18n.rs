@@ -3671,8 +3671,8 @@ const ES: &[(&str, &str)] = &[
     ("Choose what you use", "Elige lo que usas"),
     ("Choose your AI app", "Elige tu app de IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex o Gemini CLI, con la sesión ya iniciada",
+        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Gemini CLI o GitHub Copilot, con la sesión ya iniciada",
     ),
     ("Close the AI assistant", "Cerrar el asistente de IA"),
     ("Command", "Comando"),
@@ -3998,6 +3998,18 @@ const ES: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina en la ventana que se abre y vuelve a enviar tu mensaje.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} no puede usar las herramientas de ThermalPrint porque la política de Copilot de tu organización desactiva los servidores MCP. Pide al administrador de tu organización de GitHub que permita los servidores MCP en Copilot, o usa otra IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub indicó que tu cuenta no puede usar {name}. Comprueba que tu cuenta de GitHub tenga un plan de Copilot. Si Copilot te lo da tu trabajo o centro de estudios, pide al administrador de la organización que active Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} no acepta tokens clásicos de GitHub (ghp_…). Quita el ajuste COPILOT_GITHUB_TOKEN de tu equipo, o cámbialo por un token detallado con el permiso Copilot Requests, y pulsa Iniciar sesión.",
     ),
     ("Hide labels", "Ocultar nombres"),
     (
@@ -7515,8 +7527,8 @@ const DE: &[(&str, &str)] = &[
     ("Choose what you use", "Wähle, was du verwendest"),
     ("Choose your AI app", "Wähle deine KI-App"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex oder Gemini CLI, bereits angemeldet",
+        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Gemini CLI oder GitHub Copilot, bereits angemeldet",
     ),
     ("Close the AI assistant", "KI-Assistent schließen"),
     ("Command", "Befehl"),
@@ -7839,6 +7851,18 @@ const DE: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Du bist bei {name} nicht angemeldet. Drücke Anmelden, schließe die Anmeldung im geöffneten Fenster ab und sende deine Nachricht erneut.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} kann die Werkzeuge von ThermalPrint nicht nutzen, weil die Copilot-Richtlinie deiner Organisation MCP-Server abschaltet. Bitte den Administrator deiner GitHub-Organisation, MCP-Server in Copilot zu erlauben, oder nutze eine andere KI.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub meldet, dass dein Konto {name} nicht nutzen darf. Prüfe, ob dein GitHub-Konto einen Copilot-Plan hat. Wenn du Copilot über deine Arbeit oder Schule bekommst, bitte den Administrator der Organisation, Copilot CLI einzuschalten.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} akzeptiert keine klassischen GitHub-Tokens (ghp_…). Entferne die Einstellung COPILOT_GITHUB_TOKEN von deinem Computer oder ersetze sie durch ein feingranulares Token mit der Berechtigung Copilot Requests und drücke dann Anmelden.",
     ),
     ("Hide labels", "Namen ausblenden"),
     (
@@ -11446,8 +11470,8 @@ const FR: &[(&str, &str)] = &[
     ("Choose what you use", "Choisissez ce que vous utilisez"),
     ("Choose your AI app", "Choisissez votre app d’IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex ou Gemini CLI, déjà connecté",
+        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Gemini CLI ou GitHub Copilot, déjà connecté",
     ),
     ("Close the AI assistant", "Fermer l’assistant IA"),
     ("Command", "Commande"),
@@ -11773,6 +11797,18 @@ const FR: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez dans la fenêtre qui s’ouvre, puis renvoyez votre message.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} ne peut pas utiliser les outils de ThermalPrint, car la stratégie Copilot de votre organisation désactive les serveurs MCP. Demandez à l’administrateur de votre organisation GitHub d’autoriser les serveurs MCP dans Copilot, ou utilisez une autre IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub indique que votre compte ne peut pas utiliser {name}. Vérifiez que votre compte GitHub a un abonnement Copilot. Si Copilot vous est fourni par votre travail ou votre école, demandez à l’administrateur de l’organisation d’activer Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} n’accepte pas les jetons GitHub classiques (ghp_…). Supprimez le réglage COPILOT_GITHUB_TOKEN de votre ordinateur, ou remplacez-le par un jeton à granularité fine avec l’autorisation Copilot Requests, puis appuyez sur Se connecter.",
     ),
     ("Hide labels", "Masquer les noms"),
     ("Hide the button labels", "Masquer les noms des boutons"),
@@ -15333,8 +15369,8 @@ const PT: &[(&str, &str)] = &[
     ("Choose what you use", "Escolha o que você usa"),
     ("Choose your AI app", "Escolha seu app de IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex ou Gemini CLI, já com login feito",
+        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Gemini CLI ou GitHub Copilot, já com login feito",
     ),
     ("Close the AI assistant", "Fechar o assistente de IA"),
     ("Command", "Comando"),
@@ -15660,6 +15696,18 @@ const PT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e envie sua mensagem de novo.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} não pode usar as ferramentas do ThermalPrint porque a política do Copilot da sua organização desativa os servidores MCP. Peça ao administrador da sua organização no GitHub para permitir servidores MCP no Copilot, ou use outra IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "O GitHub informou que sua conta não pode usar o {name}. Verifique se sua conta do GitHub tem um plano do Copilot. Se o Copilot vem do seu trabalho ou escola, peça ao administrador da organização para ativar o Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} não aceita tokens clássicos do GitHub (ghp_…). Remova a configuração COPILOT_GITHUB_TOKEN do seu computador, ou troque por um token refinado com a permissão Copilot Requests, e clique em Entrar.",
     ),
     ("Hide labels", "Ocultar nomes"),
     ("Hide the button labels", "Ocultar os nomes dos botões"),
@@ -19253,8 +19301,8 @@ const IT: &[(&str, &str)] = &[
     ("Choose what you use", "Scegli cosa usi"),
     ("Choose your AI app", "Scegli la tua app di IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex o Gemini CLI, con accesso già effettuato",
+        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Gemini CLI o GitHub Copilot, con accesso già effettuato",
     ),
     ("Close the AI assistant", "Chiudi l’assistente IA"),
     ("Command", "Comando"),
@@ -19583,6 +19631,18 @@ const IT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi invia di nuovo il messaggio.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} non può usare gli strumenti di ThermalPrint perché il criterio Copilot della tua organizzazione disattiva i server MCP. Chiedi all’amministratore della tua organizzazione GitHub di consentire i server MCP in Copilot, oppure usa un’altra IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub indica che il tuo account non può usare {name}. Controlla che il tuo account GitHub abbia un piano Copilot. Se Copilot ti è fornito dal lavoro o dalla scuola, chiedi all’amministratore dell’organizzazione di attivare Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} non accetta i token GitHub classici (ghp_…). Rimuovi l’impostazione COPILOT_GITHUB_TOKEN dal computer, oppure sostituiscila con un token con granularità fine che abbia l’autorizzazione Copilot Requests, poi premi Accedi.",
     ),
     ("Hide labels", "Nascondi nomi"),
     ("Hide the button labels", "Nascondi i nomi dei pulsanti"),

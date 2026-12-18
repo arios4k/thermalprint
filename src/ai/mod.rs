@@ -266,7 +266,26 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
             name = name
         );
     }
+    if error.is::<command_line::McpBlocked>() {
+        return crate::i18n::trf!(
+            "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+            name = name
+        );
+    }
     let text = format!("{error:#}");
+    let lower = text.to_lowercase();
+    if provider.kind == Kind::CommandLine && lower.contains("access denied by policy") {
+        return crate::i18n::trf!(
+            "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+            name = name
+        );
+    }
+    if provider.kind == Kind::CommandLine && lower.contains("classic personal access token") {
+        return crate::i18n::trf!(
+            "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+            name = name
+        );
+    }
     if provider.kind == Kind::CommandLine && command_line::looks_signed_out(&text) {
         return crate::i18n::trf!(
             "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
