@@ -710,12 +710,23 @@ pub fn check(command: &str) -> Result<String> {
 mod tests {
     use super::*;
 
+    fn copilot_preset() -> &'static str {
+        PRESETS
+            .iter()
+            .find(|(name, _)| *name == "GitHub Copilot")
+            .unwrap()
+            .1
+    }
+
     #[test]
     fn a_chosen_model_goes_to_each_tool_in_its_own_words() {
         assert_eq!(model_words(PRESETS[0].1, "opus"), vec!["--model", "opus"]);
         assert_eq!(model_words(PRESETS[1].1, "gpt-x"), vec!["-m", "gpt-x"]);
         assert_eq!(model_words(PRESETS[2].1, " g "), vec!["-m", "g"]);
-        assert_eq!(model_words(PRESETS[3].1, "auto"), vec!["--model", "auto"]);
+        assert_eq!(
+            model_words(copilot_preset(), "auto"),
+            vec!["--model", "auto"]
+        );
         assert!(model_words(PRESETS[0].1, "").is_empty());
         assert!(model_words("my-ai", "x").is_empty());
     }
@@ -729,7 +740,7 @@ mod tests {
         );
         assert_eq!(sign_in_words("/usr/local/bin/gemini -y").unwrap().len(), 1);
         assert_eq!(
-            sign_in_words(PRESETS[3].1).unwrap(),
+            sign_in_words(copilot_preset()).unwrap(),
             vec!["copilot", "login"]
         );
         // GitHub Copilot CLI's answer when nobody is signed in.
@@ -867,9 +878,7 @@ mod tests {
             std::os::unix::fs::PermissionsExt::from_mode(0o755),
         )
         .unwrap();
-        let command = PRESETS[3]
-            .1
-            .replacen("copilot", &copilot.display().to_string(), 1);
+        let command = copilot_preset().replacen("copilot", &copilot.display().to_string(), 1);
         let (answer, changed) = run(
             &command,
             "auto",
