@@ -1,0 +1,143 @@
+<!--
+title: Claude Code, Codex, Antigravity oder Copilot einrichten
+group: Start here
+summary: Eine KI-Kommandozeilen-App installieren, dafür sorgen, dass jedes Programm auf Ihrem Computer sie findet, sich anmelden und sie mit ThermalPrint verbinden, damit sie gleich beim ersten Mal funktioniert.
+-->
+<div class="callout spotlight"><p><strong>Nutzen Sie das KI-Abo, das Sie schon bezahlen, ohne API-Schlüssel.</strong> Wenn Sie Claude Pro oder Max, ein ChatGPT-Abo, ein Google-Konto oder GitHub Copilot haben, kann der <a href="ai-assistant.html">KI-Assistent</a> von ThermalPrint diese KI über ihre Kommandozeilen-App nutzen: <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity CLI</strong> oder <strong>GitHub Copilot CLI</strong>. Diese Seite führt Sie von Anfang an hindurch, damit <strong>Verbinden</strong> gleich beim ersten Mal funktioniert.</p></div>
+<p>Eine KI-Kommandozeilen-App ist ein Programm, das Sie starten, indem Sie seinen Namen, etwa <code>claude</code>, in ein Terminal eingeben. ThermalPrint startet es genauso, über den Namen. Das Wichtigste ist also, dass der Name <em>überall</em> auf Ihrem Computer funktioniert, nicht nur in dem Terminal, in dem Sie es installiert haben. Die folgenden Schritte stellen das sicher.</p>
+<div class="callout note"><p><strong>Warum das die erste Wahl ist.</strong> Eine KI-App auf Ihrem Computer nutzt das Abo, das Sie schon bezahlen, also gibt es nichts zusätzlich zu bezahlen und keinen Schlüssel zu erstellen oder zu schützen. Ein API-Schlüssel ist der andere Weg: Er wird pro Anfrage getrennt abgerechnet, auch wenn Sie ein Chat-Abo bezahlen, braucht aber keine Installation und antwortet Wort für Wort. Siehe <a href="ai-assistant.html#which">Was wählen</a> für einen direkten Vergleich.</p></div>
+
+<h2 id="five-steps">Die fünf Schritte, damit es beim ersten Mal funktioniert</h2>
+<p>Gehen Sie sie in dieser Reihenfolge durch. Jeder dauert ein, zwei Minuten, und ein übersprungener Schritt ist der übliche Grund, warum <strong>Verbinden</strong> meldet, dass die App nicht gefunden wird.</p>
+<ol>
+  <li><strong>Installieren Sie die App</strong> mit ihrem offiziellen Befehl in einem Terminal. Die Befehle für jede App und jedes System stehen <a href="#install">weiter unten</a>.</li>
+  <li><strong>Schließen Sie dieses Terminal, öffnen Sie ein neues und prüfen Sie die App.</strong> Geben Sie ihren Namen gefolgt von <code>--version</code> ein, zum Beispiel <code>claude --version</code>, und drücken Sie <kbd>Eingabe</kbd>. Sie sollten eine Versionsnummer sehen. Steht dort „command not found“ oder „wurde nicht erkannt“, ist der Ordner der App noch nicht in der Liste der Programmordner Ihres Systems: Beheben Sie das mit <a href="#visible">Den Befehl überall sichtbar machen</a>, bevor Sie weitermachen.</li>
+  <li><strong>Melden Sie sich im Terminal an und stellen Sie eine Frage.</strong> Führen Sie den Anmeldebefehl der App aus und schließen Sie die Anmeldung im Browser ab, dann probieren Sie eine kurze Frage (die Befehle jeder App stehen unten). Antwortet sie, sind App und Konto bereit.</li>
+  <li><strong>Beenden Sie ThermalPrint vollständig und öffnen Sie es erneut</strong>, falls es geöffnet war, während Sie die App installiert haben. Das Fenster mit <strong>×</strong> zu schließen reicht bei eingeschaltetem Hintergrunddruck nicht, denn ThermalPrint läuft dann im Infobereich weiter. Verwenden Sie stattdessen <strong>☰ → Beenden</strong>. Siehe <a href="#quit">Warum und wie Sie ThermalPrint beenden</a>.</li>
+  <li><strong>Verbinden Sie sie in ThermalPrint.</strong> Öffnen Sie den Etikettendesigner, drücken Sie <strong>KI fragen</strong> und dann <strong>KI-Dienst einrichten…</strong> (oder ⚙ im KI-Bereich). Wählen Sie <strong>Eine KI-App auf diesem Computer</strong>, dann Ihre App, und drücken Sie <strong>Verbinden</strong>. Wenn dort <strong>… gefunden</strong> mit der Version der App und <strong>Der KI-Assistent ist bereit</strong> steht, schließen Sie das Fenster: Der Chat ist eingeschaltet.</li>
+</ol>
+<div class="callout tip"><p>Die Schritte 2 und 3 sind der entscheidende Test. Funktioniert der Name der App in einem <em>neuen</em> Terminal und beantwortet sie dort eine Frage, findet ThermalPrint sie auch, nachdem Sie ThermalPrint beendet und neu geöffnet haben.</p></div>
+
+<h2 id="terminal">Ein Terminal öffnen</h2>
+<ul>
+  <li><strong>Windows 11:</strong> Klicken Sie mit der rechten Maustaste auf die Start-Schaltfläche und wählen Sie <strong>Terminal</strong> (oder suchen Sie nach <strong>PowerShell</strong>). Die Befehle auf dieser Seite sind für PowerShell; die Eingabezeile beginnt mit <code>PS</code>. Administratorrechte sind nicht nötig.</li>
+  <li><strong>macOS:</strong> Drücken Sie <kbd>⌘ Befehl</kbd>+<kbd>Leertaste</kbd>, geben Sie <strong>Terminal</strong> ein und drücken Sie <kbd>Eingabe</kbd>.</li>
+  <li><strong>Linux:</strong> Drücken Sie auf den meisten Desktops <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>, oder öffnen Sie <strong>Terminal</strong> im Anwendungsmenü.</li>
+</ul>
+<p>Um einen Befehl auszuführen, fügen Sie ihn ins Terminal ein und drücken <kbd>Eingabe</kbd>. Ein „neues Terminal“ heißt: das Terminalfenster ganz schließen und wieder öffnen, damit es die aktualisierte Liste der Programmordner liest.</p>
+
+<h2 id="install">Jede App installieren und anmelden</h2>
+<p>Wählen Sie die App, die zu Ihrem KI-Abo passt. Nutzen Sie nach Möglichkeit den offiziellen Installer: Er legt die App in einen Ordner, den ThermalPrint unter macOS und Linux immer prüft.</p>
+
+<h3 id="claude-code">Claude Code (Claude Pro, Max, Team oder Enterprise)</h3>
+<p>Sie brauchen ein Claude-Abo mit Claude Code (Pro, Max, Team oder Enterprise) oder ein Claude-Console-Konto. Das kostenlose Claude.ai-Abo enthält es nicht.</p>
+<table>
+  <tr><th>System</th><th>Installationsbefehl</th></tr>
+  <tr><td>macOS und Linux</td><td><code>curl -fsSL https://claude.ai/install.sh | bash</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>irm https://claude.ai/install.ps1 | iex</code></td></tr>
+  <tr><td>Andere Wege</td><td>Homebrew: <code>brew install --cask claude-code</code>. Windows: <code>winget install Anthropic.ClaudeCode</code>.</td></tr>
+</table>
+<ol>
+  <li><strong>Prüfen, in einem neuen Terminal:</strong> <code>claude --version</code></li>
+  <li><strong>Anmelden:</strong> <code>claude auth login</code> (oder einfach <code>claude</code> starten und den Hinweisen folgen). Ihr Browser öffnet sich; bestätigen Sie die Anmeldung. <code>claude auth status</code> zeigt, ob Sie angemeldet sind.</li>
+  <li><strong>Ausprobieren:</strong> <code>claude -p "Say hello"</code></li>
+</ol>
+<p>Der offizielle Installer legt <code>claude</code> unter macOS und Linux in <code>~/.local/bin</code> ab, unter Windows in <code>%USERPROFILE%\.local\bin</code>.</p>
+
+<h3 id="codex">Codex (ChatGPT-Abo)</h3>
+<p>Sie brauchen ein ChatGPT-Abo mit Codex, etwa Plus, Pro, Business oder Enterprise, oder einen OpenAI-API-Schlüssel.</p>
+<table>
+  <tr><th>System</th><th>Installationsbefehl</th></tr>
+  <tr><td>macOS und Linux</td><td><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code></td></tr>
+  <tr><td>Andere Wege</td><td>Homebrew: <code>brew install --cask codex</code>. Jedes System mit Node.js: <code>npm install -g @openai/codex</code>.</td></tr>
+</table>
+<ol>
+  <li><strong>Prüfen, in einem neuen Terminal:</strong> <code>codex --version</code></li>
+  <li><strong>Anmelden:</strong> <code>codex login</code>, und im Browser <strong>Sign in with ChatGPT</strong> wählen.</li>
+  <li><strong>Ausprobieren:</strong> <code>codex exec "Say hello"</code></li>
+</ol>
+<p>Der offizielle Installer legt <code>codex</code> unter macOS und Linux in <code>~/.local/bin</code> ab und trägt diesen Ordner in die Einstellungen Ihres Terminals ein.</p>
+
+<h3 id="antigravity">Antigravity CLI (Google-Konto)</h3>
+<p>Antigravity CLI (<code>agy</code>) funktioniert mit Ihrem Google-Konto. Es ersetzt Gemini CLI, das Google seit Juni 2026 nicht mehr für private Google-Konten anbietet.</p>
+<table>
+  <tr><th>System</th><th>Installationsbefehl</th></tr>
+  <tr><td>macOS und Linux</td><td><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>irm https://antigravity.google/cli/install.ps1 | iex</code></td></tr>
+</table>
+<ol>
+  <li><strong>Prüfen, in einem neuen Terminal:</strong> <code>agy --version</code></li>
+  <li><strong>Anmelden:</strong> <code>agy login</code>, und im Browser bestätigen. <code>agy login --status</code> zeigt, ob Sie angemeldet sind.</li>
+  <li><strong>Ausprobieren:</strong> Starten Sie <code>agy</code> einmal und beantworten Sie die Fragen beim ersten Start (Farben und Vertrauen für den Ordner), dann fragen Sie etwas.</li>
+</ol>
+<p>Der Installer legt <code>agy</code> unter macOS und Linux in <code>~/.local/bin</code> ab.</p>
+
+<h3 id="copilot">GitHub Copilot CLI (Copilot-Abo)</h3>
+<p>Sie brauchen ein GitHub-Konto mit GitHub Copilot. Kommt Copilot von Ihrer Arbeit oder Schule, muss die Organisation Copilot CLI und MCP-Server erlauben.</p>
+<table>
+  <tr><th>System</th><th>Installationsbefehl</th></tr>
+  <tr><td>macOS und Linux</td><td><code>curl -fsSL https://gh.io/copilot-install | bash</code>, oder Homebrew: <code>brew install --cask copilot-cli</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>winget install GitHub.Copilot</code></td></tr>
+  <tr><td>Jedes System mit Node.js 22 oder neuer</td><td><code>npm install -g @github/copilot</code></td></tr>
+</table>
+<ol>
+  <li><strong>Prüfen, in einem neuen Terminal:</strong> <code>copilot --version</code></li>
+  <li><strong>Anmelden:</strong> <code>copilot login</code>, und im Browser bestätigen. Unter Linux ohne Passwortspeicher fragt es, ob die Anmeldung in einer Datei gespeichert werden soll; antworten Sie <kbd>y</kbd>.</li>
+  <li><strong>Ausprobieren:</strong> <code>copilot -p "Say hello"</code></li>
+</ol>
+<div class="callout warning"><p><strong>Unter Linux keine Snap-Version einer KI-App verwenden</strong> (etwa <code>copilot-cli</code> aus dem Snap Store). Ein Snap ist von anderen Programmen abgeschottet und kann ThermalPrint nicht erreichen. Entfernen Sie es, zum Beispiel mit <code>sudo snap remove copilot-cli</code>, und installieren Sie die App mit einem der Befehle oben. ThermalPrint sagt Ihnen, wenn es eines findet.</p></div>
+
+<h2 id="visible">Den Befehl überall sichtbar machen</h2>
+<p>Jedes System führt eine Liste von Ordnern, in denen es nach Programmen sucht, den <strong>PATH</strong>. Wenn Sie <code>claude</code> eingeben, sucht das System in diesen Ordnern. Installer fügen ihren Ordner dieser Liste hinzu, aber <strong>bereits geöffnete Programme behalten die alte Liste</strong>, bis sie neu gestartet werden. Deshalb meldet ein vor der Installation geöffnetes Terminal „nicht gefunden“, und deshalb sieht ThermalPrint eine neue App unter Umständen erst, wenn Sie es beenden und wieder öffnen.</p>
+<h3 id="where-thermalprint-looks">Wo ThermalPrint sucht</h3>
+<table>
+  <tr><th>System</th><th>Ordner, die ThermalPrint prüft</th></tr>
+  <tr><td>macOS und Linux</td><td>Den PATH, mit dem es gestartet wurde; den PATH, den Ihr Terminal einrichtet (ThermalPrint liest die Einstellungen Ihres Terminals, etwa <code>.zshrc</code> oder <code>.bashrc</code>, wenn es nach dem Öffnen zum ersten Mal nach einer KI-App sucht); und immer <code>~/.local/bin</code>, <code>~/.npm-global/bin</code>, <code>/opt/homebrew/bin</code> und <code>/usr/local/bin</code>.</td></tr>
+  <tr><td>Windows</td><td>Den PATH, den Windows ThermalPrint beim Öffnen mitgegeben hat. Einen Ordner, den ein Installer später hinzufügt, sieht es erst, nachdem ThermalPrint beendet und erneut geöffnet wurde.</td></tr>
+</table>
+<p>Unter macOS und Linux wird eine App, die mit ihrem offiziellen Installer oder mit Homebrew installiert wurde, also sofort gefunden. Eine App, die mit npm über einen Versionsmanager wie nvm installiert wurde, oder in einem Ordner liegt, den Sie in Ihre Terminal-Einstellungen eingetragen haben, wird gefunden, nachdem Sie ThermalPrint beendet und neu geöffnet haben. Unter Windows beenden Sie ThermalPrint nach einer Installation immer und öffnen es erneut.</p>
+<h3 id="fix-path">Wenn ein neues Terminal „nicht gefunden“ meldet</h3>
+<p>Der Installer hat seinen Ordner nicht zum PATH hinzugefügt. Fügen Sie ihn selbst hinzu:</p>
+<ul>
+  <li><strong>macOS</strong> (das Terminal verwendet zsh): Führen Sie <code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zprofile</code> aus und öffnen Sie ein neues Terminal.</li>
+  <li><strong>Linux</strong> (die meisten Terminals verwenden bash): Führen Sie <code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc</code> aus und öffnen Sie ein neues Terminal. Wenn Sie mit npm installiert haben, verwenden Sie den Ordner, den <code>npm prefix -g</code> anzeigt, gefolgt von <code>/bin</code>.</li>
+  <li><strong>Windows 11:</strong> Öffnen Sie <strong>Start</strong>, suchen Sie nach <strong>Umgebungsvariablen für dieses Konto bearbeiten</strong>, wählen Sie <strong>Path</strong>, drücken Sie <strong>Bearbeiten… → Neu</strong> und fügen Sie den Ordner der App hinzu: <code>%USERPROFILE%\.local\bin</code> für Claude Code, oder den Ordner, den <code>npm prefix -g</code> anzeigt, für npm-Installationen (meist <code>%APPDATA%\npm</code>). Drücken Sie in jedem Fenster <strong>OK</strong> und öffnen Sie ein neues Terminal.</li>
+</ul>
+<p>Prüfen Sie im neuen Terminal erneut mit <code>--version</code>. Wenn es dort funktioniert, beenden Sie ThermalPrint und öffnen es erneut.</p>
+
+<h2 id="quit">Warum und wie Sie ThermalPrint beenden</h2>
+<p>ThermalPrint liest die Liste der Programmordner beim Start, und unter macOS und Linux liest es die Einstellungen Ihres Terminals, wenn es zum ersten Mal nach einer KI-App sucht. Installieren Sie eine KI-App oder korrigieren Sie den PATH, während ThermalPrint geöffnet ist, verwendet es weiter die alte Liste. Ein Neustart lässt es die neue lesen.</p>
+<ul>
+  <li><strong>Beenden, nicht nur schließen.</strong> Öffnen Sie das Hauptmenü <strong>☰</strong> oben in der Seitenleiste und wählen Sie <strong>Beenden</strong>. Ist der Hintergrunddruck eingeschaltet, blendet das <strong>×</strong> des Fensters ThermalPrint nur in den Infobereich aus (auf dem Mac in die Menüleiste), sodass es mit der alten Liste weiterläuft. Sie können auch mit der rechten Maustaste auf das ThermalPrint-Symbol im Infobereich klicken und <strong>Beenden</strong> wählen. Auf dem Mac beendet <kbd>⌘</kbd>+<kbd>Q</kbd>.</li>
+  <li><strong>Öffnen Sie ThermalPrint erneut</strong> über das Startmenü, das Dock, die Programme oder Ihr Anwendungsmenü.</li>
+  <li><strong>Windows, wenn es weiterhin nicht gefunden wird:</strong> Melden Sie sich bei Windows ab und wieder an (oder starten Sie den Computer neu). Apps, die über das Startmenü geöffnet werden, erhalten ihren PATH von Windows selbst, das eine Änderung manchmal erst nach erneuter Anmeldung übernimmt.</li>
+</ul>
+
+<h2 id="full-path">Wenn es immer noch nicht gefunden wird: den vollständigen Pfad angeben</h2>
+<p>Das funktioniert immer, egal was im PATH steht. Finden Sie heraus, wo die App liegt, und tragen Sie diesen vollständigen Ort in ThermalPrint ein:</p>
+<ol>
+  <li>Fragen Sie in einem Terminal, in dem die App funktioniert, wo sie liegt: <code>command -v claude</code> unter macOS und Linux, oder <code>(Get-Command claude).Source</code> in PowerShell unter Windows. Setzen Sie den Namen Ihrer App statt <code>claude</code> ein. Kopieren Sie die angezeigte Zeile, etwa <code>/Users/sie/.local/bin/claude</code> oder <code>C:\Users\sie\.local\bin\claude.exe</code>.</li>
+  <li>Wählen Sie in den <strong>KI-Einstellungen</strong> von ThermalPrint Ihre KI-App, öffnen Sie <strong>Erweitert</strong> und ersetzen Sie das erste Wort im <strong>Befehl</strong> (zum Beispiel <code>claude</code>) durch den kopierten vollständigen Pfad. Enthält der Pfad Leerzeichen, setzen Sie ihn in doppelte Anführungszeichen.</li>
+  <li>Drücken Sie erneut <strong>Verbinden</strong>.</li>
+</ol>
+
+<h2 id="several">Mehrere KIs einrichten und mit wenigen Klicks wechseln</h2>
+<p>Sie können beliebig viele KI-Einrichtungen behalten, zum Beispiel Claude Code für die täglichen Etiketten, Codex als zweite Meinung und einen Gemini-Schlüssel oder ein lokales Ollama-Modell als Reserve, und jederzeit zwischen ihnen wechseln.</p>
+<ol>
+  <li><strong>Fügen Sie jede einmal hinzu.</strong> Drücken Sie in den <strong>KI-Einstellungen</strong> auf <strong>Weitere KI hinzufügen</strong>, wählen Sie die Art der KI (für eine weitere Kommandozeilen-App erneut <strong>Eine KI-App auf diesem Computer</strong> und eine andere App) und drücken Sie <strong>Verbinden</strong>. Jede Einrichtung erscheint links unter <strong>Deine KI-Dienste</strong>, mit ✓, wenn sie verbunden und bereit ist.</li>
+  <li><strong>Im KI-Bereich wechseln.</strong> Sobald zwei oder mehr Einrichtungen bereit sind, erscheint oben im KI-Bereich eine Liste. Öffnen Sie sie und wählen Sie eine andere KI: Die nächste Anfrage geht an diese. Sie müssen weder die Einstellungen öffnen noch neu verbinden.</li>
+  <li><strong>Oder in den KI-Einstellungen wechseln:</strong> Wählen Sie links eine Einrichtung und drücken Sie <strong>Diese KI im Assistenten verwenden</strong>. Die verwendete ist mit <strong>vom Assistenten verwendet</strong> markiert.</li>
+</ol>
+<p>Jede Einrichtung behält ihr eigenes Modell, ihren Schlüssel und ihren Befehl, sodass beim Hin- und Herwechseln nie Einstellungen verloren gehen. Um eine Einrichtung zu löschen, wählen Sie sie und drücken <strong>Diese KI entfernen</strong>; ihr Schlüssel wird aus dem Passwortspeicher Ihres Systems gelöscht.</p>
+
+<h2 id="problems">Wenn Verbinden eine Meldung zeigt</h2>
+<table>
+  <tr><th>Die Meldung lautet</th><th>Was zu tun ist</th></tr>
+  <tr><td>ThermalPrint konnte die KI-App nicht finden</td><td>Prüfen Sie sie mit <code>--version</code> in einem neuen Terminal (<a href="#five-steps">Schritt 2</a>). Funktioniert das, <a href="#quit">beenden Sie ThermalPrint</a> mit ☰ → Beenden und öffnen Sie es erneut. Wird sie weiterhin nicht gefunden, <a href="#full-path">geben Sie den vollständigen Pfad an</a>.</td></tr>
+  <tr><td>Du bist bei … nicht angemeldet</td><td>Drücken Sie <strong>Anmelden…</strong> in den KI-Einstellungen, oder führen Sie den Anmeldebefehl der App in einem Terminal aus, schließen Sie die Anmeldung im Browser ab und drücken Sie erneut <strong>Verbinden</strong>.</td></tr>
+  <tr><td>ThermalPrint konnte die KI-App nicht starten</td><td>Starten Sie die App in einem Terminal, um ihren eigenen Fehler zu sehen, zum Beispiel ein fehlendes Node.js bei mit npm installierten Apps, und drücken Sie dann erneut <strong>Verbinden</strong>.</td></tr>
+  <tr><td>Die App ist als Snap-Paket installiert</td><td>Entfernen Sie das Snap und installieren Sie die App mit ihrem offiziellen Installer oder mit npm (<a href="#copilot">siehe oben</a>).</td></tr>
+  <tr><td>Funktioniert im Terminal, aber ThermalPrint ist die Snap-Version</td><td>Die Snap-Version von ThermalPrint kann keine Programme starten, die außerhalb von ihr installiert sind. Verwenden Sie stattdessen einen Schlüssel, oder installieren Sie ThermalPrint über <a href="install.html">APT oder Fedora</a>.</td></tr>
+</table>
+<p>Alles Weitere zum Assistenten, etwa Modellwahl, Dateien anhängen und Spracheingabe, finden Sie unter <a href="ai-assistant.html">KI-Assistent im Etikettendesigner</a>.</p>
