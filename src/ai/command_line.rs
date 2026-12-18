@@ -340,6 +340,10 @@ pub fn run(
     let mut child = tool_command(&program)
         .args(&args)
         .current_dir(dir.path())
+        // Gemini CLI refuses to run without a prompt in a folder nobody has trusted. This
+        // folder is ThermalPrint's own, made just now for this request, so it is trusted.
+        // Older Gemini CLI versions and other tools ignore the variable.
+        .env("GEMINI_CLI_TRUST_WORKSPACE", "true")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -408,6 +412,7 @@ pub fn run(
     }
     let errors = errors.join().unwrap_or_default();
     if !status.success() {
+        let errors = strip_colors(&errors);
         let tail: String = errors
             .lines()
             .rev()
@@ -428,6 +433,28 @@ pub fn run(
     }
     let changed = LabelDocument::load(&label).ok().filter(|new| new != doc);
     Ok((answer.trim().to_owned(), changed))
+}
+
+/// Remove terminal color codes (such as `ESC[31m`) that tools write into their errors.
+fn strip_colors(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\u{1b}' {
+            if chars.peek() == Some(&'[') {
+                chars.next();
+                // Parameters and spacing come first; one letter (or similar) ends the code.
+                for c in chars.by_ref() {
+                    if ('@'..='~').contains(&c) {
+                        break;
+                    }
+                }
+            }
+            continue;
+        }
+        out.push(c);
+    }
+    out
 }
 
 /// The command that signs in to a known AI tool, for a terminal window. Claude Code and
@@ -675,6 +702,36 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
+    fn gemini_cli_is_told_the_label_folder_is_trusted() {
+        // A stand-in that fails like Gemini CLI does in a folder nobody trusted.
+        let command = "sh -c \"cat > /dev/null; [ x$GEMINI_CLI_TRUST_WORKSPACE = xtrue ] && echo trusted || exit 55\"";
+        let doc = LabelDocument::blank(50., 25.);
+        let (answer, changed) = run(
+            command,
+            "",
+            &doc,
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        assert_eq!(answer, "trusted");
+        assert!(changed.is_none());
+    }
+
+    #[test]
+    fn terminal_colors_are_removed_from_errors() {
+        assert_eq!(
+            strip_colors("\u{1b}[31mGemini CLI is not running\u{1b}[0m here"),
+            "Gemini CLI is not running here"
+        );
+        assert_eq!(strip_colors("plain [31m"), "plain [31m");
+    }
+
+    #[cfg(unix)]
+    #[test]
     fn a_bare_tool_name_is_found_outside_the_apps_own_path() {
         let found = resolve("sh");
         assert!(found.is_absolute(), "{}", found.display());
@@ -756,6 +813,19 @@ mod tests {
         )
         .unwrap_err();
         assert!(failing.to_string().contains("nope"), "{failing}");
+        let colored = run(
+            "sh -c \"printf '\\033[31mnot trusted\\033[0m' >&2; exit 55\"",
+            "",
+            &doc,
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &stop,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(colored.ends_with(" not trusted"), "{colored:?}");
         assert!(check("no-such-ai-tool-here").unwrap_err().is::<NotFound>());
     }
 }

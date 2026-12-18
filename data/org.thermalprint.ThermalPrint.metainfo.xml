@@ -60,6 +60,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.4.3" date="2026-12-18">
+      <description>
+        <p>Gemini CLI works in the AI assistant.</p>
+        <ul>
+          <li>Gemini CLI no longer stops with exit status 55 ("not running in a trusted directory"): ThermalPrint tells it the folder it makes for each request is trusted. Errors from AI apps are shown without terminal color codes.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.2" date="2026-12-17">
       <description>
         <p>AI apps connect from anywhere, and the chat box is easier to use.</p>
