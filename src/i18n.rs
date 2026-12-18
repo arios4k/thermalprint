@@ -3671,8 +3671,8 @@ const ES: &[(&str, &str)] = &[
     ("Choose what you use", "Elige lo que usas"),
     ("Choose your AI app", "Elige tu app de IA"),
     (
-        "Claude Code, Codex or Antigravity CLI, already signed in",
-        "Claude Code, Codex o Antigravity CLI, con la sesión ya iniciada",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI o GitHub Copilot, con la sesión ya iniciada",
     ),
     ("Close the AI assistant", "Cerrar el asistente de IA"),
     ("Command", "Comando"),
@@ -3998,6 +3998,30 @@ const ES: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina en la ventana que se abre y vuelve a enviar tu mensaje.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} no puede usar las herramientas de ThermalPrint porque la política de Copilot de tu organización desactiva los servidores MCP. Pide al administrador de tu organización de GitHub que permita los servidores MCP en Copilot, o usa otra IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub indicó que tu cuenta no puede usar {name}. Comprueba que tu cuenta de GitHub tenga un plan de Copilot. Si Copilot te lo da tu trabajo o centro de estudios, pide al administrador de la organización que active Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} no acepta tokens clásicos de GitHub (ghp_…). Quita el ajuste COPILOT_GITHUB_TOKEN de tu equipo, o cámbialo por un token detallado con el permiso Copilot Requests, y pulsa Iniciar sesión.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala en su lugar la Copilot CLI de GitHub (en una terminal: npm install -g @github/copilot) e inténtalo de nuevo.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala {name} de otra forma, por ejemplo con su propio instalador o con npm, e inténtalo de nuevo.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Tu plan de {name} ha agotado las solicitudes de este mes. Espera a que se renueve, sube el límite en los ajustes de GitHub Copilot o usa otra IA.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
@@ -7519,8 +7543,8 @@ const DE: &[(&str, &str)] = &[
     ("Choose what you use", "Wähle, was du verwendest"),
     ("Choose your AI app", "Wähle deine KI-App"),
     (
-        "Claude Code, Codex or Antigravity CLI, already signed in",
-        "Claude Code, Codex oder Antigravity CLI, bereits angemeldet",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI oder GitHub Copilot, bereits angemeldet",
     ),
     ("Close the AI assistant", "KI-Assistent schließen"),
     ("Command", "Befehl"),
@@ -7843,6 +7867,30 @@ const DE: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Du bist bei {name} nicht angemeldet. Drücke Anmelden, schließe die Anmeldung im geöffneten Fenster ab und sende deine Nachricht erneut.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} kann die Werkzeuge von ThermalPrint nicht nutzen, weil die Copilot-Richtlinie deiner Organisation MCP-Server abschaltet. Bitte den Administrator deiner GitHub-Organisation, MCP-Server in Copilot zu erlauben, oder nutze eine andere KI.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub meldet, dass dein Konto {name} nicht nutzen darf. Prüfe, ob dein GitHub-Konto einen Copilot-Plan hat. Wenn du Copilot über deine Arbeit oder Schule bekommst, bitte den Administrator der Organisation, Copilot CLI einzuschalten.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} akzeptiert keine klassischen GitHub-Tokens (ghp_…). Entferne die Einstellung COPILOT_GITHUB_TOKEN von deinem Computer oder ersetze sie durch ein feingranulares Token mit der Berechtigung Copilot Requests und drücke dann Anmelden.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere stattdessen die Copilot CLI von GitHub (im Terminal: npm install -g @github/copilot) und versuche es dann erneut.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere {name} auf andere Weise, etwa mit dem eigenen Installer oder npm, und versuche es dann erneut.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Dein {name}-Plan hat die Anfragen für diesen Monat aufgebraucht. Warte, bis er zurückgesetzt wird, erhöhe das Limit in deinen GitHub-Copilot-Einstellungen oder nutze eine andere KI.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
@@ -11454,8 +11502,8 @@ const FR: &[(&str, &str)] = &[
     ("Choose what you use", "Choisissez ce que vous utilisez"),
     ("Choose your AI app", "Choisissez votre app d’IA"),
     (
-        "Claude Code, Codex or Antigravity CLI, already signed in",
-        "Claude Code, Codex ou Antigravity CLI, déjà connecté",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI ou GitHub Copilot, déjà connecté",
     ),
     ("Close the AI assistant", "Fermer l’assistant IA"),
     ("Command", "Commande"),
@@ -11781,6 +11829,30 @@ const FR: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez dans la fenêtre qui s’ouvre, puis renvoyez votre message.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} ne peut pas utiliser les outils de ThermalPrint, car la stratégie Copilot de votre organisation désactive les serveurs MCP. Demandez à l’administrateur de votre organisation GitHub d’autoriser les serveurs MCP dans Copilot, ou utilisez une autre IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub indique que votre compte ne peut pas utiliser {name}. Vérifiez que votre compte GitHub a un abonnement Copilot. Si Copilot vous est fourni par votre travail ou votre école, demandez à l’administrateur de l’organisation d’activer Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} n’accepte pas les jetons GitHub classiques (ghp_…). Supprimez le réglage COPILOT_GITHUB_TOKEN de votre ordinateur, ou remplacez-le par un jeton à granularité fine avec l’autorisation Copilot Requests, puis appuyez sur Se connecter.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez plutôt la Copilot CLI de GitHub (dans un terminal : npm install -g @github/copilot), puis réessayez.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez {name} autrement, par exemple avec son propre installateur ou npm, puis réessayez.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Votre abonnement {name} a épuisé les demandes de ce mois. Attendez qu’il se renouvelle, relevez la limite dans vos réglages GitHub Copilot, ou utilisez une autre IA.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
@@ -15345,8 +15417,8 @@ const PT: &[(&str, &str)] = &[
     ("Choose what you use", "Escolha o que você usa"),
     ("Choose your AI app", "Escolha seu app de IA"),
     (
-        "Claude Code, Codex or Antigravity CLI, already signed in",
-        "Claude Code, Codex ou Antigravity CLI, já com login feito",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI ou GitHub Copilot, já com login feito",
     ),
     ("Close the AI assistant", "Fechar o assistente de IA"),
     ("Command", "Comando"),
@@ -15672,6 +15744,30 @@ const PT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e envie sua mensagem de novo.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} não pode usar as ferramentas do ThermalPrint porque a política do Copilot da sua organização desativa os servidores MCP. Peça ao administrador da sua organização no GitHub para permitir servidores MCP no Copilot, ou use outra IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "O GitHub informou que sua conta não pode usar o {name}. Verifique se sua conta do GitHub tem um plano do Copilot. Se o Copilot vem do seu trabalho ou escola, peça ao administrador da organização para ativar o Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} não aceita tokens clássicos do GitHub (ghp_…). Remova a configuração COPILOT_GITHUB_TOKEN do seu computador, ou troque por um token refinado com a permissão Copilot Requests, e clique em Entrar.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale no lugar o Copilot CLI do GitHub (no terminal: npm install -g @github/copilot) e tente de novo.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale o {name} de outra forma, por exemplo com o instalador dele ou com npm, e tente de novo.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Seu plano do {name} usou todos os pedidos deste mês. Espere renovar, aumente o limite nas configurações do GitHub Copilot ou use outra IA.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
@@ -19269,8 +19365,8 @@ const IT: &[(&str, &str)] = &[
     ("Choose what you use", "Scegli cosa usi"),
     ("Choose your AI app", "Scegli la tua app di IA"),
     (
-        "Claude Code, Codex or Antigravity CLI, already signed in",
-        "Claude Code, Codex o Antigravity CLI, con accesso già effettuato",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI o GitHub Copilot, con accesso già effettuato",
     ),
     ("Close the AI assistant", "Chiudi l’assistente IA"),
     ("Command", "Comando"),
@@ -19599,6 +19695,30 @@ const IT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi invia di nuovo il messaggio.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} non può usare gli strumenti di ThermalPrint perché il criterio Copilot della tua organizzazione disattiva i server MCP. Chiedi all’amministratore della tua organizzazione GitHub di consentire i server MCP in Copilot, oppure usa un’altra IA.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub indica che il tuo account non può usare {name}. Controlla che il tuo account GitHub abbia un piano Copilot. Se Copilot ti è fornito dal lavoro o dalla scuola, chiedi all’amministratore dell’organizzazione di attivare Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} non accetta i token GitHub classici (ghp_…). Rimuovi l’impostazione COPILOT_GITHUB_TOKEN dal computer, oppure sostituiscila con un token con granularità fine che abbia l’autorizzazione Copilot Requests, poi premi Accedi.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa invece la Copilot CLI di GitHub (in un terminale: npm install -g @github/copilot), poi riprova.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa {name} in un altro modo, ad esempio con il suo programma di installazione o con npm, poi riprova.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Il tuo piano {name} ha esaurito le richieste di questo mese. Attendi il rinnovo, alza il limite nelle impostazioni di GitHub Copilot oppure usa un’altra IA.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",

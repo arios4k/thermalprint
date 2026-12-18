@@ -1293,7 +1293,9 @@ fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
         (
             Kind::CommandLine,
             crate::i18n::tr("An AI app on this computer"),
-            crate::i18n::tr("Claude Code, Codex or Antigravity CLI, already signed in"),
+            crate::i18n::tr(
+                "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+            ),
         ),
         (
             Kind::Compatible,
@@ -1409,6 +1411,10 @@ fn provider_steps(
                 ui.hyperlink_to("Claude Code", "https://code.claude.com/docs/en/setup");
                 ui.hyperlink_to("Codex CLI", "https://developers.openai.com/codex/cli");
                 ui.hyperlink_to("Antigravity CLI", "https://antigravity.google/docs/cli/");
+                ui.hyperlink_to(
+                    "GitHub Copilot CLI",
+                    "https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli",
+                );
             });
             if ai::command_line::sign_in_words(&p.command).is_some() {
                 ui.add_space(4.);
@@ -1870,6 +1876,7 @@ fn app_logo(command: &str) -> &'static str {
         Some("codex") => "codex",
         Some("agy") => "antigravity",
         Some("gemini") => "geminicli",
+        Some("copilot") => "githubcopilot",
         _ => "terminal",
     }
 }
@@ -1885,6 +1892,7 @@ fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> egui::Respons
         "codex" => (include_bytes!("../../assets/ai/codex.png"), true),
         "geminicli" => (include_bytes!("../../assets/ai/geminicli.png"), true),
         "antigravity" => (include_bytes!("../../assets/ai/antigravity.png"), true),
+        "githubcopilot" => (include_bytes!("../../assets/ai/githubcopilot.png"), false),
         _ => (include_bytes!("../../assets/ai/terminal.png"), false),
     };
     let id = egui::Id::unique(("ai-logo", name));
