@@ -10,6 +10,7 @@ summary: Changes in versions 0.6.0 to 1.4.3, how they work, and where to read mo
 <p>Gemini CLI works in the AI assistant.</p>
 <ul>
   <li><strong>Gemini CLI no longer stops with exit status 55.</strong> Gemini CLI refuses to work in a folder you haven't trusted. ThermalPrint now tells it that the folder it makes for each request is trusted, so Gemini CLI answers without asking. Errors from AI apps are also shown without terminal color codes. See <a href="ai-assistant.html#ai-app">An AI app on this computer</a>.</li>
+  <li><strong>Sign in… works for Gemini CLI.</strong> The sign-in window no longer stops with “/usr/bin/env: ‘node’: No such file or directory” when ThermalPrint was opened from the Dock or a desktop launcher: it now finds Node.js where your terminal would.</li>
 </ul>
 
 <h2 id="version-1-4-2">Version 1.4.2</h2>

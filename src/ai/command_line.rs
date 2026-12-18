@@ -539,6 +539,7 @@ pub fn open_sign_in(command: &str) -> Result<()> {
     {
         let mut process = Command::new("cmd.exe");
         process
+            .env("PATH", search_path())
             .args(["/D", "/C", "start", "", "cmd.exe", "/K"])
             .arg(&program)
             .args(args);
@@ -549,15 +550,7 @@ pub fn open_sign_in(command: &str) -> Result<()> {
     }
     #[cfg(not(windows))]
     {
-        fn quote(word: &str) -> String {
-            format!("'{}'", word.replace('\'', "'\\''"))
-        }
-        let line = std::iter::once(program.to_string_lossy().into_owned())
-            .chain(args.iter().cloned())
-            .map(|w| quote(&w))
-            .collect::<Vec<_>>()
-            .join(" ");
-        let script = format!("{line}; echo; printf 'Press Enter to close this window. '; read _");
+        let (line, script) = sign_in_script(&program, args, search_path());
         #[cfg(target_os = "macos")]
         {
             let apple = script.replace('\\', "\\\\").replace('"', "\\\"");
@@ -598,6 +591,27 @@ pub fn open_sign_in(command: &str) -> Result<()> {
             bail!("ThermalPrint couldn't find a terminal app. Open a terminal and run: {line}")
         }
     }
+}
+
+/// The command line a terminal runs to sign in, and the whole script around it. The script
+/// sets PATH first: a terminal opened by an app started from the Dock or a desktop launcher
+/// has only the system folders, and tools such as Gemini CLI are scripts that need `node`
+/// from the same folders the tool was found in.
+#[cfg(not(windows))]
+fn sign_in_script(program: &Path, args: &[String], path: &OsString) -> (String, String) {
+    fn quote(word: &str) -> String {
+        format!("'{}'", word.replace('\'', "'\\''"))
+    }
+    let line = std::iter::once(program.to_string_lossy().into_owned())
+        .chain(args.iter().cloned())
+        .map(|w| quote(&w))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let script = format!(
+        "PATH={}; export PATH; {line}; echo; printf 'Press Enter to close this window. '; read _",
+        quote(&path.to_string_lossy())
+    );
+    (line, script)
 }
 
 /// Test connection for a command line tool: run it with `--version` to show it is installed
@@ -698,6 +712,35 @@ mod tests {
         assert_eq!(answer, "Renamed the label.");
         assert_eq!(streamed, "Renamed the label.\n");
         assert_eq!(changed.unwrap().title, "Renamed");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn the_sign_in_window_finds_node_next_to_the_tool() {
+        let dir = tempfile::tempdir().unwrap();
+        // A stand-in `gemini` that, like the real one, starts with `#!/usr/bin/env node`;
+        // the `node` here is only in the tool's own folder, not on the system PATH.
+        let node = dir.path().join("node");
+        std::fs::write(&node, "#!/bin/sh\necho signed in with node\n").unwrap();
+        let gemini = dir.path().join("gemini");
+        std::fs::write(&gemini, "#!/usr/bin/env node\n").unwrap();
+        for file in [&node, &gemini] {
+            std::fs::set_permissions(file, std::os::unix::fs::PermissionsExt::from_mode(0o755))
+                .unwrap();
+        }
+        let path =
+            std::env::join_paths([dir.path(), Path::new("/usr/bin"), Path::new("/bin")]).unwrap();
+        let (line, script) = sign_in_script(&gemini, &[], &path);
+        assert_eq!(line, format!("'{}'", gemini.display()));
+        let out = Command::new("/bin/sh")
+            .args(["-c", &script])
+            .env("PATH", "/usr/bin:/bin")
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        let out = String::from_utf8_lossy(&out.stdout);
+        assert!(out.contains("signed in with node"), "{out}");
+        assert!(out.contains("Press Enter to close this window."), "{out}");
     }
 
     #[cfg(unix)]

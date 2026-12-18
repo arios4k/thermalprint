@@ -65,6 +65,7 @@
         <p>Gemini CLI works in the AI assistant.</p>
         <ul>
           <li>Gemini CLI no longer stops with exit status 55 ("not running in a trusted directory"): ThermalPrint tells it the folder it makes for each request is trusted. Errors from AI apps are shown without terminal color codes.</li>
+          <li>Sign in for Gemini CLI no longer stops with "/usr/bin/env: node: No such file or directory" when ThermalPrint was opened from the Dock or a desktop launcher.</li>
         </ul>
       </description>
     </release>
