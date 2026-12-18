@@ -400,6 +400,14 @@ pub fn run(
         ("request_file", request_file.as_path()),
     ];
     let program = resolve(&fill(&words[0], &values));
+    // Antigravity CLI that nobody is signed in to opens a browser sign-in and waits instead
+    // of failing, so ask first and say so at once.
+    if tool(command).as_deref() == Some("agy")
+        && let Ok((status, _)) = output(&program, &["login", "--status"], Duration::from_secs(30))
+        && status.code() == Some(1)
+    {
+        return Err(SignedOut.into());
+    }
     let mut args: Vec<String> = words[1..].iter().map(|w| fill(w, &values)).collect();
     // Codex reads the request from "-" at the end, so the model goes before that.
     let at = if args.last().is_some_and(|a| a == "-") {
@@ -640,6 +648,8 @@ pub fn open_sign_in(command: &str) -> Result<()> {
         let (line, script) = sign_in_script(&program, args, search_path());
         #[cfg(target_os = "macos")]
         {
+            // Only the message for a missing terminal, elsewhere, shows the command line.
+            let _ = line;
             let apple = script.replace('\\', "\\\\").replace('"', "\\\"");
             Command::new("osascript")
                 .arg("-e")
@@ -889,6 +899,36 @@ mod tests {
         let out = String::from_utf8_lossy(&out.stdout);
         assert!(out.contains("signed in with node"), "{out}");
         assert!(out.contains("Press Enter to close this window."), "{out}");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_request_to_antigravity_signed_out_stops_at_once() {
+        let dir = tempfile::tempdir().unwrap();
+        // A stand-in `agy` that is signed out, and would hang like the real one otherwise.
+        let agy = dir.path().join("agy");
+        std::fs::write(
+            &agy,
+            "#!/bin/sh\nif [ \"$1 $2\" = 'login --status' ]; then exit 1; fi\nsleep 600\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(&agy, std::os::unix::fs::PermissionsExt::from_mode(0o755))
+            .unwrap();
+        let command = PRESETS[2].1.replacen("agy", &agy.display().to_string(), 1);
+        let started = Instant::now();
+        let error = run(
+            &command,
+            "",
+            &LabelDocument::blank(50., 25.),
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap_err();
+        assert!(error.is::<SignedOut>(), "{error}");
+        assert!(started.elapsed() < Duration::from_secs(20));
     }
 
     #[cfg(unix)]
