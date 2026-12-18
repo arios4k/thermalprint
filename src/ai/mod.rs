@@ -260,6 +260,12 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
             )
         };
     }
+    if error.is::<command_line::NotFound>() {
+        return crate::i18n::trf!(
+            "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+            name = name
+        );
+    }
     let text = format!("{error:#}");
     if provider.kind == Kind::CommandLine && command_line::looks_signed_out(&text) {
         return crate::i18n::trf!(

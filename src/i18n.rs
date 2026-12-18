@@ -3815,6 +3815,14 @@ const ES: &[(&str, &str)] = &[
         "ThermalPrint no pudo iniciar {name}. Instálalo, ábrelo una vez en una terminal para iniciar sesión y pulsa Conectar de nuevo.",
     ),
     (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint no pudo encontrar {name}. Instálalo o indica su ruta completa en la configuración de IA y vuelve a intentarlo.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina de iniciar sesión en la ventana que se abre y pulsa Conectar de nuevo.",
+    ),
+    (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
         "ThermalPrint envía la solicitud por la entrada estándar. {mcp_config} es un archivo que conecta el servidor MCP de ThermalPrint, {thermalprint} es el comando de ThermalPrint y {label} es el archivo de la etiqueta.",
     ),
@@ -7647,6 +7655,14 @@ const DE: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "ThermalPrint konnte {name} nicht starten. Installiere es, öffne es einmal in einem Terminal, um dich anzumelden, und klicke dann erneut auf Verbinden.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint konnte {name} nicht finden. Installiere es oder gib in den KI-Einstellungen den vollständigen Pfad an und versuche es dann erneut.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Du bist bei {name} nicht angemeldet. Klicke auf Anmelden, schließe die Anmeldung im sich öffnenden Fenster ab und klicke dann erneut auf Verbinden.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
@@ -11570,6 +11586,14 @@ const FR: &[(&str, &str)] = &[
         "ThermalPrint n’a pas pu lancer {name}. Installez-le, ouvrez-le une fois dans un terminal pour vous connecter, puis appuyez de nouveau sur Connecter.",
     ),
     (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint n’a pas trouvé {name}. Installez-le ou indiquez son chemin complet dans les réglages IA, puis réessayez.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez la connexion dans la fenêtre qui s’ouvre, puis appuyez de nouveau sur Connecter.",
+    ),
+    (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
         "ThermalPrint envoie la demande sur l’entrée standard. {mcp_config} est un fichier qui connecte le serveur MCP de ThermalPrint, {thermalprint} est la commande ThermalPrint et {label} le fichier de l’étiquette.",
     ),
@@ -15445,6 +15469,14 @@ const PT: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "O ThermalPrint não conseguiu iniciar {name}. Instale-o, abra-o uma vez em um terminal para fazer login e clique em Conectar de novo.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "O ThermalPrint não encontrou {name}. Instale-o ou informe o caminho completo nas configurações de IA e tente de novo.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e clique em Conectar de novo.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
@@ -19355,6 +19387,14 @@ const IT: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "ThermalPrint non è riuscito ad avviare {name}. Installalo, aprilo una volta in un terminale per accedere, poi premi di nuovo Collega.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint non ha trovato {name}. Installalo o indica il percorso completo nelle impostazioni IA, poi riprova.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi premi di nuovo Collega.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
