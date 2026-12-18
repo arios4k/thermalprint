@@ -60,6 +60,15 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.4.2" date="2026-12-17">
+      <description>
+        <p>AI apps connect from anywhere, and the chat box is easier to use.</p>
+        <ul>
+          <li>AI apps such as Claude Code are found even when ThermalPrint is not started from a terminal. An app that isn't installed is reported as not found instead of not signed in, Connect checks that Claude Code is signed in, and Sign in runs Claude Code's own sign-in.</li>
+          <li>The AI chat's message box is taller, and right-clicking it offers Cut, Copy and Paste.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.1" date="2026-12-17">
       <description>
         <p>Voice typing settings explain themselves.</p>
