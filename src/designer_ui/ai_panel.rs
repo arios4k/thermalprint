@@ -1293,7 +1293,7 @@ fn choose_kind(ui: &mut egui::Ui, window: &mut SettingsWindow) {
         (
             Kind::CommandLine,
             crate::i18n::tr("An AI app on this computer"),
-            crate::i18n::tr("Claude Code, Codex or Gemini CLI, already signed in"),
+            crate::i18n::tr("Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in"),
         ),
         (
             Kind::Compatible,

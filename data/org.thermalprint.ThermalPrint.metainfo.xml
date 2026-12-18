@@ -60,6 +60,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.4.4" date="2026-12-18">
+      <description>
+        <p>GitHub Copilot joins the AI assistant.</p>
+        <ul>
+          <li>An AI app on this computer now offers GitHub Copilot, with its own sign-in and model choice. ThermalPrint explains when Copilot isn't signed in, when the account or organization can't use Copilot CLI or MCP servers, and leaves out classic GitHub tokens that Copilot refuses.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.3" date="2026-12-18">
       <description>
         <p>Gemini CLI works in the AI assistant.</p>
