@@ -269,13 +269,13 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
     if let Some(command_line::ConfinedSnap(snap)) = error.downcast_ref() {
         return if command_line::tool(&provider.command).as_deref() == Some("copilot") {
             crate::i18n::trf!(
-                "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
+                "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
                 name = name,
                 snap = snap
             )
         } else {
             crate::i18n::trf!(
-                "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
+                "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
                 name = name,
                 snap = snap
             )

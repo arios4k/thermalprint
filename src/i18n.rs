@@ -4012,12 +4012,12 @@ const ES: &[(&str, &str)] = &[
         "{name} no acepta tokens clásicos de GitHub (ghp_…). Quita el ajuste COPILOT_GITHUB_TOKEN de tu equipo, o cámbialo por un token detallado con el permiso Copilot Requests, y pulsa Iniciar sesión.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
-        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala en su lugar la Copilot CLI de GitHub (en una terminal: npm install -g @github/copilot) y vuelve a pulsar Conectar.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala en su lugar la Copilot CLI de GitHub (en una terminal: npm install -g @github/copilot) e inténtalo de nuevo.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
-        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala {name} de otra forma, por ejemplo con su propio instalador o con npm, y vuelve a pulsar Conectar.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala {name} de otra forma, por ejemplo con su propio instalador o con npm, e inténtalo de nuevo.",
     ),
     (
         "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
@@ -7881,12 +7881,12 @@ const DE: &[(&str, &str)] = &[
         "{name} akzeptiert keine klassischen GitHub-Tokens (ghp_…). Entferne die Einstellung COPILOT_GITHUB_TOKEN von deinem Computer oder ersetze sie durch ein feingranulares Token mit der Berechtigung Copilot Requests und drücke dann Anmelden.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
-        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere stattdessen die Copilot CLI von GitHub (im Terminal: npm install -g @github/copilot) und drücke dann erneut Verbinden.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere stattdessen die Copilot CLI von GitHub (im Terminal: npm install -g @github/copilot) und versuche es dann erneut.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
-        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere {name} auf andere Weise, etwa mit dem eigenen Installer oder npm, und drücke dann erneut Verbinden.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere {name} auf andere Weise, etwa mit dem eigenen Installer oder npm, und versuche es dann erneut.",
     ),
     (
         "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
@@ -11843,12 +11843,12 @@ const FR: &[(&str, &str)] = &[
         "{name} n’accepte pas les jetons GitHub classiques (ghp_…). Supprimez le réglage COPILOT_GITHUB_TOKEN de votre ordinateur, ou remplacez-le par un jeton à granularité fine avec l’autorisation Copilot Requests, puis appuyez sur Se connecter.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
-        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez plutôt la Copilot CLI de GitHub (dans un terminal : npm install -g @github/copilot), puis appuyez de nouveau sur Connecter.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez plutôt la Copilot CLI de GitHub (dans un terminal : npm install -g @github/copilot), puis réessayez.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
-        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez {name} autrement, par exemple avec son propre installateur ou npm, puis appuyez de nouveau sur Connecter.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez {name} autrement, par exemple avec son propre installateur ou npm, puis réessayez.",
     ),
     (
         "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
@@ -15758,12 +15758,12 @@ const PT: &[(&str, &str)] = &[
         "{name} não aceita tokens clássicos do GitHub (ghp_…). Remova a configuração COPILOT_GITHUB_TOKEN do seu computador, ou troque por um token refinado com a permissão Copilot Requests, e clique em Entrar.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
-        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale no lugar o Copilot CLI do GitHub (no terminal: npm install -g @github/copilot) e clique em Conectar de novo.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale no lugar o Copilot CLI do GitHub (no terminal: npm install -g @github/copilot) e tente de novo.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
-        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale o {name} de outra forma, por exemplo com o instalador dele ou com npm, e clique em Conectar de novo.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale o {name} de outra forma, por exemplo com o instalador dele ou com npm, e tente de novo.",
     ),
     (
         "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
@@ -19709,12 +19709,12 @@ const IT: &[(&str, &str)] = &[
         "{name} non accetta i token GitHub classici (ghp_…). Rimuovi l’impostazione COPILOT_GITHUB_TOKEN dal computer, oppure sostituiscila con un token con granularità fine che abbia l’autorizzazione Copilot Requests, poi premi Accedi.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
-        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa invece la Copilot CLI di GitHub (in un terminale: npm install -g @github/copilot), poi premi di nuovo Collega.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa invece la Copilot CLI di GitHub (in un terminale: npm install -g @github/copilot), poi riprova.",
     ),
     (
-        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
-        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa {name} in un altro modo, ad esempio con il suo programma di installazione o con npm, poi premi di nuovo Collega.",
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa {name} in un altro modo, ad esempio con il suo programma di installazione o con npm, poi riprova.",
     ),
     (
         "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
