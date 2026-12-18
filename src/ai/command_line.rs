@@ -265,9 +265,17 @@ fn resolve(program: &str) -> PathBuf {
     } else {
         vec![program.to_owned()]
     };
-    std::env::split_paths(search_path())
+    let found: Vec<PathBuf> = std::env::split_paths(search_path())
         .flat_map(|dir| names.iter().map(move |name| dir.join(name)))
-        .find(|candidate| candidate.is_file())
+        .filter(|candidate| candidate.is_file())
+        .collect();
+    // A sealed-off Snap can't reach ThermalPrint, so another copy of the tool wins, such as
+    // one installed with npm into a folder only the person's terminal knows about.
+    found
+        .iter()
+        .find(|candidate| confined_snap(candidate, Path::new("/")).is_none())
+        .or(found.first())
+        .cloned()
         .unwrap_or_else(|| path.to_path_buf())
 }
 
