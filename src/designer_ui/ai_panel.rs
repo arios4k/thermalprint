@@ -65,6 +65,8 @@ pub(crate) struct AiPanel {
     request_undo: bool,
     settings: Option<SettingsWindow>,
     pub(crate) focus_input: bool,
+    /// The message box's selection when its right-click menu opened.
+    menu_selection: Option<egui::text::CCursorRange>,
     /// Files attached to the message being written.
     attachments: Vec<Attachment>,
     /// Why a file could not be attached.
@@ -593,7 +595,7 @@ impl Designer {
                     .hint_text(crate::i18n::tr(
                         "The chat turns on once an AI service passes Test connection",
                     ))
-                    .desired_rows(3)
+                    .desired_rows(6)
                     .desired_width(f32::INFINITY),
             );
             return;
@@ -841,10 +843,54 @@ impl Designer {
                 .hint_text(crate::i18n::tr(
                     "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
                 ))
-                .desired_rows(3)
+                .desired_rows(6)
                 .desired_width(f32::INFINITY),
         );
         let edit = edit.accessible_name(crate::i18n::tr("Message to the AI"));
+        // egui's text fields have no right-click menu. A field that loses focus to the menu
+        // also loses its selection, so the selection is kept from when the menu opens.
+        if edit.secondary_clicked() {
+            self.ai.menu_selection = egui::text_edit::TextEditState::load(ui.ctx(), input_id)
+                .and_then(|state| state.cursor.char_range())
+                .filter(|range| !range.is_empty());
+        }
+        let selection = self.ai.menu_selection;
+        let mut chosen = None;
+        edit.context_menu(|ui| {
+            for (label, needs_selection) in [("Cut", true), ("Copy", true), ("Paste", false)] {
+                let enabled = !needs_selection || selection.is_some();
+                if ui
+                    .add_enabled(enabled, egui::Button::new(crate::i18n::tr(label)))
+                    .clicked()
+                {
+                    chosen = Some(label);
+                    ui.close();
+                }
+            }
+        });
+        match (chosen, selection) {
+            // Reading the clipboard is the integration's job; it pastes into the focused field.
+            (Some("Paste"), _) => {
+                edit.request_focus();
+                ui.ctx()
+                    .send_viewport_cmd(egui::ViewportCommand::RequestPaste);
+            }
+            (Some(action), Some(range)) => {
+                ui.ctx()
+                    .copy_text(range.slice_str(&self.ai.input).to_owned());
+                if action == "Cut" {
+                    let at = egui::TextBuffer::delete_selected(&mut self.ai.input, &range);
+                    let mut state = egui::text_edit::TextEditState::load(ui.ctx(), input_id)
+                        .unwrap_or_default();
+                    state
+                        .cursor
+                        .set_char_range(Some(egui::text::CCursorRange::one(at)));
+                    state.store(ui.ctx(), input_id);
+                }
+                edit.request_focus();
+            }
+            _ => {}
+        }
         if std::mem::take(&mut self.ai.focus_input) {
             edit.request_focus();
         }
@@ -1657,7 +1703,13 @@ fn test_provider(p: &Provider) -> Result<(String, Vec<String>), String> {
         }
         return ai::command_line::check(&p.command)
             .map(|version| (crate::i18n::trf!("Found {tool}. The AI assistant is ready.", tool = if version.is_empty() { p.name.clone() } else { version }), vec![]))
-            .map_err(|_| crate::i18n::trf!("ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.", name = p.name));
+            .map_err(|e| if e.is::<ai::command_line::SignedOut>() {
+                crate::i18n::trf!("You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.", name = p.name)
+            } else if e.is::<ai::command_line::NotFound>() {
+                ai::explain(&e, p)
+            } else {
+                crate::i18n::trf!("ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.", name = p.name)
+            });
     }
     if p.kind.needs_key() && ai::keys::load(&p.id).is_none() {
         return Err(crate::i18n::tr("Paste your key first.").into());

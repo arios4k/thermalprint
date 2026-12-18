@@ -3694,6 +3694,8 @@ const ES: &[(&str, &str)] = &[
     ("Connecting…", "Conectando…"),
     ("Copy this reply", "Copiar esta respuesta"),
     ("Copy", "Copiar"),
+    ("Cut", "Cortar"),
+    ("Paste", "Pegar"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Describe una etiqueta con tus palabras y tu IA la crea aquí. Usa el servicio de IA que ya pagas: Claude, OpenAI, Gemini, Grok, un modelo local o una herramienta de IA de línea de comandos. Configura uno y prueba la conexión para activar el chat.",
@@ -3813,6 +3815,14 @@ const ES: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "ThermalPrint no pudo iniciar {name}. Instálalo, ábrelo una vez en una terminal para iniciar sesión y pulsa Conectar de nuevo.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint no pudo encontrar {name}. Instálalo o indica su ruta completa en la configuración de IA y vuelve a intentarlo.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina de iniciar sesión en la ventana que se abre y pulsa Conectar de nuevo.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
@@ -7528,6 +7538,8 @@ const DE: &[(&str, &str)] = &[
     ("Connecting…", "Verbindung wird hergestellt…"),
     ("Copy this reply", "Diese Antwort kopieren"),
     ("Copy", "Kopieren"),
+    ("Cut", "Ausschneiden"),
+    ("Paste", "Einfügen"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Beschreibe ein Etikett mit deinen eigenen Worten, und deine KI erstellt es hier. Nutze den KI-Dienst, für den du schon bezahlst: Claude, OpenAI, Gemini, Grok, ein lokales Modell oder ein KI-Befehlszeilenwerkzeug. Richte einen ein und teste die Verbindung, um den Chat einzuschalten.",
@@ -7647,6 +7659,14 @@ const DE: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "ThermalPrint konnte {name} nicht starten. Installiere es, öffne es einmal in einem Terminal, um dich anzumelden, und klicke dann erneut auf Verbinden.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint konnte {name} nicht finden. Installiere es oder gib in den KI-Einstellungen den vollständigen Pfad an und versuche es dann erneut.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Du bist bei {name} nicht angemeldet. Klicke auf Anmelden, schließe die Anmeldung im sich öffnenden Fenster ab und klicke dann erneut auf Verbinden.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
@@ -11449,6 +11469,8 @@ const FR: &[(&str, &str)] = &[
     ("Connecting…", "Connexion…"),
     ("Copy this reply", "Copier cette réponse"),
     ("Copy", "Copier"),
+    ("Cut", "Couper"),
+    ("Paste", "Coller"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Décrivez une étiquette avec vos mots et votre IA la crée ici. Utilisez le service d’IA que vous payez déjà : Claude, OpenAI, Gemini, Grok, un modèle local ou un outil d’IA en ligne de commande. Configurez-en un et testez la connexion pour activer le chat.",
@@ -11568,6 +11590,14 @@ const FR: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "ThermalPrint n’a pas pu lancer {name}. Installez-le, ouvrez-le une fois dans un terminal pour vous connecter, puis appuyez de nouveau sur Connecter.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint n’a pas trouvé {name}. Installez-le ou indiquez son chemin complet dans les réglages IA, puis réessayez.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez la connexion dans la fenêtre qui s’ouvre, puis appuyez de nouveau sur Connecter.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
@@ -15326,6 +15356,8 @@ const PT: &[(&str, &str)] = &[
     ("Connecting…", "Conectando…"),
     ("Copy this reply", "Copiar esta resposta"),
     ("Copy", "Copiar"),
+    ("Cut", "Recortar"),
+    ("Paste", "Colar"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Descreva uma etiqueta com suas palavras e sua IA a cria aqui. Use o serviço de IA que você já paga: Claude, OpenAI, Gemini, Grok, um modelo local ou uma ferramenta de IA de linha de comando. Configure um e teste a conexão para ativar o chat.",
@@ -15445,6 +15477,14 @@ const PT: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "O ThermalPrint não conseguiu iniciar {name}. Instale-o, abra-o uma vez em um terminal para fazer login e clique em Conectar de novo.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "O ThermalPrint não encontrou {name}. Instale-o ou informe o caminho completo nas configurações de IA e tente de novo.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e clique em Conectar de novo.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
@@ -19236,6 +19276,8 @@ const IT: &[(&str, &str)] = &[
     ("Connecting…", "Connessione…"),
     ("Copy this reply", "Copia questa risposta"),
     ("Copy", "Copia"),
+    ("Cut", "Taglia"),
+    ("Paste", "Incolla"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Descrivi un’etichetta con parole tue e la tua IA la crea qui. Usa il servizio di IA che già paghi: Claude, OpenAI, Gemini, Grok, un modello locale o uno strumento di IA da riga di comando. Configurane uno e prova la connessione per attivare la chat.",
@@ -19355,6 +19397,14 @@ const IT: &[(&str, &str)] = &[
     (
         "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
         "ThermalPrint non è riuscito ad avviare {name}. Installalo, aprilo una volta in un terminale per accedere, poi premi di nuovo Collega.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint non ha trovato {name}. Installalo o indica il percorso completo nelle impostazioni IA, poi riprova.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi premi di nuovo Collega.",
     ),
     (
         "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",

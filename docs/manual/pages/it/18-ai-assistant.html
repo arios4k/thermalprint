@@ -61,7 +61,7 @@ summary: Collega la tua IA (Claude, ChatGPT, Gemini, Grok, un modello locale o u
 <p>Se usi già uno strumento di IA a riga di comando e hai effettuato l’accesso, ThermalPrint può usarlo con il tuo piano attuale, senza chiave API. Lo strumento modifica l’etichetta tramite il server MCP di ThermalPrint.</p>
 <ol>
   <li>Installa lo strumento e accedi: premi <strong>Accedi…</strong> nella finestra, che apre un terminale con l’accesso dello strumento, oppure aprilo tu una volta in un terminale. La finestra ha anche i link alla pagina di installazione di ogni strumento.</li>
-  <li>Scegli <strong>Un’app di IA su questo computer</strong>, seleziona <strong>Claude Code</strong>, <strong>Codex</strong> o <strong>Gemini CLI</strong> e premi <strong>Collega</strong>. ThermalPrint controlla che lo strumento si avvii.</li>
+  <li>Scegli <strong>Un’app di IA su questo computer</strong>, seleziona <strong>Claude Code</strong>, <strong>Codex</strong> o <strong>Gemini CLI</strong> e premi <strong>Collega</strong>. ThermalPrint cerca lo strumento dove lo troverebbe il tuo terminale, anche se hai aperto ThermalPrint dal Dock o da un’icona del desktop, controlla che si avvii e, per Claude Code, che tu abbia effettuato l’accesso.</li>
 </ol>
 <p>Gli strumenti a riga di comando rispondono quando hanno finito invece che parola per parola, e ogni richiesta riavvia lo strumento, quindi sono più lenti di un collegamento diretto. La versione Snap non può avviare programmi installati fuori dallo Snap: in quel caso usa una chiave o installa ThermalPrint da <a href="install.html">APT o Fedora</a>.</p>
 <h3 id="advanced">Scegliere il modello e impostazioni avanzate</h3>
@@ -112,6 +112,7 @@ summary: Collega la tua IA (Claude, ChatGPT, Gemini, Grok, un modello locale o u
   <tr><td>Il tuo account non ha credito o ha raggiunto il limite</td><td>Aggiungi crediti o un metodo di pagamento sul sito del servizio, oppure attendi che il limite si azzeri.</td></tr>
   <tr><td>Il modello non è stato trovato</td><td>Apri Impostazioni IA e scegli dall’elenco Modello uno offerto dal tuo account.</td></tr>
   <tr><td>ThermalPrint non è riuscito a raggiungere il servizio</td><td>Controlla la connessione a internet. Per Ollama o LM Studio, assicurati che il programma e il suo server siano in esecuzione.</td></tr>
+  <tr><td>ThermalPrint non ha trovato l’app di IA</td><td>Installa lo strumento, oppure apri <strong>Avanzate</strong> e metti il percorso completo dello strumento (per esempio <code>/Users/tu/.local/bin/claude</code>) all’inizio del comando, poi premi di nuovo Collega.</td></tr>
   <tr><td>ThermalPrint non è riuscito ad avviare l’app di IA</td><td>Installa lo strumento, poi premi di nuovo Collega. Se il messaggio dice che non hai effettuato l’accesso, premi <strong>Accedi</strong> e completa nella finestra che si apre.</td></tr>
   <tr><td>Non è stato registrato alcun suono</td><td>Consenti il microfono a ThermalPrint nelle impostazioni della privacy del sistema e controlla il dispositivo di ingresso nelle impostazioni audio.</td></tr>
 </table></div>

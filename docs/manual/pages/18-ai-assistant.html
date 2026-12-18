@@ -61,7 +61,7 @@ summary: Connect your own AI (Claude, ChatGPT, Gemini, Grok, a local model, or a
 <p>If you already use an AI command line tool and are signed in to it, ThermalPrint can use it with your existing plan, with no API key. The tool edits the label through ThermalPrint's MCP server.</p>
 <ol>
   <li>Install the tool and sign in to it: press <strong>Sign in…</strong> in the window, which opens a terminal with the tool's sign-in, or open it once in a terminal yourself. The window also has links to each tool's install page.</li>
-  <li>Choose <strong>An AI app on this computer</strong>, pick <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Gemini CLI</strong>, and press <strong>Connect</strong>. ThermalPrint checks that the tool starts.</li>
+  <li>Choose <strong>An AI app on this computer</strong>, pick <strong>Claude Code</strong>, <strong>Codex</strong>, or <strong>Gemini CLI</strong>, and press <strong>Connect</strong>. ThermalPrint finds the tool where your terminal would, also when you opened ThermalPrint from the Dock or a desktop launcher, checks that it starts and, for Claude Code, that you're signed in.</li>
 </ol>
 <p>Command line tools answer when they finish rather than word by word, and each request starts the tool again, so they are slower than a direct connection. The Snap version cannot start programs installed outside the Snap: there, use a key, or install ThermalPrint from <a href="install.html">APT or Fedora</a>.</p>
 <h3 id="advanced">Choose the model, and advanced settings</h3>
@@ -112,6 +112,7 @@ summary: Connect your own AI (Claude, ChatGPT, Gemini, Grok, a local model, or a
   <tr><td>Your account has no credit or reached its limit</td><td>Add credits or a payment method on the service's website, or wait for the limit to reset.</td></tr>
   <tr><td>The model was not found</td><td>Open AI settings and pick a model your account offers from the Model list.</td></tr>
   <tr><td>ThermalPrint couldn't reach the service</td><td>Check your internet connection. For Ollama or LM Studio, make sure the program and its server are running.</td></tr>
+  <tr><td>ThermalPrint couldn't find the AI app</td><td>Install the tool, or open <strong>Advanced</strong> and put the tool's full path (for example <code>/Users/you/.local/bin/claude</code>) at the start of the command, then press Connect again.</td></tr>
   <tr><td>ThermalPrint couldn't start the AI app</td><td>Install the tool, then press Connect again. If the message says you're not signed in, press <strong>Sign in</strong> and finish in the window that opens.</td></tr>
   <tr><td>No sound was recorded</td><td>Allow the microphone for ThermalPrint in your system's privacy settings, and check the input device in its sound settings.</td></tr>
 </table></div>
