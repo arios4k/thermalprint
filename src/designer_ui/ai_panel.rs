@@ -593,7 +593,7 @@ impl Designer {
                     .hint_text(crate::i18n::tr(
                         "The chat turns on once an AI service passes Test connection",
                     ))
-                    .desired_rows(3)
+                    .desired_rows(6)
                     .desired_width(f32::INFINITY),
             );
             return;
@@ -841,10 +841,25 @@ impl Designer {
                 .hint_text(crate::i18n::tr(
                     "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
                 ))
-                .desired_rows(3)
+                .desired_rows(6)
                 .desired_width(f32::INFINITY),
         );
         let edit = edit.accessible_name(crate::i18n::tr("Message to the AI"));
+        // egui's text fields have no right-click menu; the integration applies these to the
+        // focused field as if the shortcut had been pressed.
+        edit.context_menu(|ui| {
+            for (label, command) in [
+                ("Cut", egui::ViewportCommand::RequestCut),
+                ("Copy", egui::ViewportCommand::RequestCopy),
+                ("Paste", egui::ViewportCommand::RequestPaste),
+            ] {
+                if ui.button(crate::i18n::tr(label)).clicked() {
+                    edit.request_focus();
+                    ui.ctx().send_viewport_cmd(command);
+                    ui.close();
+                }
+            }
+        });
         if std::mem::take(&mut self.ai.focus_input) {
             edit.request_focus();
         }

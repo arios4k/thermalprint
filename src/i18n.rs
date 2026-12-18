@@ -3694,6 +3694,8 @@ const ES: &[(&str, &str)] = &[
     ("Connecting…", "Conectando…"),
     ("Copy this reply", "Copiar esta respuesta"),
     ("Copy", "Copiar"),
+    ("Cut", "Cortar"),
+    ("Paste", "Pegar"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Describe una etiqueta con tus palabras y tu IA la crea aquí. Usa el servicio de IA que ya pagas: Claude, OpenAI, Gemini, Grok, un modelo local o una herramienta de IA de línea de comandos. Configura uno y prueba la conexión para activar el chat.",
@@ -7528,6 +7530,8 @@ const DE: &[(&str, &str)] = &[
     ("Connecting…", "Verbindung wird hergestellt…"),
     ("Copy this reply", "Diese Antwort kopieren"),
     ("Copy", "Kopieren"),
+    ("Cut", "Ausschneiden"),
+    ("Paste", "Einfügen"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Beschreibe ein Etikett mit deinen eigenen Worten, und deine KI erstellt es hier. Nutze den KI-Dienst, für den du schon bezahlst: Claude, OpenAI, Gemini, Grok, ein lokales Modell oder ein KI-Befehlszeilenwerkzeug. Richte einen ein und teste die Verbindung, um den Chat einzuschalten.",
@@ -11449,6 +11453,8 @@ const FR: &[(&str, &str)] = &[
     ("Connecting…", "Connexion…"),
     ("Copy this reply", "Copier cette réponse"),
     ("Copy", "Copier"),
+    ("Cut", "Couper"),
+    ("Paste", "Coller"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Décrivez une étiquette avec vos mots et votre IA la crée ici. Utilisez le service d’IA que vous payez déjà : Claude, OpenAI, Gemini, Grok, un modèle local ou un outil d’IA en ligne de commande. Configurez-en un et testez la connexion pour activer le chat.",
@@ -15326,6 +15332,8 @@ const PT: &[(&str, &str)] = &[
     ("Connecting…", "Conectando…"),
     ("Copy this reply", "Copiar esta resposta"),
     ("Copy", "Copiar"),
+    ("Cut", "Recortar"),
+    ("Paste", "Colar"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Descreva uma etiqueta com suas palavras e sua IA a cria aqui. Use o serviço de IA que você já paga: Claude, OpenAI, Gemini, Grok, um modelo local ou uma ferramenta de IA de linha de comando. Configure um e teste a conexão para ativar o chat.",
@@ -19236,6 +19244,8 @@ const IT: &[(&str, &str)] = &[
     ("Connecting…", "Connessione…"),
     ("Copy this reply", "Copia questa risposta"),
     ("Copy", "Copia"),
+    ("Cut", "Taglia"),
+    ("Paste", "Incolla"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Descrivi un’etichetta con parole tue e la tua IA la crea qui. Usa il servizio di IA che già paghi: Claude, OpenAI, Gemini, Grok, un modello locale o uno strumento di IA da riga di comando. Configurane uno e prova la connessione per attivare la chat.",
