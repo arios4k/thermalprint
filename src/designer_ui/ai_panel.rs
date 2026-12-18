@@ -65,6 +65,8 @@ pub(crate) struct AiPanel {
     request_undo: bool,
     settings: Option<SettingsWindow>,
     pub(crate) focus_input: bool,
+    /// The message box's selection when its right-click menu opened.
+    menu_selection: Option<egui::text::CCursorRange>,
     /// Files attached to the message being written.
     attachments: Vec<Attachment>,
     /// Why a file could not be attached.
@@ -845,21 +847,50 @@ impl Designer {
                 .desired_width(f32::INFINITY),
         );
         let edit = edit.accessible_name(crate::i18n::tr("Message to the AI"));
-        // egui's text fields have no right-click menu; the integration applies these to the
-        // focused field as if the shortcut had been pressed.
+        // egui's text fields have no right-click menu. A field that loses focus to the menu
+        // also loses its selection, so the selection is kept from when the menu opens.
+        if edit.secondary_clicked() {
+            self.ai.menu_selection = egui::text_edit::TextEditState::load(ui.ctx(), input_id)
+                .and_then(|state| state.cursor.char_range())
+                .filter(|range| !range.is_empty());
+        }
+        let selection = self.ai.menu_selection;
+        let mut chosen = None;
         edit.context_menu(|ui| {
-            for (label, command) in [
-                ("Cut", egui::ViewportCommand::RequestCut),
-                ("Copy", egui::ViewportCommand::RequestCopy),
-                ("Paste", egui::ViewportCommand::RequestPaste),
-            ] {
-                if ui.button(crate::i18n::tr(label)).clicked() {
-                    edit.request_focus();
-                    ui.ctx().send_viewport_cmd(command);
+            for (label, needs_selection) in [("Cut", true), ("Copy", true), ("Paste", false)] {
+                let enabled = !needs_selection || selection.is_some();
+                if ui
+                    .add_enabled(enabled, egui::Button::new(crate::i18n::tr(label)))
+                    .clicked()
+                {
+                    chosen = Some(label);
                     ui.close();
                 }
             }
         });
+        match (chosen, selection) {
+            // Reading the clipboard is the integration's job; it pastes into the focused field.
+            (Some("Paste"), _) => {
+                edit.request_focus();
+                ui.ctx()
+                    .send_viewport_cmd(egui::ViewportCommand::RequestPaste);
+            }
+            (Some(action), Some(range)) => {
+                ui.ctx()
+                    .copy_text(range.slice_str(&self.ai.input).to_owned());
+                if action == "Cut" {
+                    let at = egui::TextBuffer::delete_selected(&mut self.ai.input, &range);
+                    let mut state = egui::text_edit::TextEditState::load(ui.ctx(), input_id)
+                        .unwrap_or_default();
+                    state
+                        .cursor
+                        .set_char_range(Some(egui::text::CCursorRange::one(at)));
+                    state.store(ui.ctx(), input_id);
+                }
+                edit.request_focus();
+            }
+            _ => {}
+        }
         if std::mem::take(&mut self.ai.focus_input) {
             edit.request_focus();
         }
