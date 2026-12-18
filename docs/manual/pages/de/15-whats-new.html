@@ -13,11 +13,11 @@ summary: Änderungen in den Versionen 0.6.0 bis 1.4.4, wie sie funktionieren und
 </ul>
 
 <h2 id="version-1-4-3">Version 1.4.3</h2>
-<p>Gemini CLI funktioniert im KI-Assistenten.</p>
+<p>Antigravity CLI ersetzt Gemini CLI im KI-Assistenten.</p>
 <ul>
-  <li><strong>Gemini CLI bricht nicht mehr mit Exit-Status 55 ab.</strong> Gemini CLI arbeitet nicht in einem Ordner, dem Sie nicht vertraut haben. ThermalPrint teilt ihm jetzt mit, dass der Ordner, den es für jede Anfrage anlegt, vertrauenswürdig ist, sodass Gemini CLI ohne Rückfrage antwortet. Fehler von KI-Apps werden außerdem ohne Terminal-Farbcodes angezeigt. Siehe <a href="ai-assistant.html#ai-app">Eine KI-App auf diesem Computer</a>.</li>
-  <li><strong>Anmelden… funktioniert mit Gemini CLI.</strong> Das Anmeldefenster bricht nicht mehr mit „/usr/bin/env: ‘node’: No such file or directory“ ab, wenn ThermalPrint aus dem Dock oder einem Starter geöffnet wurde: Es findet Node.js jetzt dort, wo Ihr Terminal es findet.</li>
-  <li><strong>Klare Meldung, wenn Google Gemini CLI abweist.</strong> Google erlaubt Gemini CLI nicht mehr mit privaten Google-Konten. ThermalPrint sagt das jetzt und schlägt die Gemini-Karte oder einen Gemini-API-Schlüssel vor, statt Sie zur erneuten Anmeldung aufzufordern. Siehe <a href="ai-assistant.html#ai-app">Eine KI-App auf diesem Computer</a>.</li>
+  <li><strong>Antigravity CLI statt Gemini CLI.</strong> Google bietet Gemini CLI für private Google-Konten nicht mehr an und hat es durch Antigravity CLI ersetzt. <strong>Eine KI-App auf diesem Computer</strong> bietet jetzt Antigravity CLI an: <strong>Anmelden…</strong> startet dessen Anmeldung, <strong>Verbinden</strong> prüft, ob Sie angemeldet sind, und die Modellliste gibt Ihre Wahl weiter. Siehe <a href="ai-assistant.html#ai-app">Eine KI-App auf diesem Computer</a>.</li>
+  <li><strong>Früher gespeicherte Gemini-CLI-Einrichtungen funktionieren weiter</strong>, etwa mit einem Gemini-API-Schlüssel. Sie brechen nicht mehr mit Exit-Status 55 („not running in a trusted directory“) ab, und <strong>Anmelden…</strong> bricht nicht mehr mit „/usr/bin/env: ‘node’: No such file or directory“ ab, wenn ThermalPrint aus dem Dock oder einem Starter geöffnet wurde. Weist Google ein privates Konto ab, sagt ThermalPrint das und schlägt Antigravity CLI oder die Gemini-Karte vor, statt Sie zur erneuten Anmeldung aufzufordern.</li>
+  <li><strong>Sauberere Fehlermeldungen.</strong> Fehler von KI-Apps werden ohne Terminal-Farbcodes angezeigt.</li>
 </ul>
 
 <h2 id="version-1-4-2">Version 1.4.2</h2>

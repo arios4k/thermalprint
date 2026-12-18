@@ -3671,8 +3671,8 @@ const ES: &[(&str, &str)] = &[
     ("Choose what you use", "Elige lo que usas"),
     ("Choose your AI app", "Elige tu app de IA"),
     (
-        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
-        "Claude Code, Codex, Gemini CLI o GitHub Copilot, con la sesión ya iniciada",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI o GitHub Copilot, con la sesión ya iniciada",
     ),
     ("Close the AI assistant", "Cerrar el asistente de IA"),
     ("Command", "Comando"),
@@ -4012,8 +4012,8 @@ const ES: &[(&str, &str)] = &[
         "{name} no acepta tokens clásicos de GitHub (ghp_…). Quita el ajuste COPILOT_GITHUB_TOKEN de tu equipo, o cámbialo por un token detallado con el permiso Copilot Requests, y pulsa Iniciar sesión.",
     ),
     (
-        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
-        "Google ya no permite usar Gemini CLI con cuentas personales de Google, así que volver a iniciar sesión no servirá. Usa la tarjeta Gemini en los ajustes de IA con una clave gratuita de Google AI Studio, o cambia Gemini CLI a una clave de la API de Gemini (ejecuta gemini en una terminal, escribe /auth y elige Use Gemini API Key).",
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google ya no permite usar Gemini CLI con cuentas personales de Google, así que volver a iniciar sesión no servirá. Cambia a Antigravity CLI, su sustituto de Google, en Una app de IA en este equipo, o usa la tarjeta Gemini en los ajustes de IA con una clave de Google AI Studio.",
     ),
     ("Hide labels", "Ocultar nombres"),
     (
@@ -7531,8 +7531,8 @@ const DE: &[(&str, &str)] = &[
     ("Choose what you use", "Wähle, was du verwendest"),
     ("Choose your AI app", "Wähle deine KI-App"),
     (
-        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
-        "Claude Code, Codex, Gemini CLI oder GitHub Copilot, bereits angemeldet",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI oder GitHub Copilot, bereits angemeldet",
     ),
     ("Close the AI assistant", "KI-Assistent schließen"),
     ("Command", "Befehl"),
@@ -7869,8 +7869,8 @@ const DE: &[(&str, &str)] = &[
         "{name} akzeptiert keine klassischen GitHub-Tokens (ghp_…). Entferne die Einstellung COPILOT_GITHUB_TOKEN von deinem Computer oder ersetze sie durch ein feingranulares Token mit der Berechtigung Copilot Requests und drücke dann Anmelden.",
     ),
     (
-        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
-        "Google erlaubt Gemini CLI nicht mehr mit privaten Google-Konten, daher hilft erneutes Anmelden nicht. Nutze die Gemini-Karte in den KI-Einstellungen mit einem kostenlosen Schlüssel aus Google AI Studio oder stelle Gemini CLI auf einen Gemini-API-Schlüssel um (führe gemini in einem Terminal aus, tippe /auth und wähle Use Gemini API Key).",
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google erlaubt Gemini CLI nicht mehr mit privaten Google-Konten, daher hilft erneutes Anmelden nicht. Wechsle unter Eine KI-App auf diesem Computer zu Antigravity CLI, dem Nachfolger von Google, oder nutze die Gemini-Karte in den KI-Einstellungen mit einem Schlüssel aus Google AI Studio.",
     ),
     ("Hide labels", "Namen ausblenden"),
     (
@@ -11478,8 +11478,8 @@ const FR: &[(&str, &str)] = &[
     ("Choose what you use", "Choisissez ce que vous utilisez"),
     ("Choose your AI app", "Choisissez votre app d’IA"),
     (
-        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
-        "Claude Code, Codex, Gemini CLI ou GitHub Copilot, déjà connecté",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI ou GitHub Copilot, déjà connecté",
     ),
     ("Close the AI assistant", "Fermer l’assistant IA"),
     ("Command", "Commande"),
@@ -11819,8 +11819,8 @@ const FR: &[(&str, &str)] = &[
         "{name} n’accepte pas les jetons GitHub classiques (ghp_…). Supprimez le réglage COPILOT_GITHUB_TOKEN de votre ordinateur, ou remplacez-le par un jeton à granularité fine avec l’autorisation Copilot Requests, puis appuyez sur Se connecter.",
     ),
     (
-        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
-        "Google ne permet plus d’utiliser Gemini CLI avec un compte Google personnel : se reconnecter n’y changera rien. Utilisez la carte Gemini dans les réglages IA avec une clé gratuite de Google AI Studio, ou passez Gemini CLI à une clé d’API Gemini (lancez gemini dans un terminal, tapez /auth et choisissez Use Gemini API Key).",
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google ne permet plus d’utiliser Gemini CLI avec un compte Google personnel : se reconnecter n’y changera rien. Passez à Antigravity CLI, son remplaçant chez Google, dans Une app d’IA sur cet ordinateur, ou utilisez la carte Gemini dans les réglages IA avec une clé de Google AI Studio.",
     ),
     ("Hide labels", "Masquer les noms"),
     ("Hide the button labels", "Masquer les noms des boutons"),
@@ -15381,8 +15381,8 @@ const PT: &[(&str, &str)] = &[
     ("Choose what you use", "Escolha o que você usa"),
     ("Choose your AI app", "Escolha seu app de IA"),
     (
-        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
-        "Claude Code, Codex, Gemini CLI ou GitHub Copilot, já com login feito",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI ou GitHub Copilot, já com login feito",
     ),
     ("Close the AI assistant", "Fechar o assistente de IA"),
     ("Command", "Comando"),
@@ -15722,8 +15722,8 @@ const PT: &[(&str, &str)] = &[
         "{name} não aceita tokens clássicos do GitHub (ghp_…). Remova a configuração COPILOT_GITHUB_TOKEN do seu computador, ou troque por um token refinado com a permissão Copilot Requests, e clique em Entrar.",
     ),
     (
-        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
-        "O Google não permite mais usar o Gemini CLI com contas pessoais do Google, então entrar de novo não resolve. Use o cartão Gemini nas configurações de IA com uma chave gratuita do Google AI Studio, ou mude o Gemini CLI para uma chave da API Gemini (execute gemini em um terminal, digite /auth e escolha Use Gemini API Key).",
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "O Google não permite mais usar o Gemini CLI com contas pessoais do Google, então entrar de novo não resolve. Mude para o Antigravity CLI, o substituto do Google, em Um app de IA neste computador, ou use o cartão Gemini nas configurações de IA com uma chave do Google AI Studio.",
     ),
     ("Hide labels", "Ocultar nomes"),
     ("Hide the button labels", "Ocultar os nomes dos botões"),
@@ -19317,8 +19317,8 @@ const IT: &[(&str, &str)] = &[
     ("Choose what you use", "Scegli cosa usi"),
     ("Choose your AI app", "Scegli la tua app di IA"),
     (
-        "Claude Code, Codex, Gemini CLI or GitHub Copilot, already signed in",
-        "Claude Code, Codex, Gemini CLI o GitHub Copilot, con accesso già effettuato",
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI o GitHub Copilot, con accesso già effettuato",
     ),
     ("Close the AI assistant", "Chiudi l’assistente IA"),
     ("Command", "Comando"),
@@ -19661,8 +19661,8 @@ const IT: &[(&str, &str)] = &[
         "{name} non accetta i token GitHub classici (ghp_…). Rimuovi l’impostazione COPILOT_GITHUB_TOKEN dal computer, oppure sostituiscila con un token con granularità fine che abbia l’autorizzazione Copilot Requests, poi premi Accedi.",
     ),
     (
-        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
-        "Google non consente più di usare Gemini CLI con account Google personali, quindi accedere di nuovo non serve. Usa la scheda Gemini nelle impostazioni IA con una chiave gratuita di Google AI Studio, oppure passa Gemini CLI a una chiave API Gemini (esegui gemini in un terminale, digita /auth e scegli Use Gemini API Key).",
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google non consente più di usare Gemini CLI con account Google personali, quindi accedere di nuovo non serve. Passa ad Antigravity CLI, il sostituto di Google, in Un’app di IA su questo computer, oppure usa la scheda Gemini nelle impostazioni IA con una chiave di Google AI Studio.",
     ),
     ("Hide labels", "Nascondi nomi"),
     ("Hide the button labels", "Nascondi i nomi dei pulsanti"),

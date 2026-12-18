@@ -70,11 +70,11 @@
     </release>
     <release version="1.4.3" date="2026-12-18">
       <description>
-        <p>Gemini CLI works in the AI assistant.</p>
+        <p>Antigravity CLI replaces Gemini CLI in the AI assistant.</p>
         <ul>
-          <li>Gemini CLI no longer stops with exit status 55 ("not running in a trusted directory"): ThermalPrint tells it the folder it makes for each request is trusted. Errors from AI apps are shown without terminal color codes.</li>
-          <li>Sign in for Gemini CLI no longer stops with "/usr/bin/env: node: No such file or directory" when ThermalPrint was opened from the Dock or a desktop launcher.</li>
-          <li>When Google turns Gemini CLI away because it no longer serves personal Google accounts, ThermalPrint says so and suggests the Gemini card or a Gemini API key instead of asking to sign in again.</li>
+          <li>Google no longer serves Gemini CLI to personal Google accounts and replaced it with Antigravity CLI. "An AI app on this computer" now offers Antigravity CLI, with Sign in, a signed-in check on Connect, and the model list.</li>
+          <li>Gemini CLI setups saved earlier keep working, for example with a Gemini API key. They no longer stop with exit status 55 ("not running in a trusted directory"), Sign in no longer stops with "/usr/bin/env: node: No such file or directory", and when Google turns a personal account away ThermalPrint says so instead of asking to sign in again.</li>
+          <li>Errors from AI apps are shown without terminal color codes.</li>
         </ul>
       </description>
     </release>

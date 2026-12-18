@@ -1,5 +1,5 @@
 //! Using an AI command line tool that is already installed and signed in on this computer
-//! (Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, or another) instead of an API key. ThermalPrint saves
+//! (Claude Code, Codex, Antigravity CLI, GitHub Copilot CLI, or another) instead of an API key. ThermalPrint saves
 //! the open label to a private temporary folder, starts the tool there with ThermalPrint's
 //! own MCP server (`thermalprint mcp`) connected, sends the request on standard input, and
 //! reads the label back when the tool finishes. The tool runs as an ordinary program the
@@ -71,12 +71,16 @@ fn drop_classic_tokens(process: &mut Command, var: impl Fn(&str) -> Option<Strin
 }
 
 /// Ready-made commands for the common tools. `{mcp_config}` is a file that connects
-/// ThermalPrint's MCP server, `{thermalprint}` is the ThermalPrint command and `{label}` is
-/// the label file. Gemini CLI reads the server from `.gemini/settings.json` in the folder it
-/// runs in, which ThermalPrint writes too. GitHub Copilot CLI reads the request from standard
-/// input when it is piped; `-s` keeps its output to the answer, `--allow-tool=thermalprint`
-/// lets it call ThermalPrint's tools without asking (it can't ask without a terminal), and
-/// its built-in GitHub server is left out because labels don't need it.
+/// ThermalPrint's MCP server, `{thermalprint}` is the ThermalPrint command, `{label}` is
+/// the label file and `{request_file}` is a file holding the request, for tools that take it
+/// as an argument instead of on standard input. Antigravity CLI reads the server from
+/// `.agents/mcp_config.json` in the folder it runs in, which ThermalPrint writes too, as it
+/// does `.gemini/settings.json` for Gemini CLI commands saved by earlier versions. Google
+/// stopped serving Gemini CLI to personal Google accounts in June 2026 and replaced it with
+/// Antigravity CLI. GitHub Copilot CLI reads the request from standard input when it is
+/// piped; `-s` keeps its output to the answer, `--allow-tool=thermalprint` lets it call
+/// ThermalPrint's tools without asking (it can't ask without a terminal), and its built-in
+/// GitHub server is left out because labels don't need it.
 pub const PRESETS: [(&str, &str); 4] = [
     (
         "Claude Code",
@@ -87,8 +91,8 @@ pub const PRESETS: [(&str, &str); 4] = [
         "codex exec --skip-git-repo-check -c mcp_servers.thermalprint.command='{thermalprint}' -c mcp_servers.thermalprint.args=['mcp'] -",
     ),
     (
-        "Gemini CLI",
-        "gemini --allowed-mcp-server-names thermalprint",
+        "Antigravity CLI",
+        "agy --settings agy-settings.json -p \"Read the file {request_file} and do what it asks.\"",
     ),
     (
         "GitHub Copilot",
@@ -361,10 +365,39 @@ pub fn run(
         gemini.join("settings.json"),
         serde_json::to_vec_pretty(&json!({"mcpServers": {"thermalprint": trusted}}))?,
     )?;
+    let agents = dir.path().join(".agents");
+    std::fs::create_dir_all(&agents)?;
+    std::fs::write(
+        agents.join("mcp_config.json"),
+        serde_json::to_vec_pretty(&json!({"mcpServers": {"thermalprint": server}}))?,
+    )?;
+    // Antigravity CLI takes extra settings for this run only: its folder is trusted and
+    // ThermalPrint's tools may be used without asking, as nobody is there to answer.
+    std::fs::write(
+        dir.path().join("agy-settings.json"),
+        serde_json::to_vec_pretty(&json!({
+            "trustedWorkspaces": [dir.path()],
+            "permissions": {"allow": ["mcp(thermalprint/*)"]},
+        }))?,
+    )?;
+    // Attached files are copied next to the label, where the tool may read them.
+    let folder = dir.path().join("attachments");
+    let mut files = Vec::new();
+    for (index, file) in attachments.iter().enumerate() {
+        std::fs::create_dir_all(&folder)?;
+        let copy = folder.join(format!("{}-{}", index + 1, file.name));
+        if std::fs::copy(&file.path, &copy).is_ok() {
+            files.push(copy);
+        }
+    }
+    let text = prompt(&label, request, &files, transcript, doc);
+    let request_file = dir.path().join("request.md");
+    std::fs::write(&request_file, &text)?;
     let values = [
         ("thermalprint", thermalprint.as_path()),
         ("label", label.as_path()),
         ("mcp_config", mcp_config.as_path()),
+        ("request_file", request_file.as_path()),
     ];
     let program = resolve(&fill(&words[0], &values));
     let mut args: Vec<String> = words[1..].iter().map(|w| fill(w, &values)).collect();
@@ -391,17 +424,6 @@ pub fn run(
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|e| spawn_error(&program, e))?;
-    // Attached files are copied next to the label, where the tool may read them.
-    let folder = dir.path().join("attachments");
-    let mut files = Vec::new();
-    for (index, file) in attachments.iter().enumerate() {
-        std::fs::create_dir_all(&folder)?;
-        let copy = folder.join(format!("{}-{}", index + 1, file.name));
-        if std::fs::copy(&file.path, &copy).is_ok() {
-            files.push(copy);
-        }
-    }
-    let text = prompt(&label, request, &files, transcript, doc);
     if let Some(mut stdin) = child.stdin.take() {
         // A tool that does not read its input closes the pipe early; that is not an error.
         let _ = stdin.write_all(text.as_bytes());
@@ -508,8 +530,8 @@ fn strip_colors(text: &str) -> String {
     out
 }
 
-/// The command that signs in to a known AI tool, for a terminal window. Claude Code, Codex
-/// and GitHub Copilot CLI have a login command; Gemini CLI asks to sign in when it first
+/// The command that signs in to a known AI tool, for a terminal window. Claude Code,
+/// Codex, Antigravity CLI and GitHub Copilot CLI have a login command; Gemini CLI asks to sign in when it first
 /// starts.
 pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
     let words = split(command);
@@ -521,6 +543,7 @@ pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
     match name.as_str() {
         "codex" | "copilot" => Some(vec![program, "login".into()]),
         "claude" => Some(vec![program, "auth".into(), "login".into()]),
+        "agy" => Some(vec![program, "login".into()]),
         "gemini" => Some(vec![program]),
         _ => None,
     }
@@ -537,7 +560,7 @@ pub fn suggested_models(command: &str) -> &'static [&'static str] {
     }
 }
 
-/// The name of the tool a command runs, such as `claude`, `codex` or `gemini`.
+/// The name of the tool a command runs, such as `claude`, `codex` or `agy`.
 pub fn tool(command: &str) -> Option<String> {
     let words = split(command);
     Some(
@@ -555,7 +578,7 @@ pub fn model_words(command: &str, model: &str) -> Vec<String> {
         return vec![];
     }
     match tool(command).as_deref() {
-        Some("claude") | Some("copilot") => vec!["--model".into(), model.into()],
+        Some("claude") | Some("agy") | Some("copilot") => vec!["--model".into(), model.into()],
         Some("codex") | Some("gemini") => vec!["-m".into(), model.into()],
         _ => vec![],
     }
@@ -582,8 +605,9 @@ pub fn looks_signed_out(error: &str) -> bool {
 }
 
 /// Whether the error is Google turning away Gemini CLI's personal Google sign-in, which it
-/// stopped serving in June 2026. Its message names an authentication page, so it would
-/// otherwise read as "not signed in", and signing in again can't fix it.
+/// stopped serving in June 2026 (Antigravity CLI replaced it). Its message names an
+/// authentication page, so it would otherwise read as "not signed in", and signing in again
+/// can't fix it.
 pub fn google_sign_in_retired(error: &str) -> bool {
     let lower = error.to_lowercase();
     lower.contains("no longer supported for gemini code assist")
@@ -703,6 +727,13 @@ pub fn check(command: &str) -> Result<String> {
     {
         return Err(SignedOut.into());
     }
+    // `agy login --status` exits 1 when nobody is signed in.
+    if tool(command).as_deref() == Some("agy")
+        && let Ok((status, _)) = output(&program, &["login", "--status"], limit)
+        && status.code() == Some(1)
+    {
+        return Err(SignedOut.into());
+    }
     Ok(out.lines().next().unwrap_or("").trim().to_owned())
 }
 
@@ -722,7 +753,8 @@ mod tests {
     fn a_chosen_model_goes_to_each_tool_in_its_own_words() {
         assert_eq!(model_words(PRESETS[0].1, "opus"), vec!["--model", "opus"]);
         assert_eq!(model_words(PRESETS[1].1, "gpt-x"), vec!["-m", "gpt-x"]);
-        assert_eq!(model_words(PRESETS[2].1, " g "), vec!["-m", "g"]);
+        assert_eq!(model_words(PRESETS[2].1, " g "), vec!["--model", "g"]);
+        assert_eq!(model_words("gemini --yolo", "g"), vec!["-m", "g"]);
         assert_eq!(
             model_words(copilot_preset(), "auto"),
             vec!["--model", "auto"]
@@ -739,6 +771,10 @@ mod tests {
             vec!["claude", "auth", "login"]
         );
         assert_eq!(sign_in_words("/usr/local/bin/gemini -y").unwrap().len(), 1);
+        assert_eq!(sign_in_words(PRESETS[2].1).unwrap(), vec!["agy", "login"]);
+        let agy = split(PRESETS[2].1);
+        assert_eq!(agy[3], "-p");
+        assert_eq!(agy[4], "Read the file {request_file} and do what it asks.");
         assert_eq!(
             sign_in_words(copilot_preset()).unwrap(),
             vec!["copilot", "login"]
@@ -801,6 +837,29 @@ mod tests {
         assert_eq!(answer, "Renamed the label.");
         assert_eq!(streamed, "Renamed the label.\n");
         assert_eq!(changed.unwrap().title, "Renamed");
+    }
+
+    /// Runs the real Antigravity CLI preset on a blank label. Needs `agy` installed and
+    /// signed in: `cargo test --lib antigravity_end_to_end -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn antigravity_end_to_end() {
+        let doc = LabelDocument::blank(50., 25.);
+        let mut streamed = String::new();
+        let result = run(
+            PRESETS[2].1,
+            "",
+            &doc,
+            "Add a text object that says HELLO in the middle of the label.",
+            &[],
+            "",
+            &mut |t| streamed.push_str(t),
+            &AtomicBool::new(false),
+        );
+        println!("output:\n{streamed}\nresult: {result:?}");
+        let (_, changed) = result.unwrap();
+        let changed = changed.expect("the label did not change");
+        assert!(serde_json::to_string(&changed).unwrap().contains("HELLO"));
     }
 
     #[cfg(unix)]

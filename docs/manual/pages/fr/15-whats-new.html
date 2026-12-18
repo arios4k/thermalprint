@@ -13,11 +13,11 @@ summary: Modifications apportées aux versions 0.6.0 à 1.4.4, comment elles fon
 </ul>
 
 <h2 id="version-1-4-3">Version 1.4.3</h2>
-<p>Gemini CLI fonctionne dans l’assistant IA.</p>
+<p>Antigravity CLI remplace Gemini CLI dans l’assistant IA.</p>
 <ul>
-  <li><strong>Gemini CLI ne s’arrête plus avec le code de sortie 55.</strong> Gemini CLI refuse de travailler dans un dossier auquel vous n’avez pas fait confiance. ThermalPrint lui indique désormais que le dossier qu’il crée pour chaque demande est de confiance, si bien que Gemini CLI répond sans rien demander. Les erreurs des apps d’IA s’affichent aussi sans codes de couleur du terminal. Voir <a href="ai-assistant.html#ai-app">Une app d’IA sur cet ordinateur</a>.</li>
-  <li><strong>Se connecter… fonctionne avec Gemini CLI.</strong> La fenêtre de connexion ne s’arrête plus sur « /usr/bin/env: ‘node’: No such file or directory » quand ThermalPrint a été ouvert depuis le Dock ou un lanceur : elle trouve désormais Node.js là où votre terminal le trouverait.</li>
-  <li><strong>Un message clair quand Google refuse Gemini CLI.</strong> Google ne permet plus d’utiliser Gemini CLI avec un compte Google personnel. ThermalPrint le dit désormais et propose la carte Gemini ou une clé d’API Gemini, au lieu de vous demander de vous reconnecter. Voir <a href="ai-assistant.html#ai-app">Une app d’IA sur cet ordinateur</a>.</li>
+  <li><strong>Antigravity CLI à la place de Gemini CLI.</strong> Google ne propose plus Gemini CLI aux comptes Google personnels et l’a remplacé par Antigravity CLI. <strong>Une app d’IA sur cet ordinateur</strong> propose désormais Antigravity CLI : <strong>Se connecter…</strong> lance sa connexion, <strong>Connecter</strong> vérifie que vous êtes connecté et la liste des modèles lui transmet votre choix. Voir <a href="ai-assistant.html#ai-app">Une app d’IA sur cet ordinateur</a>.</li>
+  <li><strong>Les configurations Gemini CLI déjà enregistrées continuent de fonctionner</strong>, par exemple avec une clé d’API Gemini. Elles ne s’arrêtent plus avec le code de sortie 55 (« not running in a trusted directory »), et <strong>Se connecter…</strong> ne s’arrête plus sur « /usr/bin/env: ‘node’: No such file or directory » quand ThermalPrint a été ouvert depuis le Dock ou un lanceur. Quand Google refuse un compte personnel, ThermalPrint le dit et propose Antigravity CLI ou la carte Gemini au lieu de vous demander de vous reconnecter.</li>
+  <li><strong>Des erreurs plus lisibles.</strong> Les erreurs des apps d’IA s’affichent sans codes de couleur du terminal.</li>
 </ul>
 
 <h2 id="version-1-4-2">Version 1.4.2</h2>
