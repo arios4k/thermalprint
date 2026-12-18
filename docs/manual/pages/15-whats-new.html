@@ -1,10 +1,18 @@
 <!--
 title: What's new
 group: Reference
-summary: Changes in versions 0.6.0 to 1.4.2, how they work, and where to read more.
+summary: Changes in versions 0.6.0 to 1.4.3, how they work, and where to read more.
 -->
 <p>This page lists what changed recently and links to the full explanation of each tool. Your version is shown in <strong>☰ → About ThermalPrint</strong>.</p>
 <div class="callout spotlight"><p><strong>New in 1.4.0: <a href="ai-assistant.html">AI assistant in the Label Designer</a>.</strong> Connect Claude, ChatGPT, Gemini, Grok, a local model, or an AI app you already use, and design labels by chatting, right next to the canvas. The page explains the setup step by step for each AI.</p></div>
+
+<h2 id="version-1-4-3">Version 1.4.3</h2>
+<p>Antigravity CLI replaces Gemini CLI in the AI assistant.</p>
+<ul>
+  <li><strong>Antigravity CLI instead of Gemini CLI.</strong> Google stopped serving Gemini CLI to personal Google accounts and replaced it with Antigravity CLI. <strong>An AI app on this computer</strong> now offers Antigravity CLI: <strong>Sign in…</strong> runs its sign-in, <strong>Connect</strong> checks that you are signed in, and the model list passes your choice to it. See <a href="ai-assistant.html#ai-app">An AI app on this computer</a>.</li>
+  <li><strong>Gemini CLI setups you saved earlier keep working</strong>, for example with a Gemini API key. They no longer stop with exit status 55 (“not running in a trusted directory”), and <strong>Sign in…</strong> no longer stops with “/usr/bin/env: ‘node’: No such file or directory” when ThermalPrint was opened from the Dock or a desktop launcher. When Google turns a personal account away, ThermalPrint says so and suggests Antigravity CLI or the Gemini card instead of asking you to sign in again.</li>
+  <li><strong>Cleaner errors.</strong> Errors from AI apps are shown without terminal color codes.</li>
+</ul>
 
 <h2 id="version-1-4-2">Version 1.4.2</h2>
 <p>AI apps connect from anywhere, and the chat box is easier to use.</p>

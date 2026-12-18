@@ -1,10 +1,18 @@
 <!--
 title: Neuigkeiten
 group: Reference
-summary: Änderungen in den Versionen 0.6.0 bis 1.4.2, wie sie funktionieren und wo Sie mehr lesen können.
+summary: Änderungen in den Versionen 0.6.0 bis 1.4.3, wie sie funktionieren und wo Sie mehr lesen können.
 -->
 <p>Auf dieser Seite werden die letzten Änderungen aufgeführt und Links zu den vollständigen Erläuterungen zu jedem Tool bereitgestellt. Ihre Version wird unter <strong>☰ → Über ThermalPrint</strong> angezeigt.</p>
 <div class="callout spotlight"><p><strong>Neu in 1.4.0: <a href="ai-assistant.html">KI-Assistent im Etikettendesigner</a>.</strong> Verbinden Sie Claude, ChatGPT, Gemini, Grok, ein lokales Modell oder eine KI-App, die Sie bereits nutzen, und gestalten Sie Etiketten im Chat, direkt neben der Arbeitsfläche. Die Seite erklärt die Einrichtung Schritt für Schritt für jede KI.</p></div>
+
+<h2 id="version-1-4-3">Version 1.4.3</h2>
+<p>Antigravity CLI ersetzt Gemini CLI im KI-Assistenten.</p>
+<ul>
+  <li><strong>Antigravity CLI statt Gemini CLI.</strong> Google bietet Gemini CLI für private Google-Konten nicht mehr an und hat es durch Antigravity CLI ersetzt. <strong>Eine KI-App auf diesem Computer</strong> bietet jetzt Antigravity CLI an: <strong>Anmelden…</strong> startet dessen Anmeldung, <strong>Verbinden</strong> prüft, ob Sie angemeldet sind, und die Modellliste gibt Ihre Wahl weiter. Siehe <a href="ai-assistant.html#ai-app">Eine KI-App auf diesem Computer</a>.</li>
+  <li><strong>Früher gespeicherte Gemini-CLI-Einrichtungen funktionieren weiter</strong>, etwa mit einem Gemini-API-Schlüssel. Sie brechen nicht mehr mit Exit-Status 55 („not running in a trusted directory“) ab, und <strong>Anmelden…</strong> bricht nicht mehr mit „/usr/bin/env: ‘node’: No such file or directory“ ab, wenn ThermalPrint aus dem Dock oder einem Starter geöffnet wurde. Weist Google ein privates Konto ab, sagt ThermalPrint das und schlägt Antigravity CLI oder die Gemini-Karte vor, statt Sie zur erneuten Anmeldung aufzufordern.</li>
+  <li><strong>Sauberere Fehlermeldungen.</strong> Fehler von KI-Apps werden ohne Terminal-Farbcodes angezeigt.</li>
+</ul>
 
 <h2 id="version-1-4-2">Version 1.4.2</h2>
 <p>KI-Apps verbinden sich von überall, und das Chatfeld ist bequemer.</p>

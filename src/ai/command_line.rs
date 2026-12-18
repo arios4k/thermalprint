@@ -1,5 +1,5 @@
 //! Using an AI command line tool that is already installed and signed in on this computer
-//! (Claude Code, Codex, Gemini CLI, or another) instead of an API key. ThermalPrint saves
+//! (Claude Code, Codex, Antigravity CLI, or another) instead of an API key. ThermalPrint saves
 //! the open label to a private temporary folder, starts the tool there with ThermalPrint's
 //! own MCP server (`thermalprint mcp`) connected, sends the request on standard input, and
 //! reads the label back when the tool finishes. The tool runs as an ordinary program the
@@ -44,9 +44,13 @@ impl std::fmt::Display for SignedOut {
 impl std::error::Error for SignedOut {}
 
 /// Ready-made commands for the common tools. `{mcp_config}` is a file that connects
-/// ThermalPrint's MCP server, `{thermalprint}` is the ThermalPrint command and `{label}` is
-/// the label file. Gemini CLI reads the server from `.gemini/settings.json` in the folder it
-/// runs in, which ThermalPrint writes too.
+/// ThermalPrint's MCP server, `{thermalprint}` is the ThermalPrint command, `{label}` is
+/// the label file and `{request_file}` is a file holding the request, for tools that take it
+/// as an argument instead of on standard input. Antigravity CLI reads the server from
+/// `.agents/mcp_config.json` in the folder it runs in, which ThermalPrint writes too, as it
+/// does `.gemini/settings.json` for Gemini CLI commands saved by earlier versions. Google
+/// stopped serving Gemini CLI to personal Google accounts in June 2026 and replaced it with
+/// Antigravity CLI.
 pub const PRESETS: [(&str, &str); 3] = [
     (
         "Claude Code",
@@ -57,8 +61,8 @@ pub const PRESETS: [(&str, &str); 3] = [
         "codex exec --skip-git-repo-check -c mcp_servers.thermalprint.command='{thermalprint}' -c mcp_servers.thermalprint.args=['mcp'] -",
     ),
     (
-        "Gemini CLI",
-        "gemini --allowed-mcp-server-names thermalprint",
+        "Antigravity CLI",
+        "agy --settings agy-settings.json -p \"Read the file {request_file} and do what it asks.\"",
     ),
 ];
 
@@ -323,28 +327,21 @@ pub fn run(
         gemini.join("settings.json"),
         serde_json::to_vec_pretty(&json!({"mcpServers": {"thermalprint": trusted}}))?,
     )?;
-    let values = [
-        ("thermalprint", thermalprint.as_path()),
-        ("label", label.as_path()),
-        ("mcp_config", mcp_config.as_path()),
-    ];
-    let program = resolve(&fill(&words[0], &values));
-    let mut args: Vec<String> = words[1..].iter().map(|w| fill(w, &values)).collect();
-    // Codex reads the request from "-" at the end, so the model goes before that.
-    let at = if args.last().is_some_and(|a| a == "-") {
-        args.len() - 1
-    } else {
-        args.len()
-    };
-    args.splice(at..at, model_words(command, model));
-    let mut child = tool_command(&program)
-        .args(&args)
-        .current_dir(dir.path())
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .map_err(|e| spawn_error(&program, e))?;
+    let agents = dir.path().join(".agents");
+    std::fs::create_dir_all(&agents)?;
+    std::fs::write(
+        agents.join("mcp_config.json"),
+        serde_json::to_vec_pretty(&json!({"mcpServers": {"thermalprint": server}}))?,
+    )?;
+    // Antigravity CLI takes extra settings for this run only: its folder is trusted and
+    // ThermalPrint's tools may be used without asking, as nobody is there to answer.
+    std::fs::write(
+        dir.path().join("agy-settings.json"),
+        serde_json::to_vec_pretty(&json!({
+            "trustedWorkspaces": [dir.path()],
+            "permissions": {"allow": ["mcp(thermalprint/*)"]},
+        }))?,
+    )?;
     // Attached files are copied next to the label, where the tool may read them.
     let folder = dir.path().join("attachments");
     let mut files = Vec::new();
@@ -356,6 +353,43 @@ pub fn run(
         }
     }
     let text = prompt(&label, request, &files, transcript, doc);
+    let request_file = dir.path().join("request.md");
+    std::fs::write(&request_file, &text)?;
+    let values = [
+        ("thermalprint", thermalprint.as_path()),
+        ("label", label.as_path()),
+        ("mcp_config", mcp_config.as_path()),
+        ("request_file", request_file.as_path()),
+    ];
+    let program = resolve(&fill(&words[0], &values));
+    // Antigravity CLI that nobody is signed in to opens a browser sign-in and waits instead
+    // of failing, so ask first and say so at once.
+    if tool(command).as_deref() == Some("agy")
+        && let Ok((status, _)) = output(&program, &["login", "--status"], Duration::from_secs(30))
+        && status.code() == Some(1)
+    {
+        return Err(SignedOut.into());
+    }
+    let mut args: Vec<String> = words[1..].iter().map(|w| fill(w, &values)).collect();
+    // Codex reads the request from "-" at the end, so the model goes before that.
+    let at = if args.last().is_some_and(|a| a == "-") {
+        args.len() - 1
+    } else {
+        args.len()
+    };
+    args.splice(at..at, model_words(command, model));
+    let mut child = tool_command(&program)
+        .args(&args)
+        .current_dir(dir.path())
+        // Gemini CLI refuses to run without a prompt in a folder nobody has trusted. This
+        // folder is ThermalPrint's own, made just now for this request, so it is trusted.
+        // Older Gemini CLI versions and other tools ignore the variable.
+        .env("GEMINI_CLI_TRUST_WORKSPACE", "true")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| spawn_error(&program, e))?;
     if let Some(mut stdin) = child.stdin.take() {
         // A tool that does not read its input closes the pipe early; that is not an error.
         let _ = stdin.write_all(text.as_bytes());
@@ -408,6 +442,7 @@ pub fn run(
     }
     let errors = errors.join().unwrap_or_default();
     if !status.success() {
+        let errors = strip_colors(&errors);
         let tail: String = errors
             .lines()
             .rev()
@@ -430,8 +465,31 @@ pub fn run(
     Ok((answer.trim().to_owned(), changed))
 }
 
+/// Remove terminal color codes (such as `ESC[31m`) that tools write into their errors.
+fn strip_colors(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '\u{1b}' {
+            if chars.peek() == Some(&'[') {
+                chars.next();
+                // Parameters and spacing come first; one letter (or similar) ends the code.
+                for c in chars.by_ref() {
+                    if ('@'..='~').contains(&c) {
+                        break;
+                    }
+                }
+            }
+            continue;
+        }
+        out.push(c);
+    }
+    out
+}
+
 /// The command that signs in to a known AI tool, for a terminal window. Claude Code and
-/// Codex have a login command; Gemini CLI asks to sign in when it first starts.
+/// Codex and Antigravity CLI have a login command; Gemini CLI asks to sign in when it first
+/// starts.
 pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
     let words = split(command);
     let program = words.first()?.clone();
@@ -442,6 +500,7 @@ pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
     match name.as_str() {
         "codex" => Some(vec![program, "login".into()]),
         "claude" => Some(vec![program, "auth".into(), "login".into()]),
+        "agy" => Some(vec![program, "login".into()]),
         "gemini" => Some(vec![program]),
         _ => None,
     }
@@ -456,7 +515,7 @@ pub fn suggested_models(command: &str) -> &'static [&'static str] {
     }
 }
 
-/// The name of the tool a command runs, such as `claude`, `codex` or `gemini`.
+/// The name of the tool a command runs, such as `claude`, `codex` or `agy`.
 pub fn tool(command: &str) -> Option<String> {
     let words = split(command);
     Some(
@@ -474,7 +533,7 @@ pub fn model_words(command: &str, model: &str) -> Vec<String> {
         return vec![];
     }
     match tool(command).as_deref() {
-        Some("claude") => vec!["--model".into(), model.into()],
+        Some("claude") | Some("agy") => vec!["--model".into(), model.into()],
         Some("codex") | Some("gemini") => vec!["-m".into(), model.into()],
         _ => vec![],
     }
@@ -500,6 +559,16 @@ pub fn looks_signed_out(error: &str) -> bool {
     .any(|w| lower.contains(w))
 }
 
+/// Whether the error is Google turning away Gemini CLI's personal Google sign-in, which it
+/// stopped serving in June 2026 (Antigravity CLI replaced it). Its message names an
+/// authentication page, so it would otherwise read as "not signed in", and signing in again
+/// can't fix it.
+pub fn google_sign_in_retired(error: &str) -> bool {
+    let lower = error.to_lowercase();
+    lower.contains("no longer supported for gemini code assist")
+        || lower.contains("unsupported_client")
+}
+
 /// Opens a terminal window that runs the tool's sign-in, so the person can finish it
 /// there (it may open their browser). The window stays open until they press Enter.
 pub fn open_sign_in(command: &str) -> Result<()> {
@@ -512,6 +581,7 @@ pub fn open_sign_in(command: &str) -> Result<()> {
     {
         let mut process = Command::new("cmd.exe");
         process
+            .env("PATH", search_path())
             .args(["/D", "/C", "start", "", "cmd.exe", "/K"])
             .arg(&program)
             .args(args);
@@ -522,17 +592,11 @@ pub fn open_sign_in(command: &str) -> Result<()> {
     }
     #[cfg(not(windows))]
     {
-        fn quote(word: &str) -> String {
-            format!("'{}'", word.replace('\'', "'\\''"))
-        }
-        let line = std::iter::once(program.to_string_lossy().into_owned())
-            .chain(args.iter().cloned())
-            .map(|w| quote(&w))
-            .collect::<Vec<_>>()
-            .join(" ");
-        let script = format!("{line}; echo; printf 'Press Enter to close this window. '; read _");
+        let (line, script) = sign_in_script(&program, args, search_path());
         #[cfg(target_os = "macos")]
         {
+            // Only the message for a missing terminal, elsewhere, shows the command line.
+            let _ = line;
             let apple = script.replace('\\', "\\\\").replace('"', "\\\"");
             Command::new("osascript")
                 .arg("-e")
@@ -573,6 +637,27 @@ pub fn open_sign_in(command: &str) -> Result<()> {
     }
 }
 
+/// The command line a terminal runs to sign in, and the whole script around it. The script
+/// sets PATH first: a terminal opened by an app started from the Dock or a desktop launcher
+/// has only the system folders, and tools such as Gemini CLI are scripts that need `node`
+/// from the same folders the tool was found in.
+#[cfg(not(windows))]
+fn sign_in_script(program: &Path, args: &[String], path: &OsString) -> (String, String) {
+    fn quote(word: &str) -> String {
+        format!("'{}'", word.replace('\'', "'\\''"))
+    }
+    let line = std::iter::once(program.to_string_lossy().into_owned())
+        .chain(args.iter().cloned())
+        .map(|w| quote(&w))
+        .collect::<Vec<_>>()
+        .join(" ");
+    let script = format!(
+        "PATH={}; export PATH; {line}; echo; printf 'Press Enter to close this window. '; read _",
+        quote(&path.to_string_lossy())
+    );
+    (line, script)
+}
+
 /// Test connection for a command line tool: run it with `--version` to show it is installed
 /// and, for Claude Code, ask whether someone is signed in.
 pub fn check(command: &str) -> Result<String> {
@@ -599,6 +684,13 @@ pub fn check(command: &str) -> Result<String> {
     {
         return Err(SignedOut.into());
     }
+    // `agy login --status` exits 1 when nobody is signed in.
+    if tool(command).as_deref() == Some("agy")
+        && let Ok((status, _)) = output(&program, &["login", "--status"], limit)
+        && status.code() == Some(1)
+    {
+        return Err(SignedOut.into());
+    }
     Ok(out.lines().next().unwrap_or("").trim().to_owned())
 }
 
@@ -610,7 +702,8 @@ mod tests {
     fn a_chosen_model_goes_to_each_tool_in_its_own_words() {
         assert_eq!(model_words(PRESETS[0].1, "opus"), vec!["--model", "opus"]);
         assert_eq!(model_words(PRESETS[1].1, "gpt-x"), vec!["-m", "gpt-x"]);
-        assert_eq!(model_words(PRESETS[2].1, " g "), vec!["-m", "g"]);
+        assert_eq!(model_words(PRESETS[2].1, " g "), vec!["--model", "g"]);
+        assert_eq!(model_words("gemini --yolo", "g"), vec!["-m", "g"]);
         assert!(model_words(PRESETS[0].1, "").is_empty());
         assert!(model_words("my-ai", "x").is_empty());
     }
@@ -623,9 +716,19 @@ mod tests {
             vec!["claude", "auth", "login"]
         );
         assert_eq!(sign_in_words("/usr/local/bin/gemini -y").unwrap().len(), 1);
+        assert_eq!(sign_in_words(PRESETS[2].1).unwrap(), vec!["agy", "login"]);
+        let agy = split(PRESETS[2].1);
+        assert_eq!(agy[3], "-p");
+        assert_eq!(agy[4], "Read the file {request_file} and do what it asks.");
         assert!(sign_in_words("my-ai --flag").is_none());
         assert!(looks_signed_out("Error: Not logged in. Please run /login"));
         assert!(looks_signed_out("401 Unauthorized"));
+        let retired = "An unexpected critical error occurred: This client is no longer supported for Gemini Code Assist for individuals. To continue using Gemini, please migrate to the Antigravity suite of products: https://antigravity.google";
+        assert!(google_sign_in_retired(retired));
+        assert!(google_sign_in_retired("error: UNSUPPORTED_CLIENT"));
+        assert!(!google_sign_in_retired(
+            "Error: Not logged in. Please run /login"
+        ));
         assert!(!looks_signed_out(
             "The AI tool took longer than 15 minutes and was stopped"
         ));
@@ -671,6 +774,118 @@ mod tests {
         assert_eq!(answer, "Renamed the label.");
         assert_eq!(streamed, "Renamed the label.\n");
         assert_eq!(changed.unwrap().title, "Renamed");
+    }
+
+    /// Runs the real Antigravity CLI preset on a blank label. Needs `agy` installed and
+    /// signed in: `cargo test --lib antigravity_end_to_end -- --ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn antigravity_end_to_end() {
+        let doc = LabelDocument::blank(50., 25.);
+        let mut streamed = String::new();
+        let result = run(
+            PRESETS[2].1,
+            "",
+            &doc,
+            "Add a text object that says HELLO in the middle of the label.",
+            &[],
+            "",
+            &mut |t| streamed.push_str(t),
+            &AtomicBool::new(false),
+        );
+        println!("output:\n{streamed}\nresult: {result:?}");
+        let (_, changed) = result.unwrap();
+        let changed = changed.expect("the label did not change");
+        assert!(serde_json::to_string(&changed).unwrap().contains("HELLO"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn the_sign_in_window_finds_node_next_to_the_tool() {
+        let dir = tempfile::tempdir().unwrap();
+        // A stand-in `gemini` that, like the real one, starts with `#!/usr/bin/env node`;
+        // the `node` here is only in the tool's own folder, not on the system PATH.
+        let node = dir.path().join("node");
+        std::fs::write(&node, "#!/bin/sh\necho signed in with node\n").unwrap();
+        let gemini = dir.path().join("gemini");
+        std::fs::write(&gemini, "#!/usr/bin/env node\n").unwrap();
+        for file in [&node, &gemini] {
+            std::fs::set_permissions(file, std::os::unix::fs::PermissionsExt::from_mode(0o755))
+                .unwrap();
+        }
+        let path =
+            std::env::join_paths([dir.path(), Path::new("/usr/bin"), Path::new("/bin")]).unwrap();
+        let (line, script) = sign_in_script(&gemini, &[], &path);
+        assert_eq!(line, format!("'{}'", gemini.display()));
+        let out = Command::new("/bin/sh")
+            .args(["-c", &script])
+            .env("PATH", "/usr/bin:/bin")
+            .stdin(Stdio::null())
+            .output()
+            .unwrap();
+        let out = String::from_utf8_lossy(&out.stdout);
+        assert!(out.contains("signed in with node"), "{out}");
+        assert!(out.contains("Press Enter to close this window."), "{out}");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_request_to_antigravity_signed_out_stops_at_once() {
+        let dir = tempfile::tempdir().unwrap();
+        // A stand-in `agy` that is signed out, and would hang like the real one otherwise.
+        let agy = dir.path().join("agy");
+        std::fs::write(
+            &agy,
+            "#!/bin/sh\nif [ \"$1 $2\" = 'login --status' ]; then exit 1; fi\nsleep 600\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(&agy, std::os::unix::fs::PermissionsExt::from_mode(0o755))
+            .unwrap();
+        let command = PRESETS[2].1.replacen("agy", &agy.display().to_string(), 1);
+        let started = Instant::now();
+        let error = run(
+            &command,
+            "",
+            &LabelDocument::blank(50., 25.),
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap_err();
+        assert!(error.is::<SignedOut>(), "{error}");
+        assert!(started.elapsed() < Duration::from_secs(20));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn gemini_cli_is_told_the_label_folder_is_trusted() {
+        // A stand-in that fails like Gemini CLI does in a folder nobody trusted.
+        let command = "sh -c \"cat > /dev/null; [ x$GEMINI_CLI_TRUST_WORKSPACE = xtrue ] && echo trusted || exit 55\"";
+        let doc = LabelDocument::blank(50., 25.);
+        let (answer, changed) = run(
+            command,
+            "",
+            &doc,
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &AtomicBool::new(false),
+        )
+        .unwrap();
+        assert_eq!(answer, "trusted");
+        assert!(changed.is_none());
+    }
+
+    #[test]
+    fn terminal_colors_are_removed_from_errors() {
+        assert_eq!(
+            strip_colors("\u{1b}[31mGemini CLI is not running\u{1b}[0m here"),
+            "Gemini CLI is not running here"
+        );
+        assert_eq!(strip_colors("plain [31m"), "plain [31m");
     }
 
     #[cfg(unix)]
@@ -756,6 +971,19 @@ mod tests {
         )
         .unwrap_err();
         assert!(failing.to_string().contains("nope"), "{failing}");
+        let colored = run(
+            "sh -c \"printf '\\033[31mnot trusted\\033[0m' >&2; exit 55\"",
+            "",
+            &doc,
+            "x",
+            &[],
+            "",
+            &mut |_| {},
+            &stop,
+        )
+        .unwrap_err()
+        .to_string();
+        assert!(colored.ends_with(" not trusted"), "{colored:?}");
         assert!(check("no-such-ai-tool-here").unwrap_err().is::<NotFound>());
     }
 }

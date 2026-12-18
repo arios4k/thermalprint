@@ -3671,8 +3671,8 @@ const ES: &[(&str, &str)] = &[
     ("Choose what you use", "Elige lo que usas"),
     ("Choose your AI app", "Elige tu app de IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex o Gemini CLI, con la sesión ya iniciada",
+        "Claude Code, Codex or Antigravity CLI, already signed in",
+        "Claude Code, Codex o Antigravity CLI, con la sesión ya iniciada",
     ),
     ("Close the AI assistant", "Cerrar el asistente de IA"),
     ("Command", "Comando"),
@@ -3998,6 +3998,10 @@ const ES: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "No has iniciado sesión en {name}. Pulsa Iniciar sesión, termina en la ventana que se abre y vuelve a enviar tu mensaje.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google ya no permite usar Gemini CLI con cuentas personales de Google, así que volver a iniciar sesión no servirá. Cambia a Antigravity CLI, su sustituto de Google, en Una app de IA en este equipo, o usa la tarjeta Gemini en los ajustes de IA con una clave de Google AI Studio.",
     ),
     ("Hide labels", "Ocultar nombres"),
     (
@@ -7515,8 +7519,8 @@ const DE: &[(&str, &str)] = &[
     ("Choose what you use", "Wähle, was du verwendest"),
     ("Choose your AI app", "Wähle deine KI-App"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex oder Gemini CLI, bereits angemeldet",
+        "Claude Code, Codex or Antigravity CLI, already signed in",
+        "Claude Code, Codex oder Antigravity CLI, bereits angemeldet",
     ),
     ("Close the AI assistant", "KI-Assistent schließen"),
     ("Command", "Befehl"),
@@ -7839,6 +7843,10 @@ const DE: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Du bist bei {name} nicht angemeldet. Drücke Anmelden, schließe die Anmeldung im geöffneten Fenster ab und sende deine Nachricht erneut.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google erlaubt Gemini CLI nicht mehr mit privaten Google-Konten, daher hilft erneutes Anmelden nicht. Wechsle unter Eine KI-App auf diesem Computer zu Antigravity CLI, dem Nachfolger von Google, oder nutze die Gemini-Karte in den KI-Einstellungen mit einem Schlüssel aus Google AI Studio.",
     ),
     ("Hide labels", "Namen ausblenden"),
     (
@@ -11446,8 +11454,8 @@ const FR: &[(&str, &str)] = &[
     ("Choose what you use", "Choisissez ce que vous utilisez"),
     ("Choose your AI app", "Choisissez votre app d’IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex ou Gemini CLI, déjà connecté",
+        "Claude Code, Codex or Antigravity CLI, already signed in",
+        "Claude Code, Codex ou Antigravity CLI, déjà connecté",
     ),
     ("Close the AI assistant", "Fermer l’assistant IA"),
     ("Command", "Commande"),
@@ -11773,6 +11781,10 @@ const FR: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Vous n’êtes pas connecté à {name}. Appuyez sur Se connecter, terminez dans la fenêtre qui s’ouvre, puis renvoyez votre message.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google ne permet plus d’utiliser Gemini CLI avec un compte Google personnel : se reconnecter n’y changera rien. Passez à Antigravity CLI, son remplaçant chez Google, dans Une app d’IA sur cet ordinateur, ou utilisez la carte Gemini dans les réglages IA avec une clé de Google AI Studio.",
     ),
     ("Hide labels", "Masquer les noms"),
     ("Hide the button labels", "Masquer les noms des boutons"),
@@ -15333,8 +15345,8 @@ const PT: &[(&str, &str)] = &[
     ("Choose what you use", "Escolha o que você usa"),
     ("Choose your AI app", "Escolha seu app de IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex ou Gemini CLI, já com login feito",
+        "Claude Code, Codex or Antigravity CLI, already signed in",
+        "Claude Code, Codex ou Antigravity CLI, já com login feito",
     ),
     ("Close the AI assistant", "Fechar o assistente de IA"),
     ("Command", "Comando"),
@@ -15660,6 +15672,10 @@ const PT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Você não entrou no {name}. Pressione Entrar, termine na janela que abrir e envie sua mensagem de novo.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "O Google não permite mais usar o Gemini CLI com contas pessoais do Google, então entrar de novo não resolve. Mude para o Antigravity CLI, o substituto do Google, em Um app de IA neste computador, ou use o cartão Gemini nas configurações de IA com uma chave do Google AI Studio.",
     ),
     ("Hide labels", "Ocultar nomes"),
     ("Hide the button labels", "Ocultar os nomes dos botões"),
@@ -19253,8 +19269,8 @@ const IT: &[(&str, &str)] = &[
     ("Choose what you use", "Scegli cosa usi"),
     ("Choose your AI app", "Scegli la tua app di IA"),
     (
-        "Claude Code, Codex or Gemini CLI, already signed in",
-        "Claude Code, Codex o Gemini CLI, con accesso già effettuato",
+        "Claude Code, Codex or Antigravity CLI, already signed in",
+        "Claude Code, Codex o Antigravity CLI, con accesso già effettuato",
     ),
     ("Close the AI assistant", "Chiudi l’assistente IA"),
     ("Command", "Comando"),
@@ -19583,6 +19599,10 @@ const IT: &[(&str, &str)] = &[
     (
         "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
         "Non hai effettuato l’accesso a {name}. Premi Accedi, completa l’accesso nella finestra che si apre, poi invia di nuovo il messaggio.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google non consente più di usare Gemini CLI con account Google personali, quindi accedere di nuovo non serve. Passa ad Antigravity CLI, il sostituto di Google, in Un’app di IA su questo computer, oppure usa la scheda Gemini nelle impostazioni IA con una chiave di Google AI Studio.",
     ),
     ("Hide labels", "Nascondi nomi"),
     ("Hide the button labels", "Nascondi i nomi dei pulsanti"),
