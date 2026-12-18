@@ -65,6 +65,7 @@
         <p>GitHub Copilot joins the AI assistant.</p>
         <ul>
           <li>An AI app on this computer now offers GitHub Copilot, with its own sign-in and model choice. ThermalPrint explains when Copilot isn't signed in, when the account or organization can't use Copilot CLI or MCP servers, and leaves out classic GitHub tokens that Copilot refuses.</li>
+          <li>On Linux, a GitHub Copilot Snap package, which is sealed off and can't reach ThermalPrint, is reported at Connect with the command to install GitHub's own Copilot CLI, and GitHub's own is used when both are installed. A used-up monthly Copilot allowance is explained in plain words.</li>
         </ul>
       </description>
     </release>
