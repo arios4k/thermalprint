@@ -1,0 +1,143 @@
+<!--
+title: Set up Claude Code, Codex, Antigravity, or Copilot
+group: Start here
+summary: Install an AI command line app, make sure every program on your computer can find it, sign in, and connect it to ThermalPrint so it works the very first time.
+-->
+<div class="callout spotlight"><p><strong>Use the AI plan you already pay for, with no API key.</strong> If you have Claude Pro or Max, a ChatGPT plan, a Google account, or GitHub Copilot, ThermalPrint's <a href="ai-assistant.html">AI assistant</a> can use that AI through its command line app: <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity CLI</strong>, or <strong>GitHub Copilot CLI</strong>. This page walks you through it from the start, so that <strong>Connect</strong> works the very first time.</p></div>
+<p>An AI command line app is a program you start by typing its name, such as <code>claude</code>, in a terminal. ThermalPrint starts it the same way, by name, so the most important thing is that the name works from <em>everywhere</em> on your computer, not just from the terminal you installed it in. The steps below make sure of that.</p>
+<div class="callout note"><p><strong>Why this is the first choice.</strong> An AI app on your computer uses the plan you already pay for, so there is nothing extra to pay and no key to create or keep safe. An API key is the other way: it is billed separately for each request, even if you pay for a chat plan, but needs nothing installed and answers word by word. See <a href="ai-assistant.html#which">Which to choose</a> for a side-by-side comparison.</p></div>
+
+<h2 id="five-steps">The five steps that make it work the first time</h2>
+<p>Do them in this order. Each one takes a minute or two, and skipping one is the usual reason <strong>Connect</strong> says it can't find the app.</p>
+<ol>
+  <li><strong>Install the app</strong> with its official command, in a terminal. The commands for each app and system are <a href="#install">below</a>.</li>
+  <li><strong>Close that terminal, open a new one, and check the app.</strong> Type its name followed by <code>--version</code>, for example <code>claude --version</code>, and press <kbd>Enter</kbd>. You should see a version number. If you see “command not found” or “is not recognized”, the app's folder isn't on your system's list of program folders yet: fix it with <a href="#visible">Make the command visible everywhere</a> before going on.</li>
+  <li><strong>Sign in, in the terminal, and ask one question.</strong> Run the app's sign-in command and finish in your browser, then try one quick question (each app's commands are below). If it answers, the app and your account are ready.</li>
+  <li><strong>Quit ThermalPrint completely and open it again</strong>, if it was open while you installed the app. Closing the window with <strong>×</strong> is not enough when background printing is on, because ThermalPrint keeps running in the tray. Use <strong>☰ → Quit</strong> instead. See <a href="#quit">Why and how to quit ThermalPrint</a>.</li>
+  <li><strong>Connect it in ThermalPrint.</strong> Open the Label Designer, press <strong>Ask AI</strong>, then <strong>Set up an AI service…</strong> (or ⚙ in the AI panel). Choose <strong>An AI app on this computer</strong>, pick your app, and press <strong>Connect</strong>. When it says <strong>Found …</strong> with the app's version and <strong>The AI assistant is ready</strong>, close the window: the chat is on.</li>
+</ol>
+<div class="callout tip"><p>Steps 2 and 3 are the test that matters. If the app's name works in a <em>new</em> terminal and it answers a question there, ThermalPrint will find it too once you have quit and reopened ThermalPrint.</p></div>
+
+<h2 id="terminal">Open a terminal</h2>
+<ul>
+  <li><strong>Windows 11:</strong> right-click the Start button and choose <strong>Terminal</strong> (or search for <strong>PowerShell</strong>). The commands on this page are for PowerShell; the prompt starts with <code>PS</code>. You don't need to run it as administrator.</li>
+  <li><strong>macOS:</strong> press <kbd>⌘ Command</kbd>+<kbd>Space</kbd>, type <strong>Terminal</strong>, and press <kbd>Enter</kbd>.</li>
+  <li><strong>Linux:</strong> press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> on most desktops, or open <strong>Terminal</strong> from the app menu.</li>
+</ul>
+<p>To run a command, paste it into the terminal and press <kbd>Enter</kbd>. A “new terminal” means closing the terminal window completely and opening it again, so that it reads the updated list of program folders.</p>
+
+<h2 id="install">Install and sign in to each app</h2>
+<p>Pick the app that goes with the AI plan you have. Use the official installer when you can: it puts the app in a folder that ThermalPrint always checks on macOS and Linux.</p>
+
+<h3 id="claude-code">Claude Code (Claude Pro, Max, Team, or Enterprise)</h3>
+<p>You need a Claude plan that includes Claude Code (Pro, Max, Team, or Enterprise) or a Claude Console account. The free Claude.ai plan doesn't include it.</p>
+<table>
+  <tr><th>System</th><th>Install command</th></tr>
+  <tr><td>macOS and Linux</td><td><code>curl -fsSL https://claude.ai/install.sh | bash</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>irm https://claude.ai/install.ps1 | iex</code></td></tr>
+  <tr><td>Other ways</td><td>Homebrew: <code>brew install --cask claude-code</code>. Windows: <code>winget install Anthropic.ClaudeCode</code>.</td></tr>
+</table>
+<ol>
+  <li><strong>Check, in a new terminal:</strong> <code>claude --version</code></li>
+  <li><strong>Sign in:</strong> <code>claude auth login</code> (or just run <code>claude</code> and follow the prompts). Your browser opens; approve the sign-in. <code>claude auth status</code> shows whether you're signed in.</li>
+  <li><strong>Try it:</strong> <code>claude -p "Say hello"</code></li>
+</ol>
+<p>The official installer puts <code>claude</code> in <code>~/.local/bin</code> on macOS and Linux, and in <code>%USERPROFILE%\.local\bin</code> on Windows.</p>
+
+<h3 id="codex">Codex (ChatGPT plan)</h3>
+<p>You need a ChatGPT plan that includes Codex, such as Plus, Pro, Business, or Enterprise, or an OpenAI API key.</p>
+<table>
+  <tr><th>System</th><th>Install command</th></tr>
+  <tr><td>macOS and Linux</td><td><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code></td></tr>
+  <tr><td>Other ways</td><td>Homebrew: <code>brew install --cask codex</code>. Any system with Node.js: <code>npm install -g @openai/codex</code>.</td></tr>
+</table>
+<ol>
+  <li><strong>Check, in a new terminal:</strong> <code>codex --version</code></li>
+  <li><strong>Sign in:</strong> <code>codex login</code>, and choose <strong>Sign in with ChatGPT</strong> in your browser.</li>
+  <li><strong>Try it:</strong> <code>codex exec "Say hello"</code></li>
+</ol>
+<p>The official installer puts <code>codex</code> in <code>~/.local/bin</code> on macOS and Linux and adds that folder to your terminal's settings.</p>
+
+<h3 id="antigravity">Antigravity CLI (Google account)</h3>
+<p>Antigravity CLI (<code>agy</code>) works with your Google account. It replaces Gemini CLI, which Google no longer serves to personal Google accounts since June 2026.</p>
+<table>
+  <tr><th>System</th><th>Install command</th></tr>
+  <tr><td>macOS and Linux</td><td><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>irm https://antigravity.google/cli/install.ps1 | iex</code></td></tr>
+</table>
+<ol>
+  <li><strong>Check, in a new terminal:</strong> <code>agy --version</code></li>
+  <li><strong>Sign in:</strong> <code>agy login</code>, and approve it in your browser. <code>agy login --status</code> shows whether you're signed in.</li>
+  <li><strong>Try it:</strong> run <code>agy</code> once and answer its first-time questions (colors and trusting the folder), then ask it something.</li>
+</ol>
+<p>The installer puts <code>agy</code> in <code>~/.local/bin</code> on macOS and Linux.</p>
+
+<h3 id="copilot">GitHub Copilot CLI (Copilot plan)</h3>
+<p>You need a GitHub account with GitHub Copilot. If Copilot comes from your work or school, the organization must allow Copilot CLI and MCP servers.</p>
+<table>
+  <tr><th>System</th><th>Install command</th></tr>
+  <tr><td>macOS and Linux</td><td><code>curl -fsSL https://gh.io/copilot-install | bash</code>, or Homebrew: <code>brew install --cask copilot-cli</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>winget install GitHub.Copilot</code></td></tr>
+  <tr><td>Any system with Node.js 22 or later</td><td><code>npm install -g @github/copilot</code></td></tr>
+</table>
+<ol>
+  <li><strong>Check, in a new terminal:</strong> <code>copilot --version</code></li>
+  <li><strong>Sign in:</strong> <code>copilot login</code>, and approve it in your browser. On Linux without a password store, it asks whether to save the sign-in in a file; answer <kbd>y</kbd>.</li>
+  <li><strong>Try it:</strong> <code>copilot -p "Say hello"</code></li>
+</ol>
+<div class="callout warning"><p><strong>On Linux, don't use a Snap of an AI app</strong> (such as <code>copilot-cli</code> from the Snap Store). A Snap is sealed off from other programs and can't reach ThermalPrint. Remove it, for example with <code>sudo snap remove copilot-cli</code>, and install the app with one of the commands above. ThermalPrint tells you when it finds one.</p></div>
+
+<h2 id="visible">Make the command visible everywhere</h2>
+<p>Every system keeps a list of folders where it looks for programs, called the <strong>PATH</strong>. When you type <code>claude</code>, the system looks through those folders. Installers add their folder to that list, but <strong>programs that are already open keep the old list</strong> until they are started again. That is why a terminal you opened before installing says “not found”, and why ThermalPrint may not see a new app until you quit it and open it again.</p>
+<h3 id="where-thermalprint-looks">Where ThermalPrint looks</h3>
+<table>
+  <tr><th>System</th><th>Folders ThermalPrint checks</th></tr>
+  <tr><td>macOS and Linux</td><td>The PATH it was started with; the PATH your terminal sets up (ThermalPrint reads your terminal's settings, such as <code>.zshrc</code> or <code>.bashrc</code>, the first time it looks for an AI app after it opens); and always <code>~/.local/bin</code>, <code>~/.npm-global/bin</code>, <code>/opt/homebrew/bin</code>, and <code>/usr/local/bin</code>.</td></tr>
+  <tr><td>Windows</td><td>The PATH Windows gave ThermalPrint when it opened. A folder an installer adds later is seen only after ThermalPrint is quit and opened again.</td></tr>
+</table>
+<p>So on macOS and Linux, an app installed with its official installer or Homebrew is found at once. An app installed with npm through a version manager such as nvm, or into a folder you added to your terminal settings, is found after you quit and reopen ThermalPrint. On Windows, always quit and reopen ThermalPrint after installing.</p>
+<h3 id="fix-path">If a new terminal says “not found”</h3>
+<p>The installer didn't add its folder to the PATH. Add it yourself:</p>
+<ul>
+  <li><strong>macOS</strong> (the terminal uses zsh): run <code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zprofile</code>, then open a new terminal.</li>
+  <li><strong>Linux</strong> (most terminals use bash): run <code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc</code>, then open a new terminal. If you installed with npm, use the folder that <code>npm prefix -g</code> shows, followed by <code>/bin</code>.</li>
+  <li><strong>Windows 11:</strong> open <strong>Start</strong>, search for <strong>Edit environment variables for your account</strong>, select <strong>Path</strong>, press <strong>Edit… → New</strong>, and add the app's folder: <code>%USERPROFILE%\.local\bin</code> for Claude Code, or the folder that <code>npm prefix -g</code> shows for npm installs (usually <code>%APPDATA%\npm</code>). Press <strong>OK</strong> in every window, then open a new terminal.</li>
+</ul>
+<p>Check again with <code>--version</code> in the new terminal. When it works there, quit and reopen ThermalPrint.</p>
+
+<h2 id="quit">Why and how to quit ThermalPrint</h2>
+<p>ThermalPrint reads the list of program folders when it starts, and on macOS and Linux it reads your terminal's settings the first time it looks for an AI app. If you install an AI app, or fix the PATH, while ThermalPrint is open, it keeps using the old list. Starting it again makes it read the new one.</p>
+<ul>
+  <li><strong>Quit, don't just close.</strong> Open the main menu <strong>☰</strong> at the top of the sidebar and choose <strong>Quit</strong>. If background printing is on, the window's <strong>×</strong> only hides ThermalPrint in the tray (the menu bar on a Mac), so it keeps running with the old list. You can also right-click the ThermalPrint icon in the tray and choose <strong>Quit</strong>. On a Mac, <kbd>⌘</kbd>+<kbd>Q</kbd> quits.</li>
+  <li><strong>Open ThermalPrint again</strong> from the Start menu, the Dock, Applications, or your app menu.</li>
+  <li><strong>Windows, if it's still not found:</strong> sign out of Windows and back in (or restart the computer). Apps opened from the Start menu get their PATH from Windows itself, which sometimes picks up a change only after you sign in again.</li>
+</ul>
+
+<h2 id="full-path">If it still isn't found: give the full path</h2>
+<p>This always works, whatever the PATH says. Find where the app is, and put that full location in ThermalPrint:</p>
+<ol>
+  <li>In a terminal where the app works, ask where it is: <code>command -v claude</code> on macOS and Linux, or <code>(Get-Command claude).Source</code> in PowerShell on Windows. Use your app's name in place of <code>claude</code>. Copy the line it shows, such as <code>/Users/you/.local/bin/claude</code> or <code>C:\Users\you\.local\bin\claude.exe</code>.</li>
+  <li>In ThermalPrint's <strong>AI settings</strong>, select your AI app, open <strong>Advanced</strong>, and replace the first word of the <strong>Command</strong> (for example <code>claude</code>) with the full path you copied. If the path has spaces, put it in double quotes.</li>
+  <li>Press <strong>Connect</strong> again.</li>
+</ol>
+
+<h2 id="several">Set up several AIs and switch with a few clicks</h2>
+<p>You can keep as many AI setups as you like, for example Claude Code for everyday labels, Codex as a second opinion, and a Gemini key or a local Ollama model as a backup, and switch between them at any time.</p>
+<ol>
+  <li><strong>Add each one once.</strong> In <strong>AI settings</strong>, press <strong>Add another AI</strong>, choose the kind of AI (for another command line app, choose <strong>An AI app on this computer</strong> again and pick a different app), and press <strong>Connect</strong>. Each setup appears in <strong>Your AI services</strong> on the left, with ✓ when it is connected and ready.</li>
+  <li><strong>Switch from the AI panel.</strong> As soon as two or more setups are ready, a list appears at the top of the AI panel. Open it and pick another AI: the next request goes to that one. No need to open settings or connect again.</li>
+  <li><strong>Or switch in AI settings:</strong> select a setup on the left and press <strong>Use this AI in the assistant</strong>. The one in use is marked <strong>used by the assistant</strong>.</li>
+</ol>
+<p>Each setup keeps its own model, key, and command, so switching back and forth never loses your settings. To delete a setup, select it and press <strong>Remove this AI</strong>; its key is deleted from your system's password store.</p>
+
+<h2 id="problems">If Connect shows a message</h2>
+<table>
+  <tr><th>The message says</th><th>What to do</th></tr>
+  <tr><td>ThermalPrint couldn't find the AI app</td><td>Check it with <code>--version</code> in a new terminal (<a href="#five-steps">step 2</a>). If that works, <a href="#quit">quit ThermalPrint</a> with ☰ → Quit and open it again. If it still isn't found, <a href="#full-path">give the full path</a>.</td></tr>
+  <tr><td>You're not signed in to …</td><td>Press <strong>Sign in…</strong> in AI settings, or run the app's sign-in command in a terminal, finish in your browser, and press <strong>Connect</strong> again.</td></tr>
+  <tr><td>ThermalPrint couldn't start the AI app</td><td>Run the app in a terminal to see its own error, for example a missing Node.js for apps installed with npm, then press <strong>Connect</strong> again.</td></tr>
+  <tr><td>The app is installed as a Snap package</td><td>Remove the Snap and install the app with its official installer or npm (<a href="#copilot">see above</a>).</td></tr>
+  <tr><td>Works in the terminal, but ThermalPrint is the Snap version</td><td>The Snap version of ThermalPrint can't start programs installed outside it. Use a key instead, or install ThermalPrint from <a href="install.html">APT or Fedora</a>.</td></tr>
+</table>
+<p>For everything else about the assistant, such as choosing a model, attaching files, and voice typing, see <a href="ai-assistant.html">AI assistant in the Label Designer</a>.</p>
