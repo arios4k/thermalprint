@@ -61,7 +61,7 @@ summary: Conecte su propia IA (Claude, ChatGPT, Gemini, Grok, un modelo local o 
 <p>Si ya usa una herramienta de IA de línea de comandos y tiene la sesión iniciada, ThermalPrint puede usarla con su plan actual, sin clave de API. La herramienta edita la etiqueta mediante el servidor MCP de ThermalPrint.</p>
 <ol>
   <li>Instale la herramienta y inicie sesión en ella: pulse <strong>Iniciar sesión…</strong> en la ventana, que abre una terminal con el inicio de sesión de la herramienta, o ábrala usted una vez en una terminal. La ventana también tiene enlaces a la página de instalación de cada herramienta.</li>
-  <li>Elija <strong>Una app de IA en este equipo</strong>, seleccione <strong>Claude Code</strong>, <strong>Codex</strong> o <strong>Gemini CLI</strong> y pulse <strong>Conectar</strong>. ThermalPrint comprueba que la herramienta arranca.</li>
+  <li>Elija <strong>Una app de IA en este equipo</strong>, seleccione <strong>Claude Code</strong>, <strong>Codex</strong> o <strong>Gemini CLI</strong> y pulse <strong>Conectar</strong>. ThermalPrint busca la herramienta donde la encontraría su terminal, también si abrió ThermalPrint desde el Dock o un lanzador del escritorio, comprueba que arranca y, para Claude Code, que ha iniciado sesión.</li>
 </ol>
 <p>Las herramientas de línea de comandos responden al terminar y no palabra por palabra, y cada petición vuelve a iniciar la herramienta, así que son más lentas que una conexión directa. La versión Snap no puede iniciar programas instalados fuera del Snap: en ese caso, use una clave o instale ThermalPrint desde <a href="install.html">APT o Fedora</a>.</p>
 <h3 id="advanced">Elegir el modelo y ajustes avanzados</h3>
@@ -112,6 +112,7 @@ summary: Conecte su propia IA (Claude, ChatGPT, Gemini, Grok, un modelo local o 
   <tr><td>Su cuenta no tiene crédito o llegó a su límite</td><td>Añada créditos o un método de pago en el sitio web del servicio, o espere a que se restablezca el límite.</td></tr>
   <tr><td>No se encontró el modelo</td><td>Abra Ajustes de IA y elija en la lista Modelo uno que ofrezca su cuenta.</td></tr>
   <tr><td>ThermalPrint no pudo conectar con el servicio</td><td>Compruebe su conexión a internet. Para Ollama o LM Studio, asegúrese de que el programa y su servidor están en marcha.</td></tr>
+  <tr><td>ThermalPrint no pudo encontrar la app de IA</td><td>Instale la herramienta, o abra <strong>Avanzado</strong> y ponga la ruta completa de la herramienta (por ejemplo <code>/Users/usted/.local/bin/claude</code>) al principio del comando, y vuelva a pulsar Conectar.</td></tr>
   <tr><td>ThermalPrint no pudo iniciar la app de IA</td><td>Instale la herramienta y vuelva a pulsar Conectar. Si el mensaje dice que no ha iniciado sesión, pulse <strong>Iniciar sesión</strong> y termine en la ventana que se abre.</td></tr>
   <tr><td>No se grabó ningún sonido</td><td>Permita el micrófono para ThermalPrint en los ajustes de privacidad del sistema y compruebe el dispositivo de entrada en sus ajustes de sonido.</td></tr>
 </table></div>

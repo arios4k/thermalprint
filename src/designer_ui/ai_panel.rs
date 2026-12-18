@@ -1657,7 +1657,13 @@ fn test_provider(p: &Provider) -> Result<(String, Vec<String>), String> {
         }
         return ai::command_line::check(&p.command)
             .map(|version| (crate::i18n::trf!("Found {tool}. The AI assistant is ready.", tool = if version.is_empty() { p.name.clone() } else { version }), vec![]))
-            .map_err(|_| crate::i18n::trf!("ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.", name = p.name));
+            .map_err(|e| if e.is::<ai::command_line::SignedOut>() {
+                crate::i18n::trf!("You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.", name = p.name)
+            } else if e.is::<ai::command_line::NotFound>() {
+                ai::explain(&e, p)
+            } else {
+                crate::i18n::trf!("ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.", name = p.name)
+            });
     }
     if p.kind.needs_key() && ai::keys::load(&p.id).is_none() {
         return Err(crate::i18n::tr("Paste your key first.").into());

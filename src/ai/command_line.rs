@@ -8,12 +8,40 @@ use crate::design::LabelDocument;
 use anyhow::{Context, Result, anyhow, bail, ensure};
 use serde_json::json;
 use std::{
-    io::{BufRead, BufReader, Write},
+    ffi::OsString,
+    io::{BufRead, BufReader, Read, Write},
     path::{Path, PathBuf},
-    process::{Command, Stdio},
-    sync::atomic::{AtomicBool, Ordering},
+    process::{Child, Command, ExitStatus, Stdio},
+    sync::{
+        OnceLock,
+        atomic::{AtomicBool, Ordering},
+    },
     time::{Duration, Instant},
 };
+
+/// The AI tool's program isn't installed, or isn't where its command says.
+#[derive(Debug)]
+pub struct NotFound(pub PathBuf);
+
+impl std::fmt::Display for NotFound {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "Cannot find {}", self.0.display())
+    }
+}
+
+impl std::error::Error for NotFound {}
+
+/// The AI tool says nobody is signed in to it.
+#[derive(Debug)]
+pub struct SignedOut;
+
+impl std::fmt::Display for SignedOut {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("The AI tool is not signed in")
+    }
+}
+
+impl std::error::Error for SignedOut {}
 
 /// Ready-made commands for the common tools. `{mcp_config}` is a file that connects
 /// ThermalPrint's MCP server, `{thermalprint}` is the ThermalPrint command and `{label}` is
@@ -101,27 +129,135 @@ fn fill(word: &str, values: &[(&str, &Path)]) -> String {
     word
 }
 
-/// Find a program on PATH the way a terminal would, including `.cmd` scripts on Windows.
+/// Where AI tools are looked for: PATH, then the PATH a terminal gets and the folders their
+/// installers use. Apps started from Finder, the Dock or a desktop launcher get only the
+/// system folders, so a tool installed by Homebrew, npm or its own installer is missing there.
+fn search_path() -> &'static OsString {
+    static PATH: OnceLock<OsString> = OnceLock::new();
+    PATH.get_or_init(|| {
+        let own = std::env::var_os("PATH").unwrap_or_default();
+        let mut dirs: Vec<PathBuf> = std::env::split_paths(&own).collect();
+        #[cfg(unix)]
+        {
+            if let Some(shell) = login_shell_path() {
+                dirs.extend(std::env::split_paths(&shell));
+            }
+            if let Some(home) = std::env::var_os("HOME").map(PathBuf::from) {
+                dirs.extend([home.join(".local/bin"), home.join(".npm-global/bin")]);
+            }
+            dirs.extend(["/opt/homebrew/bin", "/usr/local/bin"].map(PathBuf::from));
+        }
+        let mut seen = std::collections::HashSet::new();
+        dirs.retain(|dir| seen.insert(dir.clone()));
+        std::env::join_paths(dirs).unwrap_or(own)
+    })
+}
+
+/// The PATH the person's login shell sets up, which is where version managers such as nvm
+/// put the tools they install. Interactive so that `.zshrc` and `.bashrc` run too.
+#[cfg(unix)]
+fn login_shell_path() -> Option<OsString> {
+    // Shell start-up files may print their own text first.
+    const MARK: &str = "__THERMALPRINT_PATH__";
+    let shell = std::env::var_os("SHELL")
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "/bin/sh".into());
+    let mut child = Command::new(shell)
+        .args(["-i", "-l", "-c", &format!("printf '{MARK}%s' \"$PATH\"")])
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .ok()?;
+    let (status, out) = finish(&mut child, Duration::from_secs(3)).ok()?;
+    let path = out.rsplit_once(MARK)?.1.trim();
+    (status.success() && !path.is_empty()).then(|| path.into())
+}
+
+/// Find a program the way a terminal would, including `.cmd` scripts on Windows.
 fn resolve(program: &str) -> PathBuf {
     let path = Path::new(program);
-    if path.components().count() > 1 || !cfg!(windows) {
+    if path.components().count() > 1 {
         return path.to_path_buf();
     }
-    if path.extension().is_some() {
-        return path.to_path_buf();
+    let names: Vec<String> = if cfg!(windows) && path.extension().is_none() {
+        ["exe", "cmd", "bat"]
+            .iter()
+            .map(|ext| format!("{program}.{ext}"))
+            .collect()
+    } else {
+        vec![program.to_owned()]
+    };
+    std::env::split_paths(search_path())
+        .flat_map(|dir| names.iter().map(move |name| dir.join(name)))
+        .find(|candidate| candidate.is_file())
+        .unwrap_or_else(|| path.to_path_buf())
+}
+
+/// A command that starts `program`, through `cmd.exe` for Windows scripts, with the PATH
+/// it was found on so that tools started by a script (such as `node`) are found too.
+fn tool_command(program: &Path) -> Command {
+    let script = program
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("cmd") || e.eq_ignore_ascii_case("bat"));
+    let mut process = if script {
+        let mut c = Command::new("cmd.exe");
+        c.arg("/D").arg("/C").arg(program);
+        c
+    } else {
+        Command::new(program)
+    };
+    process.env("PATH", search_path());
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        process.creation_flags(CREATE_NO_WINDOW);
     }
-    let dirs = std::env::var_os("PATH")
-        .map(|p| std::env::split_paths(&p).collect::<Vec<_>>())
-        .unwrap_or_default();
-    for dir in dirs {
-        for ext in ["exe", "cmd", "bat"] {
-            let candidate = dir.join(format!("{program}.{ext}"));
-            if candidate.is_file() {
-                return candidate;
+    process
+}
+
+fn spawn_error(program: &Path, error: std::io::Error) -> anyhow::Error {
+    if error.kind() == std::io::ErrorKind::NotFound {
+        anyhow::Error::new(NotFound(program.to_path_buf()))
+    } else {
+        anyhow!(
+            "Cannot start {}: {error}. Check that it runs in a terminal, or give its full path in AI settings",
+            program.display()
+        )
+    }
+}
+
+/// Wait up to `limit` for a started program and return how it ended and its output.
+fn finish(child: &mut Child, limit: Duration) -> Result<(ExitStatus, String)> {
+    let started = Instant::now();
+    loop {
+        if let Some(status) = child.try_wait()? {
+            let mut out = String::new();
+            if let Some(mut stdout) = child.stdout.take() {
+                let _ = stdout.read_to_string(&mut out);
             }
+            return Ok((status, out));
         }
+        if started.elapsed() > limit {
+            let _ = child.kill();
+            let _ = child.wait();
+            bail!("did not answer within {} seconds", limit.as_secs());
+        }
+        std::thread::sleep(Duration::from_millis(50));
     }
-    path.to_path_buf()
+}
+
+/// Run `program` with `args` and return how it ended and its output.
+fn output(program: &Path, args: &[&str], limit: Duration) -> Result<(ExitStatus, String)> {
+    let mut child = tool_command(program)
+        .args(args)
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|e| spawn_error(program, e))?;
+    finish(&mut child, limit).with_context(|| format!("{}", program.display()))
 }
 
 /// The request as the command line tool reads it.
@@ -201,35 +337,14 @@ pub fn run(
         args.len()
     };
     args.splice(at..at, model_words(command, model));
-    let script = program
-        .extension()
-        .is_some_and(|e| e.eq_ignore_ascii_case("cmd") || e.eq_ignore_ascii_case("bat"));
-    let mut process = if script {
-        let mut c = Command::new("cmd.exe");
-        c.arg("/D").arg("/C").arg(&program).args(&args);
-        c
-    } else {
-        let mut c = Command::new(&program);
-        c.args(&args);
-        c
-    };
-    process
+    let mut child = tool_command(&program)
+        .args(&args)
         .current_dir(dir.path())
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        process.creation_flags(CREATE_NO_WINDOW);
-    }
-    let mut child = process.spawn().map_err(|e| {
-        anyhow!(
-            "Cannot start {}: {e}. Install the tool and sign in to it in a terminal first, or give its full path in AI settings",
-            program.display()
-        )
-    })?;
+        .stderr(Stdio::piped())
+        .spawn()
+        .map_err(|e| spawn_error(&program, e))?;
     // Attached files are copied next to the label, where the tool may read them.
     let folder = dir.path().join("attachments");
     let mut files = Vec::new();
@@ -315,9 +430,8 @@ pub fn run(
     Ok((answer.trim().to_owned(), changed))
 }
 
-/// The command that signs in to a known AI tool, for a terminal window. Codex has a
-/// login command; Claude Code and Gemini CLI ask to sign in when they first start
-/// (and Claude Code takes `/login` later).
+/// The command that signs in to a known AI tool, for a terminal window. Claude Code and
+/// Codex have a login command; Gemini CLI asks to sign in when it first starts.
 pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
     let words = split(command);
     let program = words.first()?.clone();
@@ -327,7 +441,8 @@ pub fn sign_in_words(command: &str) -> Option<Vec<String>> {
         .to_lowercase();
     match name.as_str() {
         "codex" => Some(vec![program, "login".into()]),
-        "claude" | "gemini" => Some(vec![program]),
+        "claude" => Some(vec![program, "auth".into(), "login".into()]),
+        "gemini" => Some(vec![program]),
         _ => None,
     }
 }
@@ -458,7 +573,8 @@ pub fn open_sign_in(command: &str) -> Result<()> {
     }
 }
 
-/// Test connection for a command line tool: run it with `--version` to show it is installed.
+/// Test connection for a command line tool: run it with `--version` to show it is installed
+/// and, for Claude Code, ask whether someone is signed in.
 pub fn check(command: &str) -> Result<String> {
     let words = split(command);
     ensure!(
@@ -466,52 +582,24 @@ pub fn check(command: &str) -> Result<String> {
         "Enter the command that runs the AI tool in AI settings"
     );
     let program = resolve(&words[0]);
-    let script = program
-        .extension()
-        .is_some_and(|e| e.eq_ignore_ascii_case("cmd") || e.eq_ignore_ascii_case("bat"));
-    let mut process = if script {
-        let mut c = Command::new("cmd.exe");
-        c.arg("/D").arg("/C").arg(&program);
-        c
-    } else {
-        Command::new(&program)
-    };
-    process
-        .arg("--version")
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    #[cfg(windows)]
+    let limit = Duration::from_secs(30);
+    let (status, out) = output(&program, &["--version"], limit)?;
+    ensure!(
+        status.success(),
+        "{} --version stopped with {status}",
+        program.display()
+    );
+    // Versions without `auth status` answer with something other than this JSON.
+    if tool(command).as_deref() == Some("claude")
+        && let Ok((_, answer)) = output(&program, &["auth", "status"], limit)
+        && serde_json::from_str::<serde_json::Value>(&answer)
+            .ok()
+            .and_then(|status| status["loggedIn"].as_bool())
+            == Some(false)
     {
-        use std::os::windows::process::CommandExt;
-        process.creation_flags(0x0800_0000);
+        return Err(SignedOut.into());
     }
-    let mut child = process.spawn().map_err(|e| {
-        anyhow!(
-            "Cannot start {}: {e}. Install the tool and sign in to it in a terminal first, or give its full path",
-            program.display()
-        )
-    })?;
-    let started = Instant::now();
-    loop {
-        if let Some(status) = child.try_wait()? {
-            let mut out = String::new();
-            if let Some(mut stdout) = child.stdout.take() {
-                let _ = std::io::Read::read_to_string(&mut stdout, &mut out);
-            }
-            ensure!(
-                status.success(),
-                "{} --version stopped with {status}",
-                program.display()
-            );
-            return Ok(out.lines().next().unwrap_or("").trim().to_owned());
-        }
-        if started.elapsed() > Duration::from_secs(30) {
-            let _ = child.kill();
-            bail!("{} did not answer within 30 seconds", program.display());
-        }
-        std::thread::sleep(Duration::from_millis(50));
-    }
+    Ok(out.lines().next().unwrap_or("").trim().to_owned())
 }
 
 #[cfg(test)]
@@ -530,7 +618,10 @@ mod tests {
     #[test]
     fn known_tools_have_a_sign_in_and_errors_that_need_one_are_recognised() {
         assert_eq!(sign_in_words(PRESETS[1].1).unwrap()[1], "login");
-        assert_eq!(sign_in_words(PRESETS[0].1).unwrap(), vec!["claude"]);
+        assert_eq!(
+            sign_in_words(PRESETS[0].1).unwrap(),
+            vec!["claude", "auth", "login"]
+        );
         assert_eq!(sign_in_words("/usr/local/bin/gemini -y").unwrap().len(), 1);
         assert!(sign_in_words("my-ai --flag").is_none());
         assert!(looks_signed_out("Error: Not logged in. Please run /login"));
@@ -584,6 +675,59 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
+    fn a_bare_tool_name_is_found_outside_the_apps_own_path() {
+        let found = resolve("sh");
+        assert!(found.is_absolute(), "{}", found.display());
+        assert_eq!(
+            resolve("no-such-ai-tool-here"),
+            PathBuf::from("no-such-ai-tool-here")
+        );
+        assert_eq!(resolve("/opt/x/claude"), PathBuf::from("/opt/x/claude"));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn connect_reports_claude_code_signed_out_only_when_it_says_so() {
+        let dir = tempfile::tempdir().unwrap();
+        // A stand-in `claude` whose `auth status` answer is the second argument's file.
+        let claude = dir.path().join("claude");
+        let answer = dir.path().join("answer");
+        std::fs::write(
+            &claude,
+            format!(
+                "#!/bin/sh\nif [ \"$1\" = --version ]; then echo '9.9.9 (Claude Code)'; else cat '{}'; fi\n",
+                answer.display()
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&claude, std::os::unix::fs::PermissionsExt::from_mode(0o755))
+            .unwrap();
+        let command = format!("{} -p", claude.display());
+        for (status, signed_out) in [
+            (r#"{"loggedIn": false}"#, true),
+            (r#"{"loggedIn": true}"#, false),
+            ("error: unknown command 'auth'", false),
+        ] {
+            std::fs::write(&answer, status).unwrap();
+            let result = check(&command);
+            assert_eq!(
+                result.as_ref().err().is_some_and(|e| e.is::<SignedOut>()),
+                signed_out,
+                "{status}: {result:?}"
+            );
+            if !signed_out {
+                assert_eq!(result.unwrap(), "9.9.9 (Claude Code)");
+            }
+        }
+        // Only Claude Code is asked; another tool with the same answer is not.
+        std::fs::write(&answer, r#"{"loggedIn": false}"#).unwrap();
+        let other = dir.path().join("other-ai");
+        std::fs::copy(&claude, &other).unwrap();
+        assert!(check(&other.display().to_string()).is_ok());
+    }
+
+    #[cfg(unix)]
+    #[test]
     fn a_missing_or_failing_tool_explains_itself() {
         let doc = LabelDocument::blank(50., 25.);
         let stop = AtomicBool::new(false);
@@ -598,10 +742,8 @@ mod tests {
             &stop,
         )
         .unwrap_err();
-        assert!(
-            missing.to_string().contains("Install the tool"),
-            "{missing}"
-        );
+        assert!(missing.is::<NotFound>(), "{missing}");
+        assert!(!looks_signed_out(&format!("{missing:#}")), "{missing:#}");
         let failing = run(
             "sh -c \"echo nope >&2; exit 3\"",
             "",
@@ -614,6 +756,6 @@ mod tests {
         )
         .unwrap_err();
         assert!(failing.to_string().contains("nope"), "{failing}");
-        assert!(check("no-such-ai-tool-here").is_err());
+        assert!(check("no-such-ai-tool-here").unwrap_err().is::<NotFound>());
     }
 }
