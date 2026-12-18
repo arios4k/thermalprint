@@ -7,11 +7,11 @@ summary: Cambios en las versiones 0.6.0 a 1.4.3, cómo funcionan y dónde leer m
 <div class="callout spotlight"><p><strong>Novedad en 1.4.0: <a href="ai-assistant.html">asistente de IA en el Diseñador de etiquetas</a>.</strong> Conecte Claude, ChatGPT, Gemini, Grok, un modelo local o una app de IA que ya use, y diseñe etiquetas conversando, junto al lienzo. La página explica la configuración paso a paso para cada IA.</p></div>
 
 <h2 id="version-1-4-3">Versión 1.4.3</h2>
-<p>Gemini CLI funciona en el asistente de IA.</p>
+<p>Antigravity CLI sustituye a Gemini CLI en el asistente de IA.</p>
 <ul>
-  <li><strong>Gemini CLI ya no se detiene con el estado de salida 55.</strong> Gemini CLI se niega a trabajar en una carpeta en la que usted no ha confiado. Ahora ThermalPrint le indica que la carpeta que crea para cada petición es de confianza, así que Gemini CLI responde sin preguntar. Los errores de las apps de IA también se muestran sin códigos de color de la terminal. Consulte <a href="ai-assistant.html#ai-app">Una app de IA en este equipo</a>.</li>
-  <li><strong>Iniciar sesión… funciona con Gemini CLI.</strong> La ventana de inicio de sesión ya no se detiene con «/usr/bin/env: ‘node’: No such file or directory» si abrió ThermalPrint desde el Dock o un lanzador del escritorio: ahora encuentra Node.js donde lo encontraría su terminal.</li>
-  <li><strong>Un mensaje claro cuando Google rechaza Gemini CLI.</strong> Google ya no permite usar Gemini CLI con cuentas personales de Google. Ahora ThermalPrint lo indica y sugiere la tarjeta Gemini o una clave de la API de Gemini, en lugar de pedirle que vuelva a iniciar sesión. Consulte <a href="ai-assistant.html#ai-app">Una app de IA en este equipo</a>.</li>
+  <li><strong>Antigravity CLI en lugar de Gemini CLI.</strong> Google dejó de ofrecer Gemini CLI a las cuentas personales de Google y lo sustituyó por Antigravity CLI. <strong>Una app de IA en este equipo</strong> ofrece ahora Antigravity CLI: <strong>Iniciar sesión…</strong> ejecuta su inicio de sesión, <strong>Conectar</strong> comprueba que ha iniciado sesión y la lista de modelos le pasa su elección. Consulte <a href="ai-assistant.html#ai-app">Una app de IA en este equipo</a>.</li>
+  <li><strong>Las configuraciones de Gemini CLI que ya guardó siguen funcionando</strong>, por ejemplo con una clave de la API de Gemini. Ya no se detienen con el estado de salida 55 («not running in a trusted directory»), e <strong>Iniciar sesión…</strong> ya no se detiene con «/usr/bin/env: ‘node’: No such file or directory» si abrió ThermalPrint desde el Dock o un lanzador del escritorio. Cuando Google rechaza una cuenta personal, ThermalPrint lo indica y sugiere Antigravity CLI o la tarjeta Gemini en lugar de pedirle que vuelva a iniciar sesión.</li>
+  <li><strong>Errores más limpios.</strong> Los errores de las apps de IA se muestran sin códigos de color de la terminal.</li>
 </ul>
 
 <h2 id="version-1-4-2">Versión 1.4.2</h2>
