@@ -581,6 +581,15 @@ pub fn looks_signed_out(error: &str) -> bool {
     .any(|w| lower.contains(w))
 }
 
+/// Whether the error is Google turning away Gemini CLI's personal Google sign-in, which it
+/// stopped serving in June 2026. Its message names an authentication page, so it would
+/// otherwise read as "not signed in", and signing in again can't fix it.
+pub fn google_sign_in_retired(error: &str) -> bool {
+    let lower = error.to_lowercase();
+    lower.contains("no longer supported for gemini code assist")
+        || lower.contains("unsupported_client")
+}
+
 /// Opens a terminal window that runs the tool's sign-in, so the person can finish it
 /// there (it may open their browser). The window stays open until they press Enter.
 pub fn open_sign_in(command: &str) -> Result<()> {
@@ -730,6 +739,12 @@ mod tests {
         assert!(sign_in_words("my-ai --flag").is_none());
         assert!(looks_signed_out("Error: Not logged in. Please run /login"));
         assert!(looks_signed_out("401 Unauthorized"));
+        let retired = "An unexpected critical error occurred: This client is no longer supported for Gemini Code Assist for individuals. To continue using Gemini, please migrate to the Antigravity suite of products: https://antigravity.google";
+        assert!(google_sign_in_retired(retired));
+        assert!(google_sign_in_retired("error: UNSUPPORTED_CLIENT"));
+        assert!(!google_sign_in_retired(
+            "Error: Not logged in. Please run /login"
+        ));
         assert!(!looks_signed_out(
             "The AI tool took longer than 15 minutes and was stopped"
         ));

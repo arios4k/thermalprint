@@ -4011,6 +4011,10 @@ const ES: &[(&str, &str)] = &[
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} no acepta tokens clásicos de GitHub (ghp_…). Quita el ajuste COPILOT_GITHUB_TOKEN de tu equipo, o cámbialo por un token detallado con el permiso Copilot Requests, y pulsa Iniciar sesión.",
     ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google ya no permite usar Gemini CLI con cuentas personales de Google, así que volver a iniciar sesión no servirá. Usa la tarjeta Gemini en los ajustes de IA con una clave gratuita de Google AI Studio, o cambia Gemini CLI a una clave de la API de Gemini (ejecuta gemini en una terminal, escribe /auth y elige Use Gemini API Key).",
+    ),
     ("Hide labels", "Ocultar nombres"),
     (
         "Hide the button labels",
@@ -7863,6 +7867,10 @@ const DE: &[(&str, &str)] = &[
     (
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} akzeptiert keine klassischen GitHub-Tokens (ghp_…). Entferne die Einstellung COPILOT_GITHUB_TOKEN von deinem Computer oder ersetze sie durch ein feingranulares Token mit der Berechtigung Copilot Requests und drücke dann Anmelden.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google erlaubt Gemini CLI nicht mehr mit privaten Google-Konten, daher hilft erneutes Anmelden nicht. Nutze die Gemini-Karte in den KI-Einstellungen mit einem kostenlosen Schlüssel aus Google AI Studio oder stelle Gemini CLI auf einen Gemini-API-Schlüssel um (führe gemini in einem Terminal aus, tippe /auth und wähle Use Gemini API Key).",
     ),
     ("Hide labels", "Namen ausblenden"),
     (
@@ -11810,6 +11818,10 @@ const FR: &[(&str, &str)] = &[
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} n’accepte pas les jetons GitHub classiques (ghp_…). Supprimez le réglage COPILOT_GITHUB_TOKEN de votre ordinateur, ou remplacez-le par un jeton à granularité fine avec l’autorisation Copilot Requests, puis appuyez sur Se connecter.",
     ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google ne permet plus d’utiliser Gemini CLI avec un compte Google personnel : se reconnecter n’y changera rien. Utilisez la carte Gemini dans les réglages IA avec une clé gratuite de Google AI Studio, ou passez Gemini CLI à une clé d’API Gemini (lancez gemini dans un terminal, tapez /auth et choisissez Use Gemini API Key).",
+    ),
     ("Hide labels", "Masquer les noms"),
     ("Hide the button labels", "Masquer les noms des boutons"),
     ("Show the button labels", "Afficher les noms des boutons"),
@@ -15708,6 +15720,10 @@ const PT: &[(&str, &str)] = &[
     (
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} não aceita tokens clássicos do GitHub (ghp_…). Remova a configuração COPILOT_GITHUB_TOKEN do seu computador, ou troque por um token refinado com a permissão Copilot Requests, e clique em Entrar.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "O Google não permite mais usar o Gemini CLI com contas pessoais do Google, então entrar de novo não resolve. Use o cartão Gemini nas configurações de IA com uma chave gratuita do Google AI Studio, ou mude o Gemini CLI para uma chave da API Gemini (execute gemini em um terminal, digite /auth e escolha Use Gemini API Key).",
     ),
     ("Hide labels", "Ocultar nomes"),
     ("Hide the button labels", "Ocultar os nomes dos botões"),
@@ -19643,6 +19659,10 @@ const IT: &[(&str, &str)] = &[
     (
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} non accetta i token GitHub classici (ghp_…). Rimuovi l’impostazione COPILOT_GITHUB_TOKEN dal computer, oppure sostituiscila con un token con granularità fine che abbia l’autorizzazione Copilot Requests, poi premi Accedi.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).",
+        "Google non consente più di usare Gemini CLI con account Google personali, quindi accedere di nuovo non serve. Usa la scheda Gemini nelle impostazioni IA con una chiave gratuita di Google AI Studio, oppure passa Gemini CLI a una chiave API Gemini (esegui gemini in un terminale, digita /auth e scegli Use Gemini API Key).",
     ),
     ("Hide labels", "Nascondi nomi"),
     ("Hide the button labels", "Nascondi i nomi dei pulsanti"),
