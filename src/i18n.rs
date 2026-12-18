@@ -4012,6 +4012,18 @@ const ES: &[(&str, &str)] = &[
         "{name} no acepta tokens clásicos de GitHub (ghp_…). Quita el ajuste COPILOT_GITHUB_TOKEN de tu equipo, o cámbialo por un token detallado con el permiso Copilot Requests, y pulsa Iniciar sesión.",
     ),
     (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
+        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala en su lugar la Copilot CLI de GitHub (en una terminal: npm install -g @github/copilot) y vuelve a pulsar Conectar.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
+        "{name} está instalado como el paquete Snap \"{snap}\", que está aislado del resto del equipo, así que no puede llegar a ThermalPrint. Instala {name} de otra forma, por ejemplo con su propio instalador o con npm, y vuelve a pulsar Conectar.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Tu plan de {name} ha agotado las solicitudes de este mes. Espera a que se renueve, sube el límite en los ajustes de GitHub Copilot o usa otra IA.",
+    ),
+    (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
         "Google ya no permite usar Gemini CLI con cuentas personales de Google, así que volver a iniciar sesión no servirá. Cambia a Antigravity CLI, su sustituto de Google, en Una app de IA en este equipo, o usa la tarjeta Gemini en los ajustes de IA con una clave de Google AI Studio.",
     ),
@@ -7867,6 +7879,18 @@ const DE: &[(&str, &str)] = &[
     (
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} akzeptiert keine klassischen GitHub-Tokens (ghp_…). Entferne die Einstellung COPILOT_GITHUB_TOKEN von deinem Computer oder ersetze sie durch ein feingranulares Token mit der Berechtigung Copilot Requests und drücke dann Anmelden.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
+        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere stattdessen die Copilot CLI von GitHub (im Terminal: npm install -g @github/copilot) und drücke dann erneut Verbinden.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
+        "{name} ist als Snap-Paket \"{snap}\" installiert, das vom Rest des Computers abgeschottet ist und ThermalPrint daher nicht erreicht. Installiere {name} auf andere Weise, etwa mit dem eigenen Installer oder npm, und drücke dann erneut Verbinden.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Dein {name}-Plan hat die Anfragen für diesen Monat aufgebraucht. Warte, bis er zurückgesetzt wird, erhöhe das Limit in deinen GitHub-Copilot-Einstellungen oder nutze eine andere KI.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
@@ -11819,6 +11843,18 @@ const FR: &[(&str, &str)] = &[
         "{name} n’accepte pas les jetons GitHub classiques (ghp_…). Supprimez le réglage COPILOT_GITHUB_TOKEN de votre ordinateur, ou remplacez-le par un jeton à granularité fine avec l’autorisation Copilot Requests, puis appuyez sur Se connecter.",
     ),
     (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
+        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez plutôt la Copilot CLI de GitHub (dans un terminal : npm install -g @github/copilot), puis appuyez de nouveau sur Connecter.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
+        "{name} est installé comme paquet Snap \"{snap}\", isolé du reste de l’ordinateur, et ne peut donc pas joindre ThermalPrint. Installez {name} autrement, par exemple avec son propre installateur ou npm, puis appuyez de nouveau sur Connecter.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Votre abonnement {name} a épuisé les demandes de ce mois. Attendez qu’il se renouvelle, relevez la limite dans vos réglages GitHub Copilot, ou utilisez une autre IA.",
+    ),
+    (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
         "Google ne permet plus d’utiliser Gemini CLI avec un compte Google personnel : se reconnecter n’y changera rien. Passez à Antigravity CLI, son remplaçant chez Google, dans Une app d’IA sur cet ordinateur, ou utilisez la carte Gemini dans les réglages IA avec une clé de Google AI Studio.",
     ),
@@ -15720,6 +15756,18 @@ const PT: &[(&str, &str)] = &[
     (
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} não aceita tokens clássicos do GitHub (ghp_…). Remova a configuração COPILOT_GITHUB_TOKEN do seu computador, ou troque por um token refinado com a permissão Copilot Requests, e clique em Entrar.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
+        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale no lugar o Copilot CLI do GitHub (no terminal: npm install -g @github/copilot) e clique em Conectar de novo.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
+        "O {name} está instalado como o pacote Snap \"{snap}\", que fica isolado do resto do computador e por isso não alcança o ThermalPrint. Instale o {name} de outra forma, por exemplo com o instalador dele ou com npm, e clique em Conectar de novo.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Seu plano do {name} usou todos os pedidos deste mês. Espere renovar, aumente o limite nas configurações do GitHub Copilot ou use outra IA.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
@@ -19659,6 +19707,18 @@ const IT: &[(&str, &str)] = &[
     (
         "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
         "{name} non accetta i token GitHub classici (ghp_…). Rimuovi l’impostazione COPILOT_GITHUB_TOKEN dal computer, oppure sostituiscila con un token con granularità fine che abbia l’autorizzazione Copilot Requests, poi premi Accedi.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
+        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa invece la Copilot CLI di GitHub (in un terminale: npm install -g @github/copilot), poi premi di nuovo Collega.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
+        "{name} è installato come pacchetto Snap \"{snap}\", isolato dal resto del computer, quindi non raggiunge ThermalPrint. Installa {name} in un altro modo, ad esempio con il suo programma di installazione o con npm, poi premi di nuovo Collega.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Il tuo piano {name} ha esaurito le richieste di questo mese. Attendi il rinnovo, alza il limite nelle impostazioni di GitHub Copilot oppure usa un’altra IA.",
     ),
     (
         "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",

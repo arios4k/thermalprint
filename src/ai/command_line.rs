@@ -56,6 +56,45 @@ impl std::fmt::Display for McpBlocked {
 
 impl std::error::Error for McpBlocked {}
 
+/// The AI tool is a strictly confined Snap package. Such a Snap has its own private `/tmp`
+/// and can't open hidden folders or programs outside its sandbox, so it can't read the label
+/// folder ThermalPrint makes or start ThermalPrint's MCP server.
+#[derive(Debug)]
+pub struct ConfinedSnap(pub String);
+
+impl std::fmt::Display for ConfinedSnap {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{} is a confined Snap package", self.0)
+    }
+}
+
+impl std::error::Error for ConfinedSnap {}
+
+/// The Snap that `program` runs, when it is a strictly confined one. `root` is `/` outside
+/// tests. Commands in `/snap/bin` are links to `snap` (named after the Snap, or
+/// `snap.app`), or, for an alias, to the `snap.app` command it stands for.
+fn confined_snap(program: &Path, root: &Path) -> Option<String> {
+    let bin = root.join("snap/bin");
+    let name = program.file_name()?.to_string_lossy().into_owned();
+    if program.parent()? != bin {
+        return None;
+    }
+    let target = std::fs::read_link(program).ok()?;
+    let command = match target.file_name()?.to_string_lossy().into_owned() {
+        snap if snap == "snap" => name,
+        other => other,
+    };
+    let snap = command.split('.').next()?.to_owned();
+    let meta =
+        std::fs::read_to_string(root.join("snap").join(&snap).join("current/meta/snap.yaml"))
+            .ok()?;
+    // Strict is the default when snap.yaml doesn't say.
+    let classic = meta
+        .lines()
+        .any(|line| line.trim_start().starts_with("confinement:") && line.contains("classic"));
+    (!classic).then_some(snap)
+}
+
 /// What GitHub Copilot CLI writes when an organization policy turns off MCP servers.
 const MCP_BLOCKED: &str = "third-party mcp servers are disabled";
 
@@ -400,6 +439,9 @@ pub fn run(
         ("request_file", request_file.as_path()),
     ];
     let program = resolve(&fill(&words[0], &values));
+    if let Some(snap) = confined_snap(&program, Path::new("/")) {
+        return Err(ConfinedSnap(snap).into());
+    }
     // Antigravity CLI that nobody is signed in to opens a browser sign-in and waits instead
     // of failing, so ask first and say so at once.
     if tool(command).as_deref() == Some("agy")
@@ -720,6 +762,9 @@ pub fn check(command: &str) -> Result<String> {
         "Enter the command that runs the AI tool in AI settings"
     );
     let program = resolve(&words[0]);
+    if let Some(snap) = confined_snap(&program, Path::new("/")) {
+        return Err(ConfinedSnap(snap).into());
+    }
     let limit = Duration::from_secs(30);
     let (status, out) = output(&program, &["--version"], limit)?;
     ensure!(
@@ -999,6 +1044,41 @@ mod tests {
         let server = &config["mcpServers"]["thermalprint"];
         assert_eq!(server["type"], "stdio");
         assert_eq!(server["args"], json!(["mcp"]));
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn confined_snap_tools_are_recognised() {
+        let root = tempfile::tempdir().unwrap();
+        let bin = root.path().join("snap/bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        let meta = |snap: &str, confinement: &str| {
+            let dir = root.path().join("snap").join(snap).join("current/meta");
+            std::fs::create_dir_all(&dir).unwrap();
+            std::fs::write(
+                dir.join("snap.yaml"),
+                format!("name: {snap}\n{confinement}"),
+            )
+            .unwrap();
+        };
+        let link = |from: &str, to: &str| std::os::unix::fs::symlink(to, bin.join(from)).unwrap();
+        // An alias, as the unofficial copilot-cli Snap sets up.
+        meta("copilot-cli", "confinement: strict\n");
+        link("copilot", "copilot-cli.copilot");
+        // A Snap's own command, with the default (strict) confinement.
+        meta("gemini", "");
+        link("gemini", "/usr/bin/snap");
+        // A classic Snap, which sees the whole system.
+        meta("codex", "confinement: classic\n");
+        link("codex", "/usr/bin/snap");
+        let found = |name: &str| confined_snap(&bin.join(name), root.path());
+        assert_eq!(found("copilot").as_deref(), Some("copilot-cli"));
+        assert_eq!(found("gemini").as_deref(), Some("gemini"));
+        assert_eq!(found("codex"), None);
+        assert_eq!(
+            confined_snap(Path::new("/usr/local/bin/copilot"), root.path()),
+            None
+        );
     }
 
     #[test]

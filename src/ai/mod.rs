@@ -266,6 +266,21 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
             name = name
         );
     }
+    if let Some(command_line::ConfinedSnap(snap)) = error.downcast_ref() {
+        return if command_line::tool(&provider.command).as_deref() == Some("copilot") {
+            crate::i18n::trf!(
+                "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then press Connect again.",
+                name = name,
+                snap = snap
+            )
+        } else {
+            crate::i18n::trf!(
+                "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then press Connect again.",
+                name = name,
+                snap = snap
+            )
+        };
+    }
     if error.is::<command_line::McpBlocked>() {
         return crate::i18n::trf!(
             "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
@@ -274,6 +289,12 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
     }
     let text = format!("{error:#}");
     let lower = text.to_lowercase();
+    if provider.kind == Kind::CommandLine && lower.contains("exceeded your monthly quota") {
+        return crate::i18n::trf!(
+            "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+            name = name
+        );
+    }
     if provider.kind == Kind::CommandLine && lower.contains("access denied by policy") {
         return crate::i18n::trf!(
             "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
