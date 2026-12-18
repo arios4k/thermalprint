@@ -26,7 +26,7 @@ pub enum Kind {
     /// LM Studio, and others.
     Compatible,
     /// An AI command line tool already signed in on this computer, such as Claude Code,
-    /// Codex or Gemini CLI, which edits the label through ThermalPrint's MCP server.
+    /// Codex or Antigravity CLI, which edits the label through ThermalPrint's MCP server.
     CommandLine,
 }
 
@@ -268,7 +268,7 @@ pub fn explain(error: &anyhow::Error, provider: &Provider) -> String {
     }
     let text = format!("{error:#}");
     if provider.kind == Kind::CommandLine && command_line::google_sign_in_retired(&text) {
-        return crate::i18n::tr("Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Use the Gemini card in AI settings with a free key from Google AI Studio, or switch Gemini CLI to a Gemini API key (run gemini in a terminal, type /auth and choose Use Gemini API Key).").to_owned();
+        return crate::i18n::tr("Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.").to_owned();
     }
     if provider.kind == Kind::CommandLine && command_line::looks_signed_out(&text) {
         return crate::i18n::trf!(
