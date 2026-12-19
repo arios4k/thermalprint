@@ -4,7 +4,7 @@
 
 ## First label: a downloaded PDF
 
-1. Download your shipping label PDF from its carrier or marketplace.
+1. Download your shipping label PDF from its carrier or marketplace. If you print on the default 4 × 6 in label, choose the 4 × 6 label size when you buy or download it and save it as a PDF (for example, the 4 × 6 label size in USPS Click-N-Ship; UPS, FedEx, Pirate Ship, eBay, Etsy, and most other services offer the same option).
 2. Open ThermalPrint and choose **Add labels**, or drag the PDF into the window.
 3. Inspect the automatic crop in **Original / crop**. If instructions or several content groups are present, select the appropriate region. Use **Manual** to draw, move, or resize a crop when needed.
 4. Check the preview for every address, tracking number, carrier mark, and barcode quiet zone. Confirm **I checked the crop and barcode edges** when the app asks you to review a crop.
