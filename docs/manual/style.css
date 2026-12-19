@@ -31,7 +31,8 @@ code{background:var(--code);padding:.12em .4em;border-radius:6px;font:.88em ui-m
 pre{background:var(--code);padding:14px 16px;border-radius:12px;overflow:auto;border:1px solid var(--line)}pre code{background:none;padding:0;font-size:.86rem}
 kbd{background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:.05em .45em;font:.85em ui-monospace,monospace}
 .table{overflow:auto;margin:1em 0}table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}th{background:var(--card)}
-figure{margin:1.6em 0}figure img{max-width:100%;height:auto;border-radius:12px}figcaption{color:var(--dim);font-size:.88rem;margin-top:6px}
+figure{margin:1.6em 0}figure img{max-width:100%;height:auto;border-radius:12px}
+.figure-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin:1.6em 0}.figure-pair figure{margin:0}figcaption{color:var(--dim);font-size:.88rem;margin-top:6px}
 .callout{border-left:4px solid;border-radius:8px;padding:10px 16px;margin:1.2em 0}.callout p{margin:.3em 0}
 .callout.note{background:var(--note);border-color:var(--note-b)}.callout.tip{background:var(--tip);border-color:var(--tip-b)}.callout.warning{background:var(--warn);border-color:var(--warn-b)}.callout.important{background:var(--imp);border-color:var(--imp-b)}
 .callout.spotlight{background:linear-gradient(135deg,var(--accent-soft),var(--note));border:1px solid var(--accent);border-left:6px solid var(--accent);padding:14px 20px;font-size:1.06rem}.callout.spotlight a.button{display:inline-block;margin-top:.3em;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none}
@@ -60,6 +61,7 @@ body.nav-open{overflow:hidden}body.nav-open .side{display:block}
 main{padding-top:16px}h1{font-size:1.7rem}h2{font-size:1.3rem}
 figure{margin:1.2em -16px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 16px}
 figure picture,figure img{display:block;min-width:640px}
+.figure-pair{grid-template-columns:1fr}.figure-pair figure{margin:0 -16px}.figure-pair figure img{min-width:0}
 figcaption{position:sticky;left:0;max-width:calc(100vw - 32px)}
 .pager{flex-direction:column}.pager a{max-width:none}
 pre{margin-left:-4px;margin-right:-4px;font-size:.8rem}
