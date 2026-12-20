@@ -1117,10 +1117,15 @@ impl Designer {
             .frame(egui::Frame::window(&ctx.global_style()).inner_margin(egui::Margin::same(16)))
             .show(ctx, |ui| {
                 ui.horizontal(|ui| {
-                    if ui.selectable_label(!window.services_tab, RichText::new(crate::i18n::tr("Your AI")).strong()).clicked() {
+                    // White on the selected tab's green, which black text can't be read on.
+                    let tab = |selected: bool, text: &str| {
+                        let text = RichText::new(text).strong();
+                        if selected { text.color(Color32::WHITE) } else { text }
+                    };
+                    if ui.selectable_label(!window.services_tab, tab(!window.services_tab, crate::i18n::tr("Your AI"))).clicked() {
                         window.services_tab = false;
                     }
-                    if ui.selectable_label(window.services_tab, RichText::new(crate::i18n::tr("Connected services")).strong()).clicked() {
+                    if ui.selectable_label(window.services_tab, tab(window.services_tab, crate::i18n::tr("Connected services"))).clicked() {
                         window.services_tab = true;
                     }
                 });
@@ -1928,7 +1933,7 @@ fn app_logo(command: &str) -> &'static str {
     }
 }
 
-fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> egui::Response {
+pub(crate) fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> egui::Response {
     let (bytes, colored): (&[u8], bool) = match name {
         "claude" => (include_bytes!("../../assets/ai/claude.png"), true),
         "openai" => (include_bytes!("../../assets/ai/openai.png"), false),
@@ -1940,6 +1945,7 @@ fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> egui::Respons
         "geminicli" => (include_bytes!("../../assets/ai/geminicli.png"), true),
         "antigravity" => (include_bytes!("../../assets/ai/antigravity.png"), true),
         "githubcopilot" => (include_bytes!("../../assets/ai/githubcopilot.png"), false),
+        "canva" => (include_bytes!("../../assets/ai/canva.png"), true),
         _ => (include_bytes!("../../assets/ai/terminal.png"), false),
     };
     let id = egui::Id::unique(("ai-logo", name));

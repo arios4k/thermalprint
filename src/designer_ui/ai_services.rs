@@ -96,13 +96,15 @@ impl ServicesState {
     }
 }
 
-/// A round badge with the service's first letter, in its color.
+/// The service's logo when ThermalPrint has it, otherwise a round badge with its first
+/// letter.
 fn badge(ui: &mut egui::Ui, service: &Service, size: f32) {
+    if service.id == "canva" {
+        super::ai_panel::logo_named(ui, "canva", size);
+        return;
+    }
     let (rect, _) = ui.allocate_exact_size(Vec2::splat(size), egui::Sense::hover());
-    let color = match service.id.as_str() {
-        "canva" => Color32::from_rgb(0x7D, 0x2A, 0xE8),
-        _ => crate::ui::theme::accent(ui.visuals()),
-    };
+    let color = crate::ui::theme::accent(ui.visuals());
     ui.painter().circle_filled(rect.center(), size / 2., color);
     let letter: String = service
         .name
