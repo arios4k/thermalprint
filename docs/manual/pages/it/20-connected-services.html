@@ -1,11 +1,20 @@
 <!--
-title: Servizi collegati: Canva e altri
+title: Servizi collegati: Canva, Shippo, Shopify, Square, Airtable
 group: Start here
-summary: Collega Canva, o qualsiasi altro servizio con un server MCP, perché l’assistente IA lo usi mentre progetta etichette, con ogni IA che configuri.
+summary: Collega Canva, Shippo, Shopify, Square, Airtable o qualsiasi altro servizio con un server MCP, così l’assistente IA può usarlo mentre crea e stampa etichette.
 -->
-<div class="callout spotlight"><p><strong>Metti i tuoi design di Canva sulle etichette semplicemente chiedendolo.</strong> Collega Canva una volta nelle impostazioni IA, poi chiedi all’assistente IA, ad esempio, <em>“metti il mio logo di Canva nell’angolo in alto a sinistra”</em> o <em>“trova il mio adesivo Grazie in Canva e fallo riempire tutta l’etichetta”</em>. Funziona con ogni IA che configuri e con un account Canva gratuito. Novità della versione 1.5.0.</p></div>
-<p>Un <strong>servizio collegato</strong> è un’altra app di cui l’IA può usare gli strumenti mentre lavora alla tua etichetta. ThermalPrint comunica con essa tramite un server MCP, lo stesso tipo di collegamento che usano Claude, ChatGPT e altre app di IA. Canva è già incluso. Puoi aggiungere altri servizi che offrono un server MCP sul web, e le versioni future potranno includere altri servizi.</p>
-{{figure:ai-services-it|Le impostazioni IA nella scheda Servizi collegati, con Canva collegato e un servizio chiamato Il mio negozio aggiunto ma non ancora collegato|La scheda Servizi collegati delle impostazioni IA. Canva è collegato; Il mio negozio è stato aggiunto con il suo indirizzo e deve ancora essere collegato con Collega.}}
+<div class="callout spotlight"><p><strong>Porta nella chat i tuoi design, ordini, catalogo e spedizioni.</strong> Collega un servizio una volta nelle impostazioni IA, poi chiedi all’assistente IA, per esempio, <em>“metti il mio logo di Canva in alto a sinistra”</em>, <em>“compra l’etichetta USPS più economica per questo indirizzo e stampala”</em> o <em>“fai i cartellini prezzo per i miei articoli Square in offerta”</em>. Funziona con ogni IA che configuri. Canva è arrivato con la versione 1.5.0; Shippo, Shopify, Square e Airtable sono novità della versione 1.5.1.</p></div>
+<p>Un <strong>servizio collegato</strong> è un’altra app di cui l’IA può usare gli strumenti mentre lavora alla tua etichetta. ThermalPrint comunica con la maggior parte tramite un server MCP, lo stesso tipo di connessione usato da Claude, ChatGPT e altre app di IA. Cinque servizi sono inclusi: Canva, Shippo, Shopify, Square e Airtable. Puoi anche aggiungere altri servizi che offrono un server MCP sul web.</p>
+{{figure:ai-services-it|Le impostazioni IA nella scheda Servizi collegati, con Canva e Shippo collegati e Shopify, Square e Airtable in attesa di Collega, ognuno con il suo logo e il piano richiesto|La scheda Servizi collegati nelle impostazioni IA. Ogni servizio indica se basta un account gratuito.}}
+<div class="callout note"><p><strong>ThermalPrint è gratuito, e collegare un servizio anche.</strong> ThermalPrint non ti fa mai pagare nulla e non chiede abbonamenti. Se un servizio richiede un piano a pagamento per qualcosa, paghi direttamente quel servizio, con il tuo account. Ogni scheda in Servizi collegati indica se basta un account gratuito.</p></div>
+<table><thead><tr><th>Servizio</th><th>Cosa può fare l’IA per le tue etichette</th><th>Piano richiesto dal servizio</th></tr></thead><tbody>
+<tr><td><strong>Canva</strong></td><td>Trovare i tuoi design, o crearne di nuovi, e metterli sull’etichetta.</td><td>Basta un account gratuito.</td></tr>
+<tr><td><strong>Shippo</strong></td><td>Confrontare le tariffe di spedizione, acquistare etichette USPS, UPS, FedEx e di altri corrieri e stamparle in formato 4 x 6 in.</td><td>Basta un account gratuito, senza canone mensile. Paghi a Shippo solo le etichette che acquisti.</td></tr>
+<tr><td><strong>Shopify</strong></td><td>Leggere ordini e prodotti per documenti di trasporto ed etichette di spedizione, prodotto, prezzo e codice a barre. Sola lettura.</td><td>Un negozio Shopify con qualsiasi piano, anche in prova gratuita. Collegarsi è gratis.</td></tr>
+<tr><td><strong>Square</strong></td><td>Leggere il catalogo articoli (prezzi, SKU, codici a barre, scorte) per cartellini prezzo, etichette da scaffale e adesivi con codice a barre. Sola lettura.</td><td>Basta un account gratuito.</td></tr>
+<tr><td><strong>Airtable</strong></td><td>Compilare etichette con le righe delle tue basi: indirizzi, inventario, etichette cespiti, badge.</td><td>Basta un account gratuito.</td></tr>
+</tbody></table>
+<p>Canva, Shippo, Square e Airtable si collegano allo stesso modo, con <strong>Collega</strong> e l’accesso nel browser. Shopify chiede invece una piccola app tua: vedi <a href="#shopify">Collegare Shopify</a>.</p>
 
 <h2 id="connect-canva">Collegare Canva</h2>
 <ol>
@@ -26,6 +35,35 @@ summary: Collega Canva, o qualsiasi altro servizio con un server MCP, perché l�
 </ul>
 <p>Come per ogni modifica dell’IA, l’immagine compare subito sull’area di lavoro, <kbd>Ctrl</kbd>+<kbd>Z</kbd> la annulla e non si stampa nulla finché non confermi.</p>
 <div class="callout tip"><p><strong>Le stampanti termiche stampano in bianco e nero.</strong> Colori e foto diventano puntini fini (retinatura), mentre loghi e testo possono diventare nitidi: chiedi <em>“bianco e nero nitido”</em>, oppure seleziona l’immagine e cambiala nel pannello Proprietà. I design semplici, ad alto contrasto e fatti alla dimensione dell’etichetta rendono meglio.</p></div>
+
+<h2 id="shippo">Acquistare e stampare etichette di spedizione con Shippo</h2>
+<p>Premi <strong>Collega</strong> accanto a <strong>Shippo</strong> e accedi al tuo account Shippo (o creane uno gratuito). Poi chiedi con parole tue:</p>
+<ul>
+  <li><em>“Quanto costa spedire una scatola da 2 lb dal mio indirizzo a 123 Main St, Austin, TX 78701?”</em></li>
+  <li><em>“Compra l’etichetta USPS Ground Advantage più economica e stampala.”</em></li>
+  <li><em>“Dov’è il pacco che ho spedito ieri?”</em></li>
+</ul>
+<p>L’IA confronta le tariffe e ti indica corriere, servizio e prezzo. <strong>Acquista un’etichetta solo dopo il tuo sì</strong>, perché l’acquisto viene addebitato sul tuo account Shippo. Chiede a Shippo un PDF da 4 x 6 in e lo stampa con lo stesso ritaglio e adattamento di <a href="import.html">Importa e converti</a>, dopo che hai confermato la stampa nella chat. Tariffe, verifica degli indirizzi e tracciamento delle etichette acquistate tramite Shippo sono gratuiti.</p>
+<div class="callout tip"><p>Shippo lavora sul tuo account reale, quindi le etichette acquistate dall’IA sono reali. Per annullare un’etichetta non usata, aprila nel tuo account Shippo e chiedi lì il rimborso.</p></div>
+
+<h2 id="shopify">Collegare Shopify</h2>
+<p>Shopify non permette ad app come ThermalPrint di accedere a un negozio esistente tramite il suo server MCP, quindi ThermalPrint legge il tuo negozio con l’API di Shopify, grazie a una piccola app che crei una volta nel tuo negozio. È gratis e richiede circa cinque minuti:</p>
+<ol>
+  <li>Premi <strong>Collega</strong> accanto a <strong>Shopify</strong>. Si apre un breve modulo con i passaggi e un link alla <strong>Dev Dashboard</strong>.</li>
+  <li>Apri la Dev Dashboard di Shopify (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) con l’account proprietario del negozio e crea un’app chiamata <strong>ThermalPrint</strong>.</li>
+  <li>Crea una versione dell’app con le autorizzazioni <code>read_orders</code> e <code>read_products</code> e pubblicala.</li>
+  <li>Nella pagina di panoramica dell’app, premi <strong>Install app</strong> e scegli il tuo negozio.</li>
+  <li>Nelle impostazioni (<strong>Settings</strong>) dell’app, copia <strong>Client ID</strong> e <strong>Client secret</strong>. Incollali in ThermalPrint con l’indirizzo del negozio (per esempio <code>mio-negozio.myshopify.com</code>) e premi <strong>Collega</strong>.</li>
+</ol>
+{{figure:ai-shopify-it|La scheda Shopify nelle impostazioni IA con il modulo aperto: i quattro passaggi, i link alla Dev Dashboard e a questa guida, e i campi Negozio, Client ID e Client secret|Il modulo di Shopify: l’indirizzo del negozio e le chiavi dell’app creata per ThermalPrint.}}
+<p>Poi chiedi, per esempio, <em>“fai un documento di trasporto per l’ordine #1001”</em>, <em>“stampa le etichette di spedizione degli ordini inevasi di oggi”</em> o <em>“cartellini prezzo con codice a barre per ogni prodotto con il tag saldi”</em>. L’IA legge soltanto il tuo negozio; non modifica mai ordini o prodotti. Se hai già un token di accesso Admin API (<code>shpat_…</code>) di una vecchia app personalizzata, incollalo in <strong>Client secret</strong> e lascia vuoto <strong>Client ID</strong>.</p>
+<div class="callout note"><p>Se nomi o indirizzi di spedizione arrivano vuoti, Shopify nasconde i dati dei clienti all’app: nella Dev Dashboard, attiva per l’app l’accesso ai dati protetti dei clienti (nomi e indirizzi), pubblica una nuova versione e aggiornala nel negozio.</p></div>
+
+<h2 id="square">Cartellini prezzo ed etichette da scaffale da Square</h2>
+<p>Premi <strong>Collega</strong> accanto a <strong>Square</strong> e accedi al tuo account Square. ThermalPrint chiede a Square l’accesso in sola lettura ad articoli, scorte, ordini, clienti e profilo aziendale. Poi chiedi, per esempio, <em>“etichette da scaffale per ogni articolo della categoria Caffè”</em> o <em>“un cartellino prezzo con il codice UPC per la tazza grande”</em>. L’IA legge soltanto il tuo account; non modifica mai articoli o prezzi.</p>
+
+<h2 id="airtable">Etichette in serie da Airtable</h2>
+<p>Premi <strong>Collega</strong> accanto a <strong>Airtable</strong> e accedi. Airtable ti lascia scegliere quali basi può usare ThermalPrint. Poi chiedi, per esempio, <em>“fai un badge per ogni persona nella mia tabella Ospiti”</em> o <em>“etichette cespiti con QR code dalla base Attrezzature”</em>. Per pochi record l’IA compila e stampa ogni etichetta; per molti, crea l’etichetta con campi variabili e ti spiega come scaricare la tabella in CSV e stamparla in <a href="batch.html">serie</a>.</p>
 
 <h2 id="add-service">Aggiungere un altro servizio</h2>
 <p>Si può aggiungere qualsiasi servizio che offre un server MCP sul web. Il suo sito indica l’indirizzo, che spesso termina con <code>/mcp</code>.</p>
@@ -52,4 +90,7 @@ summary: Collega Canva, o qualsiasi altro servizio con un server MCP, perché l�
   <li><strong>L’IA dice che non è riuscita a scaricare l’immagine.</strong> I link di esportazione di Canva funzionano per poco tempo. Chiedi all’IA di esportare di nuovo il design.</li>
   <li><strong>Un servizio aggiunto dice che non indica come accedere.</strong> Forse il servizio richiede una chiave: rimuovilo e aggiungilo di nuovo con la chiave, oppure controlla l’indirizzo.</li>
   <li><strong>L’IA non usa il servizio.</strong> Controlla che <strong>Usa con l’IA</strong> sia attivo, poi nomina il servizio nella richiesta, ad esempio <em>“da Canva”</em>.</li>
+  <li><strong>Shopify dice di non aver accettato Client ID e Client secret.</strong> Copiali di nuovo dalle impostazioni dell’app nella Dev Dashboard e controlla che l’app sia installata nel negozio. Un secret inizia con <code>shpss_</code>; un token di accesso con <code>shpat_</code>.</li>
+  <li><strong>Shopify dice che l’app non ha l’autorizzazione.</strong> Dai all’app le autorizzazioni <code>read_orders</code> e <code>read_products</code>, pubblica una nuova versione e aggiornala nel negozio.</li>
+  <li><strong>Shippo chiede di accedere di nuovo.</strong> Gli accessi a Shippo scadono dopo un po’. Premi di nuovo <strong>Collega</strong> accanto a Shippo.</li>
 </ul>

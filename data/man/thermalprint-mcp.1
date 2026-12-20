@@ -1,4 +1,4 @@
-.TH THERMALPRINT\-MCP 1 2026-12-20 "ThermalPrint 1.5.0" "User Commands"
+.TH THERMALPRINT\-MCP 1 2026-12-20 "ThermalPrint 1.5.1" "User Commands"
 .SH NAME
 thermalprint\-mcp \- let AI apps print labels with ThermalPrint through the Model Context Protocol
 .SH SYNOPSIS
@@ -23,7 +23,7 @@ printing uses real labels, so read what a print tool will do before allowing it.
 .TP
 .B \-\-services
 Also offer the tools of the services connected in the Label Designer's AI settings, such
-as Canva, by passing them on from the web. Their tool names start with the service's name,
+as Canva, Shippo, Shopify, Square and Airtable, by passing them on from the web. Their tool names start with the service's name,
 such as
 .BR canva__export\-design .
 The Label Designer's AI assistant starts the server this way for AI apps on this computer;
@@ -45,6 +45,8 @@ A picture of the label exactly as it will print, shown in the chat.
 .B print_labels
 Print label files and designs, with every option of
 .BR "thermalprint print" .
+A path may also be an https address of a label file, such as a shipping label bought
+through Shippo; it is downloaded first.
 .TP
 .B export_labels
 Save labels as PNG, PDF, SVG, ZPL or TSPL.

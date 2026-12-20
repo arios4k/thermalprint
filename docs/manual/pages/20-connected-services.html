@@ -1,11 +1,20 @@
 <!--
-title: Connected services: Canva and more
+title: Connected services: Canva, Shippo, Shopify, Square, Airtable
 group: Start here
-summary: Connect Canva, or any other service with an MCP server, so the AI assistant can use it while it designs labels, with every AI you set up.
+summary: Connect Canva, Shippo, Shopify, Square, Airtable, or any other service with an MCP server, so the AI assistant can use it while it designs and prints labels.
 -->
-<div class="callout spotlight"><p><strong>Put your Canva designs on labels by asking for them.</strong> Connect Canva once in AI settings, then ask the AI assistant, for example, <em>“put my Canva logo in the top left corner”</em> or <em>“find my Thank you sticker in Canva and make it fill this label”</em>. It works with every AI you set up, and with a free Canva account. New in version 1.5.0.</p></div>
-<p>A <strong>connected service</strong> is another app whose tools the AI may use while it works on your label. ThermalPrint talks to it through an MCP server, the same kind of connection Claude, ChatGPT, and other AI apps use. Canva comes built in. You can add other services that offer an MCP server on the web, and more built-in services may come in later versions.</p>
-{{figure:ai-services|AI settings on the Connected services tab, with Canva connected and a service called My Shop added but not connected yet|The Connected services tab in AI settings. Canva is connected; My Shop was added by its address and still needs Connect.}}
+<div class="callout spotlight"><p><strong>Bring your designs, orders, catalog and shipping into the chat.</strong> Connect a service once in AI settings, then ask the AI assistant, for example, <em>“put my Canva logo in the top left corner”</em>, <em>“buy the cheapest USPS label for this address and print it”</em> or <em>“make price tags for my Square items on sale”</em>. It works with every AI you set up. Canva came in version 1.5.0; Shippo, Shopify, Square, and Airtable are new in version 1.5.1.</p></div>
+<p>A <strong>connected service</strong> is another app whose tools the AI may use while it works on your label. ThermalPrint talks to most of them through an MCP server, the same kind of connection Claude, ChatGPT, and other AI apps use. Five services come built in: Canva, Shippo, Shopify, Square, and Airtable. You can also add other services that offer an MCP server on the web.</p>
+{{figure:ai-services|AI settings on the Connected services tab, with Canva and Shippo connected, and Shopify, Square, and Airtable waiting for Connect, each with its logo and the plan it needs|The Connected services tab in AI settings. Each service shows whether a free account is enough.}}
+<div class="callout note"><p><strong>ThermalPrint is free, and so is connecting a service.</strong> ThermalPrint never charges you or asks for a subscription. If a service needs a paid plan for something, you pay that service directly, under your own account. Each card on the Connected services tab says whether a free account is enough.</p></div>
+<table><thead><tr><th>Service</th><th>What the AI can do for your labels</th><th>Plan you need with the service</th></tr></thead><tbody>
+<tr><td><strong>Canva</strong></td><td>Find your designs, or make new ones, and put them on the label.</td><td>A free account works.</td></tr>
+<tr><td><strong>Shippo</strong></td><td>Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, and print them at 4 x 6 in.</td><td>A free account works: no monthly fee. You pay Shippo only for the labels you buy.</td></tr>
+<tr><td><strong>Shopify</strong></td><td>Read orders and products for packing slips, shipping, product, price, and barcode labels. Read only.</td><td>A Shopify store on any plan, including the free trial. Connecting is free.</td></tr>
+<tr><td><strong>Square</strong></td><td>Read your item catalog (prices, SKUs, barcodes, stock) for price tags, shelf labels, and barcode stickers. Read only.</td><td>A free account works.</td></tr>
+<tr><td><strong>Airtable</strong></td><td>Fill labels from the rows of your bases: addresses, inventory, asset tags, name badges.</td><td>A free account works.</td></tr>
+</tbody></table>
+<p>Canva, Shippo, Square, and Airtable connect the same way, with <strong>Connect</strong> and a sign-in in your browser. Shopify asks for a small app of your own instead: see <a href="#shopify">Connect Shopify</a>.</p>
 
 <h2 id="connect-canva">Connect Canva</h2>
 <ol>
@@ -26,6 +35,35 @@ summary: Connect Canva, or any other service with an MCP server, so the AI assis
 </ul>
 <p>As with every AI change, the picture appears on the canvas at once, <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes it back, and nothing prints until you confirm.</p>
 <div class="callout tip"><p><strong>Thermal printers print black and white.</strong> Colors and photos are turned into fine dots (dithering), and logos and text can be made crisp instead: ask for <em>“crisp black and white”</em>, or select the picture and change it in the Properties panel. Simple, high-contrast designs made at the label's size look best.</p></div>
+
+<h2 id="shippo">Buy and print shipping labels with Shippo</h2>
+<p>Press <strong>Connect</strong> next to <strong>Shippo</strong> and sign in to your Shippo account (or create a free one). Then ask in your own words:</p>
+<ul>
+  <li><em>“What does it cost to send a 2 lb box from my address to 123 Main St, Austin, TX 78701?”</em></li>
+  <li><em>“Buy the cheapest USPS Ground Advantage label for it and print it.”</em></li>
+  <li><em>“Where is the package I sent yesterday?”</em></li>
+</ul>
+<p>The AI compares rates and tells you the carrier, service, and price. <strong>It buys a label only after you say yes</strong>, because buying a label charges your Shippo account. It asks Shippo for a 4 x 6 in PDF and prints it with the same cropping and fitting as <a href="import.html">Import &amp; Convert</a>, after you confirm the print in the chat. Rates, address checks, and tracking of labels bought through Shippo are free.</p>
+<div class="callout tip"><p>Shippo works on your live account, so labels the AI buys are real. To void a label you didn't use, open it in your Shippo account and request a refund there.</p></div>
+
+<h2 id="shopify">Connect Shopify</h2>
+<p>Shopify doesn't let apps like ThermalPrint sign in to an existing store through its MCP server, so ThermalPrint reads your store through Shopify's own API, with a small app you make once in your store. It is free and takes about five minutes:</p>
+<ol>
+  <li>Press <strong>Connect</strong> next to <strong>Shopify</strong>. A short form opens with the steps and a link to the <strong>Dev Dashboard</strong>.</li>
+  <li>Open the Shopify Dev Dashboard (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) with the account that owns your store, and create an app named <strong>ThermalPrint</strong>.</li>
+  <li>Create a version of the app with the scopes <code>read_orders</code> and <code>read_products</code>, and release it.</li>
+  <li>On the app's overview page, press <strong>Install app</strong> and choose your store.</li>
+  <li>In the app's <strong>Settings</strong>, copy the <strong>Client ID</strong> and <strong>Client secret</strong>. Paste them in ThermalPrint with your store's address (such as <code>my-store.myshopify.com</code>) and press <strong>Connect</strong>.</li>
+</ol>
+{{figure:ai-shopify|The Shopify card in AI settings with its form open: the four steps, links to the Dev Dashboard and this guide, and the Store, Client ID, and Client secret boxes|Shopify's form: your store's address and the keys of the app you made for ThermalPrint.}}
+<p>Then ask, for example, <em>“make a packing slip for order #1001”</em>, <em>“print shipping labels for today's unfulfilled orders”</em>, or <em>“price tags with barcodes for every product tagged sale”</em>. The AI only reads your store; it never changes orders or products. If you already have an Admin API access token (<code>shpat_…</code>) from an older custom app, paste it in <strong>Client secret</strong> and leave <strong>Client ID</strong> empty.</p>
+<div class="callout note"><p>If ship-to names or addresses come back empty, Shopify is hiding customer details from the app: in the Dev Dashboard, turn on access to protected customer data (names and addresses) for the app, release a new version, and update it in your store.</p></div>
+
+<h2 id="square">Price tags and shelf labels from Square</h2>
+<p>Press <strong>Connect</strong> next to <strong>Square</strong> and sign in to your Square account. ThermalPrint asks Square for read-only access to your items, stock, orders, customers, and business profile. Then ask, for example, <em>“shelf labels for every item in the Coffee category”</em> or <em>“a price tag with the UPC barcode for the large mug”</em>. The AI only reads your account; it never changes items or prices.</p>
+
+<h2 id="airtable">Batch labels from Airtable</h2>
+<p>Press <strong>Connect</strong> next to <strong>Airtable</strong> and sign in. Airtable lets you choose which bases ThermalPrint may use. Then ask, for example, <em>“make a name badge for everyone in my Event guests table”</em> or <em>“asset tags with QR codes from the Equipment base”</em>. For a few records the AI fills and prints each label; for many, it designs the label with placeholders and tells you how to download the table as CSV and print it as a <a href="batch.html">batch</a>.</p>
 
 <h2 id="add-service">Add another service</h2>
 <p>Any service that offers an MCP server on the web can be added. Its website gives the address, which often ends in <code>/mcp</code>.</p>
@@ -52,4 +90,7 @@ summary: Connect Canva, or any other service with an MCP server, so the AI assis
   <li><strong>The AI says it couldn't download the picture.</strong> Export links from Canva work for a short time. Ask the AI to export the design again.</li>
   <li><strong>An added service says it doesn't say how to sign in.</strong> The service may need a key instead: remove it and add it again with the key, or check its address.</li>
   <li><strong>The AI doesn't use the service.</strong> Check that <strong>Use with AI</strong> is on, then name the service in your request, such as <em>“from Canva”</em>.</li>
+  <li><strong>Shopify says it didn't accept the Client ID and Client secret.</strong> Copy both again from the app's Settings in the Dev Dashboard, and check that the app is installed in your store. A secret starts with <code>shpss_</code>; an access token starts with <code>shpat_</code>.</li>
+  <li><strong>Shopify says the app doesn't have permission.</strong> Give the app the <code>read_orders</code> and <code>read_products</code> scopes, release a new version, and update it in your store.</li>
+  <li><strong>Shippo asks you to sign in again.</strong> Shippo sign-ins expire after a while. Press <strong>Connect</strong> next to Shippo again.</li>
 </ul>
