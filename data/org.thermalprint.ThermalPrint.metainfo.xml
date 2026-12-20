@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.5.0" date="2026-12-20">
+      <description>
+        <p>The AI assistant can use Canva and other connected services.</p>
+        <ul>
+          <li>AI settings has a new Connected services tab. Connect Canva with a browser sign-in, and every AI you set up can find your Canva designs, export them, and put them on the label.</li>
+          <li>Add any other MCP server on the web by its address, with a browser sign-in or a key. Sign-ins are kept in the system's password store.</li>
+          <li>A new add image tool places a picture from an https address on the label, sized to fit and turned into black and white for the printer.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.4.4" date="2026-12-18">
       <description>
         <p>GitHub Copilot joins the AI assistant.</p>

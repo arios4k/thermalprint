@@ -1,10 +1,18 @@
 <!--
 title: What's new
 group: Reference
-summary: Changes in versions 0.6.0 to 1.4.4, how they work, and where to read more.
+summary: Changes in versions 0.6.0 to 1.5.0, how they work, and where to read more.
 -->
 <p>This page lists what changed recently and links to the full explanation of each tool. Your version is shown in <strong>☰ → About ThermalPrint</strong>.</p>
-<div class="callout spotlight"><p><strong>New in 1.4.0: <a href="ai-assistant.html">AI assistant in the Label Designer</a>.</strong> Connect Claude, ChatGPT, Gemini, Grok, a local model, or an AI app you already use, and design labels by chatting, right next to the canvas. The page explains the setup step by step for each AI.</p></div>
+<div class="callout spotlight"><p><strong>New in 1.5.0: <a href="connected-services.html">Connected services</a>.</strong> Connect Canva, or another service with an MCP server, and the AI assistant can use it while it designs your label, with every AI you set up. Ask for a Canva design and it lands on the label, ready to print.</p></div>
+
+<h2 id="version-1-5-0">Version 1.5.0</h2>
+<p>The AI assistant can use Canva and other connected services.</p>
+<ul>
+  <li><strong>Connected services, starting with Canva.</strong> AI settings has a new <strong>Connected services</strong> tab. Press <strong>Connect</strong> next to Canva, sign in in your browser, and every AI you set up can find your Canva designs, export them, and put them on the label. See <a href="connected-services.html">Connected services</a>.</li>
+  <li><strong>Add your own services.</strong> <strong>Add a service</strong> connects any MCP server on the web by its address, with a browser sign-in or a key. Sign-ins are kept in your system’s password store, and <strong>Use with AI</strong> turns a service off without signing out.</li>
+  <li><strong>Pictures from the web on labels.</strong> The AI can place a picture from an https address with the new add image tool, sized to the label and turned into black and white for the printer. AI apps on this computer get the services through ThermalPrint’s MCP server (<code>thermalprint mcp --services</code>); other MCP clients are unchanged.</li>
+</ul>
 
 <h2 id="version-1-4-4">Version 1.4.4</h2>
 <p>GitHub Copilot joins the AI assistant.</p>

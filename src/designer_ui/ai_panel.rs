@@ -437,6 +437,13 @@ impl Designer {
         });
     }
 
+    /// AI settings opened on Connected services (documentation screenshots only).
+    pub(crate) fn ai_demo_services_tab(&mut self) {
+        if let Some(window) = &mut self.ai.settings {
+            window.services_tab = true;
+        }
+    }
+
     /// The speech model download offer, as on the first press of the microphone
     /// (documentation screenshots only).
     pub(crate) fn ai_demo_voice_offer(&mut self) {

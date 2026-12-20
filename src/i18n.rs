@@ -4202,6 +4202,7 @@ const ES: &[(&str, &str)] = &[
         "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
         "Busca tus diseños de Canva y ponlos en etiquetas, o deja que la IA cree diseños nuevos en tu cuenta de Canva. Funciona con una cuenta gratuita de Canva.",
     ),
+    ("My Shop", "Mi tienda"),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -8137,6 +8138,7 @@ const DE: &[(&str, &str)] = &[
         "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
         "Finde deine Canva-Designs und setze sie auf Etiketten, oder lass die KI neue Designs in deinem Canva-Konto erstellen. Funktioniert mit einem kostenlosen Canva-Konto.",
     ),
+    ("My Shop", "Mein Shop"),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -12156,6 +12158,7 @@ const FR: &[(&str, &str)] = &[
         "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
         "Retrouvez vos créations Canva et placez-les sur des étiquettes, ou laissez l'IA créer de nouveaux designs dans votre compte Canva. Fonctionne avec un compte Canva gratuit.",
     ),
+    ("My Shop", "Ma boutique"),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -16131,6 +16134,7 @@ const PT: &[(&str, &str)] = &[
         "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
         "Encontre seus designs do Canva e coloque-os em etiquetas, ou deixe a IA criar novos designs na sua conta do Canva. Funciona com uma conta gratuita do Canva.",
     ),
+    ("My Shop", "Minha loja"),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -20148,6 +20152,7 @@ const IT: &[(&str, &str)] = &[
         "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
         "Trova i tuoi design di Canva e mettili sulle etichette, oppure lascia che l'IA crei nuovi design nel tuo account Canva. Funziona con un account Canva gratuito.",
     ),
+    ("My Shop", "Il mio negozio"),
 ];
 
 #[cfg(test)]

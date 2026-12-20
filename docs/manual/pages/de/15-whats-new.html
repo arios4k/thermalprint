@@ -1,10 +1,18 @@
 <!--
 title: Neuigkeiten
 group: Reference
-summary: Änderungen in den Versionen 0.6.0 bis 1.4.4, wie sie funktionieren und wo Sie mehr lesen können.
+summary: Änderungen in den Versionen 0.6.0 bis 1.5.0, wie sie funktionieren und wo Sie mehr lesen können.
 -->
 <p>Auf dieser Seite werden die letzten Änderungen aufgeführt und Links zu den vollständigen Erläuterungen zu jedem Tool bereitgestellt. Ihre Version wird unter <strong>☰ → Über ThermalPrint</strong> angezeigt.</p>
-<div class="callout spotlight"><p><strong>Neu in 1.4.0: <a href="ai-assistant.html">KI-Assistent im Etikettendesigner</a>.</strong> Verbinden Sie Claude, ChatGPT, Gemini, Grok, ein lokales Modell oder eine KI-App, die Sie bereits nutzen, und gestalten Sie Etiketten im Chat, direkt neben der Arbeitsfläche. Die Seite erklärt die Einrichtung Schritt für Schritt für jede KI.</p></div>
+<div class="callout spotlight"><p><strong>Neu in 1.5.0: <a href="connected-services.html">Verbundene Dienste</a>.</strong> Verbinden Sie Canva oder einen anderen Dienst mit MCP-Server, und der KI-Assistent kann ihn beim Gestalten Ihres Etiketts nutzen, mit jeder eingerichteten KI. Bitten Sie um ein Canva-Design, und es landet druckfertig auf dem Etikett.</p></div>
+
+<h2 id="version-1-5-0">Version 1.5.0</h2>
+<p>Der KI-Assistent kann Canva und andere verbundene Dienste nutzen.</p>
+<ul>
+  <li><strong>Verbundene Dienste, beginnend mit Canva.</strong> Die KI-Einstellungen haben einen neuen Tab <strong>Verbundene Dienste</strong>. Drücken Sie <strong>Verbinden</strong> neben Canva, melden Sie sich im Browser an, und jede eingerichtete KI kann Ihre Canva-Designs finden, exportieren und auf das Etikett setzen. Siehe <a href="connected-services.html">Verbundene Dienste</a>.</li>
+  <li><strong>Eigene Dienste hinzufügen.</strong> <strong>Dienst hinzufügen</strong> verbindet jeden MCP-Server im Web über seine Adresse, mit Anmeldung im Browser oder mit einem Schlüssel. Anmeldungen liegen im Passwortspeicher Ihres Systems, und <strong>Mit KI verwenden</strong> schaltet einen Dienst aus, ohne abzumelden.</li>
+  <li><strong>Bilder aus dem Web auf Etiketten.</strong> Die KI kann mit dem neuen Werkzeug „Bild hinzufügen“ ein Bild von einer https-Adresse platzieren, passend zum Etikett und für den Drucker in Schwarz-Weiß umgewandelt. KI-Apps auf diesem Computer erhalten die Dienste über den MCP-Server von ThermalPrint (<code>thermalprint mcp --services</code>); andere MCP-Clients bleiben unverändert.</li>
+</ul>
 
 <h2 id="version-1-4-4">Version 1.4.4</h2>
 <p>GitHub Copilot kommt in den KI-Assistenten.</p>

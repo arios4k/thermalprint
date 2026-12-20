@@ -1116,7 +1116,7 @@ mod tests {
                 let message: Value = serde_json::from_slice(&body).unwrap();
                 let mut stream = stream;
                 if !head.contains("Bearer secret") {
-                    let _ = stream.write_all(b"HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: Bearer resource_metadata=\"http://x/meta\"\r\nContent-Length: 0\r\n\r\n");
+                    let _ = stream.write_all(b"HTTP/1.1 401 Unauthorized\r\nWWW-Authenticate: Bearer resource_metadata=\"http://x/meta\"\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
                     continue;
                 }
                 let id = message["id"].clone();
@@ -1125,13 +1125,13 @@ mod tests {
                     "tools/list" => ("text/event-stream", format!("data: {}\n\n", json!({"jsonrpc": "2.0", "id": id, "result": {"tools": [{"name": "export-design", "description": "Export", "inputSchema": {"$schema": "x", "type": "object"}}]}}))),
                     "tools/call" => ("application/json", json!({"jsonrpc": "2.0", "id": id, "result": {"content": [{"type": "text", "text": format!("exported {}", message["params"]["arguments"]["design_id"].as_str().unwrap_or_default())}]}}).to_string()),
                     _ => {
-                        let _ = stream.write_all(b"HTTP/1.1 202 Accepted\r\nContent-Length: 0\r\n\r\n");
+                        let _ = stream.write_all(b"HTTP/1.1 202 Accepted\r\nContent-Length: 0\r\nConnection: close\r\n\r\n");
                         continue;
                     }
                 };
                 let _ = write!(
                     stream,
-                    "HTTP/1.1 200 OK\r\nContent-Type: {kind}\r\nMcp-Session-Id: s1\r\nContent-Length: {}\r\n\r\n{text}",
+                    "HTTP/1.1 200 OK\r\nContent-Type: {kind}\r\nMcp-Session-Id: s1\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{text}",
                     text.len()
                 );
             }

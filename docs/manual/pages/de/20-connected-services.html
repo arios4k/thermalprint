@@ -1,0 +1,55 @@
+<!--
+title: Verbundene Dienste: Canva und mehr
+group: Start here
+summary: Verbinden Sie Canva oder einen anderen Dienst mit MCP-Server, damit der KI-Assistent ihn beim Gestalten von Etiketten nutzen kann, mit jeder eingerichteten KI.
+-->
+<div class="callout spotlight"><p><strong>Ihre Canva-Designs auf Etiketten, einfach auf Zuruf.</strong> Verbinden Sie Canva einmal in den KI-Einstellungen und bitten Sie dann den KI-Assistenten zum Beispiel: <em>„setz mein Canva-Logo oben links hin“</em> oder <em>„such meinen Danke-Aufkleber in Canva und lass ihn das ganze Etikett füllen“</em>. Das funktioniert mit jeder eingerichteten KI und mit einem kostenlosen Canva-Konto. Neu in Version 1.5.0.</p></div>
+<p>Ein <strong>verbundener Dienst</strong> ist eine andere App, deren Werkzeuge die KI nutzen darf, während sie an Ihrem Etikett arbeitet. ThermalPrint spricht mit ihr über einen MCP-Server, dieselbe Art von Verbindung, die Claude, ChatGPT und andere KI-Apps verwenden. Canva ist bereits eingebaut. Sie können weitere Dienste hinzufügen, die einen MCP-Server im Web anbieten, und spätere Versionen können weitere eingebaute Dienste bringen.</p>
+{{figure:ai-services-de|Die KI-Einstellungen auf dem Tab Verbundene Dienste, mit verbundenem Canva und einem hinzugefügten, noch nicht verbundenen Dienst namens Mein Shop|Der Tab Verbundene Dienste in den KI-Einstellungen. Canva ist verbunden; Mein Shop wurde über seine Adresse hinzugefügt und braucht noch Verbinden.}}
+
+<h2 id="connect-canva">Canva verbinden</h2>
+<ol>
+  <li>Öffnen Sie den Etikettendesigner und drücken Sie <strong>KI fragen</strong>. Wenn Sie noch keine KI eingerichtet haben, tun Sie das zuerst: siehe <a href="ai-assistant.html#set-up">Ihre KI einrichten</a>.</li>
+  <li>Drücken Sie <strong>⚙</strong> im KI-Feld, um die <strong>KI-Einstellungen</strong> zu öffnen, und wählen Sie den Tab <strong>Verbundene Dienste</strong>.</li>
+  <li>Drücken Sie <strong>Verbinden</strong> neben <strong>Canva</strong>. Ihr Browser öffnet die Anmeldeseite von Canva. Melden Sie sich bei Canva an und drücken Sie <strong>Zulassen</strong>.</li>
+  <li>Der Browser zeigt <strong>Connected</strong>. Kehren Sie zu ThermalPrint zurück: In der Zeile von Canva steht <strong>✓ Verbunden</strong>.</li>
+</ol>
+<p>Das ist alles. Jede eingerichtete KI kann Canva jetzt nutzen, ob es eine KI-App auf diesem Computer ist (Claude Code, Codex, Antigravity CLI, GitHub Copilot) oder eine KI mit API-Schlüssel (Claude, OpenAI, Gemini, Grok oder ein kompatibler Dienst). In den einzelnen KI-Apps ist nichts einzurichten.</p>
+<div class="callout note"><p><strong>Welcher Canva-Plan?</strong> Designs finden und exportieren funktioniert mit einem kostenlosen Canva-Konto. Einige Canva-Funktionen, etwa das Ausfüllen von Markenvorlagen, brauchen einen kostenpflichtigen Plan; dann sagt Ihnen die KI, was Canva geantwortet hat.</p></div>
+
+<h2 id="use-canva">Canva aus dem Chat nutzen</h2>
+<p>Fragen Sie mit Ihren eigenen Worten. Die KI sucht das Design in Ihrem Canva-Konto, exportiert es als Bild in der Größe, die das Etikett braucht, und setzt es mit dem neuen Werkzeug <strong>Bild hinzufügen</strong> auf das Etikett. Ein paar Ideen:</p>
+<ul>
+  <li><em>„Setz mein Canva-Logo oben links hin, 20 mm breit.“</em></li>
+  <li><em>„Such mein Danke-Aufkleber-Design in Canva, lass es das ganze Etikett füllen und druck dann 20 Stück.“</em></li>
+  <li><em>„Mach in Canva ein einfaches schwarz-weißes Abzeichen ‚Mit Liebe handgemacht‘ und setz es unter die Adresse.“</em></li>
+</ul>
+<p>Wie bei jeder Änderung der KI erscheint das Bild sofort auf der Arbeitsfläche, <kbd>Strg</kbd>+<kbd>Z</kbd> nimmt es zurück, und gedruckt wird erst, wenn Sie bestätigen.</p>
+<div class="callout tip"><p><strong>Thermodrucker drucken schwarz-weiß.</strong> Farben und Fotos werden in feine Punkte umgewandelt (Dithering), Logos und Text können stattdessen gestochen scharf werden: Bitten Sie um <em>„scharfes Schwarz-Weiß“</em> oder wählen Sie das Bild aus und ändern Sie es im Eigenschaften-Feld. Einfache, kontrastreiche Designs in Etikettengröße sehen am besten aus.</p></div>
+
+<h2 id="add-service">Einen weiteren Dienst hinzufügen</h2>
+<p>Jeder Dienst, der einen MCP-Server im Web anbietet, kann hinzugefügt werden. Seine Website nennt die Adresse, die oft auf <code>/mcp</code> endet.</p>
+<ol>
+  <li>Drücken Sie auf dem Tab <strong>Verbundene Dienste</strong> auf <strong>Dienst hinzufügen</strong>.</li>
+  <li>Geben Sie einen <strong>Namen</strong> ein (er steht am Anfang der Werkzeugnamen des Dienstes, halten Sie ihn also kurz) und die <strong>Adresse</strong>, beginnend mit <code>https://</code>.</li>
+  <li>Wenn der Dienst Ihnen einen Schlüssel gegeben hat, fügen Sie ihn unter <strong>Schlüssel (optional)</strong> ein. Sonst lassen Sie das Feld leer.</li>
+  <li>Drücken Sie <strong>Hinzufügen und verbinden</strong>. Ohne Schlüssel öffnet Ihr Browser die Anmeldeseite des Dienstes, wie bei Canva.</li>
+</ol>
+<p>Damit die KI einen Dienst eine Zeit lang nicht nutzt, entfernen Sie das Häkchen bei <strong>Mit KI verwenden</strong>. <strong>Abmelden</strong> vergisst die Anmeldung auf diesem Computer, und die Papierkorb-Schaltfläche entfernt einen hinzugefügten Dienst.</p>
+
+<h2 id="privacy">Datenschutz und was gesendet wird</h2>
+<ul>
+  <li>ThermalPrint erreicht einen Dienst direkt von Ihrem Computer aus, mit Ihrem eigenen Konto, und nur solange er verbunden und eingeschaltet ist. Nichts läuft über den Entwickler von ThermalPrint.</li>
+  <li>Anmeldungen werden im Passwortspeicher Ihres Systems aufbewahrt (Windows-Anmeldeinformationsverwaltung, macOS-Schlüsselbund oder Secret Service unter Linux), nie in der Einstellungsdatei.</li>
+  <li>Die KI nutzt einen Dienst nur, wenn Ihre Anfrage es braucht. Was sie den Dienst fragt und was er antwortet, geht auch an die KI, die Sie gewählt haben.</li>
+  <li>Ohne verbundenen Dienst arbeitet ThermalPrint wie bisher vollständig auf Ihrem Computer. MCP-Clients, die <code>thermalprint mcp</code> selbst starten, etwa Claude Desktop, bekommen weiterhin nur die eigenen Werkzeuge von ThermalPrint.</li>
+</ul>
+
+<h2 id="troubleshooting">Wenn etwas nicht klappt</h2>
+<ul>
+  <li><strong>„Deine Anmeldung bei Canva ist abgelaufen.“</strong> Öffnen Sie <strong>KI-Einstellungen → Verbundene Dienste</strong> und drücken Sie erneut <strong>Verbinden</strong> neben Canva.</li>
+  <li><strong>Der Browser hat sich nicht geöffnet.</strong> Drücken Sie <strong>Seite erneut öffnen</strong> unter dem Dienst. Die Anmeldung muss innerhalb von fünf Minuten fertig sein; drücken Sie <strong>Abbrechen</strong> und <strong>Verbinden</strong>, um neu zu beginnen.</li>
+  <li><strong>Die KI meldet, dass sie das Bild nicht herunterladen konnte.</strong> Export-Links von Canva funktionieren nur kurze Zeit. Bitten Sie die KI, das Design erneut zu exportieren.</li>
+  <li><strong>Ein hinzugefügter Dienst meldet, dass er nicht sagt, wie man sich anmeldet.</strong> Der Dienst braucht vielleicht einen Schlüssel: Entfernen Sie ihn und fügen Sie ihn mit dem Schlüssel erneut hinzu, oder prüfen Sie seine Adresse.</li>
+  <li><strong>Die KI nutzt den Dienst nicht.</strong> Prüfen Sie, dass <strong>Mit KI verwenden</strong> eingeschaltet ist, und nennen Sie den Dienst in Ihrer Anfrage, etwa <em>„aus Canva“</em>.</li>
+</ul>

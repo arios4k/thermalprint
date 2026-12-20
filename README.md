@@ -54,6 +54,21 @@ New in 1.4: press **Ask AI** in the Label Designer and chat with the AI service 
 
 [Set up the AI assistant, step by step](https://arios4k.github.io/thermalprint/manual/ai-assistant.html) · [Set up Claude Code, Codex, Antigravity, or Copilot on your computer](https://arios4k.github.io/thermalprint/manual/ai-app-setup.html)
 
+#### Canva and other connected services
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ai-services-dark.png">
+  <img src="docs/screenshots/ai-services-light.png" width="1000" alt="AI settings on the Connected services tab: Canva is connected and turned on for the AI, and a service called My Shop was added by its address and is waiting for Connect">
+</picture>
+
+New in 1.5: the AI assistant can use your other apps while it designs. Open **AI settings → Connected services**, press **Connect** next to Canva, and sign in in your browser. Then ask, for example, “put my Canva logo in the top left corner” or “find my Thank you sticker in Canva and make it fill this label”: the AI finds the design, exports it at the label's size, and places it, turned into black and white for the printer.
+
+- **Works with every AI you set up**, both AI apps on your computer and API keys, with nothing to configure inside each app. Canva works with a free Canva account.
+- **Add your own:** any MCP server on the web, by its address, with a browser sign-in or a key. More built-in services can come later.
+- **Private by default:** services are reached straight from your computer under your own account, only while connected; sign-ins stay in the system password store. Without a connected service, ThermalPrint works fully offline as before.
+
+[Connected services: Canva and more](https://arios4k.github.io/thermalprint/manual/connected-services.html)
+
 ### From Claude and other AI apps
 
 ThermalPrint also includes a local [MCP](https://modelcontextprotocol.io) server, so Claude and other AI apps can design, preview, and print any label for you on Linux, Windows 11, and macOS. The AI picks the size from your printer, label stock, or a template, lays out text, barcodes, and QR codes, shows a preview in the chat, and prints only when you allow it. Every design is saved as a `.thermalprint` file you can finish in the Label Designer. Everything runs on your computer; ThermalPrint opens no network port.
