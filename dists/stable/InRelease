@@ -5,26 +5,26 @@ Origin: ThermalPrint
 Label: ThermalPrint
 Suite: stable
 Codename: stable
-Date: Sun, 20 Dec 2026 10:43:32 UTC
+Date: Sun, 20 Dec 2026 22:12:13 UTC
 Architectures: amd64
 Components: main
 Description: ThermalPrint APT repository
 MD5Sum:
- 0129bc669b1915aa05e9ebf41ba20f9b 844 main/binary-amd64/Packages
- 4efc51bfb9f4340f864b1bbf676bcb97 563 main/binary-amd64/Packages.gz
+ dd3aac9169eb979a8b543c43372f4760 844 main/binary-amd64/Packages
+ e20c7d536b4e952aead0d39f7b87b852 562 main/binary-amd64/Packages.gz
  9230664d81f9a1f816ef0822bc532106 134 main/binary-amd64/Release
 SHA1:
- 4d4352970d2f96d4835cdc94296dd52c2da0cd67 844 main/binary-amd64/Packages
- 85802044601dc93ef3b4f48528b90658d8bc3029 563 main/binary-amd64/Packages.gz
+ 8b6ec1d194ca996c5154862aaa45dea29d9d3852 844 main/binary-amd64/Packages
+ adea42cd05866212ec6844af6dff6eb5768f01bd 562 main/binary-amd64/Packages.gz
  30a256550a6f6850587689acafd8d74ee66735b6 134 main/binary-amd64/Release
 SHA256:
- 42f69ad54d418c68d93dfb3e70bf15b0ef03d07a698ae9ad607a8e018e7a055a 844 main/binary-amd64/Packages
- ee1bb0b47ccf0cefe23a4d3866e2d77f8f0862e89c753f1eb3d6bc507d50b9ea 563 main/binary-amd64/Packages.gz
+ 4ad4c3ad68d0619f1257351700a257416d7871d64016cc663d2d840d7358cff2 844 main/binary-amd64/Packages
+ 57aebc8274434a765eba91972020b8a5a5bc46d966409c43878ead6959c79fef 562 main/binary-amd64/Packages.gz
  57b90879fd1d7762a531e013981642892fba51f3007598e75f29cfd09bfeb169 134 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQRql6BHZiHLWF0Dx8myfzX8fyp7lAUCayexVAAKCRCyfzX8fyp7
-lPtSAP90InOcK13imi3Ab82l0ViJCJ367R7c3HNrCvta0q0B5QD+O9rQivsAsVre
-1cJw/LsFM9ze+bIkisXEyFCljg+agAY=
-=f4Fq
+iHUEARYIAB0WIQRql6BHZiHLWF0Dx8myfzX8fyp7lAUCayhSvQAKCRCyfzX8fyp7
+lHZvAP9HQMXtfuwK1fC9+lYjkPBigfo3n2lDNkjfnSMQmv3ATAD+JCpgFDl8fCsU
+GdCjeSctHtHSuBr5vQ3jWFyxpFmxjgM=
+=s3bb
 -----END PGP SIGNATURE-----
