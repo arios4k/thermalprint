@@ -130,13 +130,13 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 
 - **Its own look.** A teal accent, a clean interface font, an icon and a name on every button, and window controls that match Windows, Linux, or macOS. Light and dark mode follow your system, and a compact layout suits small screens.
 - **Accessible.** Every control works from the keyboard with a visible focus ring, screen readers hear a name for every button and tab, and text meets WCAG AA contrast in light and dark mode.
-- **In your language.** English, Spanish, German, French, Portuguese (Brazil) and Italian: the interface, status and error messages, templates and sample label text, and a built-in guide to printing terms.
+- **In your language.** English, Spanish, German, French, Portuguese (Brazil), Italian and Indonesian: the interface, status and error messages, templates and sample label text, and a built-in guide to printing terms.
 
 Document processing happens on your computer. ThermalPrint works with local files from carriers and marketplaces, including Vinted, eBay, Etsy, Shopify, USPS, UPS, and FedEx, without connecting to their accounts.
 
 ## Manual
 
-**To learn how to use ThermalPrint, read the [ThermalPrint Manual](https://arios4k.github.io/thermalprint/manual/).** It explains every part of the app step by step: importing labels, the Label Designer, barcodes, batch printing, Print Center, automation, export, settings and troubleshooting. It also opens from the app with **F1** or the **?** button, in the same language as the app: English, Spanish, German, French, Portuguese (Brazil), and Italian.
+**To learn how to use ThermalPrint, read the [ThermalPrint Manual](https://arios4k.github.io/thermalprint/manual/).** It explains every part of the app step by step: importing labels, the Label Designer, barcodes, batch printing, Print Center, automation, export, settings and troubleshooting. It also opens from the app with **F1** or the **?** button, in the same language as the app: English, Spanish, German, French, Portuguese (Brazil), Italian, and Indonesian.
 
 ## Install
 

@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.5.2" date="2026-12-20">
+      <description>
+        <p>ThermalPrint speaks Indonesian.</p>
+        <ul>
+          <li>The whole app follows an Indonesian system language: menus, messages, templates, the AI assistant, and the printing terms guide.</li>
+          <li>The user manual, its screenshots, and search are published in Indonesian too, and Help &amp; Manual and F1 open it on an Indonesian system.</li>
+          <li>Nothing else changes: saved designs, settings, and printing work as before.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.5.1" date="2026-12-20">
       <description>
         <p>Shippo, Shopify, Square, and Airtable join the AI assistant's connected services.</p>

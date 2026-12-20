@@ -1,0 +1,100 @@
+<!--
+title: Pencetakan batch
+group: The app
+summary: Gabungkan spreadsheet Excel, LibreOffice, atau CSV ke dalam desain dan cetak satu label per baris, dengan pratinjau dan pemeriksaan keamanan.
+-->
+<p>Pencetakan batch mengisi satu desain label dengan baris-baris spreadsheet dan mencetak satu label per baris. Gunakan untuk alamat pelanggan, SKU produk, tag aset, stiker bernomor seri, atau apa pun yang tata letaknya tetap sama sementara kata-katanya berubah.</p>
+
+{{figure:batch-id|Jendela Cetak batch dari spreadsheet yang menampilkan file yang dimuat, pratinjau baris label pelanggan, dan tombol Cetak 3 label|Jendela batch: file dan lembar kerja, pratinjau langsung dari baris yang dipilih, dan tombol Cetak.}}
+
+<h2>Label bernomor tanpa spreadsheet</h2>
+<p>Untuk mencetak serangkaian nomor, seperti 100 sampai 195 dengan langkah 5, gunakan <strong>File → Cetak rentang nomor…</strong> di Desainer. Lihat <a href="designer.html">Desainer Label</a>.</p>
+
+<h2>Cara kerjanya dalam tiga langkah</h2>
+<ol>
+  <li><strong>Letakkan placeholder di desain Anda.</strong> Di <a href="designer.html">Desainer Label</a>, ketik <code>${ColumnName}</code> di mana pun sebuah nilai harus muncul, di teks, barcode, atau isi QR.</li>
+  <li><strong>Siapkan spreadsheet</strong> di Excel, LibreOffice, atau sebagai file CSV, yang baris pertamanya berisi nama kolom.</li>
+  <li><strong>Buka jendela batch</strong> dengan <strong>File → Cetak batch dari spreadsheet…</strong>, pilih file, periksa pratinjau, lalu cetak.</li>
+</ol>
+
+<h2>Langkah 1: placeholder di desain</h2>
+<p>Placeholder adalah nama kolom di antara <code>${</code> dan <code>}</code>. Untuk file contoh di bawah, sebuah desain dapat berisi:</p>
+<table>
+  <tr><th>Objek</th><th>Isi</th></tr>
+  <tr><td>Teks</td><td><code>Kirim ke: ${Name}</code></td></tr>
+  <tr><td>Teks</td><td><code>${City}   #${serial}</code></td></tr>
+  <tr><td>Barcode (Code 128)</td><td><code>${SKU}</code></td></tr>
+  <tr><td>Kode QR</td><td><code>https://example.com/${SKU}</code></td></tr>
+</table>
+<ul>
+  <li>Nama kolom <strong>tidak membedakan huruf besar dan kecil</strong>: <code>${sku}</code> cocok dengan kolom bernama <code>SKU</code>.</li>
+  <li>Gunakan placeholder sebanyak yang Anda mau, di objek teks, barcode, atau QR mana pun. Kolom yang sama dapat muncul lebih dari sekali.</li>
+  <li><code>${date}</code> dan <code>${serial}</code> tetap memiliki arti biasanya, termasuk versi berformat <code>${date:%d/%m/%Y}</code> dan <code>${serial:4}</code>, yang tidak pernah dianggap sebagai nama kolom. Dalam batch, <code>${serial}</code> dimulai dari nomor seri desain dan bertambah satu per baris.</li>
+</ul>
+
+<h2 id="the-spreadsheet">Langkah 2: spreadsheet</h2>
+<p>Gunakan spreadsheet Anda apa adanya. ThermalPrint membaca workbook Excel (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>) dan workbook LibreOffice atau OpenOffice (<code>.ods</code>) secara langsung, serta file CSV. Letakkan nama kolom di baris pertama dan satu label per baris di bawahnya. Berikut contoh kecil, ditampilkan sebagai CSV:</p>
+<pre><code>Name,City,SKU
+Ada Lovelace,London,SKU-1001
+Grace Hopper,New York,SKU-1002
+Alan Turing,Manchester,SKU-1003</code></pre>
+<table>
+  <tr><th>Aturan</th><th>Detail</th></tr>
+  <tr><td>Pemisah</td><td>Koma, titik koma, atau tab. ThermalPrint mengenali mana yang digunakan file Anda, sehingga ekspor dari wilayah mana pun berfungsi.</td></tr>
+  <tr><td>Baris pertama</td><td>Nama kolom. Setiap nama harus diisi dan berbeda dari yang lain (tanpa membedakan huruf besar dan kecil).</td></tr>
+  <tr><td>Nilai dengan koma atau jeda baris</td><td>Letakkan di antara tanda kutip ganda, seperti <code>"Smith, Jo"</code>. Program spreadsheet melakukannya untuk Anda.</td></tr>
+  <tr><td>Baris pendek atau kosong</td><td>Sel yang tidak ada dicetak kosong. Baris yang sepenuhnya kosong dilewati.</td></tr>
+  <tr><td>Spasi</td><td>Spasi di sekitar nilai dipangkas.</td></tr>
+  <tr><td>Batas</td><td>Hingga 500 baris dan 64 kolom. File CSV dapat berukuran hingga 2 MB dan workbook hingga 20 MB. Pisahkan daftar yang lebih besar menjadi beberapa file.</td></tr>
+  <tr><td>Jenis file</td><td>Workbook: <code>.xlsx</code>, <code>.xlsm</code>, <code>.xlsb</code>, <code>.xls</code>, <code>.ods</code>. Teks: <code>.csv</code>, <code>.tsv</code>, atau <code>.txt</code>; tanda urutan byte di awal (ditambahkan oleh sebagian ekspor Excel) ditangani.</td></tr>
+</table>
+
+<h2 id="workbooks">Workbook Excel dan LibreOffice</h2>
+<ul>
+  <li><strong>Pilih lembar kerja.</strong> Jika workbook memiliki lebih dari satu lembar kerja, daftar <strong>Lembar kerja</strong> muncul di jendela batch. Daftar dimulai di lembar pertama; pilih yang lain dan pratinjau serta pemeriksaan langsung diperbarui. Lembar kerja tersembunyi tidak dicantumkan.</li>
+  <li><strong>Nilai dicetak seperti yang Anda lihat.</strong> Bilangan bulat dicetak tanpa titik desimal (<code>1001</code>, bukan <code>1001.0</code>), tanggal dicetak sebagai <code>2026-12-31</code>, atau <code>2026-12-31 14:30</code> jika ada waktunya, dan rumus mencetak hasil perhitungan terakhirnya.</li>
+  <li><strong>Simpan nol di depan sebagai teks.</strong> Kode pos atau SKU seperti <code>00501</code> kehilangan nolnya jika spreadsheet menyimpannya sebagai angka. Format kolom tersebut sebagai teks sebelum Anda mengetik nilainya.</li>
+  <li><strong>Kata sandi.</strong> Workbook yang dilindungi kata sandi tidak dapat dibuka. Simpan salinan tanpa kata sandi.</li>
+</ul>
+
+<h2>Langkah 3: jendela batch</h2>
+<ol>
+  <li>Buka <strong>File → Cetak batch dari spreadsheet…</strong> di Desainer Label.</li>
+  <li>Tekan <strong>Pilih spreadsheet…</strong> dan pilih file Anda. Jendela menampilkan <em>customers.csv · 3 baris · 3 kolom</em>. Untuk workbook dengan beberapa lembar kerja, pilih salah satu dari daftar <strong>Lembar kerja</strong>.</li>
+  <li>Baca pesan di bawahnya:
+    <ul>
+      <li>Pesan <strong>merah</strong> berarti desain menggunakan placeholder yang tidak memiliki kolom di file, seperti <em>Desain menggunakan ${Phone} tetapi file tidak memiliki kolom dengan nama tersebut</em>. Pencetakan dinonaktifkan sampai Anda memperbaiki namanya.</li>
+      <li>Baris abu-abu mencantumkan <em>Kolom tidak digunakan</em>. Ini hanya informasi.</li>
+      <li>Pesan oranye menyatakan desain belum memiliki placeholder.</li>
+    </ul>
+  </li>
+  <li>Ubah <strong>Baris pratinjau</strong> untuk melihat label jadi untuk baris mana pun.</li>
+  <li>Tekan <strong>Cetak N label</strong>. Jika Pusat Cetak meminta lebih dari satu salinan, tombol menyebutkannya (misalnya <em>Cetak 3 label × 2 salinan</em>).</li>
+</ol>
+<div class="callout note"><p>Tombol <strong>Bantuan</strong> di jendela batch membuka halaman ini.</p></div>
+
+<h2>Apa yang terjadi saat Anda mencetak</h2>
+<ul>
+  <li><strong>Setiap baris diperiksa terlebih dahulu.</strong> ThermalPrint menggambar semua label sebelum mengirim apa pun. Jika ada baris yang bermasalah, <em>tidak ada yang dicetak</em> dan pesan menyebutkan baris-barisnya, misalnya <em>Baris 2: EAN-13: … </em>. Perbaiki datanya dan coba lagi.</li>
+  <li>Label kemudian dikirim secara berurutan ke printer yang dipilih di Pusat Cetak, menggunakan media, resolusi, dan jumlah salinannya. Offset perataan juga berlaku.</li>
+  <li>Jika terjadi masalah di tengah jalan, batch berhenti dan memberi tahu baris tempat ia berhenti.</li>
+  <li>Dengan <strong>Lanjutkan penomoran setelah setiap pencetakan</strong> aktif (tab Label), <code>${serial}</code> bergeser melewati baris terakhir yang dicetak, sehingga batch berikutnya melanjutkan dari tempat yang ini berhenti. Lihat <a href="designer.html#label-tab">Pengaturan label</a>.</li>
+  <li>Dengan <em>Cetak menggunakan ZPL mentah</em> atau <em>Cetak menggunakan TSPL mentah</em> dipilih (menu Ekspor), label dikirim dalam bahasa printer tersebut alih-alih PDF.</li>
+  <li>Jika <a href="designer.html#label-footer">footer label</a> aktif, footer ditambahkan ke setiap label di tempat desain menyisakan ruang untuknya, persis seperti pada cetakan tunggal.</li>
+  <li>Selama barcode atau kode QR bertumpuk dengan objek lain di desain, batch tidak dicetak. Pisahkan objek-objek tersebut terlebih dahulu; lihat <a href="designer.html#overlap-warning">Saat kode bertumpuk dengan objek lain</a>.</li>
+  <li>Batch yang selesai muncul di <a href="print-center.html#recent-prints">Cetakan terbaru</a> sebagai satu entri, seperti <em>Label pelanggan · batch 3</em>.</li>
+</ul>
+<p>Nilai dimasukkan persis seperti yang ditulis. Nilai yang tampak seperti placeholder, seperti <code>${City}</code>, dicetak apa adanya dan tidak diganti lagi.</p>
+
+<h2>Masalah umum</h2>
+<table>
+  <tr><th>Pesan</th><th>Yang harus dilakukan</th></tr>
+  <tr><td>Baris pertama harus berisi nama kolom, atau Kolom N tidak memiliki nama</td><td>Pastikan baris pertama memiliki nama di setiap kolom.</td></tr>
+  <tr><td>Dua kolom bernama "…"</td><td>Ganti nama salah satunya. Nama yang hanya berbeda pada huruf kapital dianggap sama.</td></tr>
+  <tr><td>Lebih dari 500 baris</td><td>Pisahkan file menjadi beberapa file yang lebih kecil.</td></tr>
+  <tr><td>File memiliki baris judul tetapi tidak ada baris data</td><td>Tambahkan setidaknya satu baris di bawah baris judul.</td></tr>
+  <tr><td>Baris N: … barcode tidak valid</td><td>Nilai di baris tersebut tidak sesuai dengan jenis barcode. Lihat <a href="barcodes.html">aturan untuk setiap jenis</a>. Kasus yang umum adalah EAN-13 dengan jumlah digit yang salah.</td></tr>
+  <tr><td>Karakter tampak salah</td><td>Simpan file sebagai CSV UTF-8. Karakter yang tidak dimiliki font teks tidak dapat digambar; font bawaan tidak menyertakan huruf Tionghoa, Jepang, atau Korea, misalnya.</td></tr>
+  <tr><td>Ini bukan workbook Excel atau LibreOffice, atau file rusak atau dilindungi kata sandi</td><td>Buka file di program spreadsheet Anda, hapus kata sandi apa pun, dan simpan lagi. Anda juga dapat menyimpan lembar kerja sebagai CSV.</td></tr>
+  <tr><td>Workbook tidak memiliki lembar kerja</td><td>File hanya berisi diagram atau lembar kerja tersembunyi. Tambahkan lembar kerja yang terlihat dengan data Anda.</td></tr>
+</table>

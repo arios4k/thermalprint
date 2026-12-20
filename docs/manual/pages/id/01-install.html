@@ -1,0 +1,113 @@
+<!--
+title: Memulai
+group: Start here
+summary: Instal ThermalPrint, atur printer Anda, dan cetak label pertama Anda.
+-->
+<h2 id="windows-11">Windows 11</h2>
+<p>Instal ThermalPrint terbaru untuk Windows 11 x64 dari <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. Versi Windows <strong>gratis</strong>: tanpa harga, tanpa masa uji coba, dan tidak ada yang perlu dibuka, sama seperti di Linux dan macOS. Kode sumber ThermalPrint berlisensi MIT di setiap platform. Jika aplikasi ini bermanfaat bagi Anda, mohon pertimbangkan <a href="https://paypal.me/AlexisRios">donasi melalui PayPal</a> untuk mendukung pengembangannya. Paket ini menyertakan PDFium untuk impor PDF. Panduan ini mencakup <strong>versi 1.5.2</strong>; pembaruan Store tersedia setelah sertifikasi Microsoft. Periksa versi yang terinstal di <strong>Tentang ThermalPrint</strong>.</p>
+<ol>
+  <li>Hubungkan printer Anda dan tambahkan di <strong>Pengaturan → Bluetooth &amp; perangkat → Printer &amp; pemindai</strong>. Jika diminta, instal driver Windows untuk model printer Anda.</li>
+  <li>Buka <strong>ThermalPrint</strong> dari menu Start. Di <strong>Pusat Cetak</strong>, pilih <strong>Atur printer dan stok label</strong> dan ikuti langkah-langkahnya. Pilih printer Anda terlebih dahulu; gunakan <strong>Muat ulang printer</strong> jika printer tidak muncul.</li>
+  <li>Pilih ukuran kertas atau label yang sesuai dengan stok Anda, seperti <strong>4 × 6 in</strong>, atau <strong>Letter</strong> pada printer kantor. Jika ukurannya tidak ada, konfigurasikan di preferensi pencetakan driver printer, lalu muat ulang daftar.</li>
+  <li>Cetak satu label dan periksa ukuran serta keterbacaan barcodenya sebelum memulai batch atau mengaktifkan pencetakan otomatis.</li>
+</ol>
+<p>Lihat <a href="troubleshooting.html#windows-printer-setup">Pemecahan masalah printer Windows</a> jika printer atau media tidak muncul.</p>
+<p>Agar tetap memantau label setelah jendela ditutup, buka <strong>Impor &amp; Konversi → Otomatisasi → Pencetakan latar belakang</strong> dan aktifkan <strong>Tetap berjalan saat jendela ditutup</strong>. Lalu, jika mau, aktifkan <strong>Mulai saat login</strong>. Edisi Store menggunakan tugas startup Windows; menu baki memungkinkan Anda membuka kembali, menjeda, atau keluar dari aplikasi. Lihat <a href="automation.html#background-printing">Mencetak dengan jendela tertutup</a> untuk pengaturan lengkapnya.</p>
+
+<h2 id="macos">macOS</h2>
+<p>ThermalPrint untuk Mac adalah satu aplikasi untuk Mac Apple Silicon (M1 dan yang lebih baru) dan Intel, di macOS 11 Big Sur atau yang lebih baru. Aplikasi ini gratis, seperti versi lainnya, dan tidak ada di Mac App Store: unduh <code>ThermalPrint-1.5.2-macOS-universal.dmg</code> dari <a href="https://github.com/arios4k/thermalprint/releases/latest">rilis terbaru</a>. Aplikasi ini menyertakan PDFium untuk impor PDF.</p>
+<ol>
+  <li>Buka file <code>.dmg</code> yang diunduh dan seret <strong>ThermalPrint</strong> ke folder <strong>Applications</strong>.</li>
+  <li>Buka ThermalPrint dari Applications. Aplikasi ini belum ditandatangani dengan Apple Developer ID, jadi pada kali pertama macOS menyatakan tidak dapat memverifikasi bahwa ThermalPrint bebas malware. Klik <strong>Selesai</strong> (di macOS lama, <strong>OK</strong>).</li>
+  <li>Buka <strong>Pengaturan Sistem → Privasi &amp; Keamanan</strong>, gulir ke bawah ke <strong>Keamanan</strong>, lalu klik <strong>Tetap Buka</strong> di samping pesan tentang ThermalPrint. Konfirmasikan dengan <strong>Tetap Buka</strong> dan kata sandi atau Touch ID Anda. Anda hanya perlu melakukannya sekali; setelah itu ThermalPrint terbuka seperti biasa.</li>
+  <li>Tambahkan printer label Anda di <strong>Pengaturan Sistem → Printer &amp; Pemindai</strong>, dan instal driver macOS dari produsennya jika diperlukan. Lalu atur di <strong>Pusat Cetak</strong>, seperti di <a href="#first-launch">Peluncuran pertama</a>.</li>
+</ol>
+{{image:macos-window|ThermalPrint di macOS, dengan tombol jendela merah, kuning, dan hijau di kiri bilah judul dan nama aplikasi di bar menu|ThermalPrint di Mac: tombol jendela bawaan berada di bilah judul.}}
+<p>Di macOS 14 Sonoma dan versi sebelumnya, Anda juga dapat menekan Control sambil mengklik ThermalPrint di Applications lalu memilih <strong>Buka</strong>. ThermalPrint mencetak melalui CUPS, sistem pencetakan bawaan macOS. Jika manual ini menyebut <kbd>Ctrl</kbd>, tekan <kbd>⌘ Command</kbd> di Mac, dan <kbd>⌘</kbd>+<kbd>Q</kbd> untuk keluar. <strong>Bantuan Potong</strong> memerlukan Tesseract: instal <a href="https://brew.sh">Homebrew</a>, lalu jalankan <code>brew install tesseract</code>. Saat pencetakan latar belakang aktif, ThermalPrint menampilkan ikon di bar menu, dan <strong>Mulai saat login</strong> menambahkannya ke <strong>Pengaturan Sistem → Umum → Item Login</strong>. Untuk memperbarui, unduh image disk baru dan seret ThermalPrint ke Applications lagi, menggantikan salinan lama; pengaturan dan desain Anda tetap ada. Sekali sehari ThermalPrint mencari versi yang lebih baru di GitHub dan, jika ada, menampilkan tombol <strong>Versi … tersedia</strong> di bilah judul yang membuka halaman unduhan. Aplikasi tidak pernah menginstal apa pun dengan sendirinya; matikan pemeriksaan ini dengan <strong>☰ → Periksa pembaruan</strong>.</p>
+
+<h2>Paket Linux</h2>
+<p>ThermalPrint gratis di Linux dan tersedia untuk Debian dan Ubuntu (APT), Fedora (Copr), sebagai Snap, dan dari kode sumber. Paket-paketnya menyertakan aplikasi, peluncur desktop, ikon, alat klien CUPS, dan utilitas PDF Poppler.</p>
+
+<h3>Sebelum memulai di Linux</h3>
+<ul>
+  <li>Anda memerlukan desktop Linux dengan X11 atau Wayland.</li>
+  <li>Tambahkan printer label Anda di pengaturan printer desktop (atau halaman web CUPS) <em>sebelum</em> mencetak. ThermalPrint menggunakan printer yang sudah dikenal sistem Anda. Aplikasi ini tidak menginstal driver. Printer laser atau inkjet biasa bekerja dengan cara yang sama: tambahkan, lalu pilih ukuran kertasnya (seperti A4 atau Letter) di Pusat Cetak.</li>
+  <li>Paket tersedia untuk komputer Intel/AMD 64-bit (amd64 / x86_64).</li>
+</ul>
+
+<h2>Debian dan Ubuntu (APT)</h2>
+<p>Repositori APT bertanda tangan menyediakan paket amd64. Jalankan perintah berikut sekali:</p>
+<pre><code>sudo apt update
+sudo apt install curl
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://arios4k.github.io/thermalprint/key.asc | sudo tee /etc/apt/keyrings/thermalprint.asc &gt;/dev/null
+echo 'deb [arch=amd64 signed-by=/etc/apt/keyrings/thermalprint.asc] https://arios4k.github.io/thermalprint/ stable main' | sudo tee /etc/apt/sources.list.d/thermalprint.list &gt;/dev/null
+sudo apt update
+sudo apt install thermalprint</code></pre>
+<p>Setelah itu, <code>sudo apt update &amp;&amp; sudo apt upgrade</code> menjaga ThermalPrint tetap mutakhir. Untuk menginstal file <code>.deb</code> yang diunduh, gunakan <code>sudo apt install ./thermalprint_*.deb</code> agar dependensinya juga terinstal.</p>
+
+<h2>Fedora (Copr)</h2>
+<p>Untuk Fedora 44 dan 45 di x86_64, aktifkan repositori komunitas Copr sekali:</p>
+<pre><code>sudo dnf install dnf5-plugins
+sudo dnf copr enable arios/thermalprint
+sudo dnf install thermalprint</code></pre>
+<p>Pembaruan datang melalui pembaruan DNF biasa. Copr adalah repositori komunitas dan terpisah dari paket resmi Fedora. Anda juga dapat mengunduh RPM dari <a href="https://github.com/arios4k/thermalprint/releases/latest">rilis terbaru</a>.</p>
+
+<h2>Snap</h2>
+<pre><code>sudo snap install thermalprint</code></pre>
+<p>Paket Snap memperbarui dirinya sendiri. Pencetakan terhubung secara otomatis; jika suatu saat tidak, ThermalPrint menampilkan perintah persis yang perlu dijalankan. Tambahan opsional, seperti menyimpan ke drive USB, dibahas di <a href="snap.html">Menggunakan Snap</a>.</p>
+
+<h2>Dari kode sumber di Linux</h2>
+<p>Anda memerlukan Rust 1.96 atau yang lebih baru, toolchain C/C++, dan pustaka pengembangan Linux yang umum.</p>
+<pre><code>git clone https://github.com/arios4k/thermalprint.git
+cd thermalprint
+cargo run --release --locked</code></pre>
+<p>PDFium bersifat opsional. Untuk menggunakan salinan Anda sendiri, atur <code>THERMALPRINT_PDFIUM_DIR</code> ke folder yang berisi <code>libpdfium.so</code>. Tanpa itu, ThermalPrint merender PDF dengan <code>pdfinfo</code> dan <code>pdftoppm</code> dari Poppler, yang diinstal oleh paket-paketnya untuk Anda.</p>
+
+<h2 id="first-launch">Peluncuran pertama</h2>
+<ol>
+  <li><strong>Buka ThermalPrint</strong> dari menu aplikasi Anda (atau jalankan <code>thermalprint</code> di terminal).</li>
+  <li><strong>Buka Pusat Cetak</strong> dan pilih printer Anda. Jika daftarnya kosong, tekan <strong>Muat ulang printer</strong>, lalu lihat <a href="troubleshooting.html">Pemecahan masalah</a>.</li>
+  <li><strong>Pilih media</strong> yang sesuai dengan label yang Anda pasang, misalnya <strong>4 × 6 in</strong>.</li>
+  <li><strong>Cetak uji perataan</strong> jika Anda mau (<a href="print-center.html#alignment-and-printer-profiles">detail</a>).</li>
+</ol>
+<p>ThermalPrint mengingat printer, media, dan pilihan lain Anda, secara terpisah untuk setiap printer.</p>
+{{figure:home-id|Layar Beranda saat peluncuran pertama, dengan kartu Buat label baru dan Buka label yang sudah ada di atas kisi templat|Beranda adalah layar pertama: mulai label baru, buka label yang sudah ada, atau pilih templat.}}
+
+<h2 id="your-first-label">Label pertama Anda</h2>
+<p>Ada dua cara umum untuk memulai. Pilih yang sesuai dengan apa yang ada di depan Anda.</p>
+
+<h3>A. Anda punya file label pengiriman</h3>
+<ol>
+  <li><strong>Buka label.</strong> Seret PDF atau gambar ke jendela, tekan <kbd>Ctrl</kbd>+<kbd>O</kbd>, atau pilih <strong>Tambah label…</strong> di <strong>Impor &amp; Konversi</strong>.</li>
+  <li><strong>Periksa potongan.</strong> ThermalPrint mengusulkan area label. Lihat pratinjau <strong>Label termal</strong>, lalu centang <strong>Saya sudah memeriksa potongan dan tepi barcode</strong> jika sudah terlihat benar.</li>
+  <li><strong>Pilih kertas.</strong> Pilih <strong>4 × 6 in</strong> (atau ukuran stok Anda), printer Anda, dan media yang sesuai.</li>
+  <li><strong>Cetak.</strong> Tekan <strong>Cetak label</strong> atau <kbd>Ctrl</kbd>+<kbd>P</kbd>.</li>
+</ol>
+<p>Panduan lengkapnya ada di <a href="import.html">Impor dan Konversi</a>.</p>
+
+<h3>B. Anda ingin membuat label</h3>
+<ol>
+  <li><strong>Buka Desainer Label</strong> dan pilih templat di layar Beranda, di <strong>File → Galeri templat…</strong> (dengan pratinjau), atau mulai dengan label kosong.</li>
+  <li><strong>Edit objek.</strong> Klik teks untuk mengubahnya, seret objek ke tempat yang Anda inginkan, dan gunakan panel di kanan untuk ukuran yang presisi.</li>
+  <li><strong>Pilih printer Anda</strong> di <strong>Pusat Cetak</strong> agar ukuran label sesuai dengan stok Anda.</li>
+  <li><strong>Tekan Cetak.</strong> Simpan desain (<kbd>Ctrl</kbd>+<kbd>S</kbd>) jika Anda akan menggunakannya lagi.</li>
+</ol>
+<p>Lihat <a href="designer.html">Desainer Label</a> dan <a href="objects.html">Objek</a> untuk semua yang dapat Anda tambahkan, dan <a href="whats-new.html">Yang baru</a> untuk alat terbaru.</p>
+<div class="callout tip"><p><strong>Cetak label uji terlebih dahulu.</strong> Pengiriman yang berhasil berarti sistem printer menerima pekerjaan tersebut. Itu tidak membuktikan bahwa barcode dapat dipindai. Selalu periksa label fisik pertama sebelum mencetak satu gulungan.</p></div>
+
+<h2 id="opening-saved-designs-by-double-click">Membuka desain tersimpan dengan klik ganda</h2>
+<p>Di Windows, menginstal MSIX mendaftarkan jenis file <code>.thermalprint</code>. Jika File Explorer menanyakan aplikasi mana yang akan digunakan, pilih <strong>ThermalPrint</strong> di <strong>Buka dengan</strong>. Saat menjalankan build pengembangan yang diekstrak, buka desain dari dalam ThermalPrint.</p>
+<p>Paket Debian dan Fedora mendaftarkan file <code>.thermalprint</code> sebagai desain label ThermalPrint, sehingga klik ganda pada file tersebut langsung membukanya di Desainer Label, dan pengelola file menampilkan gambar pratinjau kecil dari label. Thumbnail memerlukan pengelola file yang mendukung thumbnailer, seperti Files (Nautilus), Nemo, atau Caja; mulai ulang setelah menginstal atau memperbarui. PDF dan gambar terbuka di Impor &amp; Konversi. Pengguna Snap dapat mengaktifkannya dengan perintah satu kali; lihat <a href="snap.html#saved-designs-and-double-click-opening">Menggunakan Snap</a>.</p>
+<p>Di Mac, klik ganda pada file <code>.thermalprint</code> di Finder membukanya di Desainer Label setelah ThermalPrint berada di Applications dan sudah dibuka sekali. Untuk membuka PDF atau gambar dengannya, tekan Control sambil mengklik file lalu pilih <strong>Buka Dengan → ThermalPrint</strong>.</p>
+
+<h2>Menghapus instalasi</h2>
+<table>
+  <tr><th>Diinstal dengan</th><th>Hapus dengan</th></tr>
+  <tr><td>Microsoft Store</td><td><strong>Pengaturan → Aplikasi → Aplikasi terinstal → ThermalPrint → Hapus instalan</strong></td></tr>
+  <tr><td>APT</td><td><code>sudo apt remove thermalprint</code></td></tr>
+  <tr><td>Fedora</td><td><code>sudo dnf remove thermalprint</code></td></tr>
+  <tr><td>Snap</td><td><code>sudo snap remove thermalprint</code> (tambahkan <code>--purge</code> untuk juga menghapus data tersimpannya)</td></tr>
+  <tr><td>macOS</td><td>Keluar dari ThermalPrint, lalu seret dari <strong>Applications</strong> ke Tong Sampah</td></tr>
+</table>
+<p>Preferensi Anda berupa file kecil di folder home Anda; lihat <a href="settings.html#where-your-data-lives">Pengaturan dan privasi</a> jika Anda ingin menghapusnya.</p>

@@ -1,0 +1,190 @@
+<!--
+title: Baris perintah dan aplikasi AI
+group: The app
+summary: Cetak, pratinjau, ekspor, dan otomatiskan label dari terminal atau skrip, dan biarkan aplikasi AI seperti Claude menggunakan ThermalPrint melalui server MCP-nya.
+-->
+<p>Semua yang Anda cetak dengan ThermalPrint juga dapat dilakukan tanpa membuka jendelanya: ketik perintah di terminal, jalankan dari skrip, atau minta aplikasi AI seperti Claude melakukannya untuk Anda. Program yang sama melakukan ketiganya, di Linux, Windows 11, dan macOS.</p>
+<ul>
+  <li><strong>Perintah terminal</strong> seperti <code>thermalprint print label.pdf</code> mencetak label, desain, rangkaian spreadsheet, dan rangkaian bernomor; menyimpan pratinjau dan ekspor; dan memproses folder berisi label.</li>
+  <li><strong>Skrip</strong> mendapatkan hasil sebagai JSON dengan <code>--json</code>, dan status keluar yang menyatakan apakah perintah berhasil.</li>
+  <li><strong>Aplikasi AI</strong> terhubung ke <strong>server MCP</strong> ThermalPrint. MCP, Model Context Protocol, adalah cara aplikasi AI menggunakan alat di komputer Anda. Anda kemudian dapat meminta, misalnya, “cetak label di folder Unduhan saya pada Zebra” atau “buat 30 label rak dari spreadsheet ini”.</li>
+</ul>
+<p>Perintah menggunakan pengaturan yang Anda pilih di aplikasi: printer yang dipilih di Pusat Cetak dan, untuk setiap printer, media, resolusi, koreksi penyelarasan, dan margin amannya. Sebuah opsi mengubah pengaturan hanya untuk satu perintah; perintah tidak pernah mengubah pengaturan aplikasi. Setiap cetakan ditambahkan ke riwayat cetak aplikasi, sehingga Anda dapat mencetak ulang dari aplikasi nanti.</p>
+<div class="callout note"><p>Semuanya berjalan di komputer Anda. Server MCP dimulai oleh aplikasi AI di komputer yang sama, berkomunikasi langsung dengannya, dan tidak membuka koneksi jaringan atau port. File label tidak pernah meninggalkan komputer Anda melalui ThermalPrint.</p></div>
+
+<h2 id="setup">Menyiapkan perintah</h2>
+<p>Menjalankan <code>thermalprint</code> tanpa perintah tetap membuka aplikasi, dan <code>thermalprint label.pdf</code> tetap membuka label di dalamnya. Menambahkan perintah, seperti <code>thermalprint printers</code>, menjalankannya di terminal sebagai gantinya.</p>
+<h3 id="setup-linux">Linux</h3>
+<p>Paket APT, Fedora, dan Snap menaruh <code>thermalprint</code> di path Anda; buka terminal dan perintah sudah siap. Paket APT dan Fedora juga menginstal halaman manual: jalankan <code>man thermalprint</code> dan <code>man thermalprint-mcp</code>.</p>
+<p>Dengan Snap, perintah hanya dapat membaca dan menulis file di folder home Anda dan di media yang dapat dilepas, seperti aplikasinya. Lihat <a href="snap.html">Menggunakan Snap</a>.</p>
+<h3 id="setup-windows">Windows 11</h3>
+<p>Versi Microsoft Store menambahkan perintah <code>thermalprint</code> ke Windows Terminal, PowerShell, dan Command Prompt. Buka jendela terminal baru setelah menginstal atau memperbarui, lalu ketik <code>thermalprint --version</code>.</p>
+<p>Jika Windows mengatakan perintah tidak dikenali, buka <strong>Pengaturan → Aplikasi → Pengaturan aplikasi lanjutan → Alias eksekusi aplikasi</strong> dan aktifkan <strong>ThermalPrint</strong> (<code>thermalprint.exe</code>). Perintah berjalan di terminal dan menunggu setiap pekerjaan; tanpa perintah, aplikasi dibuka.</p>
+<h3 id="setup-macos">macOS</h3>
+<p>Programnya ada di dalam aplikasi, di <code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code>. Pertama, buka aplikasi sekali dari Applications, seperti dijelaskan di <a href="install.html#macos">Memulai di macOS</a>, agar macOS mengizinkannya. Lalu, agar cukup mengetik <code>thermalprint</code> di Terminal, tambahkan tautan ke program dan halaman manualnya:</p>
+<pre><code>sudo mkdir -p /usr/local/bin /usr/local/share/man/man1
+sudo ln -sf /Applications/ThermalPrint.app/Contents/MacOS/thermalprint /usr/local/bin/thermalprint
+sudo ln -sf /Applications/ThermalPrint.app/Contents/Resources/man/man1/thermalprint.1 /usr/local/share/man/man1/
+sudo ln -sf /Applications/ThermalPrint.app/Contents/Resources/man/man1/thermalprint-mcp.1 /usr/local/share/man/man1/</code></pre>
+<p>Tautan mengikuti aplikasi, sehingga tetap berfungsi setelah Anda menginstal versi baru.</p>
+<h3 id="check-it-works">Periksa bahwa perintah berfungsi</h3>
+<pre><code>thermalprint --version
+thermalprint printers</code></pre>
+<p>Perintah pertama menampilkan versi; yang kedua mencantumkan printer Anda beserta kode medianya. <code>thermalprint help</code> mencantumkan setiap perintah, dan <code>thermalprint help print</code> menampilkan opsi satu perintah.</p>
+
+<h2 id="printing-labels">Mencetak label</h2>
+<p>Berikan <code>print</code> satu atau beberapa file label: PDF, PNG, JPEG, TIFF, BMP, WebP, atau ZPL. Masing-masing dipotong dan dipaskan seperti di <a href="import.html">Impor dan Konversi</a>, dan setiap halaman dicetak kecuali Anda memilih halaman.</p>
+<pre><code>thermalprint print ~/Downloads/label.pdf
+thermalprint print *.pdf --printer Zebra --copies 2
+thermalprint print order.pdf --pages 2 --crop full --size 4x6in</code></pre>
+<div class="table"><table>
+  <tr><th>Opsi</th><th>Fungsinya</th></tr>
+  <tr><td><code>-p</code>, <code>--printer NAME</code></td><td>Printer, berdasarkan nama atau bagian unik namanya. Tanpa opsi ini, printer yang dipilih di aplikasi digunakan, lalu printer bawaan sistem.</td></tr>
+  <tr><td><code>-m</code>, <code>--media CODE</code></td><td>Kertas printer, seperti yang dicantumkan <code>thermalprint printers</code>, atau <code>Custom</code>. Tanpa opsi ini, media yang sesuai dengan ukuran label dipilih.</td></tr>
+  <tr><td><code>-n</code>, <code>--copies N</code></td><td>Salinan setiap label, 1 hingga 999. Bawaannya 1.</td></tr>
+  <tr><td><code>--size WxH</code></td><td>Ukuran label, seperti <code>4x6in</code> atau <code>100x150mm</code>.</td></tr>
+  <tr><td><code>--stock PRODUCT</code></td><td>Ukuran stok label, berdasarkan nomor produk, seperti <code>DK-1201</code>.</td></tr>
+  <tr><td><code>--profile NAME</code></td><td>Profil stok yang disimpan untuk printer di Pusat Cetak.</td></tr>
+  <tr><td><code>--pages LIST</code></td><td>Halaman file PDF atau ZPL: <code>2</code>, <code>1-3</code>, <code>1,4</code>, atau <code>3-</code> untuk halaman 3 sampai akhir.</td></tr>
+  <tr><td><code>--crop MODE</code></td><td><code>auto</code> (bawaan), <code>full</code> untuk seluruh halaman, atau empat pecahan halaman, seperti <code>0,0,0.5,1</code> untuk separuh kiri.</td></tr>
+  <tr><td><code>--rotate</code>, <code>--scale</code></td><td>Putar label 90, 180, atau 270 derajat; cetak <code>fit</code>, ukuran <code>actual</code>, atau pada persentase.</td></tr>
+  <tr><td><code>--dpi N</code></td><td>Resolusi: 203, 300, atau 600 dpi.</td></tr>
+  <tr><td><code>--no-footer</code></td><td>Tinggalkan pesan footer dan kode QR yang diatur di Pusat Cetak.</td></tr>
+  <tr><td><code>--dry-run</code></td><td>Periksa semuanya dan sebutkan apa yang akan dicetak, tanpa mencetak.</td></tr>
+</table></div>
+<p>Seperti di aplikasi, tidak ada yang dicetak jika label akan terpotong. Saat pemotongan otomatis ragu, misalnya pada halaman dengan slip pengemasan di samping label, perintah berhenti dan menyebutkan alasannya. Lihat label dengan <code>thermalprint preview</code>, lalu cetak dengan <code>--crop full</code>, potongan Anda sendiri, atau <code>--force</code>. Periksa apa yang dikirim dengan <code>thermalprint status</code>.</p>
+
+<h2 id="printing-designs">Mencetak desain</h2>
+<p>Desain yang Anda simpan dari <a href="designer.html">Desainer Label</a> (file <code>.thermalprint</code>) dicetak dengan pemeriksaan yang sama seperti di aplikasi. Isi placeholder <code>${name}</code> desain, cetak satu label per baris spreadsheet, atau cetak rangkaian bernomor:</p>
+<pre><code>thermalprint print badge.thermalprint --set name="Ana Rivera" --set role=Guest
+thermalprint print product.thermalprint --data products.xlsx --sheet Labels --rows 1-20
+thermalprint print asset.thermalprint --count 50 --serial-start 1001
+thermalprint print address.thermalprint --stock "Avery 5160" --count 30</code></pre>
+<ul>
+  <li><strong><code>--set NAME=VALUE</code></strong> mengisi satu placeholder; ulangi untuk masing-masing. Placeholder yang dibiarkan kosong menghentikan pencetakan dan disebutkan dalam pesan.</li>
+  <li><strong><code>--data FILE</code></strong> mencetak satu label per baris file CSV, Excel, atau LibreOffice, seperti di <a href="batch.html">Pencetakan batch</a>. <code>--sheet</code> memilih lembar kerja dan <code>--rows</code> barisnya. Setiap baris diperiksa sebelum label pertama dikirim.</li>
+  <li><strong><code>--count N</code></strong> mencetak rangkaian bernomor: <code>${serial}</code> bertambah satu. Sesudahnya file desain menyimpan nomor berikutnya, sehingga cetakan berikutnya melanjutkan di tempat yang ini berakhir, seperti di aplikasi. Tambahkan <code>--keep-serial</code> untuk membiarkan nomornya, atau <code>--serial-start</code> untuk memilih nomor pertama.</li>
+  <li><strong>Stok lembaran</strong>, seperti lembar Avery, mencetak beberapa label di setiap halaman, seperti di <a href="designer.html#numbered-runs-and-sheets">Rangkaian bernomor dan lembar</a>.</li>
+  <li><strong><code>--raw zpl</code></strong> atau <strong><code>--raw tspl</code></strong> mengirim perintah printer alih-alih gambar, untuk antrean printer yang disiapkan untuk itu. Lihat <a href="export.html">Mengekspor</a>.</li>
+</ul>
+
+<h2 id="making-designs">Membuat desain</h2>
+<p><code>new</code> membuat desain yang dapat langsung Anda cetak atau buka di Desainer Label untuk diselesaikan. Mulai dari templat, stok label, atau ukuran, dan tambahkan teks, barcode, dan kode QR; semuanya ditumpuk ke bawah label sesuai urutan yang Anda berikan, dan teks mengecil agar muat.</p>
+<pre><code>thermalprint templates
+thermalprint stock dk1201
+thermalprint new shelf.thermalprint --stock DK-1201 --text 'Shelf ${shelf}' --barcode 'SHELF-${shelf}'
+thermalprint new qr.thermalprint --size 2x2in --qr https://example.com --text "Scan me"</code></pre>
+<p>Barcode adalah Code 128 kecuali Anda menyebutkan jenis lain sebelum titik dua, seperti <code>--barcode ean13:4006381333931</code>. Jenisnya adalah <code>code128</code>, <code>code39</code>, <code>code93</code>, <code>ean13</code>, <code>ean8</code>, <code>upca</code>, <code>itf</code>, <code>codabar</code>, <code>datamatrix</code>, <code>gs1-128</code>, dan <code>gs1-datamatrix</code>; lihat <a href="barcodes.html">Referensi barcode</a>.</p>
+<p>Untuk membuat label sederhana dan mencetaknya dalam satu langkah, gunakan <code>quick</code>. Perintah ini menerima opsi yang sama dengan <code>new</code> dan <code>print</code>:</p>
+<pre><code>thermalprint quick --text "FRAGILE" --size 4x2in --copies 10</code></pre>
+
+<h2 id="previews-and-exports">Pratinjau dan ekspor</h2>
+<p><code>preview</code> menyimpan gambar PNG label pertama persis seperti akan dicetak, tanpa mencetak. <code>export</code> menyimpan setiap label sebagai PNG, PDF, SVG, ZPL, atau TSPL; ekstensi nama file memilih formatnya, dan beberapa label diberi nomor <code>name-1.png</code>, <code>name-2.png</code>, dan seterusnya. Keduanya menerima opsi <code>print</code>.</p>
+<pre><code>thermalprint preview label.pdf -o check.png
+thermalprint export label.pdf -o label-4x6.pdf --size 4x6in
+thermalprint export badge.thermalprint -o badge.zpl --set name=Ana</code></pre>
+
+<h2 id="folders">Folder berisi label</h2>
+<p><code>process</code> mencetak setiap label di folder satu kali lalu berhenti; <code>watch</code> terus mencetak label saat datang sampai Anda menekan <kbd>Ctrl</kbd>+<kbd>C</kbd>. Keduanya mengikuti aturan <a href="automation.html">pencetakan otomatis</a>: label tercetak sendiri hanya jika memiliki satu halaman dan potongannya tidak perlu ditinjau, label yang isinya sudah dicetak otomatis dilewati, dan tidak lebih dari batas label per menit aplikasi yang dicetak.</p>
+<pre><code>thermalprint process ~/Downloads/labels --printer Zebra --move --rename
+thermalprint watch ~/Downloads --pattern '*label*.pdf'</code></pre>
+<ul>
+  <li><strong><code>--move</code></strong> memindahkan label yang sudah dicetak ke subfolder <code>Processed</code> folder tersebut, dan <strong><code>--rename</code></strong> menamainya menurut tanggal cetak dan penerima, seperti di <a href="automation.html#name-by-recipient">Memberi nama label yang diproses</a>. Tanpa opsi ini, pengaturan aplikasi yang menentukan; <code>--no-move</code> dan <code>--no-rename</code> mematikannya.</li>
+  <li><strong><code>--pattern</code></strong> hanya mencetak file yang namanya cocok, seperti <code>label*.pdf, *.zpl</code>.</li>
+  <li><strong><code>--allow-duplicates</code></strong> mencetak label yang sebelumnya sudah dicetak otomatis; <strong><code>--per-minute</code></strong> mengubah batasnya.</li>
+  <li><code>watch</code> membiarkan label yang sudah ada di folder kecuali Anda menambahkan <code>--include-existing</code>.</li>
+</ul>
+<div class="callout warning"><p>Jangan <code>watch</code> folder yang sama dengan yang dicetak otomatis oleh aplikasi. Keduanya akan mencoba mencetak label yang sama; perlindungan duplikat menangkap sebagian besar, tetapi tidak semuanya.</p></div>
+
+<h2 id="more-commands">Riwayat, printer, dan label</h2>
+<div class="table"><table>
+  <tr><th>Perintah</th><th>Fungsinya</th></tr>
+  <tr><td><code>printers</code></td><td>Mencantumkan printer beserta kode dan ukuran media, resolusi, masalah, dan pengaturan tersimpannya.</td></tr>
+  <tr><td><code>status</code></td><td>Menampilkan status printer dan pekerjaan yang menunggu di antreannya.</td></tr>
+  <tr><td><code>history</code></td><td>Mencantumkan cetakan terbaru, yang terbaru lebih dulu, dengan nomor.</td></tr>
+  <tr><td><code>reprint NUMBER</code></td><td>Mencetak entri riwayat lagi dengan pengaturan saat dicetak, seperti <a href="print-center.html#reprint">Cetak ulang</a> di aplikasi.</td></tr>
+  <tr><td><code>info FILE</code></td><td>Menjelaskan label: halaman, ukuran, pemotongan otomatis dan apakah perlu ditinjau, serta penerimanya; atau ukuran, objek, placeholder, dan nomor seri desain.</td></tr>
+  <tr><td><code>ship-to FILE</code></td><td>Membaca nama penerima dari label pengiriman.</td></tr>
+  <tr><td><code>stock QUERY</code></td><td>Menemukan stok label berdasarkan nomor produk, merek, kegunaan, atau ukuran.</td></tr>
+  <tr><td><code>templates</code></td><td>Mencantumkan templat bawaan dan templat tersimpan Anda.</td></tr>
+  <tr><td><code>align-test</code></td><td>Mencetak halaman uji penyelarasan.</td></tr>
+  <tr><td><code>settings</code></td><td>Menampilkan pengaturan yang menjadi titik awal perintah, dan tempat penyimpanannya.</td></tr>
+</table></div>
+
+<h2 id="scripts">Menggunakannya dalam skrip</h2>
+<p>Tambahkan <code>--json</code> ke perintah apa pun untuk mendapatkan hasilnya sebagai JSON. Status keluar adalah <code>0</code> saat perintah berhasil, <code>1</code> saat gagal (tidak ada lagi yang dicetak), dan <code>2</code> saat perintah salah ketik. Dengan <code>--json</code>, keluaran standar hanya berisi JSON; pesan untuk manusia dikirim ke standard error.</p>
+<pre><code># Linux and macOS: print every label from today's orders, and stop at the first problem
+for label in orders/*.pdf; do
+  thermalprint print "$label" --printer Zebra || exit 1
+done
+
+# Windows PowerShell: list printer names
+(thermalprint printers --json | ConvertFrom-Json).printers.name</code></pre>
+
+<h2 id="ai-apps">Menggunakan ThermalPrint dari aplikasi AI</h2>
+<p>Perintah <code>thermalprint mcp</code> menjalankan server MCP ThermalPrint. Anda tidak menjalankannya sendiri: Anda memberi tahu aplikasi AI Anda tentangnya sekali, dan aplikasi memulainya kapan pun diperlukan. Aplikasi AI kemudian dapat mencantumkan printer Anda, melihat label, menampilkan pratinjau di obrolan, mencetak, mengekspor, membuat desain, mencetak folder berisi label, dan mencetak ulang dari riwayat.</p>
+<div class="callout tip"><p>Untuk ide tentang apa yang dapat diminta, jenis label yang dapat dibuat AI, dan penyiapan untuk aplikasi AI lainnya, lihat <a href="ai-labels.html">Membuat label dengan AI</a>.</p></div>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<ol>
+  <li>Keluar dari Claude Desktop sepenuhnya, termasuk dari ikon baki atau bar menu. Lalu buka file <code>claude_desktop_config.json</code> di editor teks, atau buat jika belum ada:<ul><li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code> (tempel <code>%APPDATA%\Claude</code> ke bilah alamat File Explorer)</li><li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (di Finder, tekan <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>G</kbd> dan tempel foldernya)</li><li>Linux: <code>~/.config/Claude/claude_desktop_config.json</code> (<code>~/.config</code> tersembunyi; di aplikasi Files tekan <kbd>Ctrl</kbd>+<kbd>H</kbd> untuk menampilkannya)</li></ul></li>
+  <li>Tambahkan ThermalPrint di bawah <code>mcpServers</code> dan simpan file:
+<pre><code>{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre> Jika file sudah memiliki bagian <code>mcpServers</code>, tambahkan hanya entri <code>thermalprint</code> di dalamnya, dengan koma setelah entri sebelumnya.</li>
+  <li>Di Mac, tulis jalur lengkap sebagai perintah: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>. Aplikasi yang dibuka dari Dock tidak melihat tautan di <code>/usr/local/bin</code>.</li>
+  <li>Buka Claude Desktop lagi. ThermalPrint tercantum di <strong>Settings → Desktop app → Extensions</strong>, di <strong>Local MCP servers</strong>, dan alatnya muncul di obrolan baru di bawah tombol <strong>+</strong> → <strong>Connectors</strong>.</li>
+</ol>
+<p>Versi lama Claude Desktop juga membuka file ini dari <strong>Settings → Developer → Edit Config</strong>. Di Windows, jika ThermalPrint tidak muncul, Claude Desktop mungkin membaca salinan file miliknya sendiri di <code>%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\</code>; jika folder itu ada, tambahkan entri yang sama ke file di sana.</p>
+<h3 id="claude-code">Claude Code</h3>
+<pre><code>claude mcp add thermalprint -- thermalprint mcp</code></pre>
+<p>Tambahkan <code>--scope user</code> setelah <code>add</code> untuk menggunakannya di setiap proyek. Di Mac tanpa tautan di <code>/usr/local/bin</code>, gunakan jalur lengkap sebagai ganti <code>thermalprint</code> yang kedua.</p>
+<h3 id="other-ai-apps">Aplikasi AI lainnya</h3>
+<p>Aplikasi apa pun yang menerima server MCP lokal (“stdio”) dapat digunakan: berikan perintah <code>thermalprint</code> dengan argumen <code>mcp</code>. Jika aplikasi tidak dapat menemukan perintahnya, berikan jalur lengkapnya:</p>
+<div class="table"><table>
+  <tr><th>Diinstal dengan</th><th>Jalur lengkap</th></tr>
+  <tr><td>APT atau Fedora</td><td><code>/usr/bin/thermalprint</code></td></tr>
+  <tr><td>Snap</td><td><code>/snap/bin/thermalprint</code></td></tr>
+  <tr><td>Disk image Mac</td><td><code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code></td></tr>
+  <tr><td>Microsoft Store</td><td><code>%LOCALAPPDATA%\Microsoft\WindowsApps\thermalprint.exe</code></td></tr>
+</table></div>
+<h3 id="what-to-ask">Apa yang dapat diminta</h3>
+<ul>
+  <li>“Printer apa saja yang saya miliki, dan ukuran label apa yang diterima Zebra?”</li>
+  <li>“Tampilkan pratinjau PDF terbaru di folder Unduhan saya, lalu cetak di Zebra.”</li>
+  <li>“Buat label 2 × 1 inci dengan teks Kotak ${number} dan barcode dengan nomor yang sama, lalu cetak kotak 1 sampai 20.”</li>
+  <li>“Cetak satu tanda nama per baris ~/Documents/guests.xlsx.”</li>
+  <li>“Cetak label di ~/Downloads/orders dan simpan menurut penerima.”</li>
+  <li>“Cetak ulang label terakhir yang saya cetak.”</li>
+</ul>
+<div class="callout important"><p>Pencetakan menggunakan label sungguhan. Aplikasi AI bertanya sebelum menggunakan alat; baca file, printer, dan jumlah salinan yang akan digunakan alat cetak sebelum Anda mengizinkannya. Anda dapat meminta pratinjau terlebih dahulu, atau uji coba yang memeriksa semuanya tanpa mencetak apa pun.</p></div>
+<div class="callout tip"><p>Untuk juga memberi aplikasi AI alat dari layanan yang Anda hubungkan di ThermalPrint, seperti Canva, gunakan argumen <code>mcp --services</code> sebagai ganti <code>mcp</code>. Layanan tersebut dijangkau melalui internet, dengan akun Anda sendiri, hanya selama terhubung. Asisten AI di Desainer Label melakukan ini dengan sendirinya. Lihat <a href="connected-services.html">Layanan terhubung: Canva dan lainnya</a>.</p></div>
+<h3 id="mcp-tools">Alat</h3>
+<div class="table"><table>
+  <tr><th>Alat</th><th>Fungsinya</th></tr>
+  <tr><td><code>list_printers</code>, <code>printer_status</code></td><td>Printer dengan media dan pengaturan tersimpan; antrean printer.</td></tr>
+  <tr><td><code>inspect_label</code>, <code>read_ship_to</code></td><td>Apa isi file label; nama penerima.</td></tr>
+  <tr><td><code>preview_label</code></td><td>Gambar label seperti akan dicetak, ditampilkan di obrolan.</td></tr>
+  <tr><td><code>print_labels</code></td><td>Mencetak file dan desain, dengan setiap opsi <code>thermalprint print</code>. Jalur juga dapat berupa alamat https file label, seperti label pengiriman yang dibeli melalui Shippo.</td></tr>
+  <tr><td><code>export_labels</code></td><td>Menyimpan label sebagai PNG, PDF, SVG, ZPL, atau TSPL.</td></tr>
+  <tr><td><code>create_design</code>, <code>quick_label</code></td><td>Membuat desain dengan teks, barcode, dan kode QR; atau membuat dan mencetaknya dalam satu langkah.</td></tr>
+  <tr><td><code>edit_design</code></td><td>Mengubah desain tersimpan langkah demi langkah: menambah, mengubah, memindahkan, meratakan, atau menghapus objek, atau mengubah ukuran label. Baru di 1.4.0.</td></tr>
+  <tr><td><code>search_stock</code>, <code>list_templates</code></td><td>Stok label berdasarkan nomor produk; templat.</td></tr>
+  <tr><td><code>process_folder</code></td><td>Mencetak label di folder satu kali, dengan aturan pencetakan otomatis.</td></tr>
+  <tr><td><code>print_history</code>, <code>reprint</code></td><td>Cetakan terbaru; mencetak salah satunya lagi.</td></tr>
+  <tr><td><code>show_settings</code>, <code>print_alignment_test</code></td><td>Pengaturan yang menjadi titik awal pencetakan; halaman uji penyelarasan.</td></tr>
+</table></div>
+<p>Server berfungsi dengan aplikasi AI yang menggunakan versi protokol apa pun dari 2024-11-05 hingga 2026-07-28.</p>
+
+<h2 id="troubleshooting-commands">Jika terjadi masalah</h2>
+<ul>
+  <li><strong>“command not found” atau “not recognized”.</strong> Di Windows, aktifkan alias seperti dijelaskan di <a href="#setup-windows">Windows 11</a> dan buka terminal baru. Di Mac, tambahkan tautan yang dijelaskan di <a href="#setup-macos">macOS</a>. Dengan Snap, periksa bahwa <code>/snap/bin</code> ada di path Anda.</li>
+  <li><strong>Aplikasi AI tidak menampilkan alat ThermalPrint.</strong> Gunakan jalur lengkap dari tabel di atas sebagai perintah, periksa bahwa file konfigurasi adalah JSON yang valid, dan mulai ulang aplikasi AI sepenuhnya. Jalankan <code>thermalprint mcp</code> di terminal: perintah ini seharusnya menunggu masukan tanpa suara (tekan <kbd>Ctrl</kbd>+<kbd>C</kbd> untuk menghentikannya).</li>
+  <li><strong>File tidak dapat ditemukan.</strong> Berikan jalur lengkap. Dengan Snap, simpan file di folder home Anda atau di media yang dapat dilepas.</li>
+  <li><strong>“Choose media with --media”.</strong> Tidak ada media printer yang sesuai dengan ukuran label. Jalankan <code>thermalprint printers</code> dan berikan salah satu kode yang dicantumkannya.</li>
+  <li><strong>Detail lebih lanjut.</strong> Atur <code>RUST_LOG=thermalprint=debug</code> sebelum perintah untuk melihat apa yang dilakukannya. Lihat juga <a href="troubleshooting.html">Pemecahan masalah</a>.</li>
+</ul>

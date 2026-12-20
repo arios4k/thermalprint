@@ -24,6 +24,7 @@
     <Resource Language="fr" />
     <Resource Language="pt-br" />
     <Resource Language="it" />
+    <Resource Language="id" />
   </Resources>
   <Applications>
     <!-- The Store refuses a second, hidden application ("headless app") without a waiver, so the

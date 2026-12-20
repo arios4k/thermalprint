@@ -1,0 +1,143 @@
+<!--
+title: Menyiapkan Claude Code, Codex, Antigravity, atau Copilot
+group: Start here
+summary: Instal aplikasi AI baris perintah, pastikan setiap program di komputer Anda dapat menemukannya, masuk, dan hubungkan ke ThermalPrint agar berfungsi sejak pertama kali.
+-->
+<div class="callout spotlight"><p><strong>Gunakan paket AI yang sudah Anda bayar, tanpa kunci API.</strong> Jika Anda memiliki Claude Pro atau Max, paket ChatGPT, akun Google, atau GitHub Copilot, <a href="ai-assistant.html">asisten AI</a> ThermalPrint dapat menggunakan AI tersebut melalui aplikasi baris perintahnya: <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity CLI</strong>, atau <strong>GitHub Copilot CLI</strong>. Halaman ini memandu Anda dari awal, agar <strong>Hubungkan</strong> berfungsi sejak pertama kali.</p></div>
+<p>Aplikasi AI baris perintah adalah program yang Anda mulai dengan mengetik namanya, seperti <code>claude</code>, di terminal. ThermalPrint memulainya dengan cara yang sama, berdasarkan nama, jadi hal terpenting adalah nama itu berfungsi dari <em>mana saja</em> di komputer Anda, bukan hanya dari terminal tempat Anda menginstalnya. Langkah-langkah di bawah memastikan hal itu.</p>
+<div class="callout note"><p><strong>Mengapa ini pilihan pertama.</strong> Aplikasi AI di komputer Anda menggunakan paket yang sudah Anda bayar, sehingga tidak ada biaya tambahan dan tidak ada kunci yang perlu dibuat atau dijaga. Kunci API adalah cara lainnya: ditagih terpisah untuk setiap permintaan, meskipun Anda membayar paket obrolan, tetapi tidak memerlukan instalasi dan menjawab kata demi kata. Lihat <a href="ai-assistant.html#which">Mana yang dipilih</a> untuk perbandingan berdampingan.</p></div>
+
+<h2 id="five-steps">Lima langkah agar berfungsi sejak pertama kali</h2>
+<p>Lakukan dalam urutan ini. Masing-masing memakan waktu satu atau dua menit, dan melewatkan salah satunya adalah alasan umum <strong>Hubungkan</strong> mengatakan tidak dapat menemukan aplikasi.</p>
+<ol>
+  <li><strong>Instal aplikasi</strong> dengan perintah resminya, di terminal. Perintah untuk setiap aplikasi dan sistem ada <a href="#install">di bawah</a>.</li>
+  <li><strong>Tutup terminal itu, buka yang baru, dan periksa aplikasinya.</strong> Ketik namanya diikuti <code>--version</code>, misalnya <code>claude --version</code>, dan tekan <kbd>Enter</kbd>. Anda seharusnya melihat nomor versi. Jika Anda melihat “command not found” atau “is not recognized”, folder aplikasi belum ada di daftar folder program sistem Anda: perbaiki dengan <a href="#visible">Membuat perintah terlihat di mana saja</a> sebelum melanjutkan.</li>
+  <li><strong>Masuk, di terminal, dan ajukan satu pertanyaan.</strong> Jalankan perintah masuk aplikasi dan selesaikan di browser Anda, lalu coba satu pertanyaan singkat (perintah setiap aplikasi ada di bawah). Jika aplikasi menjawab, aplikasi dan akun Anda sudah siap.</li>
+  <li><strong>Keluar dari ThermalPrint sepenuhnya dan buka lagi</strong>, jika aplikasi terbuka saat Anda menginstal aplikasi AI. Menutup jendela dengan <strong>×</strong> tidak cukup saat pencetakan latar belakang aktif, karena ThermalPrint tetap berjalan di baki. Gunakan <strong>☰ → Keluar</strong> sebagai gantinya. Lihat <a href="#quit">Mengapa dan bagaimana keluar dari ThermalPrint</a>.</li>
+  <li><strong>Hubungkan di ThermalPrint.</strong> Buka Desainer Label, tekan <strong>Tanya AI</strong>, lalu <strong>Siapkan layanan AI…</strong> (atau ⚙ di panel AI). Pilih <strong>Aplikasi AI di komputer ini</strong>, pilih aplikasi Anda, dan tekan <strong>Hubungkan</strong>. Saat tertulis <strong>Ditemukan …</strong> dengan versi aplikasi dan <strong>Asisten AI siap</strong>, tutup jendela: obrolan sudah aktif.</li>
+</ol>
+<div class="callout tip"><p>Langkah 2 dan 3 adalah uji yang penting. Jika nama aplikasi berfungsi di terminal <em>baru</em> dan menjawab pertanyaan di sana, ThermalPrint juga akan menemukannya setelah Anda keluar dan membuka kembali ThermalPrint.</p></div>
+
+<h2 id="terminal">Membuka terminal</h2>
+<ul>
+  <li><strong>Windows 11:</strong> klik kanan tombol Start dan pilih <strong>Terminal</strong> (atau cari <strong>PowerShell</strong>). Perintah di halaman ini untuk PowerShell; prompt diawali <code>PS</code>. Anda tidak perlu menjalankannya sebagai administrator.</li>
+  <li><strong>macOS:</strong> tekan <kbd>⌘ Command</kbd>+<kbd>Spasi</kbd>, ketik <strong>Terminal</strong>, dan tekan <kbd>Enter</kbd>.</li>
+  <li><strong>Linux:</strong> tekan <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> di sebagian besar desktop, atau buka <strong>Terminal</strong> dari menu aplikasi.</li>
+</ul>
+<p>Untuk menjalankan perintah, tempel ke terminal dan tekan <kbd>Enter</kbd>. “Terminal baru” berarti menutup jendela terminal sepenuhnya dan membukanya lagi, agar terminal membaca daftar folder program yang diperbarui.</p>
+
+<h2 id="install">Menginstal dan masuk ke setiap aplikasi</h2>
+<p>Pilih aplikasi yang sesuai dengan paket AI yang Anda miliki. Gunakan penginstal resmi jika bisa: penginstal menaruh aplikasi di folder yang selalu diperiksa ThermalPrint di macOS dan Linux.</p>
+
+<h3 id="claude-code">Claude Code (Claude Pro, Max, Team, atau Enterprise)</h3>
+<p>Anda memerlukan paket Claude yang menyertakan Claude Code (Pro, Max, Team, atau Enterprise) atau akun Claude Console. Paket gratis Claude.ai tidak menyertakannya.</p>
+<table>
+  <tr><th>Sistem</th><th>Perintah instalasi</th></tr>
+  <tr><td>macOS dan Linux</td><td><code>curl -fsSL https://claude.ai/install.sh | bash</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>irm https://claude.ai/install.ps1 | iex</code></td></tr>
+  <tr><td>Cara lain</td><td>Homebrew: <code>brew install --cask claude-code</code>. Windows: <code>winget install Anthropic.ClaudeCode</code>.</td></tr>
+</table>
+<ol>
+  <li><strong>Periksa, di terminal baru:</strong> <code>claude --version</code></li>
+  <li><strong>Masuk:</strong> <code>claude auth login</code> (atau cukup jalankan <code>claude</code> dan ikuti petunjuknya). Browser Anda terbuka; setujui proses masuk. <code>claude auth status</code> menampilkan apakah Anda sudah masuk.</li>
+  <li><strong>Coba:</strong> <code>claude -p "Say hello"</code></li>
+</ol>
+<p>Penginstal resmi menaruh <code>claude</code> di <code>~/.local/bin</code> di macOS dan Linux, dan di <code>%USERPROFILE%\.local\bin</code> di Windows.</p>
+
+<h3 id="codex">Codex (paket ChatGPT)</h3>
+<p>Anda memerlukan paket ChatGPT yang menyertakan Codex, seperti Plus, Pro, Business, atau Enterprise, atau kunci API OpenAI.</p>
+<table>
+  <tr><th>Sistem</th><th>Perintah instalasi</th></tr>
+  <tr><td>macOS dan Linux</td><td><code>curl -fsSL https://chatgpt.com/codex/install.sh | sh</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code></td></tr>
+  <tr><td>Cara lain</td><td>Homebrew: <code>brew install --cask codex</code>. Sistem apa pun dengan Node.js: <code>npm install -g @openai/codex</code>.</td></tr>
+</table>
+<ol>
+  <li><strong>Periksa, di terminal baru:</strong> <code>codex --version</code></li>
+  <li><strong>Masuk:</strong> <code>codex login</code>, dan pilih <strong>Sign in with ChatGPT</strong> di browser Anda.</li>
+  <li><strong>Coba:</strong> <code>codex exec "Say hello"</code></li>
+</ol>
+<p>Penginstal resmi menaruh <code>codex</code> di <code>~/.local/bin</code> di macOS dan Linux dan menambahkan folder itu ke pengaturan terminal Anda.</p>
+
+<h3 id="antigravity">Antigravity CLI (akun Google)</h3>
+<p>Antigravity CLI (<code>agy</code>) berfungsi dengan akun Google Anda. Aplikasi ini menggantikan Gemini CLI, yang tidak lagi dilayani Google untuk akun Google pribadi sejak Juni 2026.</p>
+<table>
+  <tr><th>Sistem</th><th>Perintah instalasi</th></tr>
+  <tr><td>macOS dan Linux</td><td><code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>irm https://antigravity.google/cli/install.ps1 | iex</code></td></tr>
+</table>
+<ol>
+  <li><strong>Periksa, di terminal baru:</strong> <code>agy --version</code></li>
+  <li><strong>Masuk:</strong> <code>agy login</code>, dan setujui di browser Anda. <code>agy login --status</code> menampilkan apakah Anda sudah masuk.</li>
+  <li><strong>Coba:</strong> jalankan <code>agy</code> sekali dan jawab pertanyaan pertamanya (warna dan memercayai folder), lalu tanyakan sesuatu.</li>
+</ol>
+<p>Penginstal menaruh <code>agy</code> di <code>~/.local/bin</code> di macOS dan Linux.</p>
+
+<h3 id="copilot">GitHub Copilot CLI (paket Copilot)</h3>
+<p>Anda memerlukan akun GitHub dengan GitHub Copilot. Jika Copilot berasal dari kantor atau sekolah Anda, organisasi harus mengizinkan Copilot CLI dan server MCP.</p>
+<table>
+  <tr><th>Sistem</th><th>Perintah instalasi</th></tr>
+  <tr><td>macOS dan Linux</td><td><code>curl -fsSL https://gh.io/copilot-install | bash</code>, atau Homebrew: <code>brew install --cask copilot-cli</code></td></tr>
+  <tr><td>Windows (PowerShell)</td><td><code>winget install GitHub.Copilot</code></td></tr>
+  <tr><td>Sistem apa pun dengan Node.js 22 atau lebih baru</td><td><code>npm install -g @github/copilot</code></td></tr>
+</table>
+<ol>
+  <li><strong>Periksa, di terminal baru:</strong> <code>copilot --version</code></li>
+  <li><strong>Masuk:</strong> <code>copilot login</code>, dan setujui di browser Anda. Di Linux tanpa penyimpanan kata sandi, Copilot bertanya apakah akan menyimpan data masuk di file; jawab <kbd>y</kbd>.</li>
+  <li><strong>Coba:</strong> <code>copilot -p "Say hello"</code></li>
+</ol>
+<div class="callout warning"><p><strong>Di Linux, jangan gunakan Snap dari aplikasi AI</strong> (seperti <code>copilot-cli</code> dari Snap Store). Snap terisolasi dari program lain dan tidak dapat menjangkau ThermalPrint. Hapus, misalnya dengan <code>sudo snap remove copilot-cli</code>, dan instal aplikasi dengan salah satu perintah di atas. ThermalPrint memberi tahu Anda jika menemukannya.</p></div>
+
+<h2 id="visible">Membuat perintah terlihat di mana saja</h2>
+<p>Setiap sistem menyimpan daftar folder tempat mencari program, yang disebut <strong>PATH</strong>. Saat Anda mengetik <code>claude</code>, sistem mencari di folder-folder itu. Penginstal menambahkan foldernya ke daftar tersebut, tetapi <strong>program yang sudah terbuka tetap memakai daftar lama</strong> sampai dimulai lagi. Itulah sebabnya terminal yang Anda buka sebelum instalasi mengatakan “not found”, dan mengapa ThermalPrint mungkin tidak melihat aplikasi baru sampai Anda keluar dan membukanya lagi.</p>
+<h3 id="where-thermalprint-looks">Tempat ThermalPrint mencari</h3>
+<table>
+  <tr><th>Sistem</th><th>Folder yang diperiksa ThermalPrint</th></tr>
+  <tr><td>macOS dan Linux</td><td>PATH saat aplikasi dimulai; PATH yang diatur terminal Anda (ThermalPrint membaca pengaturan terminal Anda, seperti <code>.zshrc</code> atau <code>.bashrc</code>, saat pertama kali mencari aplikasi AI setelah dibuka); dan selalu <code>~/.local/bin</code>, <code>~/.npm-global/bin</code>, <code>/opt/homebrew/bin</code>, dan <code>/usr/local/bin</code>.</td></tr>
+  <tr><td>Windows</td><td>PATH yang diberikan Windows kepada ThermalPrint saat dibuka. Folder yang ditambahkan penginstal kemudian hanya terlihat setelah ThermalPrint ditutup sepenuhnya dan dibuka lagi.</td></tr>
+</table>
+<p>Jadi di macOS dan Linux, aplikasi yang diinstal dengan penginstal resminya atau Homebrew langsung ditemukan. Aplikasi yang diinstal dengan npm melalui pengelola versi seperti nvm, atau ke folder yang Anda tambahkan ke pengaturan terminal, ditemukan setelah Anda keluar dan membuka kembali ThermalPrint. Di Windows, selalu keluar dan buka kembali ThermalPrint setelah instalasi.</p>
+<h3 id="fix-path">Jika terminal baru mengatakan “not found”</h3>
+<p>Penginstal tidak menambahkan foldernya ke PATH. Tambahkan sendiri:</p>
+<ul>
+  <li><strong>macOS</strong> (terminal menggunakan zsh): jalankan <code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.zprofile</code>, lalu buka terminal baru.</li>
+  <li><strong>Linux</strong> (sebagian besar terminal menggunakan bash): jalankan <code>echo 'export PATH="$HOME/.local/bin:$PATH"' &gt;&gt; ~/.bashrc</code>, lalu buka terminal baru. Jika Anda menginstal dengan npm, gunakan folder yang ditampilkan <code>npm prefix -g</code>, diikuti <code>/bin</code>.</li>
+  <li><strong>Windows 11:</strong> buka <strong>Start</strong>, cari <strong>Edit environment variables for your account</strong>, pilih <strong>Path</strong>, tekan <strong>Edit… → New</strong>, dan tambahkan folder aplikasi: <code>%USERPROFILE%\.local\bin</code> untuk Claude Code, atau folder yang ditampilkan <code>npm prefix -g</code> untuk instalasi npm (biasanya <code>%APPDATA%\npm</code>). Tekan <strong>OK</strong> di setiap jendela, lalu buka terminal baru.</li>
+</ul>
+<p>Periksa lagi dengan <code>--version</code> di terminal baru. Jika berfungsi di sana, keluar dan buka kembali ThermalPrint.</p>
+
+<h2 id="quit">Mengapa dan bagaimana keluar dari ThermalPrint</h2>
+<p>ThermalPrint membaca daftar folder program saat dimulai, dan di macOS dan Linux aplikasi membaca pengaturan terminal Anda saat pertama kali mencari aplikasi AI. Jika Anda menginstal aplikasi AI, atau memperbaiki PATH, saat ThermalPrint terbuka, aplikasi tetap menggunakan daftar lama. Memulainya lagi membuatnya membaca daftar baru.</p>
+<ul>
+  <li><strong>Keluar, jangan hanya menutup.</strong> Buka menu utama <strong>☰</strong> di bagian atas bilah samping dan pilih <strong>Keluar</strong>. Jika pencetakan latar belakang aktif, tombol <strong>×</strong> jendela hanya menyembunyikan ThermalPrint di baki (bar menu di Mac), sehingga aplikasi tetap berjalan dengan daftar lama. Anda juga dapat mengklik kanan ikon ThermalPrint di baki dan memilih <strong>Keluar</strong>. Di Mac, <kbd>⌘</kbd>+<kbd>Q</kbd> keluar.</li>
+  <li><strong>Buka ThermalPrint lagi</strong> dari menu Start, Dock, Applications, atau menu aplikasi Anda.</li>
+  <li><strong>Windows, jika masih tidak ditemukan:</strong> keluar dari akun Windows lalu masuk lagi (atau mulai ulang komputer). Aplikasi yang dibuka dari menu Start mendapatkan PATH dari Windows sendiri, yang terkadang baru menerapkan perubahan setelah Anda masuk lagi.</li>
+</ul>
+
+<h2 id="full-path">Jika masih tidak ditemukan: berikan jalur lengkap</h2>
+<p>Ini selalu berfungsi, apa pun isi PATH. Temukan lokasi aplikasi, dan taruh lokasi lengkap itu di ThermalPrint:</p>
+<ol>
+  <li>Di terminal tempat aplikasi berfungsi, tanyakan lokasinya: <code>command -v claude</code> di macOS dan Linux, atau <code>(Get-Command claude).Source</code> di PowerShell di Windows. Gunakan nama aplikasi Anda sebagai ganti <code>claude</code>. Salin baris yang ditampilkan, seperti <code>/Users/you/.local/bin/claude</code> atau <code>C:\Users\you\.local\bin\claude.exe</code>.</li>
+  <li>Di <strong>Pengaturan AI</strong> ThermalPrint, pilih aplikasi AI Anda, buka <strong>Lanjutan</strong>, dan ganti kata pertama <strong>Perintah</strong> (misalnya <code>claude</code>) dengan jalur lengkap yang Anda salin. Jika jalur mengandung spasi, beri tanda kutip ganda.</li>
+  <li>Tekan <strong>Hubungkan</strong> lagi.</li>
+</ol>
+
+<h2 id="several">Menyiapkan beberapa AI dan beralih dengan beberapa klik</h2>
+<p>Anda dapat menyimpan penyiapan AI sebanyak yang Anda mau, misalnya Claude Code untuk label sehari-hari, Codex sebagai pendapat kedua, dan kunci Gemini atau model Ollama lokal sebagai cadangan, dan beralih di antaranya kapan saja.</p>
+<ol>
+  <li><strong>Tambahkan masing-masing sekali.</strong> Di <strong>Pengaturan AI</strong>, tekan <strong>Tambah AI lain</strong>, pilih jenis AI (untuk aplikasi baris perintah lain, pilih <strong>Aplikasi AI di komputer ini</strong> lagi dan pilih aplikasi yang berbeda), dan tekan <strong>Hubungkan</strong>. Setiap penyiapan muncul di <strong>Layanan AI Anda</strong> di kiri, dengan ✓ saat terhubung dan siap.</li>
+  <li><strong>Beralih dari panel AI.</strong> Begitu dua penyiapan atau lebih siap, sebuah daftar muncul di bagian atas panel AI. Buka dan pilih AI lain: permintaan berikutnya dikirim ke AI itu. Tidak perlu membuka pengaturan atau menghubungkan lagi.</li>
+  <li><strong>Atau beralih di Pengaturan AI:</strong> pilih penyiapan di kiri dan tekan <strong>Gunakan AI ini di asisten</strong>. Yang sedang digunakan ditandai <strong>digunakan oleh asisten</strong>.</li>
+</ol>
+<p>Setiap penyiapan menyimpan model, kunci, dan perintahnya sendiri, sehingga beralih bolak-balik tidak pernah menghilangkan pengaturan Anda. Untuk menghapus penyiapan, pilih dan tekan <strong>Hapus AI ini</strong>; kuncinya dihapus dari penyimpanan kata sandi sistem Anda.</p>
+
+<h2 id="problems">Jika Hubungkan menampilkan pesan</h2>
+<table>
+  <tr><th>Pesannya menyatakan</th><th>Yang harus dilakukan</th></tr>
+  <tr><td>ThermalPrint tidak dapat menemukan aplikasi AI</td><td>Periksa dengan <code>--version</code> di terminal baru (<a href="#five-steps">langkah 2</a>). Jika berfungsi, <a href="#quit">keluar dari ThermalPrint</a> dengan ☰ → Keluar dan buka lagi. Jika masih tidak ditemukan, <a href="#full-path">berikan jalur lengkap</a>.</td></tr>
+  <tr><td>Anda belum masuk ke …</td><td>Tekan <strong>Masuk…</strong> di Pengaturan AI, atau jalankan perintah masuk aplikasi di terminal, selesaikan di browser Anda, dan tekan <strong>Hubungkan</strong> lagi.</td></tr>
+  <tr><td>ThermalPrint tidak dapat memulai aplikasi AI</td><td>Jalankan aplikasi di terminal untuk melihat kesalahannya sendiri, misalnya Node.js yang hilang untuk aplikasi yang diinstal dengan npm, lalu tekan <strong>Hubungkan</strong> lagi.</td></tr>
+  <tr><td>Aplikasi diinstal sebagai paket Snap</td><td>Hapus Snap dan instal aplikasi dengan penginstal resminya atau npm (<a href="#copilot">lihat di atas</a>).</td></tr>
+  <tr><td>Berfungsi di terminal, tetapi ThermalPrint adalah versi Snap</td><td>Versi Snap ThermalPrint tidak dapat memulai program yang diinstal di luarnya. Gunakan kunci sebagai gantinya, atau instal ThermalPrint dari <a href="install.html">APT atau Fedora</a>.</td></tr>
+</table>
+<p>Untuk semua hal lain tentang asisten, seperti memilih model, melampirkan file, dan pengetikan suara, lihat <a href="ai-assistant.html">Asisten AI di Desainer Label</a>.</p>

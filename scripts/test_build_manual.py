@@ -128,7 +128,7 @@ class ManualTests(unittest.TestCase):
             build_manual.expand_shortcodes("{{image:other||caption}}", {"other"}, "t.html", [], chrome, "")
 
     def test_every_language_publishes_the_same_pages(self):
-        self.assertEqual(len(build_manual.LANGUAGES), 6)
+        self.assertEqual(len(build_manual.LANGUAGES), 7)
         for code, folder, _, _ in build_manual.LANGUAGES:
             directory = self.output / folder if folder else self.output
             for page in self.pages:

@@ -1,0 +1,47 @@
+<!--
+title: Manual ThermalPrint
+group: Start here
+summary: Desain, siapkan, dan cetak label termal di Linux, Windows 11, dan macOS.
+-->
+<p><strong>ThermalPrint</strong> adalah aplikasi desktop untuk orang yang mencetak label pengiriman, label harga, label rak, dan stiker inventaris. File label diproses di komputer Anda. ThermalPrint menggunakan CUPS di Linux dan macOS serta spooler cetak Windows di Windows 11. Anda juga dapat menggunakan <strong>printer laser atau inkjet</strong> dengan ukuran kertas yang didukung, atau meletakkan beberapa label pada lembar A4 atau Letter.</p>
+<div class="callout spotlight"><p><strong>Baru: buat label apa pun dengan AI.</strong> Beri tahu Claude atau aplikasi AI lain apa yang Anda butuhkan, dengan kata-kata Anda sendiri, seperti “40 label rak dengan barcode” atau “label harga untuk setiap baris spreadsheet saya”, lalu AI mendesain labelnya, menampilkan pratinjau, dan mencetaknya dengan ThermalPrint. Fitur ini berfungsi di Linux, Windows 11, dan macOS, dan semuanya tetap di komputer Anda.</p><p><a class="button" href="ai-labels.html">Buat label dengan AI</a></p></div>
+<p>Lihat <a href="install.html#windows-11">Memulai di Windows 11</a> untuk ketersediaan di Store, pengaturan printer, dan cetakan pertama Anda. Sebagian besar tangkapan layar dalam manual ini diambil di Linux. Di Mac, lihat <a href="install.html#macos">Memulai di macOS</a>.</p>
+<p>Manual ini mencakup <strong>versi 1.5.1</strong>. Versi 1.5.1 menambahkan Shippo, Shopify, Square, dan Airtable sebagai layanan terhubung bawaan, sehingga AI dapat membeli dan mencetak label pengiriman serta mengisi label dari toko, katalog, atau spreadsheet Anda. Versi 1.5.0 memungkinkan asisten AI menggunakan <a href="connected-services.html">layanan terhubung</a>: hubungkan Canva, atau layanan lain yang memiliki server MCP, lalu minta desain Anda langsung di obrolan. Versi 1.4.4 menambahkan GitHub Copilot ke asisten AI: pilih di <strong>Aplikasi AI di komputer ini</strong> dan gunakan paket Copilot Anda. Versi 1.4.3 mengganti Gemini CLI, yang tidak lagi disediakan Google untuk akun pribadi, dengan Antigravity CLI di asisten AI. Versi 1.4.2 menemukan aplikasi AI seperti Claude Code bahkan saat ThermalPrint dibuka dari Dock atau peluncur desktop, dan memberi obrolan AI kotak pesan yang lebih tinggi dengan Potong, Salin, dan Tempel. Versi 1.4.1 menjelaskan pilihan pengetikan suara dan apa yang terjadi saat jendela ditutup ketika pencetakan latar belakang aktif. Versi 1.4.0 menambahkan <a href="ai-assistant.html">asisten AI</a> ke Desainer Label: hubungkan AI yang sudah Anda gunakan dan desain label sambil mengobrol. Versi 1.3.0 menambahkan baris perintah dan server MCP: cetak, pratinjau, dan ekspor label dari terminal atau skrip, dan biarkan aplikasi AI seperti Claude mencetak untuk Anda. Versi 1.2.1 memberi nama label yang diproses menurut tanggal dan penerima, dan 1.2.0 menghadirkan ThermalPrint ke Mac. Lihat <a href="whats-new.html#version-1-4-0">Yang baru di 1.4.0</a> untuk ringkasan rilisnya.</p>
+<p>Jika ada kontrol yang tidak terlihat, periksa versi yang terinstal di <strong>Tentang ThermalPrint</strong> dan perbarui melalui saluran instalasi Anda. Pembaruan Microsoft Store muncul setelah sertifikasi.</p>
+{{figure:home-id|Layar beranda ThermalPrint dengan dua kartu besar, Buat label baru dan Buka label yang sudah ada, di atas kisi templat label|Layar Beranda: dua cara untuk memulai, ditambah templat siap pakai.}}
+<div class="callout note"><p><strong>Catatan terjemahan.</strong> Edisi ini diterjemahkan dari manual berbahasa Inggris. Jika ragu, <a href="../index.html">versi bahasa Inggris</a> yang berlaku.</p></div>
+<h2 id="how-to-read-this-manual">Cara membaca manual ini</h2>
+<ul>
+<li><strong>Baru di sini?</strong> Mulailah dengan <a href="install.html">Memulai</a>: instal, atur printer Anda, dan cetak label pertama Anda.</li>
+<li><strong>Ingin AI membuat label Anda?</strong> Lihat <a href="ai-labels.html">Buat label dengan AI</a>: hubungkan Claude atau aplikasi AI lain, lalu jelaskan label yang Anda inginkan.</li>
+<li><strong>Punya file label pengiriman?</strong> Buka <a href="import.html">Impor dan Konversi</a>.</li>
+<li><strong>Membuat label sendiri?</strong> Buka <a href="designer.html">Desainer Label</a> dan <a href="objects.html">Objek</a>.</li>
+<li><strong>Mencetak banyak label dari spreadsheet, atau rangkaian bernomor?</strong> Lihat <a href="batch.html">Pencetakan batch</a> serta rangkaian bernomor dan lembar di <a href="designer.html#numbered-runs-and-sheets">Desainer Label</a>.</li>
+<li><strong>Ingin label yang masuk tetap tercetak saat jendela ditutup?</strong> Lihat <a href="automation.html#background-printing">Pencetakan latar belakang</a>. Untuk ukuran stok yang sering dipakai dan pekerjaan terbaru, lihat <a href="print-center.html#guided-setup">Pengaturan printer dan profil stok</a> serta <a href="print-center.html#reprint">Mencetak ulang dari riwayat</a>.</li>
+<li><strong>Mencari jenis barcode, pengaturan, atau batasan?</strong> Lihat <a href="barcodes.html">Referensi barcode</a> dan <a href="settings.html">Pengaturan dan privasi</a>.</li>
+<li><strong>Mencetak dari terminal, skrip, atau aplikasi AI?</strong> Lihat <a href="command-line.html">Baris perintah dan aplikasi AI</a>.</li>
+<li><strong>Ada yang tidak berfungsi?</strong> Lihat <a href="troubleshooting.html">Pemecahan masalah</a>.</li>
+<li>Tekan <kbd>/</kbd> di mana saja dalam manual untuk mencarinya.</li>
+</ul>
+<h2 id="the-pages">Halaman-halaman manual ini</h2>
+{{pages-table}}
+<h2 id="principles">Prinsip</h2>
+<ul>
+<li><strong>Sumber terbuka.</strong> Kode sumber ThermalPrint, termasuk kode Windows, tersedia di bawah lisensi MIT. Aplikasi ini gratis di Linux, Windows, dan macOS, termasuk versi Microsoft Store. Aplikasi ini tidak memiliki akun, iklan, atau pelacakan. Jika aplikasi ini bermanfaat bagi Anda, lihat <a href="#support">Dukung ThermalPrint</a>.</li>
+<li><strong>Privat sejak dirancang.</strong> Label diproses di komputer Anda. Satu-satunya yang keluar dari komputer adalah pekerjaan cetak yang Anda kirim ke printer dan tautan yang Anda klik sendiri, seperti manual ini. Di Mac, ThermalPrint juga menanyakan nomor versi terbaru ke GitHub sekali sehari; matikan dengan <strong>☰ → Periksa pembaruan</strong>.</li>
+<li><strong>Menggunakan printer yang sudah dikonfigurasi di sistem Anda.</strong> Pilih printer Anda dan ukuran media yang didukungnya di Pusat Cetak.</li>
+<li><strong>Berhati-hati sebelum mencetak.</strong> Label yang akan terpotong diblokir, desain yang barcode atau kode QR-nya bertumpuk dengan objek lain tidak akan dicetak, dan batch diperiksa baris demi baris sebelum apa pun dikirim.</li>
+<li><strong>Mudah diakses.</strong> Setiap kontrol dapat digunakan dari keyboard dengan cincin fokus yang terlihat, setiap tombol memiliki nama untuk pembaca layar, dan teks memenuhi kontras WCAG AA. Lihat <a href="workspace.html#accessibility">Aksesibilitas</a> dan <a href="workspace.html#keyboard-shortcuts">Pintasan keyboard</a>.</li>
+<li><strong>Dalam bahasa Anda.</strong> Aplikasi mengikuti bahasa sistem Anda: Inggris, Spanyol, Jerman, Prancis, Portugis (Brasil), Italia, dan Indonesia. Manual ini diterbitkan dalam ketujuh bahasa tersebut, dan <strong>F1</strong> membuka manual yang sesuai dengan bahasa sistem Anda.</li>
+</ul>
+<h2 id="support">Dukung ThermalPrint</h2>
+<p>ThermalPrint gratis di Linux, Windows, dan macOS, tanpa masa uji coba, iklan, akun, atau pelacakan. Ini adalah proyek sumber terbuka yang independen, dirancang, dibuat, dan dikelola oleh satu pengembang.</p>
+<p>Jika ThermalPrint telah menghemat waktu Anda di meja pengepakan, membantu usaha kecil Anda mengirim pesanan, atau sekadar membuat pencetakan label tidak lagi merepotkan, mohon pertimbangkan untuk mendukungnya dengan donasi. Berapa pun jumlahnya, besar atau kecil, sangat berarti. Donasi membantu proyek ini terus berjalan, mendukung pekerjaan menambahkan printer dan format label baru, dan menjaga versi Windows, Linux, dan Mac tetap mutakhir.</p>
+<div class="callout note"><p><strong><a href="https://paypal.me/AlexisRios">Donasi dengan PayPal: paypal.me/AlexisRios</a></strong></p></div>
+<p>Belum bisa berdonasi sekarang? Anda tetap dapat banyak membantu: beri bintang pada proyek ini di <a href="https://github.com/arios4k/thermalprint">GitHub</a>, ceritakan kepada teman atau sesama penjual, atau <a href="https://github.com/arios4k/thermalprint/issues">bagikan laporan bug atau ide</a>. Terima kasih telah menggunakan ThermalPrint!</p>
+<h2 id="getting-help">Mendapatkan bantuan</h2>
+<ul>
+<li>Di aplikasi, tekan <kbd>F1</kbd> atau klik tombol <strong>?</strong> di bilah judul untuk membuka manual ini di halaman untuk layar yang sedang Anda buka.</li>
+<li>Menemukan bug atau punya ide? <a href="https://github.com/arios4k/thermalprint/issues">Buka issue</a>. Harap hapus alamat pribadi dan nomor pelacakan dari apa pun yang Anda unggah.</li>
+<li>Pembuat ThermalPrint juga membuat dua aplikasi Linux gratis lainnya dengan manual bergaya sama: <a href="https://arios4k.github.io/voltkit/manual/">Voltkit</a> dan <a href="https://arios4k.github.io/battery-health-center/">Battery Health Center</a>.</li>
+</ul>

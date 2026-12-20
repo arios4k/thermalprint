@@ -1,0 +1,283 @@
+<!--
+title: Desainer Label
+group: The app
+summary: Buat, edit, simpan, dan cetak label Anda sendiri pada kanvas yang sama persis dengan stok Anda.
+-->
+<p><strong>Desainer Label</strong> adalah untuk label yang Anda buat sendiri: label rak, label harga, stiker inventaris, label alamat pengirim, label pengiriman, dan lainnya. Kanvas berukuran persis sama dengan label Anda, diukur dalam milimeter, sehingga apa yang Anda lihat adalah apa yang diterima printer.</p>
+
+{{figure:designer-annotated-id|Desainer Label, dengan bilah alat, palet elemen, kanvas, panel properti, bilah status, dan bilah samping|Desainer Label saat ini, ditampilkan dengan label pengiriman fiktif.}}
+
+<h2>Memulai label</h2>
+<ul>
+  <li><strong>Kosong:</strong> pilih <strong>File → Label baru</strong>, atau <strong>Buat label baru</strong> di Beranda. Label kosong berukuran 101,6 × 152,4 mm (4 × 6 inci).</li>
+  <li><strong>Dari templat:</strong> pilih salah satu di layar Beranda, atau buka menu templat (ikon terakhir di palet elemen). Templat adalah label biasa yang dapat Anda ubah dengan bebas. Templat terbuka sebagai <em>belum disimpan</em>, jadi simpan dengan nama Anda sendiri untuk mempertahankan suntingan Anda. Desain yang Anda simpan dengan <strong>File → Simpan sebagai templat…</strong> tercantum di <em>Templat Anda</em> pada menu yang sama (lihat di bawah).</li>
+  <li><strong>Dari desain tersimpan:</strong> pilih <strong>File → Buka…</strong>, letakkan file <code>.thermalprint</code> di jendela, atau klik ganda file tersebut di pengelola file Anda.</li>
+</ul>
+
+<h2 id="label-tab">Pengaturan label</h2>
+<p>Buka tab <strong>Label</strong> di panel properti. Tab ini yang terlihat saat tidak ada yang dipilih; klik bagian kanvas yang kosong untuk membatalkan semua pilihan.</p>
+<table>
+  <tr><th>Kolom</th><th>Arti</th></tr>
+  <tr><td><strong>Nama label</strong></td><td>Judul desain. Digunakan saat Anda menyimpan dan di cetakan terbaru Anda.</td></tr>
+  <tr><td><strong>Ukuran kertas printer</strong></td><td>Setiap ukuran kertas dan label yang didukung printer terpilih, seperti 4 × 6 in pada printer label atau Letter dan Legal pada printer kantor. Memilih salah satunya mengatur label ke ukuran tersebut dan memilih kertas yang sama di Pusat Cetak. <em>Ukuran kustom</em> muncul jika label tidak cocok dengan satu pun. Ctrl+Z membatalkan perubahan.</td></tr>
+  <tr><td><strong>Cari berdasarkan nomor produk…</strong></td><td>Ketik nomor yang tertera di kotak, seperti DYMO 30252, Brother DK-1201, atau Avery 5160, lalu pilih yang cocok. Ukuran label, bentuk bulat, dan pencetakan berputar diatur untuk stok tersebut dalam satu langkah. Lihat <a href="#label-stock">Stok label berdasarkan nomor produk</a>.</td></tr>
+  <tr><td><strong>Lebar</strong> dan <strong>Tinggi</strong></td><td>Ukuran label dalam milimeter. Pada label bulat hanya ada satu kolom, <strong>Diameter</strong>. Dengan <strong>Putar 90° saat mencetak</strong> aktif, keduanya adalah kanvas saat Anda mendesainnya, dalam posisi menyamping.</td></tr>
+  <tr><td><strong>Label bulat (die cut)</strong></td><td>Opsional, awalnya nonaktif. Menjadikan area cetak sebagai lingkaran terbesar yang dapat dimuat kanvas dan membiarkan sudut-sudut stok persegi tetap putih. Lihat <a href="#round-labels">Label bulat</a>.</td></tr>
+  <tr><td><strong>Putar 90° saat mencetak</strong></td><td>Opsional, awalnya nonaktif. Desain label lebar dalam posisi menyamping agar teks terbaca lurus, lalu cetak dengan diputar 90° agar sesuai dengan stok label yang terpasang. Lihat <a href="designer.html#rotated-printing">Pencetakan berputar</a>. Saat aktif, <strong>Putar ke arah lain</strong> muncul.</td></tr>
+  <tr><td><strong>Variabel nomor seri</strong></td><td>Nomor awal untuk <code>${serial}</code>. Lihat <a href="objects.html#dynamic-text-date-and-serial-number">Teks dinamis</a>. Jendela rentang nomor dan lembar dimulai dari nomor ini.</td></tr>
+  <tr><td><strong>Lanjutkan penomoran setelah setiap pencetakan</strong></td><td>Awalnya aktif. Setelah pencetakan, rentang nomor, batch, atau lembar yang menggunakan <code>${serial}</code>, variabel nomor seri bergeser melewati nomor terakhir yang dicetak, sehingga pencetakan berikutnya melanjutkan dari tempat yang ini berakhir. Desain tersimpan tanpa perubahan lain disimpan lagi dengan sendirinya, sehingga nomornya tetap ada di lain waktu. Matikan untuk mencetak nomor yang sama setiap kali.</td></tr>
+  <tr><td><strong>Panjang otomatis (gulungan kontinu)</strong></td><td>Cetak hanya sepanjang yang dibutuhkan konten. Lihat <a href="designer.html#labels-with-no-fixed-length">Label tanpa panjang tetap</a>. Saat aktif, <strong>Margin bawah</strong> dan tampilan <strong>Panjang cetak</strong> muncul. Tidak tersedia dengan pencetakan berputar.</td></tr>
+  <tr><td><strong>Ukuran kisi</strong></td><td>Jarak kisi panduan dalam milimeter (0,5 sampai 50; awalnya 5).</td></tr>
+  <tr><td><strong>Salinan</strong></td><td>Berapa salinan label ini yang dikirim Cetak sekaligus (1 sampai 999; awalnya 1). Nilai ini tidak disimpan dalam desain dan tidak berlaku untuk rangkaian bernomor, batch, atau lembar, yang memiliki hitungannya sendiri. Label yang dicetak otomatis selalu dicetak satu salinan.</td></tr>
+</table>
+<p>Jika ukuran label tidak sesuai dengan media printer terpilih, baris catatan di bawah kanvas memberitahukannya dan menawarkan <strong>Sesuaikan label dengan media printer</strong>. Tombol itu mengubah ukuran kanvas sesuai stok printer tanpa memindahkan atau mengubah ukuran objek Anda, dan <kbd>Ctrl</kbd>+<kbd>Z</kbd> membatalkannya. Jika label yang lebih kecil memang disengaja, pilih media yang sesuai di <a href="print-center.html">Pusat Cetak</a>.</p>
+
+<h2 id="toolbar">Bilah alat</h2>
+<p>Setiap tombol bilah alat memiliki ikon dan nama. Tombol-tombol dikelompokkan dari kiri ke kanan, dan <strong>Cetak</strong> berdiri sendiri di ujung kanan, sehingga tindakan utama selalu berada di tempat yang sama. Jika jendela terlalu sempit untuk semua tombol, baris digulir ke samping alih-alih turun ke baris baru, sehingga kanvas tetap mendapatkan ruangnya. Jumlah salinan yang dikirim Cetak diatur di kotak <strong>Salinan</strong> tepat di sebelah kirinya, sama dengan hitungan di <a href="#label-tab">tab Label</a>.</p>
+<table>
+  <tr><th>Kelompok</th><th>Kontrol</th><th>Fungsinya</th></tr>
+  <tr><td rowspan="3">Dokumen</td><td><strong>File</strong></td><td>Menu berisi:
+    <ul>
+      <li><em>Label baru</em>: mulai label kosong. Jika desain saat ini memiliki perubahan yang belum disimpan, Anda akan ditanya terlebih dahulu.</li>
+      <li><em>Simpan sebagai…</em>: simpan desain dengan nama file baru.</li>
+      <li><em>Simpan sebagai templat…</em>: simpan desain di menu Templat, dengan nama sesuai label. Lihat <a href="#your-own-templates">Templat Anda sendiri</a>.</li>
+      <li><em>Galeri templat…</em>: jelajahi templat bawaan dan templat Anda sendiri, dengan pratinjau. Lihat <a href="#the-template-gallery">Galeri templat</a>.</li>
+      <li><em>Cetak di lembar…</em>: letakkan beberapa label pada satu halaman kertas berukuran apa pun yang didukung printer.</li>
+      <li><em>Cetak rentang nomor…</em>: cetak label bernomor <code>${serial}</code> dengan awal, langkah, dan jumlah. Lihat <a href="#numbered-runs-and-sheets">Rangkaian bernomor dan lembar</a>.</li>
+      <li><em>Cetak batch dari spreadsheet…</em>: cetak satu label per baris spreadsheet Excel, LibreOffice, atau CSV, dengan mengisi placeholder <code>${column}</code>. Lihat <a href="batch.html">Pencetakan batch</a>.</li>
+    </ul></td></tr>
+  <tr><td>Buka (ikon)</td><td>Membuka desain label tersimpan. Juga ada di menu <strong>File</strong> sebagai <em>Buka…</em>.</td></tr>
+  <tr><td>Simpan (ikon)</td><td>Juga ada di menu <strong>File</strong>. Menyimpan desain (<kbd>Ctrl</kbd>+<kbd>S</kbd>). Desain yang belum pernah disimpan akan meminta nama file.</td></tr>
+  <tr><td>Edit</td><td>Urungkan / Ulangi</td><td>Mengurungkan (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) atau mengulangi (<kbd>Ctrl</kbd>+<kbd>Y</kbd>) perubahan terakhir. Setiap tombol berwarna abu-abu jika tidak ada yang dapat diurungkan atau diulangi.</td></tr>
+  <tr><td rowspan="3">Zoom</td><td>Perkecil / Perbesar</td><td>Zoom dari 25 % sampai 500 %. Seret dengan <strong>tombol tengah mouse</strong> untuk menggeser tampilan.</td></tr>
+  <tr><td>Persentase zoom</td><td>Menampilkan zoom saat ini; klik untuk kembali ke 100 %.</td></tr>
+  <tr><td>Paskan pratinjau</td><td>Memaskan label ke kanvas pada 100 % dan mengatur ulang geseran.</td></tr>
+  <tr><td rowspan="3">Menu</td><td><strong>Tampilan</strong></td><td>Menu berisi:
+    <ul>
+      <li><em>Tampilkan kisi</em>: gambar kisi panduan. Atur jaraknya dengan <em>Ukuran kisi</em> di <a href="#label-tab">tab Label</a>.</li>
+      <li><em>Tempelkan ke kisi</em>: pindahkan dan ubah ukuran dengan langkah seperlima ukuran kisi.</li>
+      <li><em>Panduan pintar</em>: tempelkan ke tepi dan titik tengah objek lain saat menyeret.</li>
+      <li><em>Tampilkan area cetak</em>: arsir batas yang tidak dapat dicetak printer Anda, ditambah margin aman Anda. Lihat <a href="#the-printable-area">Area cetak</a>.</li>
+      <li><em>Margin aman</em>: jauhkan konten sejauh ini dari tepi label, dalam milimeter. Area ini diarsir di kanvas, dan objek di dalamnya ditandai, bahkan jika driver printer tidak melaporkan batas yang tidak dapat dicetak. Disimpan untuk setiap printer.</li>
+      <li><em>Panel properti</em>: tampilkan atau sembunyikan panel properti di kanan.</li>
+      <li><em>Fokuskan kanvas</em>: sembunyikan navigasi dan panel properti agar kanvas mendapat lebih banyak ruang.</li>
+    </ul></td></tr>
+  <tr><td><strong>Ekspor</strong></td><td>Simpan desain sebagai <em>Dokumen PDF</em>, <em>Gambar PNG</em>, <em>Vektor SVG</em>, <em>Label ZPL</em>, atau <em>Label TSPL</em>. Menu ini juga memilih cara label dicetak: melalui driver printer, atau sebagai ZPL mentah atau TSPL mentah untuk printer yang memahaminya. Lihat <a href="export.html">Mengekspor</a>. Ekspor tidak pernah menyertakan footer label.</td></tr>
+  <tr><td><strong>Alat</strong></td><td>Menu berisi:
+    <ul>
+      <li><em>Footer label…</em>: buka tab <strong>Footer</strong> di panel properti, sekaligus menampilkan panel jika tersembunyi. Item ini bertuliskan <em>Footer label (aktif)…</em> selama footer aktif. Lihat <a href="#label-footer">Footer label</a>.</li>
+      <li><em>Periksa barcode</em>: periksa isi yang valid, ukuran pada DPI terpilih, ruang kosong, tumpang tindih, dan keterpotongan setiap barcode dan kode QR, lalu laporkan hasilnya di bawah kanvas. Lihat <a href="#code-preflight">Memeriksa barcode dan kode QR</a>.</li>
+      <li><em>Fokuskan kanvas</em>: sakelar yang sama dengan di menu Tampilan.</li>
+    </ul></td></tr>
+  <tr><td>AI</td><td><strong>Tanya AI</strong></td><td>Membuka atau menutup asisten AI di samping kanvas, untuk mengubah label dengan mengobrol bersama AI Anda sendiri. Lihat <a href="ai-assistant.html">Asisten AI di Desainer Label</a>.</td></tr>
+  <tr><td>Tindakan utama</td><td><strong>Cetak</strong></td><td>Mencetak label pada printer dan media yang dipilih di <a href="print-center.html">Pusat Cetak</a>, atau mengirim ZPL atau TSPL mentah jika salah satunya dipilih di menu Ekspor. Cetak berwarna abu-abu selama barcode atau kode QR bertumpuk dengan objek lain, dan aktif kembali dengan sendirinya setelah keduanya terpisah. Lihat <a href="#overlap-warning">Saat kode bertumpuk dengan objek lain</a>. Jumlah salinan yang dikirim diatur di kotak <strong>Salinan</strong> di sampingnya, atau di <a href="#label-tab">tab Label</a>.</td></tr>
+</table>
+
+<h2>Palet elemen</h2>
+<p>Kolom ikon di kiri menambahkan objek. Setiap ikon memiliki nama di bawahnya. Klik salah satunya dan objek baru muncul di kanvas, terpilih, siap diedit. Untuk mempersempit kolom, tekan <strong>‹ Sembunyikan label</strong> di bagian bawahnya: hanya ikon yang tersisa, dan mengarahkan penunjuk ke ikon tetap menampilkan namanya. Tekan <strong>›</strong> untuk menampilkan nama lagi. ThermalPrint mengingat pilihan Anda.</p>
+<table>
+  <tr><th>Ikon (atas ke bawah)</th><th>Menambahkan</th></tr>
+  <tr><td>T</td><td>Kotak teks.</td></tr>
+  <tr><td>Kartu alamat</td><td>Blok teks multibaris yang sudah terisi sebagai alamat.</td></tr>
+  <tr><td>Barcode</td><td>Barcode (awalnya Code 128; ubah jenisnya di properti).</td></tr>
+  <tr><td>QR</td><td>Kode QR.</td></tr>
+  <tr><td>Persegi panjang, elips, garis</td><td>Bentuk dasar.</td></tr>
+  <tr><td>Dua ikon pembatas</td><td>Garis pembatas horizontal atau vertikal.</td></tr>
+  <tr><td>Gambar</td><td>Gambar atau logo dari file.</td></tr>
+  <tr><td>Buku alamat (kartu dengan orang)</td><td>Menu alamat tersimpan untuk ditambahkan sebagai teks. Lihat <a href="objects.html#address-book">Buku alamat</a>.</td></tr>
+  <tr><td>Segitiga peringatan</td><td>Simbol pengiriman dan logo tersimpan Anda. Lihat <a href="objects.html#symbols-and-logos">Simbol dan logo</a>.</td></tr>
+  <tr><td>Ikon terakhir</td><td>Menu templat.</td></tr>
+</table>
+<p>Setiap jenis objek memiliki bagiannya sendiri di <a href="objects.html">Objek</a>. Setiap tombol palet dan properti adalah ikon dengan nama yang dapat diakses: arahkan penunjuk ke atasnya untuk membaca namanya, dan pembaca layar mengumumkan teks yang sama.</p>
+
+<h2>Bekerja di kanvas</h2>
+<ul>
+  <li><strong>Pilih:</strong> klik objek. <kbd>Shift</kbd>+klik menambahkan atau menghapus objek dari pilihan. Klik tempat kosong untuk membatalkan pilihan.</li>
+  <li><strong>Pindahkan:</strong> seret objek.</li>
+  <li><strong>Ubah ukuran:</strong> seret <strong>pegangan persegi</strong> di sudut kanan bawah. Pegangan ini mengubah ukuran mengikuti arah objek itu sendiri, bahkan saat objek diputar.</li>
+  <li><strong>Putar:</strong> seret <strong>pegangan bulat</strong> di atas objek. Tahan <kbd>Shift</kbd> untuk menyesuaikan ke kelipatan 15°. Untuk sudut yang tepat, ketik di <strong>Rotasi</strong>; derajat pecahan seperti 23,5° juga bisa.</li>
+  <li><strong>Kisi dan penempelan:</strong> aktifkan <em>Tampilkan kisi</em> untuk melihat kisi panduan, dan <em>Tempelkan ke kisi</em> agar gerakan berhenti di kisi. Tab <strong>Label</strong> → <strong>Ukuran kisi</strong> mengatur jaraknya dalam milimeter (awalnya 5 mm); penempelan bergerak dengan langkah seperlimanya.</li>
+  <li><strong>Panduan pintar:</strong> dengan <em>Tampilan → Panduan pintar</em> aktif, objek yang diseret menempel ke tepi dan titik tengah objek lain serta ke titik tengah label, dan garis magenta menunjukkan apa yang sejajar dengannya.</li>
+  <li><strong>Geser dengan keyboard:</strong> tombol panah memindahkan pilihan sejauh 0,1 mm, dan <kbd>Shift</kbd>+panah sejauh 1 mm.</li>
+  <li><strong>Kunci:</strong> centang <strong>Kunci posisi dan ukuran</strong> untuk melindungi objek. Objek yang terkunci tidak dapat diseret, diubah ukurannya, diputar, digeser, atau dihapus dari kanvas sampai Anda membuka kuncinya.</li>
+</ul>
+<p>Baris di atas kanvas mengingatkan Anda: <em>Seret untuk memindahkan · kotak: ubah ukuran · lingkaran: putar · Shift: 15°</em>.</p>
+{{figure:rotation-id|Kode QR yang diputar 23,5 derajat di kanvas label, dengan pegangan rotasinya|Memutar objek dengan bebas. Kolom Rotasi menerima sudut yang tepat maupun pecahan.}}
+
+<h2 id="the-properties-panel">Panel properti</h2>
+<p>Panel di kanan memiliki tiga tab, sehingga Anda hanya melihat pengaturan untuk apa yang sedang Anda kerjakan:</p>
+<table>
+  <tr><th>Tab</th><th>Isinya</th></tr>
+  <tr><td><strong>Objek</strong></td><td>Pengaturan objek terpilih. Tab ini terbuka dengan sendirinya saat Anda memilih sesuatu.</td></tr>
+  <tr><td><strong>Label</strong></td><td>Nama label, ukuran, pencetakan berputar, nomor seri, panjang otomatis, dan kisi. Lihat <a href="#label-tab">Pengaturan label</a>.</td></tr>
+  <tr><td><strong>Footer</strong></td><td>Footer label opsional. Lihat <a href="#label-footer">Footer label</a>.</td></tr>
+</table>
+<p>Dengan satu objek terpilih, tab <strong>Objek</strong> menampilkan:</p>
+<ul>
+  <li>Daftar <strong>Objek</strong> untuk melompat ke objek mana pun, termasuk yang tersembunyi di balik objek lain.</li>
+  <li><strong>X</strong>, <strong>Y</strong>, <strong>L</strong>, <strong>T</strong> dan <strong>Rotasi</strong>: posisi dan ukuran yang tepat dalam milimeter.</li>
+  <li>Pengaturan isi untuk jenis objek tersebut (teks, nilai dan jenis barcode, isi QR, garis).</li>
+  <li><strong>Maju</strong> dan <strong>Mundur</strong> untuk mengubah objek mana yang berada di atas, <strong>Duplikat</strong>, dan <strong>Hapus</strong>.</li>
+</ul>
+<p>Dengan beberapa objek terpilih, panel menampilkan jumlahnya dan alat untuk menyusunnya. Sembunyikan panel dengan <em>Tampilan → Panel properti</em>.</p>
+{{figure:designer-arrange-id|Empat objek teks terpilih di Desainer Label, dengan tombol Ratakan, Distribusikan merata, dan Tengahkan pada label di panel properti|Beberapa objek terpilih. Panel menawarkan perataan, jarak merata, penengahan, penguncian, dan penghapusan.}}
+<table>
+  <tr><th>Alat</th><th>Fungsinya</th></tr>
+  <tr><td><strong>Ratakan</strong>: kiri, tengah, kanan, atas, tengah vertikal, bawah</td><td>Menyejajarkan objek-objek terpilih satu sama lain.</td></tr>
+  <tr><td><strong>Distribusikan merata</strong>: horizontal, vertikal</td><td>Membuat jarak antara tiga objek atau lebih menjadi sama. Dua objek terluar tetap di tempatnya.</td></tr>
+  <tr><td><strong>Tengahkan pada label</strong></td><td>Menengahkan pilihan sebagai satu kelompok pada label, secara horizontal atau vertikal. Satu objek juga memiliki tombol yang sama.</td></tr>
+  <tr><td><strong>Kunci semua</strong> / <strong>Buka kunci semua</strong></td><td>Mengunci atau membuka kunci setiap objek terpilih.</td></tr>
+  <tr><td><strong>Hapus yang dipilih</strong></td><td>Menghapus objek yang tidak terkunci dalam pilihan.</td></tr>
+</table>
+<p>Alat-alat ini adalah tombol ikon: arahkan penunjuk ke salah satunya untuk melihat namanya, dan pembaca layar mengumumkan nama yang sama. Objek yang terkunci dilewati oleh semuanya. Satu objek juga memiliki <strong>Putar 90°</strong> (seperempat putaran searah jarum jam) serta <strong>Balik horizontal</strong> / <strong>Balik vertikal</strong>, yang mencerminkannya sebelum diputar. Di panel properti, Balik dan Tengahkan pada label masing-masing memiliki tombol <em>Secara horizontal</em> dan <em>Secara vertikal</em>, dan Ratakan memiliki satu baris untuk setiap arah.</p>
+
+<h2 id="notes-under-the-canvas">Catatan di bawah kanvas</h2>
+<p>Bilah di bawah kanvas menampilkan nama label, ukuran, zoom, dan jumlah objek, lalu pesan status terbaru. Di bawahnya, satu baris menampilkan catatan terpenting tentang desain, seperti objek di batas printer yang tidak dapat dicetak, ukuran label yang tidak sesuai dengan media printer, atau footer yang tidak disertakan. Peringatan didahulukan, berwarna kuning dengan tanda peringatan; informasi menyusul berwarna abu-abu dengan <em>i</em>. Jika ada lebih banyak catatan, <strong>Catatan lainnya (N)</strong> mencantumkan semuanya, dan <strong>Sembunyikan catatan lain</strong> melipatnya kembali. Tombol yang memperbaiki catatan, seperti <strong>Sesuaikan label dengan media printer</strong>, muncul tepat di bawahnya.</p>
+
+<h2>Menyimpan dan pertanyaan perubahan yang belum disimpan</h2>
+<p>Desain disimpan sebagai file <code>.thermalprint</code>. File ini dapat diedit, berversi, dan menyertakan gambar tersemat, sehingga satu desain adalah satu file yang dapat Anda salin atau kirim lewat email. Bilah status menampilkan <em>Belum disimpan</em> jika ada perubahan.</p>
+<p>Setiap kali suatu tindakan akan menggantikan desain Anda saat ini (Baru, Buka, memilih templat, cetakan lama, atau menutup aplikasi), ThermalPrint bertanya terlebih dahulu:</p>
+{{figure:save-changes-id|Dialog Simpan perubahan dengan tombol Batal, Buang, dan Simpan serta kolom nama label|Pertanyaan Simpan perubahan?. Batal melanjutkan pekerjaan; Buang membuang perubahan; Simpan mempertahankannya.}}
+<p>Jika penyimpanan gagal atau Anda membatalkan pemilih file, desain Anda tetap terbuka dan tidak berubah.</p>
+
+<h2>Galeri templat</h2>
+<p><strong>File → Galeri templat…</strong> menampilkan setiap templat bawaan dan setiap templat yang Anda simpan sebagai pratinjau kecil, dengan kotak pencarian. Klik kartu untuk membukanya sebagai salinan yang belum disimpan; tombol tempat sampah di bawah templat Anda sendiri menghapusnya.</p>
+{{figure:designer-gallery-id|Jendela Galeri templat dengan pratinjau templat bawaan|Galeri templat. Pratinjau muncul beberapa sekaligus agar jendela langsung terbuka.}}
+<p>Ikon <strong>Pilih templat label</strong> di palet elemen membuka tata letak bawaan yang sama sebagai menu ringkas. Menu ini mencakup <strong>Bendera kabel</strong>, <strong>Harga dan barcode</strong>, <strong>Barcode rak</strong>, dan <strong>QR produk kecil</strong>, masing-masing dengan ikon yang sesuai. Memilih templat akan menanyakan perubahan yang belum disimpan sebelum menggantikan label Anda.</p>
+{{figure:designer-templates-id|Menu templat dengan ketujuh belas templat bawaan, masing-masing dengan ikon yang sesuai|Gunakan menu templat untuk pilihan cepat, atau galeri untuk pratinjau yang lebih besar.}}
+<table>
+  <tr><th>Templat</th><th>Ukuran awal</th><th>Gunakan untuk</th></tr>
+  <tr><td>Bendera kabel</td><td>76,2 × 25,4 mm</td><td>Pengenal kabel berulang yang dipisahkan garis lipat.</td></tr>
+  <tr><td>Harga dan barcode</td><td>76,2 × 50,8 mm</td><td>Nama produk dan harga dengan barcode stok.</td></tr>
+  <tr><td>Barcode rak</td><td>101,6 × 38,1 mm</td><td>Lokasi rak dan barcode stok.</td></tr>
+  <tr><td>QR produk kecil</td><td>38,1 × 25,4 mm</td><td>Pengenal produk ringkas dan kode QR.</td></tr>
+  <tr><td>Bulat 2 inci</td><td>50,8 × 50,8 mm</td><td>Kode QR dan kode produk pada stiker bulat 2 inci. Label terbuka dengan <strong>Label bulat (die cut)</strong> aktif; lihat <a href="#round-labels">Label bulat</a>.</td></tr>
+  <tr><td>Teks tepi bulat</td><td>50,8 × 50,8 mm</td><td>Tulisan melengkung di sepanjang bagian atas dan bawah stiker bulat 2 inci; lihat <a href="#curved-text">Teks melengkung</a>.</td></tr>
+</table>
+<p>Ganti nama contoh, harga, pengenal, dan isi kode sebelum mencetak. Sesuaikan ukuran desain dengan stok dan media printer Anda yang sebenarnya.</p>
+
+<h2>Templat Anda sendiri</h2>
+<p>Saat Anda memakai ulang sebuah desain, pilih <strong>File → Simpan sebagai templat…</strong>. Desain disimpan di folder <code>templates</code> di dalam folder pengaturan ThermalPrint, dengan nama sesuai label, dan muncul di <em>Templat Anda</em> pada menu templat di samping templat bawaan. Memilihnya membuka salinan yang belum disimpan, sehingga templat itu sendiri tidak pernah berubah. Menyimpan templat dengan nama yang sudah dipakai akan menggantinya, dan tombol tempat sampah di samping templat menghapusnya. Anda dapat menyimpan hingga 100 templat.</p>
+
+<h2 id="rotated-printing">Pencetakan berputar</h2>
+<p>Label biasanya didesain sesuai cara keluarnya dari printer: label 4 × 6 inci didesain tegak, lebar 101,6 mm dan panjang 152,4 mm. Beberapa label dimaksudkan untuk dibaca menyamping, dengan konten lebar seperti alamat panjang, barcode besar, atau nama produk di sepanjang sisi panjang. <strong>Pencetakan berputar</strong> memungkinkan Anda mendesain label seperti itu dalam posisi menyamping, sehingga teks terbaca lurus selama Anda bekerja, lalu memutarnya 90° saat dicetak agar tetap sesuai dengan stok label yang terpasang. Fitur ini opsional dan awalnya nonaktif; label tanpa fitur ini dicetak persis seperti didesain.</p>
+<ol>
+  <li>Jangan pilih apa pun (klik bagian kanvas yang kosong) dan buka tab <strong>Label</strong> di panel properti.</li>
+  <li>Centang <strong>Putar 90° saat mencetak</strong>. Kanvas berputar ke posisi menyamping: label 4 × 6 menjadi lebar 152,4 mm dan tinggi 101,6 mm. Stok label tidak berubah, dan objek mempertahankan posisinya, jadi Anda mungkin ingin memindahkannya. <kbd>Ctrl</kbd>+<kbd>Z</kbd> membatalkan perubahan.</li>
+  <li>Desain label. Spanduk biru <strong>Pencetakan berputar</strong> di bagian atas kanvas mengingatkan bahwa label diputar saat dicetak, dan menyebutkan ukuran tempat label dicetak.</li>
+  <li>Periksa kartu <strong>Seperti dicetak</strong> di sudut kanan bawah kanvas. Kartu ini menampilkan label seperti saat keluar dari printer. Awalnya label diputar searah jarum jam; jika arahnya salah bagi Anda, centang <strong>Putar ke arah lain</strong>.</li>
+  <li>Cetak seperti biasa. Catatan di atas kontrol cetak menyatakan bahwa Cetak memutar label 90° agar muat.</li>
+</ol>
+{{figure:designer-rotated-id|Desainer Label dengan pencetakan berputar aktif: label lebar di kanvas, spanduk Pencetakan berputar di atasnya, Putar 90° saat mencetak dicentang di tab Label, dan kartu Seperti dicetak yang menampilkan label dalam posisi tegak|Pencetakan berputar: label didesain menyamping, spanduk menyatakan label diputar saat dicetak, dan kartu Seperti dicetak di sudut menunjukkan hasilnya saat keluar dari printer.}}
+<p>Rotasi berlaku di mana pun label dikirim ke printer: <strong>Cetak</strong>, rangkaian bernomor, batch spreadsheet, <strong>Cetak di lembar</strong>, ZPL, dan TSPL. Pemeriksaan ukuran terhadap media printer, batas printer yang tidak dapat dicetak, dan offset perataan semuanya menggunakan label yang dicetak, sehingga batas yang diarsir di kanvas muncul di tepi yang benar-benar terpengaruh. Ekspor <strong>PDF</strong>, <strong>PNG</strong>, dan <strong>SVG</strong> tetap seperti yang Anda desain. Pengaturan ini disimpan di file <code>.thermalprint</code>. <strong>Panjang otomatis</strong> tidak tersedia dengan pencetakan berputar.</p>
+<div class="callout tip"><p>Jika Anda membuat label seukuran stok Anda dalam posisi menyamping, misalnya 152,4 × 101,6 mm sementara printer memiliki media 4 × 6 inci, peringatan ukuran di bawah kanvas menawarkan <strong>Gunakan pencetakan berputar</strong>. Opsi ini mempertahankan desain Anda apa adanya dan memutarnya saat dicetak.</p></div>
+<p>Pencetakan berputar hanya ada di Desainer Label. Untuk memutar PDF atau gambar yang diunduh, gunakan <strong>Rotasi</strong> di <a href="import.html">Impor &amp; Konversi</a>.</p>
+
+<h2 id="labels-with-no-fixed-length">Label tanpa panjang tetap</h2>
+<p>Pada gulungan kontinu, panjang label sebaiknya sesuai isinya. Di tab <strong>Label</strong> centang <strong>Panjang otomatis (gulungan kontinu)</strong>: panjang cetak menjadi tepi terbawah dari objek mana pun ditambah <strong>Margin bawah</strong> (awalnya 2 mm), dan bilah status serta <em>Panjang cetak</em> menampilkan hasilnya. Gunakan dengan media <em>Kustom</em> di <a href="print-center.html">Pusat Cetak</a>. Kanvas mempertahankan tinggi yang Anda atur untuk pengeditan.</p>
+
+<h2 id="round-labels">Label bulat</h2>
+<p>Stiker bulat die-cut, seperti label termal lingkaran 2 inci untuk pengiriman dan label produk, dicetak seperti stok lainnya. Stiker adalah lingkaran yang dipotong di dalam potongan media persegi; dengan <strong>Label bulat (die cut)</strong> aktif, ThermalPrint hanya mencetak lingkaran dan membiarkan sudut-sudutnya putih, sehingga tidak ada yang tercetak ke kertas alasnya.</p>
+{{figure:designer-round-id|Tab Label untuk label bulat 2 inci, dengan kolom Diameter dan menu Ukuran umum, Label bulat (die cut) dicentang, dan stiker digambar sebagai lingkaran di dalam kanvas persegi|Label bulat 2 inci. Tab Label mengatur diameter dan mengaktifkan die cut.}}
+<ol>
+  <li>Jangan pilih apa pun dan buka tab <strong>Label</strong>, lalu centang <strong>Label bulat (die cut)</strong>. Kanvas menjadi persegi, dengan label digambar sebagai lingkaran di dalamnya. <kbd>Ctrl</kbd>+<kbd>Z</kbd> membatalkan perubahan.</li>
+  <li>Atur <strong>Diameter</strong>. Stok bulat memiliki satu ukuran, sehingga kolom Lebar dan Tinggi digantikan olehnya. Menu <strong>Ukuran umum</strong> berisi diameter yang dijual untuk gulungan ini: 1 in (25,4 mm), 1,5 in (38,1 mm), 2 in (50,8 mm), 2,25 in (57,2 mm), 2,5 in (63,5 mm), 3 in (76,2 mm), 3,5 in (88,9 mm), dan 4 in (101,6 mm).</li>
+  <li>Pilih media yang sesuai dengan gulungan yang terpasang di <a href="print-center.html">Pusat Cetak</a> — biasanya berukuran sama dengan lingkarannya — dan cetak satu label uji sebelum mencetak banyak.</li>
+</ol>
+<p>Jaga teks, barcode, dan kode QR tetap di dalam lingkaran: sudut kanvas di luar lingkaran adalah bagian yang tidak akan dicetak, dan catatan di bawah kanvas menyebutkan objek mana pun yang keluar darinya. Lingkaran ditengahkan pada stok persegi, sehingga media yang lebih lebar dari lingkaran tetap mencetak lingkaran di tengah.</p>
+<p>Label bulat berperilaku sama di semua bagian lain aplikasi: rangkaian bernomor, batch spreadsheet, lembar label, ekspor PDF dan PNG, serta output ZPL atau TSPL semuanya mempertahankan lingkaran. <strong>Panjang otomatis</strong> dimatikan, karena stok bulat memiliki panjang tetap. <strong>Pencetakan berputar</strong> tetap berfungsi, dan lingkaran tetap lingkaran saat label diputar.</p>
+<div class="callout note"><p>Atur resolusi di Pusat Cetak sesuai resolusi printer itu sendiri: sebagian besar gulungan termal bulat dicetak di printer 203 DPI. Jika driver tidak mencantumkan ukuran lingkaran sebagai media, tambahkan di driver printer, atau pilih media terdekat dan periksa catatan ukuran di bawah kanvas sebelum mencetak.</p></div>
+
+<h2 id="curved-text">Teks melengkung</h2>
+<p>Teks dapat mengikuti busur alih-alih garis lurus, seperti tulisan di sekeliling tepi label bulat. Pilih objek teks dan centang <strong>Lengkungkan teks mengikuti busur</strong> di panel properti.</p>
+{{figure:designer-curved-text-id|Label bulat 2 inci dengan THERMALPRINT melengkung di tepi atas dan ROUND LABEL di sepanjang bagian bawah, teks atas terpilih, dan kontrol Lengkungkan teks mengikuti busur menampilkan Jari-jari 22 mm dari -62° sampai 62°|Teks melengkung pada label bulat. Objek teks terpilih menampilkan jari-jari serta sudut awal dan akhirnya.}}
+<table>
+  <tr><th>Kontrol</th><th>Fungsinya</th></tr>
+  <tr><td>Jari-jari</td><td>Seberapa jauh huruf berada dari titik tengah kotak teks, dalam milimeter. Diukur sampai garis dasar huruf.</td></tr>
+  <tr><td>Dari</td><td>Tempat teks dimulai, dalam derajat searah jarum jam dari puncak busur.</td></tr>
+  <tr><td>Sampai</td><td>Tempat busur berakhir, dalam derajat searah jarum jam dari puncak.</td></tr>
+</table>
+<p>Teks ditengahkan antara <strong>Dari</strong> dan <strong>Sampai</strong>, dan otomatis diperkecil jika kata terlalu panjang untuk busur tersebut, sehingga huruf tidak pernah bertumpuk atau melewati ujungnya. Kotak teks membesar untuk memuat seluruh busur saat Anda mengaktifkan lengkungan, dan titik tengahnya adalah titik tengah lingkaran.</p>
+<p>Sudut dihitung searah jarum jam dari posisi jam dua belas, sehingga <code>-60°</code> sampai <code>60°</code> meletakkan kata di bagian atas lingkaran. Agar teks di sepanjang bagian bawah terbaca normal, jalankan busur ke arah sebaliknya: atur <strong>Dari</strong> ke <code>242°</code> dan <strong>Sampai</strong> ke <code>118°</code>, seperti pada templat <strong>Teks tepi bulat</strong>. Teks melengkung adalah satu baris per baris teks; setiap baris tambahan berada pada lingkaran yang lebih besar. Selama lengkungan aktif, perataan, pembungkusan, perkecil agar muat, dan miring tidak berlaku, karena teks selalu ditengahkan pada busurnya. Lihat <a href="objects.html#curved-text">Teks melengkung</a> untuk detail pengaturannya.</p>
+<h2 id="label-stock">Stok label berdasarkan nomor produk</h2>
+<p>Anda tidak perlu mengukur label Anda. Di atas kolom ukuran pada tab Label, ketik nomor produk yang tercetak di kotak ke <strong>Cari berdasarkan nomor produk…</strong>, atau sebagian nama seperti <em>shipping</em> atau <em>4 × 6</em>, lalu pilih yang cocok dari daftar. Label langsung mengambil ukuran stok tersebut, dan <kbd>Ctrl</kbd>+<kbd>Z</kbd> membatalkannya.</p>
+<ul>
+  <li>Gulungan <strong>DYMO LabelWriter</strong>, dengan nomor AS dan Eropanya, seperti 30252, 99010, dan S0722370.</li>
+  <li>Gulungan <strong>Brother DK</strong> untuk printer QL, termasuk DK-1218 dan DK-1219 yang bulat serta gulungan kontinu DK-22xx, yang mengaktifkan <strong>Panjang otomatis</strong>.</li>
+  <li>Gulungan <strong>termal langsung</strong> yang dijual untuk printer Zebra, Rollo, MUNBYN, dan sejenisnya, seperti 4 × 6 in dan 2,25 × 1,25 in.</li>
+  <li>Lembar <strong>Avery</strong> untuk Letter dan A4, seperti 5160, 5163, L7160, dan L7163. Label mengambil ukuran satu label di lembar tersebut, lalu <strong>File → Cetak di lembar…</strong> terbuka dengan kertas, kolom, baris, margin, dan jarak lembar tersebut.</li>
+</ul>
+<p>Gulungan alamat dan map file yang sempit masuk ke printer dengan sisi pendek lebih dulu, jadi untuk stok tersebut Desainer mengaktifkan <strong>Putar 90° saat mencetak</strong> dan Anda mendesain label sesuai arah bacanya. Jika stok tidak tercantum, ketik ukurannya di <strong>Lebar</strong> dan <strong>Tinggi</strong>.</p>
+<h2>Rangkaian bernomor dan lembar</h2>
+<ul>
+  <li><strong>File → Cetak rentang nomor…</strong> mencetak label bernomor <code>${serial}</code>: pilih <em>Nomor pertama</em>, <em>Langkah</em>, dan <em>Berapa label</em>. Setiap label digambar terlebih dahulu, sehingga tidak ada yang dikirim jika salah satunya bermasalah. Gunakan <code>${serial:4}</code> untuk angka dengan nol di depan seperti <code>0007</code>, dan ketik awalan sebelumnya, seperti <code>INV-${serial:4}</code>. Dengan <strong>Lanjutkan penomoran setelah setiap pencetakan</strong> aktif, jendela menampilkan nomor tempat desain akan dilanjutkan setelahnya.</li>
+  <li><strong>File → Cetak di lembar…</strong> meletakkan salinan label pada satu halaman untuk printer kantor atau lembar label stiker. <strong>Kertas</strong> mencantumkan setiap ukuran yang didukung printer terpilih, seperti Letter, Legal, atau A4; tanpa printer, tersedia A4, Letter, dan Legal. Pilih kolom, baris, margin, serta <strong>Jarak antar kolom</strong> dan <strong>Jarak antar baris</strong>, yang berbeda pada banyak lembar label stiker, atau tekan <strong>Muatkan sebanyak mungkin</strong>; diagram kecil menampilkan tata letaknya. <code>${serial}</code> bertambah dari satu label ke label berikutnya. Halaman digambar pada resolusi yang Anda pilih (awalnya 300 DPI; tersedia 203, 300, atau 600), dan seluruh rangkaian digambar sebelum apa pun dikirim. <strong>Simpan sebagai PDF</strong> selalu berfungsi (dengan lebih dari satu halaman, file diberi nomor <code>-1</code>, <code>-2</code>, dan seterusnya); <strong>Cetak lembar</strong> memerlukan printer yang mencantumkan kertas tersebut. Label yang lebih banyak dari kapasitas lembar menghasilkan lebih banyak halaman.</li>
+</ul>
+{{figure:designer-sheet-id|Jendela Cetak di lembar dengan kolom, baris, margin, jarak, dan diagram halaman|Jendela lembar. Sel biru adalah label yang akan dicetak.}}
+{{figure:designer-range-id|Jendela Cetak rentang nomor dengan nomor pertama, langkah, dan jumlah|Jendela rentang nomor.}}
+
+<h2>Jika aplikasi tertutup secara tak terduga</h2>
+<p>Selama sebuah desain memiliki perubahan yang belum disimpan, ThermalPrint menyimpan salinan pemulihan beberapa detik setelah setiap suntingan. Jika aplikasi berhenti secara tak terduga, saat dimulai berikutnya muncul <em>Ditemukan perubahan yang belum disimpan dari sesi terakhir Anda</em> di atas bilah alat: <strong>Pulihkan</strong> membukanya kembali sebagai salinan yang belum disimpan dan <strong>Buang</strong> menghapusnya. Menyimpan, atau sengaja membuang perubahan, menghapus salinan itu.</p>
+
+<h2>Area cetak</h2>
+<p>Sebagian besar printer tidak dapat mencetak tepat sampai ke tepi media. ThermalPrint membaca <em>area yang dapat dicetak</em> setiap ukuran kertas dari deskripsi driver printer (file PPD-nya) dan menghitung margin di setiap sisi. Jika ukuran label sesuai dengan media printer terpilih dan driver melaporkan margin, kanvas mengarsir batas itu dengan warna kuning, dan baris catatan di bawah kanvas menyebutkan objek mana pun yang masuk ke dalamnya, karena bagian itu mungkin terpotong. Matikan arsiran dengan <em>Tampilan → Tampilkan area cetak</em>.</p>
+<h3 id="when-nothing-is-shaded">Saat tidak ada yang diarsir</h3>
+<p>Banyak printer termal memberi tahu driver bahwa <em>seluruh</em> label dapat dicetak, sehingga tidak ada batas yang perlu diarsir. Itu normal, dan aplikasi memberitahukannya: selama <em>Tampilkan area cetak</em> aktif dan printer dipilih, baris abu-abu pendek di bawah kanvas memberikan alasannya. Mengarahkan penunjuk ke entri menu <em>Tampilkan area cetak</em> menampilkan alasan yang sama. Alasan yang mungkin adalah:</p>
+<table>
+  <tr><th>Pesan</th><th>Yang harus dilakukan</th></tr>
+  <tr><td>Pilih printer di Pusat Cetak …</td><td>Pilih printer. (Baris ini hanya muncul saat printer dipilih, jadi ditampilkan sebagai petunjuk menu.)</td></tr>
+  <tr><td>Pilih media printer di Pusat Cetak …</td><td>Pilih ukuran kertas yang terpasang di printer Anda.</td></tr>
+  <tr><td>Pilih media yang sesuai dengan ukuran label ini …</td><td>Ukuran kanvas harus sesuai dengan media terpilih dengan selisih tidak lebih dari setengah milimeter. Gunakan <strong>Sesuaikan label dengan media printer</strong> di bawah kanvas, atau pilih media lain.</td></tr>
+  <tr><td>Driver printer tidak melaporkan batas yang tidak dapat dicetak untuk media ini …</td><td>Driver menyatakan semuanya dapat dicetak. Jika printer Anda tetap memotong tepinya, atur margin aman (di bawah).</td></tr>
+</table>
+<h3 id="safe-margin">Margin aman</h3>
+{{figure:designer-safe-margin-id|Desainer Label dengan margin aman dua milimeter yang diarsir di sekeliling label dan peringatan bahwa satu objek masuk ke dalamnya|Margin aman 2 mm diarsir di sekeliling label. Peringatan menyebutkan objek yang masuk ke dalamnya.}}
+<p>Gunakan <strong>Tampilan → Margin aman</strong> untuk menjaga konten pada jarak tertentu dari tepi, apa pun yang dikatakan driver. Atur dalam milimeter, dari 0 sampai 10. Kanvas mengarsir batas itu dengan warna kuning, dan baris catatan di bawah kanvas menyebutkan objek mana pun yang masuk ke dalamnya. Jika driver juga melaporkan batas, setiap sisi menggunakan nilai yang lebih besar. Margin aman disimpan <strong>untuk setiap printer</strong>, sehingga printer label harga kecil dan printer 4 × 6 masing-masing dapat memiliki marginnya sendiri. Anda juga dapat mengaturnya di <a href="print-center.html#alignment-and-printer-profiles">Pusat Cetak, di bagian Perataan</a>. Biarkan 0 untuk mematikannya. Titik awal yang baik untuk printer yang memotong tepinya adalah 2 mm; cetak label uji dan sesuaikan. Jika driver tidak melaporkan batas sama sekali, catatan di bawah kanvas memberitahukannya; tekan <strong>×</strong> untuk menyembunyikannya selamanya. Penjelasan yang sama tetap ada di <strong>Tampilan → Tampilkan area cetak</strong>.</p>
+{{figure:designer-printable-id|Desainer Label dengan batas printer yang tidak dapat dicetak diarsir dan peringatan di bawah kanvas tentang objek yang masuk ke dalamnya|Batas yang diarsir adalah bagian yang tidak dapat dicetak printer. Peringatan mencantumkan objek yang masuk ke dalamnya.}}
+
+<h2 id="label-footer">Footer label</h2>
+<p><strong>Footer label</strong> opsional menambahkan sebaris teks kecil, seperti <em>Dicetak dengan ThermalPrint</em> atau nama toko Anda, di sepanjang bagian bawah label yang Anda desain di sini saat dicetak. Anda dapat menambahkan kode QR kecil sebelum pesan, misalnya tautan ke situs web Anda. Fitur ini nonaktif sampai Anda mengaktifkannya.</p>
+<div class="callout important"><p><strong>Hanya untuk label yang Anda desain.</strong> Footer ditambahkan pada cetakan Desainer Label, batch, rentang nomor, lembar yang dicetak, dan cetak ulang desain. Label pengiriman yang diimpor tidak pernah mendapat footer, teks, atau kode QR dari ThermalPrint, baik dicetak langsung, dicetak ulang, maupun dicetak otomatis. Pengaturan footer tidak berpengaruh pada tata letak, skala, atau outputnya.</p></div>
+{{figure:designer-footer-id|Tab Footer di panel properti Desainer Label, dengan penjelasan, Cetak pesan footer, pesannya, Tambahkan kode QR sebelum pesan, tautan kode QR, tombol perataan Kiri, Tengah, dan Kanan, serta Atur ulang footer|Kontrol Footer label, dengan kode QR aktif dan rata kanan. Kanvas menampilkan footer di tempat ia akan dicetak.}}
+<ol>
+  <li>Pilih <strong>Alat → Footer label…</strong> di bilah alat, atau buka tab <strong>Footer</strong> di panel properti.</li>
+  <li>Aktifkan <strong>Cetak pesan footer</strong> dan ketik <strong>Pesan</strong> Anda, hingga 80 karakter.</li>
+  <li>Untuk menambahkan kode QR, aktifkan <strong>Tambahkan kode QR sebelum pesan</strong> dan masukkan tautan atau teks, hingga 200 karakter. Awalnya berisi tautan ke manual pengguna ini. Kode QR hanya dicetak bersama pesan.</li>
+  <li>Di <strong>Perataan</strong>, pilih <strong>Kiri</strong>, <strong>Tengah</strong>, atau <strong>Kanan</strong>. Seluruh footer, termasuk kode QR, berpindah ke bagian tepi bawah tersebut. Pilih sisi yang dibiarkan kosong oleh desain Anda.</li>
+  <li>Periksa kanvas: kanvas menampilkan footer tepat di tempat ia akan dicetak. Cetak satu label dan pindai kode QR dengan ponsel Anda sebelum mencetak batch.</li>
+</ol>
+<div class="callout tip"><p><strong>Ukuran label Anda tidak pernah berubah karena footer.</strong> Footer hanya ditempatkan di ruang kosong di bagian bawah label, di dalam area cetak: setidaknya 1,5 mm dari tepi, atau lebih jika margin aman Anda atau batas printer yang tidak dapat dicetak lebih besar. Mengaktifkan atau menonaktifkannya tidak mengubah ukuran label dan area cetak.</p></div>
+<p>Jika footer tidak muat, footer tidak disertakan alih-alih menutupi desain Anda, dan catatan di tab Footer serta di bawah kanvas menyebutkan apa yang tidak disertakan dan alasannya:</p>
+<ul>
+  <li><strong>Kode QR tidak disertakan</strong> dan pesan tetap dicetak jika ada ruang untuk pesan tetapi tidak untuk kode QR, atau jika kode QR akan memakan lebih dari sekitar seperdelapan tinggi label yang pendek.</li>
+  <li><strong>Seluruh footer tidak disertakan</strong> jika sebagian desain Anda berada di ruang yang dibutuhkannya pada perataan yang dipilih. Pindahkan objek ke atas, pilih perataan lain, atau matikan footer.</li>
+  <li><strong>Seluruh footer tidak disertakan</strong> jika label terlalu kecil untuknya di dalam area cetak.</li>
+</ul>
+<p>Footer tetap kecil: pesan setinggi sekitar 2 mm, dan pesan panjang dipersingkat agar muat. Kode QR menggunakan modul selebar setidaknya 0,25 mm dan bingkai putih penuh yang dibutuhkan pemindai. Pengaturan footer Anda disimpan dan tetap berlaku antarsesi. <strong>Atur ulang footer</strong> mematikan footer dan mengembalikan pesan, tautan, dan perataan bawaan. File PDF, PNG, SVG, dan ZPL yang diekspor tidak pernah menyertakan footer.</p>
+
+<h2>Mencetak dari Desainer</h2>
+<p>Pilih printer dan media Anda di <a href="print-center.html">Pusat Cetak</a>, lalu tekan <strong>Cetak</strong> di bilah alat. Desain digambar pada resolusi printer (203, 300, atau 600 DPI) dan dikirim sebagai PDF satu halaman. Jika label berisi sesuatu yang tidak dapat digambar, seperti nilai barcode yang tidak valid, pencetakan berhenti dengan pesan yang menyebutkan masalahnya. Desain yang Anda cetak tercantum di <em>Cetakan terbaru</em> di Pusat Cetak sehingga Anda dapat membukanya lagi nanti.</p>
+<div class="callout note"><p>Untuk banyak label berbeda dari satu desain, gunakan <strong>File → Cetak batch dari spreadsheet…</strong>. Untuk pencetakan ZPL atau TSPL langsung, lihat <a href="export.html#printing-raw-zpl">Mengekspor</a>.</p></div>
+
+{{figure:designer-de|Desainer Label ditampilkan dalam bahasa Jerman|Desainer Label mengikuti bahasa sistem Anda. Ini adalah layar yang sama dalam bahasa Jerman.}}
+
+<h2 id="overlap-warning">Saat kode bertumpuk dengan objek lain</h2>
+<p>Barcode atau kode QR memerlukan batang-batangnya dan ruang putih di sekitarnya tetap utuh agar dapat dipindai. Begitu barcode atau kode QR bertumpuk dengan objek lain, Desainer Label memperingatkan Anda, sebelum Anda menekan Cetak:</p>
+<ul>
+  <li>Spanduk merah <strong>Tumpang tindih</strong> di atas kanvas menyebutkan kode yang terpengaruh, dan masing-masing diberi garis merah di kanvas.</li>
+  <li><strong>Cetak</strong> dinonaktifkan selama tumpang tindih masih ada, begitu pula pencetakan batch, rentang nomor, atau lembar. Tombol aktif kembali dengan sendirinya begitu kode-kode terpisah. Anda tidak perlu menekan Ctrl+Z.</li>
+  <li>Kanvas tetap terlihat dan dapat diedit. Pilih, pindahkan, ubah ukuran, atau ubah urutan objek seperti biasa sampai peringatan hilang.</li>
+</ul>
+{{figure:designer-overlap-id|Persegi panjang diletakkan di atas barcode di Desainer Label, dengan spanduk merah Tumpang tindih di atas kanvas, barcode bergaris merah, dan Cetak dinonaktifkan|Kode yang bertumpuk diberi garis merah dan Cetak nonaktif sampai objek-objek terpisah.}}
+<p>Kode memerlukan ruangnya sendiri bahkan saat berada di depan, jadi pindahkan atau ubah ukuran objek sampai tidak lagi bersentuhan. Tombol lapisan <strong>Maju</strong> dan <strong>Mundur</strong> tetap berfungsi selama peringatan muncul, dan objek yang bukan kode dapat bertumpuk dengan bebas, sehingga penumpukan yang disengaja tetap dipertahankan. Setiap jalur cetak memeriksa desain lagi saat mencetak, sehingga kode yang rusak tidak pernah dikirim ke printer.</p>
+
+<h2 id="code-preflight">Memeriksa barcode dan kode QR</h2>
+<p><strong>Periksa barcode</strong> memeriksa isi kode yang dihasilkan, ukuran pada DPI terpilih, ruang kosong, tumpang tindih dengan objek lain, dan keterpotongan di tepi kertas. Kode yang tidak valid atau tertutup juga memblokir pencetakan; lihat <a href="#overlap-warning">Saat kode bertumpuk dengan objek lain</a>. Uji hasil cetak fisik dengan pemindai Anda untuk memeriksa printer, stok, dan kondisi pemindaian.</p>
+{{figure:designer-code-check-id|Templat QR produk kecil di Desainer Label dengan tindakan bilah alat Periksa barcode dan laporan pemeriksaan yang berhasil di bawah kanvas|Periksa barcode melaporkan hasil isi, ukuran, dan ruang kosong pada DPI terpilih. Ini tidak menggantikan pengujian hasil cetak fisik.}}
+<ol>
+  <li>Pilih DPI printer yang dimaksud di Pusat Cetak dan masukkan data barcode atau QR final.</li>
+  <li>Pilih <strong>Alat → Periksa barcode</strong> di bilah alat Desainer.</li>
+  <li>Jika kode tidak valid atau terlalu kecil, perbaiki isinya atau perbesar objeknya. Jika objek lain menutupinya, pisahkan objek-objek tersebut dan pertahankan ruang kosong di sekitarnya.</li>
+  <li>Jaga seluruh kode tetap di dalam label, periksa lagi, dan pindai satu hasil cetak uji fisik sebelum memulai batch.</li>
+</ol>
+<p>Pemeriksaan ini berlaku untuk objek barcode dan QR yang dihasilkan. Barcode yang merupakan bagian dari foto atau PDF yang diimpor tidak didekode oleh pemeriksaan Desainer ini; periksa potongannya dan pindai hasil cetak uji secara terpisah.</p>

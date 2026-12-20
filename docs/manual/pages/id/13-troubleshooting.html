@@ -1,0 +1,117 @@
+<!--
+title: Pemecahan masalah
+group: Reference
+summary: Perbaikan untuk printer yang tidak tercantum, label yang tercetak salah, label kosong tambahan, dan lainnya.
+-->
+{{figure:designer-overlap-id|Barcode yang diberi garis tepi merah karena tumpang tindih dengan objek lain, dengan spanduk merah Tumpang tindih di atas kanvas dan Cetak berwarna abu-abu|Spanduk merah menyebutkan barcode atau kode QR yang tumpang tindih, dan Cetak tetap nonaktif sampai objek dipindahkan.}}
+<p>Temukan gejala Anda di tabel, atau langsung ke bagian terperinci di bawah. Jika tidak ada yang membantu, <a href="https://github.com/arios4k/thermalprint/issues">buka issue</a> dan sertakan versi ThermalPrint Anda (klik di <em>Tentang</em> untuk menyalinnya), jenis paket Anda, dan model printer Anda. Jangan sertakan alamat pribadi dan nomor pelacakan.</p>
+
+<h2>Tabel cepat</h2>
+<table>
+  <tr><th>Gejala</th><th>Yang perlu diperiksa</th></tr>
+  <tr><td>Tidak ada printer yang tercantum</td><td><a href="#no-printers-are-listed">Lihat di bawah.</a></td></tr>
+  <tr><td>Tombol Cetak berwarna abu-abu</td><td><a href="#the-print-button-is-disabled">Lihat di bawah.</a></td></tr>
+  <tr><td>PDF tidak dapat dibuka</td><td>Coba PDF lain atau minta pengirim mengekspor ulang file yang terenkripsi atau rusak. Paket Windows menyertakan PDFium. Paket Linux menyertakan <code>pdfinfo</code> dan <code>pdftoppm</code> dari Poppler. Aplikasi Mac menyertakan PDFium.</td></tr>
+  <tr><td>macOS mengatakan ThermalPrint tidak dapat dibuka atau tidak dapat diverifikasi</td><td>Aplikasi belum ditandatangani dengan Apple Developer ID. Buka <strong>Pengaturan Sistem → Privasi &amp; Keamanan</strong> dan klik <strong>Tetap Buka</strong> di samping pesan tentang ThermalPrint, lalu konfirmasi. Lihat <a href="install.html#macos">macOS</a>. Bantuan Potong di Mac memerlukan Tesseract: <code>brew install tesseract</code>.</td></tr>
+  <tr><td>Cetak berwarna abu-abu di Desainer Label</td><td>Barcode atau kode QR tumpang tindih dengan objek lain. Spanduk merah <strong>Tumpang tindih</strong> di atas kanvas menyebutkannya, dan objek itu diberi garis tepi merah. Pindahkan atau ubah ukuran objek sampai tidak lagi bersentuhan, dan Cetak aktif kembali. Lihat <a href="designer.html#overlap-warning">Saat kode tumpang tindih dengan objek lain</a>.</td></tr>
+  <tr><td>Footer label tidak tercetak, atau tercetak tanpa kode QR-nya</td><td>Footer hanya masuk ke ruang kosong di bagian bawah desain, di dalam area yang dapat dicetak. Catatan di tab <strong>Footer</strong> panel properti dan di bawah kanvas menyebutkan apa yang ditinggalkan dan alasannya. Pindahkan objek ke atas, pilih perataan lain, atau buat label lebih tinggi. Lihat <a href="designer.html#label-footer">Footer label</a>.</td></tr>
+  <tr><td>Label impor tidak memiliki footer</td><td>Itu memang disengaja: footer label hanya berlaku untuk label yang Anda buat di Desainer Label. Label pengiriman impor selalu dicetak persis seperti aslinya.</td></tr>
+  <tr><td>Cetak semua diblokir</td><td>Pilih dan tinjau setiap label di antrean. Setiap entri memerlukan peninjauannya sendiri.</td></tr>
+  <tr><td>Label terlalu kecil</td><td>Potong ruang kosong terlebih dahulu, lalu bandingkan <em>Paskan dalam kertas</em> dan <em>Ukuran sebenarnya</em>. Periksa ukuran kertas.</td></tr>
+  <tr><td>Pencetakan diblokir karena isi akan terpotong oleh area cetak driver</td><td>Untuk uji penyelarasan, pilih media yang dimuat dengan benar dan coba lagi; ThermalPrint menjaga tandanya di dalam area cetak yang dilaporkan driver. Untuk label biasa, kurangi skalanya atau pindahkan isi ke dalam. Di Windows, pastikan juga ukuran kertas driver sesuai dengan stok yang dimuat dan penskalaan diatur ke 100%.</td></tr>
+  <tr><td>Tepi terpotong</td><td>Periksa media printer sesuai dengan label, coba margin kecil, dan gunakan <a href="print-center.html#alignment-and-printer-profiles">offset penyelarasan</a>.</td></tr>
+  <tr><td>Semuanya bergeser ke satu sisi</td><td>Gunakan <a href="print-center.html#alignment-and-printer-profiles">uji penyelarasan</a> dan offset.</td></tr>
+  <tr><td>Label kosong tambahan atau halaman spanduk</td><td><a href="#extra-labels-or-banner-pages">Lihat di bawah.</a></td></tr>
+  <tr><td>Pekerjaan diterima, tetapi tidak ada yang tercetak</td><td>Periksa <em>Status pekerjaan</em>, daya printer, kabel atau jaringan, gulungan label, dan antrean cetak sistem.</td></tr>
+  <tr><td>Barcode tidak dapat dipindai</td><td><a href="#barcodes-that-do-not-scan">Lihat di bawah.</a></td></tr>
+  <tr><td>Teks hilang atau terpotong di desain</td><td>Teks tidak membungkus. Perbesar kotaknya, gunakan tombol <kbd>Enter</kbd> untuk baris baru, atau kurangi ukuran font.</td></tr>
+  <tr><td>Teks terpotong meskipun kotaknya besar</td><td>Centang <strong>Bungkus baris panjang</strong> atau <strong>Perkecil agar muat di kotak</strong> di pengaturan teks.</td></tr>
+  <tr><td>Teks melengkung lebih kecil dari yang saya ketik</td><td>Busur membatasi teks: lebarkan rentang dari <strong>Dari</strong> ke <strong>Ke</strong>, naikkan <strong>Radius</strong>, atau kurangi teks agar muat. Lihat <a href="objects.html#curved-text">Teks melengkung</a>.</td></tr>
+  <tr><td>Font saya tidak digunakan di komputer lain</td><td>Desain hanya menyimpan nama font. Instal file font yang sama di sana dengan tombol <strong>T</strong> di pengaturan teks.</td></tr>
+  <tr><td>Cetak lembar berwarna abu-abu</td><td>Printer yang dipilih tidak mencantumkan kertas yang dipilih. Pilih salah satu ukuran di <strong>Kertas</strong>, simpan lembar sebagai PDF dan cetak dari program lain, atau pilih printer yang menawarkan kertas tersebut.</td></tr>
+  <tr><td>Printer mengatakan tidak menjawab, atau dijeda atau offline</td><td>Antrean printer macet, dimatikan, atau tidak lagi ada di jaringan. ThermalPrint berhenti menunggu setelah beberapa detik dan tetap bekerja. Nyalakan printer, lanjutkan atau hapus antrean di pengaturan printer sistem Anda, lalu pilih <strong>Segarkan printer</strong>.</td></tr>
+  <tr><td>Barcode GS1 ditolak</td><td>Baca pesan merah di bawah pengaturan barcode: digit periksa yang salah, tanggal yang buruk, atau kolom dengan panjang variabel yang tidak berada di posisi terakhir dalam GS1 Data Matrix. Lihat <a href="barcodes.html#gs1-barcodes">bagian GS1</a>.</td></tr>
+  <tr><td>Saya tidak sengaja menutup ThermalPrint</td><td>Dengan mode latar belakang aktif, gunakan tindakan <strong>Buka ThermalPrint</strong> di baki untuk kembali ke desain yang sama. Jika proses berhenti secara tak terduga, mulai lagi: perubahan yang belum disimpan ditawarkan kembali di bagian atas Desainer Label. Lihat <a href="designer.html#if-the-app-closes-unexpectedly">salinan pemulihan</a>.</td></tr>
+  <tr><td>Menutup jendela tidak menghentikan pencetakan otomatis</td><td>Mode latar belakang membuat proses tetap berjalan. Pilih <strong>Keluar</strong> di menu aplikasi atau baki, atau nonaktifkan <strong>Tetap berjalan saat jendela ditutup</strong>. Lihat <a href="automation.html#background-printing">Pencetakan latar belakang</a>.</td></tr>
+  <tr><td>Ikon baki tidak ada segera setelah login</td><td>Baki desktop mungkin masih memulai. ThermalPrint mencoba lagi secara otomatis, jadi memulai ulang ThermalPrint tidak perlu. Jika tetap tidak tersedia, jendela tetap terlihat. Di Linux, periksa dukungan StatusNotifier/AppIndicator desktop Anda; di Windows, periksa juga luapan area notifikasi. Lihat <a href="automation.html#background-printing">Pencetakan latar belakang</a>.</td></tr>
+  <tr><td>Label yang diganti namanya tidak tercetak otomatis</td><td>ThermalPrint mengenali isi file yang cocok meskipun diganti nama dan aplikasi dimulai ulang. Tinjau label dan cetak secara manual untuk salinan tambahan yang disengaja. Lihat <a href="automation.html#duplicate-protection">Perlindungan duplikat</a>.</td></tr>
+  <tr><td>Cetak ulang tidak tersedia atau sumbernya berubah</td><td>Entri lama atau batch mungkin tidak memiliki resep lengkap. Buka label untuk ditinjau. Cetak ulang juga memerlukan printer yang tercatat dan, untuk label impor, file sumber yang tidak berubah. Lihat <a href="print-center.html#reprint">Mencetak ulang dari riwayat</a>.</td></tr>
+  <tr><td>File <code>.thermalprint</code> menampilkan ikon umum</td><td>Untuk paket Debian dan Fedora, perbarui ke versi terbaru (yang menyertakan thumbnail pratinjau yang berfungsi dengan setiap tema ikon), mulai ulang pengelola file (<code>nautilus -q</code>), dan lihat lagi. File yang sudah ditampilkan mungkin mempertahankan ikon lamanya untuk sementara; mengganti namanya atau memulai ulang sesi akan menyegarkannya. Untuk Snap, jalankan lagi <a href="snap.html#saved-designs-and-double-click-opening">pembantu register-mime</a>: pembantu ini menyalin ikon ke folder ikon pengguna Anda, termasuk folder tema ikon Anda saat ini, karena tema seperti Zorin dan Adwaita menampilkan ikon file umumnya sendiri kecuali folder tema memiliki ikon tersebut. Lalu mulai ulang pengelola file (<code>nautilus -q</code> di terminal) atau keluar dan masuk lagi.</td></tr>
+  <tr><td>Label menghilang dari antrean setelah dicetak</td><td>Opsi <strong>Pindahkan label yang sudah dicetak ke folder Processed</strong> aktif. Label sudah dicetak dan filenya ada di folder <code>Processed</code> di dalam folder pantauan Anda. Hapus centang opsi di bawah Pantau folder agar label yang sudah dicetak tetap di antrean.</td></tr>
+  <tr><td>Tidak dapat membaca folder pantauan, masih mencoba · …</td><td>Folder atau drive-nya sedang tidak tersedia. Tidak ada yang hilang: pemantauan berlanjut dengan sendirinya dan sebuah pesan memberi tahu Anda saat folder dapat dibaca lagi.</td></tr>
+  <tr><td>Urungkan tidak melakukan apa-apa</td><td>Urungkan hanya berfungsi untuk label yang masih ada di <code>Processed</code>. Jika file dipindahkan lagi, dihapus, atau file baru sekarang memakai nama aslinya, file dibiarkan. Gunakan <strong>Tambah dari Processed…</strong> sebagai gantinya.</td></tr>
+  <tr><td>Cetak semua mencetak label lebih sedikit dari yang diharapkan</td><td>Dengan <strong>Lanjutkan jika label gagal</strong> aktif, label yang gagal dilewati dan tetap di antrean. Baca pesannya (atau buka <strong>Pesan</strong>) untuk mengetahui mengapa yang pertama gagal, perbaiki, dan tekan Cetak semua lagi. Dengan opsi nonaktif, batch berhenti pada masalah pertama.</td></tr>
+  <tr><td>Tombol Cetak semua mencetak label yang tidak saya tinjau</td><td><strong>Lewati peninjauan untuk potongan otomatis</strong> aktif. Hapus centangnya untuk meninjau setiap label lagi.</td></tr>
+  <tr><td>Folder pantauan mematikan dirinya sendiri</td><td>Folder dipindahkan atau tidak dapat dibuka. Pilih lagi, atau tekan <strong>Aktifkan pemantauan lagi</strong>. Di Snap, lihat <a href="snap.html#folders-and-the-watch-folder">folder</a>.</td></tr>
+  <tr><td>F1 atau Bantuan tidak melakukan apa-apa</td><td>ThermalPrint menyerahkan tautan ke browser web bawaan Anda. Periksa bahwa browser bawaan sudah diatur, atau buka <a href="index.html">manual</a> secara langsung.</td></tr>
+</table>
+
+<h2 id="no-printers-are-listed">Tidak ada printer yang tercantum</h2>
+<p>Untuk Windows 11, ikuti <a href="#windows-printer-setup">pemeriksaan Windows di bawah</a>. Di Linux:</p>
+<ol>
+  <li>Pastikan printer menyala dan terhubung, dan muncul di pengaturan printer desktop Anda.</li>
+  <li>Di terminal, jalankan <code>lpstat -p</code>. Jika printer Anda tercantum, tekan <strong>Segarkan printer</strong> di ThermalPrint.</li>
+  <li>Jika <code>lpstat</code> mengatakan tidak dapat terhubung, layanan CUPS tidak berjalan. Mulai dengan <code>sudo systemctl enable --now cups</code>.</li>
+  <li><strong>Snap:</strong> periksa <code>snap connections thermalprint</code> dan lihat <a href="snap.html#if-printing-is-not-connected">Jika pencetakan tidak terhubung</a>.</li>
+</ol>
+<p>Anda tetap dapat mengekspor file tanpa printer; lihat <a href="export.html">Mengekspor</a>.</p>
+
+<h2 id="windows-printer-setup">Pemeriksaan printer dan media Windows</h2>
+<ol>
+  <li>Buka <strong>Pengaturan → Bluetooth &amp; perangkat → Printer &amp; pemindai</strong>. Periksa bahwa Windows mencantumkan printer Anda. Untuk printer USB, periksa kabel dan daya dan coba port USB lain jika perlu.</li>
+  <li>Pilih printer, buka <strong>Properti printer</strong>, dan cetak halaman uji Windows menggunakan stok yang sesuai. Jika pekerjaan itu macet, periksa antrean cetak Windows untuk status offline atau kesalahan.</li>
+  <li>Di ThermalPrint, pilih <strong>Segarkan printer</strong> di <strong>Pusat Cetak</strong>. Jika printer muncul tetapi medianya tidak ada, atur ukuran stok di preferensi pencetakan driver Windows dan segarkan lagi.</li>
+  <li>Jika uji Windows berhasil dan ThermalPrint tetap tidak dapat mencetak, sertakan model printer, driver, dan pesan ThermalPrint yang persis dalam laporan issue Anda.</li>
+</ol>
+
+<h2 id="the-print-button-is-disabled">Tombol Cetak dinonaktifkan</h2>
+<p>Pencetakan memerlukan semua hal berikut. Pemberitahuan status di Pusat Cetak memberi tahu mana yang kurang:</p>
+<ul>
+  <li>Label sudah selesai dirender.</li>
+  <li>Label dengan potongan yang diubah sudah <strong>ditinjau</strong> (<em>Saya sudah memeriksa potongan dan tepi barcode</em>).</li>
+  <li><strong>Printer</strong> sudah dipilih.</li>
+  <li><strong>Ukuran media</strong> yang ditawarkan printer sudah dipilih. Jika driver tidak menawarkan satu pun, atur printer untuk stok label di pengaturan printer sistem Anda.</li>
+  <li>Tidak ada yang <strong>terpotong</strong>: isinya muat di kertas.</li>
+</ul>
+
+<h2 id="extra-labels-or-banner-pages">Label tambahan atau halaman spanduk</h2>
+<p>Beberapa sistem printer dapat mencetak <em>spanduk</em> atau <em>lembar pekerjaan</em> sebelum dan sesudah setiap pekerjaan. Pada gulungan label, setiap spanduk menghabiskan satu label. ThermalPrint mematikan halaman spanduk untuk setiap pekerjaan yang dikirimnya. Jika Anda masih mendapatkan label tambahan:</p>
+<ul>
+  <li>Periksa apakah label tersebut benar-benar halaman kosong dari pengaturan printer sendiri, seperti opsi "deteksi celah" atau "panjang halaman" yang diatur untuk ukuran label lain. Jalankan kalibrasi printer (biasanya tombol atau kombinasi tombol pada printer).</li>
+  <li>Periksa bahwa media printer sesuai dengan ukuran label. Ukuran media yang lebih tinggi dari label mengeluarkan label tambahan.</li>
+  <li>Cetak satu label dan periksa pekerjaan di antrean cetak sistem Anda. Jika menampilkan satu halaman, periksa pengaturan feed dan kalibrasi printer.</li>
+</ul>
+
+<h2 id="barcodes-that-do-not-scan">Barcode yang tidak dapat dipindai</h2>
+<ul>
+  <li>Nonaktifkan <em>Ambang hitam-putih</em> di Impor &amp; Konversi kecuali Anda benar-benar membutuhkannya.</li>
+  <li>Periksa cetakan cukup gelap: naikkan pengaturan kegelapan atau kecepatan printer di drivernya sendiri.</li>
+  <li>Lebarkan barcode. Batang yang tipis adalah penyebab umumnya.</li>
+  <li>Sisakan ruang kosong di kedua sisi.</li>
+  <li>Gunakan jenis yang tepat untuk pemindai Anda; lihat <a href="barcodes.html">Referensi barcode</a>.</li>
+</ul>
+
+<h2>Isi tampak buram atau bergerigi</h2>
+<p>Atur <strong>DPI rendering</strong> ke resolusi asli printer (biasanya 203 atau 300). Jika Anda memperbesar gambar kecil beresolusi rendah, ThermalPrint memperingatkan bahwa detail tidak dapat dipulihkan; gunakan sumber yang lebih besar.</p>
+
+<h2>Pesan yang mungkin Anda lihat</h2>
+<table>
+  <tr><th>Pesan</th><th>Arti</th></tr>
+  <tr><td>Pencetakan diblokir: isi akan terpotong</td><td>Label tidak muat di kertas. Gunakan Paskan, putar, skala lebih kecil, atau kertas lebih besar.</td></tr>
+  <tr><td>Pilih ukuran media printer yang tersedia</td><td>Pilih salah satu pilihan media yang ditawarkan printer.</td></tr>
+  <tr><td>Pilihan printer telah berubah. Segarkan printer dan coba lagi.</td><td>Tekan Segarkan printer dan pilih printer lagi.</td></tr>
+  <tr><td>CUPS menolak pekerjaan: …</td><td>Sistem printer menolak pekerjaan. Teks setelah titik dua berasal dari CUPS dan biasanya menyebutkan alasannya.</td></tr>
+  <tr><td>Keluaran … mm; media printer … mm</td><td>Ukuran label berbeda dari media. Gunakan <em>Sesuaikan keluaran dengan media printer</em> atau pilih media yang sesuai.</td></tr>
+  <tr><td>Pencetakan tidak terhubung. Di terminal jalankan: sudo snap connect …</td><td>Jalankan perintah itu. Lihat <a href="snap.html">Menggunakan Snap</a>.</td></tr>
+  <tr><td>Label tidak tercetak otomatis</td><td>Baca pesannya (atau buka <strong>Pesan</strong>). Alasan umumnya: label perlu ditinjau, memiliki beberapa halaman, namanya tidak cocok dengan <strong>Hanya file bernama</strong> (yang ini tanpa pemberitahuan), pencetakan otomatis dijeda, atau belum ada printer atau media yang dipilih. Label ada di antrean, sehingga Anda dapat mencetaknya secara manual. Lihat <a href="automation.html#printing-automatically">Mencetak label secara otomatis</a>.</td></tr>
+  <tr><td>Pencetakan otomatis dijeda · …</td><td>Pencetakan gagal atau printer belum siap, sehingga pencetakan berhenti agar tidak mengulangi masalah. Perbaiki penyebabnya, lalu tekan <strong>Lanjutkan cetak otomatis</strong> di samping baris Memantau.</td></tr>
+  <tr><td>Pencetakan otomatis dibatasi hingga N label per menit</td><td>Banyak file sekaligus mencapai batas di <strong>Maksimum per menit</strong>. Sisanya hanya menunggu; naikkan batasnya jika Anda ingin pencetakan lebih cepat.</td></tr>
+  <tr><td>Pencetakan otomatis mulai lagi setelah saya memulai ulang aplikasi</td><td>Jeda tidak diingat. Hapus centang <strong>Cetak label secara otomatis</strong> untuk mematikannya selamanya.</td></tr>
+  <tr><td>Sudah dicetak, tetapi tidak dapat memindahkan label ke Processed · …</td><td>Label sudah dicetak, tetapi filenya tidak dapat dipindahkan. Periksa bahwa Anda dapat menulis ke folder pantauan. Label sudah keluar dari antrean.</td></tr>
+  <tr><td>Folder pantauan nonaktif · …</td><td>Alasannya mengikuti titik. Pilih folder yang dapat dibaca.</td></tr>
+</table>
+
+<h2>Mendapatkan detail diagnostik</h2>
+<p>Mulai ThermalPrint dari terminal dengan pencatatan tambahan:</p>
+<pre><code>RUST_LOG=thermalprint=debug thermalprint</code></pre>
+<p>Untuk Snap, gunakan <code>RUST_LOG=thermalprint=debug snap run thermalprint</code>. Log dapat berisi jalur file, jadi baca terlebih dahulu sebelum mempostingnya.</p>

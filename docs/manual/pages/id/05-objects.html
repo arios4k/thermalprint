@@ -1,0 +1,159 @@
+<!--
+title: Objek
+group: The app
+summary: Teks, barcode, kode QR, bentuk, dan gambar, beserta setiap pengaturannya.
+-->
+<p>Label terdiri dari <strong>objek</strong>. Halaman ini membahas setiap jenisnya, lalu hal-hal yang dimiliki semuanya: posisi, ukuran, rotasi, dan urutan.</p>
+
+<h2>Pengaturan yang dimiliki setiap objek</h2>
+<table>
+  <tr><th>Pengaturan</th><th>Arti</th></tr>
+  <tr><td><strong>X</strong>, <strong>Y</strong></td><td>Jarak sudut kiri atas objek dari sudut kiri atas label, dalam milimeter.</td></tr>
+  <tr><td><strong>L</strong>, <strong>T</strong></td><td>Lebar dan tinggi dalam milimeter.</td></tr>
+  <tr><td><strong>Rotasi</strong></td><td>Derajat searah jarum jam, nilai apa pun termasuk pecahan. X dan Y dari objek yang diputar menggambarkan kotak yang memuatnya.</td></tr>
+  <tr><td><strong>Maju</strong> / <strong>Mundur</strong></td><td>Memindahkan objek satu lapis ke atas atau ke bawah. Objek yang lebih tinggi dalam tumpukan menutupi yang di bawahnya.</td></tr>
+  <tr><td><strong>Putar 90°</strong>, <strong>Balik horizontal</strong>, <strong>Balik vertikal</strong></td><td>Seperempat putaran searah jarum jam, dan bayangan cermin. Tombol balik tetap tertekan selama pembalikan aktif, dan pembalikan diterapkan sebelum rotasi.</td></tr>
+  <tr><td><strong>Tengahkan pada label</strong></td><td>Menengahkan objek secara horizontal atau vertikal pada label.</td></tr>
+  <tr><td><strong>Kunci posisi dan ukuran</strong></td><td>Melindungi objek agar tidak dipindahkan, diubah ukurannya, diputar, atau dihapus di kanvas. Pengaturan lainnya baru dapat diedit setelah Anda membuka kuncinya.</td></tr>
+  <tr><td><strong>Duplikat</strong></td><td>Membuat salinan objek (<kbd>Ctrl</kbd>+<kbd>D</kbd>).</td></tr>
+  <tr><td><strong>Hapus</strong></td><td>Menghapusnya (<kbd>Delete</kbd>).</td></tr>
+</table>
+<p><strong>Salin dan tempel</strong> (<kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd>) berfungsi pada satu atau beberapa objek terpilih. Semuanya dapat diurungkan dengan <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</p>
+
+<h2>Teks</h2>
+{{figure:designer-text-id|Desainer Label dengan objek teks alamat terpilih dan pengaturan teksnya di panel properti|Objek teks terpilih. Panel menampilkan teks, ukuran, tebal, dan perataannya.}}
+<p>Klik alat <strong>T</strong> untuk menambahkan kotak teks bertuliskan <em>Teks Anda</em>. Edit di panel properti. Alat <strong>alamat</strong> menambahkan blok tiga baris yang siap diisi nama, jalan, dan kota.</p>
+<table>
+  <tr><th>Pengaturan</th><th>Arti</th></tr>
+  <tr><td>Kotak <strong>Teks objek</strong></td><td>Teksnya. Dapat memiliki beberapa baris; tekan <kbd>Enter</kbd> untuk baris baru.</td></tr>
+  <tr><td>Ukuran font</td><td>Dalam poin, dari 3 sampai 300. Angka yang lebih besar membuat huruf lebih tinggi.</td></tr>
+  <tr><td><strong>Tebal</strong></td><td>Huruf yang lebih tebal. Cocok untuk pencetakan termal, yang dapat membuat teks tipis menjadi pudar.</td></tr>
+  <tr><td><strong>Miring</strong></td><td>Huruf miring.</td></tr>
+  <tr><td><strong>Terbalik</strong></td><td>Huruf putih di kotak hitam yang mengisi objek.</td></tr>
+  <tr><td><strong>Font</strong></td><td>Daftarnya memiliki tiga kelompok. Lihat <a href="#fonts">Font</a>.</td></tr>
+  <tr><td><strong>Kiri</strong> / <strong>Tengah</strong> / <strong>Kanan</strong></td><td>Perataan di dalam kotak.</td></tr>
+  <tr><td><strong>Simpan ke buku alamat</strong></td><td>Menyimpan teks, dengan nama sesuai baris pertamanya. Lihat <a href="objects.html#address-book">Buku alamat</a> di bawah.</td></tr>
+  <tr><td><strong>Bungkus baris panjang</strong></td><td>Memisahkan baris pada spasi agar muat dalam lebar kotak. Satu kata yang lebih panjang dari kotak juga dipisahkan.</td></tr>
+  <tr><td><strong>Perkecil agar muat di kotak</strong></td><td>Memperkecil teks, hingga 3 pt, sampai semuanya muat di dalam kotak.</td></tr>
+  <tr><td><strong>Spasi baris</strong></td><td>Pengali dari 0,5 sampai 3 untuk jarak antarbaris (awalnya 1).</td></tr>
+  <tr><td><strong>Lengkungkan teks mengikuti busur</strong></td><td>Meletakkan huruf pada lingkaran alih-alih garis lurus. Lihat <a href="#curved-text">Teks melengkung</a>.</td></tr>
+</table>
+
+<h3 id="curved-text">Teks melengkung</h3>
+<p>Centang <strong>Lengkungkan teks mengikuti busur</strong> untuk meletakkan huruf pada lingkaran, seperti tulisan di sekeliling tepi label bulat. Tiga kontrol muncul:</p>
+{{figure:designer-curved-text-id|Label bulat dengan tulisan melengkung di sepanjang tepi atas dan bawahnya serta kontrol lengkungan di panel properti|Teks melengkung terpilih: kotak membesar untuk memuat busur, dan panel mengatur jari-jari dan sudutnya.}}
+<table>
+  <tr><th>Pengaturan</th><th>Arti</th></tr>
+  <tr><td><strong>Jari-jari</strong></td><td>Seberapa jauh huruf berada dari titik tengah kotak teks, dalam milimeter, diukur sampai garis dasar huruf.</td></tr>
+  <tr><td><strong>Dari</strong></td><td>Tempat teks dimulai, dalam derajat searah jarum jam dari puncak busur.</td></tr>
+  <tr><td><strong>Sampai</strong></td><td>Tempat busur berakhir, dalam derajat searah jarum jam dari puncak.</td></tr>
+</table>
+<p>Teks ditengahkan antara <strong>Dari</strong> dan <strong>Sampai</strong> dan diperkecil jika kata terlalu panjang untuk busur tersebut, sehingga huruf tidak pernah bertumpuk atau melewati ujungnya. Kotak membesar di sekitar titik tengahnya untuk memuat seluruh busur, sehingga Anda dapat meletakkan objek teks di tengah label bulat dan mengatur jari-jari sesuai jarak tepinya.</p>
+<p>Sudut dihitung searah jarum jam dari posisi jam dua belas, sehingga <code>-60°</code> sampai <code>60°</code> meletakkan kata di bagian atas lingkaran. Untuk tulisan di sepanjang bagian bawah yang tetap terbaca normal, jalankan busur ke arah sebaliknya: <strong>Dari</strong> <code>242°</code> dan <strong>Sampai</strong> <code>118°</code>, seperti pada templat <strong>Teks tepi bulat</strong>. Setiap baris teks multibaris berada pada lingkarannya sendiri, satu ukuran font lebih jauh ke luar. Selama lengkungan aktif, <strong>Kiri</strong> / <strong>Tengah</strong> / <strong>Kanan</strong>, <strong>Bungkus baris panjang</strong>, <strong>Perkecil agar muat di kotak</strong>, dan <strong>Miring</strong> tidak berlaku; <strong>Terbalik</strong> berfungsi seperti pada teks lurus. Teks melengkung muncul di pratinjau, di ekspor PDF dan PNG, di Pusat Cetak, dan di lembar.</p>
+
+<h3 id="fonts">Font</h3>
+<p>Pilih objek teks dan klik tombol fontnya (menampilkan font saat ini) untuk membuka <strong>Pilih font</strong>. Nama setiap font digambar dengan font tersebut, sehingga Anda dapat melihat tampilannya, dengan nama biasanya di sebelah kanan. Ketik di <strong>Cari font</strong> untuk mempersempit daftar berdasarkan nama, lalu klik font untuk menggunakannya; jendela tertutup. <kbd>Esc</kbd> atau tombol tutup jendela menutupnya tanpa mengubah font. Daftarnya memiliki tiga kelompok:</p>
+{{figure:designer-fonts-id|Jendela Pilih font dengan kotak pencarian, dan nama setiap font digambar dengan font tersebut: font bawaan dan font di komputer ini|Pilih font: setiap nama digambar dengan fontnya sendiri.}}
+<table>
+  <tr><th>Kelompok</th><th>Font</th><th>Di komputer lain</th></tr>
+  <tr><td><strong>Bawaan</strong></td><td><strong>Bawaan (DejaVu Sans)</strong>, dan lima font yang dipilih untuk label: <strong>Ringkas</strong> (memuat lebih banyak teks dalam satu baris, untuk alamat dan nama produk yang panjang), <strong>Monospace</strong> (setiap karakter berlebar sama, untuk SKU, nomor pesanan, dan nomor seri), <strong>Serif</strong> (tampilan klasik untuk label nama, toples, dan hadiah), <strong>Judul</strong> (tinggi dan tebal, untuk kata seperti MUDAH PECAH atau OBRAL), dan <strong>Bulat</strong> (tampilan ramah untuk label harga).</td><td>Font ini disertakan dengan ThermalPrint, sehingga desain tercetak sama di setiap komputer.</td></tr>
+  <tr><td><strong>Font Anda</strong></td><td>Font yang Anda tambahkan dengan tombol <strong>T</strong> di samping daftar, dari file <code>.ttf</code> atau <code>.otf</code>. Font ini disalin ke folder <code>fonts</code> ThermalPrint.</td><td>Tambahkan juga file font yang sama di sana.</td></tr>
+  <tr><td><strong>Di komputer ini</strong></td><td>Font yang terinstal di komputer Anda. Ketik di <strong>Cari font</strong> untuk menemukannya berdasarkan nama.</td><td>Instal juga font yang sama di sana.</td></tr>
+</table>
+<p><strong>Teks baru menggunakan font yang terakhir Anda pilih.</strong> ThermalPrint mengingat font terakhir yang Anda pilih (bahkan setelah aplikasi ditutup), dan teks, alamat, serta entri buku alamat baru dimulai dengan font itu; sebelum Anda memilih, font yang dipakai adalah <strong>Bawaan (DejaVu Sans)</strong>. Jika font itu sudah tidak terinstal, teks baru menggunakan font bawaan. Jendela font selalu terbuka pada font teks saat ini, dengan sorotan, sehingga Anda dapat melihat font yang sedang dipakai dan memilih font di dekatnya.</p>
+<p>Desain hanya menyimpan <em>nama</em> font. Saat font dari <em>Font Anda</em> atau <em>Di komputer ini</em> dipilih, catatan di bawah daftar mengingatkan bahwa komputer lain perlu menginstalnya. Jika font desain tidak ada, font bawaan digunakan dan sebuah catatan memberitahukannya.</p>
+<p><strong>Tebal</strong> berfungsi dengan font bawaan, dengan Ringkas, Monospace, dan Serif, serta dengan font komputer yang keluarganya memiliki gaya Bold. Judul dan Bulat hanya memiliki satu ketebalan; untuk font Anda sendiri, tambahkan file tebalnya.</p>
+<div class="callout note"><p>Beberapa font terinstal dapat mengubah ketebalan atau lebarnya (font variabel). ThermalPrint menggambarnya dalam gaya standarnya, sehingga masing-masing tercantum sekali. Koleksi font (<code>.ttc</code>), font bitmap, dan font yang hanya dibuat untuk sistem tulisan lain (seperti Arab atau Thai, yang tidak memiliki huruf Latin) tidak dicantumkan.</p></div>
+<p>Kecuali Anda mencentang <strong>Bungkus baris panjang</strong>, teks <strong>tidak dibungkus</strong>: setiap baris tetap dalam satu baris, jadi tekan <kbd>Enter</kbd> di tempat Anda ingin baris baru. Apa pun yang melewati kotak terpotong di tepinya, jadi perbesar kotak, centang <strong>Perkecil agar muat di kotak</strong>, atau perkecil teks jika ada huruf yang hilang. Font bawaan disertakan dengan ThermalPrint, sehingga teks dengan font tersebut terlihat sama di setiap komputer; font dari <em>Font Anda</em> atau <em>Di komputer ini</em> juga harus terinstal di mana pun desain dicetak.</p>
+
+<h3 id="dynamic-text-date-and-serial-number">Teks dinamis: tanggal dan nomor seri</h3>
+<p>Dua kata khusus diganti saat label digambar, di teks, barcode, dan kode QR:</p>
+<table>
+  <tr><th>Tulis ini</th><th>Dicetak sebagai</th></tr>
+  <tr><td><code>${date}</code></td><td>Tanggal hari ini, seperti <code>2026-11-07</code>.</td></tr>
+  <tr><td><code>${date:%d/%m/%Y}</code></td><td>Tanggal hari ini dalam format pilihan Anda, seperti <code>07/11/2026</code>. Kodenya adalah yang umum: <code>%Y</code> tahun, <code>%m</code> bulan, <code>%d</code> hari, <code>%H</code> jam, <code>%M</code> menit. Format yang tidak valid dibiarkan seperti yang ditulis.</td></tr>
+  <tr><td><code>${serial}</code></td><td>Nomor seri dari tab <strong>Label</strong> → <strong>Variabel nomor seri</strong> (awalnya 1). Dalam <a href="batch.html">batch</a>, nomor bertambah satu untuk setiap baris.</td></tr>
+  <tr><td><code>${serial:4}</code></td><td>Nomor seri yang diberi nol di depan hingga 4 digit, seperti <code>0007</code>. Lebarnya dapat 1 sampai 12.</td></tr>
+</table>
+<p>Misalnya, barcode dengan nilai <code>INV-${serial}</code> mengodekan <code>INV-1</code>. Petunjuk di atas kotak teks mengingatkan Anda: <em>${date} dan ${serial} bersifat dinamis</em>. Kata-kata dalam batch, seperti <code>${Name}</code>, dibahas di <a href="batch.html">Pencetakan batch</a>.</p>
+
+<h2 id="address-book">Buku alamat</h2>
+<p>Alat buku alamat di palet (kartu dengan orang) mencantumkan alamat yang Anda simpan. Klik salah satunya untuk menambahkannya ke label sebagai blok teks; tombol tempat sampah di sampingnya menghapusnya. Untuk menambahkan alamat, pilih objek teks dan tekan <strong>Simpan ke buku alamat</strong>; alamat diberi nama sesuai baris pertamanya, dan menyimpan nama yang sama lagi akan menggantinya. Buku ini menampung hingga 500 alamat dan disimpan di <code>addresses.json</code> (lihat <a href="settings.html#where-your-data-lives">Tempat data Anda disimpan</a>).</p>
+
+<h2>Barcode</h2>
+<p>Klik alat barcode, ketik nilainya di <strong>Masukkan kode produk atau referensi Anda yang sebenarnya</strong>, dan pilih jenisnya dari menu tarik-turun. Mengarahkan penunjuk ke suatu jenis akan menjelaskannya.</p>
+<ul>
+  <li><strong>Tampilkan nilai di bawah batang</strong> mencetak teks yang dapat dibaca di bawah batang.</li>
+  <li>Buat objek cukup lebar: jika batang akan terlalu tipis untuk dicetak pada resolusi terpilih, Anda melihat <em>Barcode terlalu sempit</em>. Perlebar objek atau gunakan nilai yang lebih pendek.</li>
+  <li>Nilai yang lebih panjang dari 2.048 karakter ditolak.</li>
+  <li><strong>Ukuran teks</strong> mengatur ukuran teks yang dapat dibaca di bawah batang, dalam poin; <em>Otomatis</em> memilih ukuran yang muat. <strong>Teks di atas batang</strong> memindahkannya ke atas.</li>
+  <li>Untuk EAN-13, EAN-8, dan UPC-A, masukkan digit tanpa digit terakhir dan ThermalPrint menghitung digit pemeriksanya; sebuah petunjuk menampilkan nomor lengkap yang akan dicetak.</li>
+</ul>
+<p>Jenis yang didukung, apa yang diterima masing-masing, dan kapan menggunakannya ada di <a href="barcodes.html">Referensi barcode</a>, termasuk <strong>GS1-128</strong> dan <strong>GS1 Data Matrix</strong> untuk label logistik.</p>
+
+<h2>Kode QR</h2>
+<p>Alat QR menambahkan kode QR persegi. Ketik isinya di <strong>Isi QR</strong>; isinya dapat berupa alamat web, teks biasa, atau beberapa baris. <strong>Tingkat koreksi kesalahan QR</strong> memilih seberapa besar kerusakan yang dapat ditahan kode: Rendah, Sedang, Kuartil, atau Tinggi. Koreksi yang lebih tinggi membuat kode lebih padat, jadi pertahankan bawaannya kecuali label akan tergores. Jaga objek tetap persegi dan selebar setidaknya sekitar 20 mm agar dapat dipindai dengan andal. Jika objek terlalu kecil untuk jumlah datanya, Anda melihat <em>Kode QR terlalu kecil; perbesar objek</em>. Untuk meletakkan logo Anda di tengah kode, lihat <a href="#a-logo-in-the-middle">Logo di tengah</a>.</p>
+
+<h3 id="a-logo-in-the-middle">Logo di tengah</h3>
+{{figure:designer-qr-logo-id|Kode QR di kanvas label dengan logo bulat di tengahnya, dan bagian Logo di tengah di panel properti|Kode QR dengan logo di tengah. Koreksi kesalahan dikunci ke Tinggi selama logo digunakan.}}
+<p>Banyak kode QR membawa logo kecil di tengahnya. Pilih kode QR dan gunakan <strong>Logo di tengah</strong> di panel properti:</p>
+<table>
+  <tr><th>Kontrol</th><th>Fungsinya</th></tr>
+  <tr><td><strong>Tambah logo…</strong> / <strong>Ganti logo…</strong></td><td>Pilih gambar PNG, JPEG, WebP, atau BMP. Gambar besar diperkecil hingga paling banyak 256 piksel pada sisi terpanjang sebelum disimpan di desain, sehingga file <code>.thermalprint</code> Anda tetap kecil.</td></tr>
+  <tr><td><strong>Pilih logo tersimpan</strong></td><td>Pilih salah satu logo Anda sendiri dari <em>Simbol dan logo</em> (lihat <a href="designer.html">Desainer Label</a>). Muncul setelah Anda menyimpan setidaknya satu logo.</td></tr>
+  <tr><td><strong>Hapus logo</strong></td><td>Melepas logo. Kode kembali normal; koreksi kesalahan tetap Tinggi sampai Anda mengubahnya.</td></tr>
+  <tr><td><strong>Ukuran logo</strong></td><td>Bagian lebar kode yang dikosongkan untuk logo, dari 10 % sampai batasnya. Gambar berada di dalam kotak kosong ini dengan bingkai putih selebar satu modul, sehingga gambar yang gelap tidak pernah menyentuh kotak-kotak kode.</td></tr>
+  <tr><td>Gaya hitam putih, <strong>Batas</strong>, <strong>Balik hitam dan putih</strong></td><td>Pilihan yang sama seperti untuk gambar (lihat <a href="#images-and-logos">Gambar dan logo</a>). Logo baru dimulai sebagai <em>Hitam putih</em>, yang tercetak paling tajam pada printer termal.</td></tr>
+</table>
+<h4>Bagaimana ukuran dijaga tetap aman</h4>
+<p>Logo menutupi sebagian kotak kode. Kode QR membawa data tambahan sehingga tetap dapat dibaca saat sebagian kotak hilang, dan ThermalPrint memastikan kode dengan logo tetap terbaca:</p>
+<ul>
+  <li><strong>Koreksi kesalahan tertinggi digunakan.</strong> Selama logo aktif, tingkatnya diatur ke Tinggi (30 %) dan kotak tingkat berwarna abu-abu.</li>
+  <li><strong>Kode tidak pernah terlalu kecil.</strong> Dengan logo, kode memiliki setidaknya 37 × 37 kotak (versi 5), bahkan untuk isi yang sangat pendek seperti beberapa huruf. Hal ini juga menjaga logo jauh dari tiga kotak sudut besar dan garis pewaktu yang digunakan pemindai untuk menemukan dan mengukur kode.</li>
+  <li><strong>Kotak logo memiliki batas ukuran.</strong> Paling besar <strong>30 %</strong> dari lebar kode, yaitu sekitar 9 % dari luasnya. Batas ini diperiksa dalam pengujian aplikasi sendiri dengan membaca kode yang dirender menggunakan dekoder QR, memakai logo tersulit (hitam pekat, derau, papan catur), berbagai jumlah isi, dan berbagai ukuran cetak. Kode tetap terbaca saat logo dibuat 8 poin lebih besar dari batas, sehingga batas ini menyisakan ruang untuk hasil cetak yang buram dan kamera ponsel biasa. Meminta lebih dari batas selalu menghasilkan batas.</li>
+  <li><strong>Kode harus dicetak cukup besar.</strong> Kode dengan logo memerlukan kotak berukuran setidaknya sekitar 0,4 mm. Jika objek QR Anda lebih sempit dari itu, catatan merah di bawah penggeser ukuran memberi tahu seberapa lebar seharusnya. Jika objek sangat kecil sehingga satu kotak kurang dari tiga titik cetak, label tidak digambar dan Anda melihat <em>Kode QR terlalu kecil untuk logo; perbesar objek atau hapus logo</em>, alih-alih mencetak kode yang mungkin tidak dapat dipindai.</li>
+</ul>
+<div class="callout note"><p>Bahkan dengan pengaman ini, <strong>pindai satu label tercetak dengan ponsel Anda</strong> sebelum mencetak satu gulungan penuh. Printer, stok label, dan kamera berbeda-beda.</p></div>
+<h3>Menyusun isi</h3>
+<p>Buka <strong>Susun isinya</strong> di bawah kotak isi QR untuk mengisinya dari formulir alih-alih mengetik sintaks khusus sendiri. Pilih jenisnya, isi kolom-kolomnya, lalu tekan <strong>Gunakan isi ini</strong>; kolom yang tidak dapat berfungsi dilaporkan dengan warna merah.</p>
+<table>
+  <tr><th>Jenis</th><th>Kolom</th><th>Disimpan sebagai</th></tr>
+  <tr><td><strong>Situs web</strong></td><td>Alamat web. <code>https://</code> ditambahkan jika tidak ada; hanya http dan https yang diterima.</td><td>Alamatnya.</td></tr>
+  <tr><td><strong>Wi-Fi</strong></td><td>Nama jaringan, kata sandi, WPA / WEP / tanpa kata sandi, jaringan tersembunyi.</td><td>Kode masuk <code>WIFI:</code> yang ditawarkan ponsel untuk bergabung.</td></tr>
+  <tr><td><strong>Kartu kontak</strong></td><td>Nama, organisasi, telepon, email, situs web, alamat.</td><td>vCard yang ditawarkan ponsel untuk disimpan.</td></tr>
+  <tr><td><strong>Email</strong></td><td>Alamat, subjek, pesan.</td><td>Tautan <code>mailto:</code>.</td></tr>
+  <tr><td><strong>Nomor telepon</strong></td><td>Nomornya.</td><td>Tautan <code>tel:</code>.</td></tr>
+</table>
+
+<h2>Bentuk</h2>
+<table>
+  <tr><th>Bentuk</th><th>Kegunaan</th></tr>
+  <tr><td>Persegi panjang, elips</td><td>Kotak, bingkai, dan sorotan. Centang <strong>Terisi</strong> untuk bentuk hitam pekat.</td></tr>
+  <tr><td>Garis</td><td>Garis lurus melintasi kotaknya.</td></tr>
+  <tr><td>Pembatas horizontal dan vertikal</td><td>Garis tipis yang memisahkan bagian-bagian label.</td></tr>
+</table>
+<p>Lebar garis diatur dalam milimeter (0,05 sampai 20 mm). Printer termal hanya mencetak hitam, jadi gunakan garis setidaknya 0,3 mm agar garis tercetak tajam.</p>
+
+<h2>Gambar dan logo</h2>
+<p>Alat gambar memungkinkan Anda memilih file PNG, JPEG, TIFF, BMP, atau WebP (hingga 9 MB). Gambar <em>disematkan</em> di desain, sehingga Anda dapat memindahkan desain ke komputer lain tanpa file aslinya. Ubah ukuran objek agar pas; gambar mempertahankan proporsinya di dalam kotak. Gambar berwarna dicetak hitam putih pada printer termal, jadi logo dengan kontras tinggi terlihat paling baik.</p>
+{{figure:designer-image-id|Gambar terpilih di Desainer Label dengan pengaturan mode gambar, kontras, dan balik di panel properti|Opsi gambar. Kanvas menampilkan hasil mode yang dipilih.}}
+<table>
+  <tr><th>Pengaturan</th><th>Arti</th></tr>
+  <tr><td><strong>Asli / Hitam putih / Dithering</strong></td><td><em>Asli</em> menyerahkan konversi kepada driver printer. <em>Hitam putih</em> membuat setiap piksel hitam atau putih berdasarkan <strong>Batas</strong>. <em>Dithering</em> menggunakan difusi kesalahan, yang mempertahankan bayangan pada foto.</td></tr>
+  <tr><td><strong>Kontras</strong></td><td>Dari −100 % sampai 100 %. Diterapkan sebelum konversi.</td></tr>
+  <tr><td><strong>Batas</strong></td><td>Hanya untuk Hitam putih: piksel yang lebih gelap dari ini dicetak hitam.</td></tr>
+  <tr><td><strong>Balik hitam dan putih</strong></td><td>Menukar hitam dan putih. Area transparan tetap transparan.</td></tr>
+  <tr><td><strong>Atur ulang penyesuaian gambar</strong></td><td>Mengembalikan semua pengaturan di atas ke bawaannya.</td></tr>
+</table>
+
+<h3 id="symbols-and-logos">Simbol dan logo</h3>
+<p>Alat segitiga peringatan di palet (<strong>Simbol dan logo</strong>) menambahkan simbol pengiriman siap pakai sebagai gambar: <em>Mudah pecah</em>, <em>Sisi ini di atas</em>, <em>Jaga tetap kering</em>, <em>Daur ulang</em>, <em>Berbahaya</em>, <em>Jangan ditumpuk</em>, <em>Simpan di tempat sejuk</em>, <em>Jauhkan dari sinar matahari</em>, dan <em>Paket</em>. Simbol-simbol ini digambar hitam dan tercetak tajam pada ukuran berapa pun. Seperti gambar lainnya, Anda dapat mengubah ukurannya, dan simbol disimpan, dicetak, dan diekspor bersama label. Di <strong>Logo Anda</strong> terdapat gambar yang Anda simpan: pilih gambar dan tekan <strong>Simpan sebagai logo</strong>, lalu gambar masuk ke daftar untuk setiap label berikutnya (disimpan sebagai file PNG di folder <code>logos</code>, hingga 60). Tombol tempat sampah di samping logo menghapusnya.</p>
+
+<h2>Tips tata letak</h2>
+<ul>
+  <li>Sisakan setidaknya 2 mm antara objek dan tepi label; banyak printer tidak dapat mencetak tepat sampai ke tepi.</li>
+  <li>Gunakan <em>Tampilkan kisi</em>, <em>Tempelkan ke kisi</em>, dan <em>Panduan pintar</em> untuk menyejajarkan objek dengan cepat, dan tombol panah untuk penyesuaian halus.</li>
+  <li>Kunci bagian desain yang tidak boleh bergeser, seperti logo.</li>
+  <li>Gunakan <strong>Tampilan → Fokuskan kanvas</strong> (menyembunyikan panel) untuk melihat label lebih besar saat Anda menyusunnya.</li>
+  <li>Pilih beberapa objek dengan <kbd>Shift</kbd>+klik lalu tekan <kbd>Ctrl</kbd>+<kbd>C</kbd> dan <kbd>Ctrl</kbd>+<kbd>V</kbd> untuk menyalin satu kelompok sekaligus.</li>
+</ul>

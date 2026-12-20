@@ -4,7 +4,7 @@ use serde_json::Value;
 use std::collections::HashSet;
 
 const LISTING: &str = include_str!("../packaging/windows/store-listing.json");
-const LANGUAGES: [&str; 6] = ["en-us", "es", "de", "fr", "pt-br", "it"];
+const LANGUAGES: [&str; 7] = ["en-us", "es", "de", "fr", "pt-br", "it", "id"];
 const MANIFEST: &str = include_str!("../packaging/windows/AppxManifest.xml");
 
 fn listing() -> Value {
@@ -64,7 +64,7 @@ fn the_package_declares_exactly_the_listed_languages() {
 #[test]
 fn new_listings_have_a_title_description_and_store_sized_screenshots() {
     let listing = listing();
-    for language in ["pt-br", "it"] {
+    for language in ["pt-br", "it", "id"] {
         let new = &listing["listings"][language]["newListing"];
         assert_eq!(new["title"], "ThermalPrint", "{language}");
         let description = new["description"]

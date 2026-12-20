@@ -1,0 +1,72 @@
+<!--
+title: Referensi barcode
+group: Reference
+summary: Sebelas jenis barcode ditambah kode QR: apa yang diterima masing-masing dan cara membuatnya dapat dipindai.
+-->
+<p>ThermalPrint menggambar barcode sungguhan, bukan gambar barcode. Pilih jenis yang diharapkan pemindai, toko, atau kurir Anda. Jika ragu, <strong>Code 128</strong> adalah pilihan serbaguna yang paling aman.</p>
+
+{{image:barcode-types|Lembar yang menampilkan contoh setiap jenis barcode: Code 128, Code 39, Code 93, EAN-13, EAN-8, UPC-A, ITF, Codabar, dan Data Matrix|Satu contoh untuk setiap jenis, digambar oleh ThermalPrint pada 300 DPI.}}
+
+<h2>Memilih jenis</h2>
+<table>
+  <tr><th>Jenis</th><th>Menerima</th><th>Penggunaan umum</th></tr>
+  <tr><td><strong>Code 128</strong></td><td>Huruf, angka, dan tanda baca: karakter ASCII apa pun yang dapat dicetak (spasi hingga <code>~</code>).</td><td>Referensi produk, SKU, pengiriman, inventaris. Ringkas dan fleksibel.</td></tr>
+  <tr><td><strong>Code 39</strong></td><td>Huruf kapital A–Z, angka 0–9, dan <code>- . spasi $ / + %</code>.</td><td>Label industri dan pemerintahan, tag aset. Mudah dibaca tetapi lebar.</td></tr>
+  <tr><td><strong>Code 93</strong></td><td>Karakter yang sama dengan Code 39.</td><td>Alternatif yang lebih padat untuk Code 39.</td></tr>
+  <tr><td><strong>EAN-13</strong></td><td>12 angka (digit periksa ditambahkan untuk Anda), atau 13 angka dengan digit periksa yang benar.</td><td>Produk ritel di luar Amerika Utara.</td></tr>
+  <tr><td><strong>EAN-8</strong></td><td>7 angka, atau 8 angka dengan digit periksa yang benar.</td><td>Produk ritel yang terlalu kecil untuk EAN-13.</td></tr>
+  <tr><td><strong>UPC-A</strong></td><td>11 atau 12 angka.</td><td>Produk ritel di Amerika Utara.</td></tr>
+  <tr><td><strong>ITF</strong> (Interleaved 2 of 5)</td><td>Hanya angka, dalam jumlah <strong>genap</strong>.</td><td>Karton pengiriman dan kotak gudang.</td></tr>
+  <tr><td><strong>Codabar</strong></td><td>Diawali dan diakhiri A, B, C, atau D; angka dan <code>- $ : / . +</code> di antaranya.</td><td>Perpustakaan, bank darah, beberapa sistem paket.</td></tr>
+  <tr><td><strong>Data Matrix</strong></td><td>Teks apa pun.</td><td>Komponen dan label yang sangat kecil; simbol 2D berbentuk persegi.</td></tr>
+  <tr><td><strong>GS1-128</strong></td><td>Data GS1 yang ditulis dengan pengenal dalam tanda kurung, seperti <code>(01)09506000134352(10)LOT7</code>.</td><td>Label palet, karton, dan paket dalam rantai pasok logistik dan ritel.</td></tr>
+  <tr><td><strong>GS1 Data Matrix</strong></td><td>Data GS1 yang sama, dengan kolom batch atau serial di posisi terakhir.</td><td>Label kecil yang memuat nomor produk serta batch atau serial.</td></tr>
+  <tr><td><strong>Kode QR</strong></td><td>Teks apa pun, hingga 2.048 karakter.</td><td>Alamat web, detail kontak, data yang lebih panjang.</td></tr>
+</table>
+<div class="callout note"><p>Beberapa jenis memeriksa dirinya sendiri. Jika Anda memberikan digit periksa untuk EAN-13 atau EAN-8 dan digit itu salah, ThermalPrint menolaknya alih-alih mencetak barcode yang tidak dapat dipindai. Berikan 12 (atau 7) angka dan digit periksa yang benar akan ditambahkan.</p></div>
+
+<h2>Barcode GS1</h2>
+<p>Label GS1 memuat <em>elemen</em>: pengenal aplikasi (AI) dalam tanda kurung diikuti nilainya. ThermalPrint memeriksa setiap elemen sebelum mencetak, sehingga salah ketik dilaporkan alih-alih menjadi barcode yang tidak dapat dipindai.</p>
+{{figure:designer-gs1-id|Barcode GS1-128 yang dipilih di Desainer Label dengan data (01)0950600013435(10)LOT7 dan teks yang dicetaknya|Barcode GS1-128. Baris di bawah pengaturan menampilkan persis apa yang akan dicetak, dengan digit periksa ditambahkan.}}
+<table>
+  <tr><th>AI</th><th>Arti</th><th>Nilai</th></tr>
+  <tr><td><code>(00)</code></td><td>SSCC, nomor palet atau paket</td><td>18 angka, atau 17 dan digit periksa ditambahkan</td></tr>
+  <tr><td><code>(01)</code>, <code>(02)</code></td><td>Nomor produk (GTIN)</td><td>14 angka, atau 13 dan digit periksa ditambahkan</td></tr>
+  <tr><td><code>(10)</code>, <code>(21)</code></td><td>Batch atau lot, nomor seri</td><td>Hingga 20 huruf, angka, atau simbol; tanpa spasi</td></tr>
+  <tr><td><code>(11)</code>, <code>(13)</code>, <code>(15)</code>, <code>(17)</code></td><td>Tanggal produksi, pengemasan, baik digunakan sebelum, dan kedaluwarsa</td><td>6 angka sebagai YYMMDD</td></tr>
+  <tr><td><code>(20)</code>, <code>(30)</code>, <code>(37)</code></td><td>Varian, jumlah, banyaknya unit</td><td>Angka</td></tr>
+  <tr><td><code>(310n)</code> hingga <code>(316n)</code>, <code>(320n)</code> hingga <code>(325n)</code></td><td>Berat, panjang, dan ukuran lain dengan n desimal</td><td>6 angka</td></tr>
+  <tr><td><code>(240)</code>, <code>(241)</code>, <code>(242)</code>, <code>(400)</code>, <code>(401)</code>, <code>(410)</code> hingga <code>(415)</code>, <code>(420)</code></td><td>Nomor produk dan pesanan tambahan, lokasi (GLN), dan kode pos</td><td>Sesuai definisi standar</td></tr>
+</table>
+<p>Pengenal lain ditolak. Dalam barcode GS1-128, kolom dengan panjang variabel yang diikuti kolom lain dipisahkan untuk Anda dengan karakter kontrol FNC1. Dalam GS1 Data Matrix pemisah ini tidak tersedia, jadi <strong>letakkan satu kolom dengan panjang variabel (batch atau serial) di posisi terakhir</strong>; ThermalPrint memberi tahu Anda jika tidak.</p>
+<p><strong>Bantuan SSCC</strong> di bawah pengaturan barcode menyusun nomor palet atau paket: masukkan digit ekstensi (0 hingga 9), prefiks perusahaan GS1 Anda (6 hingga 12 angka), dan referensi serial. Bantuan ini menambahkan nol di depan serial, menambahkan digit periksa, dan mengisi barcode dengan <code>(00)</code> dan nomornya.</p>
+
+<h2>Pesan kesalahan dan artinya</h2>
+<table>
+  <tr><th>Pesan</th><th>Perbaikan</th></tr>
+  <tr><td>Data barcode kosong</td><td>Ketik nilai.</td></tr>
+  <tr><td>Code 128 saat ini menerima ASCII yang dapat dicetak</td><td>Hapus huruf beraksen atau khusus, atau gunakan kode QR atau Data Matrix, yang menerima teks apa pun.</td></tr>
+  <tr><td>EAN-8 memerlukan 7 angka, atau 8 termasuk digit periksa</td><td>Gunakan hanya angka, dengan jumlah yang tepat.</td></tr>
+  <tr><td>UPC-A memerlukan 11 atau 12 angka</td><td>Gunakan hanya angka, dengan jumlah yang tepat.</td></tr>
+  <tr><td>ITF memerlukan jumlah angka genap</td><td>Tambahkan nol di depan jika Anda memerlukan jumlah genap.</td></tr>
+  <tr><td>Codabar harus diawali dan diakhiri A, B, C, atau D …</td><td>Bingkai nilainya, misalnya <code>A12345B</code>.</td></tr>
+  <tr><td>Barcode terlalu sempit pada N DPI. Lebarkan atau gunakan nilai yang lebih pendek.</td><td>Buat objek lebih lebar atau nilainya lebih pendek. Setiap batang memerlukan setidaknya dua titik cetak.</td></tr>
+  <tr><td>Data Matrix terlalu kecil; perbesar objek atau gunakan data yang lebih pendek</td><td>Perbesar kotaknya. Usahakan kira-kira persegi.</td></tr>
+  <tr><td>Kode QR terlalu kecil; perbesar objek</td><td>Perbesar kotaknya.</td></tr>
+  <tr><td>Kode QR terlalu kecil untuk logo; perbesar objek atau hapus logo</td><td>Kode dengan logo memerlukan kotak setidaknya tiga titik cetak. Perbesar objek QR, atau lepaskan logonya. Lihat <a href="objects.html#a-logo-in-the-middle">Logo di tengah</a>.</td></tr>
+  <tr><td>Logo QR tidak dapat dibaca</td><td>Gambar yang tersimpan di desain rusak. Tekan <strong>Ganti logo…</strong> dan pilih lagi.</td></tr>
+  <tr><td>(01) memiliki digit periksa yang salah</td><td>Perbaiki digit terakhir, atau hilangkan dan digit itu akan ditambahkan.</td></tr>
+  <tr><td>Dalam GS1 Data Matrix, letakkan kolom dengan panjang variabel … di posisi terakhir</td><td>Ubah urutan elemen, atau gunakan GS1-128.</td></tr>
+  <tr><td>Data barcode terlalu panjang</td><td>Batasnya 2.048 karakter.</td></tr>
+</table>
+
+<h2>Membuat barcode dapat dipindai</h2>
+<ul>
+  <li><strong>Sisakan ruang kosong.</strong> Pertahankan margin kosong setidaknya beberapa milimeter di setiap sisi barcode. Teks atau garis yang menyentuh batang dapat membuat pemindai gagal membacanya.</li>
+  <li><strong>Cetak cukup besar.</strong> Batang yang tipis adalah penyebab umum gagal pindai. Pilih objek yang lebih lebar, dan cetak pada DPI asli printer Anda (203 DPI umum).</li>
+  <li><strong>Pertahankan hitam dan putih.</strong> Hindari isian abu-abu di belakang atau di dalam barcode.</li>
+  <li><strong>Uji label sungguhan.</strong> Pindai label pertama dengan ponsel atau pemindai. ThermalPrint tidak membaca kembali barcode untuk mengujinya, dan tidak dapat membaca barcode di label yang diimpor.</li>
+  <li><strong>Logo di kode QR memerlukan kode yang lebih besar.</strong> Pertahankan logo pada atau di bawah batas yang ditampilkan di samping penggeser ukuran, dan buat kode setidaknya selebar yang diminta catatan merah. Uji satu label cetak dengan ponsel Anda terlebih dahulu.</li>
+  <li><strong>Data Matrix dan QR perlu hampir persegi.</strong> Simbol digambar sebagai persegi di tengah kotaknya; kotak yang sangat lebar membuang ruang.</li>
+</ul>
+<p>Anda dapat menggunakan placeholder <code>${date}</code>, <code>${serial}</code>, dan (dalam batch) <code>${Column}</code> di dalam nilai barcode apa pun. Lihat <a href="objects.html#dynamic-text-date-and-serial-number">Teks dinamis</a> dan <a href="batch.html">Pencetakan batch</a>.</p>

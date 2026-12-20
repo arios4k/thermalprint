@@ -1,5 +1,5 @@
 //! Interface translations. The app is written in English; each translation maps an
-//! exact English string to its Spanish, German, French, Portuguese (Brazil), or Italian text. A string with no
+//! exact English string to its Spanish, German, French, Portuguese (Brazil), Italian, or Indonesian text. A string with no
 //! entry is shown in English, so missing translations never break the interface.
 //! The language follows the operating system (`LC_ALL`, `LC_MESSAGES`, `LANGUAGE`, `LANG`,
 //! and on macOS the language chosen in System Settings).
@@ -23,6 +23,7 @@ pub enum Resolved {
     /// Brazilian Portuguese, also used for other Portuguese locales.
     Portuguese = 4,
     Italian = 5,
+    Indonesian = 6,
 }
 
 static ACTIVE: AtomicU8 = AtomicU8::new(0);
@@ -36,6 +37,8 @@ pub fn detect(locale: &str) -> Resolved {
         Some("fr") => Resolved::French,
         Some("pt") => Resolved::Portuguese,
         Some("it") => Resolved::Italian,
+        // "in" is the old code for Indonesian that some systems still report.
+        Some("id" | "in") => Resolved::Indonesian,
         _ => Resolved::English,
     }
 }
@@ -92,6 +95,7 @@ static GERMAN: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(DE));
 static FRENCH: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(FR));
 static PORTUGUESE: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(PT));
 static ITALIAN: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(IT));
+static INDONESIAN: LazyLock<HashMap<&str, &str>> = LazyLock::new(|| lookup(ID));
 
 pub fn translate(language: Resolved, text: &str) -> &str {
     let table = match language {
@@ -101,6 +105,7 @@ pub fn translate(language: Resolved, text: &str) -> &str {
         Resolved::French => &*FRENCH,
         Resolved::Portuguese => &*PORTUGUESE,
         Resolved::Italian => &*ITALIAN,
+        Resolved::Indonesian => &*INDONESIAN,
     };
     table.get(text).copied().unwrap_or(text)
 }
@@ -113,6 +118,7 @@ pub fn active() -> Resolved {
         3 => Resolved::French,
         4 => Resolved::Portuguese,
         5 => Resolved::Italian,
+        6 => Resolved::Indonesian,
         _ => Resolved::English,
     }
 }
@@ -20480,6 +20486,3911 @@ const IT: &[(&str, &str)] = &[
     ),
 ];
 
+const ID: &[(&str, &str)] = &[
+    ("Check label", "Periksa label"),
+    (
+        "Compare barcodes in the original and prepared label",
+        "Bandingkan barcode pada label asli dan label yang sudah disiapkan",
+    ),
+    ("Checking barcodes…", "Memeriksa barcode…"),
+    (
+        "{matched} matched, {missing} missing or unreadable. Check the crop and label size.",
+        "Cocok: {matched}. Hilang atau tidak terbaca: {missing}. Periksa potongan dan ukuran label.",
+    ),
+    (
+        "Matching barcode values ({count}). Scan a test print to confirm.",
+        "Nilai barcode yang cocok ({count}). Pindai hasil cetak uji untuk memastikan.",
+    ),
+    (
+        "No barcode could be read in the original. The label could not be verified.",
+        "Tidak ada barcode yang dapat dibaca pada dokumen asli. Label tidak dapat diverifikasi.",
+    ),
+    ("Show code locations", "Tampilkan lokasi kode"),
+    (
+        "Label Check could not finish. Try again.",
+        "Pemeriksaan label tidak dapat diselesaikan. Coba lagi.",
+    ),
+    ("Assist Crop", "Bantuan Potong"),
+    (
+        "Use local text recognition to suggest a shipping label region",
+        "Gunakan pengenalan teks lokal untuk menyarankan area label pengiriman",
+    ),
+    (
+        "Looking for shipping label text…",
+        "Mencari teks label pengiriman…",
+    ),
+    (
+        "The blue outline on the original page shows the suggested crop.",
+        "Garis biru pada halaman asli menunjukkan potongan yang disarankan.",
+    ),
+    ("Use suggested crop", "Gunakan potongan yang disarankan"),
+    ("Dismiss suggestion", "Abaikan saran"),
+    (
+        "No clear shipping label found. Choose a region or adjust the crop manually.",
+        "Tidak ditemukan label pengiriman yang jelas. Pilih area atau sesuaikan potongan secara manual.",
+    ),
+    (
+        "Install Tesseract with English language data and make it available on PATH to use Assist Crop.",
+        "Instal Tesseract dengan data bahasa Inggris dan tambahkan ke PATH untuk menggunakan Bantuan Potong.",
+    ),
+    (
+        "Tesseract could not read the page. Check that its English language data is installed.",
+        "Tesseract tidak dapat membaca halaman. Pastikan data bahasa Inggrisnya sudah terinstal.",
+    ),
+    (
+        "Could not read the OCR result.",
+        "Tidak dapat membaca hasil OCR.",
+    ),
+    ("No matches", "Tidak ada yang cocok"),
+    ("Open ThermalPrint", "Buka ThermalPrint"),
+    ("Check barcodes", "Periksa barcode"),
+    ("Background printing", "Pencetakan latar belakang"),
+    (
+        "Keep running when the window is closed",
+        "Tetap berjalan saat jendela ditutup",
+    ),
+    (
+        "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
+        "Menu baki membuka ThermalPrint, menjeda pencetakan otomatis, atau keluar. Komputer Anda harus dalam keadaan menyala.",
+    ),
+    ("Start at login", "Mulai saat login"),
+    (
+        "Automatic printing checks file contents to prevent repeat prints, even after a file is renamed.",
+        "Pencetakan otomatis memeriksa isi file untuk mencegah cetak ulang, bahkan setelah file diganti namanya.",
+    ),
+    (
+        "Clear duplicate protection…",
+        "Hapus perlindungan duplikat…",
+    ),
+    (
+        "Clear duplicate protection?",
+        "Hapus perlindungan duplikat?",
+    ),
+    (
+        "Previously printed files can print automatically again if they arrive in the watch folder.",
+        "File yang sudah pernah dicetak dapat tercetak otomatis lagi jika masuk ke folder pantauan.",
+    ),
+    ("Clear duplicate protection", "Hapus perlindungan duplikat"),
+    ("Printer setup assistant", "Asisten pengaturan printer"),
+    (
+        "Set up printer and label stock",
+        "Atur printer dan stok label",
+    ),
+    ("Next", "Berikutnya"),
+    ("Print one test label", "Cetak satu label uji"),
+    ("Close assistant", "Tutup asisten"),
+    ("Saved label stock", "Stok label tersimpan"),
+    ("Stock profile name", "Nama profil stok"),
+    ("Save stock profile", "Simpan profil stok"),
+    ("Reprint…", "Cetak ulang…"),
+    (
+        "Review and reprint with the recorded settings",
+        "Tinjau dan cetak ulang dengan pengaturan yang tercatat",
+    ),
+    ("Reprint label?", "Cetak ulang label?"),
+    (
+        "This sends another print job using the recorded settings.",
+        "Ini mengirim pekerjaan cetak lain menggunakan pengaturan yang tercatat.",
+    ),
+    ("Reprint", "Cetak ulang"),
+    ("Cable flag", "Bendera kabel"),
+    (
+        "Matching cable IDs on both sides of a fold",
+        "ID kabel yang sama di kedua sisi lipatan",
+    ),
+    ("Price and barcode", "Harga dan barcode"),
+    (
+        "Product, price, and scannable stock code",
+        "Produk, harga, dan kode stok yang dapat dipindai",
+    ),
+    ("Shelf barcode", "Barcode rak"),
+    (
+        "Shelf location with a stock barcode",
+        "Lokasi rak dengan barcode stok",
+    ),
+    ("Small product QR", "QR produk kecil"),
+    (
+        "Compact product details and QR code",
+        "Detail produk ringkas dan kode QR",
+    ),
+    ("Printing", "Mencetak"),
+    (
+        "Print labels automatically?",
+        "Cetak label secara otomatis?",
+    ),
+    (
+        "Every label that lands in the watch folder will print by itself, without you pressing Print. A folder used only for labels is safest.",
+        "Setiap label yang masuk ke folder pantauan akan tercetak sendiri, tanpa Anda menekan Cetak. Folder yang hanya dipakai untuk label adalah pilihan paling aman.",
+    ),
+    (
+        "This looks like your Downloads folder: an invoice or any other PDF saved there could print too. A separate folder just for labels is safer.",
+        "Ini tampaknya folder Unduhan Anda: faktur atau PDF lain yang disimpan di sana juga bisa ikut tercetak. Folder terpisah khusus untuk label lebih aman.",
+    ),
+    (
+        "Only single-page labels whose crop needs no review print. Each one waits 5 seconds with a Cancel button, and Pause stops everything.",
+        "Hanya label satu halaman yang potongannya tidak perlu ditinjau yang dicetak. Masing-masing menunggu 5 detik dengan tombol Batal, dan Jeda menghentikan semuanya.",
+    ),
+    ("Turn on", "Aktifkan"),
+    ("auto-print paused", "cetak otomatis dijeda"),
+    ("auto-print on", "cetak otomatis aktif"),
+    ("Resume auto-print", "Lanjutkan cetak otomatis"),
+    ("Pause auto-print", "Jeda cetak otomatis"),
+    (
+        "Stop or restart printing labels by themselves. Waiting labels stay in the queue.",
+        "Hentikan atau mulai lagi pencetakan label secara otomatis. Label yang menunggu tetap di antrean.",
+    ),
+    ("Print labels automatically", "Cetak label secara otomatis"),
+    (
+        "Print labels that land in this folder by themselves. Only single-page labels whose crop needs no review print; the rest wait in the queue. Off until you turn it on.",
+        "Cetak sendiri label yang masuk ke folder ini. Hanya label satu halaman yang potongannya tidak perlu ditinjau yang dicetak; sisanya menunggu di antrean. Nonaktif sampai Anda mengaktifkannya.",
+    ),
+    ("Only files named", "Hanya file bernama"),
+    (
+        "Leave empty to print every label. Use * for any letters and ? for one letter; separate several names with commas.",
+        "Biarkan kosong untuk mencetak setiap label. Gunakan * untuk huruf apa saja dan ? untuk satu huruf; pisahkan beberapa nama dengan koma.",
+    ),
+    (
+        "File names that print automatically",
+        "Nama file yang dicetak otomatis",
+    ),
+    ("Most per minute", "Maksimum per menit"),
+    (
+        "A burst of files cannot print more labels than this in one minute; the rest wait.",
+        "Banyak file yang datang sekaligus tidak dapat mencetak label lebih dari jumlah ini dalam satu menit; sisanya menunggu.",
+    ),
+    (
+        "Most labels printed automatically per minute",
+        "Jumlah maksimum label yang dicetak otomatis per menit",
+    ),
+    ("Safe margin", "Margin aman"),
+    (
+        "Keep content this far from the label's edge. It is shaded on the canvas and objects inside it are flagged, even when the printer's driver reports no unprintable border. It is remembered for each printer.",
+        "Jauhkan konten sejauh ini dari tepi label. Area ini diarsir di kanvas dan objek di dalamnya ditandai, bahkan jika driver printer tidak melaporkan batas yang tidak dapat dicetak. Disimpan untuk setiap printer.",
+    ),
+    ("Safe margin in millimeters", "Margin aman dalam milimeter"),
+    (
+        "These objects reach into the unprintable border or your safe margin and may be cut off:",
+        "Objek berikut masuk ke batas yang tidak dapat dicetak atau margin aman Anda dan mungkin terpotong:",
+    ),
+    (
+        "Choose a printer in Print Center to see its unprintable border, or set a safe margin in the View menu.",
+        "Pilih printer di Pusat Cetak untuk melihat batas yang tidak dapat dicetak, atau atur margin aman di menu Tampilan.",
+    ),
+    (
+        "Select printer media in Print Center to see its unprintable border, or set a safe margin in the View menu.",
+        "Pilih media printer di Pusat Cetak untuk melihat batas yang tidak dapat dicetak, atau atur margin aman di menu Tampilan.",
+    ),
+    (
+        "Choose media that matches this label's size to see the printer's unprintable border, or set a safe margin in the View menu.",
+        "Pilih media yang sesuai dengan ukuran label ini untuk melihat batas printer yang tidak dapat dicetak, atau atur margin aman di menu Tampilan.",
+    ),
+    (
+        "The printer's driver reports no unprintable border for this media. Set a safe margin in the View menu to keep content away from the edge.",
+        "Driver printer tidak melaporkan batas yang tidak dapat dicetak untuk media ini. Atur margin aman di menu Tampilan agar konten tidak terlalu dekat dengan tepi.",
+    ),
+    (
+        "Keeps designs this far from the label's edge. Use it when your printer cuts off the edges but its driver reports no unprintable border. It is remembered for each printer.",
+        "Menjaga desain sejauh ini dari tepi label. Gunakan jika printer Anda memotong tepi tetapi drivernya tidak melaporkan batas yang tidak dapat dicetak. Disimpan untuk setiap printer.",
+    ),
+    ("Logo in the center", "Logo di tengah"),
+    (
+        "A logo hides part of the code. ThermalPrint keeps it small enough, and uses the highest error correction, so phones can still scan it.",
+        "Logo menutupi sebagian kode. ThermalPrint menjaganya cukup kecil dan menggunakan koreksi kesalahan tertinggi, sehingga ponsel tetap dapat memindainya.",
+    ),
+    ("Add logo…", "Tambah logo…"),
+    ("Change logo…", "Ganti logo…"),
+    ("Remove logo", "Hapus logo"),
+    ("Choose a saved logo", "Pilih logo tersimpan"),
+    ("Logo size", "Ukuran logo"),
+    (
+        "The share of the code's width that is cleared for the logo",
+        "Bagian lebar kode yang dikosongkan untuk logo",
+    ),
+    (
+        "Largest size that scans reliably:",
+        "Ukuran terbesar yang tetap terpindai dengan andal:",
+    ),
+    (
+        "Error correction is set to High while a logo is used.",
+        "Koreksi kesalahan diatur ke Tinggi selama logo digunakan.",
+    ),
+    (
+        "The code is small for a logo. Make it at least this wide:",
+        "Kode ini terlalu kecil untuk logo. Buat selebar setidaknya:",
+    ),
+    ("No printer selected", "Belum ada printer yang dipilih"),
+    (
+        "No recent documents yet. Labels you open will appear here.",
+        "Belum ada dokumen terbaru. Label yang Anda buka akan muncul di sini.",
+    ),
+    ("Reviewed", "Sudah ditinjau"),
+    ("Print this label (Ctrl+P)", "Cetak label ini (Ctrl+P)"),
+    ("Add a label first", "Tambahkan label terlebih dahulu"),
+    (
+        "The preview is still being prepared",
+        "Pratinjau masih disiapkan",
+    ),
+    (
+        "The label would be clipped. Adjust the layout",
+        "Label akan terpotong. Sesuaikan tata letaknya",
+    ),
+    (
+        "Tick Reviewed once you have checked the crop",
+        "Centang Sudah ditinjau setelah Anda memeriksa potongan",
+    ),
+    (
+        "Wait for the current operation to finish",
+        "Tunggu hingga operasi saat ini selesai",
+    ),
+    ("Undo", "Urungkan"),
+    ("Dismiss", "Tutup"),
+    ("Watching", "Memantau"),
+    ("Hide this", "Sembunyikan ini"),
+    ("Turn watching back on", "Aktifkan pemantauan lagi"),
+    ("Recent messages", "Pesan terbaru"),
+    ("Show recent messages", "Tampilkan pesan terbaru"),
+    ("Add from Processed…", "Tambah dari Processed…"),
+    (
+        "Keep going if a label fails",
+        "Lanjutkan jika ada label yang gagal",
+    ),
+    ("Open Import & Convert", "Buka Impor & Konversi"),
+    ("Messages", "Pesan"),
+    ("Will print", "Akan dicetak"),
+    (
+        "Labels added from now on count as reviewed, so Print all does not wait for you to check each crop. Turn this on only for labels whose layout you trust.",
+        "Label yang ditambahkan mulai sekarang dianggap sudah ditinjau, sehingga Cetak semua tidak menunggu Anda memeriksa setiap potongan. Aktifkan hanya untuk label yang tata letaknya Anda percayai.",
+    ),
+    (
+        "Choose labels from the Processed folder to print them again",
+        "Pilih label dari folder Processed untuk mencetaknya lagi",
+    ),
+    (
+        "Print all skips a label that fails and continues with the rest. Failed labels stay in the queue.",
+        "Cetak semua melewati label yang gagal dan melanjutkan sisanya. Label yang gagal tetap di antrean.",
+    ),
+    ("Nothing yet", "Belum ada apa-apa"),
+    ("Current printer", "Printer saat ini"),
+    (
+        "Printer for watched labels",
+        "Printer untuk label yang dipantau",
+    ),
+    (
+        "Skip review for automatic crops",
+        "Lewati peninjauan untuk potongan otomatis",
+    ),
+    ("Get ready to print", "Bersiap mencetak"),
+    (
+        "Choose your label printer in Import & Convert",
+        "Pilih printer label Anda di Impor & Konversi",
+    ),
+    (
+        "Add your label printer in your system settings, then reopen the app",
+        "Tambahkan printer label Anda di pengaturan sistem, lalu buka kembali aplikasi",
+    ),
+    (
+        "Choose the label size your printer has loaded",
+        "Pilih ukuran label yang terpasang di printer Anda",
+    ),
+    (
+        "Optional: watch a folder such as Downloads so new labels appear by themselves",
+        "Opsional: pantau folder seperti Unduhan agar label baru muncul dengan sendirinya",
+    ),
+    (
+        "Restore your last queue?",
+        "Pulihkan antrean terakhir Anda?",
+    ),
+    (
+        "Move printed labels to a Processed folder",
+        "Pindahkan label yang sudah dicetak ke folder Processed",
+    ),
+    (
+        "After printing, labels from the watch folder are removed from the queue and moved into a Processed folder inside it. Labels added from elsewhere are not moved.",
+        "Setelah dicetak, label dari folder pantauan dihapus dari antrean dan dipindahkan ke folder Processed di dalamnya. Label yang ditambahkan dari tempat lain tidak dipindahkan.",
+    ),
+    (
+        "Name processed labels by date and recipient",
+        "Beri nama label yang diproses menurut tanggal dan penerima",
+    ),
+    (
+        "Moved labels are renamed to the print date and the ship-to name, such as 2026-12-14_Jane_Doe.pdf. Spaces in the name become underscores. A label whose name cannot be read keeps its own file name.",
+        "Label yang dipindahkan diganti namanya menjadi tanggal cetak dan nama penerima, misalnya 2026-12-14_Jane_Doe.pdf. Spasi pada nama menjadi garis bawah. Label yang namanya tidak dapat dibaca tetap memakai nama file aslinya.",
+    ),
+    ("About ThermalPrint", "Tentang ThermalPrint"),
+    ("Add labels…", "Tambah label…"),
+    ("Advanced driver resolution", "Resolusi driver lanjutan"),
+    ("Copies", "Salinan"),
+    ("Height", "Tinggi"),
+    ("Width", "Lebar"),
+    ("W", "L"),
+    ("H", "T"),
+    (
+        "Import PDF or image labels (Ctrl+O)",
+        "Impor label PDF atau gambar (Ctrl+O)",
+    ),
+    ("Printing service: CUPS", "Layanan cetak: CUPS"),
+    (
+        "Refresh available CUPS printers",
+        "Muat ulang printer CUPS yang tersedia",
+    ),
+    ("Rendering DPI", "DPI rendering"),
+    ("Save", "Simpan"),
+    ("Serial variable", "Variabel nomor seri"),
+    (
+        "Swap label width and height",
+        "Tukar lebar dan tinggi label",
+    ),
+    ("Swap portrait / landscape", "Tukar potret / lanskap"),
+    ("Templates", "Templat"),
+    ("Zoom in", "Perbesar"),
+    ("Zoom out", "Perkecil"),
+    (
+        "A successful submission means CUPS accepted the job; check physical output and barcode readability.",
+        "Pengiriman yang berhasil berarti CUPS menerima pekerjaan tersebut; periksa hasil cetak fisik dan keterbacaan barcode.",
+    ),
+    ("Actual size", "Ukuran sebenarnya"),
+    (
+        "Add new PDF and image labels automatically when they appear in a folder, such as Downloads. Files already there when you turn this on are ignored; labels saved while ThermalPrint is closed are added when it opens.",
+        "Tambahkan label PDF dan gambar baru secara otomatis saat muncul di folder, seperti Unduhan. File yang sudah ada saat Anda mengaktifkannya diabaikan; label yang disimpan saat ThermalPrint ditutup ditambahkan saat aplikasi dibuka.",
+    ),
+    ("Alignment", "Perataan"),
+    ("Back", "Kembali"),
+    ("Backward", "Mundur"),
+    ("Barcode or QR code content", "Isi barcode atau kode QR"),
+    (
+        "Black-and-white threshold (advanced)",
+        "Ambang hitam-putih (lanjutan)",
+    ),
+    ("Bold", "Tebal"),
+    ("Cancel", "Batal"),
+    ("Center", "Tengah"),
+    ("Check CUPS job status", "Periksa status pekerjaan CUPS"),
+    (
+        "Check jobs submitted to the selected CUPS printer",
+        "Periksa pekerjaan yang dikirim ke printer CUPS terpilih",
+    ),
+    (
+        "Check jobs submitted to the selected printer",
+        "Periksa pekerjaan yang dikirim ke printer terpilih",
+    ),
+    (
+        "Check the original crop, then confirm it in the left panel.",
+        "Periksa potongan asli, lalu konfirmasikan di panel kiri.",
+    ),
+    (
+        "Choose a printer in Print Center first.",
+        "Pilih printer di Pusat Cetak terlebih dahulu.",
+    ),
+    (
+        "Choose a printer in Print Center to print this design. Export is available without a printer.",
+        "Pilih printer di Pusat Cetak untuk mencetak desain ini. Ekspor tersedia tanpa printer.",
+    ),
+    ("Choose folder…", "Pilih folder…"),
+    ("Clear", "Bersihkan"),
+    ("Clear history", "Hapus riwayat"),
+    ("Close", "Tutup"),
+    ("Copy version information", "Salin informasi versi"),
+    ("Credits and license", "Kredit dan lisensi"),
+    ("Custom scale", "Skala kustom"),
+    (
+        "Default processing preserves tones. Thresholding can damage fine barcode detail.",
+        "Pemrosesan bawaan mempertahankan gradasi warna. Ambang dapat merusak detail halus barcode.",
+    ),
+    ("Delete", "Hapus"),
+    ("Delete all selected objects", "Hapus semua objek terpilih"),
+    ("Delete selected", "Hapus yang dipilih"),
+    ("Delete selected objects", "Hapus objek terpilih"),
+    (
+        "Design a custom label or prepare a downloaded shipping label.",
+        "Desain label kustom atau siapkan label pengiriman yang sudah diunduh.",
+    ),
+    (
+        "Design and prepare thermal labels for Linux.",
+        "Desain dan siapkan label termal untuk Linux.",
+    ),
+    (
+        "Design and prepare thermal labels for macOS.",
+        "Desain dan siapkan label termal untuk macOS.",
+    ),
+    ("Discard", "Buang"),
+    (
+        "Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.",
+        "Seret untuk menggambar. Seret di dalam untuk memindahkan; seret sudut untuk mengubah ukuran. Koordinat potongan mengacu pada halaman asli.",
+    ),
+    (
+        "Drag to move · square to resize · circle to rotate · Shift: 15°",
+        "Seret untuk memindahkan · kotak: ubah ukuran · lingkaran: putar · Shift: 15°",
+    ),
+    (
+        "Drag to rotate freely. Hold Shift to snap to 15°.",
+        "Seret untuk memutar bebas. Tahan Shift untuk menyesuaikan ke kelipatan 15°.",
+    ),
+    ("Driver default resolution", "Resolusi bawaan driver"),
+    (
+        "Drop PDFs or images to build a print queue",
+        "Letakkan PDF atau gambar untuk membuat antrean cetak",
+    ),
+    (
+        "Drop a downloaded label anywhere.",
+        "Letakkan label yang sudah diunduh di mana saja.",
+    ),
+    ("Duplicate", "Duplikat"),
+    (
+        "Duplicate selected objects (Ctrl+D)",
+        "Duplikat objek terpilih (Ctrl+D)",
+    ),
+    (
+        "Embedded image. Resize with W/H or the canvas handle.",
+        "Gambar tersemat. Ubah ukuran dengan L/T atau pegangan kanvas.",
+    ),
+    (
+        "Enter your real product code or reference",
+        "Masukkan kode produk atau referensi Anda yang sebenarnya",
+    ),
+    (
+        "Every row is checked first; nothing prints if a row has a problem.",
+        "Setiap baris diperiksa terlebih dahulu; tidak ada yang dicetak jika ada baris yang bermasalah.",
+    ),
+    ("Explore ThermalPrint", "Jelajahi ThermalPrint"),
+    ("Export", "Ekspor"),
+    (
+        "Export the prepared label as PDF",
+        "Ekspor label yang sudah disiapkan sebagai PDF",
+    ),
+    (
+        "Export the prepared label as PNG",
+        "Ekspor label yang sudah disiapkan sebagai PNG",
+    ),
+    ("File", "File"),
+    ("Filled", "Terisi"),
+    (
+        "Fit label to canvas and reset panning",
+        "Paskan label ke kanvas dan atur ulang geseran",
+    ),
+    (
+        "Fit label to the preview area",
+        "Paskan label ke area pratinjau",
+    ),
+    ("Fit within paper", "Paskan dalam kertas"),
+    ("Focus canvas", "Fokuskan kanvas"),
+    ("Font size in points", "Ukuran font dalam poin"),
+    ("Forward", "Maju"),
+    (
+        "From any marketplace or carrier. No account needed.",
+        "Dari marketplace atau kurir mana pun. Tanpa perlu akun.",
+    ),
+    (
+        "Hide navigation and properties to expand the canvas",
+        "Sembunyikan navigasi dan properti untuk memperluas kanvas",
+    ),
+    ("Horizontal", "Horizontal"),
+    (
+        "Horizontal print offset in millimeters",
+        "Offset cetak horizontal dalam milimeter",
+    ),
+    (
+        "I checked the crop and barcode edges",
+        "Saya sudah memeriksa potongan dan tepi barcode",
+    ),
+    (
+        "If the loaded paper matches the printer media, match the output below. Otherwise select media that matches the label size you want.",
+        "Jika kertas yang terpasang sesuai dengan media printer, samakan output di bawah ini. Jika tidak, pilih media yang sesuai dengan ukuran label yang Anda inginkan.",
+    ),
+    (
+        "If the loaded paper matches the printer media, use the button below. To keep the current label size, choose matching media in Print Center instead.",
+        "Jika kertas yang terpasang sesuai dengan media printer, gunakan tombol di bawah ini. Untuk mempertahankan ukuran label saat ini, pilih media yang sesuai di Pusat Cetak.",
+    ),
+    ("Job status", "Status pekerjaan"),
+    ("Label", "Label"),
+    (
+        "Label height in millimeters",
+        "Tinggi label dalam milimeter",
+    ),
+    ("Label name", "Nama label"),
+    (
+        "Label setup (no selection)",
+        "Pengaturan label (tanpa pilihan)",
+    ),
+    ("Label stock", "Stok label"),
+    ("Label width in millimeters", "Lebar label dalam milimeter"),
+    ("Labels, ready to go.", "Label, siap digunakan."),
+    ("Left", "Kiri"),
+    ("MIT License", "Lisensi MIT"),
+    ("Main menu", "Menu utama"),
+    (
+        "Match label to printer media",
+        "Sesuaikan label dengan media printer",
+    ),
+    (
+        "Match output to printer media",
+        "Sesuaikan output dengan media printer",
+    ),
+    ("More from the author", "Karya lain dari pembuat"),
+    (
+        "Move label earlier in the print queue",
+        "Majukan label dalam antrean cetak",
+    ),
+    (
+        "Move label later in the print queue",
+        "Mundurkan label dalam antrean cetak",
+    ),
+    (
+        "Move object one layer backward",
+        "Pindahkan objek satu lapis ke belakang",
+    ),
+    (
+        "Move object one layer forward",
+        "Pindahkan objek satu lapis ke depan",
+    ),
+    ("New label", "Label baru"),
+    ("No folder chosen", "Belum ada folder yang dipilih"),
+    (
+        "No printer selected. Export is available without a printer.",
+        "Belum ada printer yang dipilih. Ekspor tersedia tanpa printer.",
+    ),
+    ("Object", "Objek"),
+    (
+        "Object height in millimeters",
+        "Tinggi objek dalam milimeter",
+    ),
+    (
+        "Object horizontal position in millimeters",
+        "Posisi horizontal objek dalam milimeter",
+    ),
+    ("Object text", "Teks objek"),
+    (
+        "Object vertical position in millimeters",
+        "Posisi vertikal objek dalam milimeter",
+    ),
+    ("Object width in millimeters", "Lebar objek dalam milimeter"),
+    ("Open", "Buka"),
+    ("Open a saved label design", "Buka desain label tersimpan"),
+    ("Open import queue", "Buka antrean impor"),
+    (
+        "Open imported labels for review",
+        "Buka label yang diimpor untuk ditinjau",
+    ),
+    (
+        "Open this label for review",
+        "Buka label ini untuk ditinjau",
+    ),
+    ("Original / crop", "Asli / potongan"),
+    ("Output label proportions", "Proporsi label output"),
+    ("Output label size", "Ukuran label output"),
+    ("Output settings", "Pengaturan output"),
+    ("Page", "Halaman"),
+    ("Prepare your label", "Siapkan label Anda"),
+    ("Preview row", "Baris pratinjau"),
+    ("Preview row number", "Nomor baris pratinjau"),
+    (
+        "Preview the final label as it will print",
+        "Pratinjau label akhir seperti yang akan dicetak",
+    ),
+    ("Print", "Cetak"),
+    ("Print Center", "Pusat Cetak"),
+    ("Print alignment test", "Cetak uji perataan"),
+    ("Print label   Ctrl+P", "Cetak label   Ctrl+P"),
+    (
+        "Print label using the selected printer",
+        "Cetak label menggunakan printer terpilih",
+    ),
+    (
+        "Print one label per row of a spreadsheet, filling ${column} placeholders",
+        "Cetak satu label per baris spreadsheet, dengan mengisi placeholder ${column}",
+    ),
+    ("Print using raw ZPL", "Cetak menggunakan ZPL mentah"),
+    ("Printer & media", "Printer & media"),
+    ("Printer queue", "Antrean printer"),
+    ("Printer resolution", "Resolusi printer"),
+    ("Printer status", "Status printer"),
+    ("Printing terms", "Istilah pencetakan"),
+    (
+        "Prints a ruler label with a 1 mm border so you can measure the offset",
+        "Mencetak label penggaris dengan bingkai 1 mm agar Anda dapat mengukur offset",
+    ),
+    ("Properties", "Properti"),
+    ("Properties panel", "Panel properti"),
+    (
+        "Put ${column} placeholders in text, barcode, and QR content. Each row of your spreadsheet becomes one label.",
+        "Letakkan placeholder ${column} di teks, barcode, dan isi QR. Setiap baris spreadsheet Anda menjadi satu label.",
+    ),
+    ("QR code content", "Isi kode QR"),
+    ("QR content", "Isi QR"),
+    ("Queue & diagnostics", "Antrean & diagnostik"),
+    ("Quit", "Keluar"),
+    (
+        "Raw ZPL: verify printer compatibility and loaded label size.",
+        "ZPL mentah: pastikan printer kompatibel dan ukuran label yang terpasang sesuai.",
+    ),
+    ("Recent documents", "Dokumen terbaru"),
+    ("Recent prints", "Cetakan terbaru"),
+    ("Redo (Ctrl+Y)", "Ulangi (Ctrl+Y)"),
+    ("Refresh printers", "Muat ulang printer"),
+    (
+        "Remove this label from the import queue",
+        "Hapus label ini dari antrean impor",
+    ),
+    (
+        "Requires a ZPL-compatible printer and raw CUPS queue.",
+        "Memerlukan printer yang kompatibel dengan ZPL dan antrean CUPS mentah.",
+    ),
+    ("Reset offset", "Atur ulang offset"),
+    (
+        "Reset the crop to use the entire original page",
+        "Atur ulang potongan agar memakai seluruh halaman asli",
+    ),
+    ("Reset to entire page", "Atur ulang ke seluruh halaman"),
+    ("Right", "Kanan"),
+    ("Rotate", "Putar"),
+    ("Rotation", "Rotasi"),
+    ("Save as…", "Simpan sebagai…"),
+    ("Save changes?", "Simpan perubahan?"),
+    ("Save design (Ctrl+S)", "Simpan desain (Ctrl+S)"),
+    (
+        "Save your changes to keep them, or discard them to continue.",
+        "Simpan perubahan Anda untuk mempertahankannya, atau buang untuk melanjutkan.",
+    ),
+    ("Select an object on the canvas.", "Pilih objek di kanvas."),
+    ("Select label object", "Pilih objek label"),
+    (
+        "Select printer media in Print Center before printing.",
+        "Pilih media printer di Pusat Cetak sebelum mencetak.",
+    ),
+    (
+        "Set the canvas dimensions to the selected printer stock. Object sizes and positions are preserved; Ctrl+Z undoes this change.",
+        "Atur ukuran kanvas sesuai stok printer terpilih. Ukuran dan posisi objek dipertahankan; Ctrl+Z membatalkan perubahan ini.",
+    ),
+    (
+        "Set up your printer and check your next print run.",
+        "Atur printer Anda dan periksa pencetakan berikutnya.",
+    ),
+    (
+        "Settings above are remembered for each printer. Use the offset if labels print slightly off-center.",
+        "Pengaturan di atas disimpan untuk setiap printer. Gunakan offset jika label tercetak sedikit tidak di tengah.",
+    ),
+    (
+        "Shape stroke width in millimeters",
+        "Lebar garis bentuk dalam milimeter",
+    ),
+    (
+        "Shift-click to select multiple objects. Use Ctrl+C/V, Ctrl+D, Delete, Ctrl+Z/Y.",
+        "Shift-klik untuk memilih beberapa objek. Gunakan Ctrl+C/V, Ctrl+D, Delete, Ctrl+Z/Y.",
+    ),
+    ("Show grid", "Tampilkan kisi"),
+    ("Show value below bars", "Tampilkan nilai di bawah batang"),
+    ("Snap to grid", "Tempelkan ke kisi"),
+    (
+        "Text · ${date} and ${serial} are dynamic",
+        "Teks · ${date} dan ${serial} bersifat dinamis",
+    ),
+    ("Thermal label", "Label termal"),
+    (
+        "These dimensions control the output and stock preview. Match them to the printer media size above.",
+        "Ukuran ini mengatur output dan pratinjau stok. Sesuaikan dengan ukuran media printer di atas.",
+    ),
+    (
+        "This row cannot be previewed. Printing will report the problem.",
+        "Baris ini tidak dapat dipratinjau. Pencetakan akan melaporkan masalahnya.",
+    ),
+    ("Undo (Ctrl+Z)", "Urungkan (Ctrl+Z)"),
+    (
+        "Update the output width and height to match the selected printer stock",
+        "Perbarui lebar dan tinggi output agar sesuai dengan stok printer terpilih",
+    ),
+    ("Vertical", "Vertikal"),
+    (
+        "Vertical print offset in millimeters",
+        "Offset cetak vertikal dalam milimeter",
+    ),
+    ("View", "Tampilan"),
+    (
+        "View the next label (Alt+Right)",
+        "Lihat label berikutnya (Alt+Kanan)",
+    ),
+    (
+        "View the original document and adjust the crop",
+        "Lihat dokumen asli dan sesuaikan potongan",
+    ),
+    (
+        "View the previous label (Alt+Left)",
+        "Lihat label sebelumnya (Alt+Kiri)",
+    ),
+    ("WORKSPACE", "RUANG KERJA"),
+    ("Watch a folder", "Pantau folder"),
+    ("Watch for new labels", "Pantau label baru"),
+    (
+        "Your label has unsaved changes.",
+        "Label Anda memiliki perubahan yang belum disimpan.",
+    ),
+    ("Your label workspace", "Ruang kerja label Anda"),
+    ("Home", "Beranda"),
+    ("Label Designer", "Desainer Label"),
+    ("Import & Convert", "Impor & Konversi"),
+    (
+        "Open your workspace and label templates",
+        "Buka ruang kerja dan templat label Anda",
+    ),
+    (
+        "Create and edit a custom label",
+        "Buat dan edit label kustom",
+    ),
+    (
+        "Import, crop, and prepare existing labels",
+        "Impor, potong, dan siapkan label yang sudah ada",
+    ),
+    (
+        "Configure printer, stock, and queue settings",
+        "Konfigurasikan printer, stok, dan pengaturan antrean",
+    ),
+    ("Create a label", "Buat label"),
+    (
+        "Build something of your own",
+        "Buat sesuatu milik Anda sendiri",
+    ),
+    (
+        "Add text, shapes, barcodes and QR codes to a precisely sized canvas.",
+        "Tambahkan teks, bentuk, barcode, dan kode QR ke kanvas berukuran presisi.",
+    ),
+    ("Create new label", "Buat label baru"),
+    ("Import & convert", "Impor & konversi"),
+    (
+        "Get existing labels ready to print",
+        "Siapkan label yang sudah ada untuk dicetak",
+    ),
+    (
+        "Open PDFs or images, remove instructions, review crops, then print in order.",
+        "Buka PDF atau gambar, hapus instruksi, tinjau potongan, lalu cetak secara berurutan.",
+    ),
+    ("Open existing labels", "Buka label yang sudah ada"),
+    ("Project & source code", "Proyek & kode sumber"),
+    (
+        "Documentation, releases, and source",
+        "Dokumentasi, rilis, dan kode sumber",
+    ),
+    ("Report an issue", "Laporkan masalah"),
+    (
+        "Share a bug or suggest an improvement",
+        "Bagikan bug atau sarankan perbaikan",
+    ),
+    ("Created by", "Dibuat oleh"),
+    (
+        "Free to use, modify, and share",
+        "Gratis untuk digunakan, diubah, dan dibagikan",
+    ),
+    ("Thermal labels", "Label termal"),
+    ("Linux app", "Aplikasi Linux"),
+    ("macOS app", "Aplikasi macOS"),
+    ("Check for updates", "Periksa pembaruan"),
+    (
+        "Once a day, look on GitHub for a newer version of ThermalPrint",
+        "Sekali sehari, cari versi ThermalPrint yang lebih baru di GitHub",
+    ),
+    ("Version {version} is available", "Versi {version} tersedia"),
+    (
+        "Open the download page for the new version",
+        "Buka halaman unduhan versi baru",
+    ),
+    ("Open source", "Sumber terbuka"),
+    ("Version copied", "Versi disalin"),
+    (
+        "Power tools for your desktop",
+        "Alat canggih untuk desktop Anda",
+    ),
+    ("Battery health for GNOME", "Kesehatan baterai untuk GNOME"),
+    ("Version", "Versi"),
+    ("Preparing", "Menyiapkan"),
+    (
+        "Wait for the current operation to finish.",
+        "Tunggu hingga operasi saat ini selesai.",
+    ),
+    ("Add a label", "Tambahkan label"),
+    (
+        "Import a PDF or image to start preparing a print.",
+        "Impor PDF atau gambar untuk mulai menyiapkan cetakan.",
+    ),
+    ("Adjust the layout", "Sesuaikan tata letak"),
+    (
+        "The label would be clipped. Use Fit within paper or change the output dimensions.",
+        "Label akan terpotong. Gunakan Paskan dalam kertas atau ubah ukuran output.",
+    ),
+    ("Review the crop", "Tinjau potongan"),
+    (
+        "Check the original crop and barcode edges, then confirm the review in Extract.",
+        "Periksa potongan asli dan tepi barcode, lalu konfirmasikan peninjauan di Ekstrak.",
+    ),
+    ("Preparing preview", "Menyiapkan pratinjau"),
+    (
+        "The label preview is being generated.",
+        "Pratinjau label sedang dibuat.",
+    ),
+    ("Choose a printer", "Pilih printer"),
+    (
+        "Select an available printer before printing. You can still export a prepared label.",
+        "Pilih printer yang tersedia sebelum mencetak. Anda tetap dapat mengekspor label yang sudah disiapkan.",
+    ),
+    ("Choose printer media", "Pilih media printer"),
+    (
+        "Select a supported media size that matches the loaded labels.",
+        "Pilih ukuran media yang didukung dan sesuai dengan label yang terpasang.",
+    ),
+    (
+        "Label size differs from printer media",
+        "Ukuran label berbeda dari media printer",
+    ),
+    ("Ready to submit", "Siap dikirim"),
+    ("Printer configured", "Printer sudah dikonfigurasi"),
+    ("Verify the loaded stock", "Periksa stok yang terpasang"),
+    (
+        "The driver does not report dimensions for this media. Check that the loaded labels match the output size.",
+        "Driver tidak melaporkan ukuran untuk media ini. Pastikan label yang terpasang sesuai dengan ukuran output.",
+    ),
+    (
+        "Crop reviewed and output prepared. Check the loaded stock before printing.",
+        "Potongan sudah ditinjau dan output sudah disiapkan. Periksa stok yang terpasang sebelum mencetak.",
+    ),
+    (
+        "Media matches the output dimensions. Import or design a label to print.",
+        "Media sesuai dengan ukuran output. Impor atau desain label untuk dicetak.",
+    ),
+    ("Blank custom", "Kosong kustom"),
+    ("Shipping 4 × 6", "Pengiriman 4 × 6"),
+    ("Return address", "Alamat pengirim"),
+    ("Product barcode", "Barcode produk"),
+    ("Inventory", "Inventaris"),
+    ("QR code", "Kode QR"),
+    ("Asset tracking", "Pelacakan aset"),
+    ("Shelf", "Rak"),
+    ("Price tag", "Label harga"),
+    ("Name label", "Label nama"),
+    ("Fragile", "Mudah pecah"),
+    ("Help", "Bantuan"),
+    ("Help & Manual", "Bantuan & Manual"),
+    ("Tray icon restored", "Ikon baki dipulihkan"),
+    (
+        "Open the user manual in your browser (F1)",
+        "Buka manual pengguna di browser Anda (F1)",
+    ),
+    ("Save as template…", "Simpan sebagai templat…"),
+    (
+        "Keep this design in your Templates menu, named after the label",
+        "Simpan desain ini di menu Templat, dengan nama sesuai label",
+    ),
+    ("Smart guides", "Panduan pintar"),
+    (
+        "Snap to other objects' edges and centers while dragging",
+        "Tempelkan ke tepi dan titik tengah objek lain saat menyeret",
+    ),
+    ("Show printable area", "Tampilkan area cetak"),
+    (
+        "Shade the border your printer cannot print on",
+        "Arsir batas yang tidak dapat dicetak oleh printer Anda",
+    ),
+    (
+        "These objects reach into the printer's unprintable border and may be cut off:",
+        "Objek berikut masuk ke batas printer yang tidak dapat dicetak dan mungkin terpotong:",
+    ),
+    ("Your templates", "Templat Anda"),
+    ("Remove this template", "Hapus templat ini"),
+    ("Grid size", "Ukuran kisi"),
+    ("Grid size in millimeters", "Ukuran kisi dalam milimeter"),
+    ("Align", "Ratakan"),
+    ("Distribute evenly", "Distribusikan merata"),
+    ("Center on label", "Tengahkan pada label"),
+    ("Lock all", "Kunci semua"),
+    ("Unlock all", "Buka kunci semua"),
+    ("Rotate 90°", "Putar 90°"),
+    (
+        "Turn the object a quarter turn clockwise",
+        "Putar objek seperempat putaran searah jarum jam",
+    ),
+    ("Flip horizontally", "Balik horizontal"),
+    ("Flip vertically", "Balik vertikal"),
+    ("Lock position and size", "Kunci posisi dan ukuran"),
+    ("Italic", "Miring"),
+    ("Inverse", "Terbalik"),
+    ("White letters on a black box", "Huruf putih di kotak hitam"),
+    ("Wrap long lines", "Bungkus baris panjang"),
+    ("Shrink to fit the box", "Perkecil agar muat di kotak"),
+    ("Line spacing", "Spasi baris"),
+    ("Line spacing multiplier", "Pengali spasi baris"),
+    ("Text size", "Ukuran teks"),
+    (
+        "Readable text size in points",
+        "Ukuran teks yang terbaca dalam poin",
+    ),
+    ("Text above the bars", "Teks di atas batang"),
+    ("QR error correction level", "Tingkat koreksi kesalahan QR"),
+    ("Contrast", "Kontras"),
+    ("Image contrast in percent", "Kontras gambar dalam persen"),
+    ("Cut-off", "Batas"),
+    (
+        "Pixels darker than this print black",
+        "Piksel yang lebih gelap dari ini dicetak hitam",
+    ),
+    ("Invert black and white", "Balik hitam dan putih"),
+    ("Reset image adjustments", "Atur ulang penyesuaian gambar"),
+    (
+        "Spacing of the guide grid. Snapping moves in steps of a fifth of it.",
+        "Jarak kisi panduan. Penempelan bergerak dengan langkah seperlimanya.",
+    ),
+    (
+        "A locked object cannot be moved, resized, rotated, or deleted from the canvas",
+        "Objek yang terkunci tidak dapat dipindahkan, diubah ukurannya, diputar, atau dihapus dari kanvas",
+    ),
+    (
+        "Break lines at spaces so they fit the box width",
+        "Pisahkan baris pada spasi agar muat dalam lebar kotak",
+    ),
+    (
+        "Make the text smaller until all of it fits inside the box",
+        "Perkecil teks hingga semuanya muat di dalam kotak",
+    ),
+    (
+        "More error correction survives more damage but makes a denser code",
+        "Koreksi kesalahan yang lebih tinggi lebih tahan kerusakan tetapi membuat kode lebih padat",
+    ),
+    (
+        "How the image is reduced to black and white",
+        "Cara gambar diubah menjadi hitam putih",
+    ),
+    ("Align left", "Rata kiri"),
+    ("Align center", "Rata tengah"),
+    ("Align right", "Rata kanan"),
+    ("Align top", "Rata atas"),
+    ("Align middle", "Rata tengah vertikal"),
+    ("Align bottom", "Rata bawah"),
+    ("Distribute horizontally", "Distribusikan horizontal"),
+    ("Distribute vertically", "Distribusikan vertikal"),
+    (
+        "Center horizontally on label",
+        "Tengahkan horizontal pada label",
+    ),
+    (
+        "Center vertically on label",
+        "Tengahkan vertikal pada label",
+    ),
+    ("Lock all selected objects", "Kunci semua objek terpilih"),
+    (
+        "Unlock all selected objects",
+        "Buka kunci semua objek terpilih",
+    ),
+    (
+        "Return the image mode, contrast, and cut-off to their defaults",
+        "Kembalikan mode gambar, kontras, dan batas ke bawaan",
+    ),
+    ("Website", "Situs web"),
+    ("Wi-Fi", "Wi-Fi"),
+    ("Contact card", "Kartu kontak"),
+    ("Email", "Email"),
+    ("Phone number", "Nomor telepon"),
+    ("Build the content", "Susun isinya"),
+    ("Kind of QR content", "Jenis isi QR"),
+    ("Web address", "Alamat web"),
+    ("Network name", "Nama jaringan"),
+    ("Password", "Kata sandi"),
+    ("WPA / WPA2", "WPA / WPA2"),
+    ("WEP", "WEP"),
+    ("No password", "Tanpa kata sandi"),
+    ("Hidden network", "Jaringan tersembunyi"),
+    ("Name", "Nama"),
+    ("Organization", "Organisasi"),
+    ("Phone", "Telepon"),
+    ("Email address", "Alamat email"),
+    ("Address", "Alamat"),
+    ("Subject", "Subjek"),
+    ("Message", "Pesan"),
+    ("Use this content", "Gunakan isi ini"),
+    (
+        "Replace the QR content with what you entered",
+        "Ganti isi QR dengan yang Anda masukkan",
+    ),
+    (
+        "Unsaved changes from your last session were found:",
+        "Ditemukan perubahan yang belum disimpan dari sesi terakhir Anda:",
+    ),
+    ("Restore", "Pulihkan"),
+    (
+        "Reopen the design from your last session as an unsaved copy",
+        "Buka kembali desain dari sesi terakhir Anda sebagai salinan yang belum disimpan",
+    ),
+    ("Delete the recovered copy", "Hapus salinan yang dipulihkan"),
+    ("Template gallery", "Galeri templat"),
+    ("Search", "Cari"),
+    ("Search templates", "Cari templat"),
+    (
+        "Nothing saved yet. Use File → Save as template… to add one.",
+        "Belum ada yang disimpan. Gunakan File → Simpan sebagai templat… untuk menambahkannya.",
+    ),
+    ("Print on a sheet", "Cetak di lembar"),
+    ("Paper", "Kertas"),
+    ("Resolution", "Resolusi"),
+    ("Columns", "Kolom"),
+    ("Rows", "Baris"),
+    ("Page margin", "Margin halaman"),
+    (
+        "Page margin in millimeters",
+        "Margin halaman dalam milimeter",
+    ),
+    ("How many labels", "Berapa label"),
+    ("Number of labels", "Jumlah label"),
+    ("Fit as many as possible", "Muatkan sebanyak mungkin"),
+    (
+        "Choose the most columns and rows of this label size that fit the page",
+        "Pilih jumlah kolom dan baris terbanyak dengan ukuran label ini yang muat di halaman",
+    ),
+    (
+        "The selected printer does not list this paper. You can still save a PDF.",
+        "Printer terpilih tidak mencantumkan kertas ini. Anda tetap dapat menyimpan PDF.",
+    ),
+    ("Save as PDF", "Simpan sebagai PDF"),
+    (
+        "Save the sheet as a PDF file",
+        "Simpan lembar sebagai file PDF",
+    ),
+    ("Print sheet", "Cetak lembar"),
+    (
+        "Send the sheet to the selected printer",
+        "Kirim lembar ke printer terpilih",
+    ),
+    ("labels per page", "label per halaman"),
+    ("page", "halaman"),
+    ("pages", "halaman"),
+    ("Print a number range", "Cetak rentang nomor"),
+    (
+        "Put ${serial} in text, barcode, or QR content. Use ${serial:4} for numbers padded with zeros, like 0007. Add a prefix by typing it before the number, for example INV-${serial:4}.",
+        "Letakkan ${serial} di teks, barcode, atau isi QR. Gunakan ${serial:4} untuk angka dengan nol di depan, seperti 0007. Tambahkan awalan dengan mengetiknya sebelum nomor, misalnya INV-${serial:4}.",
+    ),
+    ("First number", "Nomor pertama"),
+    ("Step", "Langkah"),
+    ("Step between numbers", "Langkah antar nomor"),
+    ("Serials", "Nomor seri"),
+    (
+        "This design has no ${serial} yet, so every label would be the same.",
+        "Desain ini belum memiliki ${serial}, sehingga setiap label akan sama.",
+    ),
+    ("Print labels:", "Cetak label:"),
+    (
+        "Every label is checked first; nothing prints if one has a problem.",
+        "Setiap label diperiksa terlebih dahulu; tidak ada yang dicetak jika salah satunya bermasalah.",
+    ),
+    ("Template gallery…", "Galeri templat…"),
+    (
+        "Browse the built-in templates and your own with previews",
+        "Jelajahi templat bawaan dan templat Anda sendiri dengan pratinjau",
+    ),
+    ("Print on a sheet…", "Cetak di lembar…"),
+    ("Print a number range…", "Cetak rentang nomor…"),
+    (
+        "Print labels numbered by ${serial} with a start, step, and count",
+        "Cetak label bernomor ${serial} dengan awal, langkah, dan jumlah",
+    ),
+    ("Address book", "Buku alamat"),
+    (
+        "Nothing saved yet. Select a text object and choose Save to address book.",
+        "Belum ada yang disimpan. Pilih objek teks lalu pilih Simpan ke buku alamat.",
+    ),
+    ("Remove this address", "Hapus alamat ini"),
+    ("Symbols", "Simbol"),
+    ("Your logos", "Logo Anda"),
+    ("Remove this logo", "Hapus logo ini"),
+    ("Symbols and logos", "Simbol dan logo"),
+    (
+        "Auto-length (continuous roll)",
+        "Panjang otomatis (gulungan kontinu)",
+    ),
+    (
+        "Print only as long as the content needs, plus a bottom margin. Use it with continuous label rolls.",
+        "Cetak hanya sepanjang yang dibutuhkan konten, ditambah margin bawah. Gunakan dengan gulungan label kontinu.",
+    ),
+    ("Bottom margin", "Margin bawah"),
+    (
+        "Bottom margin in millimeters",
+        "Margin bawah dalam milimeter",
+    ),
+    ("Printed length", "Panjang cetak"),
+    ("Save to address book", "Simpan ke buku alamat"),
+    (
+        "Keep this text, named after its first line, in your address book",
+        "Simpan teks ini, dengan nama sesuai baris pertamanya, di buku alamat Anda",
+    ),
+    ("Font", "Font"),
+    (
+        "This font is not installed on this computer, so the built-in font is used.",
+        "Font ini tidak terinstal di komputer ini, sehingga font bawaan yang digunakan.",
+    ),
+    (
+        "Add a font from a .ttf or .otf file",
+        "Tambahkan font dari file .ttf atau .otf",
+    ),
+    ("Save as logo", "Simpan sebagai logo"),
+    (
+        "Keep this image under Symbols and logos so you can add it to any label",
+        "Simpan gambar ini di Simbol dan logo agar dapat ditambahkan ke label mana pun",
+    ),
+    ("Prints as", "Dicetak sebagai"),
+    ("SSCC helper", "Pembantu SSCC"),
+    (
+        "An SSCC numbers one pallet or parcel: extension digit, your GS1 company prefix, and a serial reference. The check digit is added for you.",
+        "SSCC memberi nomor pada satu palet atau paket: digit ekstensi, prefiks perusahaan GS1 Anda, dan referensi seri. Digit pemeriksa ditambahkan untuk Anda.",
+    ),
+    ("Extension digit", "Digit ekstensi"),
+    ("Company prefix", "Prefiks perusahaan"),
+    ("Serial reference", "Referensi seri"),
+    ("Use this SSCC", "Gunakan SSCC ini"),
+    (
+        "Replace the barcode content with (00) and the SSCC",
+        "Ganti isi barcode dengan (00) dan SSCC",
+    ),
+    (
+        "The logistics barcode for pallets and cartons. Type GS1 data such as (01)09506000134352(10)LOT7.",
+        "Barcode logistik untuk palet dan karton. Ketik data GS1 seperti (01)09506000134352(10)LOT7.",
+    ),
+    (
+        "A small square symbol for GS1 data such as (01)09506000134352(10)LOT7. Put a batch or serial last.",
+        "Simbol persegi kecil untuk data GS1 seperti (01)09506000134352(10)LOT7. Letakkan batch atau nomor seri di akhir.",
+    ),
+    ("Rotate 90° when printing", "Putar 90° saat mencetak"),
+    (
+        "For wide content: design the label turned on its side so the text reads straight, and it is rotated 90° when it prints, to fit the label stock as loaded.",
+        "Untuk konten lebar: desain label dalam posisi menyamping agar teks terbaca lurus, lalu label diputar 90° saat dicetak agar sesuai dengan stok label yang terpasang.",
+    ),
+    (
+        "Rotated 90° counterclockwise to print on",
+        "Diputar 90° berlawanan arah jarum jam saat dicetak",
+    ),
+    (
+        "Rotated 90° clockwise to print on",
+        "Diputar 90° searah jarum jam saat dicetak",
+    ),
+    ("Rotate the other way", "Putar ke arah lain"),
+    (
+        "Which way the design faces on the printed label. Check “As printed” beside the canvas.",
+        "Arah hadap desain pada label yang dicetak. Periksa “Seperti dicetak” di samping kanvas.",
+    ),
+    (
+        "Not available with rotated printing.",
+        "Tidak tersedia dengan pencetakan berputar.",
+    ),
+    ("Rotated printing.", "Pencetakan berputar."),
+    (
+        "You are designing the label on its side. When it prints, it is rotated 90° counterclockwise to fit",
+        "Anda mendesain label dalam posisi menyamping. Saat dicetak, label diputar 90° berlawanan arah jarum jam agar muat",
+    ),
+    (
+        "You are designing the label on its side. When it prints, it is rotated 90° clockwise to fit",
+        "Anda mendesain label dalam posisi menyamping. Saat dicetak, label diputar 90° searah jarum jam agar muat",
+    ),
+    (
+        "See “As printed” in the corner.",
+        "Lihat “Seperti dicetak” di sudut.",
+    ),
+    ("As printed", "Seperti dicetak"),
+    (
+        "Rotated printing: Print rotates it 90° to fit",
+        "Pencetakan berputar: Cetak memutarnya 90° agar muat",
+    ),
+    ("Default (DejaVu Sans)", "Bawaan (DejaVu Sans)"),
+    (
+        "Built in · prints the same everywhere",
+        "Bawaan · tercetak sama di mana saja",
+    ),
+    ("Your fonts", "Font Anda"),
+    ("On this computer", "Di komputer ini"),
+    ("Search fonts", "Cari font"),
+    ("No fonts match.", "Tidak ada font yang cocok."),
+    (
+        "This font has no bold style. Choose a bold font instead.",
+        "Font ini tidak memiliki gaya tebal. Pilih font tebal sebagai gantinya.",
+    ),
+    (
+        "Another computer needs this font installed to print the label the same way.",
+        "Komputer lain perlu font ini terinstal untuk mencetak label dengan cara yang sama.",
+    ),
+    (
+        "Condensed (Noto Sans Condensed)",
+        "Ringkas (Noto Sans Condensed)",
+    ),
+    (
+        "Monospace (DejaVu Sans Mono)",
+        "Monospace (DejaVu Sans Mono)",
+    ),
+    ("Serif (DejaVu Serif)", "Serif (DejaVu Serif)"),
+    (
+        "Headline (Noto Sans Display ExtraCondensed Black)",
+        "Judul (Noto Sans Display ExtraCondensed Black)",
+    ),
+    ("Rounded (Varela Round)", "Bulat (Varela Round)"),
+    ("Choose a font", "Pilih font"),
+    ("Label footer", "Footer label"),
+    (
+        "The footer QR code was left out because there is not enough blank space at the bottom of this label for it. The message still prints.",
+        "Kode QR footer tidak disertakan karena ruang kosong di bagian bawah label ini tidak cukup. Pesannya tetap dicetak.",
+    ),
+    ("Print a footer message", "Cetak pesan footer"),
+    ("Footer message", "Pesan footer"),
+    ("QR code link or text", "Tautan atau teks kode QR"),
+    ("Footer QR code content", "Isi kode QR footer"),
+    (
+        "Enter a message to print the footer. The QR code prints only with a message.",
+        "Masukkan pesan untuk mencetak footer. Kode QR hanya dicetak bersama pesan.",
+    ),
+    (
+        "Scan a test print with your phone before printing a batch.",
+        "Pindai hasil cetak uji dengan ponsel Anda sebelum mencetak banyak label.",
+    ),
+    ("Reset footer", "Atur ulang footer"),
+    (
+        "The QR text is too long to encode. Shorten it.",
+        "Teks QR terlalu panjang untuk dikodekan. Persingkat.",
+    ),
+    (
+        "The footer QR code was left out because it would be large on this short label. The message still prints.",
+        "Kode QR footer tidak disertakan karena akan terlalu besar pada label pendek ini. Pesannya tetap dicetak.",
+    ),
+    (
+        "Add a QR code before the message",
+        "Tambahkan kode QR sebelum pesan",
+    ),
+    (
+        "Turn the footer off and restore the default message, QR code link, and alignment",
+        "Matikan footer dan kembalikan pesan, tautan kode QR, dan perataan bawaan",
+    ),
+    (
+        "The footer was left out: part of the design is in the blank space it needs at the bottom of the label. Move objects up, choose another alignment, or turn the footer off. The label size is unchanged.",
+        "Footer tidak disertakan: sebagian desain berada di ruang kosong yang dibutuhkannya di bagian bawah label. Pindahkan objek ke atas, pilih perataan lain, atau matikan footer. Ukuran label tidak berubah.",
+    ),
+    (
+        "The footer was left out: the label is too small for it inside the printable area.",
+        "Footer tidak disertakan: label terlalu kecil untuknya di dalam area cetak.",
+    ),
+    (
+        "Adds a small message, and if you like a QR code, along the bottom of labels you design here when you print them. Imported shipping labels never get a footer.",
+        "Menambahkan pesan kecil, dan jika Anda mau kode QR, di sepanjang bagian bawah label yang Anda desain di sini saat dicetak. Label pengiriman yang diimpor tidak pernah diberi footer.",
+    ),
+    (
+        "Choose where the whole footer sits along the bottom edge. Pick a side where your design leaves blank space.",
+        "Pilih letak seluruh footer di sepanjang tepi bawah. Pilih sisi yang dibiarkan kosong oleh desain Anda.",
+    ),
+    (
+        "The label size and printable area never change. If that spot is not blank or is outside the printable area, the QR code, or the whole footer, is left out and a note says why. Exports do not include the footer.",
+        "Ukuran label dan area cetak tidak pernah berubah. Jika tempat itu tidak kosong atau berada di luar area cetak, kode QR, atau seluruh footer, tidak disertakan dan sebuah catatan menjelaskan alasannya. Ekspor tidak menyertakan footer.",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom-left",
+        "Letakkan seluruh footer, termasuk kode QR, di kiri bawah",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom center",
+        "Letakkan seluruh footer, termasuk kode QR, di tengah bawah",
+    ),
+    (
+        "Put the whole footer, QR code included, at the bottom-right",
+        "Letakkan seluruh footer, termasuk kode QR, di kanan bawah",
+    ),
+    (
+        "The footer fits: the canvas shows it where it will print.",
+        "Footer muat: kanvas menampilkannya di tempat ia akan dicetak.",
+    ),
+    ("Footer", "Footer"),
+    (
+        "Show the label footer settings in the properties panel",
+        "Tampilkan pengaturan footer label di panel properti",
+    ),
+    (
+        "Print is off while a barcode or QR code overlaps another object. Move or resize them so they no longer touch, and Print turns back on.",
+        "Cetak dinonaktifkan selama barcode atau kode QR bertumpuk dengan objek lain. Pindahkan atau ubah ukurannya agar tidak lagi bersentuhan, dan Cetak aktif kembali.",
+    ),
+    (
+        "Overlap: these codes touch another object, so Print is off until they are apart. Move or resize them:",
+        "Tumpang tindih: kode berikut menyentuh objek lain, sehingga Cetak nonaktif sampai keduanya terpisah. Pindahkan atau ubah ukurannya:",
+    ),
+    ("This side up", "Sisi ini di atas"),
+    ("Keep dry", "Jaga tetap kering"),
+    ("Recycling", "Daur ulang"),
+    ("Hazard", "Berbahaya"),
+    ("Do not stack", "Jangan ditumpuk"),
+    ("Keep cool", "Simpan di tempat sejuk"),
+    ("Keep out of sunlight", "Jauhkan dari sinar matahari"),
+    ("Package", "Paket"),
+    (
+        "Check every barcode and QR code for content, size, clear space, overlap, and clipping",
+        "Periksa isi, ukuran, ruang kosong, tumpang tindih, dan keterpotongan setiap barcode dan kode QR",
+    ),
+    (
+        "Choose a printer on the Printer tab first. Stock profiles belong to a printer.",
+        "Pilih printer di tab Printer terlebih dahulu. Profil stok terikat pada printer.",
+    ),
+    ("Compact layout", "Tata letak ringkas"),
+    ("Hide other notes", "Sembunyikan catatan lain"),
+    ("Label footer…", "Footer label…"),
+    ("Label footer (on)…", "Footer label (aktif)…"),
+    (
+        "Labels you print are listed here, so you can open or reprint them.",
+        "Label yang Anda cetak tercantum di sini, sehingga Anda dapat membuka atau mencetaknya ulang.",
+    ),
+    ("More notes", "Catatan lainnya"),
+    (
+        "Tighter spacing, so more fits on a small screen",
+        "Jarak lebih rapat, agar lebih banyak yang muat di layar kecil",
+    ),
+    ("Zoom to 100%", "Perbesar ke 100%"),
+    ("Printer", "Printer"),
+    ("Automation", "Otomatisasi"),
+    (
+        "Place copies of this label on one page of any paper size your printer supports, for an office printer or a sheet of sticky labels. ${serial} counts up from one label to the next.",
+        "Letakkan salinan label ini pada satu halaman kertas berukuran apa pun yang didukung printer Anda, untuk printer kantor atau lembar label stiker. ${serial} bertambah dari satu label ke label berikutnya.",
+    ),
+    ("Printer paper size", "Ukuran kertas printer"),
+    ("Custom size", "Ukuran kustom"),
+    (
+        "Place several labels on one page of any paper size",
+        "Letakkan beberapa label pada satu halaman kertas berukuran apa pun",
+    ),
+    (
+        "Choose the paper or labels loaded in the printer. Custom uses the output dimensions.",
+        "Pilih kertas atau label yang terpasang di printer. Kustom menggunakan ukuran output.",
+    ),
+    (
+        "Choose a printer and paper size, check alignment, and save it all as a stock profile you can load later.",
+        "Pilih printer dan ukuran kertas, periksa perataan, dan simpan semuanya sebagai profil stok yang dapat dimuat nanti.",
+    ),
+    ("Use the paper size", "Gunakan ukuran kertas"),
+    ("Choose printer", "Pilih printer"),
+    ("Looking for printers…", "Mencari printer…"),
+    (
+        "No printers found. Add a printer in your system settings, then refresh.",
+        "Printer tidak ditemukan. Tambahkan printer di pengaturan sistem, lalu muat ulang.",
+    ),
+    ("Choose a printer first.", "Pilih printer terlebih dahulu."),
+    ("Paper or label size", "Ukuran kertas atau label"),
+    ("Custom dimensions", "Ukuran kustom"),
+    (
+        "This printer does not list its paper sizes. Configure them in its driver.",
+        "Printer ini tidak mencantumkan ukuran kertasnya. Konfigurasikan di drivernya.",
+    ),
+    ("Saves:", "Menyimpan:"),
+    (
+        "For example: 4 × 6 shipping labels",
+        "Misalnya: label pengiriman 4 × 6",
+    ),
+    ("Replace stock profile", "Ganti profil stok"),
+    ("Stock profile saved", "Profil stok disimpan"),
+    (
+        "A profile with this name already exists for this printer. Saving replaces it.",
+        "Profil dengan nama ini sudah ada untuk printer ini. Menyimpan akan menggantinya.",
+    ),
+    (
+        "You have reached the limit of saved stock profiles. Delete one to add another.",
+        "Anda telah mencapai batas profil stok tersimpan. Hapus satu untuk menambahkan yang lain.",
+    ),
+    (
+        "A stock profile remembers a printer with its paper size, resolution, and alignment. Load one to switch to all of it at once.",
+        "Profil stok mengingat printer beserta ukuran kertas, resolusi, dan perataannya. Muat satu untuk beralih ke semuanya sekaligus.",
+    ),
+    (
+        "No saved stock yet. Set up the printer and paper, then save them below.",
+        "Belum ada stok tersimpan. Atur printer dan kertas, lalu simpan di bawah.",
+    ),
+    ("Load", "Muat"),
+    (
+        "This printer is not connected",
+        "Printer ini tidak terhubung",
+    ),
+    ("Delete stock profile?", "Hapus profil stok?"),
+    ("Stock profile deleted", "Profil stok dihapus"),
+    (
+        "Choose the printer you will print on.",
+        "Pilih printer yang akan Anda gunakan untuk mencetak.",
+    ),
+    (
+        "Choose the size loaded in the printer. Label printers list their label sizes; office printers list every paper size they support, such as Letter, Legal, or A4.",
+        "Pilih ukuran yang terpasang di printer. Printer label mencantumkan ukuran labelnya; printer kantor mencantumkan setiap ukuran kertas yang didukung, seperti Letter, Legal, atau A4.",
+    ),
+    (
+        "Optional. Print one test page and compare its 1 mm border to the edges. If it is off, move it with the offsets.",
+        "Opsional. Cetak satu halaman uji dan bandingkan bingkai 1 mm-nya dengan tepi. Jika bergeser, pindahkan dengan offset.",
+    ),
+    (
+        "Name this setup so you can switch back to it in one click from Label stock.",
+        "Beri nama pengaturan ini agar Anda dapat kembali ke pengaturan ini dengan satu klik dari Stok label.",
+    ),
+    (
+        "It is now the active profile. Switch profiles any time from Active profile at the top of Print Center.",
+        "Sekarang ini adalah profil aktif. Ganti profil kapan saja dari Profil aktif di bagian atas Pusat Cetak.",
+    ),
+    ("Finish", "Selesai"),
+    ("Set up another", "Atur yang lain"),
+    ("Active profile:", "Profil aktif:"),
+    ("Stock profile updated", "Profil stok diperbarui"),
+    ("None", "Tidak ada"),
+    ("Changed since it was loaded", "Berubah sejak dimuat"),
+    ("Update profile", "Perbarui profil"),
+    ("Active", "Aktif"),
+    (
+        "Save the current printer, paper, resolution, and alignment into this profile",
+        "Simpan printer, kertas, resolusi, dan perataan saat ini ke profil ini",
+    ),
+    (
+        "Changed since it was loaded. Update profile saves the changes.",
+        "Berubah sejak dimuat. Perbarui profil menyimpan perubahan.",
+    ),
+    ("Saved and active:", "Tersimpan dan aktif:"),
+    (
+        "Save the current setup as a new profile",
+        "Simpan pengaturan saat ini sebagai profil baru",
+    ),
+    ("Unsaved", "Belum disimpan"),
+    ("rotated printing", "pencetakan berputar"),
+    ("{count} objects", "{count} objek"),
+    ("1 copy", "1 salinan"),
+    ("{count} copies", "{count} salinan"),
+    ("Printer media: {media}", "Media printer: {media}"),
+    ("Not selected", "Tidak dipilih"),
+    ("Custom — matches output", "Kustom — sesuai output"),
+    (
+        "{count} imported labels queued",
+        "{count} label impor dalam antrean",
+    ),
+    (
+        "Print queue · {count} labels",
+        "Antrean cetak · {count} label",
+    ),
+    ("Label {n} of {total}", "Label {n} dari {total}"),
+    ("Queued labels", "Label dalam antrean"),
+    (
+        "Print all {count} labels in order",
+        "Cetak semua {count} label secara berurutan",
+    ),
+    ("Recently opened", "Baru dibuka"),
+    ("of {total}", "dari {total}"),
+    (
+        "Advanced layout & resolution",
+        "Tata letak & resolusi lanjutan",
+    ),
+    (
+        "Demo workspace · All sample labels are fictional",
+        "Ruang kerja demo · Semua label contoh bersifat fiktif",
+    ),
+    ("Automatic", "Otomatis"),
+    ("Manual", "Manual"),
+    ("Full page", "Halaman penuh"),
+    ("Preview", "Pratinjau"),
+    ("01  EXTRACT", "01  EKSTRAK"),
+    ("02  PAPER & LAYOUT", "02  KERTAS & TATA LETAK"),
+    ("03  PRINT & EXPORT", "03  CETAK & EKSPOR"),
+    (
+        "Automatically detect the label region",
+        "Deteksi area label secara otomatis",
+    ),
+    (
+        "Manually adjust the crop on the original document",
+        "Sesuaikan potongan secara manual pada dokumen asli",
+    ),
+    (
+        "Use the entire page without cropping",
+        "Gunakan seluruh halaman tanpa dipotong",
+    ),
+    (
+        "Paper boundary · Final output uses the full-resolution render",
+        "Batas kertas · Output akhir menggunakan render resolusi penuh",
+    ),
+    (
+        "Original document · Green boundary is the crop · Crop before rotating",
+        "Dokumen asli · Batas hijau adalah potongan · Potong sebelum memutar",
+    ),
+    (
+        "Likely thermal label printer",
+        "Kemungkinan printer label termal",
+    ),
+    (
+        "Likely label printer · check media",
+        "Kemungkinan printer label · periksa media",
+    ),
+    (
+        "Supports label-sized media · verify printer type",
+        "Mendukung media seukuran label · pastikan jenis printer",
+    ),
+    (
+        "Printer type unknown · check its driver and paper",
+        "Jenis printer tidak diketahui · periksa driver dan kertasnya",
+    ),
+    ("Margins & image enhancement", "Margin & peningkatan gambar"),
+    (
+        "Print through the printer driver",
+        "Cetak melalui driver printer",
+    ),
+    (
+        "Recommended. The printer's driver handles the label size and printing.",
+        "Disarankan. Driver printer menangani ukuran label dan pencetakan.",
+    ),
+    ("Print using raw TSPL", "Cetak menggunakan TSPL mentah"),
+    (
+        "Raw TSPL: verify printer compatibility and loaded label size.",
+        "TSPL mentah: pastikan printer kompatibel dan ukuran label yang terpasang sesuai.",
+    ),
+    (
+        "For TSPL printers such as many 4 × 6 shipping printers. Requires a raw CUPS queue. The printer keeps its own gap calibration.",
+        "Untuk printer TSPL seperti banyak printer pengiriman 4 × 6. Memerlukan antrean CUPS mentah. Printer menyimpan kalibrasi celahnya sendiri.",
+    ),
+    (
+        "For TSPL printers such as many 4 × 6 shipping printers. Requires a printer that accepts RAW jobs. The printer keeps its own gap calibration.",
+        "Untuk printer TSPL seperti banyak printer pengiriman 4 × 6. Memerlukan printer yang menerima pekerjaan RAW. Printer menyimpan kalibrasi celahnya sendiri.",
+    ),
+    (
+        "Sample design · editable text, barcode, and QR code",
+        "Desain contoh · teks, barcode, dan kode QR yang dapat diedit",
+    ),
+    (
+        "Could not create the settings folder",
+        "Tidak dapat membuat folder pengaturan",
+    ),
+    (
+        "Could not save the address book",
+        "Tidak dapat menyimpan buku alamat",
+    ),
+    (
+        "An address needs a name and some text",
+        "Alamat memerlukan nama dan sedikit teks",
+    ),
+    (
+        "The name can have {MAX_NAME} characters and the address {MAX_ADDRESS}",
+        "Nama dapat berisi {MAX_NAME} karakter dan alamat {MAX_ADDRESS}",
+    ),
+    (
+        "The address book is full ({MAX_ENTRIES}). Remove an entry first",
+        "Buku alamat penuh ({MAX_ENTRIES}). Hapus satu entri terlebih dahulu",
+    ),
+    (
+        "No settings folder is available",
+        "Tidak ada folder pengaturan yang tersedia",
+    ),
+    (
+        "has several pages, so it was not printed automatically. Review it in the queue.",
+        "memiliki beberapa halaman, sehingga tidak dicetak secara otomatis. Tinjau di antrean.",
+    ),
+    (
+        "needs a review, so it was not printed automatically. Check the crop in the queue.",
+        "perlu ditinjau, sehingga tidak dicetak secara otomatis. Periksa potongan di antrean.",
+    ),
+    (
+        "No application settings folder",
+        "Tidak ada folder pengaturan aplikasi",
+    ),
+    (
+        "The desktop does not provide a status tray. Enable a StatusNotifier/AppIndicator extension.",
+        "Desktop tidak menyediakan baki status. Aktifkan ekstensi StatusNotifier/AppIndicator.",
+    ),
+    (
+        "ThermalPrint · automatic printing off",
+        "ThermalPrint · pencetakan otomatis nonaktif",
+    ),
+    (
+        "ThermalPrint · automatic printing paused",
+        "ThermalPrint · pencetakan otomatis dijeda",
+    ),
+    (
+        "ThermalPrint · watching for labels",
+        "ThermalPrint · memantau label",
+    ),
+    (
+        "No desktop configuration folder",
+        "Tidak ada folder konfigurasi desktop",
+    ),
+    (
+        "Startup is disabled in Windows. Enable ThermalPrint in Settings → Apps → Startup.",
+        "Startup dinonaktifkan di Windows. Aktifkan ThermalPrint di Pengaturan → Aplikasi → Startup.",
+    ),
+    (
+        "Cannot open startup settings: {code}",
+        "Tidak dapat membuka pengaturan startup: {code}",
+    ),
+    (
+        "Cannot update startup settings: {result}",
+        "Tidak dapat memperbarui pengaturan startup: {result}",
+    ),
+    (
+        "The file is larger than {value} MB",
+        "File lebih besar dari {value} MB",
+    ),
+    (
+        "Could not read the header row",
+        "Tidak dapat membaca baris judul",
+    ),
+    (
+        "The first row must name the columns",
+        "Baris pertama harus berisi nama kolom",
+    ),
+    (
+        "More than {MAX_COLUMNS} columns",
+        "Lebih dari {MAX_COLUMNS} kolom",
+    ),
+    (
+        "Column {value} has no name",
+        "Kolom {value} tidak memiliki nama",
+    ),
+    (
+        "Two columns are named \"{header}\"",
+        "Dua kolom bernama \"{header}\"",
+    ),
+    (
+        "Could not read a data row",
+        "Tidak dapat membaca baris data",
+    ),
+    (
+        "More than {MAX_ROWS} rows. Split the file into smaller batches",
+        "Lebih dari {MAX_ROWS} baris. Pisahkan file menjadi beberapa batch yang lebih kecil",
+    ),
+    (
+        "The file has a header but no data rows",
+        "File memiliki baris judul tetapi tidak ada baris data",
+    ),
+    ("Row", "Baris"),
+    (
+        "Invalid alignment-test geometry",
+        "Geometri uji perataan tidak valid",
+    ),
+    (
+        "The alignment test is too large at {dpi} DPI. Choose a lower resolution",
+        "Uji perataan terlalu besar pada {dpi} DPI. Pilih resolusi yang lebih rendah",
+    ),
+    (
+        "The printer's unprintable margins leave no room for an alignment pattern",
+        "Margin printer yang tidak dapat dicetak tidak menyisakan ruang untuk pola perataan",
+    ),
+    (
+        "The printer's unprintable margins leave no room for the alignment cross",
+        "Margin printer yang tidak dapat dicetak tidak menyisakan ruang untuk tanda silang perataan",
+    ),
+    ("Invalid line spacing", "Spasi baris tidak valid"),
+    ("Invalid image contrast", "Kontras gambar tidak valid"),
+    (
+        "Invalid barcode text size",
+        "Ukuran teks barcode tidak valid",
+    ),
+    ("Invalid font name", "Nama font tidak valid"),
+    ("QR logo is too large", "Logo QR terlalu besar"),
+    ("Invalid QR logo size", "Ukuran logo QR tidak valid"),
+    ("Text", "Teks"),
+    ("Barcode", "Barcode"),
+    ("Rectangle", "Persegi panjang"),
+    ("Ellipse", "Elips"),
+    ("Line", "Garis"),
+    ("Horizontal divider", "Pembatas horizontal"),
+    ("Vertical divider", "Pembatas vertikal"),
+    ("Image", "Gambar"),
+    ("Untitled label", "Label tanpa judul"),
+    (
+        "Unsupported .thermalprint version {version}",
+        "Versi .thermalprint {version} tidak didukung",
+    ),
+    (
+        "Design exceeds document limits",
+        "Desain melebihi batas dokumen",
+    ),
+    ("Invalid label dimensions", "Ukuran label tidak valid"),
+    ("Invalid grid size", "Ukuran kisi tidak valid"),
+    ("Invalid bottom margin", "Margin bawah tidak valid"),
+    ("Invalid design object", "Objek desain tidak valid"),
+    ("Invalid text object", "Objek teks tidak valid"),
+    ("Barcode data is too long", "Data barcode terlalu panjang"),
+    ("Invalid line width", "Lebar garis tidak valid"),
+    (
+        "Embedded image exceeds the 9 MB limit",
+        "Gambar tersemat melebihi batas 9 MB",
+    ),
+    ("Design file exceeds 16 MB", "File desain melebihi 16 MB"),
+    (
+        "CUSTOM SHIPPING LABEL · NOT POSTAGE",
+        "LABEL PENGIRIMAN KUSTOM · BUKAN PERANGKO",
+    ),
+    (
+        "FROM\nYour name\nStreet address\nCity, region ZIP",
+        "DARI\nNama Anda\nAlamat jalan\nKota, provinsi, kode pos",
+    ),
+    (
+        "SHIP TO\nRecipient name\nStreet address\nCity, region ZIP",
+        "KIRIM KE\nNama penerima\nAlamat jalan\nKota, provinsi, kode pos",
+    ),
+    (
+        "Add your own reference or QR code. This label is not carrier postage.",
+        "Tambahkan referensi atau kode QR Anda sendiri. Label ini bukan ongkos kirim dari kurir.",
+    ),
+    (
+        "Your name\nStreet address\nCity, region ZIP",
+        "Nama Anda\nAlamat jalan\nKota, provinsi, kode pos",
+    ),
+    ("PRODUCT NAME", "NAMA PRODUK"),
+    ("INVENTORY ITEM", "BARANG INVENTARIS"),
+    ("ASSET NAME", "NAMA ASET"),
+    ("AISLE A · BIN 01", "LORONG A · RAK 01"),
+    ("$9.99", "Rp 9.999"),
+    ("YOUR NAME", "NAMA ANDA"),
+    ("CABLE A-01", "KABEL A-01"),
+    ("PRODUCT", "PRODUK"),
+    (
+        "FRAGILE\nHANDLE WITH CARE",
+        "MUDAH PECAH\nTANGANI DENGAN HATI-HATI",
+    ),
+    ("Barcode data is empty", "Data barcode kosong"),
+    (
+        "Code 128 currently accepts printable ASCII",
+        "Code 128 saat ini menerima ASCII yang dapat dicetak",
+    ),
+    (
+        "UPC-A requires 11 or 12 digits",
+        "UPC-A memerlukan 11 atau 12 digit",
+    ),
+    (
+        "EAN-8 requires 7 digits, or 8 including the check digit",
+        "EAN-8 memerlukan 7 digit, atau 8 termasuk digit pemeriksa",
+    ),
+    (
+        "ITF requires an even number of digits",
+        "ITF memerlukan jumlah digit genap",
+    ),
+    (
+        "Codabar must start and end with A, B, C, or D and use digits or - $ : / . + between",
+        "Codabar harus diawali dan diakhiri dengan A, B, C, atau D dan menggunakan digit atau - $ : / . + di antaranya",
+    ),
+    ("Data Matrix is a 2D symbol", "Data Matrix adalah simbol 2D"),
+    (
+        "Data Matrix data cannot be encoded: {e}",
+        "Data Data Matrix tidak dapat dikodekan: {e}",
+    ),
+    (
+        "Data Matrix is too small; enlarge the object or use shorter data",
+        "Data Matrix terlalu kecil; perbesar objek atau gunakan data yang lebih pendek",
+    ),
+    (
+        "Barcode is too narrow at {dpi} DPI. Widen it or use a shorter value.",
+        "Barcode terlalu sempit pada {dpi} DPI. Perlebar atau gunakan nilai yang lebih pendek.",
+    ),
+    (
+        "The image is larger than 9 MB",
+        "Gambar lebih besar dari 9 MB",
+    ),
+    ("The image could not be read", "Gambar tidak dapat dibaca"),
+    (
+        "The logo is too detailed; use a simpler image",
+        "Logo terlalu detail; gunakan gambar yang lebih sederhana",
+    ),
+    ("QR data cannot be encoded", "Data QR tidak dapat dikodekan"),
+    (
+        "QR code is too small; enlarge the object",
+        "Kode QR terlalu kecil; perbesar objek",
+    ),
+    (
+        "QR code is too small for a logo; enlarge the object or remove the logo",
+        "Kode QR terlalu kecil untuk logo; perbesar objek atau hapus logo",
+    ),
+    (
+        "The QR logo could not be read",
+        "Logo QR tidak dapat dibaca",
+    ),
+    ("Image exceeds 9 MB", "Gambar melebihi 9 MB"),
+    ("Object exceeds render limit", "Objek melebihi batas render"),
+    (
+        "Rotated object exceeds render limit",
+        "Objek yang diputar melebihi batas render",
+    ),
+    (
+        "This design has no barcodes or QR codes.",
+        "Desain ini tidak memiliki barcode atau kode QR.",
+    ),
+    (
+        "A code or other object extends beyond the label. Move it inside the paper.",
+        "Sebuah kode atau objek lain melewati batas label. Pindahkan ke dalam kertas.",
+    ),
+    (
+        "{count} code(s) passed content, size, and clear-space checks at {dpi} DPI. Check a physical print with your scanner.",
+        "{count} kode lolos pemeriksaan isi, ukuran, dan ruang kosong pada {dpi} DPI. Periksa hasil cetak fisik dengan pemindai Anda.",
+    ),
+    (
+        "{value} #{id} overlaps another object. Move the objects apart to preserve the code and its clear space.",
+        "{value} #{id} bertumpuk dengan objek lain. Pisahkan objek untuk menjaga kode dan ruang kosongnya.",
+    ),
+    (
+        "Choose 203, 300, or 600 DPI",
+        "Pilih 203, 300, atau 600 DPI",
+    ),
+    (
+        "The label is too large at {dpi} DPI. Choose a lower resolution",
+        "Label terlalu besar pada {dpi} DPI. Pilih resolusi yang lebih rendah",
+    ),
+    (
+        "{value} #{id} extends past paper edge",
+        "{value} #{id} melewati tepi kertas",
+    ),
+    (
+        "Create a label or choose a template",
+        "Buat label atau pilih templat",
+    ),
+    (
+        "Label matched to the stock profile: {width} × {length} mm",
+        "Label disesuaikan dengan profil stok: {width} × {length} mm",
+    ),
+    (
+        "Locked objects cannot be deleted. Unlock them first.",
+        "Objek yang terkunci tidak dapat dihapus. Buka kuncinya terlebih dahulu.",
+    ),
+    ("Saved {value}", "Disimpan {value}"),
+    ("Save failed: {error}", "Gagal menyimpan: {error}"),
+    ("ThermalPrint design", "Desain ThermalPrint"),
+    ("Template replaced", "Templat diganti"),
+    ("Saved as a template", "Disimpan sebagai templat"),
+    (
+        "Could not save the template: {error}",
+        "Tidak dapat menyimpan templat: {error}",
+    ),
+    (
+        "Could not open the template: {error}",
+        "Tidak dapat membuka templat: {error}",
+    ),
+    (
+        "Design restored · save to keep it",
+        "Desain dipulihkan · simpan untuk mempertahankannya",
+    ),
+    (
+        "Template opened · save to keep your label",
+        "Templat dibuka · simpan untuk mempertahankan label Anda",
+    ),
+    (
+        "Past label opened as a copy · save to keep it",
+        "Label lama dibuka sebagai salinan · simpan untuk mempertahankannya",
+    ),
+    ("Design opened", "Desain dibuka"),
+    (
+        "Cannot open design: {error}",
+        "Tidak dapat membuka desain: {error}",
+    ),
+    (
+        "Operation failed unexpectedly",
+        "Operasi gagal secara tak terduga",
+    ),
+    ("Exporting design…", "Mengekspor desain…"),
+    ("Exported {value}", "Diekspor {value}"),
+    (
+        "Choose a printer in Print Center",
+        "Pilih printer di Pusat Cetak",
+    ),
+    ("Submitting design to CUPS…", "Mengirim desain ke CUPS…"),
+    (
+        "Submitting design to Windows…",
+        "Mengirim desain ke Windows…",
+    ),
+    ("Template removed", "Templat dihapus"),
+    ("Preparing sheet…", "Menyiapkan lembar…"),
+    (
+        "Saved {count} sheet(s) as PDF",
+        "{count} lembar disimpan sebagai PDF",
+    ),
+    (
+        "Stopped at sheet {value} of {count}: {e}",
+        "Berhenti di lembar {value} dari {count}: {e}",
+    ),
+    (
+        "Submitted {count} sheet(s). Use Job status to check the queue.",
+        "{count} lembar dikirim. Gunakan Status pekerjaan untuk memeriksa antrean.",
+    ),
+    ("Printing number range…", "Mencetak rentang nomor…"),
+    (
+        "{file} · {count} rows · {count2} columns",
+        "{file} · {count} baris · {count2} kolom",
+    ),
+    (
+        "This design has no ${column} placeholders yet. Type them into a text, barcode, or QR object, for example ${Name}.",
+        "Desain ini belum memiliki placeholder ${column}. Ketikkan ke dalam objek teks, barcode, atau QR, misalnya ${Name}.",
+    ),
+    (
+        "The design uses ${{name}} but the file has no column with that name.",
+        "Desain menggunakan ${{name}} tetapi file tidak memiliki kolom dengan nama tersebut.",
+    ),
+    (
+        "Columns not used: {value}",
+        "Kolom tidak digunakan: {value}",
+    ),
+    ("of {count}", "dari {count}"),
+    (
+        "Print {count} labels{suffix}",
+        "Cetak {count} label{suffix}",
+    ),
+    (" × {copies} copies", " × {copies} salinan"),
+    ("Printing batch…", "Mencetak batch…"),
+    ("batch of", "batch"),
+    (
+        "Nothing was printed. {value}",
+        "Tidak ada yang dicetak. {value}",
+    ),
+    (
+        "Stopped at {noun} {index} of {total}: {error}",
+        "Berhenti di {noun} {index} dari {total}: {error}",
+    ),
+    (
+        "Submitted {total} labels. Use Job status to check the queue.",
+        "{total} label dikirim. Gunakan Status pekerjaan untuk memeriksa antrean.",
+    ),
+    ("Design preview: {e}", "Pratinjau desain: {e}"),
+    ("PDF document", "Dokumen PDF"),
+    ("PNG image", "Gambar PNG"),
+    ("SVG vector", "Vektor SVG"),
+    ("ZPL label", "Label ZPL"),
+    ("TSPL label", "Label TSPL"),
+    (
+        "Requires a ZPL-compatible printer that accepts RAW jobs.",
+        "Memerlukan printer yang kompatibel dengan ZPL dan menerima pekerjaan RAW.",
+    ),
+    (
+        "This label is the printer stock turned on its side. Keep designing it this way and rotate it 90° when it prints. Ctrl+Z undoes this change.",
+        "Label ini adalah stok printer dalam posisi menyamping. Teruskan mendesain dengan cara ini dan putar 90° saat dicetak. Ctrl+Z membatalkan perubahan ini.",
+    ),
+    (
+        "Rotated printing: the label is rotated 90° when it prints",
+        "Pencetakan berputar: label diputar 90° saat dicetak",
+    ),
+    (
+        "Label matched to printer media: {width} × {height} mm",
+        "Label disesuaikan dengan media printer: {width} × {height} mm",
+    ),
+    ("Address removed", "Alamat dihapus"),
+    (
+        "Saved {name} to the address book",
+        "{name} disimpan ke buku alamat",
+    ),
+    (
+        "Could not save the address: {error}",
+        "Tidak dapat menyimpan alamat: {error}",
+    ),
+    (
+        "Could not read the logo: {error}",
+        "Tidak dapat membaca logo: {error}",
+    ),
+    ("Logo removed", "Logo dihapus"),
+    (
+        "Logo added to the QR code · the code now uses High error correction",
+        "Logo ditambahkan ke kode QR · kode kini menggunakan koreksi kesalahan Tinggi",
+    ),
+    (
+        "Could not use that logo: {error}",
+        "Tidak dapat menggunakan logo tersebut: {error}",
+    ),
+    (
+        "Saved to your logos · find it under Symbols and logos",
+        "Disimpan ke logo Anda · temukan di Simbol dan logo",
+    ),
+    (
+        "Could not save the logo: {error}",
+        "Tidak dapat menyimpan logo: {error}",
+    ),
+    ("Your text", "Teks Anda"),
+    (
+        "Name\nStreet address\nCity, region ZIP",
+        "Nama\nAlamat jalan\nKota, provinsi, kode pos",
+    ),
+    (
+        "Image could not be read or exceeds 9 MB",
+        "Gambar tidak dapat dibaca atau melebihi 9 MB",
+    ),
+    ("Select an object", "Pilih objek"),
+    ("{count} objects selected", "{count} objek dipilih"),
+    ("Auto", "Otomatis"),
+    ("Font {name} added", "Font {name} ditambahkan"),
+    ("Original", "Asli"),
+    ("Black and white", "Hitam putih"),
+    ("Dithered", "Dithering"),
+    (
+        "Draw the picture as it is and let the printer convert it",
+        "Gambar apa adanya dan biarkan printer mengonversinya",
+    ),
+    (
+        "Every pixel becomes black or white. Good for logos and line art",
+        "Setiap piksel menjadi hitam atau putih. Cocok untuk logo dan gambar garis",
+    ),
+    (
+        "Shading made of black dots. Good for photos",
+        "Bayangan dari titik-titik hitam. Cocok untuk foto",
+    ),
+    (
+        "Check digit {digit} is added when printed",
+        "Digit pemeriksa {digit} ditambahkan saat dicetak",
+    ),
+    ("The check digit is correct", "Digit pemeriksa sudah benar"),
+    (
+        "Wrong check digit: it should be {digit}",
+        "Digit pemeriksa salah: seharusnya {digit}",
+    ),
+    (
+        "A compact barcode for letters, digits, and product references.",
+        "Barcode ringkas untuk huruf, digit, dan referensi produk.",
+    ),
+    (
+        "A barcode for uppercase letters, digits, and a limited set of symbols.",
+        "Barcode untuk huruf kapital, digit, dan sejumlah simbol terbatas.",
+    ),
+    (
+        "A denser alternative to Code 39 for letters, digits, and symbols.",
+        "Alternatif yang lebih padat dari Code 39 untuk huruf, digit, dan simbol.",
+    ),
+    (
+        "A short retail barcode for small packages. Enter 7 digits, or 8 with the check digit.",
+        "Barcode ritel pendek untuk kemasan kecil. Masukkan 7 digit, atau 8 dengan digit pemeriksa.",
+    ),
+    (
+        "Digits only, in pairs. Common on shipping cartons.",
+        "Hanya digit, berpasangan. Umum pada karton pengiriman.",
+    ),
+    (
+        "Digits and a few symbols, framed by A–D. Used in libraries and blood banks.",
+        "Digit dan beberapa simbol, diapit A–D. Digunakan di perpustakaan dan bank darah.",
+    ),
+    (
+        "A small square 2D symbol for tiny parts and labels. Keep the object roughly square.",
+        "Simbol 2D persegi kecil untuk komponen dan label mungil. Jaga objek kurang lebih persegi.",
+    ),
+    (
+        "No clear content found. Full page preserved; choose a crop manually.",
+        "Tidak ditemukan konten yang jelas. Seluruh halaman dipertahankan; pilih potongan secara manual.",
+    ),
+    (
+        "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
+        "Ruang kosong dipangkas dengan batas aman. Periksa semua tepi dan zona sunyi barcode sebelum mencetak.",
+    ),
+    (
+        "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
+        "Kemungkinan label pengiriman dipilih; instruksi terpisah tidak disertakan dalam pratinjau dan hasil cetak. Periksa setiap tepi dan zona sunyi barcode sebelum mengonfirmasi.",
+    ),
+    (
+        "Separate content groups found. Full page preserved. Select a candidate and confirm that all shipping information and barcode quiet zones remain.",
+        "Ditemukan kelompok konten terpisah. Seluruh halaman dipertahankan. Pilih kandidat dan pastikan semua informasi pengiriman dan zona sunyi barcode tetap ada.",
+    ),
+    (
+        "Document exceeds the 256 MB import limit",
+        "Dokumen melebihi batas impor 256 MB",
+    ),
+    (
+        "Cannot render PDF. Encrypted or damaged PDFs may need to be re-exported",
+        "Tidak dapat merender PDF. PDF terenkripsi atau rusak mungkin perlu diekspor ulang",
+    ),
+    (
+        "Cannot render PDF. Install libpdfium.so or Poppler utilities (pdfinfo and pdftoppm). Encrypted or damaged PDFs may need to be re-exported.",
+        "Tidak dapat merender PDF. Instal libpdfium.so atau utilitas Poppler (pdfinfo dan pdftoppm). PDF terenkripsi atau rusak mungkin perlu diekspor ulang.",
+    ),
+    (
+        "Unsupported or damaged image",
+        "Gambar tidak didukung atau rusak",
+    ),
+    (
+        "Image exceeds the 45 megapixel limit",
+        "Gambar melebihi batas 45 megapiksel",
+    ),
+    (
+        "Missing application directory",
+        "Direktori aplikasi tidak ditemukan",
+    ),
+    ("Could not load PDFium", "Tidak dapat memuat PDFium"),
+    (
+        "Page is outside the document",
+        "Halaman berada di luar dokumen",
+    ),
+    (
+        "PDF page exceeds the 45 megapixel render limit",
+        "Halaman PDF melebihi batas render 45 megapiksel",
+    ),
+    ("PDF has no page count", "PDF tidak memiliki jumlah halaman"),
+    (
+        "Missing PDF page dimensions",
+        "Ukuran halaman PDF tidak ditemukan",
+    ),
+    (
+        "PDF page exceeds the render limit",
+        "Halaman PDF melebihi batas render",
+    ),
+    ("PDF render failed: {value}", "Render PDF gagal: {value}"),
+    ("Label exceeds 50 MB", "Label melebihi 50 MB"),
+    (
+        "Cannot read automatic print reservations",
+        "Tidak dapat membaca reservasi cetak otomatis",
+    ),
+    ("No reservation folder", "Tidak ada folder reservasi"),
+    (
+        "This label was already submitted or needs review after an interrupted print. Review it and use Print manually if another copy is wanted.",
+        "Label ini sudah dikirim atau perlu ditinjau setelah pencetakan terputus. Tinjau dan gunakan Cetak secara manual jika ingin salinan lain.",
+    ),
+    (
+        "Automatic print history is full. Review and clear duplicate protection in Print Center.",
+        "Riwayat cetak otomatis penuh. Tinjau dan hapus perlindungan duplikat di Pusat Cetak.",
+    ),
+    (
+        "Automatic print history is full",
+        "Riwayat cetak otomatis penuh",
+    ),
+    (
+        "Resolve clipping before exporting",
+        "Atasi keterpotongan sebelum mengekspor",
+    ),
+    (
+        "Choose a .pdf, .png, or .svg filename",
+        "Pilih nama file .pdf, .png, atau .svg",
+    ),
+    (
+        "Choose a .ttf or .otf font file",
+        "Pilih file font .ttf atau .otf",
+    ),
+    (
+        "The font file could not be read",
+        "File font tidak dapat dibaca",
+    ),
+    (
+        "The font file is larger than 20 MB",
+        "File font lebih besar dari 20 MB",
+    ),
+    (
+        "This is not a usable font: {e}",
+        "Ini bukan font yang dapat digunakan: {e}",
+    ),
+    (
+        "The font file name is not usable",
+        "Nama file font tidak dapat digunakan",
+    ),
+    (
+        "Could not create the fonts folder",
+        "Tidak dapat membuat folder font",
+    ),
+    (
+        "You already have {MAX_FONTS} fonts. Remove one first",
+        "Anda sudah memiliki {MAX_FONTS} font. Hapus satu terlebih dahulu",
+    ),
+    ("Could not store the font", "Tidak dapat menyimpan font"),
+    (
+        "({ai}) is not a supported GS1 identifier",
+        "({ai}) bukan pengenal GS1 yang didukung",
+    ),
+    (
+        "({ai}) must be digits only",
+        "({ai}) hanya boleh berisi digit",
+    ),
+    (
+        "({ai}) needs {len} digits{value}",
+        "({ai}) memerlukan {len} digit{value}",
+    ),
+    (
+        ", or {value} without the check digit",
+        ", atau {value} tanpa digit pemeriksa",
+    ),
+    (
+        "({ai}) has a wrong check digit",
+        "({ai}) memiliki digit pemeriksa yang salah",
+    ),
+    (
+        "({ai}) must be a date as YYMMDD",
+        "({ai}) harus berupa tanggal dengan format YYMMDD",
+    ),
+    (
+        "({ai}) needs 1 to {max} digits",
+        "({ai}) memerlukan 1 hingga {max} digit",
+    ),
+    (
+        "({ai}) needs 1 to {max} characters",
+        "({ai}) memerlukan 1 hingga {max} karakter",
+    ),
+    (
+        "({ai}) accepts letters, digits, and symbols but no spaces or brackets",
+        "({ai}) menerima huruf, digit, dan simbol tetapi tanpa spasi atau tanda kurung",
+    ),
+    (
+        "Enter GS1 data such as (01)09506000134352(10)LOT7",
+        "Masukkan data GS1 seperti (01)09506000134352(10)LOT7",
+    ),
+    (
+        "GS1 data must look like (01)09506000134352(10)LOT7",
+        "Data GS1 harus berbentuk seperti (01)09506000134352(10)LOT7",
+    ),
+    (
+        "A bracket is not closed",
+        "Ada tanda kurung yang tidak ditutup",
+    ),
+    ("({ai}) appears twice", "({ai}) muncul dua kali"),
+    (
+        "In a GS1 Data Matrix, put the variable-length field (such as batch or serial) last",
+        "Pada GS1 Data Matrix, letakkan kolom dengan panjang variabel (seperti batch atau nomor seri) di akhir",
+    ),
+    (
+        "The extension digit is 0 to 9",
+        "Digit ekstensi adalah 0 sampai 9",
+    ),
+    (
+        "The company prefix is 6 to 12 digits",
+        "Prefiks perusahaan terdiri dari 6 sampai 12 digit",
+    ),
+    (
+        "The serial reference is digits only",
+        "Referensi seri hanya berisi digit",
+    ),
+    (
+        "The serial reference can have at most {room} digits with this prefix",
+        "Referensi seri dapat berisi paling banyak {room} digit dengan prefiks ini",
+    ),
+    ("About {term}", "Tentang {term}"),
+    (
+        "A little printing clarity",
+        "Sedikit kejelasan tentang pencetakan",
+    ),
+    (
+        "Plain-language explanations, all in one place.",
+        "Penjelasan dengan bahasa sederhana, semuanya di satu tempat.",
+    ),
+    (
+        "Search terms or explanations…",
+        "Cari istilah atau penjelasan…",
+    ),
+    (
+        "Show all printing terms",
+        "Tampilkan semua istilah pencetakan",
+    ),
+    ("No matching terms", "Tidak ada istilah yang cocok"),
+    (
+        "Try a word such as printer, image, or barcode, or clear the search.",
+        "Coba kata seperti printer, gambar, atau barcode, atau kosongkan pencarian.",
+    ),
+    ("Open in your browser: {url}", "Buka di browser Anda: {url}"),
+    ("Imported label", "Label impor"),
+    (
+        "History path has no folder",
+        "Jalur riwayat tidak memiliki folder",
+    ),
+    ("No history folder", "Tidak ada folder riwayat"),
+    (
+        "Printer media dimensions are invalid",
+        "Ukuran media printer tidak valid",
+    ),
+    (
+        "The output is too large at {dpi} DPI. Choose a lower resolution",
+        "Output terlalu besar pada {dpi} DPI. Pilih resolusi yang lebih rendah",
+    ),
+    (
+        "Invalid paper or scaling settings",
+        "Pengaturan kertas atau skala tidak valid",
+    ),
+    (
+        "Margins leave no printable area",
+        "Margin tidak menyisakan area cetak",
+    ),
+    (
+        "{width_mm} mm too wide and {height_mm} mm too tall",
+        "Terlalu lebar {width_mm} mm dan terlalu tinggi {height_mm} mm",
+    ),
+    ("{width_mm} mm too wide", "Terlalu lebar {width_mm} mm"),
+    ("{height_mm} mm too tall", "Terlalu tinggi {height_mm} mm"),
+    (
+        "Content is reduced to {value}% of its source size. Small text and barcode modules may become unreadable.",
+        "Konten diperkecil menjadi {value}% dari ukuran sumbernya. Teks kecil dan modul barcode mungkin menjadi tidak terbaca.",
+    ),
+    (
+        "Source pixels are enlarged. Increasing resolution cannot recover missing barcode detail.",
+        "Piksel sumber diperbesar. Menaikkan resolusi tidak dapat memulihkan detail barcode yang hilang.",
+    ),
+    (
+        "Image physical size is estimated at 300 DPI. Verify dimensions when using Actual size.",
+        "Ukuran fisik gambar diperkirakan pada 300 DPI. Periksa ukurannya saat menggunakan Ukuran sebenarnya.",
+    ),
+    (
+        "Black-and-white thresholding is enabled. Inspect fine bars before printing.",
+        "Ambang hitam-putih diaktifkan. Periksa batang-batang halus sebelum mencetak.",
+    ),
+    ("Open Windows printer", "Buka printer Windows"),
+    ("Query Windows printer", "Kueri printer Windows"),
+    (
+        "Read Windows printer information",
+        "Baca informasi printer Windows",
+    ),
+    ("Enumerate Windows printers", "Daftar printer Windows"),
+    (
+        "Printer driver did not return print settings",
+        "Driver printer tidak mengembalikan pengaturan cetak",
+    ),
+    (
+        "Could not load printer settings",
+        "Tidak dapat memuat pengaturan printer",
+    ),
+    (
+        "Select a size advertised by the Windows printer",
+        "Pilih ukuran yang ditawarkan printer Windows",
+    ),
+    (
+        "Selected printer resolution is no longer supported",
+        "Resolusi printer yang dipilih tidak lagi didukung",
+    ),
+    ("Invalid printer resolution", "Resolusi printer tidak valid"),
+    (
+        "Printer driver rejected the print settings",
+        "Driver printer menolak pengaturan cetak",
+    ),
+    (
+        "Create Windows printer device context",
+        "Buat konteks perangkat printer Windows",
+    ),
+    (
+        "Printer driver did not report a usable resolution",
+        "Driver printer tidak melaporkan resolusi yang dapat digunakan",
+    ),
+    (
+        "Selected media is {width_mm} × {height_mm} mm, but the Windows driver configured {actual_w} × {actual_h} mm. Check the selected label size and driver paper setting.",
+        "Media yang dipilih berukuran {width_mm} × {height_mm} mm, tetapi driver Windows mengonfigurasi {actual_w} × {actual_h} mm. Periksa ukuran label yang dipilih dan pengaturan kertas driver.",
+    ),
+    (
+        "Windows printer driver returned invalid printable-area metrics",
+        "Driver printer Windows mengembalikan metrik area cetak yang tidak valid",
+    ),
+    (
+        "Printer driver changed the requested resolution",
+        "Driver printer mengubah resolusi yang diminta",
+    ),
+    (
+        "Printer selection has changed. Refresh printers and try again.",
+        "Pilihan printer telah berubah. Muat ulang printer dan coba lagi.",
+    ),
+    (
+        "Copies must be between 1 and 999",
+        "Jumlah salinan harus antara 1 dan 999",
+    ),
+    (
+        "Printing blocked: content would be clipped",
+        "Pencetakan diblokir: konten akan terpotong",
+    ),
+    (
+        "Printing blocked: content extends {value} mm beyond printable width and {value2} mm beyond printable height (left {value3}, right {value4}, top {value5}, bottom {value6}). Reduce scale, move content inward, or choose media with a larger printable area.",
+        "Pencetakan diblokir: konten melewati lebar cetak sebesar {value} mm dan tinggi cetak sebesar {value2} mm (kiri {value3}, kanan {value4}, atas {value5}, bawah {value6}). Perkecil skala, pindahkan konten ke dalam, atau pilih media dengan area cetak yang lebih besar.",
+    ),
+    ("Start Windows print job", "Mulai pekerjaan cetak Windows"),
+    ("Start label page", "Mulai halaman label"),
+    (
+        "Send label raster to printer driver",
+        "Kirim raster label ke driver printer",
+    ),
+    ("Finish label page", "Selesaikan halaman label"),
+    ("Submit Windows print job", "Kirim pekerjaan cetak Windows"),
+    (
+        "Job {id} submitted to the Windows print queue",
+        "Pekerjaan {id} dikirim ke antrean cetak Windows",
+    ),
+    ("Offline", "Offline"),
+    ("Paused", "Dijeda"),
+    ("Out of paper", "Kertas habis"),
+    ("Paper jam", "Kertas macet"),
+    ("Printer error", "Kesalahan printer"),
+    ("Available", "Tersedia"),
+    (
+        "{printer}: {state}\nPending jobs: {cJobs}",
+        "{printer}: {state}\nPekerjaan tertunda: {cJobs}",
+    ),
+    (
+        "Start raw {name} print job",
+        "Mulai pekerjaan cetak {name} mentah",
+    ),
+    ("Start raw {name} label", "Mulai label {name} mentah"),
+    ("Write raw {name} label", "Tulis label {name} mentah"),
+    (
+        "Printer accepted only {written} of {len} {name} bytes",
+        "Printer hanya menerima {written} dari {len} byte {name}",
+    ),
+    ("Finish raw {name} label", "Selesaikan label {name} mentah"),
+    ("Submit raw {name} job", "Kirim pekerjaan {name} mentah"),
+    (
+        "{copies} {name} copies submitted in job {id}",
+        "{copies} salinan {name} dikirim dalam pekerjaan {id}",
+    ),
+    (
+        "Output is {width} × {height} mm; printer media is {w} × {h} mm. Choose matching media or change the output dimensions.",
+        "Output berukuran {width} × {height} mm; media printer {w} × {h} mm. Pilih media yang sesuai atau ubah ukuran output.",
+    ),
+    ("Select media", "Pilih media"),
+    (
+        "Custom — match output dimensions",
+        "Kustom — sesuaikan dengan ukuran output",
+    ),
+    (
+        "{code} — driver-defined size",
+        "{code} — ukuran yang ditentukan driver",
+    ),
+    (
+        "The selected printer does not support custom media",
+        "Printer yang dipilih tidak mendukung media kustom",
+    ),
+    (
+        "Custom media dimensions are invalid",
+        "Ukuran media kustom tidak valid",
+    ),
+    (
+        "The printer did not report dimensions for the selected media",
+        "Printer tidak melaporkan ukuran untuk media yang dipilih",
+    ),
+    (
+        "{program} failed. Check that CUPS is running and its client utilities are installed.",
+        "{program} gagal. Pastikan CUPS berjalan dan utilitas kliennya terinstal.",
+    ),
+    (
+        "Printing is not connected. In a terminal run: sudo snap connect thermalprint:cups cups:cups (install the cups Snap first if needed)",
+        "Pencetakan tidak terhubung. Di terminal jalankan: sudo snap connect thermalprint:cups cups:cups (instal Snap cups terlebih dahulu jika perlu)",
+    ),
+    (
+        "This printer queue is paused or offline in CUPS",
+        "Antrean printer ini dijeda atau offline di CUPS",
+    ),
+    (
+        "This printer did not answer. It may be off or disconnected",
+        "Printer ini tidak merespons. Mungkin mati atau terputus",
+    ),
+    (
+        "Select an advertised printer media size. If the driver exposes no media, configure a label queue in CUPS first.",
+        "Pilih ukuran media printer yang ditawarkan. Jika driver tidak menampilkan media, konfigurasikan antrean label di CUPS terlebih dahulu.",
+    ),
+    (
+        "CUPS did not accept the job",
+        "CUPS tidak menerima pekerjaan",
+    ),
+    (
+        "CUPS rejected the job: {value}",
+        "CUPS menolak pekerjaan: {value}",
+    ),
+    ("Job submitted to CUPS", "Pekerjaan dikirim ke CUPS"),
+    (
+        "No pending jobs. This does not confirm physical delivery.",
+        "Tidak ada pekerjaan tertunda. Ini tidak memastikan bahwa label sudah tercetak secara fisik.",
+    ),
+    ("Printer selection changed", "Pilihan printer berubah"),
+    (
+        "CUPS rejected raw {name}: {value}",
+        "CUPS menolak {name} mentah: {value}",
+    ),
+    (
+        "{copies} {name} copies submitted. Last job: {last}",
+        "{copies} salinan {name} dikirim. Pekerjaan terakhir: {last}",
+    ),
+    ("Could not start {program}", "Tidak dapat memulai {program}"),
+    (
+        "{program} did not answer within {value} seconds",
+        "{program} tidak merespons dalam {value} detik",
+    ),
+    (
+        "Enter a phone number with digits only, such as +1 555 0100",
+        "Masukkan nomor telepon dengan digit saja, seperti +62 21 555 0100",
+    ),
+    (
+        "Enter a web address without spaces",
+        "Masukkan alamat web tanpa spasi",
+    ),
+    (
+        "Only http and https addresses are supported",
+        "Hanya alamat http dan https yang didukung",
+    ),
+    ("Enter the network name", "Masukkan nama jaringan"),
+    (
+        "Enter the password, or choose an open network",
+        "Masukkan kata sandi, atau pilih jaringan terbuka",
+    ),
+    (
+        "Enter a name for the contact card",
+        "Masukkan nama untuk kartu kontak",
+    ),
+    (
+        "The email address does not look right",
+        "Alamat email tampaknya tidak benar",
+    ),
+    (
+        "Enter a valid email address",
+        "Masukkan alamat email yang valid",
+    ),
+    (
+        "Could not create the recovery folder",
+        "Tidak dapat membuat folder pemulihan",
+    ),
+    (
+        "Could not store the recovery copy",
+        "Tidak dapat menyimpan salinan pemulihan",
+    ),
+    (
+        "The sheet settings are not valid numbers",
+        "Pengaturan lembar bukan angka yang valid",
+    ),
+    ("The paper size is not valid", "Ukuran kertas tidak valid"),
+    (
+        "Use 1 to 50 columns and rows",
+        "Gunakan 1 sampai 50 kolom dan baris",
+    ),
+    (
+        "{columns}×{rows} labels of {label_w} × {label_h} mm do not fit on a {pw} × {ph} mm page with these margins",
+        "{columns}×{rows} label berukuran {label_w} × {label_h} mm tidak muat di halaman {pw} × {ph} mm dengan margin ini",
+    ),
+    (
+        "There are no labels to place",
+        "Tidak ada label untuk diletakkan",
+    ),
+    (
+        "Every label on a sheet must have the same size",
+        "Setiap label pada satu lembar harus berukuran sama",
+    ),
+    (
+        "The sheet is too large at {dpi} DPI. Choose a lower resolution",
+        "Lembar terlalu besar pada {dpi} DPI. Pilih resolusi yang lebih rendah",
+    ),
+    (
+        "Could not create the logos folder",
+        "Tidak dapat membuat folder logo",
+    ),
+    (
+        "You already have {MAX_LOGOS} saved logos. Remove one first",
+        "Anda sudah memiliki {MAX_LOGOS} logo tersimpan. Hapus satu terlebih dahulu",
+    ),
+    (
+        "That file is not one of your logos",
+        "File tersebut bukan salah satu logo Anda",
+    ),
+    ("Could not remove the logo", "Tidak dapat menghapus logo"),
+    (
+        "Resolve clipping before TSPL output",
+        "Atasi keterpotongan sebelum output TSPL",
+    ),
+    (
+        "Design and prepare thermal labels for Windows 11.",
+        "Desain dan siapkan label termal untuk Windows 11.",
+    ),
+    (
+        "Copy ThermalPrint version information",
+        "Salin informasi versi ThermalPrint",
+    ),
+    (
+        "{title}. {subtitle}. Opens in your browser",
+        "{title}. {subtitle}. Terbuka di browser Anda",
+    ),
+    (
+        "Label with an object near the edge",
+        "Label dengan objek di dekat tepi",
+    ),
+    ("TOO CLOSE TO THE EDGE", "TERLALU DEKAT DENGAN TEPI"),
+    ("Label with a safe margin", "Label dengan margin aman"),
+    ("NEAR THE EDGE", "DEKAT TEPI"),
+    ("Photo label", "Label foto"),
+    ("Scan to track", "Pindai untuk melacak"),
+    ("Demo thermal printer", "Printer termal demo"),
+    ("Office inkjet", "Inkjet kantor"),
+    ("Square 4 × 4", "Persegi 4 × 4"),
+    ("Legal paper", "Kertas Legal"),
+    (
+        "Demo thermal printer · example queue",
+        "Printer termal demo · antrean contoh",
+    ),
+    ("Northline · shipping label", "Northline · label pengiriman"),
+    (
+        "SMALL BATCH GOODS / ORDER TP-1048",
+        "BARANG PRODUKSI KECIL / PESANAN TP-1048",
+    ),
+    (
+        "FROM\nNorthline Studio\n42 Demo Lane\nExample City, CA 00000",
+        "DARI\nNorthline Studio\nJl. Contoh No. 42\nKota Contoh 00000",
+    ),
+    ("SHIP TO", "KIRIM KE"),
+    (
+        "Alex Morgan\n123 Example Street\nSample City, CA 00000",
+        "Alex Pratama\nJl. Contoh No. 123\nKota Sampel 00000",
+    ),
+    ("DEMO LABEL / NOT POSTAGE", "LABEL DEMO / BUKAN PERANGKO"),
+    ("Fragile carton", "Karton mudah pecah"),
+    (
+        "Handle with care · this side up · order TP-1048",
+        "Tangani dengan hati-hati · sisi ini di atas · pesanan TP-1048",
+    ),
+    ("Customer label", "Label pelanggan"),
+    ("Ship to: ${Name}", "Kirim ke: ${Name}"),
+    ("Shelf tag", "Label rak"),
+    ("Close window", "Tutup jendela"),
+    ("Restore window", "Pulihkan jendela"),
+    ("Maximize window", "Maksimalkan jendela"),
+    ("Minimize window", "Minimalkan jendela"),
+    (
+        "Background printing needs a tray icon: {error}",
+        "Pencetakan latar belakang memerlukan ikon baki: {error}",
+    ),
+    (
+        "The desktop status tray is not ready.",
+        "Baki status desktop belum siap.",
+    ),
+    (
+        "Cannot create a tray icon. Enable your desktop's tray support and try again: {error}",
+        "Tidak dapat membuat ikon baki. Aktifkan dukungan baki desktop Anda dan coba lagi: {error}",
+    ),
+    (
+        "Cannot disable startup: {error}",
+        "Tidak dapat menonaktifkan startup: {error}",
+    ),
+    (
+        "Cannot update startup: {error}",
+        "Tidak dapat memperbarui startup: {error}",
+    ),
+    (
+        "Duplicate protection cleared",
+        "Perlindungan duplikat dihapus",
+    ),
+    ("Driver code: {m}", "Kode driver: {m}"),
+    (
+        "{printer} · {copies} copies · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+        "{printer} · {copies} salinan · {width_mm} × {height_mm} mm · {dpi} DPI · {media}",
+    ),
+    (
+        "The recorded printer is unavailable. Open the label and choose a printer.",
+        "Printer yang tercatat tidak tersedia. Buka label dan pilih printer.",
+    ),
+    ("Reprinting label…", "Mencetak ulang label…"),
+    (
+        "Open this saved design for review before sending raw {value} again.",
+        "Buka desain tersimpan ini untuk ditinjau sebelum mengirim {value} mentah lagi.",
+    ),
+    (
+        "Saved design is unavailable",
+        "Desain tersimpan tidak tersedia",
+    ),
+    (
+        "The saved design changed. Open it for review before printing.",
+        "Desain tersimpan telah berubah. Buka untuk ditinjau sebelum mencetak.",
+    ),
+    ("Source label is unavailable", "Label sumber tidak tersedia"),
+    (
+        "The source label changed. Open it for review before printing.",
+        "Label sumber telah berubah. Buka untuk ditinjau sebelum mencetak.",
+    ),
+    (
+        "Ready · Your documents stay on this computer",
+        "Siap · Dokumen Anda tetap di komputer ini",
+    ),
+    (
+        "Processing failed unexpectedly. Try another document.",
+        "Pemrosesan gagal secara tak terduga. Coba dokumen lain.",
+    ),
+    (
+        "Could not read the printer list",
+        "Tidak dapat membaca daftar printer",
+    ),
+    (
+        "Rendering document at 300 DPI…",
+        "Merender dokumen pada 300 DPI…",
+    ),
+    ("Choose shipping labels…", "Pilih label pengiriman…"),
+    ("Labels", "Label"),
+    (
+        "Watch folder is off · {error}",
+        "Folder pantauan nonaktif · {error}",
+    ),
+    (
+        "The watch folder is readable again",
+        "Folder pantauan dapat dibaca kembali",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder and will print automatically. Press Cancel or Pause auto-print to stop them.",
+        "{while_closed} label yang disimpan saat ThermalPrint ditutup telah ditambahkan dari folder pantauan dan akan dicetak otomatis. Tekan Batal atau Jeda cetak otomatis untuk menghentikannya.",
+    ),
+    (
+        "{while_closed} label(s) saved while ThermalPrint was closed were added from the watch folder.",
+        "{while_closed} label yang disimpan saat ThermalPrint ditutup telah ditambahkan dari folder pantauan.",
+    ),
+    (
+        "{count} new label(s) from the watch folder are waiting in Import & Convert",
+        "{count} label baru dari folder pantauan menunggu di Impor & Konversi",
+    ),
+    (
+        "Cannot read the watch folder, still trying · {error}",
+        "Tidak dapat membaca folder pantauan, masih mencoba · {error}",
+    ),
+    ("Select printer media", "Pilih media printer"),
+    (
+        "Review every queued label before printing all",
+        "Tinjau setiap label dalam antrean sebelum mencetak semuanya",
+    ),
+    (
+        "Submitting labels to CUPS in order…",
+        "Mengirim label ke CUPS secara berurutan…",
+    ),
+    (
+        "Submitting labels to Windows in order…",
+        "Mengirim label ke Windows secara berurutan…",
+    ),
+    (
+        "All labels submitted to CUPS in order",
+        "Semua label dikirim ke CUPS secara berurutan",
+    ),
+    (
+        "All labels submitted to Windows in order",
+        "Semua label dikirim ke Windows secara berurutan",
+    ),
+    (
+        "{count} label(s) failed and stayed in the queue · first, label {value}: {e}",
+        "{count} label gagal dan tetap di antrean · yang pertama, label {value}: {e}",
+    ),
+    (
+        "Stopped at label {value}: {e}",
+        "Berhenti di label {value}: {e}",
+    ),
+    ("Preparing label…", "Menyiapkan label…"),
+    (
+        "Printer switched to {name} for labels from the watch folder",
+        "Printer diganti ke {name} untuk label dari folder pantauan",
+    ),
+    (
+        "Label {value} of {count} ready for review",
+        "Label {value} dari {count} siap ditinjau",
+    ),
+    (
+        "Printed automatically · {name} · {detail}",
+        "Dicetak otomatis · {name} · {detail}",
+    ),
+    ("Printed automatically: {name}", "Dicetak otomatis: {name}"),
+    (
+        "Adjust layout to resolve clipping",
+        "Sesuaikan tata letak untuk mengatasi keterpotongan",
+    ),
+    (
+        "Label ready · Inspect barcode detail before printing",
+        "Label siap · Periksa detail barcode sebelum mencetak",
+    ),
+    (
+        "Could not list printers: {e}",
+        "Tidak dapat menampilkan daftar printer: {e}",
+    ),
+    (
+        "No printers found. Add a label printer in your system settings; export is available.",
+        "Printer tidak ditemukan. Tambahkan printer label di pengaturan sistem; ekspor tetap tersedia.",
+    ),
+    ("CUPS printers refreshed", "Printer CUPS dimuat ulang"),
+    ("Windows printers refreshed", "Printer Windows dimuat ulang"),
+    (
+        "{detail} · {submitted}/{total} submitted",
+        "{detail} · {submitted}/{total} dikirim",
+    ),
+    ("Ready", "Siap"),
+    (
+        "Could not save preferences: {e}",
+        "Tidak dapat menyimpan preferensi: {e}",
+    ),
+    ("Select a CUPS printer", "Pilih printer CUPS"),
+    ("Select a Windows printer", "Pilih printer Windows"),
+    ("Submitting to CUPS…", "Mengirim ke CUPS…"),
+    ("Submitting to Windows…", "Mengirim ke Windows…"),
+    (
+        "Submitted · {submitted}. Use Job status to check the queue.",
+        "Terkirim · {submitted}. Gunakan Status pekerjaan untuk memeriksa antrean.",
+    ),
+    (
+        "Cannot update print history: {error}",
+        "Tidak dapat memperbarui riwayat cetak: {error}",
+    ),
+    (
+        "Printed, but could not move a label to Processed · {e}",
+        "Sudah dicetak, tetapi tidak dapat memindahkan label ke Processed · {e}",
+    ),
+    (
+        "{count} label(s) moved to {value}",
+        "{count} label dipindahkan ke {value}",
+    ),
+    ("no printer is selected", "tidak ada printer yang dipilih"),
+    (
+        "the selected printer is not available",
+        "printer yang dipilih tidak tersedia",
+    ),
+    (
+        "no printer media is selected",
+        "tidak ada media printer yang dipilih",
+    ),
+    (
+        "Automatic printing is paused, so {name} was not printed.",
+        "Pencetakan otomatis dijeda, sehingga {name} tidak dicetak.",
+    ),
+    (
+        "{name} was not printed automatically · {reason}",
+        "{name} tidak dicetak secara otomatis · {reason}",
+    ),
+    (
+        "Cannot check duplicate labels: {e}",
+        "Tidak dapat memeriksa label duplikat: {e}",
+    ),
+    (
+        "{name} matches a label already submitted or awaiting review. Use Print manually for another copy.",
+        "{name} cocok dengan label yang sudah dikirim atau menunggu ditinjau. Gunakan Cetak secara manual untuk salinan lain.",
+    ),
+    (
+        "Automatic printing is limited to {per_minute} labels per minute; the rest are waiting.",
+        "Pencetakan otomatis dibatasi {per_minute} label per menit; sisanya menunggu.",
+    ),
+    (
+        "Printing {name} automatically…",
+        "Mencetak {name} secara otomatis…",
+    ),
+    (
+        "The label changed during its countdown. Review it before printing.",
+        "Label berubah selama hitungan mundurnya. Tinjau sebelum mencetak.",
+    ),
+    (
+        "Automatic printing paused · {reason}",
+        "Pencetakan otomatis dijeda · {reason}",
+    ),
+    (
+        "Automatic printing is paused · {reason}",
+        "Pencetakan otomatis sedang dijeda · {reason}",
+    ),
+    (
+        "Automatic printing is paused. {waiting} waiting label(s) stay in the queue.",
+        "Pencetakan otomatis dijeda. {waiting} label yang menunggu tetap di antrean.",
+    ),
+    (
+        "Automatic printing is paused.",
+        "Pencetakan otomatis dijeda.",
+    ),
+    (
+        "Automatic printing resumed.",
+        "Pencetakan otomatis dilanjutkan.",
+    ),
+    (
+        "Nothing to undo: the files were already moved or replaced",
+        "Tidak ada yang dapat diurungkan: file sudah dipindahkan atau diganti",
+    ),
+    (
+        "{count} label(s) moved back to the watch folder and added to the queue",
+        "{count} label dikembalikan ke folder pantauan dan ditambahkan ke antrean",
+    ),
+    ("Submitting alignment test…", "Mengirim uji perataan…"),
+    (
+        "Alignment test submitted · {value}",
+        "Uji perataan dikirim · {value}",
+    ),
+    ("Exporting label…", "Mengekspor label…"),
+    (
+        "{count} label(s) were still in the queue when you last closed the app.",
+        "{count} label masih ada di antrean saat Anda terakhir menutup aplikasi.",
+    ),
+    (
+        "That label is no longer available. Add the file again with Add labels…",
+        "Label tersebut sudah tidak tersedia. Tambahkan file lagi dengan Tambah label…",
+    ),
+    (
+        "Open a past label to review it. Nothing prints until you press Print.",
+        "Buka label lama untuk meninjaunya. Tidak ada yang dicetak sampai Anda menekan Cetak.",
+    ),
+    ("Driver default", "Bawaan driver"),
+    (
+        "Check Windows print queue status",
+        "Periksa status antrean cetak Windows",
+    ),
+    ("Checking CUPS queue…", "Memeriksa antrean CUPS…"),
+    (
+        "Checking Windows print queue…",
+        "Memeriksa antrean cetak Windows…",
+    ),
+    (
+        "Windows accepted the job. Check the printed label and scan its barcode.",
+        "Windows menerima pekerjaan. Periksa label yang tercetak dan pindai barcodenya.",
+    ),
+    (
+        "Label {value} of {count}: {name}",
+        "Label {value} dari {count}: {name}",
+    ),
+    ("Review", "Tinjau"),
+    ("Region {value}", "Area {value}"),
+    (
+        "Queue all {count} detected regions",
+        "Masukkan semua {count} area yang terdeteksi ke antrean",
+    ),
+    (
+        "Review each detected region before printing all",
+        "Tinjau setiap area yang terdeteksi sebelum mencetak semuanya",
+    ),
+    (
+        "Refresh available Windows printers",
+        "Muat ulang printer Windows yang tersedia",
+    ),
+    (
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+        "{value}: {copies} × {width_mm} × {height_mm} mm · {printer} · {dpi} dpi",
+    ),
+    (
+        "Check jobs submitted to the selected Windows printer",
+        "Periksa pekerjaan yang dikirim ke printer Windows terpilih",
+    ),
+    (
+        "Automatic print cancelled. The label stays in the queue.",
+        "Cetak otomatis dibatalkan. Label tetap di antrean.",
+    ),
+    (
+        "Could not create the templates folder",
+        "Tidak dapat membuat folder templat",
+    ),
+    (
+        "You already have {MAX_TEMPLATES} templates. Remove one first",
+        "Anda sudah memiliki {MAX_TEMPLATES} templat. Hapus satu terlebih dahulu",
+    ),
+    (
+        "That file is not one of your templates",
+        "File tersebut bukan salah satu templat Anda",
+    ),
+    (
+        "Could not remove the template",
+        "Tidak dapat menghapus templat",
+    ),
+    ("Cannot read {value}", "Tidak dapat membaca {value}"),
+    ("Cannot create {value}", "Tidak dapat membuat {value}"),
+    (
+        "Cannot move {value} to {value2}",
+        "Tidak dapat memindahkan {value} ke {value2}",
+    ),
+    (
+        "Cannot move {value} back to {value2}",
+        "Tidak dapat memindahkan {value} kembali ke {value2}",
+    ),
+    (
+        "The Snap can read your home folder only. For folders on other drives, run: sudo snap connect thermalprint:removable-media",
+        "Snap hanya dapat membaca folder home Anda. Untuk folder di drive lain, jalankan: sudo snap connect thermalprint:removable-media",
+    ),
+    (
+        "The Snap cannot read hidden folders. Choose a folder such as Downloads.",
+        "Snap tidak dapat membaca folder tersembunyi. Pilih folder seperti Unduhan.",
+    ),
+    ("{value} is not a folder", "{value} bukan folder"),
+    (
+        "Resolve clipping before ZPL output",
+        "Atasi keterpotongan sebelum output ZPL",
+    ),
+    ("Start with an empty canvas", "Mulai dengan kanvas kosong"),
+    (
+        "Custom shipment address layout",
+        "Tata letak alamat pengiriman kustom",
+    ),
+    ("Compact sender details", "Detail pengirim yang ringkas"),
+    ("Product name and Code 128", "Nama produk dan Code 128"),
+    ("Item and stock code", "Barang dan kode stok"),
+    ("Scannable URL or text", "URL atau teks yang dapat dipindai"),
+    ("Asset name and code", "Nama aset dan kode"),
+    ("Large location text", "Teks lokasi berukuran besar"),
+    ("Product and price", "Produk dan harga"),
+    ("Large centered name", "Nama besar di tengah"),
+    ("Handling warning", "Peringatan penanganan"),
+    (
+        "Windows manages printers, drivers, and queued jobs. After submitting a job, check the physical output.",
+        "Windows mengelola printer, driver, dan pekerjaan dalam antrean. Setelah mengirim pekerjaan, periksa hasil cetak fisiknya.",
+    ),
+    (
+        "Common UNIX Printing System: the printing service on Linux and macOS. It manages printers, drivers, and queued jobs. Accepted by CUPS means the job was submitted, not that paper has printed.",
+        "Common UNIX Printing System: layanan cetak di Linux dan macOS. CUPS mengelola printer, driver, dan pekerjaan dalam antrean. Diterima oleh CUPS berarti pekerjaan sudah dikirim, bukan berarti kertas sudah tercetak.",
+    ),
+    (
+        "Dots per inch: the resolution used to render or print a label. Match your printer’s supported resolution for sharp text and barcodes.",
+        "Dots per inch: resolusi yang digunakan untuk merender atau mencetak label. Sesuaikan dengan resolusi yang didukung printer Anda agar teks dan barcode tajam.",
+    ),
+    (
+        "Portable Document Format: a document format that preserves page size and layout, useful for sharing and printing labels.",
+        "Portable Document Format: format dokumen yang mempertahankan ukuran dan tata letak halaman, berguna untuk berbagi dan mencetak label.",
+    ),
+    (
+        "Portable Network Graphics: a lossless image format that preserves sharp text and barcode edges.",
+        "Portable Network Graphics: format gambar lossless yang mempertahankan ketajaman teks dan tepi barcode.",
+    ),
+    (
+        "Scalable Vector Graphics: an image format that keeps shapes and text sharp when resized.",
+        "Scalable Vector Graphics: format gambar yang menjaga bentuk dan teks tetap tajam saat diubah ukurannya.",
+    ),
+    (
+        "Zebra Programming Language: printer commands for compatible label printers. Raw ZPL bypasses normal driver processing and requires a compatible printer and queue.",
+        "Zebra Programming Language: perintah printer untuk printer label yang kompatibel. ZPL mentah melewati pemrosesan driver biasa dan memerlukan printer serta antrean yang kompatibel.",
+    ),
+    (
+        "Quick Response code: a square barcode that can store a web address or text and be scanned with a phone or compatible scanner.",
+        "Kode Quick Response: barcode persegi yang dapat menyimpan alamat web atau teks dan dipindai dengan ponsel atau pemindai yang kompatibel.",
+    ),
+    (
+        "European Article Number: a retail product barcode standard. EAN-13 uses 13 digits, including a check digit.",
+        "European Article Number: standar barcode produk ritel. EAN-13 menggunakan 13 digit, termasuk digit pemeriksa.",
+    ),
+    (
+        "Universal Product Code: a retail product barcode standard. UPC-A uses 12 digits, including a check digit.",
+        "Universal Product Code: standar barcode produk ritel. UPC-A menggunakan 12 digit, termasuk digit pemeriksa.",
+    ),
+    (
+        "Stock keeping unit: your own identifier for a product or inventory item.",
+        "Stock keeping unit: pengenal Anda sendiri untuk produk atau barang inventaris.",
+    ),
+    (
+        "A compressed photo format. Compression can blur barcode edges; prefer PDF or PNG when available.",
+        "Format foto terkompresi. Kompresi dapat mengaburkan tepi barcode; gunakan PDF atau PNG jika tersedia.",
+    ),
+    (
+        "Tagged Image File Format: an image format often used for scanned documents.",
+        "Tagged Image File Format: format gambar yang sering digunakan untuk dokumen hasil pindaian.",
+    ),
+    (
+        "Bitmap: a raster image format that stores an image as pixels.",
+        "Bitmap: format gambar raster yang menyimpan gambar sebagai piksel.",
+    ),
+    (
+        "An image format that supports compressed pictures. Lossy compression can soften fine barcode detail.",
+        "Format gambar yang mendukung gambar terkompresi. Kompresi lossy dapat melunakkan detail halus barcode.",
+    ),
+    ("Windows print queue", "Antrean cetak Windows"),
+    ("Printers & quality", "Printer & kualitas"),
+    ("Documents & images", "Dokumen & gambar"),
+    ("Barcodes & inventory", "Barcode & inventaris"),
+    ("Add Rectangle", "Tambah Persegi panjang"),
+    ("Add Ellipse", "Tambah Elips"),
+    ("Add Line", "Tambah Garis"),
+    ("Add Horizontal divider", "Tambah Pembatas horizontal"),
+    ("Add Vertical divider", "Tambah Pembatas vertikal"),
+    ("Add text", "Tambah teks"),
+    ("Add address", "Tambah alamat"),
+    ("Add Code 128", "Tambah Code 128"),
+    ("Add QR code", "Tambah kode QR"),
+    ("Add image / logo...", "Tambah gambar / logo..."),
+    ("Choose a label template", "Pilih templat label"),
+    ("numbers", "nomor"),
+    ("row", "baris"),
+    ("label", "label"),
+    (
+        "Content is {exceeds} for the printable area. Printing is blocked. Use Fit, rotate, reduce scale, or choose larger paper.",
+        "Konten {exceeds} untuk area cetak. Pencetakan diblokir. Gunakan Paskan, putar, perkecil skala, atau pilih kertas yang lebih besar.",
+    ),
+    ("Printed with ThermalPrint", "Dicetak dengan ThermalPrint"),
+    ("Round label (die cut)", "Label bulat (die cut)"),
+    (
+        "Round stickers such as 2 in circle thermal labels: the label is the largest circle inside the canvas, the canvas becomes square, and everything outside the circle prints white.",
+        "Stiker bulat seperti label termal lingkaran 2 inci: label adalah lingkaran terbesar di dalam kanvas, kanvas menjadi persegi, dan semua yang berada di luar lingkaran dicetak putih.",
+    ),
+    (
+        "Round label: the circle is the printed area",
+        "Label bulat: lingkaran adalah area cetak",
+    ),
+    (
+        "These objects reach outside the round label and will print white:",
+        "Objek berikut keluar dari label bulat dan akan dicetak putih:",
+    ),
+    ("Diameter", "Diameter"),
+    (
+        "Label diameter in millimeters",
+        "Diameter label dalam milimeter",
+    ),
+    ("Common sizes", "Ukuran umum"),
+    ("Round 2 in", "Bulat 2 inci"),
+    (
+        "Round product sticker with a QR code",
+        "Stiker produk bulat dengan kode QR",
+    ),
+    (
+        "Curve text along an arc",
+        "Lengkungkan teks mengikuti busur",
+    ),
+    (
+        "Set the letters on a circle, as on the rim of a round label",
+        "Letakkan huruf pada lingkaran, seperti di tepi label bulat",
+    ),
+    ("Radius", "Jari-jari"),
+    ("Radius in millimeters", "Jari-jari dalam milimeter"),
+    ("From", "Dari"),
+    ("Start angle in degrees", "Sudut awal dalam derajat"),
+    ("To", "Sampai"),
+    ("End angle in degrees", "Sudut akhir dalam derajat"),
+    (
+        "Angles run clockwise from the top. The text is centered between From and To and shrinks if it does not fit.",
+        "Sudut dihitung searah jarum jam dari atas. Teks ditengahkan antara Dari dan Sampai, dan diperkecil jika tidak muat.",
+    ),
+    ("Invalid curve radius", "Jari-jari lengkungan tidak valid"),
+    ("Invalid curve angle", "Sudut lengkungan tidak valid"),
+    (
+        "The curve needs an arc of at least 1 degree",
+        "Lengkungan memerlukan busur setidaknya 1 derajat",
+    ),
+    (
+        "The curve radius is too small to print at this resolution",
+        "Jari-jari lengkungan terlalu kecil untuk dicetak pada resolusi ini",
+    ),
+    ("Round rim text", "Teks tepi bulat"),
+    (
+        "Round sticker with lettering along the rim",
+        "Stiker bulat dengan tulisan di sepanjang tepinya",
+    ),
+    (
+        "Alignment, wrapping, shrink to fit, and italic do not apply to curved text.",
+        "Perataan, pembungkusan, perkecil agar muat, dan miring tidak berlaku untuk teks melengkung.",
+    ),
+    (
+        "Copies of this label to print",
+        "Jumlah salinan label ini yang akan dicetak",
+    ),
+    (
+        "How many copies of this label to print. Labels printed automatically always print one copy.",
+        "Berapa salinan label ini yang akan dicetak. Label yang dicetak otomatis selalu dicetak satu salinan.",
+    ),
+    ("Labels & design", "Label & desain"),
+    ("Curved text", "Teks melengkung"),
+    (
+        "Text set on a circle: a radius and start and end angles place the letters along an arc, as around the rim of a round label.",
+        "Teks yang diletakkan pada lingkaran: jari-jari serta sudut awal dan akhir menempatkan huruf di sepanjang busur, seperti di sekeliling tepi label bulat.",
+    ),
+    (
+        "Batch print from a spreadsheet",
+        "Cetak batch dari spreadsheet",
+    ),
+    (
+        "Batch print from a spreadsheet…",
+        "Cetak batch dari spreadsheet…",
+    ),
+    ("Choose spreadsheet…", "Pilih spreadsheet…"),
+    ("Spreadsheets", "Spreadsheet"),
+    ("Sheet", "Lembar kerja"),
+    (
+        "Open an Excel or LibreOffice workbook, or a CSV file. The first row names the columns. Column names are not case-sensitive; ${serial} counts up from the design's serial number.",
+        "Buka workbook Excel atau LibreOffice, atau file CSV. Baris pertama berisi nama kolom. Nama kolom tidak membedakan huruf besar dan kecil; ${serial} bertambah mulai dari nomor seri desain.",
+    ),
+    (
+        "The workbook has no worksheets",
+        "Workbook tidak memiliki lembar kerja",
+    ),
+    (
+        "This is not an Excel or LibreOffice workbook, or it is damaged or protected with a password",
+        "Ini bukan workbook Excel atau LibreOffice, atau file rusak atau dilindungi kata sandi",
+    ),
+    (
+        "Could not read the sheet {sheet}: {error}",
+        "Tidak dapat membaca lembar {sheet}: {error}",
+    ),
+    (
+        "Continue numbering after each print",
+        "Lanjutkan penomoran setelah setiap pencetakan",
+    ),
+    (
+        "After printing, ${serial} moves past the last number printed, so the next print starts where this one ended. A saved design is updated by itself when it has no other changes.",
+        "Setelah mencetak, ${serial} bergeser melewati nomor terakhir yang dicetak, sehingga pencetakan berikutnya dimulai dari tempat yang ini berakhir. Desain tersimpan diperbarui sendiri jika tidak ada perubahan lain.",
+    ),
+    (
+        "Afterwards the design continues at {value}.",
+        "Setelah itu desain dilanjutkan dari {value}.",
+    ),
+    (
+        "Next serial number: {value}",
+        "Nomor seri berikutnya: {value}",
+    ),
+    ("Gap between columns", "Jarak antar kolom"),
+    (
+        "Gap between columns in millimeters",
+        "Jarak antar kolom dalam milimeter",
+    ),
+    ("Gap between rows", "Jarak antar baris"),
+    (
+        "Gap between rows in millimeters",
+        "Jarak antar baris dalam milimeter",
+    ),
+    ("Find by product number…", "Cari berdasarkan nomor produk…"),
+    (
+        "For example 30252, DK-1201, or 5160",
+        "Misalnya 30252, DK-1201, atau 5160",
+    ),
+    ("Search label stock", "Cari stok label"),
+    (
+        "No stock matches. Type the size into Width and Height instead.",
+        "Tidak ada stok yang cocok. Ketik ukurannya di Lebar dan Tinggi.",
+    ),
+    (
+        "Set the label size from the product number on the box of DYMO, Brother, Avery, and common thermal labels",
+        "Atur ukuran label dari nomor produk pada kotak label DYMO, Brother, Avery, dan label termal umum",
+    ),
+    (
+        "Label size set for {stock}: {size}",
+        "Ukuran label diatur untuk {stock}: {size}",
+    ),
+    (
+        "{stock}: {count} labels on a sheet. Use Print on a sheet to print them.",
+        "{stock}: {count} label dalam satu lembar. Gunakan Cetak di lembar untuk mencetaknya.",
+    ),
+    ("Large address", "Alamat besar"),
+    ("Shipping", "Pengiriman"),
+    ("Multi-purpose", "Serbaguna"),
+    ("File folder", "Map file"),
+    ("Name badge", "Tanda nama"),
+    ("Square", "Persegi"),
+    ("Round", "Bulat"),
+    ("Continuous roll", "Gulungan kontinu"),
+    ("Barcode and product", "Barcode dan produk"),
+    ("Full sheet", "Lembar penuh"),
+    (
+        "The ZPL file is larger than 16 MB",
+        "File ZPL lebih besar dari 16 MB",
+    ),
+    (
+        "The ZPL file has no labels",
+        "File ZPL tidak memiliki label",
+    ),
+    (
+        "The ZPL file uses the graphic {name}, which it never stores",
+        "File ZPL menggunakan grafik {name}, yang tidak pernah disimpannya",
+    ),
+    (
+        "This ZPL label uses a barcode type ThermalPrint cannot draw yet (^{name}). Print it from the carrier's PDF instead.",
+        "Label ZPL ini menggunakan jenis barcode yang belum dapat digambar ThermalPrint (^{name}). Cetak dari PDF kurir sebagai gantinya.",
+    ),
+    (
+        "This ZPL file uses stored formats (^DF and ^XF), which ThermalPrint cannot open. Save the label from the carrier as a finished label instead.",
+        "File ZPL ini menggunakan format tersimpan (^DF dan ^XF), yang tidak dapat dibuka ThermalPrint. Simpan label dari kurir sebagai label jadi sebagai gantinya.",
+    ),
+    (
+        "A barcode in the ZPL file cannot be drawn: {error}",
+        "Sebuah barcode di file ZPL tidak dapat digambar: {error}",
+    ),
+    (
+        "A graphic in the ZPL file has no size",
+        "Sebuah grafik di file ZPL tidak memiliki ukuran",
+    ),
+    (
+        "A graphic in the ZPL file is damaged",
+        "Sebuah grafik di file ZPL rusak",
+    ),
+    (
+        "A MaxiCode in the ZPL file is missing its postal code, country, or service class",
+        "Sebuah MaxiCode di file ZPL tidak memiliki kode pos, negara, atau kelas layanan",
+    ),
+    (
+        "MaxiCode cannot encode the character {value}",
+        "MaxiCode tidak dapat mengodekan karakter {value}",
+    ),
+    (
+        "MaxiCode country and service class have three digits",
+        "Negara dan kelas layanan MaxiCode terdiri dari tiga digit",
+    ),
+    (
+        "MaxiCode modes 2 and 3 need a postal code, country, and service class",
+        "MaxiCode mode 2 dan 3 memerlukan kode pos, negara, dan kelas layanan",
+    ),
+    (
+        "The MaxiCode message is too long for one symbol",
+        "Pesan MaxiCode terlalu panjang untuk satu simbol",
+    ),
+    (
+        "The MaxiCode postal code has a character it cannot carry",
+        "Kode pos MaxiCode memiliki karakter yang tidak dapat dibawanya",
+    ),
+    ("Arrange", "Susun"),
+    ("Content", "Isi"),
+    ("Flip", "Balik"),
+    ("More below", "Lainnya di bawah"),
+    ("No printer", "Tanpa printer"),
+    ("Open…", "Buka…"),
+    ("Position and size", "Posisi dan ukuran"),
+    ("Print all options", "Semua opsi cetak"),
+    ("Print this label", "Cetak label ini"),
+    ("Tools", "Alat"),
+    ("Horizontally", "Secara horizontal"),
+    ("Vertically", "Secara vertikal"),
+    ("Hide this note", "Sembunyikan catatan ini"),
+    (
+        "A message can carry up to 10 files.",
+        "Satu pesan dapat membawa hingga 10 file.",
+    ),
+    ("AI assistant", "Asisten AI"),
+    (
+        "AI changes reverted. Ctrl+Z brings them back.",
+        "Perubahan AI dibatalkan. Ctrl+Z mengembalikannya.",
+    ),
+    ("AI settings", "Pengaturan AI"),
+    ("API key", "Kunci API"),
+    (
+        "Add a QR code for https://example.com in the bottom right corner",
+        "Tambahkan kode QR untuk https://example.com di sudut kanan bawah",
+    ),
+    ("Add another AI", "Tambah AI lain"),
+    ("Advanced", "Lanjutan"),
+    ("An AI app on this computer", "Aplikasi AI di komputer ini"),
+    (
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
+        "Lampirkan file: gambar, PDF, teks, CSV, spreadsheet, atau ZPL. Anda juga dapat meletakkan file di jendela.",
+    ),
+    (
+        "Center everything and make the title bold",
+        "Tengahkan semuanya dan tebalkan judulnya",
+    ),
+    ("Changing the label…", "Mengubah label…"),
+    ("Choose what you use", "Pilih yang Anda gunakan"),
+    ("Choose your AI app", "Pilih aplikasi AI Anda"),
+    (
+        "Claude Code, Codex, Antigravity CLI or GitHub Copilot, already signed in",
+        "Claude Code, Codex, Antigravity CLI, atau GitHub Copilot, yang sudah masuk",
+    ),
+    ("Close the AI assistant", "Tutup asisten AI"),
+    ("Command", "Perintah"),
+    ("Connect your own AI", "Hubungkan AI Anda sendiri"),
+    ("Connect {name}", "Hubungkan {name}"),
+    ("Connect", "Hubungkan"),
+    (
+        "Connected to {name}. The AI assistant is ready.",
+        "Terhubung ke {name}. Asisten AI siap.",
+    ),
+    (
+        "Connected, but there are no models yet. Download a model in your AI program, then press Connect again.",
+        "Terhubung, tetapi belum ada model. Unduh model di program AI Anda, lalu tekan Hubungkan lagi.",
+    ),
+    (
+        "Connected, but your account doesn't offer the model \"{model}\". Open Advanced and choose a model from the list.",
+        "Terhubung, tetapi akun Anda tidak menawarkan model \"{model}\". Buka Lanjutan dan pilih model dari daftar.",
+    ),
+    ("Connecting…", "Menghubungkan…"),
+    ("Copy this reply", "Salin balasan ini"),
+    ("Copy", "Salin"),
+    ("Cut", "Potong"),
+    ("Paste", "Tempel"),
+    (
+        "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
+        "Jelaskan label dengan kata-kata Anda sendiri dan AI Anda membuatnya di sini. Gunakan layanan AI yang sudah Anda bayar: Claude, OpenAI, Gemini, Grok, model lokal, atau alat baris perintah AI. Atur salah satunya dan uji koneksinya untuk mengaktifkan obrolan.",
+    ),
+    (
+        "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
+        "Jelaskan label atau perubahan… (Enter mengirim, Shift+Enter menambah baris)",
+    ),
+    ("Don't print", "Jangan cetak"),
+    (
+        "Done. The changes are on the label.",
+        "Selesai. Perubahan sudah ada di label.",
+    ),
+    ("Done.", "Selesai."),
+    ("Files for the AI", "File untuk AI"),
+    (
+        "Found {tool}. The AI assistant is ready.",
+        "{tool} ditemukan. Asisten AI siap.",
+    ),
+    ("From Anthropic", "Dari Anthropic"),
+    ("From Google", "Dari Google"),
+    ("From xAI", "Dari xAI"),
+    (
+        "GPT models, including Codex models",
+        "Model GPT, termasuk model Codex",
+    ),
+    ("Get your key", "Dapatkan kunci Anda"),
+    ("Local AI or another service", "AI lokal atau layanan lain"),
+    (
+        "Local AI runs on this computer for free; start Ollama or LM Studio and download a model that supports tools first. For other services, enter their address under Advanced.",
+        "AI lokal berjalan gratis di komputer ini; jalankan Ollama atau LM Studio dan unduh model yang mendukung alat terlebih dahulu. Untuk layanan lain, masukkan alamatnya di Lanjutan.",
+    ),
+    ("Looking things up…", "Mencari informasi…"),
+    (
+        "Make a 2 × 1 inch label with the product name and a Code 128 barcode for SKU-1042",
+        "Buat label 2 × 1 inci dengan nama produk dan barcode Code 128 untuk SKU-1042",
+    ),
+    (
+        "Make sure it is installed and signed in",
+        "Pastikan sudah terinstal dan sudah masuk",
+    ),
+    ("Message to the AI", "Pesan untuk AI"),
+    ("Model", "Model"),
+    ("New chat", "Obrolan baru"),
+    (
+        "Ollama, LM Studio, OpenRouter and others",
+        "Ollama, LM Studio, OpenRouter, dan lainnya",
+    ),
+    (
+        "Open a terminal, start the app once and sign in with your account. ThermalPrint then uses it with your subscription, with no API key.",
+        "Buka terminal, jalankan aplikasinya sekali, lalu masuk dengan akun Anda. ThermalPrint kemudian menggunakannya dengan langganan Anda, tanpa kunci API.",
+    ),
+    ("Open the {name} key page", "Buka halaman kunci {name}"),
+    (
+        "Paste your key first.",
+        "Tempel kunci Anda terlebih dahulu.",
+    ),
+    ("Paste your key here", "Tempel kunci Anda di sini"),
+    ("Paste your key", "Tempel kunci Anda"),
+    (
+        "Paste your key, if the service needs one",
+        "Tempel kunci Anda, jika layanan memerlukannya",
+    ),
+    (
+        "Pick the AI you want to use. An AI on this computer can be free; the others use your own account. You can add more later.",
+        "Pilih AI yang ingin Anda gunakan. AI di komputer ini bisa gratis; yang lain menggunakan akun Anda sendiri. Anda dapat menambahkan lebih banyak nanti.",
+    ),
+    ("Reading the label…", "Membaca label…"),
+    ("Remove key", "Hapus kunci"),
+    ("Remove this AI", "Hapus AI ini"),
+    ("Remove this file", "Hapus file ini"),
+    (
+        "Requests go to {provider} under your own account and costs.",
+        "Permintaan dikirim ke {provider} dengan akun dan biaya Anda sendiri.",
+    ),
+    (
+        "Return the label to how it was before the AI's first change in this chat. Your own edits since then are undone too; Ctrl+Z brings everything back.",
+        "Kembalikan label ke kondisi sebelum perubahan pertama AI dalam obrolan ini. Suntingan Anda sendiri sejak saat itu juga dibatalkan; Ctrl+Z mengembalikan semuanya.",
+    ),
+    ("Revert all AI changes", "Batalkan semua perubahan AI"),
+    ("Saved key {key}", "Kunci tersimpan {key}"),
+    ("Send", "Kirim"),
+    (
+        "Sent {copies} copies to the printer",
+        "{copies} salinan dikirim ke printer",
+    ),
+    ("Set up an AI service…", "Atur layanan AI…"),
+    (
+        "Sign in, create a key, and copy it.",
+        "Masuk, buat kunci, lalu salin.",
+    ),
+    (
+        "Stop the AI. Changes already made stay on the label.",
+        "Hentikan AI. Perubahan yang sudah dibuat tetap ada di label.",
+    ),
+    ("Stop", "Hentikan"),
+    ("Stopped.", "Dihentikan."),
+    (
+        "The AI wants to print {copies} copies on {printer}.",
+        "AI ingin mencetak {copies} salinan di {printer}.",
+    ),
+    (
+        "The chat turns on once an AI service passes Test connection",
+        "Obrolan aktif setelah layanan AI lolos Uji koneksi",
+    ),
+    (
+        "ThermalPrint couldn't reach {address}. Make sure the AI program is running, then try again.",
+        "ThermalPrint tidak dapat menjangkau {address}. Pastikan program AI sedang berjalan, lalu coba lagi.",
+    ),
+    (
+        "ThermalPrint couldn't reach {name}. Check your internet connection and try again.",
+        "ThermalPrint tidak dapat menjangkau {name}. Periksa koneksi internet Anda dan coba lagi.",
+    ),
+    (
+        "ThermalPrint couldn't start {name}. Install it, open it once in a terminal to sign in, then press Connect again.",
+        "ThermalPrint tidak dapat menjalankan {name}. Instal, buka sekali di terminal untuk masuk, lalu tekan Hubungkan lagi.",
+    ),
+    (
+        "ThermalPrint couldn't find {name}. Install it, or give its full path in AI settings, then try again.",
+        "ThermalPrint tidak dapat menemukan {name}. Instal, atau berikan jalur lengkapnya di Pengaturan AI, lalu coba lagi.",
+    ),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then press Connect again.",
+        "Anda belum masuk ke {name}. Tekan Masuk, selesaikan proses masuk di jendela yang terbuka, lalu tekan Hubungkan lagi.",
+    ),
+    (
+        "ThermalPrint sends the request on standard input. {mcp_config} is a file that connects ThermalPrint's MCP server, {thermalprint} is the ThermalPrint command and {label} is the label file.",
+        "ThermalPrint mengirim permintaan melalui input standar. {mcp_config} adalah file yang menghubungkan server MCP ThermalPrint, {thermalprint} adalah perintah ThermalPrint, dan {label} adalah file label.",
+    ),
+    ("Thinking…", "Berpikir…"),
+    (
+        "This computer has no password store ThermalPrint can use, so the key is kept only until ThermalPrint closes.",
+        "Komputer ini tidak memiliki penyimpanan kata sandi yang dapat digunakan ThermalPrint, sehingga kunci hanya disimpan sampai ThermalPrint ditutup.",
+    ),
+    (
+        "This key isn't allowed to use {name} yet. Check the key's permissions or billing on the {name} website.",
+        "Kunci ini belum diizinkan menggunakan {name}. Periksa izin kunci atau penagihan di situs web {name}.",
+    ),
+    (
+        "This key isn't valid. Copy it again from the {name} website and paste it here.",
+        "Kunci ini tidak valid. Salin lagi dari situs web {name} dan tempel di sini.",
+    ),
+    (
+        "This model can't read one of the attached files. Remove the attachment, or choose a model that reads pictures and PDFs. ({name}: {message})",
+        "Model ini tidak dapat membaca salah satu file terlampir. Hapus lampiran, atau pilih model yang dapat membaca gambar dan PDF. ({name}: {message})",
+    ),
+    ("Try asking:", "Coba tanyakan:"),
+    ("Updated the label", "Label diperbarui"),
+    ("Use this AI in the assistant", "Gunakan AI ini di asisten"),
+    (
+        "Waiting for you to confirm printing…",
+        "Menunggu Anda mengonfirmasi pencetakan…",
+    ),
+    ("Which AI do you use?", "AI mana yang Anda gunakan?"),
+    ("Writing…", "Menulis…"),
+    ("Your AI services", "Layanan AI Anda"),
+    (
+        "Your requests and the label go straight from this computer to the AI you choose, under your own account, and that service bills you for what you use. Nothing goes to ThermalPrint. Keys are kept in your system's password store.",
+        "Permintaan Anda dan label dikirim langsung dari komputer ini ke AI yang Anda pilih, dengan akun Anda sendiri, dan layanan tersebut menagih Anda sesuai pemakaian. Tidak ada yang dikirim ke ThermalPrint. Kunci disimpan di penyimpanan kata sandi sistem Anda.",
+    ),
+    (
+        "Your {name} account is out of credit or busy right now. Check your plan on the {name} website, or wait a minute and try again.",
+        "Akun {name} Anda kehabisan kredit atau sedang sibuk. Periksa paket Anda di situs web {name}, atau tunggu sebentar lalu coba lagi.",
+    ),
+    ("command line", "baris perintah"),
+    ("used by the assistant", "digunakan oleh asisten"),
+    ("{name} answered: {message}", "{name} menjawab: {message}"),
+    (
+        "{name} doesn't offer the model \"{model}\". Choose another model under Advanced.",
+        "{name} tidak menawarkan model \"{model}\". Pilih model lain di Lanjutan.",
+    ),
+    (
+        "{name} is having trouble right now. Try again in a few minutes.",
+        "{name} sedang mengalami masalah. Coba lagi dalam beberapa menit.",
+    ),
+    ("✓ Connected and ready.", "✓ Terhubung dan siap."),
+    (
+        "✓ The assistant uses this AI.",
+        "✓ Asisten menggunakan AI ini.",
+    ),
+    ("Claude (Anthropic)", "Claude (Anthropic)"),
+    ("OpenAI (GPT, Codex models)", "OpenAI (model GPT, Codex)"),
+    ("Gemini (Google)", "Gemini (Google)"),
+    ("Grok (xAI)", "Grok (xAI)"),
+    (
+        "OpenAI-compatible or local",
+        "Kompatibel dengan OpenAI atau lokal",
+    ),
+    ("AI command line tool", "Alat baris perintah AI"),
+    (
+        "Enter the command that runs the AI tool.",
+        "Masukkan perintah yang menjalankan alat AI.",
+    ),
+    ("Choose a model.", "Pilih model."),
+    ("Add your API key.", "Tambahkan kunci API Anda."),
+    ("Picture", "Gambar"),
+    ("PDF", "PDF"),
+    ("Ask AI", "Tanya AI"),
+    (
+        "Open the AI assistant: describe a label in your own words and your own AI makes it",
+        "Buka asisten AI: jelaskan label dengan kata-kata Anda sendiri dan AI Anda yang membuatnya",
+    ),
+    (
+        "The microphone did not respond.",
+        "Mikrofon tidak merespons.",
+    ),
+    (
+        "The recording is too short. Speak a little longer before pressing Done.",
+        "Rekaman terlalu pendek. Bicaralah sedikit lebih lama sebelum menekan Selesai.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in System Settings → Privacy & Security → Microphone, and that the right microphone is chosen in System Settings → Sound.",
+        "Tidak ada suara yang terekam. Pastikan ThermalPrint diizinkan menggunakan mikrofon di Pengaturan Sistem → Privasi & Keamanan → Mikrofon, dan mikrofon yang tepat dipilih di Pengaturan Sistem → Suara.",
+    ),
+    (
+        "No sound was recorded. Check that ThermalPrint may use the microphone in Settings → Privacy & security → Microphone, and that the right microphone is chosen in Settings → System → Sound.",
+        "Tidak ada suara yang terekam. Pastikan ThermalPrint diizinkan menggunakan mikrofon di Pengaturan → Privasi & keamanan → Mikrofon, dan mikrofon yang tepat dipilih di Pengaturan → Sistem → Suara.",
+    ),
+    (
+        "No sound was recorded. Check that the microphone is on and chosen as the input in your system's sound settings.",
+        "Tidak ada suara yang terekam. Pastikan mikrofon menyala dan dipilih sebagai input di pengaturan suara sistem Anda.",
+    ),
+    (
+        "No words were recognized. Try again a little closer to the microphone.",
+        "Tidak ada kata yang dikenali. Coba lagi sedikit lebih dekat ke mikrofon.",
+    ),
+    (
+        "No microphone was found. Connect one, or choose it as the input in your system's sound settings.",
+        "Mikrofon tidak ditemukan. Hubungkan mikrofon, atau pilih sebagai input di pengaturan suara sistem Anda.",
+    ),
+    (
+        "The microphone could not be opened.",
+        "Mikrofon tidak dapat dibuka.",
+    ),
+    (
+        "The sound system could not be reached. Voice typing needs PipeWire or PulseAudio, which most Linux desktops use. In the Snap, also run: sudo snap connect thermalprint:audio-record",
+        "Sistem suara tidak dapat dijangkau. Pengetikan suara memerlukan PipeWire atau PulseAudio, yang digunakan sebagian besar desktop Linux. Di Snap, jalankan juga: sudo snap connect thermalprint:audio-record",
+    ),
+    ("■ Done {time}", "■ Selesai {time}"),
+    (
+        "Stop recording and write down what you said. Escape throws the recording away.",
+        "Hentikan rekaman dan tuliskan apa yang Anda ucapkan. Escape membuang rekaman.",
+    ),
+    (
+        "Writing down what you said…",
+        "Menuliskan apa yang Anda ucapkan…",
+    ),
+    (
+        "Dictate your message instead of typing it. What you say is sent to {name} to turn it into text, and you can check it before sending.",
+        "Diktekan pesan Anda alih-alih mengetiknya. Ucapan Anda dikirim ke {name} untuk diubah menjadi teks, dan Anda dapat memeriksanya sebelum mengirim.",
+    ),
+    ("Speech model", "Model ucapan"),
+    (
+        "For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on.",
+        "Untuk pengetikan suara: model yang mengubah ucapan menjadi teks. Biarkan kosong untuk bawaan OpenAI; untuk layanan lain, masukkan model yang mereka tawarkan untuk mengaktifkan pengetikan suara.",
+    ),
+    ("Changed the label settings", "Pengaturan label diubah"),
+    (
+        "Started a new label: {name} ({size})",
+        "Label baru dimulai: {name} ({size})",
+    ),
+    ("Added {names}", "Ditambahkan {names}"),
+    ("Changed {names}", "Diubah {names}"),
+    ("Removed {names}", "Dihapus {names}"),
+    ("Moved {names}", "Dipindahkan {names}"),
+    ("Aligned {names}", "Diratakan {names}"),
+    ("Spaced out {names}", "Diberi jarak {names}"),
+    (
+        "FRAGILE · HANDLE WITH CARE",
+        "MUDAH PECAH · TANGANI DENGAN HATI-HATI",
+    ),
+    (
+        "Make the order number bold, and turn the bottom line into a FRAGILE warning in a box.",
+        "Tebalkan nomor pesanan, dan ubah baris bawah menjadi peringatan MUDAH PECAH di dalam kotak.",
+    ),
+    (
+        "Done. The order line is bold, and the bottom line now reads FRAGILE · HANDLE WITH CARE in 11 pt bold, inside a box across the label. The barcode and the address didn't move. Want me to print one?",
+        "Selesai. Baris pesanan sudah tebal, dan baris bawah sekarang bertuliskan MUDAH PECAH · TANGANI DENGAN HATI-HATI dalam 11 pt tebal, di dalam kotak selebar label. Barcode dan alamat tidak berpindah. Mau saya cetak satu?",
+    ),
+    ("Print 3 copies", "Cetak 3 salinan"),
+    ("Sign in…", "Masuk…"),
+    (
+        "Opens a terminal window that signs you in to this AI app",
+        "Membuka jendela terminal untuk memasukkan Anda ke aplikasi AI ini",
+    ),
+    (
+        "Finish signing in in the window that opened, then press Connect.",
+        "Selesaikan proses masuk di jendela yang terbuka, lalu tekan Hubungkan.",
+    ),
+    ("Sign in to {name}", "Masuk ke {name}"),
+    (
+        "You're not signed in to {name}. Press Sign in, finish signing in in the window that opens, then send your message again.",
+        "Anda belum masuk ke {name}. Tekan Masuk, selesaikan proses masuk di jendela yang terbuka, lalu kirim pesan Anda lagi.",
+    ),
+    (
+        "{name} can't use ThermalPrint's tools because your organization's Copilot policy turns off MCP servers. Ask your GitHub organization's admin to allow MCP servers in Copilot, or use another AI.",
+        "{name} tidak dapat menggunakan alat ThermalPrint karena kebijakan Copilot organisasi Anda menonaktifkan server MCP. Minta admin organisasi GitHub Anda untuk mengizinkan server MCP di Copilot, atau gunakan AI lain.",
+    ),
+    (
+        "GitHub said your account can't use {name}. Check that your GitHub account has a Copilot plan. If Copilot comes from your work or school, ask the organization's admin to turn on Copilot CLI.",
+        "GitHub menyatakan akun Anda tidak dapat menggunakan {name}. Pastikan akun GitHub Anda memiliki paket Copilot. Jika Copilot berasal dari kantor atau sekolah Anda, minta admin organisasi untuk mengaktifkan Copilot CLI.",
+    ),
+    (
+        "{name} doesn't accept classic GitHub tokens (ghp_…). Remove the COPILOT_GITHUB_TOKEN setting from your computer, or replace it with a fine-grained token that has the Copilot Requests permission, then press Sign in.",
+        "{name} tidak menerima token GitHub klasik (ghp_…). Hapus pengaturan COPILOT_GITHUB_TOKEN dari komputer Anda, atau ganti dengan token fine-grained yang memiliki izin Copilot Requests, lalu tekan Masuk.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install GitHub's own Copilot CLI instead (in a terminal: npm install -g @github/copilot), then try again.",
+        "{name} terinstal sebagai paket Snap \"{snap}\", yang terisolasi dari bagian lain komputer, sehingga tidak dapat menjangkau ThermalPrint. Instal Copilot CLI resmi dari GitHub sebagai gantinya (di terminal: npm install -g @github/copilot), lalu coba lagi.",
+    ),
+    (
+        "{name} is installed as the Snap package \"{snap}\", which is sealed off from the rest of the computer, so it can't reach ThermalPrint. Install {name} another way, such as with its own installer or npm, then try again.",
+        "{name} terinstal sebagai paket Snap \"{snap}\", yang terisolasi dari bagian lain komputer, sehingga tidak dapat menjangkau ThermalPrint. Instal {name} dengan cara lain, misalnya dengan penginstal resminya atau npm, lalu coba lagi.",
+    ),
+    (
+        "Your {name} plan has used up this month's requests. Wait for it to reset, raise the limit in your GitHub Copilot settings, or use another AI.",
+        "Paket {name} Anda telah menghabiskan kuota permintaan bulan ini. Tunggu hingga diatur ulang, naikkan batasnya di pengaturan GitHub Copilot, atau gunakan AI lain.",
+    ),
+    (
+        "Google no longer lets personal Google accounts use Gemini CLI, so signing in again won't help. Switch to Antigravity CLI, Google's replacement, under An AI app on this computer, or use the Gemini card in AI settings with a key from Google AI Studio.",
+        "Google tidak lagi mengizinkan akun Google pribadi menggunakan Gemini CLI, jadi masuk lagi tidak akan membantu. Beralihlah ke Antigravity CLI, pengganti dari Google, di Aplikasi AI di komputer ini, atau gunakan kartu Gemini di Pengaturan AI dengan kunci dari Google AI Studio.",
+    ),
+    ("Hide labels", "Sembunyikan label"),
+    ("Hide the button labels", "Sembunyikan label tombol"),
+    ("Show the button labels", "Tampilkan label tombol"),
+    ("The app's own default", "Bawaan aplikasi itu sendiri"),
+    ("{model} (recommended)", "{model} (disarankan)"),
+    (
+        "Leave it on the app's default, or pick a model your plan includes.",
+        "Biarkan pada bawaan aplikasi, atau pilih model yang termasuk dalam paket Anda.",
+    ),
+    (
+        "The recommended model is chosen for you. After Connect, the list shows every model your account offers.",
+        "Model yang disarankan sudah dipilihkan untuk Anda. Setelah Hubungkan, daftar menampilkan setiap model yang ditawarkan akun Anda.",
+    ),
+    (
+        "The list shows every model your account offers. Changing it needs Connect again.",
+        "Daftar menampilkan setiap model yang ditawarkan akun Anda. Mengubahnya memerlukan Hubungkan lagi.",
+    ),
+    ("The download was cancelled.", "Unduhan dibatalkan."),
+    (
+        "The downloaded speech model is damaged. Please try again.",
+        "Model ucapan yang diunduh rusak. Silakan coba lagi.",
+    ),
+    (
+        "The speech model isn't downloaded yet.",
+        "Model ucapan belum diunduh.",
+    ),
+    (
+        "Could not reach the download server: {error}",
+        "Tidak dapat menjangkau server unduhan: {error}",
+    ),
+    (
+        "The download server answered with error {status}.",
+        "Server unduhan menjawab dengan kesalahan {status}.",
+    ),
+    (
+        "Downloading the speech model. Recording starts when it's ready.",
+        "Mengunduh model ucapan. Perekaman dimulai setelah siap.",
+    ),
+    (
+        "Dictate your message instead of typing it. Speech is recognized on this computer, so it works with every AI and what you say never leaves this computer. You can check the text before sending.",
+        "Diktekan pesan Anda alih-alih mengetiknya. Ucapan dikenali di komputer ini, sehingga berfungsi dengan setiap AI dan ucapan Anda tidak pernah meninggalkan komputer ini. Anda dapat memeriksa teks sebelum mengirim.",
+    ),
+    ("Turn on voice typing", "Aktifkan pengetikan suara"),
+    ("Not now", "Jangan sekarang"),
+    ("Voice typing", "Pengetikan suara"),
+    (
+        "On this computer (free, private)",
+        "Di komputer ini (gratis, privat)",
+    ),
+    ("With a connected AI", "Dengan AI yang terhubung"),
+    (
+        "Connect OpenAI, Gemini or Grok, or an OpenAI-compatible service with a speech model, to use its speech service instead.",
+        "Hubungkan OpenAI, Gemini, atau Grok, atau layanan yang kompatibel dengan OpenAI yang memiliki model ucapan, untuk menggunakan layanan ucapannya.",
+    ),
+    (
+        "What you say is sent to that service to turn it into text, under your account.",
+        "Ucapan Anda dikirim ke layanan tersebut untuk diubah menjadi teks, dengan akun Anda.",
+    ),
+    ("Delete the model", "Hapus model"),
+    (
+        "Frees the space. It is downloaded again the next time you dictate.",
+        "Mengosongkan ruang. Model diunduh lagi saat Anda mendikte berikutnya.",
+    ),
+    (
+        "Speech is recognized right on this computer: it's free, works with every AI and what you say never leaves this computer. It needs a one-time download of a speech model ({size} MB).",
+        "Ucapan dikenali langsung di komputer ini: gratis, berfungsi dengan setiap AI, dan ucapan Anda tidak pernah meninggalkan komputer ini. Diperlukan unduhan model ucapan satu kali ({size} MB).",
+    ),
+    ("Download ({size} MB)", "Unduh ({size} MB)"),
+    ("Use {name} instead", "Gunakan {name} sebagai gantinya"),
+    ("With {name}", "Dengan {name}"),
+    (
+        "✓ The speech model is on this computer ({size} MB). It works with every AI, and nothing you say leaves this computer.",
+        "✓ Model ucapan ada di komputer ini ({size} MB). Berfungsi dengan setiap AI, dan tidak ada ucapan Anda yang meninggalkan komputer ini.",
+    ),
+    ("Other model…", "Model lain…"),
+    ("Model name", "Nama model"),
+    (
+        "The first time you press the microphone button, ThermalPrint offers to download its speech model ({size} MB, once). After that, it works with every AI, offline, and nothing you say leaves this computer.",
+        "Saat pertama kali Anda menekan tombol mikrofon, ThermalPrint menawarkan untuk mengunduh model ucapannya ({size} MB, sekali saja). Setelah itu, model berfungsi dengan setiap AI, secara offline, dan tidak ada ucapan Anda yang meninggalkan komputer ini.",
+    ),
+    (
+        "\"With a connected AI\" needs OpenAI, Gemini or Grok: Claude and AI apps on this computer can't turn speech into text.",
+        "\"Dengan AI yang terhubung\" memerlukan OpenAI, Gemini, atau Grok: Claude dan aplikasi AI di komputer ini tidak dapat mengubah ucapan menjadi teks.",
+    ),
+    ("Add one…", "Tambahkan satu…"),
+    (
+        "Close window · ThermalPrint keeps running in the tray",
+        "Tutup jendela · ThermalPrint tetap berjalan di baki",
+    ),
+    (
+        "Keep ThermalPrint running?",
+        "Biarkan ThermalPrint tetap berjalan?",
+    ),
+    ("Keep running in the tray", "Tetap berjalan di baki"),
+    ("Quit ThermalPrint", "Keluar dari ThermalPrint"),
+    (
+        "Background printing is on, so closing the window keeps ThermalPrint running in the tray to print labels that arrive in the watch folder.",
+        "Pencetakan latar belakang aktif, sehingga menutup jendela membuat ThermalPrint tetap berjalan di baki untuk mencetak label yang masuk ke folder pantauan.",
+    ),
+    (
+        "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
+        "Untuk keluar nanti, pilih Keluar di menu baki atau di menu utama. Anda dapat menonaktifkan pencetakan latar belakang di Impor & Konversi, pada tab Otomatisasi.",
+    ),
+    (
+        "Your {name} sign-in has run out. Open AI settings and press Connect next to {name}.",
+        "Sesi masuk {name} Anda telah berakhir. Buka Pengaturan AI dan tekan Hubungkan di samping {name}.",
+    ),
+    ("Added a picture", "Gambar ditambahkan"),
+    ("Connecting your services…", "Menghubungkan layanan Anda…"),
+    ("Adding the picture…", "Menambahkan gambar…"),
+    ("Your AI", "AI Anda"),
+    ("Connected services", "Layanan terhubung"),
+    ("Using {service}…", "Menggunakan {service}…"),
+    (
+        "Let the AI use your other apps while it works on labels, with every AI you set up. It uses a service only when you ask for it.",
+        "Biarkan AI menggunakan aplikasi Anda yang lain saat mengerjakan label, dengan setiap AI yang Anda atur. AI hanya menggunakan layanan saat Anda memintanya.",
+    ),
+    ("Signing in…", "Sedang masuk…"),
+    ("✓ Connected", "✓ Terhubung"),
+    ("Connected, turned off", "Terhubung, dinonaktifkan"),
+    ("Not connected", "Tidak terhubung"),
+    ("Remove this service", "Hapus layanan ini"),
+    ("Sign out", "Keluar akun"),
+    (
+        "Forget the sign-in on this computer",
+        "Lupakan sesi masuk di komputer ini",
+    ),
+    ("Use with AI", "Gunakan dengan AI"),
+    ("Sign in in your browser", "Masuk di browser Anda"),
+    (
+        "Finish signing in in your browser, then come back here.",
+        "Selesaikan proses masuk di browser Anda, lalu kembali ke sini.",
+    ),
+    ("Open the page again", "Buka halaman lagi"),
+    ("Add a service", "Tambah layanan"),
+    (
+        "Services are reached straight from this computer, under your own account, and only while they're connected. Sign-ins are kept in your system's password store.",
+        "Layanan dijangkau langsung dari komputer ini, dengan akun Anda sendiri, dan hanya selama terhubung. Sesi masuk disimpan di penyimpanan kata sandi sistem Anda.",
+    ),
+    (
+        "Any service that offers an MCP server on the web. Its website gives the address, which often ends in /mcp.",
+        "Layanan apa pun yang menawarkan server MCP di web. Situs webnya memberikan alamatnya, yang sering diakhiri dengan /mcp.",
+    ),
+    ("Such as My Shop", "Seperti Toko Saya"),
+    ("Key (optional)", "Kunci (opsional)"),
+    (
+        "Only if the service gave you one",
+        "Hanya jika layanan memberikannya kepada Anda",
+    ),
+    ("Add and connect", "Tambah dan hubungkan"),
+    (
+        "Enter the server's address, starting with https://",
+        "Masukkan alamat server, diawali dengan https://",
+    ),
+    (
+        "✓ {name} is connected. Ask the AI to use it, such as \"put my {name} logo on this label\".",
+        "✓ {name} terhubung. Minta AI untuk menggunakannya, misalnya \"letakkan logo {name} saya di label ini\".",
+    ),
+    (
+        "✓ {name} is connected with your key.",
+        "✓ {name} terhubung dengan kunci Anda.",
+    ),
+    (
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account.",
+        "Temukan desain Canva Anda dan letakkan di label, atau biarkan AI membuat desain baru di akun Canva Anda.",
+    ),
+    (
+        "Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, track packages, and print the labels on your thermal printer at 4 x 6 in. The AI asks before it buys a label.",
+        "Bandingkan tarif pengiriman, beli label USPS, UPS, FedEx, dan kurir lainnya, lacak paket, dan cetak labelnya di printer termal Anda dalam ukuran 4 x 6 inci. AI meminta persetujuan sebelum membeli label.",
+    ),
+    (
+        "Read your store's orders and products to make packing slips, shipping, product, price and barcode labels. The AI only reads your store; it never changes it.",
+        "Baca pesanan dan produk toko Anda untuk membuat slip pengepakan, label pengiriman, produk, harga, dan barcode. AI hanya membaca toko Anda; AI tidak pernah mengubahnya.",
+    ),
+    (
+        "Read the items, prices, SKUs and stock in your Square catalog to make price tags, shelf labels and barcode stickers. The AI only reads your account; it never changes it.",
+        "Baca item, harga, SKU, dan stok di katalog Square Anda untuk membuat label harga, label rak, dan stiker barcode. AI hanya membaca akun Anda; AI tidak pernah mengubahnya.",
+    ),
+    (
+        "Fill batch labels from the rows of your Airtable bases, such as addresses, inventory, asset tags or name badges.",
+        "Isi label batch dari baris-baris basis Airtable Anda, seperti alamat, inventaris, tag aset, atau tanda nama.",
+    ),
+    ("Free account works", "Akun gratis bisa digunakan"),
+    (
+        "Free account works; you pay only for the labels you buy",
+        "Akun gratis bisa digunakan; Anda hanya membayar label yang Anda beli",
+    ),
+    (
+        "Connecting is free; you need a Shopify store (its free trial works)",
+        "Menghubungkan gratis; Anda memerlukan toko Shopify (uji coba gratisnya bisa digunakan)",
+    ),
+    (
+        "ThermalPrint is free. If a service needs a paid plan, you pay the service, never ThermalPrint.",
+        "ThermalPrint gratis. Jika sebuah layanan memerlukan paket berbayar, Anda membayar layanan tersebut, bukan ThermalPrint.",
+    ),
+    (
+        "Enter your store and its app's keys",
+        "Masukkan toko Anda dan kunci aplikasinya",
+    ),
+    (
+        "Shopify asks for a small app of your own, made once in your store. It's free and takes about five minutes:",
+        "Shopify meminta aplikasi kecil milik Anda sendiri, dibuat sekali di toko Anda. Gratis dan memakan waktu sekitar lima menit:",
+    ),
+    (
+        "1. Open the Shopify Dev Dashboard (dev.shopify.com) with your store's account and create an app named ThermalPrint.",
+        "1. Buka Shopify Dev Dashboard (dev.shopify.com) dengan akun toko Anda dan buat aplikasi bernama ThermalPrint.",
+    ),
+    (
+        "2. Create a version of the app with the scopes read_orders and read_products, and release it.",
+        "2. Buat versi aplikasi dengan cakupan read_orders dan read_products, lalu rilis.",
+    ),
+    (
+        "3. On the app's overview page, press Install app and choose your store.",
+        "3. Di halaman ringkasan aplikasi, tekan Install app dan pilih toko Anda.",
+    ),
+    (
+        "4. Copy the Client ID and Client secret from the app's Settings and paste them here.",
+        "4. Salin Client ID dan Client secret dari Settings aplikasi lalu tempel di sini.",
+    ),
+    ("Open the Dev Dashboard", "Buka Dev Dashboard"),
+    ("Step-by-step guide", "Panduan langkah demi langkah"),
+    ("Store", "Toko"),
+    ("Client ID", "Client ID"),
+    ("Client secret", "Client secret"),
+    (
+        "Or an Admin API access token (shpat_…)",
+        "Atau token akses Admin API (shpat_…)",
+    ),
+    (
+        "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
+        "AI ingin mencetak {copies} salinan label dari layanan terhubung di {printer}.",
+    ),
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -20495,12 +24406,13 @@ mod tests {
         ));
     }
 
-    const TABLES: [(&str, &[(&str, &str)]); 5] = [
+    const TABLES: [(&str, &[(&str, &str)]); 6] = [
         ("Spanish", ES),
         ("German", DE),
         ("French", FR),
         ("Portuguese", PT),
         ("Italian", IT),
+        ("Indonesian", ID),
     ];
 
     fn tokens(text: &str) -> Vec<&str> {
@@ -20541,6 +24453,9 @@ mod tests {
         assert_eq!(detect("pt_PT"), Resolved::Portuguese);
         assert_eq!(detect("it_IT.UTF-8"), Resolved::Italian);
         assert_eq!(detect("it:en"), Resolved::Italian);
+        assert_eq!(detect("id_ID.UTF-8"), Resolved::Indonesian);
+        assert_eq!(detect("in_ID"), Resolved::Indonesian);
+        assert_eq!(detect("id-ID"), Resolved::Indonesian);
         for other in ["en_US.UTF-8", "nl_NL", "zh_CN", "C", ""] {
             assert_eq!(detect(other), Resolved::English, "{other}");
         }
@@ -20556,6 +24471,7 @@ mod tests {
         assert_eq!(translate(Resolved::French, "Close"), "Fermer");
         assert_eq!(translate(Resolved::Portuguese, "Close"), "Fechar");
         assert_eq!(translate(Resolved::Italian, "Close"), "Chiudi");
+        assert_eq!(translate(Resolved::Indonesian, "Close"), "Tutup");
         assert_eq!(translate(Resolved::English, "Quit"), "Quit");
         assert_eq!(
             translate(Resolved::French, "No such label"),
@@ -20738,7 +24654,7 @@ mod tests {
         }
         assert!(
             missing.is_empty(),
-            "add these strings to the ES, DE, FR, PT and IT tables in src/i18n.rs:\n{}",
+            "add these strings to the ES, DE, FR, PT, IT and ID tables in src/i18n.rs:\n{}",
             missing.join("\n")
         );
     }
