@@ -33,6 +33,7 @@ csv = "1"
 calamine = { version = "0.40", default-features = false, features = ["dates"] }
 tray-icon = { version = "0.26.1", default-features = false, features = ["ksni"] }
 sha2 = "0.10"
+getrandom = "0.3"
 fs2 = "0.4"
 rxing = { version = "0.9.3", default-features = false, features = ["encoding_rs", "encoders", "decoders", "full_barcode_format_support", "multi_barcode_readers"] }
 ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "platform-verifier", "json", "gzip"] }

@@ -4426,6 +4426,7 @@ dependencies = [
  "flate2",
  "fontdue",
  "fs2",
+ "getrandom 0.3.4",
  "image",
  "keyring",
  "objc2 0.6.5",

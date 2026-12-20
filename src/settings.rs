@@ -152,6 +152,10 @@ pub struct Settings {
     /// this computer.
     #[serde(default)]
     pub ai_voice_cloud: bool,
+    /// Connected services (MCP servers on the web, such as Canva) whose tools the assistant
+    /// offers to the AI. Their sign-ins are in the credential store, never here.
+    #[serde(default)]
+    pub ai_services: Vec<crate::ai::services::Service>,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StockProfile {
@@ -228,6 +232,7 @@ impl Default for Settings {
             ai_providers: vec![],
             ai_default: String::new(),
             ai_voice_cloud: false,
+            ai_services: vec![],
         }
     }
 }
@@ -270,6 +275,7 @@ impl Settings {
                 s.recent.truncate(8);
                 s.print_history.truncate(50);
                 s.ai_providers.truncate(MAX_AI_PROVIDERS);
+                s.ai_services.truncate(MAX_AI_PROVIDERS);
                 s.offset_x_mm = finite(s.offset_x_mm, 0.).clamp(-MAX_OFFSET_MM, MAX_OFFSET_MM);
                 s.offset_y_mm = finite(s.offset_y_mm, 0.).clamp(-MAX_OFFSET_MM, MAX_OFFSET_MM);
                 s.safe_margin_mm = finite(s.safe_margin_mm, 0.).clamp(0., MAX_SAFE_MARGIN_MM);

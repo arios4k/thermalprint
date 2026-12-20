@@ -44,6 +44,9 @@ pub(crate) struct SettingsWindow {
     models: std::collections::HashMap<String, Vec<String>>,
     test: Option<Test>,
     voice_cloud: bool,
+    /// Showing the Connected services tab instead of the AIs.
+    services_tab: bool,
+    services: super::ai_services::ServicesState,
 }
 
 #[derive(Default)]
@@ -92,8 +95,23 @@ fn working_line(tool: &str) -> String {
             crate::i18n::tr("Looking things up…").into()
         }
         agent::PRINT_TOOL => crate::i18n::tr("Waiting for you to confirm printing…").into(),
+        agent::SERVICES_TOOL => crate::i18n::tr("Connecting your services…").into(),
+        "add_image" => crate::i18n::tr("Adding the picture…").into(),
+        name if name.contains("__") => crate::i18n::trf!(
+            "Using {service}…",
+            service = service_name(name.split("__").next().unwrap_or_default())
+        ),
         _ => crate::i18n::tr("Changing the label…").into(),
     }
+}
+
+/// A service's name from the start of its tool names, such as `canva` → Canva.
+fn service_name(prefix: &str) -> String {
+    ai::services::BUILT_IN
+        .iter()
+        .find(|b| b.id == prefix)
+        .map(|b| b.name.to_owned())
+        .unwrap_or_else(|| prefix.to_owned())
 }
 
 impl Designer {
@@ -321,7 +339,7 @@ impl Designer {
         self.ai.focus_input = true;
     }
 
-    fn ai_send(&mut self, ctx: &egui::Context, provider: &Provider) {
+    fn ai_send(&mut self, ctx: &egui::Context, provider: &Provider, settings: &Settings) {
         let request = self.ai.input.trim().to_owned();
         if request.is_empty() || self.ai.running.is_some() {
             return;
@@ -354,6 +372,7 @@ impl Designer {
             attachments,
             &self.doc,
             &self.selected,
+            ai::services::with_built_ins(&settings.ai_services),
             Arc::new(move || repaint_ctx.request_repaint()),
         ));
     }
@@ -413,6 +432,8 @@ impl Designer {
             models: Default::default(),
             test: None,
             voice_cloud: settings.ai_voice_cloud,
+            services_tab: false,
+            services: super::ai_services::ServicesState::new(&settings.ai_services),
         });
     }
 
@@ -920,7 +941,7 @@ impl Designer {
             ctx.request_repaint();
         }
         if send {
-            self.ai_send(&ctx, &provider);
+            self.ai_send(&ctx, &provider, settings);
         }
     }
 
@@ -1088,6 +1109,21 @@ impl Designer {
             .default_width(720.)
             .frame(egui::Frame::window(&ctx.global_style()).inner_margin(egui::Margin::same(16)))
             .show(ctx, |ui| {
+                ui.horizontal(|ui| {
+                    if ui.selectable_label(!window.services_tab, RichText::new(crate::i18n::tr("Your AI")).strong()).clicked() {
+                        window.services_tab = false;
+                    }
+                    if ui.selectable_label(window.services_tab, RichText::new(crate::i18n::tr("Connected services")).strong()).clicked() {
+                        window.services_tab = true;
+                    }
+                });
+                ui.separator();
+                ui.add_space(4.);
+                if window.services_tab {
+                    ui.set_min_width(640.);
+                    super::ai_services::services_tab(ui, ctx, &mut window.services);
+                    return;
+                }
                 ui.horizontal_top(|ui| {
                     // Saved AI services, when there are any.
                     if !window.providers.is_empty() {
@@ -1179,6 +1215,10 @@ impl Designer {
         }
         if window.voice_cloud != settings.ai_voice_cloud {
             self.ai_voice_request = Some(window.voice_cloud);
+        }
+        let services = window.services.to_save();
+        if services != settings.ai_services {
+            self.ai_services_request = Some(services);
         }
         if window.providers != settings.ai_providers || window.default != settings.ai_default {
             self.ai_settings_request = Some((window.providers.clone(), window.default.clone()));

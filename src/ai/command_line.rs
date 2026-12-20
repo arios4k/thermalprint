@@ -127,7 +127,7 @@ pub const PRESETS: [(&str, &str); 4] = [
     ),
     (
         "Codex CLI",
-        "codex exec --skip-git-repo-check -c mcp_servers.thermalprint.command='{thermalprint}' -c mcp_servers.thermalprint.args=['mcp'] -",
+        "codex exec --skip-git-repo-check -c mcp_servers.thermalprint.command='{thermalprint}' -c mcp_servers.thermalprint.args=['mcp','--services'] -",
     ),
     (
         "Antigravity CLI",
@@ -138,6 +138,15 @@ pub const PRESETS: [(&str, &str); 4] = [
         "copilot -s --no-color --no-ask-user --disable-builtin-mcps --additional-mcp-config @{mcp_config} --allow-tool=thermalprint",
     ),
 ];
+
+/// Codex commands saved before 1.5.0 start ThermalPrint's MCP server without the connected
+/// services; this adds them.
+fn with_services(command: &str) -> String {
+    command.replace(
+        "mcp_servers.thermalprint.args=['mcp']",
+        "mcp_servers.thermalprint.args=['mcp','--services']",
+    )
+}
 
 /// The longest a command line tool may take for one request.
 const TIME_LIMIT: Duration = Duration::from_secs(15 * 60);
@@ -383,7 +392,7 @@ pub fn run(
     on_text: &mut dyn FnMut(&str),
     stop: &AtomicBool,
 ) -> Result<(String, Option<LabelDocument>)> {
-    let words = split(command);
+    let words = split(&with_services(command));
     ensure!(
         !words.is_empty(),
         "Enter the command that runs the AI tool in AI settings"
@@ -394,7 +403,9 @@ pub fn run(
     let label = dir.path().join("label.thermalprint");
     doc.save(&label)?;
     let thermalprint = thermalprint_command();
-    let server = json!({"command": thermalprint, "args": ["mcp"]});
+    // `--services` passes on the tools of the services connected in AI settings, such as
+    // Canva, so the AI app needs no setup of its own for them.
+    let server = json!({"command": thermalprint, "args": ["mcp", "--services"]});
     let mcp_config = dir.path().join("mcp.json");
     // Claude Code and GitHub Copilot CLI both read this file. Copilot needs the type to know
     // the server is a program to start rather than a web address.
@@ -867,7 +878,11 @@ mod tests {
             vec!["claude", "-p", "a b", "c"]
         );
         let codex = split(PRESETS[1].1);
-        assert!(codex.contains(&"mcp_servers.thermalprint.args=['mcp']".to_owned()));
+        assert!(codex.contains(&"mcp_servers.thermalprint.args=['mcp','--services']".to_owned()));
+        // Codex commands saved by older versions get the connected services too.
+        let old = PRESETS[1].1.replace("['mcp','--services']", "['mcp']");
+        assert_eq!(with_services(&old), PRESETS[1].1);
+        assert_eq!(with_services(PRESETS[1].1), PRESETS[1].1);
         assert_eq!(split(r#""""#), vec![""]);
     }
 
@@ -1051,7 +1066,7 @@ mod tests {
             serde_json::from_str(answer.split_once('\n').unwrap().1).unwrap();
         let server = &config["mcpServers"]["thermalprint"];
         assert_eq!(server["type"], "stdio");
-        assert_eq!(server["args"], json!(["mcp"]));
+        assert_eq!(server["args"], json!(["mcp", "--services"]));
     }
 
     #[cfg(unix)]

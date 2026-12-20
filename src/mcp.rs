@@ -37,9 +37,15 @@ Designs can contain ${name} placeholders: fill them with values, or print one la
 ${serial} counts up across a run (count) and continues where the last print ended. \
 create_design makes a simple text, barcode or QR label; quick_label prints one in a single step.";
 
-/// Serve until standard input closes.
-pub fn serve(input: impl BufRead, mut output: impl Write) -> Result<()> {
-    let mut server = Server::default();
+/// Serve until standard input closes. With `services`, the tools of the services connected
+/// in ThermalPrint's AI settings (such as Canva) are offered too: the Label Designer's
+/// assistant starts the server this way for AI apps, and other clients get only
+/// ThermalPrint's own tools.
+pub fn serve(input: impl BufRead, mut output: impl Write, services: bool) -> Result<()> {
+    let mut server = Server {
+        services,
+        ..Server::default()
+    };
     for line in input.lines() {
         let line = line.context("Cannot read from standard input")?;
         if line.trim().is_empty() {
@@ -59,6 +65,10 @@ pub fn serve(input: impl BufRead, mut output: impl Write) -> Result<()> {
 pub struct Server {
     /// The version agreed in `initialize`, for clients that use it.
     version: Option<String>,
+    /// Offer the connected services' tools too.
+    services: bool,
+    /// Those tools, and notes about services that can't be used, once fetched.
+    remote: Option<(Vec<crate::ai::services::RemoteTool>, Vec<String>)>,
 }
 
 impl Server {
@@ -109,12 +119,26 @@ impl Server {
             "initialize" => Ok(self.initialize(&params)),
             "server/discover" => Ok(discover()),
             "ping" => Ok(json!({})),
+            "tools/list" if self.services => {
+                let mut list = tools();
+                list.extend(self.remote().0.iter().map(|t| {
+                    json!({"name": t.name, "description": format!("{} (from {})", t.description, t.service.name), "inputSchema": t.schema})
+                }));
+                Ok(json!({"tools": list}))
+            }
             "tools/list" => Ok(json!({
                 "tools": tools(),
                 "ttlMs": 3_600_000,
                 "cacheScope": "public",
             })),
-            "tools/call" => call_tool(&params),
+            "tools/call" => match self.remote_tool(&params) {
+                Some(tool) => {
+                    let args = params["arguments"].as_object().cloned().unwrap_or_default();
+                    let (text, failed) = crate::ai::services::call(&tool, args);
+                    Ok(json!({"content": [{"type": "text", "text": text}], "isError": failed}))
+                }
+                None => call_tool(&params),
+            },
             "resources/list" => {
                 Ok(json!({"resources": [], "ttlMs": 3_600_000, "cacheScope": "public"}))
             }
@@ -152,12 +176,42 @@ impl Server {
             INITIALIZE_FALLBACK
         };
         self.version = Some(version.to_owned());
+        let mut instructions = INSTRUCTIONS.to_owned();
+        if self.services {
+            let (tools, notes) = self.remote();
+            instructions.push_str(&crate::ai::services::instructions(tools, notes));
+        }
         json!({
             "protocolVersion": version,
             "capabilities": capabilities(),
             "serverInfo": server_info(),
-            "instructions": INSTRUCTIONS,
+            "instructions": instructions,
         })
+    }
+
+    /// The connected services' tools, fetched the first time they are needed.
+    fn remote(&mut self) -> &(Vec<crate::ai::services::RemoteTool>, Vec<String>) {
+        if self.remote.is_none() {
+            let fetched = if self.services {
+                crate::ai::services::gather(&crate::ai::services::saved())
+            } else {
+                Default::default()
+            };
+            self.remote = Some(fetched);
+        }
+        self.remote.get_or_insert_with(Default::default)
+    }
+
+    /// The connected service tool a `tools/call` asks for, if it is one.
+    fn remote_tool(&mut self, params: &Value) -> Option<crate::ai::services::RemoteTool> {
+        if !self.services {
+            return None;
+        }
+        let name = params.get("name").and_then(Value::as_str)?;
+        if !name.contains("__") {
+            return None;
+        }
+        self.remote().0.iter().find(|t| t.name == name).cloned()
     }
 }
 
@@ -997,7 +1051,7 @@ mod tests {
         ]
         .join("\n");
         let mut output = Vec::new();
-        serve(std::io::Cursor::new(input), &mut output).unwrap();
+        serve(std::io::Cursor::new(input), &mut output, false).unwrap();
         let lines: Vec<Value> = String::from_utf8(output)
             .unwrap()
             .lines()

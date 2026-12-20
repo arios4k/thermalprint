@@ -79,6 +79,16 @@ pub fn definitions() -> Vec<Value> {
             })),
         }),
         json!({
+            "name": "add_image",
+            "description": "Put a picture on the label from its https address, such as a PNG or JPG exported from Canva or another connected service. ThermalPrint downloads it and makes it black and white for the printer. Without a position and size it fills the label inside the margins, keeping its shape; with only a width or a height, the other follows the picture's shape.",
+            "inputSchema": schema(&["url"], json!({
+                "url": string("The picture's https address (PNG, JPG, WebP, BMP or TIFF)."),
+                "x_mm": number("Left edge."), "y_mm": number("Top edge."),
+                "width_mm": number("Width."), "height_mm": number("Height."),
+                "style": {"type": "string", "enum": ["dither", "threshold", "original"], "description": "dither (default) keeps shading as fine dots, for photos and colorful designs; threshold makes crisp black and white, for logos and text; original leaves it to the printer."},
+            })),
+        }),
+        json!({
             "name": "update_object",
             "description": "Change one object: its content, barcode type, text size and style, position, size or rotation. Only the fields given change.",
             "inputSchema": schema(&["id"], json!({
@@ -540,6 +550,58 @@ fn run(
                 json!({"added_ids": added, "label": describe(doc)}),
             )
         }
+        "add_image" => {
+            let bytes = match take_string(&mut args, "data_base64")? {
+                Some(data) => {
+                    use base64::Engine;
+                    base64::engine::general_purpose::STANDARD
+                        .decode(data.trim())
+                        .context("The picture data is not valid")?
+                }
+                None => {
+                    let url = take_string(&mut args, "url")?
+                        .ok_or_else(|| anyhow!("url is required: the picture's https address"))?;
+                    download_image(&url)?
+                }
+            };
+            args.remove("url");
+            let x = take_f32(&mut args, "x_mm")?;
+            let y = take_f32(&mut args, "y_mm")?;
+            let width = take_f32(&mut args, "width_mm")?;
+            let height = take_f32(&mut args, "height_mm")?;
+            let style = take_string(&mut args, "style")?;
+            no_more(name, &args)?;
+            let mode = match style.as_deref() {
+                None | Some("dither") => design::ImageMode::Dither,
+                Some("threshold") => design::ImageMode::Threshold,
+                Some("original") => design::ImageMode::Original,
+                Some(other) => bail!("style is dither, threshold or original, not {other}"),
+            };
+            let (png, pixels) = label_picture(&bytes)?;
+            let label_height = doc.effective_height_mm();
+            let (width, height) = picture_size(pixels, (doc.width_mm, label_height), width, height);
+            let x = x.unwrap_or((doc.width_mm - width) / 2.);
+            let y = y.unwrap_or((label_height - height) / 2.);
+            let id = {
+                use base64::Engine;
+                doc.add(
+                    Element::Image {
+                        data_base64: base64::engine::general_purpose::STANDARD.encode(png),
+                    },
+                    x,
+                    y,
+                    width,
+                    height,
+                )
+            };
+            if let Some(object) = doc.objects.iter_mut().find(|o| o.id == id) {
+                object.options.image_mode = mode;
+            }
+            change(
+                crate::i18n::tr("Added a picture").to_owned(),
+                json!({"added_ids": [id], "label": describe(doc)}),
+            )
+        }
         "update_object" => {
             let id = take(&mut args, "id")
                 .and_then(|v| v.as_u64())
@@ -727,6 +789,101 @@ fn run(
     }
 }
 
+/// The largest picture download add_image accepts.
+const MAX_PICTURE_BYTES: u64 = 20 * 1024 * 1024;
+/// Pictures are kept at most this many pixels across: more than a label printer prints.
+const MAX_PICTURE_PIXELS: u32 = 2400;
+
+/// Download a picture for add_image. Only https addresses are fetched.
+pub fn download_image(url: &str) -> Result<Vec<u8>> {
+    let url = url.trim();
+    ensure!(
+        url.starts_with("https://"),
+        "add_image needs an https address for the picture"
+    );
+    let mut response = crate::ai::provider::agent()
+        .get(url)
+        .call()
+        .map_err(|e| anyhow!("Couldn't download the picture: {e}"))?;
+    let status = response.status().as_u16();
+    ensure!(
+        status == 200,
+        "Couldn't download the picture: the address answered {status}. Export or download it again to get a fresh address."
+    );
+    response
+        .body_mut()
+        .with_config()
+        .limit(MAX_PICTURE_BYTES)
+        .read_to_vec()
+        .context("Couldn't download the picture, or it is larger than 20 MB")
+}
+
+/// Download add_image's picture ahead of time, so the Label Designer doesn't wait for the
+/// network while it applies the change.
+pub fn prefetch(name: &str, args: &mut Map<String, Value>) -> Result<()> {
+    if name == "add_image"
+        && !args.contains_key("data_base64")
+        && let Some(Value::String(url)) = args.get("url")
+    {
+        use base64::Engine;
+        let bytes = download_image(url)?;
+        args.remove("url");
+        args.insert(
+            "data_base64".into(),
+            Value::String(base64::engine::general_purpose::STANDARD.encode(bytes)),
+        );
+    }
+    Ok(())
+}
+
+/// The picture as PNG, made smaller when it is far larger than a label needs, and its size
+/// in pixels.
+fn label_picture(bytes: &[u8]) -> Result<(Vec<u8>, (u32, u32))> {
+    let picture = image::load_from_memory(bytes).context(
+        "That address isn't a picture ThermalPrint can read (PNG, JPG, WebP, BMP or TIFF)",
+    )?;
+    let picture = if picture.width().max(picture.height()) > MAX_PICTURE_PIXELS {
+        picture.resize(
+            MAX_PICTURE_PIXELS,
+            MAX_PICTURE_PIXELS,
+            image::imageops::FilterType::Triangle,
+        )
+    } else {
+        picture
+    };
+    let mut png = Vec::new();
+    picture.write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)?;
+    Ok((png, (picture.width().max(1), picture.height().max(1))))
+}
+
+/// Where a picture goes when the AI gave no size, or only one side: inside the label's
+/// margins, keeping the picture's shape.
+fn picture_size(
+    pixels: (u32, u32),
+    label: (f32, f32),
+    width: Option<f32>,
+    height: Option<f32>,
+) -> (f32, f32) {
+    let ratio = pixels.1 as f32 / pixels.0 as f32;
+    match (width, height) {
+        (Some(w), Some(h)) => (w, h),
+        (Some(w), None) => (w, w * ratio),
+        (None, Some(h)) => (h / ratio, h),
+        (None, None) => {
+            let margin = 2.;
+            let room = (
+                (label.0 - 2. * margin).max(1.),
+                (label.1 - 2. * margin).max(1.),
+            );
+            if room.1 / room.0 > ratio {
+                (room.0, room.0 * ratio)
+            } else {
+                (room.1 / ratio, room.1)
+            }
+        }
+    }
+}
+
 fn doc_name_of(object: &DesignObject) -> String {
     object.display_name()
 }
@@ -781,6 +938,57 @@ mod tests {
 
     fn args(value: Value) -> Map<String, Value> {
         value.as_object().cloned().unwrap()
+    }
+
+    #[test]
+    fn pictures_are_placed_in_the_label_keeping_their_shape() {
+        assert_eq!(picture_size((200, 100), (54., 25.), None, None), (42., 21.));
+        assert_eq!(
+            picture_size((100, 100), (100., 150.), None, None),
+            (96., 96.)
+        );
+        assert_eq!(
+            picture_size((200, 100), (54., 25.), Some(20.), None),
+            (20., 10.)
+        );
+        assert_eq!(
+            picture_size((200, 100), (54., 25.), None, Some(5.)),
+            (10., 5.)
+        );
+        let mut doc = LabelDocument::blank(54., 25.);
+        let mut png = Vec::new();
+        image::DynamicImage::new_rgb8(200, 100)
+            .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+            .unwrap();
+        let data = {
+            use base64::Engine;
+            base64::engine::general_purpose::STANDARD.encode(&png)
+        };
+        let args = json!({"data_base64": data, "style": "threshold"});
+        let outcome = apply(
+            &mut doc,
+            "add_image",
+            args.as_object().unwrap().clone(),
+            203,
+        )
+        .unwrap();
+        assert_eq!(outcome.change.as_deref(), Some("Added a picture"));
+        let object = doc.objects.last().unwrap();
+        assert_eq!(
+            (object.x_mm, object.y_mm, object.width_mm, object.height_mm),
+            (6., 2., 42., 21.)
+        );
+        assert_eq!(object.options.image_mode, design::ImageMode::Threshold);
+        let plain = json!({"url": "http://example.com/a.png"});
+        let Err(error) = apply(
+            &mut doc,
+            "add_image",
+            plain.as_object().unwrap().clone(),
+            203,
+        ) else {
+            panic!("an http address must be refused");
+        };
+        assert!(error.to_string().contains("https"), "{error}");
     }
 
     #[test]
