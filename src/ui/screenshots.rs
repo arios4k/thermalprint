@@ -59,6 +59,7 @@ const MANUAL_SCREENS: &[&str] = &[
     "ai-choose",
     "ai-voice",
     "ai-services",
+    "ai-shopify",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -157,7 +158,8 @@ impl Capture {
                 | "ai-settings"
                 | "ai-choose"
                 | "ai-voice"
-                | "ai-services" => Area::Designer,
+                | "ai-services"
+                | "ai-shopify" => Area::Designer,
                 "import"
                 | "import-watch"
                 | "import-autoprint"
@@ -190,7 +192,7 @@ impl Capture {
                     app.designer.ai.open = true;
                     app.designer.ai_open_settings(&app.settings);
                 }
-                "ai-assistant" | "ai-settings" | "ai-voice" | "ai-services" => {
+                "ai-assistant" | "ai-settings" | "ai-voice" | "ai-services" | "ai-shopify" => {
                     let mut claude = crate::ai::Provider::new(crate::ai::Kind::Claude);
                     claude.id = "claude-demo".into();
                     claude.verified = true;
@@ -204,18 +206,19 @@ impl Capture {
                     if scene == "ai-assistant" {
                         app.designer.ai_demo(app.settings.dpi);
                     } else if scene == "ai-services" {
-                        // Canva signed in (a made-up sign-in, never saved) and one service
-                        // added by its address but not connected yet.
+                        // Canva and Shippo signed in (made-up sign-ins, never saved); the
+                        // other built-in services not connected yet.
                         crate::ai::keys::remember_for_session("service-canva", r#"1:{"access_token":"demo"}"#);
-                        app.settings.ai_services = vec![crate::ai::services::Service {
-                            id: "service-demo".into(),
-                            name: crate::i18n::tr("My Shop").into(),
-                            url: "https://shop.example.com/mcp".into(),
-                            enabled: true,
-                        }];
+                        crate::ai::keys::remember_for_session("service-shippo", r#"1:{"access_token":"demo"}"#);
+                        app.settings.ai_services = Vec::new();
                         app.designer.ai.open = true;
                         app.designer.ai_open_settings(&app.settings);
                         app.designer.ai_demo_services_tab();
+                    } else if scene == "ai-shopify" {
+                        app.settings.ai_services = Vec::new();
+                        app.designer.ai.open = true;
+                        app.designer.ai_open_settings(&app.settings);
+                        app.designer.ai_demo_shopify_form();
                     } else if scene == "ai-voice" {
                         app.designer.ai_demo(app.settings.dpi);
                         app.designer.ai_demo_voice_offer();

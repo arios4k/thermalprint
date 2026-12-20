@@ -94,7 +94,9 @@ fn working_line(tool: &str) -> String {
         "search_stock" | "list_templates" | "list_printers" => {
             crate::i18n::tr("Looking things up…").into()
         }
-        agent::PRINT_TOOL => crate::i18n::tr("Waiting for you to confirm printing…").into(),
+        agent::PRINT_TOOL | agent::PRINT_FILE_TOOL => {
+            crate::i18n::tr("Waiting for you to confirm printing…").into()
+        }
         agent::SERVICES_TOOL => crate::i18n::tr("Connecting your services…").into(),
         "add_image" => crate::i18n::tr("Adding the picture…").into(),
         name if name.contains("__") => crate::i18n::trf!(
@@ -138,7 +140,7 @@ impl Designer {
                 }
                 Event::Working(tool) => self.ai.working = Some(tool),
                 Event::Tool { call, reply } => {
-                    if call.name == agent::PRINT_TOOL {
+                    if call.name == agent::PRINT_TOOL || call.name == agent::PRINT_FILE_TOOL {
                         let copies = call
                             .args
                             .get("copies")
@@ -444,6 +446,15 @@ impl Designer {
         }
     }
 
+    /// AI settings on Connected services with Shopify's form open (documentation
+    /// screenshots only).
+    pub(crate) fn ai_demo_shopify_form(&mut self) {
+        if let Some(window) = &mut self.ai.settings {
+            window.services_tab = true;
+            window.services.demo_shopify();
+        }
+    }
+
     /// The speech model download offer, as on the first press of the microphone
     /// (documentation screenshots only).
     pub(crate) fn ai_demo_voice_offer(&mut self) {
@@ -738,19 +749,33 @@ impl Designer {
             });
         }
         let composer_top = ui.cursor().top();
-        if let Some((copies, _, _)) = &self.ai.print_request {
+        if let Some((copies, call, _)) = &self.ai.print_request {
             let copies = *copies;
+            let file = call
+                .args
+                .get(agent::DOWNLOADED)
+                .and_then(|v| v.as_str())
+                .map(std::path::PathBuf::from);
             egui::Frame::group(ui.style()).show(ui, |ui| {
+                let printer = if settings.printer.is_empty() {
+                    crate::i18n::tr("No printer").to_owned()
+                } else {
+                    settings.printer.clone()
+                };
                 ui.label(
-                    RichText::new(crate::i18n::trf!(
-                        "The AI wants to print {copies} copies on {printer}.",
-                        copies = copies,
-                        printer = if settings.printer.is_empty() {
-                            crate::i18n::tr("No printer").to_owned()
-                        } else {
-                            settings.printer.clone()
-                        }
-                    ))
+                    RichText::new(if file.is_some() {
+                        crate::i18n::trf!(
+                            "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
+                            copies = copies,
+                            printer = printer
+                        )
+                    } else {
+                        crate::i18n::trf!(
+                            "The AI wants to print {copies} copies on {printer}.",
+                            copies = copies,
+                            printer = printer
+                        )
+                    })
                     .strong(),
                 );
                 ui.horizontal(|ui| {
@@ -764,14 +789,25 @@ impl Designer {
                     .clicked()
                         && let Some((copies, call, reply)) = self.ai.print_request.take()
                     {
-                        let previous = self.copies;
-                        self.copies = copies;
-                        self.print(settings, printers);
-                        self.copies = previous;
-                        let (content, is_error) = if self.error {
-                            (self.status.clone(), true)
+                        let (content, is_error) = if let Some(path) = &file {
+                            let options = crate::commands::JobOptions {
+                                copies: Some(copies),
+                                ..Default::default()
+                            };
+                            match crate::commands::print(std::slice::from_ref(path), &options) {
+                                Ok(report) => (report.to_string(), false),
+                                Err(error) => (format!("{error:#}"), true),
+                            }
                         } else {
-                            (format!("Printing {copies} copies"), false)
+                            let previous = self.copies;
+                            self.copies = copies;
+                            self.print(settings, printers);
+                            self.copies = previous;
+                            if self.error {
+                                (self.status.clone(), true)
+                            } else {
+                                (format!("Printing {copies} copies"), false)
+                            }
                         };
                         if let Some(bubble) = self.ai.bubbles.last_mut().filter(|b| b.from_ai)
                             && !is_error
@@ -1133,7 +1169,15 @@ impl Designer {
                 ui.add_space(4.);
                 if window.services_tab {
                     ui.set_min_width(640.);
-                    super::ai_services::services_tab(ui, ctx, &mut window.services);
+                    // Five built-in services and the person's own: scroll when they don't fit.
+                    let room = (ctx.content_rect().height() - 220.).max(240.);
+                    egui::ScrollArea::vertical()
+                        .max_height(room)
+                        .min_scrolled_height(room.min(560.))
+                        .auto_shrink([false, true])
+                        .show(ui, |ui| {
+                            super::ai_services::services_tab(ui, ctx, &mut window.services);
+                        });
                     return;
                 }
                 ui.horizontal_top(|ui| {
@@ -1946,6 +1990,10 @@ pub(crate) fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> eg
         "antigravity" => (include_bytes!("../../assets/ai/antigravity.png"), true),
         "githubcopilot" => (include_bytes!("../../assets/ai/githubcopilot.png"), false),
         "canva" => (include_bytes!("../../assets/ai/canva.png"), true),
+        "shippo" => (include_bytes!("../../assets/ai/shippo.png"), false),
+        "shopify" => (include_bytes!("../../assets/ai/shopify.png"), true),
+        "square" => (include_bytes!("../../assets/ai/square.png"), false),
+        "airtable" => (include_bytes!("../../assets/ai/airtable.png"), true),
         _ => (include_bytes!("../../assets/ai/terminal.png"), false),
     };
     let id = egui::Id::unique(("ai-logo", name));

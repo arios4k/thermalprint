@@ -10,6 +10,7 @@ pub mod keys;
 pub mod local_speech;
 pub mod provider;
 pub mod services;
+pub mod shopify;
 pub mod tools;
 pub mod voice;
 

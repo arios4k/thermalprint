@@ -135,4 +135,5 @@ parts:
       install -Dm644 assets/fonts/LICENSE-VarelaRound.txt "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/FONT-LICENSE-VarelaRound.txt"
       install -Dm644 assets/ai/LICENSE-lobe-icons "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/LICENSE-lobe-icons.txt"
       install -Dm644 assets/ai/LICENSE-devicon "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/LICENSE-devicon.txt"
+      install -Dm644 assets/ai/LICENSE-service-logos "$CRAFT_PART_INSTALL/usr/share/licenses/thermalprint/LICENSE-service-logos.txt"
       install -Dm755 snap/local/register-mime.sh "$CRAFT_PART_INSTALL/usr/share/doc/thermalprint/register-mime.sh"

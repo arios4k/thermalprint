@@ -4199,10 +4199,75 @@ const ES: &[(&str, &str)] = &[
         "✓ {name} está conectado con tu clave.",
     ),
     (
-        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
-        "Busca tus diseños de Canva y ponlos en etiquetas, o deja que la IA cree diseños nuevos en tu cuenta de Canva. Funciona con una cuenta gratuita de Canva.",
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account.",
+        "Busca tus diseños de Canva y ponlos en etiquetas, o deja que la IA cree diseños nuevos en tu cuenta de Canva.",
     ),
-    ("My Shop", "Mi tienda"),
+    (
+        "Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, track packages, and print the labels on your thermal printer at 4 x 6 in. The AI asks before it buys a label.",
+        "Compara tarifas de envío, compra etiquetas de USPS, UPS, FedEx y otras transportistas, rastrea paquetes e imprime las etiquetas en tu impresora térmica a 4 x 6 in. La IA pregunta antes de comprar una etiqueta.",
+    ),
+    (
+        "Read your store's orders and products to make packing slips, shipping, product, price and barcode labels. The AI only reads your store; it never changes it.",
+        "Lee los pedidos y productos de tu tienda para hacer albaranes y etiquetas de envío, producto, precio y código de barras. La IA solo lee tu tienda; nunca la cambia.",
+    ),
+    (
+        "Read the items, prices, SKUs and stock in your Square catalog to make price tags, shelf labels and barcode stickers. The AI only reads your account; it never changes it.",
+        "Lee los artículos, precios, SKU y existencias de tu catálogo de Square para hacer etiquetas de precio, de estante y de código de barras. La IA solo lee tu cuenta; nunca la cambia.",
+    ),
+    (
+        "Fill batch labels from the rows of your Airtable bases, such as addresses, inventory, asset tags or name badges.",
+        "Rellena etiquetas por lotes con las filas de tus bases de Airtable, como direcciones, inventario, etiquetas de activos o gafetes.",
+    ),
+    ("Free account works", "Funciona con una cuenta gratuita"),
+    (
+        "Free account works; you pay only for the labels you buy",
+        "Funciona con una cuenta gratuita; solo pagas las etiquetas que compras",
+    ),
+    (
+        "Connecting is free; you need a Shopify store (its free trial works)",
+        "Conectar es gratis; necesitas una tienda de Shopify (sirve su prueba gratuita)",
+    ),
+    (
+        "ThermalPrint is free. If a service needs a paid plan, you pay the service, never ThermalPrint.",
+        "ThermalPrint es gratis. Si un servicio necesita un plan de pago, lo pagas al servicio, nunca a ThermalPrint.",
+    ),
+    (
+        "Enter your store and its app's keys",
+        "Escribe tu tienda y las claves de su app",
+    ),
+    (
+        "Shopify asks for a small app of your own, made once in your store. It's free and takes about five minutes:",
+        "Shopify pide una pequeña app propia, creada una sola vez en tu tienda. Es gratis y toma unos cinco minutos:",
+    ),
+    (
+        "1. Open the Shopify Dev Dashboard (dev.shopify.com) with your store's account and create an app named ThermalPrint.",
+        "1. Abre el Dev Dashboard de Shopify (dev.shopify.com) con la cuenta de tu tienda y crea una app llamada ThermalPrint.",
+    ),
+    (
+        "2. Create a version of the app with the scopes read_orders and read_products, and release it.",
+        "2. Crea una versión de la app con los permisos read_orders y read_products, y publícala.",
+    ),
+    (
+        "3. On the app's overview page, press Install app and choose your store.",
+        "3. En la página de resumen de la app, pulsa Install app y elige tu tienda.",
+    ),
+    (
+        "4. Copy the Client ID and Client secret from the app's Settings and paste them here.",
+        "4. Copia el Client ID y el Client secret de la configuración (Settings) de la app y pégalos aquí.",
+    ),
+    ("Open the Dev Dashboard", "Abrir el Dev Dashboard"),
+    ("Step-by-step guide", "Guía paso a paso"),
+    ("Store", "Tienda"),
+    ("Client ID", "Client ID"),
+    ("Client secret", "Client secret"),
+    (
+        "Or an Admin API access token (shpat_…)",
+        "O un token de acceso de Admin API (shpat_…)",
+    ),
+    (
+        "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
+        "La IA quiere imprimir {copies} copias de una etiqueta de un servicio conectado en {printer}.",
+    ),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -8135,10 +8200,75 @@ const DE: &[(&str, &str)] = &[
         "✓ {name} ist mit deinem Schlüssel verbunden.",
     ),
     (
-        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
-        "Finde deine Canva-Designs und setze sie auf Etiketten, oder lass die KI neue Designs in deinem Canva-Konto erstellen. Funktioniert mit einem kostenlosen Canva-Konto.",
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account.",
+        "Finde deine Canva-Designs und setze sie auf Etiketten, oder lass die KI neue Designs in deinem Canva-Konto erstellen.",
     ),
-    ("My Shop", "Mein Shop"),
+    (
+        "Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, track packages, and print the labels on your thermal printer at 4 x 6 in. The AI asks before it buys a label.",
+        "Vergleiche Versandtarife, kaufe Etiketten von USPS, UPS, FedEx und anderen Versanddiensten, verfolge Pakete und drucke die Etiketten im Format 4 x 6 in auf deinem Thermodrucker. Die KI fragt, bevor sie ein Etikett kauft.",
+    ),
+    (
+        "Read your store's orders and products to make packing slips, shipping, product, price and barcode labels. The AI only reads your store; it never changes it.",
+        "Liest die Bestellungen und Produkte deines Shops für Lieferscheine sowie Versand-, Produkt-, Preis- und Barcode-Etiketten. Die KI liest deinen Shop nur und ändert nie etwas.",
+    ),
+    (
+        "Read the items, prices, SKUs and stock in your Square catalog to make price tags, shelf labels and barcode stickers. The AI only reads your account; it never changes it.",
+        "Liest Artikel, Preise, SKUs und Bestand aus deinem Square-Katalog für Preisschilder, Regaletiketten und Barcode-Aufkleber. Die KI liest dein Konto nur und ändert nie etwas.",
+    ),
+    (
+        "Fill batch labels from the rows of your Airtable bases, such as addresses, inventory, asset tags or name badges.",
+        "Fülle Serienetiketten mit den Zeilen deiner Airtable-Bases, etwa Adressen, Inventar, Inventarschilder oder Namensschilder.",
+    ),
+    ("Free account works", "Kostenloses Konto genügt"),
+    (
+        "Free account works; you pay only for the labels you buy",
+        "Kostenloses Konto genügt; du zahlst nur die Etiketten, die du kaufst",
+    ),
+    (
+        "Connecting is free; you need a Shopify store (its free trial works)",
+        "Verbinden ist kostenlos; du brauchst einen Shopify-Shop (die kostenlose Testphase genügt)",
+    ),
+    (
+        "ThermalPrint is free. If a service needs a paid plan, you pay the service, never ThermalPrint.",
+        "ThermalPrint ist kostenlos. Braucht ein Dienst einen bezahlten Tarif, bezahlst du den Dienst, nie ThermalPrint.",
+    ),
+    (
+        "Enter your store and its app's keys",
+        "Gib deinen Shop und die Schlüssel seiner App ein",
+    ),
+    (
+        "Shopify asks for a small app of your own, made once in your store. It's free and takes about five minutes:",
+        "Shopify braucht eine kleine eigene App, einmal in deinem Shop angelegt. Sie ist kostenlos und dauert etwa fünf Minuten:",
+    ),
+    (
+        "1. Open the Shopify Dev Dashboard (dev.shopify.com) with your store's account and create an app named ThermalPrint.",
+        "1. Öffne das Shopify Dev Dashboard (dev.shopify.com) mit dem Konto deines Shops und erstelle eine App namens ThermalPrint.",
+    ),
+    (
+        "2. Create a version of the app with the scopes read_orders and read_products, and release it.",
+        "2. Erstelle eine Version der App mit den Berechtigungen read_orders und read_products und veröffentliche sie.",
+    ),
+    (
+        "3. On the app's overview page, press Install app and choose your store.",
+        "3. Drücke auf der Übersichtsseite der App auf Install app und wähle deinen Shop.",
+    ),
+    (
+        "4. Copy the Client ID and Client secret from the app's Settings and paste them here.",
+        "4. Kopiere Client ID und Client secret aus den Einstellungen (Settings) der App und füge sie hier ein.",
+    ),
+    ("Open the Dev Dashboard", "Dev Dashboard öffnen"),
+    ("Step-by-step guide", "Schritt-für-Schritt-Anleitung"),
+    ("Store", "Shop"),
+    ("Client ID", "Client ID"),
+    ("Client secret", "Client secret"),
+    (
+        "Or an Admin API access token (shpat_…)",
+        "Oder ein Admin-API-Zugriffstoken (shpat_…)",
+    ),
+    (
+        "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
+        "Die KI möchte {copies} Exemplare eines Etiketts aus einem verbundenen Dienst auf {printer} drucken.",
+    ),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -12155,10 +12285,75 @@ const FR: &[(&str, &str)] = &[
         "✓ {name} est connecté avec votre clé.",
     ),
     (
-        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
-        "Retrouvez vos créations Canva et placez-les sur des étiquettes, ou laissez l'IA créer de nouveaux designs dans votre compte Canva. Fonctionne avec un compte Canva gratuit.",
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account.",
+        "Retrouvez vos créations Canva et placez-les sur des étiquettes, ou laissez l'IA créer de nouveaux designs dans votre compte Canva.",
     ),
-    ("My Shop", "Ma boutique"),
+    (
+        "Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, track packages, and print the labels on your thermal printer at 4 x 6 in. The AI asks before it buys a label.",
+        "Comparez les tarifs d'expédition, achetez des étiquettes USPS, UPS, FedEx et d'autres transporteurs, suivez les colis et imprimez les étiquettes sur votre imprimante thermique en 4 x 6 in. L'IA demande avant d'acheter une étiquette.",
+    ),
+    (
+        "Read your store's orders and products to make packing slips, shipping, product, price and barcode labels. The AI only reads your store; it never changes it.",
+        "Lit les commandes et les produits de votre boutique pour faire des bons de livraison et des étiquettes d'expédition, de produit, de prix et de code-barres. L'IA lit seulement votre boutique ; elle ne la modifie jamais.",
+    ),
+    (
+        "Read the items, prices, SKUs and stock in your Square catalog to make price tags, shelf labels and barcode stickers. The AI only reads your account; it never changes it.",
+        "Lit les articles, prix, SKU et stocks de votre catalogue Square pour faire des étiquettes de prix, de rayon et de code-barres. L'IA lit seulement votre compte ; elle ne le modifie jamais.",
+    ),
+    (
+        "Fill batch labels from the rows of your Airtable bases, such as addresses, inventory, asset tags or name badges.",
+        "Remplissez des étiquettes en série avec les lignes de vos bases Airtable : adresses, inventaire, étiquettes d'inventaire ou badges.",
+    ),
+    ("Free account works", "Un compte gratuit suffit"),
+    (
+        "Free account works; you pay only for the labels you buy",
+        "Un compte gratuit suffit ; vous ne payez que les étiquettes achetées",
+    ),
+    (
+        "Connecting is free; you need a Shopify store (its free trial works)",
+        "La connexion est gratuite ; il faut une boutique Shopify (l'essai gratuit suffit)",
+    ),
+    (
+        "ThermalPrint is free. If a service needs a paid plan, you pay the service, never ThermalPrint.",
+        "ThermalPrint est gratuit. Si un service demande un abonnement payant, vous payez le service, jamais ThermalPrint.",
+    ),
+    (
+        "Enter your store and its app's keys",
+        "Saisissez votre boutique et les clés de son app",
+    ),
+    (
+        "Shopify asks for a small app of your own, made once in your store. It's free and takes about five minutes:",
+        "Shopify demande une petite app à vous, créée une fois dans votre boutique. C'est gratuit et cela prend environ cinq minutes :",
+    ),
+    (
+        "1. Open the Shopify Dev Dashboard (dev.shopify.com) with your store's account and create an app named ThermalPrint.",
+        "1. Ouvrez le Dev Dashboard de Shopify (dev.shopify.com) avec le compte de votre boutique et créez une app nommée ThermalPrint.",
+    ),
+    (
+        "2. Create a version of the app with the scopes read_orders and read_products, and release it.",
+        "2. Créez une version de l'app avec les autorisations read_orders et read_products, puis publiez-la.",
+    ),
+    (
+        "3. On the app's overview page, press Install app and choose your store.",
+        "3. Sur la page d'aperçu de l'app, appuyez sur Install app et choisissez votre boutique.",
+    ),
+    (
+        "4. Copy the Client ID and Client secret from the app's Settings and paste them here.",
+        "4. Copiez le Client ID et le Client secret depuis les paramètres (Settings) de l'app et collez-les ici.",
+    ),
+    ("Open the Dev Dashboard", "Ouvrir le Dev Dashboard"),
+    ("Step-by-step guide", "Guide pas à pas"),
+    ("Store", "Boutique"),
+    ("Client ID", "Client ID"),
+    ("Client secret", "Client secret"),
+    (
+        "Or an Admin API access token (shpat_…)",
+        "Ou un jeton d'accès Admin API (shpat_…)",
+    ),
+    (
+        "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
+        "L'IA veut imprimer {copies} exemplaires d'une étiquette d'un service connecté sur {printer}.",
+    ),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -16131,10 +16326,75 @@ const PT: &[(&str, &str)] = &[
         "✓ {name} está conectado com sua chave.",
     ),
     (
-        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
-        "Encontre seus designs do Canva e coloque-os em etiquetas, ou deixe a IA criar novos designs na sua conta do Canva. Funciona com uma conta gratuita do Canva.",
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account.",
+        "Encontre seus designs do Canva e coloque-os em etiquetas, ou deixe a IA criar novos designs na sua conta do Canva.",
     ),
-    ("My Shop", "Minha loja"),
+    (
+        "Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, track packages, and print the labels on your thermal printer at 4 x 6 in. The AI asks before it buys a label.",
+        "Compare tarifas de envio, compre etiquetas da USPS, UPS, FedEx e outras transportadoras, rastreie pacotes e imprima as etiquetas na sua impressora térmica em 4 x 6 in. A IA pergunta antes de comprar uma etiqueta.",
+    ),
+    (
+        "Read your store's orders and products to make packing slips, shipping, product, price and barcode labels. The AI only reads your store; it never changes it.",
+        "Lê os pedidos e produtos da sua loja para fazer guias de remessa e etiquetas de envio, produto, preço e código de barras. A IA só lê a sua loja; nunca a altera.",
+    ),
+    (
+        "Read the items, prices, SKUs and stock in your Square catalog to make price tags, shelf labels and barcode stickers. The AI only reads your account; it never changes it.",
+        "Lê os itens, preços, SKUs e estoque do seu catálogo Square para fazer etiquetas de preço, de prateleira e de código de barras. A IA só lê a sua conta; nunca a altera.",
+    ),
+    (
+        "Fill batch labels from the rows of your Airtable bases, such as addresses, inventory, asset tags or name badges.",
+        "Preencha etiquetas em lote com as linhas das suas bases do Airtable, como endereços, inventário, etiquetas de patrimônio ou crachás.",
+    ),
+    ("Free account works", "Conta gratuita funciona"),
+    (
+        "Free account works; you pay only for the labels you buy",
+        "Conta gratuita funciona; você paga só as etiquetas que compra",
+    ),
+    (
+        "Connecting is free; you need a Shopify store (its free trial works)",
+        "Conectar é grátis; você precisa de uma loja Shopify (o teste grátis serve)",
+    ),
+    (
+        "ThermalPrint is free. If a service needs a paid plan, you pay the service, never ThermalPrint.",
+        "O ThermalPrint é gratuito. Se um serviço precisar de um plano pago, você paga o serviço, nunca o ThermalPrint.",
+    ),
+    (
+        "Enter your store and its app's keys",
+        "Digite sua loja e as chaves do app dela",
+    ),
+    (
+        "Shopify asks for a small app of your own, made once in your store. It's free and takes about five minutes:",
+        "A Shopify pede um pequeno app seu, criado uma vez na sua loja. É grátis e leva uns cinco minutos:",
+    ),
+    (
+        "1. Open the Shopify Dev Dashboard (dev.shopify.com) with your store's account and create an app named ThermalPrint.",
+        "1. Abra o Dev Dashboard da Shopify (dev.shopify.com) com a conta da sua loja e crie um app chamado ThermalPrint.",
+    ),
+    (
+        "2. Create a version of the app with the scopes read_orders and read_products, and release it.",
+        "2. Crie uma versão do app com as permissões read_orders e read_products e publique-a.",
+    ),
+    (
+        "3. On the app's overview page, press Install app and choose your store.",
+        "3. Na página de visão geral do app, pressione Install app e escolha sua loja.",
+    ),
+    (
+        "4. Copy the Client ID and Client secret from the app's Settings and paste them here.",
+        "4. Copie o Client ID e o Client secret das configurações (Settings) do app e cole-os aqui.",
+    ),
+    ("Open the Dev Dashboard", "Abrir o Dev Dashboard"),
+    ("Step-by-step guide", "Guia passo a passo"),
+    ("Store", "Loja"),
+    ("Client ID", "Client ID"),
+    ("Client secret", "Client secret"),
+    (
+        "Or an Admin API access token (shpat_…)",
+        "Ou um token de acesso da Admin API (shpat_…)",
+    ),
+    (
+        "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
+        "A IA quer imprimir {copies} cópias de uma etiqueta de um serviço conectado em {printer}.",
+    ),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -20149,10 +20409,75 @@ const IT: &[(&str, &str)] = &[
         "✓ {name} è collegato con la tua chiave.",
     ),
     (
-        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
-        "Trova i tuoi design di Canva e mettili sulle etichette, oppure lascia che l'IA crei nuovi design nel tuo account Canva. Funziona con un account Canva gratuito.",
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account.",
+        "Trova i tuoi design di Canva e mettili sulle etichette, oppure lascia che l'IA crei nuovi design nel tuo account Canva.",
     ),
-    ("My Shop", "Il mio negozio"),
+    (
+        "Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, track packages, and print the labels on your thermal printer at 4 x 6 in. The AI asks before it buys a label.",
+        "Confronta le tariffe di spedizione, acquista etichette USPS, UPS, FedEx e di altri corrieri, traccia i pacchi e stampa le etichette sulla tua stampante termica in formato 4 x 6 in. L'IA chiede prima di acquistare un'etichetta.",
+    ),
+    (
+        "Read your store's orders and products to make packing slips, shipping, product, price and barcode labels. The AI only reads your store; it never changes it.",
+        "Legge gli ordini e i prodotti del tuo negozio per creare documenti di trasporto ed etichette di spedizione, prodotto, prezzo e codice a barre. L'IA legge soltanto il tuo negozio; non lo modifica mai.",
+    ),
+    (
+        "Read the items, prices, SKUs and stock in your Square catalog to make price tags, shelf labels and barcode stickers. The AI only reads your account; it never changes it.",
+        "Legge articoli, prezzi, SKU e scorte del tuo catalogo Square per creare cartellini prezzo, etichette da scaffale e adesivi con codice a barre. L'IA legge soltanto il tuo account; non lo modifica mai.",
+    ),
+    (
+        "Fill batch labels from the rows of your Airtable bases, such as addresses, inventory, asset tags or name badges.",
+        "Compila etichette in serie con le righe delle tue basi Airtable, come indirizzi, inventario, etichette cespiti o badge.",
+    ),
+    ("Free account works", "Basta un account gratuito"),
+    (
+        "Free account works; you pay only for the labels you buy",
+        "Basta un account gratuito; paghi solo le etichette che acquisti",
+    ),
+    (
+        "Connecting is free; you need a Shopify store (its free trial works)",
+        "Collegarsi è gratis; serve un negozio Shopify (va bene la prova gratuita)",
+    ),
+    (
+        "ThermalPrint is free. If a service needs a paid plan, you pay the service, never ThermalPrint.",
+        "ThermalPrint è gratuito. Se un servizio richiede un piano a pagamento, paghi il servizio, mai ThermalPrint.",
+    ),
+    (
+        "Enter your store and its app's keys",
+        "Inserisci il negozio e le chiavi della sua app",
+    ),
+    (
+        "Shopify asks for a small app of your own, made once in your store. It's free and takes about five minutes:",
+        "Shopify chiede una piccola app tua, creata una volta nel tuo negozio. È gratis e richiede circa cinque minuti:",
+    ),
+    (
+        "1. Open the Shopify Dev Dashboard (dev.shopify.com) with your store's account and create an app named ThermalPrint.",
+        "1. Apri la Dev Dashboard di Shopify (dev.shopify.com) con l'account del tuo negozio e crea un'app chiamata ThermalPrint.",
+    ),
+    (
+        "2. Create a version of the app with the scopes read_orders and read_products, and release it.",
+        "2. Crea una versione dell'app con le autorizzazioni read_orders e read_products e pubblicala.",
+    ),
+    (
+        "3. On the app's overview page, press Install app and choose your store.",
+        "3. Nella pagina di panoramica dell'app, premi Install app e scegli il tuo negozio.",
+    ),
+    (
+        "4. Copy the Client ID and Client secret from the app's Settings and paste them here.",
+        "4. Copia Client ID e Client secret dalle impostazioni (Settings) dell'app e incollali qui.",
+    ),
+    ("Open the Dev Dashboard", "Apri la Dev Dashboard"),
+    ("Step-by-step guide", "Guida passo passo"),
+    ("Store", "Negozio"),
+    ("Client ID", "Client ID"),
+    ("Client secret", "Client secret"),
+    (
+        "Or an Admin API access token (shpat_…)",
+        "Oppure un token di accesso Admin API (shpat_…)",
+    ),
+    (
+        "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
+        "L'IA vuole stampare {copies} copie di un'etichetta di un servizio collegato su {printer}.",
+    ),
 ];
 
 #[cfg(test)]

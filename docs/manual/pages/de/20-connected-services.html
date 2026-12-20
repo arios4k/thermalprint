@@ -1,11 +1,20 @@
 <!--
-title: Verbundene Dienste: Canva und mehr
+title: Verbundene Dienste: Canva, Shippo, Shopify, Square, Airtable
 group: Start here
-summary: Verbinden Sie Canva oder einen anderen Dienst mit MCP-Server, damit der KI-Assistent ihn beim Gestalten von Etiketten nutzen kann, mit jeder eingerichteten KI.
+summary: Verbinden Sie Canva, Shippo, Shopify, Square, Airtable oder einen anderen Dienst mit MCP-Server, damit der KI-Assistent ihn beim Gestalten und Drucken von Etiketten nutzen kann.
 -->
-<div class="callout spotlight"><p><strong>Ihre Canva-Designs auf Etiketten, einfach auf Zuruf.</strong> Verbinden Sie Canva einmal in den KI-Einstellungen und bitten Sie dann den KI-Assistenten zum Beispiel: <em>„setz mein Canva-Logo oben links hin“</em> oder <em>„such meinen Danke-Aufkleber in Canva und lass ihn das ganze Etikett füllen“</em>. Das funktioniert mit jeder eingerichteten KI und mit einem kostenlosen Canva-Konto. Neu in Version 1.5.0.</p></div>
-<p>Ein <strong>verbundener Dienst</strong> ist eine andere App, deren Werkzeuge die KI nutzen darf, während sie an Ihrem Etikett arbeitet. ThermalPrint spricht mit ihr über einen MCP-Server, dieselbe Art von Verbindung, die Claude, ChatGPT und andere KI-Apps verwenden. Canva ist bereits eingebaut. Sie können weitere Dienste hinzufügen, die einen MCP-Server im Web anbieten, und spätere Versionen können weitere eingebaute Dienste bringen.</p>
-{{figure:ai-services-de|Die KI-Einstellungen auf dem Tab Verbundene Dienste, mit verbundenem Canva und einem hinzugefügten, noch nicht verbundenen Dienst namens Mein Shop|Der Tab Verbundene Dienste in den KI-Einstellungen. Canva ist verbunden; Mein Shop wurde über seine Adresse hinzugefügt und braucht noch Verbinden.}}
+<div class="callout spotlight"><p><strong>Holen Sie Designs, Bestellungen, Katalog und Versand in den Chat.</strong> Verbinden Sie einen Dienst einmal in den KI-Einstellungen und bitten Sie den KI-Assistenten zum Beispiel: <em>„setz mein Canva-Logo oben links“</em>, <em>„kauf das günstigste USPS-Etikett für diese Adresse und druck es“</em> oder <em>„mach Preisschilder für meine Square-Artikel im Angebot“</em>. Das funktioniert mit jeder eingerichteten KI. Canva kam mit Version 1.5.0; Shippo, Shopify, Square und Airtable sind neu in Version 1.5.1.</p></div>
+<p>Ein <strong>verbundener Dienst</strong> ist eine andere App, deren Werkzeuge die KI bei der Arbeit an Ihrem Etikett nutzen darf. ThermalPrint spricht mit den meisten über einen MCP-Server, dieselbe Art Verbindung, die Claude, ChatGPT und andere KI-Apps nutzen. Fünf Dienste sind eingebaut: Canva, Shippo, Shopify, Square und Airtable. Sie können außerdem andere Dienste hinzufügen, die einen MCP-Server im Web anbieten.</p>
+{{figure:ai-services-de|Die KI-Einstellungen auf dem Tab Verbundene Dienste, mit Canva und Shippo verbunden und Shopify, Square und Airtable, die auf Verbinden warten, jeweils mit Logo und benötigtem Tarif|Der Tab Verbundene Dienste in den KI-Einstellungen. Jeder Dienst zeigt, ob ein kostenloses Konto genügt.}}
+<div class="callout note"><p><strong>ThermalPrint ist kostenlos, und das Verbinden eines Dienstes auch.</strong> ThermalPrint berechnet Ihnen nie etwas und verlangt kein Abo. Braucht ein Dienst für etwas einen bezahlten Tarif, bezahlen Sie diesen Dienst direkt mit Ihrem eigenen Konto. Jede Karte auf dem Tab Verbundene Dienste zeigt, ob ein kostenloses Konto genügt.</p></div>
+<table><thead><tr><th>Dienst</th><th>Was die KI für Ihre Etiketten tun kann</th><th>Benötigter Tarif beim Dienst</th></tr></thead><tbody>
+<tr><td><strong>Canva</strong></td><td>Ihre Designs finden oder neue erstellen und auf das Etikett setzen.</td><td>Ein kostenloses Konto genügt.</td></tr>
+<tr><td><strong>Shippo</strong></td><td>Versandtarife vergleichen, Etiketten von USPS, UPS, FedEx und anderen Versanddiensten kaufen und im Format 4 x 6 in drucken.</td><td>Ein kostenloses Konto genügt, ohne Monatsgebühr. Sie zahlen Shippo nur die gekauften Etiketten.</td></tr>
+<tr><td><strong>Shopify</strong></td><td>Bestellungen und Produkte für Lieferscheine sowie Versand-, Produkt-, Preis- und Barcode-Etiketten lesen. Nur lesend.</td><td>Ein Shopify-Shop mit beliebigem Tarif, auch in der kostenlosen Testphase. Verbinden ist kostenlos.</td></tr>
+<tr><td><strong>Square</strong></td><td>Ihren Artikelkatalog (Preise, SKUs, Barcodes, Bestand) für Preisschilder, Regaletiketten und Barcode-Aufkleber lesen. Nur lesend.</td><td>Ein kostenloses Konto genügt.</td></tr>
+<tr><td><strong>Airtable</strong></td><td>Etiketten mit den Zeilen Ihrer Bases füllen: Adressen, Inventar, Inventarschilder, Namensschilder.</td><td>Ein kostenloses Konto genügt.</td></tr>
+</tbody></table>
+<p>Canva, Shippo, Square und Airtable werden gleich verbunden, mit <strong>Verbinden</strong> und einer Anmeldung im Browser. Shopify verlangt stattdessen eine kleine eigene App: siehe <a href="#shopify">Shopify verbinden</a>.</p>
 
 <h2 id="connect-canva">Canva verbinden</h2>
 <ol>
@@ -26,6 +35,35 @@ summary: Verbinden Sie Canva oder einen anderen Dienst mit MCP-Server, damit der
 </ul>
 <p>Wie bei jeder Änderung der KI erscheint das Bild sofort auf der Arbeitsfläche, <kbd>Strg</kbd>+<kbd>Z</kbd> nimmt es zurück, und gedruckt wird erst, wenn Sie bestätigen.</p>
 <div class="callout tip"><p><strong>Thermodrucker drucken schwarz-weiß.</strong> Farben und Fotos werden in feine Punkte umgewandelt (Dithering), Logos und Text können stattdessen gestochen scharf werden: Bitten Sie um <em>„scharfes Schwarz-Weiß“</em> oder wählen Sie das Bild aus und ändern Sie es im Eigenschaften-Feld. Einfache, kontrastreiche Designs in Etikettengröße sehen am besten aus.</p></div>
+
+<h2 id="shippo">Versandetiketten mit Shippo kaufen und drucken</h2>
+<p>Drücken Sie <strong>Verbinden</strong> neben <strong>Shippo</strong> und melden Sie sich bei Ihrem Shippo-Konto an (oder legen Sie ein kostenloses an). Fragen Sie dann mit eigenen Worten:</p>
+<ul>
+  <li><em>„Was kostet ein 2-lb-Paket von meiner Adresse an 123 Main St, Austin, TX 78701?“</em></li>
+  <li><em>„Kauf das günstigste USPS-Ground-Advantage-Etikett dafür und druck es.“</em></li>
+  <li><em>„Wo ist das Paket, das ich gestern verschickt habe?“</em></li>
+</ul>
+<p>Die KI vergleicht Tarife und nennt Ihnen Versanddienst, Service und Preis. <strong>Sie kauft ein Etikett erst, wenn Sie zustimmen</strong>, denn der Kauf belastet Ihr Shippo-Konto. Sie fordert bei Shippo ein PDF im Format 4 x 6 in an und druckt es mit demselben Zuschnitt und derselben Anpassung wie <a href="import.html">Importieren &amp; Konvertieren</a>, nachdem Sie den Druck im Chat bestätigt haben. Tarife, Adressprüfung und Sendungsverfolgung von über Shippo gekauften Etiketten sind kostenlos.</p>
+<div class="callout tip"><p>Shippo arbeitet mit Ihrem echten Konto, die Etiketten, die die KI kauft, sind also echt. Um ein ungenutztes Etikett zu stornieren, öffnen Sie es in Ihrem Shippo-Konto und beantragen Sie dort die Erstattung.</p></div>
+
+<h2 id="shopify">Shopify verbinden</h2>
+<p>Shopify lässt Apps wie ThermalPrint nicht über seinen MCP-Server bei einem bestehenden Shop anmelden. Deshalb liest ThermalPrint Ihren Shop über Shopifys eigene API, mit einer kleinen App, die Sie einmal in Ihrem Shop anlegen. Das ist kostenlos und dauert etwa fünf Minuten:</p>
+<ol>
+  <li>Drücken Sie <strong>Verbinden</strong> neben <strong>Shopify</strong>. Ein kurzes Formular mit den Schritten und einem Link zum <strong>Dev Dashboard</strong> öffnet sich.</li>
+  <li>Öffnen Sie das Shopify Dev Dashboard (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) mit dem Konto, dem Ihr Shop gehört, und erstellen Sie eine App namens <strong>ThermalPrint</strong>.</li>
+  <li>Erstellen Sie eine Version der App mit den Berechtigungen <code>read_orders</code> und <code>read_products</code> und veröffentlichen Sie sie.</li>
+  <li>Drücken Sie auf der Übersichtsseite der App auf <strong>Install app</strong> und wählen Sie Ihren Shop.</li>
+  <li>Kopieren Sie in den Einstellungen (<strong>Settings</strong>) der App die <strong>Client ID</strong> und das <strong>Client secret</strong>. Fügen Sie beides mit der Adresse Ihres Shops (etwa <code>mein-shop.myshopify.com</code>) in ThermalPrint ein und drücken Sie <strong>Verbinden</strong>.</li>
+</ol>
+{{figure:ai-shopify-de|Die Shopify-Karte in den KI-Einstellungen mit geöffnetem Formular: die vier Schritte, Links zum Dev Dashboard und zu dieser Anleitung sowie die Felder Shop, Client ID und Client secret|Das Shopify-Formular: die Adresse Ihres Shops und die Schlüssel der App, die Sie für ThermalPrint angelegt haben.}}
+<p>Bitten Sie dann zum Beispiel: <em>„mach einen Lieferschein für Bestellung #1001“</em>, <em>„druck Versandetiketten für die heutigen offenen Bestellungen“</em> oder <em>„Preisschilder mit Barcode für jedes Produkt mit dem Tag Angebot“</em>. Die KI liest Ihren Shop nur; sie ändert nie Bestellungen oder Produkte. Haben Sie bereits ein Admin-API-Zugriffstoken (<code>shpat_…</code>) aus einer älteren benutzerdefinierten App, fügen Sie es in <strong>Client secret</strong> ein und lassen Sie <strong>Client ID</strong> leer.</p>
+<div class="callout note"><p>Kommen Empfängernamen oder Adressen leer zurück, verbirgt Shopify Kundendaten vor der App: Schalten Sie im Dev Dashboard den Zugriff auf geschützte Kundendaten (Namen und Adressen) für die App ein, veröffentlichen Sie eine neue Version und aktualisieren Sie sie in Ihrem Shop.</p></div>
+
+<h2 id="square">Preisschilder und Regaletiketten aus Square</h2>
+<p>Drücken Sie <strong>Verbinden</strong> neben <strong>Square</strong> und melden Sie sich bei Ihrem Square-Konto an. ThermalPrint bittet Square um reinen Lesezugriff auf Ihre Artikel, Bestände, Bestellungen, Kunden und Ihr Unternehmensprofil. Bitten Sie dann zum Beispiel um <em>„Regaletiketten für jeden Artikel der Kategorie Kaffee“</em> oder <em>„ein Preisschild mit UPC-Barcode für die große Tasse“</em>. Die KI liest Ihr Konto nur; sie ändert nie Artikel oder Preise.</p>
+
+<h2 id="airtable">Serienetiketten aus Airtable</h2>
+<p>Drücken Sie <strong>Verbinden</strong> neben <strong>Airtable</strong> und melden Sie sich an. Airtable lässt Sie wählen, welche Bases ThermalPrint nutzen darf. Bitten Sie dann zum Beispiel um <em>„ein Namensschild für jede Person in meiner Tabelle Gäste“</em> oder <em>„Inventarschilder mit QR-Code aus der Base Geräte“</em>. Bei wenigen Datensätzen füllt und druckt die KI jedes Etikett; bei vielen gestaltet sie das Etikett mit Platzhaltern und erklärt, wie Sie die Tabelle als CSV herunterladen und als <a href="batch.html">Serie</a> drucken.</p>
 
 <h2 id="add-service">Einen weiteren Dienst hinzufügen</h2>
 <p>Jeder Dienst, der einen MCP-Server im Web anbietet, kann hinzugefügt werden. Seine Website nennt die Adresse, die oft auf <code>/mcp</code> endet.</p>
@@ -52,4 +90,7 @@ summary: Verbinden Sie Canva oder einen anderen Dienst mit MCP-Server, damit der
   <li><strong>Die KI meldet, dass sie das Bild nicht herunterladen konnte.</strong> Export-Links von Canva funktionieren nur kurze Zeit. Bitten Sie die KI, das Design erneut zu exportieren.</li>
   <li><strong>Ein hinzugefügter Dienst meldet, dass er nicht sagt, wie man sich anmeldet.</strong> Der Dienst braucht vielleicht einen Schlüssel: Entfernen Sie ihn und fügen Sie ihn mit dem Schlüssel erneut hinzu, oder prüfen Sie seine Adresse.</li>
   <li><strong>Die KI nutzt den Dienst nicht.</strong> Prüfen Sie, dass <strong>Mit KI verwenden</strong> eingeschaltet ist, und nennen Sie den Dienst in Ihrer Anfrage, etwa <em>„aus Canva“</em>.</li>
+  <li><strong>Shopify sagt, Client ID und Client secret wurden nicht akzeptiert.</strong> Kopieren Sie beides erneut aus den Einstellungen der App im Dev Dashboard und prüfen Sie, ob die App in Ihrem Shop installiert ist. Ein Secret beginnt mit <code>shpss_</code>, ein Zugriffstoken mit <code>shpat_</code>.</li>
+  <li><strong>Shopify sagt, der App fehlt die Berechtigung.</strong> Geben Sie der App die Berechtigungen <code>read_orders</code> und <code>read_products</code>, veröffentlichen Sie eine neue Version und aktualisieren Sie sie in Ihrem Shop.</li>
+  <li><strong>Shippo verlangt eine neue Anmeldung.</strong> Shippo-Anmeldungen laufen nach einiger Zeit ab. Drücken Sie erneut <strong>Verbinden</strong> neben Shippo.</li>
 </ul>

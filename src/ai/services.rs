@@ -29,23 +29,85 @@ const TOOL_LIST_AGE: Duration = Duration::from_secs(10 * 60);
 /// How long ThermalPrint waits for the person to finish signing in in the browser.
 const SIGN_IN_TIME: Duration = Duration::from_secs(5 * 60);
 
-/// A service that comes with ThermalPrint: id, name, address, what it adds, and its website.
+/// How the person connects a built-in service.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Connect {
+    /// Sign in in the browser, on the service's own page (an MCP server with OAuth).
+    Browser,
+    /// Shopify: the store's address and the keys of the app the person makes for
+    /// ThermalPrint in their store (see [`super::shopify`]).
+    ShopifyApp,
+}
+
+/// A service that comes with ThermalPrint: id, name, address, what it adds, what plan it
+/// needs, and its website.
 pub struct BuiltIn {
     pub id: &'static str,
     pub name: &'static str,
     pub url: &'static str,
     pub about: &'static str,
+    /// Whether a free account is enough, in a few words for the person.
+    pub plan: &'static str,
     pub website: &'static str,
+    /// The permissions to ask for, when the service would otherwise ask for everything it
+    /// can do. `None` asks for what the service names.
+    pub scope: Option<&'static str>,
+    pub connect: Connect,
 }
 
 /// The services listed in AI settings before anything is added. More can be added here.
-pub const BUILT_IN: [BuiltIn; 1] = [BuiltIn {
-    id: "canva",
-    name: "Canva",
-    url: "https://mcp.canva.com/mcp",
-    about: "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
-    website: "https://www.canva.com",
-}];
+pub const BUILT_IN: [BuiltIn; 5] = [
+    BuiltIn {
+        id: "canva",
+        name: "Canva",
+        url: "https://mcp.canva.com/mcp",
+        about: "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account.",
+        plan: "Free account works",
+        website: "https://www.canva.com",
+        scope: None,
+        connect: Connect::Browser,
+    },
+    BuiltIn {
+        id: "shippo",
+        name: "Shippo",
+        url: "https://mcp.shippo.com",
+        about: "Compare shipping rates, buy USPS, UPS, FedEx and other carrier labels, track packages, and print the labels on your thermal printer at 4 x 6 in. The AI asks before it buys a label.",
+        plan: "Free account works; you pay only for the labels you buy",
+        website: "https://goshippo.com",
+        scope: None,
+        connect: Connect::Browser,
+    },
+    BuiltIn {
+        id: "shopify",
+        name: "Shopify",
+        url: "https://admin.shopify.com",
+        about: "Read your store's orders and products to make packing slips, shipping, product, price and barcode labels. The AI only reads your store; it never changes it.",
+        plan: "Connecting is free; you need a Shopify store (its free trial works)",
+        website: "https://www.shopify.com",
+        scope: None,
+        connect: Connect::ShopifyApp,
+    },
+    BuiltIn {
+        id: "square",
+        name: "Square",
+        url: "https://mcp.squareup.com/mcp",
+        about: "Read the items, prices, SKUs and stock in your Square catalog to make price tags, shelf labels and barcode stickers. The AI only reads your account; it never changes it.",
+        plan: "Free account works",
+        website: "https://squareup.com",
+        scope: Some("ITEMS_READ INVENTORY_READ MERCHANT_PROFILE_READ ORDERS_READ CUSTOMERS_READ"),
+        connect: Connect::Browser,
+    },
+    BuiltIn {
+        id: "airtable",
+        name: "Airtable",
+        url: "https://mcp.airtable.com/mcp",
+        about: "Fill batch labels from the rows of your Airtable bases, such as addresses, inventory, asset tags or name badges.",
+        plan: "Free account works",
+        website: "https://airtable.com",
+        scope: None,
+        connect: Connect::Browser,
+    },
+];
 
 /// One connected service as saved in the settings. Its sign-in is not here: it is in the
 /// credential store under [`Service::secret_name`].
@@ -84,6 +146,12 @@ impl Service {
 
     pub fn built_in(&self) -> Option<&'static BuiltIn> {
         BUILT_IN.iter().find(|b| b.id == self.id)
+    }
+
+    /// Shopify, which is reached through the store's own API rather than an MCP server.
+    pub fn is_shopify(&self) -> bool {
+        self.built_in()
+            .is_some_and(|b| b.connect == Connect::ShopifyApp)
     }
 
     pub fn secret_name(&self) -> String {
@@ -350,7 +418,10 @@ impl Connection {
                 .map(str::to_owned)
         };
         if status == 401 || (status == 403 && self.token.is_none()) {
-            let challenge = header("www-authenticate").unwrap_or_default();
+            // Some gateways (Amazon's, in front of Shippo) rename the header.
+            let challenge = header("www-authenticate")
+                .or_else(|| header("x-amzn-remapped-www-authenticate"))
+                .unwrap_or_default();
             return Err(NeedsSignIn {
                 resource_metadata: auth_param(&challenge, "resource_metadata"),
                 scope: auth_param(&challenge, "scope"),
@@ -553,6 +624,32 @@ pub fn sign_in(service: &Service, repaint: std::sync::Arc<dyn Fn() + Send + Sync
     SignIn { events, cancel }
 }
 
+/// Connect Shopify in the background with the store's address and its app's keys.
+pub fn connect_shopify(
+    service: &Service,
+    store: &str,
+    client_id: &str,
+    secret: &str,
+    repaint: std::sync::Arc<dyn Fn() + Send + Sync>,
+) -> SignIn {
+    let (sender, events) = mpsc::channel();
+    let cancel = std::sync::Arc::new(AtomicBool::new(false));
+    let service = service.clone();
+    let (store, client_id, secret) = (store.to_owned(), client_id.to_owned(), secret.to_owned());
+    std::thread::Builder::new()
+        .name("shopify-connect".into())
+        .spawn(move || {
+            let result = super::shopify::connect(&service, &store, &client_id, &secret)
+                .map(|_| ())
+                .map_err(|error| explain(&error, &service.name));
+            forget_tools(&service.id);
+            let _ = sender.send(SignInEvent::Done(result));
+            repaint();
+        })
+        .ok();
+    SignIn { events, cancel }
+}
+
 fn get_json(url: &str) -> Option<Value> {
     let mut response = super::provider::agent()
         .get(url)
@@ -614,7 +711,8 @@ fn discover(service: &Service, hint: &NeedsSignIn) -> Result<(Value, String, Opt
         .and_then(|m| m["resource"].as_str())
         .map(str::to_owned)
         .unwrap_or_else(|| url.to_owned());
-    let scope = hint.scope.clone().or_else(|| {
+    let fixed = service.built_in().and_then(|b| b.scope).map(str::to_owned);
+    let scope = fixed.or_else(|| hint.scope.clone()).or_else(|| {
         resource_meta.as_ref().and_then(|m| {
             let list: Vec<&str> = m["scopes_supported"]
                 .as_array()?
@@ -916,6 +1014,9 @@ fn forget_tools(id: &str) {
 
 /// The tools one service offers, from a recent list when there is one.
 fn tools_of(service: &Service) -> Result<Vec<Value>> {
+    if service.is_shopify() {
+        return Ok(super::shopify::tools());
+    }
     if let Some((when, tools)) = TOOL_CACHE
         .lock()
         .unwrap_or_else(|e| e.into_inner())
@@ -1012,6 +1113,12 @@ fn clean_schema(mut schema: Value) -> Value {
 
 /// Run a service tool for the AI. Returns the text for the AI and whether it failed.
 pub fn call(tool: &RemoteTool, args: Map<String, Value>) -> (String, bool) {
+    if tool.service.is_shopify() {
+        return match super::shopify::call(&tool.service, &tool.remote_name, args) {
+            Ok(text) => (text, false),
+            Err(error) => (explain(&error, &tool.service.name), true),
+        };
+    }
     let result = connect(&tool.service).and_then(|mut c| c.call(&tool.remote_name, args));
     match result {
         Ok(reply) => {
@@ -1070,6 +1177,18 @@ pub fn instructions(tools: &[RemoteTool], notes: &[String]) -> String {
         ));
         if names.contains(&"Canva") {
             text.push_str(" Canva: find designs with search-designs, check get-export-formats, then export-design with type png and width/height in pixels; it returns a download address for add_image.");
+        }
+        if names.contains(&"Shippo") {
+            text.push_str(" Shippo: buying a label charges the person's Shippo account. Compare rates first, tell the person the carrier, service and price, and buy only after they say yes. Buy the label as a 4 x 6 in PDF (label file type PDF_4x6) unless the person's labels are another size, then print it with print_label_file and the label's https address. Never buy the same shipment twice.");
+        }
+        if names.contains(&"Shopify") {
+            text.push_str(" Shopify: shopify__find_orders gives ship-to addresses and items for packing slips and shipping labels; shopify__find_products gives prices, SKUs, barcodes, pictures (for add_image) and web addresses (for QR codes); shopify__get_store gives the return address. The Shopify tools only read the store.");
+        }
+        if names.contains(&"Square") {
+            text.push_str(" Square: use the catalog (items, variations, prices, SKUs and GTIN/UPC barcodes) for price tags, shelf labels and barcode stickers. Only read: don't change anything in the person's Square account.");
+        }
+        if names.contains(&"Airtable") {
+            text.push_str(" Airtable: find the base and table and read the records. For one or a few records, fill the label from each record and print it. For many, design the label with ${Field name} placeholders that match the table's fields and tell the person to download the view as CSV in Airtable and choose it as the data file when printing. Don't change records unless the person asks.");
         }
     }
     for note in notes {
@@ -1162,7 +1281,17 @@ mod tests {
         let list = with_built_ins(std::slice::from_ref(&custom));
         assert_eq!(list[0].id, "canva");
         assert_eq!(list[0].url, "https://mcp.canva.com/mcp");
-        assert_eq!(list[1], custom);
+        let ids: Vec<&str> = list.iter().map(|s| s.id.as_str()).collect();
+        assert_eq!(
+            ids[..5],
+            ["canva", "shippo", "shopify", "square", "airtable"]
+        );
+        assert_eq!(list[5], custom);
+        assert!(list[2].is_shopify() && !list[1].is_shopify());
+        assert_eq!(
+            list[3].built_in().and_then(|b| b.scope),
+            Some("ITEMS_READ INVENTORY_READ MERCHANT_PROFILE_READ ORDERS_READ CUSTOMERS_READ")
+        );
         let mut off = list[0].clone();
         off.enabled = false;
         off.url = "https://old.example".into();

@@ -60,6 +60,17 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.5.1" date="2026-12-20">
+      <description>
+        <p>Shippo, Shopify, Square, and Airtable join the AI assistant's connected services.</p>
+        <ul>
+          <li>Shippo: compare shipping rates, buy carrier labels, and print them at 4 x 6 in. The AI asks before it buys a label, and ThermalPrint asks before it prints.</li>
+          <li>Shopify: read orders and products for packing slips, shipping, product, price, and barcode labels, with a small app made once in the store.</li>
+          <li>Square and Airtable: price tags and shelf labels from the Square catalog, and batch labels from Airtable bases.</li>
+          <li>Every service shows its logo and whether a free account is enough. ThermalPrint stays free; any paid plan is with the service.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.5.0" date="2026-12-20">
       <description>
         <p>The AI assistant can use Canva and other connected services.</p>

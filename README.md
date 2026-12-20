@@ -54,20 +54,29 @@ New in 1.4: press **Ask AI** in the Label Designer and chat with the AI service 
 
 [Set up the AI assistant, step by step](https://arios4k.github.io/thermalprint/manual/ai-assistant.html) · [Set up Claude Code, Codex, Antigravity, or Copilot on your computer](https://arios4k.github.io/thermalprint/manual/ai-app-setup.html)
 
-#### Canva and other connected services
+#### Connected services: Canva, Shippo, Shopify, Square, and Airtable
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/ai-services-dark.png">
-  <img src="docs/screenshots/ai-services-light.png" width="1000" alt="AI settings on the Connected services tab: Canva is connected and turned on for the AI, and a service called My Shop was added by its address and is waiting for Connect">
+  <img src="docs/screenshots/ai-services-light.png" width="1000" alt="AI settings on the Connected services tab: Canva and Shippo are connected and turned on for the AI; Shopify, Square, and Airtable wait for Connect. Each card shows the service's logo and whether a free account is enough">
 </picture>
 
-New in 1.5: the AI assistant can use your other apps while it designs. Open **AI settings → Connected services**, press **Connect** next to Canva, and sign in in your browser. Then ask, for example, “put my Canva logo in the top left corner” or “find my Thank you sticker in Canva and make it fill this label”: the AI finds the design, exports it at the label's size, and places it, turned into black and white for the printer.
+The AI assistant can use your other apps while it designs and prints. Open **AI settings → Connected services**, press **Connect** next to a service, and sign in. Then ask in your own words:
 
-- **Works with every AI you set up**, both AI apps on your computer and API keys, with nothing to configure inside each app. Canva works with a free Canva account.
-- **Add your own:** any MCP server on the web, by its address, with a browser sign-in or a key. More built-in services can come later.
+| Service | Ask, for example | Plan you need with the service |
+|---|---|---|
+| **Canva** (1.5) | “Put my Canva logo in the top left corner” | A free account works |
+| **Shippo** (new in 1.5.1) | “Buy the cheapest USPS label for this address and print it” | A free account works; you pay Shippo only for the labels you buy |
+| **Shopify** (new in 1.5.1) | “Make a packing slip for order #1001” | Any Shopify plan, including the free trial; connect with a small app you make once in your store |
+| **Square** (new in 1.5.1) | “Shelf labels for every item in the Coffee category” | A free account works |
+| **Airtable** (new in 1.5.1) | “A name badge for everyone in my Event guests table” | A free account works |
+
+- **ThermalPrint is free.** It never charges you or asks for a subscription; if a service needs a paid plan, you pay that service directly.
+- **You stay in control:** the AI asks before it buys a shipping label, ThermalPrint asks before anything prints, and Shopify and Square are read only.
+- **Works with every AI you set up**, both AI apps on your computer and API keys, with nothing to configure inside each app. **Add your own:** any MCP server on the web, by its address.
 - **Private by default:** services are reached straight from your computer under your own account, only while connected; sign-ins stay in the system password store. Without a connected service, ThermalPrint works fully offline as before.
 
-[Connected services: Canva and more](https://arios4k.github.io/thermalprint/manual/connected-services.html)
+[Connected services: Canva, Shippo, Shopify, Square, Airtable](https://arios4k.github.io/thermalprint/manual/connected-services.html)
 
 ### From Claude and other AI apps
 
