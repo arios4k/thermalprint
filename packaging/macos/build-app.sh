@@ -75,6 +75,7 @@ cp assets/fonts/LICENSE-Noto.txt "$LICENSES/FONT-LICENSE-Noto.txt"
 cp assets/fonts/LICENSE-VarelaRound.txt "$LICENSES/FONT-LICENSE-VarelaRound.txt"
 cp assets/ai/LICENSE-lobe-icons "$LICENSES/LICENSE-lobe-icons.txt"
 cp assets/ai/LICENSE-devicon "$LICENSES/LICENSE-devicon.txt"
+cp assets/ai/LICENSE-service-logos "$LICENSES/LICENSE-service-logos.txt"
 cp "$PDFIUM_DIR/arm64/LICENSE" "$LICENSES/pdfium/LICENSE"
 cp -R "$PDFIUM_DIR/arm64/licenses/." "$LICENSES/pdfium/"
 

@@ -818,6 +818,60 @@ pub fn download_image(url: &str) -> Result<Vec<u8>> {
         .context("Couldn't download the picture, or it is larger than 20 MB")
 }
 
+/// Download a label file, such as a shipping label a connected service bought, to print it:
+/// a PDF, PNG, JPG or ZPL file from an https address. Returns where it was saved.
+pub fn download_label(url: &str) -> Result<std::path::PathBuf> {
+    let url = url.trim();
+    ensure!(
+        url.starts_with("https://"),
+        "The label's address must start with https://"
+    );
+    let mut response = crate::ai::provider::agent()
+        .get(url)
+        .call()
+        .map_err(|e| anyhow!("Couldn't download the label: {e}"))?;
+    let status = response.status().as_u16();
+    ensure!(
+        status == 200,
+        "Couldn't download the label: the address answered {status}"
+    );
+    let bytes = response
+        .body_mut()
+        .with_config()
+        .limit(MAX_PICTURE_BYTES)
+        .read_to_vec()
+        .context("Couldn't download the label, or it is larger than 20 MB")?;
+    let extension = label_kind(&bytes).ok_or_else(|| {
+        anyhow!(
+            "The address didn't give a label file ThermalPrint can print (PDF, PNG, JPG or ZPL)"
+        )
+    })?;
+    let folder = std::env::temp_dir().join("thermalprint-labels");
+    std::fs::create_dir_all(&folder).context("Couldn't save the label")?;
+    let path = folder.join(format!(
+        "label-{}.{extension}",
+        chrono::Local::now().format("%Y%m%d-%H%M%S-%3f")
+    ));
+    std::fs::write(&path, &bytes).context("Couldn't save the label")?;
+    Ok(path)
+}
+
+/// The kind of label file, from its first bytes.
+fn label_kind(bytes: &[u8]) -> Option<&'static str> {
+    let start = String::from_utf8_lossy(&bytes[..bytes.len().min(512)]).into_owned();
+    if bytes.starts_with(b"%PDF") {
+        Some("pdf")
+    } else if bytes.starts_with(b"\x89PNG") {
+        Some("png")
+    } else if bytes.starts_with(&[0xFF, 0xD8, 0xFF]) {
+        Some("jpg")
+    } else if start.trim_start().starts_with("^XA") || start.contains("^XA") {
+        Some("zpl")
+    } else {
+        None
+    }
+}
+
 /// Download add_image's picture ahead of time, so the Label Designer doesn't wait for the
 /// network while it applies the change.
 pub fn prefetch(name: &str, args: &mut Map<String, Value>) -> Result<()> {
@@ -989,6 +1043,16 @@ mod tests {
             panic!("an http address must be refused");
         };
         assert!(error.to_string().contains("https"), "{error}");
+    }
+
+    #[test]
+    fn downloaded_labels_are_named_by_what_they_are() {
+        assert_eq!(label_kind(b"%PDF-1.7 ..."), Some("pdf"));
+        assert_eq!(label_kind(b"\x89PNG\r\n\x1a\n"), Some("png"));
+        assert_eq!(label_kind(&[0xFF, 0xD8, 0xFF, 0xE0]), Some("jpg"));
+        assert_eq!(label_kind(b"\n^XA^FO50,50^FDHi^FS^XZ"), Some("zpl"));
+        assert_eq!(label_kind(b"<html>"), None);
+        assert!(download_label("http://example.com/label.pdf").is_err());
     }
 
     #[test]

@@ -44,6 +44,7 @@ try {
     }
     Copy-Item -LiteralPath (Join-Path $repo 'assets/ai/LICENSE-lobe-icons') -Destination (Join-Path $stage 'LICENSE-lobe-icons.txt')
     Copy-Item -LiteralPath (Join-Path $repo 'assets/ai/LICENSE-devicon') -Destination (Join-Path $stage 'LICENSE-devicon.txt')
+    Copy-Item -LiteralPath (Join-Path $repo 'assets/ai/LICENSE-service-logos') -Destination (Join-Path $stage 'LICENSE-service-logos.txt')
 
     Add-Type -AssemblyName System.Drawing
     $icon = [System.Drawing.Image]::FromFile((Join-Path $repo 'data/org.thermalprint.ThermalPrint.png'))

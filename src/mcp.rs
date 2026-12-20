@@ -445,7 +445,7 @@ pub fn tools() -> Vec<Value> {
             "name": "print_labels",
             "title": "Print labels",
             "description": "Print label files on a printer. PDFs, images and ZPL files are cropped to the label and fitted to the media as in ThermalPrint's Import & Convert; .thermalprint designs print as in the Label Designer, with placeholders, data files and serial numbers. Every label is checked before the first one is sent. Uses real labels: preview first or use dry_run when unsure.",
-            "inputSchema": object_schema(&["paths"], with(props(&[("paths", json!({"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Absolute paths of the label files."}))]), job.clone())),
+            "inputSchema": object_schema(&["paths"], with(props(&[("paths", json!({"type": "array", "items": {"type": "string"}, "minItems": 1, "description": "Absolute paths of the label files, or https addresses of label files to download and print (such as a shipping label bought through Shippo)."}))]), job.clone())),
             "annotations": annotations("Print labels", false, false),
         }),
         json!({
@@ -624,6 +624,15 @@ pub fn call_shared(name: &str, args: Map<String, Value>) -> Result<Value> {
     Ok(run_tool(name, args)?.value)
 }
 
+/// A label file to print: a path, or an https address (such as a shipping label bought
+/// through a connected service), which is downloaded first.
+fn label_path(path: &str) -> Result<PathBuf> {
+    if path.trim().starts_with("https://") {
+        return crate::ai::tools::download_label(path);
+    }
+    Ok(expand(path))
+}
+
 /// `~` and `~/…` mean the home folder; other paths are used as given.
 fn expand(path: &str) -> PathBuf {
     let trimmed = path.trim();
@@ -772,11 +781,11 @@ fn run_tool(name: &str, mut args: Map<String, Value>) -> Result<ToolOutput> {
                     .iter()
                     .map(|v| {
                         v.as_str()
-                            .map(expand)
-                            .ok_or_else(|| anyhow!("paths must be strings"))
+                            .map(label_path)
+                            .ok_or_else(|| anyhow!("paths must be strings"))?
                     })
                     .collect::<Result<Vec<_>>>()?,
-                Some(Value::String(one)) => vec![expand(&one)],
+                Some(Value::String(one)) => vec![label_path(&one)?],
                 _ => bail!("paths is required: a list of label files"),
             };
             commands::print(&paths, &job_options(args)?)?.into()

@@ -19,6 +19,13 @@ pub(crate) struct ServicesState {
     new_url: String,
     new_key: String,
     adding: bool,
+    /// The Shopify form: open, and what was typed.
+    shopify_open: bool,
+    shopify_store: String,
+    shopify_id: String,
+    shopify_secret: String,
+    /// Bring the Shopify form into view (documentation screenshots).
+    show_shopify: bool,
     /// Whether each service has a sign-in, read once from the password store rather than
     /// on every frame.
     connected: std::collections::HashMap<String, bool>,
@@ -41,11 +48,33 @@ impl ServicesState {
             .collect()
     }
 
+    /// Shopify's form open and filled in (documentation screenshots only).
+    pub fn demo_shopify(&mut self) {
+        self.shopify_open = true;
+        self.shopify_store = "northline-studio.myshopify.com".into();
+        self.shopify_id = "3f2b9c0d6e1a4b7c8d9e0f1a2b3c4d5e".into();
+        self.shopify_secret = "shpss_demo_0000000000000000".into();
+        self.show_shopify = true;
+    }
+
     fn is_connected(&mut self, service: &Service) -> bool {
         *self
             .connected
             .entry(service.id.clone())
             .or_insert_with(|| service.connected())
+    }
+
+    fn start_shopify(&mut self, ctx: &egui::Context, service: &Service) {
+        let repaint = ctx.clone();
+        let sign_in = services::connect_shopify(
+            service,
+            &self.shopify_store,
+            &self.shopify_id,
+            &self.shopify_secret,
+            Arc::new(move || repaint.request_repaint()),
+        );
+        self.signing_in = Some((service.id.clone(), sign_in, None));
+        self.note = None;
     }
 
     fn start_sign_in(&mut self, ctx: &egui::Context, service: &Service) {
@@ -73,6 +102,11 @@ impl ServicesState {
                         .find(|s| &s.id == id)
                         .map(|s| s.name.clone())
                         .unwrap_or_default();
+                    if result.is_ok() && id == "shopify" {
+                        self.shopify_open = false;
+                        self.shopify_secret.clear();
+                        self.shopify_id.clear();
+                    }
                     self.note = Some(match result {
                         Ok(()) => (
                             crate::i18n::trf!(
@@ -99,8 +133,8 @@ impl ServicesState {
 /// The service's logo when ThermalPrint has it, otherwise a round badge with its first
 /// letter.
 fn badge(ui: &mut egui::Ui, service: &Service, size: f32) {
-    if service.id == "canva" {
-        super::ai_panel::logo_named(ui, "canva", size);
+    if let Some(built_in) = service.built_in() {
+        super::ai_panel::logo_named(ui, built_in.id, size);
         return;
     }
     let (rect, _) = ui.allocate_exact_size(Vec2::splat(size), egui::Sense::hover());
@@ -128,12 +162,20 @@ pub(crate) fn services_tab(ui: &mut egui::Ui, ctx: &egui::Context, state: &mut S
     ui.label(crate::i18n::tr(
         "Let the AI use your other apps while it works on labels, with every AI you set up. It uses a service only when you ask for it.",
     ));
+    ui.label(
+        RichText::new(crate::i18n::tr(
+            "ThermalPrint is free. If a service needs a paid plan, you pay the service, never ThermalPrint.",
+        ))
+        .small(),
+    );
     ui.add_space(8.);
     let mut sign_in: Option<Service> = None;
     let mut remove: Option<usize> = None;
     let signing = state.signing_in.as_ref().map(|(id, _, _)| id.clone());
     let mut cancel = false;
     let mut signed_out = None;
+    let mut open_shopify = state.shopify_open;
+    let mut shopify_connect: Option<Service> = None;
     let connected: Vec<bool> = state
         .list
         .clone()
@@ -192,14 +234,27 @@ pub(crate) fn services_tab(ui: &mut egui::Ui, ctx: &egui::Context, state: &mut S
                             crate::i18n::tr("Connect"),
                             Vec2::ZERO,
                         )
-                        .on_hover_text(crate::i18n::tr("Sign in in your browser"))
+                        .on_hover_text(if service.is_shopify() {
+                            crate::i18n::tr("Enter your store and its app's keys")
+                        } else {
+                            crate::i18n::tr("Sign in in your browser")
+                        })
                         .clicked()
                         {
-                            sign_in = Some(service.clone());
+                            if service.is_shopify() {
+                                open_shopify = !open_shopify;
+                            } else {
+                                sign_in = Some(service.clone());
+                            }
                         }
                     });
                 });
                 if let Some(built_in) = service.built_in() {
+                    ui.label(
+                        RichText::new(format!("✓ {}", crate::i18n::tr(built_in.plan)))
+                            .small()
+                            .color(crate::ui::theme::accent(ui.visuals())),
+                    );
                     ui.horizontal_wrapped(|ui| {
                         ui.label(
                             RichText::new(crate::i18n::tr(built_in.about))
@@ -214,7 +269,7 @@ pub(crate) fn services_tab(ui: &mut egui::Ui, ctx: &egui::Context, state: &mut S
                 } else {
                     ui.label(RichText::new(&service.url).small().weak());
                 }
-                if signing.as_deref() == Some(service.id.as_str()) {
+                if signing.as_deref() == Some(service.id.as_str()) && !service.is_shopify() {
                     ui.horizontal_wrapped(|ui| {
                         ui.label(
                             RichText::new(crate::i18n::tr(
@@ -231,8 +286,27 @@ pub(crate) fn services_tab(ui: &mut egui::Ui, ctx: &egui::Context, state: &mut S
                         }
                     });
                 }
+                if service.is_shopify() && !connected && open_shopify {
+                    let busy = signing.is_some();
+                    if shopify_form(
+                        ui,
+                        &mut state.shopify_store,
+                        &mut state.shopify_id,
+                        &mut state.shopify_secret,
+                        busy,
+                    ) {
+                        shopify_connect = Some(service.clone());
+                    }
+                    if state.show_shopify {
+                        ui.scroll_to_cursor(Some(egui::Align::BOTTOM));
+                    }
+                }
             });
         ui.add_space(4.);
+    }
+    state.shopify_open = open_shopify;
+    if let Some(service) = shopify_connect {
+        state.start_shopify(ctx, &service);
     }
     if cancel && let Some((_, sign_in, _)) = state.signing_in.take() {
         sign_in
@@ -361,4 +435,70 @@ fn add_form(ui: &mut egui::Ui, ctx: &egui::Context, state: &mut ServicesState) {
             state.adding = false;
         }
     });
+}
+
+/// Shopify's form: the store's address and the keys of the app made for ThermalPrint in the
+/// store, with the steps to make it. Returns true when Connect was pressed.
+fn shopify_form(
+    ui: &mut egui::Ui,
+    store: &mut String,
+    client_id: &mut String,
+    secret: &mut String,
+    busy: bool,
+) -> bool {
+    ui.add_space(4.);
+    ui.label(
+        RichText::new(crate::i18n::tr(
+            "Shopify asks for a small app of your own, made once in your store. It's free and takes about five minutes:",
+        ))
+        .small(),
+    );
+    for step in [
+        "1. Open the Shopify Dev Dashboard (dev.shopify.com) with your store's account and create an app named ThermalPrint.",
+        "2. Create a version of the app with the scopes read_orders and read_products, and release it.",
+        "3. On the app's overview page, press Install app and choose your store.",
+        "4. Copy the Client ID and Client secret from the app's Settings and paste them here.",
+    ] {
+        ui.label(RichText::new(crate::i18n::tr(step)).small().weak());
+    }
+    ui.horizontal_wrapped(|ui| {
+        ui.hyperlink_to(
+            RichText::new(crate::i18n::tr("Open the Dev Dashboard")).small(),
+            "https://dev.shopify.com/dashboard",
+        );
+        ui.hyperlink_to(
+            RichText::new(crate::i18n::tr("Step-by-step guide")).small(),
+            "https://arios4k.github.io/thermalprint/manual/connected-services.html#shopify",
+        );
+    });
+    let mut pressed = false;
+    egui::Grid::new("shopify-connect")
+        .num_columns(2)
+        .spacing([10., 6.])
+        .show(ui, |ui| {
+            ui.label(crate::i18n::tr("Store"));
+            ui.add(
+                egui::TextEdit::singleline(store)
+                    .desired_width(300.)
+                    .hint_text("my-store.myshopify.com"),
+            );
+            ui.end_row();
+            ui.label(crate::i18n::tr("Client ID"));
+            ui.add(egui::TextEdit::singleline(client_id).desired_width(300.));
+            ui.end_row();
+            ui.label(crate::i18n::tr("Client secret"));
+            ui.add(
+                egui::TextEdit::singleline(secret)
+                    .password(true)
+                    .desired_width(300.)
+                    .hint_text(crate::i18n::tr("Or an Admin API access token (shpat_…)")),
+            )
+            .accessible_name(crate::i18n::tr("Client secret"));
+            ui.end_row();
+        });
+    let ready = !store.trim().is_empty() && !secret.trim().is_empty() && !busy;
+    if primary_button(ui, ready, "Check", crate::i18n::tr("Connect"), Vec2::ZERO).clicked() {
+        pressed = true;
+    }
+    pressed
 }

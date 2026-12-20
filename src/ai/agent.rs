@@ -24,6 +24,13 @@ pub const SERVICES_TOOL: &str = "connected services";
 /// The tool that prints the open label. The person confirms every print.
 pub const PRINT_TOOL: &str = "print_label";
 
+/// The tool that prints a label file from the web, such as a shipping label bought through
+/// a connected service. The person confirms every print here too.
+pub const PRINT_FILE_TOOL: &str = "print_label_file";
+
+/// Where [`PRINT_FILE_TOOL`]'s downloaded file is handed to the Label Designer.
+pub const DOWNLOADED: &str = "downloaded_path";
+
 /// What the background request tells the Label Designer.
 pub enum Event {
     /// More of the AI's reply, as it is written.
@@ -77,6 +84,21 @@ pub fn tool_defs(remote: &[super::services::RemoteTool]) -> Vec<ToolDef> {
             "additionalProperties": false,
         }),
     });
+    if !remote.is_empty() {
+        defs.push(ToolDef {
+            name: PRINT_FILE_TOOL.into(),
+            description: "Print a label file from an https address, such as a shipping label bought through a connected service (PDF, PNG, JPG or ZPL). It is cropped to the label and fitted to the printer's labels, as in Import & Convert. Use only when the person wants it printed. ThermalPrint asks the person to confirm before anything prints.".into(),
+            schema: json!({
+                "type": "object",
+                "properties": {
+                    "url": {"type": "string", "description": "The label file's https address."},
+                    "copies": {"type": "integer", "minimum": 1, "maximum": 999, "description": "How many copies (default 1)."},
+                },
+                "required": ["url"],
+                "additionalProperties": false,
+            }),
+        });
+    }
     defs.extend(remote.iter().map(|tool| ToolDef {
         name: tool.name.clone(),
         description: format!("{} (from {})", tool.description, tool.service.name),
@@ -251,7 +273,29 @@ fn run_tool(
             },
         };
     }
-    if !super::tools::is_known(&name) && name != PRINT_TOOL {
+    if name == PRINT_FILE_TOOL {
+        let url = call
+            .args
+            .get("url")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+            .to_owned();
+        match super::tools::download_label(&url) {
+            Ok(path) => {
+                call.args
+                    .insert(DOWNLOADED.into(), json!(path.to_string_lossy()));
+            }
+            Err(error) => {
+                return ToolResult {
+                    id,
+                    name,
+                    content: format!("{error:#}"),
+                    is_error: true,
+                };
+            }
+        }
+    }
+    if !super::tools::is_known(&name) && name != PRINT_TOOL && name != PRINT_FILE_TOOL {
         return ToolResult {
             id,
             name: name.clone(),
@@ -326,6 +370,26 @@ mod tests {
                 .iter()
                 .any(|n| n == "print_labels" || n == "export_labels" || n == "process_folder")
         );
+    }
+
+    #[test]
+    fn label_files_can_be_printed_once_a_service_is_connected() {
+        let alone: Vec<String> = tool_defs(&[]).into_iter().map(|t| t.name).collect();
+        assert!(!alone.iter().any(|n| n == PRINT_FILE_TOOL));
+        let shippo = super::super::services::with_built_ins(&[])
+            .into_iter()
+            .find(|s| s.id == "shippo")
+            .unwrap();
+        let tool = super::super::services::RemoteTool {
+            service: shippo,
+            name: "shippo__get_rates".into(),
+            remote_name: "get_rates".into(),
+            description: "Rates".into(),
+            schema: json!({"type": "object"}),
+        };
+        let with: Vec<String> = tool_defs(&[tool]).into_iter().map(|t| t.name).collect();
+        assert!(with.iter().any(|n| n == PRINT_FILE_TOOL));
+        assert!(with.iter().any(|n| n == "shippo__get_rates"));
     }
 
     #[test]

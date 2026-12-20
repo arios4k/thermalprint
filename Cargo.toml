@@ -1,6 +1,6 @@
 [package]
 name = "thermalprint"
-version = "1.5.0"
+version = "1.5.1"
 edition = "2024"
 authors = ["Alexis Rios-Negron"]
 rust-version = "1.96"
@@ -98,4 +98,5 @@ assets = [
     ["assets/fonts/LICENSE-VarelaRound.txt", "usr/share/doc/thermalprint/FONT-LICENSE-VarelaRound.txt", "644"],
     ["assets/ai/LICENSE-lobe-icons", "usr/share/doc/thermalprint/LICENSE-lobe-icons.txt", "644"],
     ["assets/ai/LICENSE-devicon", "usr/share/doc/thermalprint/LICENSE-devicon.txt", "644"],
+    ["assets/ai/LICENSE-service-logos", "usr/share/doc/thermalprint/LICENSE-service-logos.txt", "644"],
 ]
