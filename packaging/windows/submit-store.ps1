@@ -127,9 +127,12 @@ Set-Field $submission.Pricing 'PriceId' $priceId
 Set-Field $submission.Pricing 'TrialPeriod' $trialPeriod
 
 $json = $submission | ConvertTo-Json -Depth 100 -Compress
-# Windows limits a command line to 32,767 characters.
-if ($json.Length -gt 30000) {
-    throw "The submission is $($json.Length) characters, too long to pass to msstore. Update the listing in Partner Center instead."
+# Windows limits a command line to 32,767 characters, and seven full listings pass that, so the
+# submission goes to msstore in a file when its --payload option is there. Checked before
+# anything is uploaded.
+$usePayloadFile = ((& msstore submission update --help) -join "`n") -match '--payload'
+if (!$usePayloadFile -and $json.Length -gt 30000) {
+    throw "The submission is $($json.Length) characters, too long to pass to msstore on the command line, and this msstore has no --payload option. Update the Microsoft Store CLI. Nothing was submitted."
 }
 # The draft has one upload archive, so new screenshots go up together with the new package,
 # replacing the archive that holds only the package.
@@ -158,7 +161,17 @@ if ($screenshots.Count) {
     Write-Host "Uploaded the package and $($screenshots.Count) new screenshots"
 }
 
-Invoke-MsStore submission update $productId $json | Write-Host
+if ($usePayloadFile) {
+    $payload = Join-Path ([IO.Path]::GetTempPath()) "thermalprint-submission-$([guid]::NewGuid()).json"
+    [IO.File]::WriteAllText($payload, $json, (New-Object Text.UTF8Encoding $false))
+    try {
+        Invoke-MsStore submission update $productId --payload $payload | Write-Host
+    } finally {
+        Remove-Item -Force -LiteralPath $payload
+    }
+} else {
+    Invoke-MsStore submission update $productId $json | Write-Host
+}
 
 # Read it back so a field the API ignored fails here, not silently in the Store.
 $saved = (Invoke-MsStore submission get $productId) -join "`n" | ConvertFrom-Json
