@@ -223,7 +223,7 @@ impl ThermalPrint {
         // Choose the language first: default settings include text written in it.
         // Documentation screenshots always use English, whatever the system language.
         if screenshot_directory.is_some() {
-            // THERMALPRINT_SCREENSHOTS_LANGUAGE (es, de, fr, pt, it) previews a translation.
+            // THERMALPRINT_SCREENSHOTS_LANGUAGE (es, de, fr, pt, it, id) previews a translation.
             crate::i18n::set_resolved(
                 std::env::var("THERMALPRINT_SCREENSHOTS_LANGUAGE")
                     .map_or(crate::i18n::Resolved::English, |code| {

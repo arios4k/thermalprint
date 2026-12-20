@@ -1,0 +1,100 @@
+<!--
+title: Membuat label dengan AI
+group: Start here
+summary: Minta Claude atau aplikasi AI lain, dengan kata-kata Anda sendiri, untuk mendesain, menampilkan pratinjau, dan mencetak label apa pun untuk Anda.
+-->
+<div class="callout spotlight"><p><strong>Jelaskan label yang Anda inginkan, dan biarkan AI membuatnya.</strong> Hubungkan ThermalPrint ke Claude atau aplikasi AI lain sekali, lalu minta dengan kata-kata sederhana: “buat 40 label rak untuk lorong A sampai D dengan barcode di masing-masing”, “cetak label pengiriman yang baru saja saya unduh”, atau “stiker bulat bertuliskan Segar hari ini dengan kode QR ke toko saya”. AI mendesain label, menampilkan pratinjau di obrolan, dan mencetaknya di printer Anda saat Anda memintanya.</p></div>
+<div class="callout tip"><p>Lebih suka tetap di ThermalPrint? Sejak versi 1.4.0 Anda dapat mengobrol dengan AI Anda sendiri langsung di Desainer Label. Lihat <a href="ai-assistant.html">Asisten AI di Desainer Label</a>.</p></div>
+<p>Ini berfungsi karena ThermalPrint menyertakan <strong>server MCP</strong>. MCP, Model Context Protocol, adalah cara standar bagi aplikasi AI untuk menggunakan alat di komputer Anda. Server ThermalPrint memberi AI kemampuan yang sama dengan yang Anda miliki di aplikasi: AI dapat melihat printer Anda dan ukuran labelnya, mencari stok label, memulai dari templat, menempatkan teks, barcode, dan kode QR, menampilkan pratinjau, dan mencetak. Ini berfungsi di Linux, Windows 11, dan macOS, dan merupakan bagian dari setiap instalasi ThermalPrint sejak versi 1.3.0, tanpa perlu mengunduh apa pun lagi.</p>
+<ul>
+  <li><strong>Berfungsi dengan Claude:</strong> Claude Desktop dan Claude Code, disiapkan dalam dua menit di bawah.</li>
+  <li><strong>Seharusnya berfungsi dengan aplikasi AI lain</strong> yang menjalankan server MCP lokal, seperti aplikasi desktop ChatGPT, GitHub Copilot di VS Code, Cursor, dan Windsurf. Lihat <a href="#other-ai-apps">daftarnya</a>.</li>
+  <li><strong>Tetap di komputer Anda.</strong> Aplikasi AI memulai ThermalPrint di komputer Anda sendiri. ThermalPrint tidak membuka koneksi jaringan, dan tidak ada yang dicetak sampai Anda mengizinkannya.</li>
+</ul>
+
+<h2 id="what-you-can-make">Apa yang dapat Anda buat</h2>
+<p>Apa pun yang dapat dicetak ThermalPrint kini dapat Anda minta. AI memilih ukuran dari printer, stok label, atau templat Anda, dan menata teks, barcode, dan kode QR untuk Anda. Beberapa ide untuk dicoba:</p>
+<div class="table"><table>
+  <tr><th>Label</th><th>Anda dapat meminta</th></tr>
+  <tr><td>Label pengiriman</td><td>“Cetak PDF terbaru di folder Unduhan saya pada Zebra. Tampilkan pratinjau terlebih dahulu.”</td></tr>
+  <tr><td>Label rak dan wadah</td><td>“Buat label rak untuk A-01 sampai A-24, teks besar dengan barcode Code 128 dari kode yang sama, pada label 4 × 2 inci.”</td></tr>
+  <tr><td>Label harga</td><td>“Label harga dari ~/Documents/prices.xlsx: nama produk, harga dengan teks tebal besar, dan SKU sebagai barcode.”</td></tr>
+  <tr><td>Barcode produk</td><td>“Label EAN-13 untuk 4006381333931 dengan nama produk di atasnya, 10 salinan.”</td></tr>
+  <tr><td>Tag aset dan inventaris</td><td>“50 tag aset bernomor IT-1001 sampai IT-1050, masing-masing dengan kode QR nomornya.”</td></tr>
+  <tr><td>Tanda nama</td><td>“Satu tanda nama per tamu di guests.xlsx, dengan nama besar di tengah dan perusahaan di bawahnya.”</td></tr>
+  <tr><td>Label alamat dan pengembalian</td><td>“Label alamat pengembalian pada lembar Avery 5160 untuk printer laser saya, satu lembar penuh berisi 30.”</td></tr>
+  <tr><td>Label makanan, dapur, dan persiapan</td><td>“Label bertuliskan Sup ayam, dibuat hari ini, gunakan dalam 4 hari, dengan tanggal hari ini.”</td></tr>
+  <tr><td>Stiker kode QR</td><td>“Stiker bulat 2 inci dengan kode QR ke https://example.com dan Pindai untuk menu di bawahnya.”</td></tr>
+  <tr><td>Bendera kabel dan peringatan</td><td>“Bendera kabel untuk PORT-01 sampai PORT-16” atau “sepuluh label FRAGILE, 4 × 2 inci.”</td></tr>
+  <tr><td>Folder berisi pesanan</td><td>“Cetak setiap label di ~/Downloads/orders satu kali, dan simpan menurut penerima.”</td></tr>
+</table></div>
+<p>AI menyusun label dari teks, <a href="barcodes.html">jenis barcode</a> yang didukung ThermalPrint, dan kode QR, pada ukuran label atau stok apa pun yang dikenal ThermalPrint. AI menyimpan setiap desain sebagai file <code>.thermalprint</code>, sehingga Anda dapat membukanya di <a href="designer.html">Desainer Label</a> untuk menambahkan gambar, garis, atau bentuk, atau menyempurnakan tata letak, dan mencetaknya lagi nanti dari aplikasi.</p>
+
+<h2 id="how-it-works">Apa yang dapat dilakukan AI</h2>
+<p>ThermalPrint memberi AI 17 alat. Aplikasi AI Anda menampilkan namanya saat meminta untuk menggunakan salah satunya.</p>
+<div class="table"><table>
+  <tr><th>Tugas</th><th>Alat</th></tr>
+  <tr><td>Mengenali penyiapan Anda</td><td><code>list_printers</code>, <code>printer_status</code>, <code>show_settings</code>, <code>search_stock</code>, <code>list_templates</code></td></tr>
+  <tr><td>Membuat label</td><td><code>create_design</code> menyimpan desain; <code>quick_label</code> membuat label sederhana dan mencetaknya dalam satu langkah; <code>edit_design</code> mengubah desain tersimpan langkah demi langkah</td></tr>
+  <tr><td>Memeriksa sebelum mencetak</td><td><code>preview_label</code> menampilkan label di obrolan persis seperti akan dicetak; <code>inspect_label</code> menjelaskan file label; <code>read_ship_to</code> membaca penerima label pengiriman</td></tr>
+  <tr><td>Mencetak dan menyimpan</td><td><code>print_labels</code> (desain, baris spreadsheet, rangkaian bernomor, PDF, gambar, dan ZPL), <code>export_labels</code> (PNG, PDF, SVG, ZPL, atau TSPL), <code>process_folder</code>, <code>print_alignment_test</code></td></tr>
+  <tr><td>Riwayat</td><td><code>print_history</code> dan <code>reprint</code></td></tr>
+</table></div>
+<p>Pencetakan mengikuti aturan yang sama dengan aplikasi: printer, media, dan penyelarasan yang Anda pilih di <a href="print-center.html">Pusat Cetak</a> digunakan, label yang akan terpotong tidak dicetak, setiap baris spreadsheet diperiksa sebelum label pertama dikirim, dan setiap cetakan ditambahkan ke riwayat aplikasi. AI tidak pernah mengubah pengaturan aplikasi.</p>
+
+<h2 id="set-up">Menyiapkannya</h2>
+<ol>
+  <li><strong>Instal ThermalPrint dan cetak satu label dari aplikasi</strong>, agar printer dan ukuran label Anda sudah diatur. Lihat <a href="install.html">Memulai</a>.</li>
+  <li><strong>Pastikan perintah <code>thermalprint</code> berfungsi</strong>: di Linux dan Windows 11 perintah ini siap setelah instalasi; di Mac, gunakan jalur lengkap yang ditampilkan di bawah. Lihat <a href="command-line.html#setup">Menyiapkan perintah</a>.</li>
+  <li><strong>Tambahkan ThermalPrint ke aplikasi AI Anda</strong> seperti ditunjukkan di bawah. Aplikasi memulai ThermalPrint dengan sendirinya kapan pun diperlukan.</li>
+</ol>
+<h3 id="claude-desktop">Claude Desktop</h3>
+<p>Claude Desktop berjalan di Windows dan macOS, dan dalam versi beta di Ubuntu dan Debian.</p>
+<ol>
+  <li>Keluar dari Claude Desktop sepenuhnya, termasuk dari ikon baki atau bar menu. Lalu buka file <code>claude_desktop_config.json</code> di editor teks, atau buat jika belum ada:<ul><li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code> (tempel <code>%APPDATA%\Claude</code> ke bilah alamat File Explorer)</li><li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (di Finder, tekan <kbd>Shift</kbd>+<kbd>Cmd</kbd>+<kbd>G</kbd> dan tempel foldernya)</li><li>Linux: <code>~/.config/Claude/claude_desktop_config.json</code> (<code>~/.config</code> tersembunyi; di aplikasi Files tekan <kbd>Ctrl</kbd>+<kbd>H</kbd> untuk menampilkannya)</li></ul></li>
+  <li>Tambahkan ThermalPrint di bawah <code>mcpServers</code> dan simpan file:
+<pre><code>{
+  "mcpServers": {
+    "thermalprint": {
+      "command": "thermalprint",
+      "args": ["mcp"]
+    }
+  }
+}</code></pre> Jika file sudah memiliki bagian <code>mcpServers</code>, tambahkan hanya entri <code>thermalprint</code> di dalamnya, dengan koma setelah entri sebelumnya.</li>
+  <li>Di Mac, tulis jalur lengkap sebagai perintah: <code>"/Applications/ThermalPrint.app/Contents/MacOS/thermalprint"</code>.</li>
+  <li>Buka Claude Desktop lagi. ThermalPrint tercantum di <strong>Settings → Desktop app → Extensions</strong>, di <strong>Local MCP servers</strong>, dan alatnya muncul di obrolan baru di bawah tombol <strong>+</strong> → <strong>Connectors</strong>.</li>
+</ol>
+<p>Versi lama Claude Desktop juga membuka file ini dari <strong>Settings → Developer → Edit Config</strong>. Di Windows, jika ThermalPrint tidak muncul, Claude Desktop mungkin membaca salinan file miliknya sendiri di <code>%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\</code>; jika folder itu ada, tambahkan entri yang sama ke file di sana.</p>
+<h3 id="claude-code">Claude Code</h3>
+<p>Claude Code berjalan di Linux, Windows, dan macOS. Jalankan ini sekali di terminal:</p>
+<pre><code>claude mcp add --scope user thermalprint -- thermalprint mcp</code></pre>
+<p>Di Mac, gunakan jalur lengkap sebagai ganti <code>thermalprint</code> yang kedua. Lalu jalankan <code>claude</code> dan minta label.</p>
+<h3 id="other-ai-apps">Aplikasi AI lain yang seharusnya berfungsi</h3>
+<p>Aplikasi AI apa pun yang dapat menjalankan server MCP lokal (“stdio”) seharusnya berfungsi: berikan perintah <code>thermalprint</code> dengan argumen <code>mcp</code>. Aplikasi-aplikasi ini mendukung server MCP lokal saat ini. ThermalPrint belum diuji dengan masing-masing, sehingga menunya mungkin berbeda dari catatan di sini. Jika salah satunya berfungsi untuk Anda, atau tidak, <a href="https://github.com/arios4k/thermalprint/issues">beri tahu kami</a>.</p>
+<div class="table"><table>
+  <tr><th>Aplikasi AI</th><th>Tempat menambahkan ThermalPrint</th></tr>
+  <tr><td>Aplikasi desktop ChatGPT dan Codex (OpenAI)</td><td>Jalankan <code>codex mcp add thermalprint -- thermalprint mcp</code>. Aplikasi desktop ChatGPT, baris perintah Codex, dan ekstensi editornya berbagi pengaturan ini. Situs web ChatGPT tidak dapat menjangkau program di komputer Anda.</td></tr>
+  <tr><td>GitHub Copilot di Visual Studio Code</td><td>Jalankan <strong>MCP: Open User Configuration</strong> dari Command Palette dan tambahkan <code>"thermalprint": {"type": "stdio", "command": "thermalprint", "args": ["mcp"]}</code> di bawah <code>servers</code>.</td></tr>
+  <tr><td>Cursor, Windsurf, LM Studio, dan Cline</td><td>Pengaturan MCP-nya membuka file <code>mcp.json</code> (<code>mcp_config.json</code> di Windsurf). Tambahkan entri <code>mcpServers</code> yang sama seperti untuk Claude Desktop.</td></tr>
+  <tr><td>Zed, JetBrains AI Assistant, Goose, dan Continue</td><td>Tambahkan server MCP lokal atau stdio di pengaturannya, dengan perintah <code>thermalprint</code> dan argumen <code>mcp</code>.</td></tr>
+</table></div>
+<p>Jika aplikasi tidak dapat menemukan perintahnya, berikan jalur lengkapnya: <code>/usr/bin/thermalprint</code> untuk APT dan Fedora, <code>/snap/bin/thermalprint</code> untuk Snap, <code>/Applications/ThermalPrint.app/Contents/MacOS/thermalprint</code> di Mac, dan <code>%LOCALAPPDATA%\Microsoft\WindowsApps\thermalprint.exe</code> untuk versi Microsoft Store.</p>
+<div class="callout tip"><p>Seberapa baik AI mendesain label bergantung pada model AI. Penggunaan alat bekerja paling baik dengan model yang mumpuni; model kecil yang berjalan di komputer Anda sendiri mungkin memilih alat yang salah atau melewatkan detail.</p></div>
+
+<h2 id="tips">Tips untuk hasil yang baik</h2>
+<ul>
+  <li><strong>Sebutkan ukuran atau stoknya</strong>, seperti “2 × 1 inci”, “4 × 6”, “DK-1201”, atau “Avery 5160”. Jika tidak, AI menggunakan ukuran yang dipilih di aplikasi.</li>
+  <li><strong>Minta pratinjau terlebih dahulu.</strong> “Tampilkan pratinjau” mendapatkan gambar label di obrolan sebelum apa pun dicetak, dan “lakukan uji coba” memeriksa seluruh pencetakan tanpa menggunakan label.</li>
+  <li><strong>Sebutkan printernya</strong> jika Anda memiliki lebih dari satu: “di Zebra” atau “di printer laser”.</li>
+  <li><strong>Tunjukkan data Anda.</strong> Berikan jalur file CSV, Excel, atau LibreOffice untuk mencetak satu label per baris, atau katakan “bernomor 1 sampai 50” untuk rangkaian label bernomor.</li>
+  <li><strong>Simpan desainnya.</strong> Minta AI menyimpannya, seperti “simpan sebagai ~/Labels/shelf.thermalprint”, lalu gunakan lagi dari aplikasi atau minta lagi berdasarkan nama.</li>
+  <li><strong>Sempurnakan dengan kata-kata Anda sendiri.</strong> “Perbesar harganya”, “pindahkan barcode ke bawah”, atau “gunakan kode QR saja” semuanya berfungsi; AI memperbarui desain dan menampilkan pratinjau baru.</li>
+</ul>
+
+<h2 id="safety-and-privacy">Keamanan dan privasi</h2>
+<div class="callout important"><p>Pencetakan menggunakan label sungguhan. Aplikasi AI bertanya sebelum menggunakan alat: periksa file, printer, dan jumlah salinan sebelum Anda mengizinkan pencetakan. Anda dapat mengaktifkan “selalu izinkan” untuk alat yang hanya membaca, seperti pratinjau, dan tetap ditanya untuk alat yang mencetak.</p></div>
+<ul>
+  <li>Server MCP ThermalPrint berjalan di komputer Anda, dimulai oleh aplikasi AI. Server ini tidak membuka port jaringan dan tidak mengirim file label Anda ke mana pun.</li>
+  <li>Apa yang Anda ketik di obrolan, serta pratinjau dan hasil yang dikembalikan alat, dikirim ke penyedia aplikasi AI, seperti hal lain yang Anda bagikan di obrolan itu. Minta pratinjau hanya untuk label yang tidak keberatan Anda bagikan.</li>
+  <li>Referensi lengkap untuk setiap perintah dan alat ada di <a href="command-line.html#ai-apps">Baris perintah dan aplikasi AI</a>, dan di <code>man thermalprint-mcp</code> di Linux dan macOS.</li>
+</ul>

@@ -1,0 +1,72 @@
+<!--
+title: Glosarium dan FAQ
+group: Reference
+summary: Penjelasan sederhana tentang istilah pencetakan dan barcode, serta pertanyaan umum.
+-->
+<p>Istilah yang sama juga dijelaskan di dalam aplikasi: buka menu utama (<strong>☰</strong>) dan pilih <strong>Istilah pencetakan</strong>.</p>
+{{figure:printing-terms-id|Jendela Istilah pencetakan dengan kolom pencarian dan penjelasan yang dikelompokkan di bawah Printer dan kualitas, Dokumen dan gambar, serta Barcode dan inventaris|Istilah pencetakan di aplikasi, dengan kolom pencarian.}}
+
+<table>
+  <tr><th>Istilah</th><th>Arti</th></tr>
+  <tr><td><strong>Offset penyelarasan</strong></td><td>Pergeseran kecil, dalam milimeter, yang memindahkan isi cetakan untuk mengoreksi printer yang mengeluarkan label tidak di tengah.</td></tr>
+  <tr><td><strong>Halaman spanduk</strong></td><td>Halaman yang ditambahkan beberapa sistem cetak sebelum atau sesudah pekerjaan. ThermalPrint mematikannya.</td></tr>
+  <tr><td><strong>Panjang otomatis</strong></td><td>Pengaturan label untuk gulungan kontinu: panjang cetakan mengikuti isi alih-alih tinggi tetap.</td></tr>
+  <tr><td><strong>Batch</strong></td><td>Mencetak banyak label sekaligus, baik dari antrean file maupun dari spreadsheet yang digabungkan ke dalam desain.</td></tr>
+  <tr><td><strong>Pemotongan</strong></td><td>Isi yang akan terpotong di tepi kertas. ThermalPrint memblokir pencetakan saat itu terjadi.</td></tr>
+  <tr><td><strong>Code 128, Code 39, EAN, UPC, ITF, Codabar</strong></td><td>Jenis barcode linear. Lihat <a href="barcodes.html">Referensi barcode</a>.</td></tr>
+  <tr><td><strong>Kurungan (confinement)</strong></td><td>Sandbox tempat Snap berjalan, yang membatasi file dan perangkat yang dapat dijangkaunya.</td></tr>
+  <tr><td><strong>Salinan</strong></td><td>Berapa banyak label identik yang dicetak untuk setiap label.</td></tr>
+  <tr><td><strong>CSV</strong></td><td>Tabel teks biasa dengan nilai yang dipisahkan koma (atau titik koma atau tab). Program spreadsheet dapat mengekspornya.</td></tr>
+  <tr><td><strong>CUPS</strong></td><td>Common UNIX Printing System: layanan Linux standar yang mengelola printer dan pekerjaan cetak. ThermalPrint mencetak melaluinya. macOS juga menggunakannya.</td></tr>
+  <tr><td><strong>Data Matrix</strong></td><td>Barcode 2D persegi kecil, cocok untuk label mungil.</td></tr>
+  <tr><td><strong>Desain</strong></td><td>Label yang Anda buat di Desainer Label, disimpan sebagai file <code>.thermalprint</code>.</td></tr>
+  <tr><td><strong>DPI</strong></td><td>Dots per inch: berapa banyak titik cetak yang muat dalam satu inci. Printer termal umum memiliki 203 atau 300 DPI.</td></tr>
+  <tr><td><strong>Driver</strong></td><td>Perangkat lunak yang menerjemahkan pekerjaan cetak menjadi perintah yang dipahami printer Anda.</td></tr>
+  <tr><td><strong>FNC1</strong></td><td>Karakter kontrol dalam barcode GS1. Karakter ini menandai awal data GS1 dan mengakhiri kolom dengan panjang variabel.</td></tr>
+  <tr><td><strong>GS1, pengenal aplikasi (AI)</strong></td><td>Standar global untuk barcode rantai pasok. AI adalah angka dalam tanda kurung, seperti <code>(01)</code> untuk nomor produk, yang menyatakan arti nilai setelahnya.</td></tr>
+  <tr><td><strong>GTIN</strong></td><td>Global Trade Item Number: nomor di balik barcode produk seperti EAN-13 atau UPC-A.</td></tr>
+  <tr><td><strong>Footer label</strong></td><td>Pesan kecil opsional, dengan kode QR opsional, yang ditambahkan Desainer Label di sepanjang bagian bawah label yang Anda desain saat dicetak. Label impor tidak pernah mendapatkannya. Lihat <a href="designer.html#label-footer">Footer label</a>.</td></tr>
+  <tr><td><strong>Media</strong></td><td>Ukuran kertas (di sini, label) yang ditawarkan driver printer, seperti 4 × 6 in.</td></tr>
+  <tr><td><strong>Objek</strong></td><td>Satu item pada label: kotak teks, barcode, kode QR, bentuk, atau gambar.</td></tr>
+  <tr><td><strong>Placeholder</strong></td><td>Penanda <code>${name}</code> dalam desain yang diganti dengan nilai saat label digambar.</td></tr>
+  <tr><td><strong>Portal</strong></td><td>Layanan desktop yang memungkinkan aplikasi dalam sandbox membuka atau menyimpan file yang Anda pilih, seperti pemilih file.</td></tr>
+  <tr><td><strong>PPD</strong></td><td>File yang menjelaskan fitur dan ukuran kertas printer kepada CUPS.</td></tr>
+  <tr><td><strong>Profil</strong></td><td>Pengaturan yang diingat ThermalPrint untuk satu printer.</td></tr>
+  <tr><td><strong>Kode QR</strong></td><td>Barcode 2D persegi yang dapat memuat alamat web dan teks.</td></tr>
+  <tr><td><strong>Zona sunyi</strong></td><td>Margin kosong di sekitar barcode yang dibutuhkan pemindai untuk menemukan tepinya.</td></tr>
+  <tr><td><strong>Antrean (antrean cetak)</strong></td><td>Daftar label yang menunggu dicetak di Impor &amp; Konversi. Juga, nama printer di CUPS.</td></tr>
+  <tr><td><strong>Pencetakan mentah</strong></td><td>Mengirim perintah printer langsung ke printer yang kompatibel. ZPL dan TSPL mentah memerlukan antrean CUPS mentah di Linux atau antrean Windows yang menerima pekerjaan RAW. Di macOS, gunakan antrean CUPS mentah seperti di Linux.</td></tr>
+  <tr><td><strong>Pencetakan diputar</strong></td><td>Opsi Desainer Label: desain label dalam posisi menyamping agar isi yang lebar terbaca lurus, dan putar 90° saat dicetak agar pas dengan stok label seperti yang dimuat.</td></tr>
+  <tr><td><strong>Nomor seri</strong></td><td>Nomor urut yang dicetak dengan <code>${serial}</code>.</td></tr>
+  <tr><td><strong>SSCC</strong></td><td>Serial Shipping Container Code: nomor 18 digit yang mengidentifikasi satu palet atau paket.</td></tr>
+  <tr><td><strong>Printer termal</strong></td><td>Printer yang membuat tanda dengan panas pada kertas khusus, sehingga tidak memerlukan tinta atau toner.</td></tr>
+  <tr><td><strong>Ambang</strong></td><td>Mengubah setiap piksel menjadi hitam atau putih sepenuhnya. Ini dapat merusak batang barcode yang tipis.</td></tr>
+  <tr><td><strong>Folder Processed</strong></td><td>Subfolder bernama <code>Processed</code> di dalam folder pantauan. Saat opsi yang sesuai aktif, label yang sudah dicetak dipindahkan ke sana.</td></tr>
+  <tr><td><strong>Folder pantauan</strong></td><td>Folder yang diperiksa ThermalPrint untuk menemukan file label baru yang akan ditambahkan ke antrean.</td></tr>
+  <tr><td><strong>TSPL</strong></td><td>TSC Printer Language: perintah yang dipahami langsung oleh banyak printer label termal berbiaya rendah.</td></tr>
+  <tr><td><strong>ZPL</strong></td><td>Zebra Programming Language: perintah yang dipahami langsung oleh beberapa printer label.</td></tr>
+</table>
+
+<h2>Pertanyaan yang sering diajukan</h2>
+<h3>Apakah ThermalPrint berfungsi dengan printer saya?</h3>
+<p>Jika printer Anda dikonfigurasi di CUPS di Linux atau di pengaturan printer Windows, dan driver menawarkan ukuran kertas atau label Anda, pilih printer itu di Pusat Cetak. Untuk printer laser atau inkjet, setiap ukuran kertas yang didukung printer ditawarkan, seperti Letter, Legal, atau A4; Anda dapat mencetak satu label per halaman, atau menggunakan <strong>File → Cetak pada lembar…</strong> untuk menaruh beberapa label pada satu halaman. ZPL mentah memerlukan printer yang memahami ZPL dan antrean yang menerima pekerjaan mentah. Di Mac, tambahkan printer di <strong>Pengaturan Sistem → Printer &amp; Pemindai</strong> terlebih dahulu.</p>
+<h3>Apakah bisa mencetak prangko?</h3>
+<p>Tidak. ThermalPrint menyiapkan dan mencetak label. Aplikasi ini tidak membeli prangko atau membuat nomor pelacakan, dan tidak terhubung ke akun kurir atau marketplace.</p>
+<h3>Mengapa pratinjau berbeda dari label yang tercetak?</h3>
+<p>Pratinjau menampilkan persis apa yang dikirim. Perbedaan berasal dari printer: kalibrasi, kegelapan, margin, atau gulungan yang dimuat. Gunakan <a href="print-center.html#alignment-and-printer-profiles">uji penyelarasan</a> dan cetak satu label sebelum satu gulungan.</p>
+<h3>Apakah gratis?</h3>
+<p>Ya. ThermalPrint gratis di Linux, di macOS, dan di Windows, di mana versi Microsoft Store tidak memiliki harga, tanpa masa uji coba, dan tidak ada yang perlu dibuka. Kode sumbernya terbuka di bawah lisensi MIT di setiap platform, dibuat oleh Alexis Rios-Negron. Jika aplikasi ini bermanfaat bagi Anda, pertimbangkan <a href="https://paypal.me/AlexisRios">donasi berapa pun melalui PayPal</a>. Lihat <a href="index.html#support">Dukung ThermalPrint</a> untuk cara lain membantu.</p>
+<h3>Bisakah saya membuat label sepanjang isinya?</h3>
+<p>Ya: centang <strong>Panjang otomatis (gulungan kontinu)</strong> di tab <strong>Label</strong> panel properti. Lihat <a href="designer.html#labels-with-no-fixed-length">Label tanpa panjang tetap</a>.</p>
+<h3>Bagaimana cara mencetak 100 label bernomor?</h3>
+<p>Taruh <code>${serial:4}</code> di objek teks atau barcode, lalu gunakan <strong>File → Cetak rentang nomor…</strong>. Lihat <a href="designer.html#numbered-runs-and-sheets">Rangkaian bernomor dan lembar</a>.</p>
+<h3>Bagaimana cara menaruh beberapa label pada satu lembar A4?</h3>
+<p>Gunakan <strong>File → Cetak pada lembar…</strong>, pilih kertas, seperti Letter, Legal, atau A4, dan tekan <strong>Muat sebanyak mungkin</strong>. Anda dapat mencetaknya atau menyimpannya sebagai PDF.</p>
+<h3>Bisakah membuat label GS1 atau palet (SSCC)?</h3>
+<p>Ya, dengan jenis barcode GS1-128 dan GS1 Data Matrix serta bantuan SSCC. Lihat <a href="barcodes.html#gs1-barcodes">Barcode GS1</a>.</p>
+<h3>Di mana templat, logo, font, dan alamat saya disimpan?</h3>
+<p>Di folder pengaturan ThermalPrint; lihat <a href="settings.html#where-your-data-lives">Tempat data Anda disimpan</a>. Salin folder-folder itu untuk memindahkannya ke komputer lain.</p>
+<h3>Bisakah ThermalPrint memeriksa bahwa barcode dapat dipindai?</h3>
+<p>Tidak. Aplikasi memeriksa bahwa nilainya valid untuk jenisnya dan batangnya cukup lebar untuk dicetak, tetapi tidak membaca kembali barcode. Pindai label fisik pertama.</p>
+<h3>Bagaimana cara mengubah bahasa?</h3>
+<p>ThermalPrint mengikuti bahasa sistem Anda (Spanyol, Jerman, Prancis, Portugis, Italia, atau Indonesia; selain itu Inggris). Ubah bahasa sistem Anda dan mulai ulang aplikasi.</p>

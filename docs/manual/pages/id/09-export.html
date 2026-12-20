@@ -1,0 +1,51 @@
+<!--
+title: Mengekspor
+group: The app
+summary: Simpan label jadi sebagai PDF, PNG, SVG, ZPL, atau TSPL, dan cetak ZPL atau TSPL mentah ke printer yang kompatibel.
+-->
+<p>Selain mencetak, Anda dapat menyimpan label jadi sebagai file untuk diperiksa, diarsipkan, dikirim lewat email, atau dicetak nanti. Ekspor berasal dari proses beresolusi penuh yang sama dengan pencetakan, bukan dari tangkapan layar pratinjau, dan file asli tidak pernah diubah.</p>
+{{figure:designer-id|Desainer Label dengan menu Ekspor di bilah alatnya, di samping Simpan dan Tampilan|Di Desainer Label, Ekspor ada di bilah alat.}}
+
+<h2>Tempat mengekspor</h2>
+<table>
+  <tr><th>Area</th><th>Caranya</th><th>Format</th></tr>
+  <tr><td>Impor &amp; Konversi</td><td>Tombol <strong>PDF</strong> dan <strong>PNG</strong> di langkah 03.</td><td>PDF, PNG</td></tr>
+  <tr><td>Desainer Label</td><td>Menu <strong>Ekspor</strong> di bilah alat.</td><td>PDF, PNG, SVG, ZPL, TSPL</td></tr>
+  <tr><td>Desainer Label, satu lembar label</td><td><strong>File → Cetak pada lembar… → Simpan sebagai PDF</strong>.</td><td>PDF (ukuran kertas apa pun yang didukung printer; A4, Letter, atau Legal tanpa printer)</td></tr>
+</table>
+<p>Ekspor berfungsi <em>tanpa printer</em>. Pemilih file menanyakan tempat menyimpan, dan file ditulis dengan aman: file dibuat dengan nama sementara dan dipindahkan ke tempatnya hanya setelah selesai, sehingga ekspor yang gagal tidak pernah meninggalkan file setengah jadi.</p>
+
+<h2>Format</h2>
+<table>
+  <tr><th>Format</th><th>Yang Anda dapatkan</th><th>Cocok untuk</th></tr>
+  <tr><td><strong>PDF</strong></td><td>Satu halaman yang ukurannya persis ukuran label Anda. Halaman berisi label jadi sebagai gambar pada DPI yang dipilih.</td><td>Mengarsipkan, mengirim lewat email, atau mencetak dari program lain.</td></tr>
+  <tr><td><strong>PNG</strong></td><td>Label sebagai gambar pada resolusi yang dipilih (203, 300, atau 600 DPI), dengan DPI tercatat di file.</td><td>Pratinjau, dokumen, dan perangkat lunak lain.</td></tr>
+  <tr><td><strong>SVG</strong> (desain)</td><td>Dokumen SVG dengan label disematkan sebagai gambar raster. Ukuran fisiknya tetap, tetapi ini bukan karya vektor yang dapat diedit.</td><td>Menempatkan label di program tata letak halaman dengan ukuran yang tepat.</td></tr>
+  <tr><td><strong>ZPL</strong> (desain)</td><td>File teks berisi perintah ZPL II yang menggambar label sebagai bitmap.</td><td>Printer yang kompatibel dengan Zebra yang Anda kirimi ZPL secara langsung.</td></tr>
+  <tr><td><strong>TSPL</strong> (desain)</td><td>File berisi perintah TSPL yang mengatur ukuran label dan menggambar label sebagai bitmap.</td><td>Printer TSPL, seperti banyak printer label pengiriman 4 × 6 berbiaya rendah, yang Anda kirimi TSPL secara langsung.</td></tr>
+</table>
+<div class="callout note"><p>Dengan <a href="designer.html#rotated-printing">pencetakan diputar</a> aktif, ZPL dan TSPL diputar 90° seperti cetakan, sehingga pas dengan stok label. PDF, PNG, dan SVG mempertahankan desain seperti tampilannya di kanvas.</p></div>
+<div class="callout note"><p>Karena ekspor berupa bitmap, teks di PDF atau SVG tidak dapat dipilih atau dicari. Simpan file <code>.thermalprint</code> jika Anda ingin mengedit label nanti. Ekspor tidak pernah menyertakan <a href="designer.html#label-footer">footer label</a>; footer hanya ditambahkan saat desain dicetak.</p></div>
+
+<h2 id="printing-raw-zpl">Mencetak ZPL atau TSPL mentah</h2>
+<p>Sebagian besar printer digunakan melalui driver normalnya, dan ThermalPrint mengirimkan PDF kepadanya. Beberapa printer label juga menerima bahasa perintahnya sendiri secara langsung melalui <strong>antrean mentah</strong>, yang melewati driver. Printer yang kompatibel dengan Zebra menggunakan <strong>ZPL</strong>. Banyak printer label pengiriman 4 × 6 berbiaya rendah menggunakan <strong>TSPL</strong>; periksa spesifikasi atau manual printer untuk mengetahui bahasa yang digunakannya.</p>
+<ol>
+  <li><strong>Buat antrean mentah</strong> untuk printer di pengaturan printer sistem Anda (antrean yang meneruskan data apa adanya). Antrean PDF normal tidak akan berfungsi untuk pencetakan mentah.</li>
+  <li>Di Desainer Label, buka <strong>Ekspor</strong> dan pilih <strong>Cetak menggunakan ZPL mentah</strong> atau <strong>Cetak menggunakan TSPL mentah</strong>. <strong>Cetak melalui driver printer</strong> mematikan pencetakan mentah lagi.</li>
+  <li>Pilih antrean mentah tersebut di Pusat Cetak dan tekan <strong>Cetak</strong>.</li>
+</ol>
+<ul>
+  <li>Bilah status mengingatkan Anda untuk memverifikasi kompatibilitas printer dan ukuran label yang dimuat.</li>
+  <li>ZPL dan TSPL dari ThermalPrint adalah bitmap dari seluruh label, sehingga font dan barcode terlihat persis seperti di pratinjau.</li>
+  <li>TSPL mengatur ukuran label tetapi menyerahkan pengaturan celah atau tanda hitam kepada printer, jadi kalibrasi printer untuk label Anda terlebih dahulu, menggunakan tombol feed atau utilitasnya sendiri.</li>
+  <li>Offset penyelarasan tidak berlaku untuk pencetakan mentah; sesuaikan posisi di desain sebagai gantinya.</li>
+  <li>Pencetakan batch dan cetak ulang dari riwayat cetak menggunakan bahasa yang sama dengan saat label dikirim.</li>
+</ul>
+<div class="callout warning"><p>Mengirim ZPL atau TSPL ke printer yang tidak memahaminya dapat mencetak berlembar-lembar karakter acak. Gunakan hanya bahasa mentah yang didukung printer Anda.</p></div>
+
+<h2>Batasan</h2>
+<ul>
+  <li>Keluaran lebih dari 45 megapiksel ditolak: US Legal muat pada 600 DPI. Untuk kertas yang lebih besar, turunkan DPI atau ukurannya.</li>
+  <li>Label yang akan terpotong tidak dapat diekspor sampai Anda memperbaiki tata letaknya.</li>
+  <li>Desain dengan barcode atau kode QR yang tumpang tindih dengan objek lain juga tidak dapat diekspor. Pisahkan objeknya; lihat <a href="designer.html#overlap-warning">Saat kode tumpang tindih dengan objek lain</a>.</li>
+</ul>

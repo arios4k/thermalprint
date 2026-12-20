@@ -1,0 +1,96 @@
+<!--
+title: Layanan terhubung: Canva, Shippo, Shopify, Square, Airtable
+group: Start here
+summary: Hubungkan Canva, Shippo, Shopify, Square, Airtable, atau layanan lain dengan server MCP, agar asisten AI dapat menggunakannya saat mendesain dan mencetak label.
+-->
+<div class="callout spotlight"><p><strong>Bawa desain, pesanan, katalog, dan pengiriman Anda ke dalam obrolan.</strong> Hubungkan layanan sekali di pengaturan AI, lalu minta asisten AI, misalnya, <em>“taruh logo Canva saya di sudut kiri atas”</em>, <em>“beli label USPS termurah untuk alamat ini dan cetak”</em> atau <em>“buat label harga untuk item Square saya yang sedang diskon”</em>. Ini berfungsi dengan setiap AI yang Anda siapkan. Canva hadir di versi 1.5.0; Shippo, Shopify, Square, dan Airtable baru di versi 1.5.1.</p></div>
+<p><strong>Layanan terhubung</strong> adalah aplikasi lain yang alatnya dapat digunakan AI saat mengerjakan label Anda. ThermalPrint berkomunikasi dengan sebagian besar layanan melalui server MCP, jenis koneksi yang sama dengan yang digunakan Claude, ChatGPT, dan aplikasi AI lainnya. Lima layanan sudah tersedia bawaan: Canva, Shippo, Shopify, Square, dan Airtable. Anda juga dapat menambahkan layanan lain yang menawarkan server MCP di web.</p>
+{{figure:ai-services-id|Pengaturan AI di tab Layanan terhubung, dengan Canva dan Shippo terhubung, serta Shopify, Square, dan Airtable menunggu Hubungkan, masing-masing dengan logo dan paket yang diperlukan|Tab Layanan terhubung di pengaturan AI. Setiap layanan menampilkan apakah akun gratis sudah cukup.}}
+<div class="callout note"><p><strong>ThermalPrint gratis, begitu pula menghubungkan layanan.</strong> ThermalPrint tidak pernah menagih Anda atau meminta langganan. Jika sebuah layanan memerlukan paket berbayar untuk sesuatu, Anda membayar layanan itu secara langsung, dengan akun Anda sendiri. Setiap kartu di tab Layanan terhubung menyatakan apakah akun gratis sudah cukup.</p></div>
+<table><thead><tr><th>Layanan</th><th>Apa yang dapat dilakukan AI untuk label Anda</th><th>Paket yang Anda perlukan di layanan</th></tr></thead><tbody>
+<tr><td><strong>Canva</strong></td><td>Menemukan desain Anda, atau membuat yang baru, dan menaruhnya di label.</td><td>Akun gratis sudah cukup.</td></tr>
+<tr><td><strong>Shippo</strong></td><td>Membandingkan tarif pengiriman, membeli label USPS, UPS, FedEx, dan kurir lain, serta mencetaknya dalam ukuran 4 x 6 in.</td><td>Akun gratis sudah cukup: tanpa biaya bulanan. Anda hanya membayar Shippo untuk label yang Anda beli.</td></tr>
+<tr><td><strong>Shopify</strong></td><td>Membaca pesanan dan produk untuk slip pengemasan, label pengiriman, produk, harga, dan barcode. Hanya baca.</td><td>Toko Shopify dengan paket apa pun, termasuk uji coba gratis. Menghubungkan gratis.</td></tr>
+<tr><td><strong>Square</strong></td><td>Membaca katalog item Anda (harga, SKU, barcode, stok) untuk label harga, label rak, dan stiker barcode. Hanya baca.</td><td>Akun gratis sudah cukup.</td></tr>
+<tr><td><strong>Airtable</strong></td><td>Mengisi label dari baris base Anda: alamat, inventaris, tag aset, tanda nama.</td><td>Akun gratis sudah cukup.</td></tr>
+</tbody></table>
+<p>Canva, Shippo, Square, dan Airtable terhubung dengan cara yang sama, dengan <strong>Hubungkan</strong> dan masuk di browser Anda. Shopify meminta aplikasi kecil milik Anda sendiri sebagai gantinya: lihat <a href="#shopify">Menghubungkan Shopify</a>.</p>
+
+<h2 id="connect-canva">Menghubungkan Canva</h2>
+<ol>
+  <li>Buka Desainer Label dan tekan <strong>Tanya AI</strong>. Jika Anda belum menyiapkan AI, lakukan itu terlebih dahulu: lihat <a href="ai-assistant.html#set-up">Menyiapkan AI Anda</a>.</li>
+  <li>Tekan <strong>⚙</strong> di panel AI untuk membuka <strong>Pengaturan AI</strong>, lalu pilih tab <strong>Layanan terhubung</strong>.</li>
+  <li>Tekan <strong>Hubungkan</strong> di samping <strong>Canva</strong>. Browser Anda membuka halaman masuk Canva sendiri. Masuk ke Canva dan tekan <strong>Allow</strong>.</li>
+  <li>Browser menampilkan <strong>Connected</strong>. Kembali ke ThermalPrint: baris Canva menampilkan <strong>✓ Terhubung</strong>.</li>
+</ol>
+<p>Itu saja. Setiap AI yang Anda siapkan kini dapat menggunakan Canva, baik itu aplikasi AI di komputer ini (Claude Code, Codex, Antigravity CLI, GitHub Copilot) maupun AI dengan kunci API (Claude, OpenAI, Gemini, Grok, atau layanan yang kompatibel). Tidak ada yang perlu disiapkan di dalam setiap aplikasi AI.</p>
+<div class="callout note"><p><strong>Paket Canva yang mana?</strong> Menemukan desain dan mengekspornya berfungsi dengan akun Canva gratis. Beberapa fitur Canva, seperti mengisi templat merek, memerlukan paket Canva berbayar; jika demikian, AI memberi tahu Anda apa yang dikatakan Canva.</p></div>
+
+<h2 id="use-canva">Menggunakan Canva dari obrolan</h2>
+<p>Minta dengan kata-kata Anda sendiri. AI menemukan desain di akun Canva Anda, mengekspornya sebagai gambar dengan ukuran yang diperlukan label, dan menempatkannya di label dengan alat baru <strong>tambah gambar</strong>. Beberapa ide:</p>
+<ul>
+  <li><em>“Taruh logo Canva saya di sudut kiri atas, lebar 20 mm.”</em></li>
+  <li><em>“Temukan desain stiker Terima kasih saya di Canva dan buat memenuhi label ini, lalu cetak 20.”</em></li>
+  <li><em>“Buat lencana hitam putih sederhana ‘Buatan tangan dengan cinta’ di Canva dan tambahkan di bawah alamat.”</em></li>
+</ul>
+<p>Seperti setiap perubahan AI, gambar langsung muncul di kanvas, <kbd>Ctrl</kbd>+<kbd>Z</kbd> mengembalikannya, dan tidak ada yang dicetak sampai Anda mengonfirmasi.</p>
+<div class="callout tip"><p><strong>Printer termal mencetak hitam putih.</strong> Warna dan foto diubah menjadi titik-titik halus (dithering), sedangkan logo dan teks dapat dibuat tajam: minta <em>“hitam putih tajam”</em>, atau pilih gambar dan ubah di panel Properti. Desain sederhana dengan kontras tinggi yang dibuat seukuran label terlihat paling baik.</p></div>
+
+<h2 id="shippo">Membeli dan mencetak label pengiriman dengan Shippo</h2>
+<p>Tekan <strong>Hubungkan</strong> di samping <strong>Shippo</strong> dan masuk ke akun Shippo Anda (atau buat akun gratis). Lalu minta dengan kata-kata Anda sendiri:</p>
+<ul>
+  <li><em>“Berapa biaya mengirim kotak 2 lb dari alamat saya ke 123 Main St, Austin, TX 78701?”</em></li>
+  <li><em>“Beli label USPS Ground Advantage termurah untuk itu dan cetak.”</em></li>
+  <li><em>“Di mana paket yang saya kirim kemarin?”</em></li>
+</ul>
+<p>AI membandingkan tarif dan memberi tahu Anda kurir, layanan, dan harganya. <strong>AI hanya membeli label setelah Anda setuju</strong>, karena membeli label menagih akun Shippo Anda. AI meminta PDF 4 x 6 in dari Shippo dan mencetaknya dengan pemotongan dan penyesuaian yang sama seperti <a href="import.html">Impor &amp; Konversi</a>, setelah Anda mengonfirmasi pencetakan di obrolan. Tarif, pemeriksaan alamat, dan pelacakan label yang dibeli melalui Shippo gratis.</p>
+<div class="callout tip"><p>Shippo bekerja pada akun aktif Anda, jadi label yang dibeli AI adalah sungguhan. Untuk membatalkan label yang tidak Anda gunakan, buka di akun Shippo Anda dan ajukan pengembalian dana di sana.</p></div>
+
+<h2 id="shopify">Menghubungkan Shopify</h2>
+<p>Shopify tidak mengizinkan aplikasi seperti ThermalPrint masuk ke toko yang sudah ada melalui server MCP-nya, jadi ThermalPrint membaca toko Anda melalui API Shopify sendiri, dengan aplikasi kecil yang Anda buat sekali di toko Anda. Gratis dan memakan waktu sekitar lima menit:</p>
+<ol>
+  <li>Tekan <strong>Hubungkan</strong> di samping <strong>Shopify</strong>. Formulir singkat terbuka dengan langkah-langkah dan tautan ke <strong>Dev Dashboard</strong>.</li>
+  <li>Buka Shopify Dev Dashboard (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) dengan akun pemilik toko Anda, dan buat aplikasi bernama <strong>ThermalPrint</strong>.</li>
+  <li>Buat versi aplikasi dengan cakupan <code>read_orders</code> dan <code>read_products</code>, lalu rilis.</li>
+  <li>Di halaman ringkasan aplikasi, tekan <strong>Install app</strong> dan pilih toko Anda.</li>
+  <li>Di <strong>Settings</strong> aplikasi, salin <strong>Client ID</strong> dan <strong>Client secret</strong>. Tempel di ThermalPrint beserta alamat toko Anda (seperti <code>my-store.myshopify.com</code>) dan tekan <strong>Hubungkan</strong>.</li>
+</ol>
+{{figure:ai-shopify-id|Kartu Shopify di pengaturan AI dengan formulirnya terbuka: empat langkah, tautan ke Dev Dashboard dan panduan ini, serta kotak Toko, Client ID, dan Client secret|Formulir Shopify: alamat toko Anda dan kunci aplikasi yang Anda buat untuk ThermalPrint.}}
+<p>Lalu minta, misalnya, <em>“buat slip pengemasan untuk pesanan #1001”</em>, <em>“cetak label pengiriman untuk pesanan hari ini yang belum dipenuhi”</em>, atau <em>“label harga dengan barcode untuk setiap produk bertag sale”</em>. AI hanya membaca toko Anda; AI tidak pernah mengubah pesanan atau produk. Jika Anda sudah memiliki token akses Admin API (<code>shpat_…</code>) dari aplikasi kustom lama, tempel di <strong>Client secret</strong> dan biarkan <strong>Client ID</strong> kosong.</p>
+<div class="callout note"><p>Jika nama atau alamat penerima kembali kosong, Shopify menyembunyikan detail pelanggan dari aplikasi: di Dev Dashboard, aktifkan akses ke data pelanggan yang dilindungi (nama dan alamat) untuk aplikasi, rilis versi baru, dan perbarui di toko Anda.</p></div>
+
+<h2 id="square">Label harga dan label rak dari Square</h2>
+<p>Tekan <strong>Hubungkan</strong> di samping <strong>Square</strong> dan masuk ke akun Square Anda. ThermalPrint meminta akses hanya-baca dari Square ke item, stok, pesanan, pelanggan, dan profil bisnis Anda. Lalu minta, misalnya, <em>“label rak untuk setiap item di kategori Kopi”</em> atau <em>“label harga dengan barcode UPC untuk mug besar”</em>. AI hanya membaca akun Anda; AI tidak pernah mengubah item atau harga.</p>
+
+<h2 id="airtable">Label batch dari Airtable</h2>
+<p>Tekan <strong>Hubungkan</strong> di samping <strong>Airtable</strong> dan masuk. Airtable memungkinkan Anda memilih base mana yang boleh digunakan ThermalPrint. Lalu minta, misalnya, <em>“buat tanda nama untuk semua orang di tabel Tamu acara saya”</em> atau <em>“tag aset dengan kode QR dari base Peralatan”</em>. Untuk beberapa catatan, AI mengisi dan mencetak setiap label; untuk banyak catatan, AI mendesain label dengan placeholder dan memberi tahu Anda cara mengunduh tabel sebagai CSV dan mencetaknya sebagai <a href="batch.html">batch</a>.</p>
+
+<h2 id="add-service">Menambahkan layanan lain</h2>
+<p>Layanan apa pun yang menawarkan server MCP di web dapat ditambahkan. Situs webnya memberikan alamatnya, yang sering diakhiri <code>/mcp</code>.</p>
+<ol>
+  <li>Di tab <strong>Layanan terhubung</strong>, tekan <strong>Tambah layanan</strong>.</li>
+  <li>Ketik <strong>Nama</strong> (nama ini mengawali nama alat layanan, jadi buat singkat) dan <strong>Alamat</strong>, diawali <code>https://</code>.</li>
+  <li>Jika layanan memberi Anda kunci, tempel di <strong>Kunci (opsional)</strong>. Jika tidak, biarkan kosong.</li>
+  <li>Tekan <strong>Tambah dan hubungkan</strong>. Tanpa kunci, browser Anda membuka halaman masuk layanan, seperti untuk Canva.</li>
+</ol>
+<p>Untuk menghentikan AI menggunakan layanan untuk sementara, hapus centang <strong>Gunakan dengan AI</strong>. <strong>Keluar</strong> melupakan data masuk di komputer ini, dan tombol tempat sampah menghapus layanan yang Anda tambahkan.</p>
+
+<h2 id="privacy">Privasi dan apa yang dikirim</h2>
+<ul>
+  <li>ThermalPrint menjangkau layanan langsung dari komputer Anda, dengan akun Anda sendiri, dan hanya selama layanan terhubung dan aktif. Tidak ada yang melalui pengembang ThermalPrint.</li>
+  <li>Data masuk disimpan di penyimpanan kata sandi sistem Anda (Windows Credential Manager, macOS Keychain, atau Secret Service di Linux), tidak pernah di file pengaturan.</li>
+  <li>AI hanya menggunakan layanan saat permintaan Anda memerlukannya. Apa yang ditanyakan AI kepada layanan, dan apa yang dijawab layanan, juga dikirim ke AI yang Anda pilih.</li>
+  <li>Tanpa layanan terhubung, ThermalPrint bekerja sepenuhnya di komputer Anda, seperti sebelumnya. Klien MCP yang memulai <code>thermalprint mcp</code> sendiri, seperti Claude Desktop, tetap hanya mendapatkan alat ThermalPrint sendiri.</li>
+</ul>
+
+<h2 id="troubleshooting">Jika terjadi masalah</h2>
+<ul>
+  <li><strong>“Data masuk Canva Anda telah kedaluwarsa.”</strong> Buka <strong>Pengaturan AI → Layanan terhubung</strong> dan tekan <strong>Hubungkan</strong> di samping Canva lagi.</li>
+  <li><strong>Browser tidak terbuka.</strong> Tekan <strong>Buka halaman lagi</strong> di bawah layanan. Proses masuk harus selesai dalam lima menit; tekan <strong>Batal</strong> dan <strong>Hubungkan</strong> untuk memulai dari awal.</li>
+  <li><strong>AI mengatakan tidak dapat mengunduh gambar.</strong> Tautan ekspor dari Canva hanya berlaku sebentar. Minta AI mengekspor desain lagi.</li>
+  <li><strong>Layanan yang ditambahkan mengatakan tidak menjelaskan cara masuk.</strong> Layanan mungkin memerlukan kunci sebagai gantinya: hapus dan tambahkan lagi dengan kunci, atau periksa alamatnya.</li>
+  <li><strong>AI tidak menggunakan layanan.</strong> Periksa bahwa <strong>Gunakan dengan AI</strong> aktif, lalu sebutkan layanan dalam permintaan Anda, seperti <em>“dari Canva”</em>.</li>
+  <li><strong>Shopify mengatakan tidak menerima Client ID dan Client secret.</strong> Salin keduanya lagi dari Settings aplikasi di Dev Dashboard, dan periksa bahwa aplikasi terinstal di toko Anda. Secret diawali <code>shpss_</code>; token akses diawali <code>shpat_</code>.</li>
+  <li><strong>Shopify mengatakan aplikasi tidak memiliki izin.</strong> Berikan aplikasi cakupan <code>read_orders</code> dan <code>read_products</code>, rilis versi baru, dan perbarui di toko Anda.</li>
+  <li><strong>Shippo meminta Anda masuk lagi.</strong> Data masuk Shippo kedaluwarsa setelah beberapa waktu. Tekan <strong>Hubungkan</strong> di samping Shippo lagi.</li>
+</ul>

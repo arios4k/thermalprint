@@ -1,0 +1,137 @@
+<!--
+title: Asisten AI di Desainer Label
+group: Start here
+summary: Hubungkan AI Anda sendiri (Claude, ChatGPT, Gemini, Grok, model lokal, atau alat baris perintah AI) dan desain label dengan mengobrol, langkah demi langkah.
+-->
+<div class="callout spotlight"><p><strong>Bawa AI Anda sendiri ke Desainer Label.</strong> Tekan <strong>Tanya AI</strong>, jelaskan label atau perubahan yang Anda inginkan, dan lihat label berubah saat AI bekerja. Gunakan layanan AI yang sudah Anda miliki: Claude, ChatGPT / OpenAI, Gemini, Grok, model lokal, atau aplikasi AI yang sudah Anda masuki di komputer ini. Baru di versi 1.4.0, di Linux, Windows 11, dan macOS.</p></div>
+{{figure:ai-assistant-id|Asisten AI di samping kanvas Desainer Label, dengan permintaan, jawaban AI dan daftar perubahannya, serta label yang sudah diperbarui|Asisten AI. Pengguna meminta nomor pesanan tebal dan kotak FRAGILE, dan label berubah saat AI menjawab.}}
+<p>Asisten menggunakan alat label yang sama dengan <a href="ai-labels.html">server MCP</a> ThermalPrint: asisten dapat membaca label yang terbuka, menambah dan mengubah teks, barcode, kode QR, dan bentuk, memindahkan dan meratakannya, mengubah ukuran atau stok label, memulai dari templat, dan memeriksa barcode. Setiap jawaban mencantumkan apa yang diubahnya.</p>
+
+<h2 id="before-you-start">Sebelum memulai</h2>
+<ul>
+  <li><strong>Anda memerlukan akun di layanan AI</strong>, atau program AI lokal. ThermalPrint tidak menjual AI atau menyertakannya.</li>
+  <li><strong>Permintaan Anda langsung dikirim ke layanan yang Anda pilih</strong>, dengan akun Anda sendiri, dan layanan itu menagih Anda untuk apa yang Anda gunakan, seperti untuk aplikasi lain. Label yang sedang Anda kerjakan dan file apa pun yang Anda lampirkan dikirim bersama setiap permintaan. Tidak ada yang dikirim ke ThermalPrint.</li>
+  <li><strong>Kunci Anda tetap pribadi.</strong> ThermalPrint menyimpan kunci API di penyimpanan kata sandi sistem Anda: Windows Credential Manager, macOS Keychain, atau Secret Service (GNOME Keyring atau KWallet) di Linux. Kunci tidak pernah ditulis ke file pengaturan atau log. Jika sistem Linux tidak memiliki penyimpanan kata sandi, kunci hanya disimpan sampai ThermalPrint ditutup, dan jendela pengaturan memberi tahu Anda.</li>
+  <li><strong>Obrolan hanya aktif setelah uji koneksi berhasil.</strong> Sampai saat itu panel menampilkan <strong>Siapkan layanan AI…</strong>.</li>
+</ul>
+
+<h2 id="which">Mana yang dipilih: aplikasi AI di komputer Anda atau kunci API</h2>
+<p>Ada dua cara menghubungkan AI. Keduanya membuat label yang sama dengan alat yang sama; perbedaannya ada pada cara Anda membayar dan cara menyiapkannya.</p>
+<table>
+  <tr><th></th><th>Aplikasi AI di komputer ini (pilihan pertama)</th><th>Kunci API</th></tr>
+  <tr><td><strong>Apa itu</strong></td><td>Aplikasi baris perintah dari perusahaan AI, seperti Claude Code, Codex, Antigravity CLI, atau GitHub Copilot CLI, yang terinstal di komputer Anda dan masuk dengan akun Anda. ThermalPrint memulainya untuk setiap permintaan.</td><td>Kode rahasia yang Anda buat di situs web layanan AI dan tempel ke ThermalPrint, yang kemudian berkomunikasi langsung dengan layanan itu.</td></tr>
+  <tr><td><strong>Yang Anda bayar</strong></td><td>Tidak ada biaya tambahan: menggunakan paket yang sudah Anda bayar, seperti Claude Pro atau Max, paket ChatGPT, akun Google Anda, atau GitHub Copilot, dalam batas paket tersebut.</td><td>Bayar sesuai pemakaian, ditagih oleh layanan untuk setiap permintaan. Penggunaan API terpisah dari langganan obrolan: Claude Pro atau ChatGPT Plus tidak menyertakannya, jadi tambahkan kredit atau kartu terlebih dahulu. Ollama dan LM Studio gratis dan tidak memerlukan kunci.</td></tr>
+  <tr><td><strong>Penyiapan</strong></td><td>Instal aplikasi sekali dan masuk, lalu tekan Hubungkan. Tidak ada kunci untuk disalin. <a href="ai-app-setup.html">Panduan langkah demi langkah</a>.</td><td>Buka halaman kunci, buat kunci, tempel, tekan Hubungkan. Tidak ada yang perlu diinstal.</td></tr>
+  <tr><td><strong>Rasanya</strong></td><td>Jawaban muncul saat aplikasi selesai, dan setiap permintaan memulai aplikasi lagi, sehingga sedikit lebih lambat.</td><td>Jawaban muncul kata demi kata, saat ditulis.</td></tr>
+  <tr><td><strong>Tempat berfungsi</strong></td><td>ThermalPrint dari Microsoft Store, disk image Mac, APT, atau Fedora. Bukan versi Snap.</td><td>Setiap versi ThermalPrint, termasuk Snap.</td></tr>
+</table>
+<p><strong>Saran kami:</strong> jika Anda sudah membayar Claude, ChatGPT, Google AI, atau GitHub Copilot, mulailah dengan <strong>Aplikasi AI di komputer ini</strong>: tidak ada biaya tambahan dan tidak memerlukan kunci. Pilih kunci API jika Anda tidak memiliki paket seperti itu, menginginkan jawaban kata demi kata, menggunakan versi Snap, atau organisasi Anda tidak mengizinkan aplikasi AI baris perintah. Anda juga dapat menyiapkan keduanya dan beralih kapan saja.</p>
+
+<h2 id="set-up">Menyiapkan AI Anda, langkah demi langkah</h2>
+<p>Buka Desainer Label, tekan <strong>Tanya AI</strong> di kanan atas, dan tekan <strong>Siapkan layanan AI…</strong> (atau tombol ⚙ di panel AI). Jendela <strong>Pengaturan AI</strong> bertanya <strong>AI mana yang Anda gunakan?</strong></p>
+{{figure:ai-choose-id|Jendela Pengaturan AI yang bertanya AI mana yang Anda gunakan, dengan kartu untuk Aplikasi AI di komputer ini, AI lokal atau layanan lain, Claude, ChatGPT / OpenAI, Gemini, dan Grok|Pilih AI yang ingin Anda gunakan. Pilihan yang berjalan di komputer ini muncul lebih dulu. Anda dapat menambahkan lebih banyak nanti.}}
+<p>Pilih AI Anda, lalu ikuti langkah bernomor di jendela. Untuk sebagian besar layanan, langkahnya sama, tiga langkah:</p>
+{{figure:ai-settings-id|Langkah Hubungkan Claude: Buka halaman kunci Claude, tempel kunci Anda, dan Hubungkan, diikuti Terhubung dan siap|Tiga langkah untuk layanan AI dengan kunci. Setelah Hubungkan, jendela menyatakan Terhubung dan siap.}}
+<ol>
+  <li><strong>Dapatkan kunci Anda.</strong> Tekan <strong>Buka halaman kunci …</strong>. Browser Anda membuka halaman kunci layanan: masuk, buat kunci, dan salin.</li>
+  <li><strong>Tempel kunci Anda</strong> ke dalam kotak. Kunci disimpan di penyimpanan kata sandi sistem Anda, dan kotak kemudian hanya menampilkan karakter pertama dan terakhirnya.</li>
+  <li><strong>Tekan Hubungkan.</strong> ThermalPrint memeriksa kunci dan model tanpa menghabiskan biaya apa pun. Saat tertulis <strong>Terhubung dan siap</strong>, tutup jendela: obrolan sudah aktif.</li>
+</ol>
+<p>AI pertama yang Anda hubungkan adalah yang digunakan asisten. Jika ada beberapa, pilih salah satu di jendela dan tekan <strong>Gunakan AI ini di asisten</strong>, atau pilih dari daftar di bagian atas panel AI.</p> Anda dapat menyimpan beberapa AI dan beralih di antaranya dalam beberapa klik: lihat <a href="ai-app-setup.html#several">Menyiapkan beberapa AI dan beralih</a>.
+<h3 id="claude">Claude (Anthropic)</h3>
+<ol>
+  <li>Pilih <strong>Claude</strong>. Halaman kuncinya adalah Claude Console (<code>platform.claude.com</code>). Kunci API terpisah dari langganan obrolan Claude.ai: Console menagih berdasarkan pemakaian, jadi tambahkan metode pembayaran atau kredit di sana terlebih dahulu.</li>
+  <li>Buat kunci, tempel, dan tekan <strong>Hubungkan</strong>. Model yang disarankan dipilih untuk Anda.</li>
+</ol>
+<p>Sudah membayar Claude Pro atau Max dan menggunakan Claude Code? Pilih <a href="#ai-app">Aplikasi AI di komputer ini</a> sebagai gantinya, dan tidak perlu kunci.</p>
+<h3 id="openai">ChatGPT / OpenAI</h3>
+<ol>
+  <li>Pilih <strong>ChatGPT / OpenAI</strong>. Halaman kuncinya adalah OpenAI Platform (<code>platform.openai.com</code>). Langganan ChatGPT tidak menyertakan penggunaan API: tambahkan kredit di pengaturan penagihan Platform.</li>
+  <li>Buat kunci rahasia, tempel, dan tekan <strong>Hubungkan</strong>.</li>
+</ol>
+<p>Dengan paket ChatGPT dan baris perintah Codex, Anda dapat menggunakan <a href="#ai-app">Aplikasi AI di komputer ini</a> sebagai gantinya.</p>
+<h3 id="gemini">Gemini (Google)</h3>
+<ol>
+  <li>Pilih <strong>Gemini</strong>. Halaman kuncinya adalah Google AI Studio (<code>aistudio.google.com</code>). Masuk dengan akun Google Anda dan buat kunci API; Google menawarkan tingkat gratis dengan batasan.</li>
+  <li>Tempel kunci dan tekan <strong>Hubungkan</strong>.</li>
+</ol>
+<h3 id="grok">Grok (xAI)</h3>
+<ol>
+  <li>Pilih <strong>Grok</strong>. Halaman kuncinya adalah xAI Console (<code>console.x.ai</code>). Tambahkan kredit, lalu buat kunci API.</li>
+  <li>Tempel kunci dan tekan <strong>Hubungkan</strong>.</li>
+</ol>
+<h3 id="local">AI lokal, OpenRouter, atau layanan lain</h3>
+<p>Pilih <strong>AI lokal atau layanan lain</strong> untuk layanan apa pun yang menggunakan API OpenAI. Jendela menawarkan pengaturan siap pakai:</p>
+<ul>
+  <li><strong>Ollama</strong> (gratis, berjalan di komputer Anda): instal Ollama, unduh model yang dapat menggunakan alat, seperti Qwen 3 atau Llama 3.1 dan yang lebih baru, dengan <code>ollama pull qwen3</code>, dan biarkan Ollama tetap berjalan. Lalu tekan <strong>Ollama</strong> dan <strong>Hubungkan</strong>. Tidak perlu kunci.</li>
+  <li><strong>LM Studio</strong> (gratis, berjalan di komputer Anda): unduh model, buka tab <strong>Developer</strong> dan mulai server lokal, lalu tekan <strong>LM Studio</strong> dan <strong>Hubungkan</strong>.</li>
+  <li><strong>OpenRouter</strong> (satu kunci untuk banyak model AI): buat kunci di <code>openrouter.ai</code>, tekan <strong>OpenRouter</strong>, tempel kunci, dan <strong>Hubungkan</strong>.</li>
+  <li><strong>Layanan lain:</strong> buka <strong>Lanjutan</strong> dan masukkan alamatnya (diakhiri <code>/v1</code>), lalu kuncinya jika diperlukan.</li>
+</ul>
+<div class="callout tip"><p>Model kecil yang berjalan di komputer Anda sendiri mungkin memilih alat yang salah atau melewatkan detail. Jika hasilnya kurang baik, coba model yang lebih besar atau salah satu layanan cloud.</p></div>
+<h3 id="ai-app">Aplikasi AI di komputer ini (Claude Code, Codex, Antigravity CLI, GitHub Copilot)</h3>
+<p>Jika Anda sudah menggunakan alat baris perintah AI dan sudah masuk ke dalamnya, ThermalPrint dapat menggunakannya dengan paket Anda yang ada, tanpa kunci API. Alat ini mengedit label melalui server MCP ThermalPrint.</p><div class="callout tip"><p><strong>Langkah demi langkah:</strong> <a href="ai-app-setup.html">Menyiapkan Claude Code, Codex, Antigravity, atau Copilot</a> menunjukkan cara menginstal setiap aplikasi di Windows, macOS, dan Linux, memeriksa bahwa setiap program di komputer Anda dapat menemukannya, masuk, dan menghubungkannya agar berfungsi sejak pertama kali.</p></div>
+<ol>
+  <li>Instal alat dan masuk ke dalamnya: tekan <strong>Masuk…</strong> di jendela, yang membuka terminal dengan proses masuk alat tersebut, atau buka sekali di terminal sendiri. Jendela juga memiliki tautan ke halaman instalasi setiap alat.</li>
+  <li>Pilih <strong>Aplikasi AI di komputer ini</strong>, pilih <strong>Claude Code</strong>, <strong>Codex</strong>, <strong>Antigravity CLI</strong>, atau <strong>GitHub Copilot</strong>, dan tekan <strong>Hubungkan</strong>. ThermalPrint menemukan alat di tempat yang akan dicari terminal Anda, juga saat Anda membuka ThermalPrint dari Dock atau peluncur desktop, memeriksa bahwa alat dapat dimulai dan, untuk Claude Code dan Antigravity CLI, bahwa Anda sudah masuk. Jika ThermalPrint terbuka saat Anda menginstal alat, keluar terlebih dahulu dengan <strong>☰ → Keluar</strong> (dengan pencetakan latar belakang aktif, tombol × jendela hanya menyembunyikannya) dan buka lagi, agar aplikasi melihat perintah baru.</li>
+</ol>
+<div class="callout tip"><p><strong>GitHub Copilot.</strong> Anda memerlukan akun GitHub dengan paket Copilot dan GitHub Copilot CLI: jalankan <code>winget install GitHub.Copilot</code> di Windows, <code>brew install --cask copilot-cli</code> di Mac, atau <code>npm install -g @github/copilot</code> (dengan Node.js 22 atau lebih baru) di sistem apa pun. Tekan <strong>Masuk…</strong>: terminal menjalankan <code>copilot login</code> dan membuka browser Anda untuk menyetujuinya. Di Linux tanpa keyring, Copilot bertanya apakah akan menyimpan data masuk di file; jawab <kbd>y</kbd>. Setiap permintaan menggunakan jatah paket Copilot Anda. Jika Copilot berasal dari kantor atau sekolah Anda, organisasi harus mengizinkan Copilot CLI dan server MCP, dan ThermalPrint memberi tahu Anda saat salah satunya dimatikan. Token klasik (<code>ghp_…</code>) di <code>GH_TOKEN</code> atau <code>GITHUB_TOKEN</code>, yang ditolak Copilot, diabaikan agar data masuk Anda yang digunakan. Di Linux, gunakan Copilot CLI milik GitHub sendiri, bukan paket Snap-nya: Snap terisolasi dari aplikasi lain dan tidak dapat menjangkau ThermalPrint, dan ThermalPrint memberi tahu Anda jika menemukannya.</p></div>
+<div class="callout important"><p><strong>Antigravity CLI menggantikan Gemini CLI.</strong> Sejak 18 Juni 2026, Google tidak lagi mengizinkan akun Google pribadi menggunakan Gemini CLI, termasuk Google AI Pro dan Ultra: permintaan berhenti dengan “This client is no longer supported for Gemini Code Assist for individuals”, dan masuk lagi tidak membantu. Pengganti dari Google adalah Antigravity CLI (<code>agy</code>), yang berfungsi dengan akun Google Anda. Instal dengan <code>curl -fsSL https://antigravity.google/cli/install.sh | bash</code> di Linux dan macOS, atau <code>irm https://antigravity.google/cli/install.ps1 | iex</code> di PowerShell di Windows, lalu tekan <strong>Masuk…</strong>. Pengaturan Gemini CLI yang disimpan oleh versi sebelumnya tetap berfungsi dengan kunci API Gemini atau akun Google Cloud; untuk akun pribadi, ThermalPrint menjelaskan kesalahannya dan menyarankan Antigravity CLI atau kartu <a href="#gemini">Gemini</a>.</p></div>
+<p>Alat baris perintah menjawab setelah selesai, bukan kata demi kata, dan setiap permintaan memulai alat lagi, sehingga lebih lambat daripada koneksi langsung. Versi Snap tidak dapat memulai program yang diinstal di luar Snap: di sana, gunakan kunci, atau instal ThermalPrint dari <a href="install.html">APT atau Fedora</a>.</p>
+<h3 id="advanced">Memilih model, dan pengaturan lanjutan</h3>
+<p>Setiap AI memiliki daftar <strong>Model</strong> tepat di bawah langkah-langkahnya, dengan pilihan tersendiri yang disimpan untuk setiap AI. Daftar dimulai pada model yang disarankan, dan setelah <strong>Hubungkan</strong> daftar mencantumkan setiap model yang ditawarkan akun Anda, seperti setiap model yang terinstal di Ollama. Pilih <strong>Model lain…</strong> untuk mengetik nama sendiri. Untuk aplikasi AI, daftar dimulai pada <strong>Bawaan aplikasi sendiri</strong> dan menawarkan model yang dikenal aplikasi (untuk Claude Code: opus, sonnet, dan haiku; untuk GitHub Copilot: auto, yang membiarkan Copilot memilih); ThermalPrint meneruskan pilihan Anda ke aplikasi. Di bawah <strong>Lanjutan</strong> Anda dapat mengganti nama koneksi, mengubah <strong>Alamat</strong>, mengatur <strong>Model ucapan</strong> yang digunakan saat <a href="#voice">pengetikan suara</a> melalui layanan itu, atau mengedit perintah aplikasi AI. Mengubah model layanan, alamat, atau perintah menonaktifkan obrolan sampai Anda menekan <strong>Hubungkan</strong> lagi.</p>
+
+<h2 id="first-request">Permintaan pertama Anda</h2>
+<ol>
+  <li>Buka atau buat label di Desainer Label dan tekan <strong>Tanya AI</strong>. Panel terbuka di samping kanvas.</li>
+  <li>Ketik apa yang Anda inginkan, seperti “Buat label 2 × 1 inci dengan nama produk dan barcode Code 128 untuk SKU-1042”, atau tekan salah satu contoh di bawah <strong>Coba tanyakan</strong>.</li>
+  <li>Tekan <kbd>Enter</kbd> atau <strong>Kirim</strong>. Jawaban muncul saat ditulis, dan label berubah di kanvas saat AI bekerja. Baris di bawah jawaban mencantumkan setiap perubahan, seperti <strong>Barcode ditambahkan</strong>.</li>
+  <li>Lanjutkan dengan kata-kata Anda sendiri: “perbesar teksnya”, “pindahkan barcode ke bawah 2 mm”, “gunakan kode QR saja”. AI mengingat percakapan dan juga melihat suntingan Anda sendiri, termasuk objek yang Anda pilih.</li>
+</ol>
+<p>Seperti obrolan AI lainnya: <kbd>Shift</kbd>+<kbd>Enter</kbd> memulai baris baru, <strong>Berhenti</strong> mengakhiri jawaban lebih awal (perubahan yang sudah dibuat tetap ada), <strong>Salin</strong> menyalin jawaban, dan tombol <strong>Obrolan baru</strong> di bagian atas memulai dari awal. Label yang sedang Anda kerjakan selalu disertakan, sehingga obrolan baru tidak kehilangannya. Klik kanan kotak pesan untuk <strong>Potong</strong>, <strong>Salin</strong>, atau <strong>Tempel</strong>.</p>
+
+<div class="callout tip"><p><strong>Gunakan Canva dan aplikasi lain dari obrolan.</strong> Hubungkan di <strong>Pengaturan AI → Layanan terhubung</strong>, lalu minta, misalnya, “taruh logo Canva saya di sudut”. Lihat <a href="connected-services.html">Layanan terhubung</a>.</p></div>
+
+<h2 id="attachments">Melampirkan file</h2>
+<p>Melampirkan bersifat opsional. Untuk memberi AI lebih banyak konteks, tekan tombol 📎 <strong>Lampirkan</strong> atau letakkan file ke jendela saat panel AI terbuka. Setiap file ditampilkan sebagai chip di atas kotak pesan; tekan × untuk menghapusnya. Hingga 10 file, masing-masing hingga 20 MB:</p>
+<ul>
+  <li><strong>Gambar</strong> (PNG, JPEG, WebP, GIF, BMP, TIFF): foto label lama untuk ditiru, logo, atau sketsa.</li>
+  <li><strong>PDF</strong>: dikirim sebagai dokumen jika layanan membaca PDF, jika tidak sebagai teksnya dan gambar halaman pertama.</li>
+  <li><strong>Spreadsheet dan teks</strong>: CSV, Excel, LibreOffice, TXT, JSON, dan kode label seperti ZPL atau TSPL, dikirim sebagai teks.</li>
+</ul>
+<p>Jika model tidak dapat membaca jenis file tertentu, misalnya model lokal khusus teks dan sebuah gambar, jawaban mengatakannya dengan kata-kata sederhana.</p>
+
+<h2 id="voice">Pengetikan suara</h2>
+<p>Pengetikan suara bersifat opsional dan berfungsi dengan setiap AI, termasuk Claude dan aplikasi AI di komputer ini. Tekan tombol mikrofon di samping <strong>Lampirkan</strong> dan berbicaralah. Saat merekam, tombol menampilkan <strong>■ Selesai</strong> dengan waktu dan pengukur level kecil. Tekan setelah Anda selesai: kata-kata Anda muncul di kotak pesan, tempat Anda dapat memeriksa dan mengubahnya sebelum mengirim. <kbd>Esc</kbd> membuang rekaman, dan rekaman berhenti sendiri setelah 3 menit.</p>
+{{figure:ai-voice-id|Panel AI menawarkan untuk mengaktifkan pengetikan suara, dengan unduhan model ucapan satu kali sebesar 57 MB, serta tombol Unduh dan Nanti saja|Pertama kali Anda menekan mikrofon, ThermalPrint menawarkan unduhan satu kali untuk model ucapannya.}}
+<ul>
+  <li><strong>Pengenalan ucapan di komputer ini:</strong> pertama kali Anda menekan mikrofon, ThermalPrint menawarkan unduhan satu kali untuk model ucapannya (57 MB, model Whisper "base" dari proyek whisper.cpp). Tekan <strong>Unduh</strong>: bilah kemajuan menampilkan unduhan, dan perekaman dimulai saat siap. Sejak saat itu, pengetikan suara berfungsi offline, mengenali sekitar 100 bahasa, tidak memerlukan kunci, dan tidak berbiaya. Untuk mengosongkan ruang, tekan <strong>Hapus model</strong> di bawah <strong>Pengetikan suara</strong> di pengaturan AI.</li>
+  <li><strong>Atau biarkan layanan AI Anda menuliskannya:</strong> di bawah <strong>Pengetikan suara</strong> di pengaturan AI, pilih <strong>Dengan OpenAI</strong>, Gemini, atau Grok jika salah satunya terhubung (layanan yang kompatibel dengan OpenAI memerlukan <strong>Model ucapan</strong> di bawah Lanjutan). Jika tidak ada yang terhubung, opsi berwarna abu-abu dan baris di bawahnya menjelaskan alasannya, dengan tautan <strong>Tambahkan…</strong>. <strong>Privasi:</strong> ThermalPrint hanya mendengarkan setelah Anda menekan mikrofon dan menyimpan rekaman di memori. Dengan pengenalan ucapan di komputer ini, rekaman tidak pernah meninggalkan komputer; jika tidak, rekaman hanya dikirim ke layanan yang Anda pilih.</li>
+  <li><strong>Windows 11:</strong> pertama kali, izinkan ThermalPrint di <strong>Pengaturan → Privasi &amp; keamanan → Mikrofon</strong> jika Windows bertanya.</li>
+  <li><strong>macOS:</strong> pertama kali, macOS meminta izin agar ThermalPrint dapat menggunakan mikrofon. Jika Anda menolak, aktifkan di <strong>Pengaturan Sistem → Privasi &amp; Keamanan → Mikrofon</strong>.</li>
+  <li><strong>Linux:</strong> berfungsi dengan PipeWire atau PulseAudio, yang digunakan sebagian besar desktop. Untuk Snap, jalankan <code>sudo snap connect thermalprint:audio-record</code> sekali.</li>
+</ul>
+
+<h2 id="safety">Urungkan, kembalikan, dan mencetak</h2>
+<ul>
+  <li><strong>Satu permintaan, satu langkah urungkan.</strong> Semua yang diubah AI untuk satu permintaan dikembalikan dengan satu <kbd>Ctrl</kbd>+<kbd>Z</kbd> (<kbd>Cmd</kbd>+<kbd>Z</kbd> di Mac).</li>
+  <li><strong>Kembalikan semua perubahan AI</strong> mengembalikan label ke keadaan sebelum perubahan pertama AI di obrolan ini. Suntingan Anda sendiri sejak saat itu juga diurungkan; <kbd>Ctrl</kbd>+<kbd>Z</kbd> mengembalikan semuanya.</li>
+  <li><strong>Tidak ada yang tercetak sendiri.</strong> Saat AI ingin mencetak, sebuah kartu menampilkan jumlah salinan dan printer, dan hanya <strong>Cetak</strong> yang mengirimnya. <strong>Jangan cetak</strong> menolak permintaan AI.</li>
+  <li><strong>AI hanya bekerja pada label ini.</strong> AI tidak menghapus file, mengubah pengaturan ThermalPrint, atau mengirim apa pun ke mana pun selain ke layanan AI Anda. Objek yang dikunci tetap seperti adanya.</li>
+</ul>
+
+<h2 id="troubleshooting">Jika terjadi masalah</h2>
+<p>Kesalahan ditampilkan dengan kata-kata sederhana beserta apa yang harus dilakukan. Yang paling umum:</p>
+<div class="table"><table>
+  <tr><th>Pesannya menyatakan</th><th>Yang harus dilakukan</th></tr>
+  <tr><td>Kunci tidak diterima</td><td>Salin lagi kunci dari halaman kunci layanan, tempel, dan tekan Hubungkan. Kunci dapat dicabut atau kedaluwarsa.</td></tr>
+  <tr><td>Akun Anda tidak memiliki kredit atau mencapai batasnya</td><td>Tambahkan kredit atau metode pembayaran di situs web layanan, atau tunggu batasnya diatur ulang.</td></tr>
+  <tr><td>Model tidak ditemukan</td><td>Buka pengaturan AI dan pilih model yang ditawarkan akun Anda dari daftar Model.</td></tr>
+  <tr><td>ThermalPrint tidak dapat menjangkau layanan</td><td>Periksa koneksi internet Anda. Untuk Ollama atau LM Studio, pastikan program dan servernya berjalan.</td></tr>
+  <tr><td>ThermalPrint tidak dapat menemukan aplikasi AI</td><td>Periksa bahwa nama alat diikuti <code>--version</code> berfungsi di terminal baru, lalu keluar dari ThermalPrint dengan <strong>☰ → Keluar</strong> dan buka lagi (lihat <a href="ai-app-setup.html#quit">alasannya</a>). Jika masih tidak ditemukan: instal alat, atau buka <strong>Lanjutan</strong> dan taruh jalur lengkap alat (misalnya <code>/Users/you/.local/bin/claude</code>) di awal perintah, lalu tekan Hubungkan lagi.</td></tr>
+  <tr><td>ThermalPrint tidak dapat memulai aplikasi AI</td><td>Instal alat, lalu tekan Hubungkan lagi. Jika pesannya menyatakan Anda belum masuk, tekan <strong>Masuk</strong> dan selesaikan di jendela yang terbuka.</td></tr>
+  <tr><td>Tidak ada suara yang terekam</td><td>Izinkan mikrofon untuk ThermalPrint di pengaturan privasi sistem Anda, dan periksa perangkat masukan di pengaturan suaranya.</td></tr>
+  <tr><td>GitHub menyatakan akun Anda tidak dapat menggunakan GitHub Copilot</td><td>Periksa bahwa akun GitHub Anda memiliki paket Copilot. Jika Copilot berasal dari kantor atau sekolah Anda, minta admin organisasi mengaktifkan Copilot CLI.</td></tr>
+  <tr><td>Kebijakan Copilot organisasi Anda mematikan server MCP</td><td>Copilot tidak dapat menjangkau alat ThermalPrint. Minta admin organisasi GitHub Anda mengizinkan server MCP di Copilot, atau gunakan AI lain.</td></tr>
+</table></div>
+<p>Untuk menggunakan ThermalPrint dari Claude Desktop, ChatGPT, atau aplikasi AI lain sebagai gantinya, lihat <a href="ai-labels.html">Membuat label dengan AI</a>. Keduanya berfungsi pada saat yang sama.</p>

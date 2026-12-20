@@ -1,0 +1,54 @@
+<!--
+title: Menggunakan Snap
+group: Settings and data
+summary: Pencetakan, folder pantauan, startup latar belakang, desain tersimpan, dan data pribadi Snap.
+-->
+<p>Snap berjalan di dalam sandbox yang terlindungi ("strict confinement"). Ini menjaga sistem Anda tetap aman, dan berarti beberapa hal bekerja sedikit berbeda dari paket APT dan Fedora.</p>
+{{figure:import-background-id|Tab Otomatisasi di Impor dan Konversi, dengan pengaturan Pencetakan latar belakang dan Pantau folder|Folder pantauan dan pencetakan latar belakang diatur di Impor &amp; Konversi, seperti di setiap paket.}}
+
+<h2>Yang berfungsi tanpa pengaturan</h2>
+<ul>
+  <li>Pencetakan, melalui koneksi pencetakan yang disertakan dengan instalasi Snap Store.</li>
+  <li>Membaca dan menyimpan file di <strong>folder home</strong> Anda (termasuk Dokumen, Unduhan, dan Desktop).</li>
+  <li>Membuka file yang Anda pilih di pemilih file, di mana pun lokasinya.</li>
+  <li>Tema sistem, mode gelap, dan bahasa sistem Anda.</li>
+</ul>
+<p>Untuk melihat apa yang terhubung, jalankan <code>snap connections thermalprint</code>.</p>
+
+<h2>Jika pencetakan tidak terhubung</h2>
+<p>Biasanya koneksi pencetakan terjadi secara otomatis. Jika tidak (misalnya, dengan paket yang Anda instal secara manual), ThermalPrint memberi tahu Anda di bilah status dan di Pusat Cetak, dengan perintah yang tepat:</p>
+<pre><code>sudo snap connect thermalprint:cups cups:cups</code></pre>
+<p>Jika Snap <code>cups</code> tidak ada, instal terlebih dahulu dengan <code>sudo snap install cups</code>.</p>
+
+<h2>Menyimpan ke drive USB dan disk lain</h2>
+<p>Snap tidak dapat melihat drive yang dapat dilepas sampai Anda mengizinkannya. Ini opsional dan hanya diperlukan jika Anda ingin menyimpan atau membuka file di penyimpanan eksternal secara langsung:</p>
+<pre><code>sudo snap connect thermalprint:removable-media</code></pre>
+
+<h2 id="saved-designs-and-double-click-opening">Desain tersimpan dan membuka dengan klik ganda</h2>
+<p>Snap tidak dapat mendaftarkan jenis file baru ke desktop Anda. Jika Anda hanya menginstal Snap (tanpa paket APT atau Fedora), jalankan ini <strong>sekali dari terminal biasa</strong>, bukan dari dalam Snap, agar file <code>.thermalprint</code> terbuka di ThermalPrint saat Anda mengkliknya dua kali:</p>
+<pre><code>/snap/thermalprint/current/usr/share/doc/thermalprint/register-mime.sh</code></pre>
+<p>Pembantu ini juga menyalin ikon file ke folder ikon pengguna Anda, termasuk folder tema ikon Anda saat ini, sehingga tema seperti Zorin menampilkannya. Mulai ulang pengelola file Anda sesudahnya (<code>nautilus -q</code>). Snap tidak dapat menginstal pembuat thumbnail pratinjau, jadi instalasi khusus Snap menampilkan ikon, bukan gambar label. Pembantu ini hanya mengklaim file <code>.thermalprint</code>, tidak pernah PDF, gambar, atau file JSON lain. Pembantu ini memerlukan <code>shared-mime-info</code> dan <code>xdg-utils</code>, yang sudah dimiliki sebagian besar desktop. Skrip menolak berjalan jika dimulai dari dalam Snap.</p>
+
+<h2 id="folders-and-the-watch-folder">Folder dan folder pantauan</h2>
+<table>
+  <tr><th>Folder</th><th>Berfungsi di Snap?</th></tr>
+  <tr><td>Folder home Anda dan subfolder normal (Unduhan, Dokumen)</td><td>Ya.</td></tr>
+  <tr><td>Folder yang dipilih di pemilih file</td><td>Ya.</td></tr>
+  <tr><td>Folder tersembunyi (yang diawali titik, seperti <code>~/.cache</code>)</td><td>Tidak. Snap tidak dapat membacanya.</td></tr>
+  <tr><td>Disk lain, <code>/media</code>, <code>/mnt</code></td><td>Hanya setelah <code>removable-media</code> terhubung.</td></tr>
+</table>
+<p>Saat Anda memilih folder yang tidak dapat dibaca Snap, bagian <a href="automation.html#watching-a-folder">Pantau folder</a> menampilkan petunjuk yang menjelaskan alasannya, dan pemantauan tetap nonaktif.</p>
+
+<h2 id="background-and-startup">Pencetakan latar belakang dan startup</h2>
+<p>Snap mendukung <a href="automation.html#background-printing">pencetakan latar belakang</a> opsional, kontrol baki, dan startup saat login yang sama dengan paket Linux native. Buka <strong>Impor &amp; Konversi → Otomatisasi → Pencetakan latar belakang</strong>, aktifkan <strong>Tetap berjalan saat jendela ditutup</strong>, lalu jika mau <strong>Mulai saat login</strong>.</p>
+<p>Desktop Anda harus menyediakan host baki StatusNotifier/AppIndicator. Jika tidak, ThermalPrint tetap menampilkan jendelanya dan menjelaskan bahwa dukungan baki tidak ada. Snap mendeklarasikan koneksi baki standar <code>unity7</code>; periksa dengan <code>snap connections thermalprint</code> jika desktop memiliki dukungan baki tetapi ikonnya tidak tersedia. Komputer harus menyala dan masuk ke akun, dan folder pantauan harus tetap dapat diakses di dalam kurungan.</p>
+<p>Menutup jendela membuat proses yang sama tetap berjalan; memilih <strong>Keluar</strong> menghentikannya. Startup saat login memulai aplikasi yang sama di latar belakang, bukan menginstal layanan sistem. Menonaktifkan opsi latar belakang menonaktifkan entri startup-nya. Catatan duplikat, profil stok, dan riwayat tetap berada di data pribadi Snap dan terpisah dari instalasi native.</p>
+
+<h2>Membuka manual ini dan tautan web</h2>
+<p>Tombol Bantuan membuka manual di browser web bawaan Anda. Ini menggunakan izin jaringan Snap hanya untuk menyerahkan tautan ke browser Anda; ThermalPrint tidak mengunduh apa pun sendiri.</p>
+
+<h2>Tempat Snap menyimpan data Anda</h2>
+<p>Preferensi, profil printer, riwayat cetak, serta templat, logo, font, dan buku alamat Anda sendiri disimpan di folder Snap sendiri, sehingga tidak tercampur dengan data instalasi non-Snap. Pengaturan yang dibuat di instalasi non-Snap tidak disalin. Lihat <a href="settings.html#where-your-data-lives">Pengaturan dan privasi</a> untuk jalurnya.</p>
+
+<h2>Kanal Snap</h2>
+<p>Versi Store mengikuti kanal <code>stable</code> dan memperbarui dirinya di latar belakang. Untuk kembali ke versi sebelumnya, jalankan <code>sudo snap revert thermalprint</code>.</p>

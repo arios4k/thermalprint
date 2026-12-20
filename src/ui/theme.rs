@@ -374,10 +374,18 @@ mod tests {
                 crate::i18n::Resolved::French,
                 crate::i18n::Resolved::Portuguese,
                 crate::i18n::Resolved::Italian,
+                crate::i18n::Resolved::Indonesian,
             ] {
-                assert_ne!(
-                    crate::i18n::translate(language, label),
-                    label,
+                // Indonesian uses these English words as they are.
+                let same = matches!(
+                    (language, label),
+                    (
+                        crate::i18n::Resolved::Indonesian,
+                        "Label" | "Footer" | "Printer"
+                    )
+                );
+                assert!(
+                    same || crate::i18n::translate(language, label) != label,
                     "{label} {language:?}"
                 );
             }

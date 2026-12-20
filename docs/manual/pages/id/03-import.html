@@ -1,0 +1,157 @@
+<!--
+title: Impor dan Konversi
+group: The app
+summary: Buka label PDF dan gambar, potong instruksi, periksa hasilnya, dan cetak satu atau banyak label secara berurutan.
+-->
+<p><strong>Impor &amp; Konversi</strong> mengubah label yang diunduh menjadi sesuatu yang dapat dicetak printer termal Anda dalam ukuran yang tepat. File label yang Anda buka tidak pernah diubah; ThermalPrint bekerja pada salinan di memori.</p>
+<p><strong>Dari mana label berasal.</strong> Kebanyakan orang mengimpor PDF yang diberikan marketplace atau kurir setelah terjadi penjualan: misalnya label prabayar dari <strong>Vinted</strong>, <strong>eBay</strong>, <strong>Etsy</strong>, <strong>Poshmark</strong>, <strong>Depop</strong>, atau <strong>Mercari</strong>, label yang dibeli dari <strong>USPS</strong>, <strong>UPS</strong>, <strong>FedEx</strong>, atau <strong>DHL</strong>, atau label dari layanan pengiriman seperti <strong>Pirate Ship</strong>, <strong>Shopify Shipping</strong>, atau <strong>Amazon</strong>. File ini sering berupa satu halaman penuh A4 atau Letter dengan label di salah satu sudutnya, diikuti instruksi, tanda terima, atau slip pengepakan. ThermalPrint menemukan label dan memotong sisanya. Contoh dalam manual ini menggunakan nama-nama tersebut hanya untuk menjelaskan dari mana label berasal; ThermalPrint tidak terhubung dengan, atau didukung oleh, perusahaan mana pun di antaranya, dan tidak menjual ongkos kirim.</p>
+<div class="callout tip" id="carrier-4x6"><p><strong>Membeli label secara online?</strong> Jika Anda mencetak pada ukuran label pengiriman bawaan (4 × 6 in), pilih ukuran label <strong>4 × 6 in</strong> (kadang disebut format printer termal atau printer label) saat membeli atau mengunduh label, lalu simpan sebagai PDF. Sebagian besar kurir dan layanan pengiriman menawarkannya, misalnya <strong>USPS</strong> (Click-N-Ship), <strong>UPS</strong>, <strong>FedEx</strong>, <strong>DHL</strong>, <strong>Pirate Ship</strong>, <strong>eBay</strong>, <strong>Etsy</strong>, <strong>Shopify Shipping</strong>, <strong>Amazon</strong>. Saat membeli label USPS melalui Click-N-Ship, pilih ukuran label 4 × 6, lalu simpan label sebagai PDF dan buka file tersebut di ThermalPrint. PDF 4 × 6 sudah sesuai dengan label, sehingga tercetak dalam ukuran penuh tanpa dipotong atau diperkecil. Halaman Letter atau A4 penuh juga bisa, tetapi labelnya lebih kecil di halaman itu dan harus dipotong: lihat <a href="#letter-page-labels">Label pada halaman Letter penuh</a>.</p></div>
+
+{{figure:import-annotated-id|Impor dan Konversi dengan Tambah label, kontrol folder pantauan, antrean cetak, langkah persiapan, dan pratinjau label|Layar Impor &amp; Konversi saat ini. Bagian folder pantauannya juga berisi kontrol latar belakang opsional.}}
+
+<h2 id="the-sidebar-tabs">Bilah samping: Label dan Otomatisasi</h2>
+<p>Panel di kanan, seperti panel properti Desainer Label, memiliki dua tab, sehingga kontrol untuk label yang sedang Anda kerjakan tidak bercampur dengan pengaturan yang jarang Anda ubah:</p>
+<table>
+  <tr><th>Tab</th><th>Isinya</th></tr>
+  <tr><td><strong>Label</strong></td><td>Antrean cetak, lalu tiga langkah untuk label saat ini: <strong>01 Ekstrak</strong>, <strong>02 Kertas &amp; tata letak</strong>, dan <strong>03 Cetak &amp; ekspor</strong>. Di sinilah Anda bekerja. Langkah-langkah terbuka satu per satu: klik judul langkah untuk membukanya, dan yang lain menutup menjadi satu baris dengan ringkasan singkat.</td></tr>
+  <tr><td><strong>Otomatisasi</strong></td><td><strong>Pencetakan latar belakang</strong>, <strong>Pantau folder</strong>, dan <strong>Cetak label secara otomatis</strong>. Anda mengaturnya sekali saja. Lihat <a href="automation.html">Folder pantauan dan riwayat</a>.</td></tr>
+</table>
+<p><strong>Tambah label…</strong> tetap berada di atas tab, dan selama folder dipantau, baris hijau <strong>Memantau</strong> beserta tombol <strong>Jeda cetak otomatis</strong> tetap terlihat di kedua tab, sehingga pencetakan otomatis tidak pernah luput dari pandangan.</p>
+
+<h2>Menambahkan label</h2>
+<p>Anda dapat menambahkan label dengan tiga cara:</p>
+<ul>
+  <li>Tekan <strong>Tambah label…</strong> atau <kbd>Ctrl</kbd>+<kbd>O</kbd> dan pilih satu file atau lebih. <kbd>Alt</kbd>+<kbd>←</kbd> dan <kbd>Alt</kbd>+<kbd>→</kbd> berpindah antarlabel dalam antrean.</li>
+  <li>Seret file dari pengelola file Anda ke jendela.</li>
+  <li>Atur <a href="automation.html#watching-a-folder">folder pantauan</a> di tab <strong>Otomatisasi</strong> agar unduhan baru muncul dengan sendirinya. Centang <strong>Pindahkan label yang sudah dicetak ke folder Processed</strong> di sana agar setiap label yang dicetak keluar dari antrean dan pindah ke subfolder <code>Processed</code>.</li>
+</ul>
+<p><strong>File yang didukung:</strong> PDF, PNG, JPEG, TIFF, BMP, WebP, dan ZPL. Setiap halaman PDF multihalaman, dan setiap label dalam file ZPL, menjadi entri tersendiri di antrean. Ukuran file hingga 256 MB dan 45 megapiksel, dan file ZPL hingga 16 MB. Jika PDF terenkripsi atau rusak, ekspor lagi dari tempat Anda mendapatkannya. Lihat <a href="#zpl-files">File ZPL</a>.</p>
+
+<h2 id="zpl-files">File ZPL</h2>
+<p>Kurir dan marketplace sering memberikan label sebagai file <code>.zpl</code>, yang ditulis dalam bahasa printer Zebra, alih-alih PDF. ThermalPrint membuka file ini dan menggambar setiap labelnya, sehingga Anda dapat melihatnya sebelum dicetak, memotongnya, dan mencetaknya di printer apa pun, bukan hanya Zebra. File berakhiran <code>.prn</code> atau <code>.txt</code> terbuka dengan cara yang sama jika berisi ZPL, dan folder pantauan juga mengambil file <code>.zpl</code>.</p>
+<ul>
+  <li>Teks, kotak, garis, lingkaran, grafik tersimpan, dan logo digambar pada ukuran label dan resolusi tujuan file tersebut (203, 300, atau 600 DPI).</li>
+  <li>Barcode pada label kurir digambar sebagai kode asli yang dapat dipindai: Code 128, GS1-128, Code 39, Code 93, Interleaved 2 of 5, EAN, UPC, Codabar, QR, Data Matrix, PDF417, Aztec, MaxiCode (kode pada label UPS).</li>
+  <li>File dengan beberapa label menambahkan satu entri antrean per label, seperti PDF multihalaman.</li>
+  <li>Jika file menggunakan jenis barcode yang belum dapat digambar ThermalPrint, atau format tersimpan (<code>^DF</code> dan <code>^XF</code>), sebuah pesan memberitahukannya dan tidak ada yang ditambahkan. Cetak label tersebut dari PDF kurir sebagai gantinya.</li>
+</ul>
+<div class="callout note"><p>Label yang dibuka dari ZPL dicetak sebagai gambar pada resolusi printer Anda, sehingga berfungsi di printer apa pun. Pindai label pertama sebelum mencetak batch besar.</p></div>
+
+<h2>Antrean cetak</h2>
+<p>Semua yang Anda tambahkan masuk ke <strong>antrean cetak</strong>. Antrean menampilkan <em>Label 1 dari 3</em> dengan tombol sebelumnya dan berikutnya, deretan <strong>thumbnail</strong> kecil, dan daftar <strong>Label dalam antrean</strong>.</p>
+<p>Deretan thumbnail muncul jika ada dua label atau lebih. Klik thumbnail untuk menampilkan label tersebut; yang terpilih disorot dan mengarahkan penunjuk menampilkan posisi dan nama filenya. Label mendapatkan gambarnya saat pertama kali ditampilkan, jadi sebelum itu tombolnya menampilkan nomornya. Penghitung, thumbnail, serta tombol Sebelumnya dan Berikutnya selalu mengikuti antrean, termasuk setelah label dicetak dan dihapus.</p>
+<table>
+  <tr><th>Kontrol</th><th>Fungsinya</th></tr>
+  <tr><td>Sebelumnya / berikutnya</td><td>Berpindah antarlabel di antrean.</td></tr>
+  <tr><td>Naik / turun</td><td>Mengubah urutan pencetakan.</td></tr>
+  <tr><td>Hapus (tempat sampah)</td><td>Mengeluarkan label terpilih dari antrean. File itu sendiri tidak dihapus.</td></tr>
+  <tr><td><strong>Cetak semua N label secara berurutan</strong></td><td>Mengirim setiap label ke printer, satu demi satu, sesuai urutan antrean. Lihat <a href="#printing-several-labels">di bawah</a>.</td></tr>
+  <tr><td>Label yang sudah dicetak (dengan <strong>Pindahkan label yang sudah dicetak ke folder Processed</strong> aktif)</td><td>Setelah Anda mencetak, label keluar dari antrean, filenya pindah ke folder <code>Processed</code> di dalam folder pantauan Anda, dan label berikutnya ditampilkan. Penghitung ikut menyesuaikan. Lihat <a href="automation.html#watching-a-folder">Memantau folder</a>.</td></tr>
+  <tr><td>Kotak <strong>Halaman</strong></td><td>Untuk PDF multihalaman, melompat ke halaman lain.</td></tr>
+</table>
+<p>Setiap label mengingat potongan, mode ekstraksi, dan status peninjauannya sendiri. <em>Nama file</em> terbaru diingat, sehingga Anda dapat membuka kembali file dari Beranda.</p>
+<h3>Menyimpan antrean antarsesi</h3>
+{{figure:home-restore-id|Layar Beranda dengan kartu Pulihkan antrean terakhir Anda yang menampilkan tombol Pulihkan dan Buang di atas dua kartu awal|Pertanyaan di Beranda saat masih ada label yang tertinggal di antrean.}}
+<p>Antrean disimpan selama Anda bekerja. Jika Anda keluar atau aplikasi tertutup secara tak terduga saat masih ada label di antrean, aplikasi tetap dimulai di <strong>Beranda</strong>, dan kartu <strong>Pulihkan antrean terakhir Anda?</strong> muncul di atas dua kartu awal (pertanyaan yang sama juga muncul di bagian atas bilah samping Impor &amp; Konversi sampai Anda memilih). <strong>Pulihkan</strong> membuka Impor &amp; Konversi, mengembalikan label beserta potongannya, dan menampilkan label pertama; <strong>Buang</strong> melupakannya. Label yang dipulihkan harus ditinjau lagi sebelum Anda mencetak (kecuali <strong>Lewati peninjauan untuk potongan otomatis</strong> aktif), dan file yang sejak itu dipindahkan atau dihapus tidak disertakan. Sampai Anda memilih, antrean tersimpan tetap disimpan dan tidak ditimpa.</p>
+<h3>Opsi untuk Cetak semua</h3>
+<table>
+  <tr><th>Opsi</th><th>Fungsinya</th></tr>
+  <tr><td><strong>Lewati peninjauan untuk potongan otomatis</strong></td><td>Nonaktif secara bawaan. Jika aktif, label yang Anda tambahkan sejak saat itu dianggap sudah ditinjau, sehingga <strong>Cetak semua</strong> tidak menunggu Anda memeriksa setiap potongan. Gunakan hanya untuk label yang tata letaknya Anda percayai, seperti label dari marketplace atau kurir yang sama setiap hari (misalnya setumpuk label Vinted atau eBay yang selalu terlihat sama). Periksa label dari sumber baru secara manual terlebih dahulu. Label yang sudah ada di antrean mempertahankan status peninjauannya, dan Anda tetap dapat meninjau label mana pun secara manual. Tombol Cetak tetap nonaktif jika label akan terpotong.</td></tr>
+  <tr><td><strong>Lanjutkan jika ada label yang gagal</strong></td><td>Nonaktif secara bawaan. Jika aktif, label yang gagal (file yang tidak lagi dapat dibaca, kesalahan tata letak, atau kesalahan printer) dilewati dan sisanya tetap dicetak. Label yang dilewati tetap di antrean dan pesan mencantumkan berapa yang gagal dan mengapa yang pertama gagal. Ini cocok untuk hari yang sibuk dengan banyak pesanan marketplace, saat satu file bermasalah, seperti label USPS atau UPS kedaluwarsa yang tidak dapat dibuka, tidak boleh menahan dua puluh label lainnya.</td></tr>
+</table>
+
+<h2 id="letter-page-labels">Label pada halaman Letter penuh (8,5 × 11 in)</h2>
+<p>Banyak layanan memberikan satu halaman Letter penuh berukuran 8,5 × 11 in meskipun Anda hanya membeli satu label pengiriman. Dua contoh di bawah adalah label USPS Click-N-Ship yang disimpan sebagai PDF dengan tata letak halaman: label pengiriman 4 × 6 in (1) terletak menyamping di setengah atas halaman, di atas garis potong putus-putus. Halaman pertama juga memiliki instruksi dan tanda terima (2) di setengah bawah; halaman kedua membiarkan setengah bawah kosong. Nama, alamat, nomor pelacakan, dan barcode pada gambar ini adalah rekaan.</p>
+<div class="figure-pair">
+{{image:usps-click-n-ship-letter-receipt|Halaman Letter USPS Click-N-Ship dengan data contoh: label pengiriman menyamping di setengah atas, diberi garis biru dan tanda 1, dan instruksi serta tanda terima di setengah bawah, diberi garis oranye dan tanda 2|Halaman Letter dengan label (1) serta instruksi dan tanda terima (2).}}
+{{image:usps-click-n-ship-letter-label|Halaman Letter USPS Click-N-Ship dengan data contoh: label pengiriman menyamping di setengah atas, diberi garis biru dan tanda 1, dan setengah bawah yang kosong|Halaman Letter yang hanya berisi label (1) dan garis potong.}}
+</div>
+<p>Jika dicetak sebagai satu halaman utuh pada label 4 × 6 in, semuanya akan mengecil menjadi sekitar sepertiga ukurannya, dan barcode bisa tidak terpindai lagi. Itulah sebabnya sebaiknya pilih ukuran label <strong>4 × 6 in</strong> saat membeli label (lihat tips di atas). Jika Anda sudah memiliki halaman Letter seperti ini, ThermalPrint tetap dapat mencetak labelnya saja, dalam ukuran penuh:</p>
+<ol>
+  <li>Pilih <strong>Tambah label…</strong> dan buka PDF, atau seret ke jendela.</li>
+  <li>Di <strong>Langkah 01: Ekstrak</strong>, biarkan <strong>Otomatis</strong>. Karena halaman memiliki bagian-bagian terpisah (label, garis potong, dan pada beberapa halaman instruksi dan tanda terima), ThermalPrint mempertahankan seluruh halaman dan meminta Anda memilih. Pilih tombol <strong>Area</strong> yang berisi label (1). Jika tidak ada area yang pas, gunakan <strong>Bantuan Potong</strong>, atau beralih ke <strong>Manual</strong> dan gambar potongan tepat di luar bingkai hitam label di <strong>Asli / potongan</strong>. Jangan sertakan garis potong dan semua yang ada di bawahnya (2).</li>
+  <li>Periksa pratinjau: seluruh bingkai, kedua alamat, nomor pelacakan, dan setiap barcode beserta margin kosong di sekitarnya harus berada di dalam potongan. Lalu tandai potongan sebagai sudah ditinjau.</li>
+  <li>Di <strong>Langkah 02</strong>, pilih <strong>4 × 6 in</strong> dan <strong>Paskan dalam kertas</strong>. Label terletak menyamping di halaman, jadi atur <strong>Putar</strong> ke <strong>270°</strong> agar label berdiri tegak pada label 4 × 6 in. Tanpa diputar, label diperkecil agar muat menyamping dan tercetak jauh lebih kecil.</li>
+  <li>Pilih printer Anda dan media 4 × 6 in-nya, periksa baris <em>Akan dicetak</em>, lalu cetak. Pindai barcode pada label pertama sebelum mencetak batch besar.</li>
+</ol>
+<div class="callout note"><p>Cetak label hanya sekali, seperti yang diminta kurir. Untuk mencetak beberapa label dari halaman Letter, tinjau masing-masing di antrean; <strong>Cetak semua</strong> menggunakan ukuran dan rotasi yang sama untuk seluruh batch.</p></div>
+
+<h2>Langkah 01: Ekstrak</h2>
+<p>Sebagian besar PDF kurir berisi label ditambah instruksi, tanda terima, atau banyak ruang kosong. <strong>Ekstrak</strong> memilih bagian mana yang akan dicetak.</p>
+<h3>Otomatis</h3>
+<p>ThermalPrint mencari konten yang tercetak dan mengusulkan potongan dengan sedikit batas aman. Jika satu area tampak seperti label dan area lain tampak seperti blok instruksi, label dipertahankan dan instruksinya dibuang. Area yang membawa barcode-nya sendiri selalu dipertahankan bersama label, tidak pernah diperlakukan sebagai instruksi: misalnya, bagian USPS <em>Deliver to</em> di bagian bawah label FedEx Ground Economy. Jika setiap area merupakan bagian dari label, halaman cukup dipangkas dan tidak perlu ditinjau. Jika beberapa area tampak sama mungkinnya, seluruh halaman dipertahankan sampai Anda memilih. Tombol <strong>Masukkan semua N area yang terdeteksi ke antrean</strong> mengubah setiap area menjadi entri antrean tersendiri, berguna untuk lembar yang berisi beberapa label. Otomatis adalah analisis tata letak, bukan pengenal khusus kurir: selalu tinjau hasilnya.</p>
+<h3 id="check-label">Periksa label</h3>
+{{figure:label-check-id|Hasil Periksa label menampilkan garis oranye di sekitar kode QR di luar potongan aktif|Periksa label membandingkan gambar asli dan gambar yang sudah disiapkan serta menampilkan lokasi kode QR yang hilang.}}
+<p>Pilih <strong>Periksa label</strong> di samping pratinjau untuk membandingkan nilai barcode dan QR dari halaman asli dengan label yang sudah disiapkan, pada DPI yang dikonfigurasi dan dengan ukuran media printer serta offset perataan yang diketahui. Hasilnya menunjukkan berapa banyak nilai berbeda yang cocok. Kode yang hilang atau tidak terbaca ditandai dengan warna oranye pada dokumen asli, jika lokasinya tersedia. Kode yang sengaja dipotong, seperti kode pada slip pengepakan, juga dapat muncul sebagai hilang.</p>
+<p>Jika tidak ada kode yang dapat dibaca pada halaman asli, pemeriksaan tidak dapat memverifikasi label. Pemeriksaan berjalan secara lokal saat diminta. Kecocokan digital tetap memerlukan pemindaian uji fisik untuk memastikan printer dan pemindai berfungsi dengan stok yang dipilih.</p>
+
+<h3 id="assist-crop">Bantuan Potong</h3>
+{{figure:assist-crop-id|Bantuan Potong muncul di bawah area yang terdeteksi di panel Ekstrak|Bantuan Potong tersedia saat pemotongan otomatis menemukan beberapa area yang perlu ditinjau.}}
+<p>Saat <strong>Otomatis</strong> menemukan beberapa area dan meminta peninjauan, pilih <strong>Bantuan Potong</strong> untuk mencari teks pengiriman berbahasa Inggris seperti <em>Ship To</em> dan <em>Tracking</em>. Garis biru menunjukkan saran pada halaman asli. Pilih <strong>Gunakan potongan yang disarankan</strong> untuk menyesuaikannya dalam mode Manual, atau abaikan saran untuk mempertahankan potongan Anda saat ini. Periksa informasi pengiriman dan tepi barcode sebelum menandai label sebagai sudah ditinjau.</p>
+<p>Bantuan Potong menggunakan Tesseract di komputer Anda. Snap sudah menyertakannya. Untuk instalasi lain, instal Tesseract dengan data bahasa Inggrisnya dan pastikan perintah <code>tesseract</code> tersedia di PATH Anda, lalu mulai ulang ThermalPrint. Jika teksnya tidak jelas atau beberapa area cocok, pilih area atau potong secara manual. Bantuan Potong hanya berjalan saat dipilih. Label yang dipantau dan perlu peninjauan potongan tetap menunggu di antrean.</p>
+
+<h3>Manual</h3>
+<p>Beralih ke <strong>Asli / potongan</strong> di pratinjau. <strong>Seret</strong> pada halaman untuk menggambar potongan, <strong>seret di dalamnya</strong> untuk memindahkannya, dan <strong>seret sudut</strong> untuk mengubah ukurannya. Potongan dijelaskan pada halaman asli, sebelum rotasi apa pun. <strong>Atur ulang ke seluruh halaman</strong> memulai dari awal.</p>
+<h3>Halaman penuh</h3>
+<p>Mencetak seluruh halaman. Gunakan jika file sudah berupa label atau jika tepinya tidak jelas.</p>
+<h3>Meninjau potongan</h3>
+<p>Jika potongan menghilangkan sesuatu, ThermalPrint meminta Anda mengonfirmasinya sebelum dapat mencetak. Periksa alamat, nomor pelacakan, tanda kurir, dan margin kosong (<em>zona sunyi</em>) di sekitar setiap barcode, lalu centang <strong>Saya sudah memeriksa potongan dan tepi barcode</strong> (atau <strong>Sudah ditinjau</strong> di atas pratinjau). <strong>Cetak semua</strong> memerlukan setiap entri antrean sudah ditinjau.</p>
+
+<h2>Langkah 02: Kertas dan tata letak</h2>
+<table>
+  <tr><th>Pengaturan</th><th>Fungsinya</th></tr>
+  <tr><td>Preset ukuran</td><td><strong>4 × 6 in</strong>, <strong>4 × 4 in</strong>, <strong>2 × 1 in</strong>, dan <strong>100 × 150 mm</strong>. 4 × 6 inci adalah label pengiriman standar.</td></tr>
+  <tr><td><strong>L</strong> dan <strong>T</strong></td><td>Lebar dan tinggi kustom dalam milimeter (10 sampai 500).</td></tr>
+  <tr><td><strong>Tukar potret / lanskap</strong></td><td>Menukar lebar dan tinggi.</td></tr>
+  <tr><td><strong>Putar</strong></td><td>Memutar label 0°, 90°, 180°, atau 270°. Gunakan jika printer Anda memasukkan label secara menyamping.</td></tr>
+  <tr><td><strong>Paskan dalam kertas</strong></td><td>Menskalakan potongan agar mengisi area cetak sambil mempertahankan proporsinya. Pilihan yang paling umum.</td></tr>
+  <tr><td><strong>Ukuran sebenarnya</strong></td><td>Menggunakan ukuran fisik asli sumbernya. Gambar tanpa ukuran yang andal dianggap 300 DPI.</td></tr>
+  <tr><td><strong>Skala kustom</strong></td><td>Persentase dari 10 % sampai 400 % ukuran sebenarnya.</td></tr>
+  <tr><td><strong>Margin</strong></td><td>Ruang kosong di sekitar label, 0 sampai 20 mm.</td></tr>
+  <tr><td><strong>Ambang hitam-putih</strong></td><td>Mengubah setiap piksel menjadi hitam penuh atau putih penuh. Nonaktif secara bawaan karena dapat merusak batang barcode yang tipis. Aktifkan hanya jika label abu-abu tercetak pudar, dan uji barcodenya.</td></tr>
+</table>
+<div class="callout warning"><p><strong>Sengaja diblokir.</strong> Jika konten akan terpotong pada ukuran yang dipilih, pencetakan dan ekspor diblokir dan sebuah peringatan menjelaskan alasannya. Gunakan <strong>Paskan dalam kertas</strong>, putar, perkecil skala, atau pilih kertas yang lebih besar.</p></div>
+<p>ThermalPrint juga memperingatkan saat label sangat diperkecil (teks kecil dan batang barcode bisa menjadi tidak terbaca) atau saat piksel beresolusi rendah diperbesar. Memperbesar tidak dapat memulihkan detail yang tidak ada di file.</p>
+
+<h2>Langkah 03: Cetak dan ekspor</h2>
+<ol>
+  <li>Pilih <strong>printer</strong>. Petunjuk singkat di bawahnya menyatakan apakah printer tersebut tampak seperti printer label. Ini adalah perkiraan terbaik berdasarkan nama dan media, bukan jaminan.</li>
+  <li>Pilih <strong>ukuran media</strong> yang ditawarkan printer, sesuai dengan stok yang Anda pasang. Lihat <a href="print-center.html#printer-and-media">Pusat Cetak</a> untuk cara kerja media.</li>
+  <li>Jika perlu, buka <strong>Resolusi driver lanjutan</strong> untuk memilih resolusi yang ditawarkan printer Anda.</li>
+  <li>Atur jumlah <strong>Salinan</strong>.</li>
+  <li>Periksa baris di bawah pesan kesiapan, misalnya <em>Akan dicetak: 1 × 101.6 × 152.4 mm · Nama printer · 203 dpi</em>. Baris ini menunjukkan persis apa yang akan dikirim, sehingga jumlah salinan, ukuran, atau printer yang salah mudah terlihat.</li>
+  <li>Tekan <strong>Cetak label</strong> di bagian bawah bilah samping, atau tombol hijau <strong>Cetak label ini</strong> di atas pratinjau, atau <kbd>Ctrl</kbd>+<kbd>P</kbd>. Gunakan <kbd>Ctrl</kbd>+<kbd>Enter</kbd> untuk mencetak lalu beralih ke label berikutnya di antrean.</li>
+</ol>
+<p>Tidak yakin dengan kertas atau perataannya? Pasang kertas biasa dan cetak <strong>uji perataan</strong> terlebih dahulu; lihat <a href="print-center.html#alignment-and-printer-profiles">Perataan dan profil printer</a>. Pesan kesiapan di atas tombol Cetak (<em>Siap dikirim</em>, atau peringatan tentang ukuran media) muncul sebelum apa pun dikirim.</p>
+<p>Jika label berasal dari folder pantauan Anda dan <strong>Pindahkan label yang sudah dicetak ke folder Processed</strong> dicentang, pencetakan yang berhasil juga memindahkan file ke <code>Processed</code> dan menampilkan label berikutnya. Label yang Anda tambahkan secara manual dari folder lain tetap di tempatnya.</p>
+<p>Tombol <strong>PDF</strong> dan <strong>PNG</strong> menyimpan label jadi sebagai file; lihat <a href="export.html">Mengekspor</a>. <strong>Status pekerjaan</strong> menanyakan kepada sistem printer apa saja yang sedang menunggu.</p>
+<div class="callout note"><p>Tombol Cetak tetap nonaktif sampai label selesai dirender, potongan sudah ditinjau, printer dan media yang sesuai sudah dipilih, dan tidak ada yang terpotong. Bilah status dan pemberitahuan di Pusat Cetak menyebutkan apa yang masih kurang.</p></div>
+
+<h2>Pratinjau</h2>
+<p>Sisi kanan menampilkan label dengan dua cara. Gunakan tombol di bagian atas:</p>
+<ul>
+  <li><strong>Asli / potongan</strong> menampilkan seluruh halaman sumber dan potongan Anda, untuk menggambar dan menyesuaikan.</li>
+  <li><strong>Label termal</strong> menampilkan hasil akhir pada resolusi cetak, persis seperti yang akan dikirim.</li>
+  <li>Tombol zoom dan <strong>Paskan</strong> mengubah ukuran pratinjau.</li>
+</ul>
+<p>Di bawah tombol-tombol itu, baris kedua menempatkan tindakan sehari-hari di samping label, sehingga Anda tidak perlu menggulir bilah samping untuk menemukannya:</p>
+<table>
+  <tr><th>Kontrol</th><th>Fungsinya</th></tr>
+  <tr><td>Sebelumnya / berikutnya, dengan <em>Label 2 dari 5</em></td><td>Berpindah di dalam antrean. Muncul jika ada dua label atau lebih, dan sama dengan tombol di bilah samping serta <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd>.</td></tr>
+  <tr><td><strong>Sudah ditinjau</strong></td><td>Pemeriksaan yang sama dengan <em>Saya sudah memeriksa potongan dan tepi barcode</em> di Langkah 01. Centang setelah Anda melihat potongannya; tombol Cetak tetap nonaktif sampai Anda melakukannya (kecuali <strong>Lewati peninjauan untuk potongan otomatis</strong> aktif).</td></tr>
+  <tr><td><strong>Cetak label ini</strong> (hijau, dengan ikon printer)</td><td>Mencetak label saat ini, persis seperti <strong>Cetak label</strong> di bilah samping dan <kbd>Ctrl</kbd>+<kbd>P</kbd>. Selama tidak tersedia, arahkan penunjuk ke tombol untuk membaca alasannya: misalnya <em>Centang Sudah ditinjau setelah Anda memeriksa potongan</em>, <em>Pilih printer</em>, <em>Pilih media printer</em>, <em>Label akan terpotong</em>, atau <em>Pratinjau masih disiapkan</em>.</td></tr>
+</table>
+<p>Baris ini muncul setelah label dibuka. <strong>Cetak semua</strong> sengaja tetap berada di bilah samping, di samping antrean: mencetak setiap label dengan satu klik mudah terjadi tanpa sengaja, jadi tombol itu tidak ada di bilah alat.</p>
+
+<h2 id="printing-several-labels">Mencetak beberapa label</h2>
+<p>Tambahkan semua file, tinjau masing-masing, lalu tekan <strong>Cetak semua N label secara berurutan</strong>. Label dikirim satu demi satu sesuai urutan antrean. Kecuali <strong>Lanjutkan jika ada label yang gagal</strong> dicentang, batch <strong>berhenti pada masalah pertama</strong> (file yang tidak lagi dapat dibaca, kesalahan tata letak, atau kesalahan printer) dan memberi tahu Anda berapa banyak yang sudah dikirim. Dengan opsi itu aktif, hanya label yang gagal yang dilewati dan tetap di antrean. Cetak semua menggunakan printer yang terpilih saat Anda menekannya. Ukuran kertas, resolusi, rotasi, margin, skala, salinan, printer, dan media berlaku sama untuk seluruh batch.</p>
+<div class="callout note"><p>Urutan pengiriman bukanlah janji tentang urutan pencetakan fisik. Gunakan <strong>Status pekerjaan</strong> dan lihat printer untuk memastikan apa yang keluar.</p></div>
+<p>Jika Anda ingin mencetak banyak nilai <em>berbeda</em> pada <em>satu</em> desain, seperti daftar pelanggan, gunakan <a href="batch.html">Pencetakan batch dari spreadsheet</a>.</p>
+
+<h2>Tips agar barcode bagus</h2>
+<ul>
+  <li>Sisakan margin bersih (zona sunyi) di kedua sisi setiap barcode.</li>
+  <li>Biarkan ambang tetap nonaktif kecuali Anda membutuhkannya.</li>
+  <li>Utamakan <strong>Paskan dalam kertas</strong> untuk sumber yang sudah seukuran label.</li>
+  <li>Pindai label uji dengan ponsel atau pemindai Anda sebelum mencetak satu gulungan. ThermalPrint tidak membaca barcode yang diimpor dan tidak mengukur kualitas cetak.</li>
+</ul>

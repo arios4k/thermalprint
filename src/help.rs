@@ -311,6 +311,7 @@ pub fn manual_language(language: crate::i18n::Resolved) -> &'static str {
         Resolved::French => "fr/",
         Resolved::Portuguese => "pt/",
         Resolved::Italian => "it/",
+        Resolved::Indonesian => "id/",
     }
 }
 
@@ -347,6 +348,7 @@ mod manual_link_tests {
             ("fr_FR.UTF-8", "fr/"),
             ("pt_BR.UTF-8", "pt/"),
             ("it_IT.UTF-8", "it/"),
+            ("id_ID.UTF-8", "id/"),
             ("C", ""),
         ] {
             assert_eq!(
@@ -365,6 +367,7 @@ mod manual_link_tests {
             (Resolved::French, "fr"),
             (Resolved::Portuguese, "pt"),
             (Resolved::Italian, "it"),
+            (Resolved::Indonesian, "id"),
         ] {
             assert_eq!(
                 manual_page_for(language, "designer.html"),

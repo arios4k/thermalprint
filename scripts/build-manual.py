@@ -46,6 +46,7 @@ LANGUAGES = [
     ("fr", "fr", "Français", "fr"),
     ("pt", "pt", "Português", "pt-BR"),
     ("it", "it", "Italiano", "it"),
+    ("id", "id", "Bahasa Indonesia", "id"),
 ]
 
 CHROME = {
@@ -198,6 +199,30 @@ CHROME = {
         },
         footer='Scritto da Alexis Rios-Negron · ThermalPrint {version} · '
         '<a href="{repo}/issues">Segnala un problema in questo manuale</a> · Licenza MIT',
+    ),    "id": dict(
+        site="Manual ThermalPrint",
+        menu="Buka menu",
+        close="Tutup menu",
+        search="Cari di manual…",
+        search_aria="Cari di manual",
+        nav="Halaman manual",
+        toc="Di halaman ini",
+        prev="Sebelumnya",
+        next="Berikutnya",
+        by="Oleh",
+        anchor="Tautan ke bagian ini",
+        page_col="Halaman",
+        covers_col="Isi penjelasan",
+        langs="Bahasa",
+        no_match="Tidak ada halaman yang cocok dengan “{query}”.",
+        groups={
+            "Start here": "Mulai di sini",
+            "The app": "Aplikasi",
+            "Settings and data": "Pengaturan dan data",
+            "Reference": "Referensi",
+        },
+        footer='Ditulis oleh Alexis Rios-Negron · ThermalPrint {version} · '
+        '<a href="{repo}/issues">Laporkan masalah di manual ini</a> · Lisensi MIT',
     ),
 }
 

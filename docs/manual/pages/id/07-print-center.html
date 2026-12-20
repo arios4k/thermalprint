@@ -1,0 +1,106 @@
+<!--
+title: Pusat Cetak
+group: The app
+summary: Atur printer, simpan profil stok label, perbaiki perataan, dan tinjau atau cetak ulang pekerjaan terbaru.
+-->
+<p><strong>Pusat Cetak</strong> adalah tempat Anda memberi tahu ThermalPrint tentang printer Anda. Biasanya Anda cukup mengaturnya sekali. Printer, media, dan opsi yang sama kemudian digunakan oleh Impor &amp; Konversi maupun Desainer Label.</p>
+<p>Pusat Cetak memiliki tiga tab:</p>
+<table>
+  <tr><th>Tab</th><th>Isinya</th></tr>
+  <tr><td><strong>Printer</strong></td><td>Asisten pengaturan printer, printer dan media, pengaturan output, perataan, pratinjau stok label, serta antrean dan diagnostik. Di sinilah Anda memulai.</td></tr>
+  <tr><td><strong>Stok label</strong></td><td>Semua profil stok tersimpan Anda, untuk setiap printer: muat, perbarui, atau hapus salah satunya, atau simpan pengaturan saat ini sebagai profil baru. Lihat <a href="#stock-profiles">Profil stok</a>.</td></tr>
+  <tr><td><strong>Cetakan terbaru</strong></td><td>50 cetakan terakhir Anda, untuk dibuka lagi atau dicetak ulang. Lihat <a href="#recent-prints">Cetakan terbaru</a>.</td></tr>
+</table>
+<p>Setelah Anda menyimpan profil stok, menu <strong>Profil aktif</strong> muncul di atas tab, dan di pengaturan cetak Impor &amp; Konversi. Menu ini selalu menampilkan profil yang sedang digunakan, beralih ke profil lain dalam satu langkah, bahkan profil untuk printer lain, dan menampilkan <em>Berubah sejak dimuat</em> dengan tombol <strong>Perbarui profil</strong> jika Anda telah menyesuaikan pengaturan sejak itu. Lihat <a href="#stock-profiles">Profil stok</a>.</p>
+
+{{figure:print-center-annotated-id|Pusat Cetak di tab Printer, dengan tab Printer, Stok label, dan Cetakan terbaru, asisten pengaturan, printer dan media, pengaturan output, pratinjau stok label, dan diagnostik|Tab Printer di Pusat Cetak. Tangkapan layar menampilkan Linux; Windows menggunakan spooler cetak bawaannya.}}
+
+<h2 id="printer-and-media">Printer dan media</h2>
+<p>ThermalPrint mencetak melalui <strong>CUPS</strong> di Linux dan macOS serta <strong>spooler cetak Windows</strong> di Windows 11. Tambahkan printer di pengaturan printer sistem Anda terlebih dahulu. Di Windows, konfigurasikan stok label di driver printer agar ThermalPrint dapat mencantumkan ukurannya. Lihat <a href="install.html#windows-11">Pengaturan Windows</a>.</p>
+<table>
+  <tr><th>Pengaturan</th><th>Artinya</th></tr>
+  <tr><td><strong>Antrean printer</strong></td><td>Printer yang dikenal sistem Anda. Baris di bawahnya menampilkan petunjuk perkiraan seperti <em>Kemungkinan printer label termal</em>. Petunjuk ini berdasarkan nama dan media, dan hanya petunjuk. Printer yang dijeda, offline, atau tidak merespons menampilkan catatan yang menyebutkannya.</td></tr>
+  <tr><td><strong>Ukuran kertas atau label</strong></td><td>Setiap ukuran yang didukung printer. Printer termal mencantumkan ukuran labelnya, seperti <em>4 × 6 in</em>; printer laser atau inkjet kantor mencantumkan semua kertasnya, seperti <em>Letter</em>, <em>Legal</em>, <em>A4</em>, dan ukuran foto. Memilih salah satunya juga mengatur lebar dan tinggi output agar sesuai. Mengubah ukuran atau orientasi output otomatis memilih media yang sesuai, atau ukuran kustom jika driver mendukungnya.</td></tr>
+  <tr><td><strong>Resolusi driver lanjutan</strong></td><td>Pilihan resolusi opsional jika printer menawarkannya. Biarkan pada <em>Bawaan driver</em> kecuali Anda punya alasan.</td></tr>
+  <tr><td><strong>Muat ulang printer</strong></td><td>Mencari printer lagi setelah Anda menambahkan atau menyalakan printer. Proses ini berjalan di latar belakang, sehingga Anda dapat terus bekerja. Printer yang tidak merespons dalam beberapa detik tetap dicantumkan dengan catatan, sehingga antrean printer yang macet tidak pernah membuat aplikasi menunggu. Ini adalah tombol panah melingkar di samping daftar printer.</td></tr>
+</table>
+<div class="callout note"><p><strong>Mengapa media penting.</strong> Media memberi tahu driver printer seberapa besar labelnya, sehingga driver tidak memperkecil, memutar, atau menambahkan margin. ThermalPrint menjaga ukuran dan orientasi output tetap sesuai dengan media terpilih dan mengirim pengaturan halaman secara eksplisit ke driver Windows.</p></div>
+
+<h2>Pengaturan output</h2>
+<table>
+  <tr><th>Pengaturan</th><th>Fungsinya</th></tr>
+  <tr><td><strong>Salinan</strong></td><td>Berapa banyak setiap label dicetak saat Anda mencetak secara manual (1 sampai 999). Label yang dicetak otomatis selalu dicetak satu salinan, apa pun nilai di sini. Di Desainer Label, kotak <strong>Salinan</strong> di tab Label mengatur jumlah untuk label tersebut.</td></tr>
+  <tr><td><strong>DPI rendering</strong></td><td>Ketajaman label digambar: 203 (umum untuk printer 4 × 6), 300, atau 600. Gunakan resolusi asli printer Anda. Halaman hingga US Legal muat pada 600 DPI; untuk kertas yang lebih besar seperti A3, pilih 300.</td></tr>
+  <tr><td><strong>Ukuran label output</strong></td><td>Ukuran milik printer terpilih terlebih dahulu, lalu ukuran label umum (4 × 6 in, 4 × 4 in, 2 × 1 in, 100 × 150 mm, Letter, Legal, A4, dan stok bulat dari 1 in sampai 4 in), atau <strong>Lebar</strong> dan <strong>Tinggi</strong> Anda sendiri dalam milimeter. Memilih salah satu ukuran printer juga memilih kertas tersebut.</td></tr>
+  <tr><td><strong>Tukar potret / lanskap</strong></td><td>Menukar lebar dan tinggi.</td></tr>
+</table>
+
+<h2>Stok label dan antrean</h2>
+<p>Kartu <strong>Stok label</strong> menggambar bentuk dan ukuran label Anda, beserta DPI, salinan, dan media printer. Kartu <strong>Antrean &amp; diagnostik</strong> menampilkan:</p>
+<ul>
+  <li><strong>Pemberitahuan status</strong> yang menyebutkan langkah berikutnya: <em>Tambahkan label</em>, <em>Tinjau potongan</em>, <em>Pilih printer</em>, <em>Pilih media printer</em>, <em>Ukuran label berbeda dari media printer</em>, <em>Periksa stok yang terpasang</em>, atau <em>Siap dikirim</em>.</li>
+  <li>Berapa banyak label impor dalam antrean, dengan <strong>Buka antrean impor</strong> untuk melompat ke sana.</li>
+  <li><strong>Status pekerjaan</strong> memeriksa antrean cetak sistem. Saat pekerjaan diterima, periksa hasil cetak fisik untuk memastikan label tercetak dengan benar.</li>
+</ul>
+
+<h2 id="alignment-and-printer-profiles">Perataan dan profil printer</h2>
+<h3>Setiap printer mengingat pengaturannya sendiri</h3>
+<p>Jika Anda menggunakan lebih dari satu printer, seperti printer pengiriman 4 × 6 dan printer label harga kecil, ThermalPrint mengingat <strong>media, resolusi, DPI, ukuran label, salinan, dan perataan</strong> secara terpisah untuk masing-masing. Ganti printer di <strong>Antrean printer</strong> dan pengaturan yang tepat kembali secara otomatis. Printer yang belum pernah Anda gunakan dimulai dari awal. Tidak perlu tombol "simpan".</p>
+
+<h3>Margin aman untuk printer yang memotong tepinya</h3>
+<p>Di bawah <strong>Perataan</strong>, <strong>Margin aman</strong> mengatur seberapa jauh desain harus berada dari tepi label, dari 0 sampai 10 mm. Nilai ini disimpan untuk setiap printer. Di Desainer Label, kanvas mengarsir batas tersebut dan menyebutkan objek mana pun di dalamnya, bahkan jika driver printer tidak melaporkan batas yang tidak dapat dicetak. Lihat <a href="designer.html#safe-margin">Margin aman</a>.</p>
+
+<h3>Memperbaiki printer yang mencetak tidak di tengah</h3>
+<p>Beberapa printer memasukkan label sedikit ke satu sisi, sehingga konten bergeser atau tepinya terpotong. <strong>Offset perataan</strong> memindahkan semuanya sedikit untuk memperbaikinya.</p>
+<ol>
+  <li><strong>Cetak label uji.</strong> Tekan <strong>Cetak uji perataan</strong>. Satu label penggaris dicetak, meskipun Salinan diatur lebih tinggi, dengan bingkai tipis setidaknya 1 mm dari setiap tepi (lebih ke dalam jika driver Windows melaporkan margin yang tidak dapat dicetak), tanda silang di tengah, dan tanda setiap 5 mm.</li>
+  <li><strong>Ukur.</strong> Pada label yang perataannya benar, jarak bingkai ke setiap tepi sama. Ukur seberapa jauh bingkai bergeser.</li>
+  <li><strong>Masukkan koreksi.</strong> Atur <strong>Horizontal</strong> dan <strong>Vertikal</strong> dalam milimeter (positif memindahkan konten ke kanan dan ke bawah, negatif ke kiri dan ke atas). Rentangnya −10 sampai +10 mm.</li>
+  <li><strong>Cetak uji lagi</strong> dan sesuaikan sampai bingkainya rata.</li>
+</ol>
+{{image:alignment-test|Label uji perataan: bingkai tipis dengan tanda setiap lima milimeter dan tanda silang di tengah|Label uji perataan, seperti yang dicetak. Bingkai tetap berada di dalam area cetak printer.}}
+<p><strong>Atur ulang offset</strong> mengembalikan kedua nilai ke nol. Offset hanya berlaku untuk label yang dicetak; file PDF, PNG, SVG, ZPL, dan TSPL yang diekspor tidak pernah digeser. Offset juga tidak berlaku untuk pencetakan ZPL atau TSPL mentah.</p>
+<div class="callout tip"><p>Jika seluruh gambar terlalu kecil atau tepinya terpotong dengan jumlah yang sama di semua sisi, penyebabnya biasanya <em>ukuran media</em>, bukan perataan. Pastikan terlebih dahulu media printer sesuai dengan label Anda.</p></div>
+
+<div class="callout note" id="label-footer"><p><strong>Mencari footer label?</strong> Sejak versi 0.15.0 footer diatur di Desainer Label dan hanya berlaku untuk label yang Anda desain di sana. Label pengiriman yang diimpor tidak pernah mendapat footer. Lihat <a href="designer.html#label-footer">Footer label</a>.</p></div>
+
+<h2 id="recent-prints">Cetakan terbaru</h2>
+<p>Pencetakan batch dan rentang nomor dicatat satu kali, dengan jumlahnya di judul, misalnya <em>Label pelanggan · batch 50</em> atau <em>Label rak · nomor 20</em>; membukanya kembali akan membuka desain aslinya, bukan satu label bernomor.</p>
+<p>Setiap label yang Anda cetak ditambahkan ke tab <strong>Cetakan terbaru</strong> di Pusat Cetak, dengan tanggal dan waktu, printer, dan salinan. Aplikasi menyimpan hingga 50 entri. Cari berdasarkan nama label atau printer; <strong>Bersihkan</strong> di samping kolom pencarian mengosongkan pencarian, sementara <strong>Hapus riwayat</strong> menghapus entri-entrinya.</p>
+{{figure:print-history-id|Cetakan terbaru, dengan kolom pencarian, tombol Buka dan Cetak ulang, serta media, ukuran, DPI, dan salinan yang tercatat|Cari pekerjaan terbaru dan pilih Buka untuk ditinjau atau Cetak ulang untuk pekerjaan berulang yang dikonfirmasi.}}
+<ul>
+  <li>Tekan <strong>Buka</strong> untuk mengembalikan label. <strong>Desain</strong> terbuka kembali di Desainer Label sebagai salinan yang belum disimpan persis seperti saat dicetak; <strong>label impor</strong> kembali ke antrean di Impor &amp; Konversi.</li>
+  <li><strong>Tidak ada yang dicetak saat Anda menekan Buka.</strong> Anda meninjau label, lalu menekan Cetak sendiri.</li>
+  <li>Jika file asli telah dipindahkan atau dihapus, Anda diminta menambahkannya lagi.</li>
+  <li><strong>Hapus riwayat</strong> menghapus daftar.</li>
+</ul>
+<p>Pencetakan batch dicantumkan sekali, sebagai <em>Nama desain · batch N</em>. Lihat <a href="automation.html">Pemantauan folder dan riwayat</a> untuk selengkapnya.</p>
+
+
+<h2 id="guided-setup">Asisten pengaturan printer</h2>
+<p>Kartu <strong>Asisten pengaturan printer</strong> berada di bagian atas tab <strong>Printer</strong>. Pilih <strong>Atur printer dan stok label</strong> untuk memulai. Asisten memiliki empat langkah bernomor, ditampilkan di bagian atas agar Anda selalu tahu posisi Anda, dan setiap langkah memiliki kontrolnya sendiri:</p>
+<ol>
+  <li><strong>Printer.</strong> Pilih printer yang akan Anda gunakan untuk mencetak. Gunakan <strong>Muat ulang printer</strong> jika printer tidak muncul.</li>
+  <li><strong>Ukuran kertas atau label.</strong> Pilih ukuran yang terpasang di printer, dari setiap ukuran yang didukungnya: ukuran label pada printer termal, atau kertas apa pun seperti Letter, Legal, atau A4 pada printer kantor. Lebar dan tinggi mengikuti; periksa orientasi dan DPI.</li>
+  <li><strong>Perataan</strong> (opsional). Tekan <strong>Cetak satu label uji</strong>, bandingkan bingkai 1 mm-nya dengan tepi, lalu sesuaikan <strong>Horizontal</strong> dan <strong>Vertikal</strong>. Printer kantor jarang memerlukan ini.</li>
+  <li><strong>Simpan.</strong> Beri nama pengaturan, seperti <em>Label pengiriman 4 × 6</em> atau <em>Kertas Letter</em>, lalu pilih <strong>Simpan profil stok</strong>.</li>
+</ol>
+<p>Asisten selesai dengan halaman <strong>✔ Profil stok disimpan</strong> yang menyebutkan nama profil dan isinya, serta mengonfirmasi bahwa profil itu kini menjadi profil aktif. Pilih <strong>Selesai</strong> untuk menutupnya, atau <strong>Atur yang lain</strong> untuk memulai lagi untuk printer atau kertas lain. <strong>Kembali</strong> kembali ke langkah sebelumnya, dan <strong>Tutup asisten</strong> berhenti kapan saja tanpa menyimpan; pengaturan Anda saat ini tetap digunakan.</p>
+{{figure:printer-setup-id|Asisten pengaturan printer di langkah Ukuran kertas atau label, dengan langkah-langkah bernomor di bagian atas|Asisten memiliki empat langkah bernomor, masing-masing dengan kontrolnya sendiri. Contoh ini menampilkan printer 4 × 6 fiktif.}}
+
+<h2 id="stock-profiles">Profil stok</h2>
+<p>Profil stok mengingat printer beserta ukuran kertas atau labelnya, resolusi driver, DPI, salinan, offset, dan margin aman. Profil memudahkan perpindahan antarprinter, atau antarjenis kertas pada printer yang sama: satu printer dapat memiliki profil sebanyak yang Anda mau, seperti <em>Label 4 × 6</em> dan <em>Kertas Letter</em> pada printer kantor yang sama.</p>
+<ul>
+  <li><strong>Lihat mana yang aktif.</strong> Menu <strong>Profil aktif</strong> di atas tab Pusat Cetak, dan di Impor &amp; Konversi, menyebutkan profil yang sedang digunakan. Di tab <strong>Stok label</strong>, profil aktif ditandai <strong>● Aktif</strong>.</li>
+  <li><strong>Beralih.</strong> Pilih profil lain dari menu <strong>Profil aktif</strong>, atau pilih <strong>Muat</strong> di sampingnya pada tab <strong>Stok label</strong>. Jika profil itu milik printer lain, ThermalPrint juga beralih ke printer tersebut. Ukuran label mengikuti di mana-mana: label impor digambar ulang dalam ukuran baru, dan desain yang terbuka di Desainer Label diubah ukurannya agar sesuai (Ctrl+Z di Desainer mengembalikan ukuran lama). <strong>Muat</strong> tidak tersedia selama printer profil tersebut tidak terhubung.</li>
+  <li><strong>Perbarui.</strong> Setelah mengubah pengaturan profil aktif, profil menampilkan <em>Berubah sejak dimuat</em>. Pilih <strong>Perbarui profil</strong> untuk menyimpan perubahan ke dalamnya.</li>
+  <li><strong>Simpan yang baru.</strong> Di <strong>Simpan pengaturan saat ini sebagai profil baru</strong>, masukkan nama dan pilih <strong>Simpan profil stok</strong>. Baris di atasnya menunjukkan persis apa yang akan disimpan. Baris hijau <strong>✔ Tersimpan dan aktif</strong> mengonfirmasinya. Jika printer sudah memiliki profil dengan nama itu, tombol bertuliskan <strong>Ganti profil stok</strong> dan sebuah peringatan memberitahukannya.</li>
+  <li><strong>Hapus.</strong> Pilih <strong>Hapus</strong> di samping profil dan konfirmasikan.</li>
+</ul>
+{{figure:print-center-stock-id|Tab Stok label dengan tiga profil tersimpan, satu ditandai Aktif dengan Perbarui profil dan Hapus, yang lain dengan Muat dan Hapus, serta formulir untuk menyimpan pengaturan saat ini sebagai profil baru|Menu Profil aktif di atas tab, dan tab Stok label. Profil untuk setiap printer dicantumkan; printer kantor fiktif di sini tidak terhubung, sehingga profilnya tidak dapat dimuat.}}
+<p>Hingga 50 profil disimpan. Jika file pengaturan suatu saat tidak dapat dibaca, ThermalPrint menyimpan salinannya di samping file asli, bernama <code>settings.json.unreadable-…</code>, alih-alih menimpa profil Anda.</p>
+
+<h2 id="reprint">Mencetak ulang dari riwayat</h2>
+<p>Di tab <strong>Cetakan terbaru</strong>, cari berdasarkan nama label atau printer. Entri baru mencatat potongan, halaman, pengaturan cetak, dan desain yang dapat diedit jika cukup kecil untuk disimpan. <strong>Cetak ulang…</strong> menampilkan pengaturan yang tercatat dan bertanya sebelum mengirim pekerjaan lain. File sumber yang berubah atau hilang mengharuskan Anda membukanya untuk ditinjau. Label yang dipindahkan ke <strong>Processed</strong> tetap mempertahankan tautan riwayatnya. Entri yang lebih lama tetap dapat dibuka untuk ditinjau.</p>
+{{figure:history-reprint-id|Konfirmasi Cetak ulang label yang menampilkan printer, salinan, ukuran, DPI, dan media yang tercatat, dengan tindakan Batal dan Cetak ulang|Cetak ulang hanya mengirim pekerjaan baru setelah dikonfirmasi. Batal tidak mengirim apa pun.}}
+<p>Printer yang tercatat harus masih tersedia. Cuplikan desain tersimpan dapat dicetak ulang meskipun file aslinya sudah tidak ada; label impor memerlukan file sumber yang tidak berubah. <strong>Cetak ulang…</strong> dinonaktifkan untuk entri tanpa resep lengkap, termasuk entri lama serta batch atau rangkaian bernomor. Gunakan <strong>Buka</strong> dan tinjau pekerjaan tersebut. Cetak ulang yang dikonfirmasi ditambahkan ke riwayat. Menghapus riwayat tidak mengatur ulang perlindungan duplikat pencetakan otomatis.</p>

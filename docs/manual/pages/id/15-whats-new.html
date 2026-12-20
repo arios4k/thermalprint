@@ -1,0 +1,409 @@
+<!--
+title: Yang baru
+group: Reference
+summary: Perubahan di versi 0.6.0 hingga 1.5.2, cara kerjanya, dan tempat membaca lebih lanjut.
+-->
+<p>Halaman ini mencantumkan apa yang berubah baru-baru ini dan menautkan ke penjelasan lengkap setiap alat. Versi Anda ditampilkan di <strong>☰ → Tentang ThermalPrint</strong>.</p>
+<div class="callout spotlight"><p><strong>Baru di 1.5.2: ThermalPrint dalam bahasa Indonesia.</strong> Aplikasi, pesannya, dan manual ini kini mengikuti bahasa sistem Indonesia, bersama bahasa Inggris, Spanyol, Jerman, Prancis, Portugis, dan Italia.</p></div>
+
+<h2 id="version-1-5-2">Versi 1.5.2</h2>
+<p>ThermalPrint berbahasa Indonesia.</p>
+<ul>
+  <li><strong>Bahasa Indonesia.</strong> Seluruh aplikasi mengikuti bahasa sistem Indonesia: menu, pesan, templat, asisten AI, dan panduan istilah pencetakan. Lihat <a href="workspace.html#language">Bahasa</a>.</li>
+  <li><strong>Manual dalam bahasa Indonesia.</strong> Manual ini, tangkapan layarnya, dan pencariannya juga diterbitkan dalam bahasa Indonesia, dan <strong>Bantuan &amp; Manual</strong> serta <kbd>F1</kbd> membukanya di sistem berbahasa Indonesia.</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Desain tersimpan, pengaturan, dan pencetakan berfungsi seperti sebelumnya.</li>
+</ul>
+
+<h2 id="version-1-5-1">Versi 1.5.1</h2>
+<p>Empat layanan terhubung bawaan lagi untuk asisten AI.</p>
+<ul>
+  <li><strong>Shippo.</strong> Bandingkan tarif, beli label USPS, UPS, FedEx, dan kurir lain, lalu cetak dalam ukuran 4 x 6 in. AI bertanya sebelum membeli label, dan ThermalPrint bertanya sebelum mencetak. Lihat <a href="connected-services.html#shippo">Membeli dan mencetak label pengiriman dengan Shippo</a>.</li>
+  <li><strong>Shopify.</strong> Membaca pesanan dan produk untuk slip pengemasan, label pengiriman, produk, harga, dan barcode, dengan aplikasi kecil yang Anda buat sekali di toko Anda. Lihat <a href="connected-services.html#shopify">Menghubungkan Shopify</a>.</li>
+  <li><strong>Square dan Airtable.</strong> Label harga dan label rak dari katalog Square Anda, serta label batch dari base Airtable Anda.</li>
+  <li><strong>Logo dan paket.</strong> Setiap layanan menampilkan logonya dan apakah akun gratis sudah cukup. ThermalPrint sendiri gratis; paket berbayar apa pun adalah dengan layanannya. Aplikasi AI di komputer ini juga dapat mencetak file label dari alamat web (<code>print_labels</code> menerima alamat https).</li>
+</ul>
+
+<h2 id="version-1-5-0">Versi 1.5.0</h2>
+<p>Asisten AI dapat menggunakan Canva dan layanan terhubung lainnya.</p>
+<ul>
+  <li><strong>Layanan terhubung, dimulai dengan Canva.</strong> Pengaturan AI memiliki tab baru <strong>Layanan terhubung</strong>. Tekan <strong>Hubungkan</strong> di samping Canva, masuk di browser Anda, dan setiap AI yang Anda siapkan dapat menemukan desain Canva Anda, mengekspornya, dan menaruhnya di label. Lihat <a href="connected-services.html">Layanan terhubung</a>.</li>
+  <li><strong>Tambahkan layanan Anda sendiri.</strong> <strong>Tambah layanan</strong> menghubungkan server MCP apa pun di web melalui alamatnya, dengan masuk lewat browser atau kunci. Data masuk disimpan di penyimpanan kata sandi sistem Anda, dan <strong>Gunakan dengan AI</strong> mematikan layanan tanpa keluar dari akun.</li>
+  <li><strong>Gambar dari web pada label.</strong> AI dapat menempatkan gambar dari alamat https dengan alat tambah gambar yang baru, diukur sesuai label dan diubah menjadi hitam putih untuk printer. Aplikasi AI di komputer ini mendapatkan layanan melalui server MCP ThermalPrint (<code>thermalprint mcp --services</code>); klien MCP lain tidak berubah.</li>
+</ul>
+
+<h2 id="version-1-4-4">Versi 1.4.4</h2>
+<p>GitHub Copilot bergabung dengan asisten AI.</p>
+<ul>
+  <li><strong>GitHub Copilot.</strong> <strong>Aplikasi AI di komputer ini</strong> kini menawarkan GitHub Copilot, dengan logonya, <strong>Masuk…</strong> (yang menjalankan <code>copilot login</code>), dan pilihan model. ThermalPrint menjelaskan dengan kata-kata sederhana saat Copilot belum masuk, saat akun tidak memiliki paket Copilot atau organisasi mematikan Copilot CLI atau server MCP, dan mengabaikan token GitHub klasik yang ditolak Copilot. Lihat <a href="ai-assistant.html#ai-app">Aplikasi AI di komputer ini</a>.</li>
+  <li><strong>Pesan yang jelas untuk masalah Copilot.</strong> Jika Copilot adalah paket Snap di Linux, yang terisolasi dan tidak dapat menjangkau ThermalPrint, <strong>Hubungkan</strong> mengatakannya dan meminta Anda menginstal Copilot CLI milik GitHub sendiri (<code>npm install -g @github/copilot</code>). Jika keduanya terinstal, ThermalPrint menggunakan milik GitHub. Jatah bulanan Copilot yang sudah habis juga dijelaskan dengan kata-kata sederhana.</li>
+</ul>
+
+<h2 id="version-1-4-3">Versi 1.4.3</h2>
+<p>Antigravity CLI menggantikan Gemini CLI di asisten AI.</p>
+<ul>
+  <li><strong>Antigravity CLI sebagai ganti Gemini CLI.</strong> Google berhenti melayani Gemini CLI untuk akun Google pribadi dan menggantinya dengan Antigravity CLI. <strong>Aplikasi AI di komputer ini</strong> kini menawarkan Antigravity CLI: <strong>Masuk…</strong> menjalankan proses masuknya, <strong>Hubungkan</strong> memeriksa bahwa Anda sudah masuk, dan daftar model meneruskan pilihan Anda kepadanya. Lihat <a href="ai-assistant.html#ai-app">Aplikasi AI di komputer ini</a>.</li>
+  <li><strong>Pengaturan Gemini CLI yang Anda simpan sebelumnya tetap berfungsi</strong>, misalnya dengan kunci API Gemini. Pengaturan itu tidak lagi berhenti dengan status keluar 55 (“not running in a trusted directory”), dan <strong>Masuk…</strong> tidak lagi berhenti dengan “/usr/bin/env: ‘node’: No such file or directory” saat ThermalPrint dibuka dari Dock atau peluncur desktop. Saat Google menolak akun pribadi, ThermalPrint mengatakannya dan menyarankan Antigravity CLI atau kartu Gemini alih-alih meminta Anda masuk lagi.</li>
+  <li><strong>Kesalahan yang lebih bersih.</strong> Kesalahan dari aplikasi AI ditampilkan tanpa kode warna terminal.</li>
+</ul>
+
+<h2 id="version-1-4-2">Versi 1.4.2</h2>
+<p>Aplikasi AI terhubung dari mana saja, dan kotak obrolan lebih mudah digunakan.</p>
+<ul>
+  <li><strong>Aplikasi AI ditemukan di mana pun diinstal.</strong> Saat ThermalPrint dibuka dari Dock, Finder, atau peluncur desktop, aplikasi kini mencari Claude Code, Codex, dan Gemini CLI di tempat yang akan dicari terminal Anda, sehingga <strong>Hubungkan</strong> berfungsi tanpa mengetik jalur lengkap. Aplikasi AI yang tidak terinstal dilaporkan sebagai tidak ditemukan alih-alih belum masuk, <strong>Hubungkan</strong> memeriksa bahwa Claude Code sudah masuk, dan <strong>Masuk…</strong> menjalankan proses masuk Claude Code sendiri. Lihat <a href="ai-assistant.html#ai-app">Aplikasi AI di komputer ini</a>.</li>
+  <li><strong>Kotak pesan yang lebih tinggi dengan Potong, Salin, dan Tempel.</strong> Kotak pesan obrolan AI menampilkan enam baris, dan klik kanan menawarkan <strong>Potong</strong>, <strong>Salin</strong>, dan <strong>Tempel</strong>.</li>
+</ul>
+
+<h2 id="version-1-4-1">Versi 1.4.1</h2>
+<p>Pengaturan pengetikan suara menjelaskan dirinya sendiri.</p>
+<ul>
+  <li><strong>Pilihan pengetikan suara yang lebih jelas.</strong> Di bawah Pengetikan suara di pengaturan AI, opsi <strong>Dengan AI yang terhubung</strong> tetap nonaktif sampai OpenAI, Gemini, atau Grok terhubung, karena Claude dan aplikasi AI di komputer ini tidak dapat mengubah ucapan menjadi teks. Baris di bawahnya kini mengatakan hal itu, dengan tautan <strong>Tambahkan…</strong>. Pengenalan ucapan di komputer ini berfungsi dengan setiap AI seperti sebelumnya.</li>
+  <li><strong>Pemberitahuan saat pertama kali Anda menutup jendela.</strong> Dengan pencetakan latar belakang aktif, penekanan pertama tombol X jendela menjelaskan bahwa ThermalPrint tetap berjalan di baki untuk mencetak label baru, dan menawarkan <strong>Tetap berjalan di baki</strong> atau <strong>Keluar dari ThermalPrint</strong>. Pilihan tetap berjalan diingat, dan tooltip X mengatakannya.</li>
+</ul>
+
+<h2 id="version-1-4-0">Versi 1.4.0</h2>
+<p>Bawa AI Anda sendiri: asisten AI di Desainer Label.</p>
+<ul>
+  <li><strong>Tanya AI.</strong> Tombol baru di Desainer Label membuka obrolan di samping kanvas. Jelaskan label atau perubahan dengan kata-kata Anda sendiri, dan label berubah saat AI bekerja. Lihat <a href="ai-assistant.html">Asisten AI di Desainer Label</a>.</li>
+  <li><strong>AI Anda sendiri.</strong> Claude, ChatGPT / OpenAI, Gemini, Grok, Ollama, LM Studio, OpenRouter, dan layanan lain yang kompatibel dengan OpenAI, atau alat baris perintah AI yang sudah Anda masuki (Claude Code, Codex, Gemini CLI). Permintaan langsung dikirim ke layanan itu, dengan akun dan biaya Anda.</li>
+  <li><strong>Penyiapan terpandu.</strong> Pilih AI Anda berdasarkan nama, buka halaman kuncinya, tempel kuncinya, dan tekan Hubungkan. Kunci disimpan di penyimpanan kata sandi sistem, dan obrolan tetap nonaktif sampai uji koneksi berhasil.</li>
+  <li><strong>Obrolan yang familier.</strong> Jawaban muncul saat ditulis, <kbd>Enter</kbd> mengirim, Berhenti, Obrolan baru, Salin, lampiran file opsional (gambar, PDF, spreadsheet, CSV, ZPL), dan pengetikan suara opsional dengan tombol mikrofon, dikenali di komputer ini sehingga berfungsi dengan setiap AI.</li>
+  <li><strong>Aman untuk dicoba.</strong> Setiap permintaan adalah satu langkah urungkan, <strong>Kembalikan semua perubahan AI</strong> mengembalikan label, dan tidak ada yang dicetak sampai Anda menekan Cetak.</li>
+  <li><strong>Aplikasi AI tetap berfungsi.</strong> Baris perintah dan server MCP berfungsi persis seperti di 1.3, dengan satu alat baru, <code>edit_design</code>, yang mengubah desain tersimpan langkah demi langkah.</li>
+</ul>
+
+<h2 id="version-1-3-2">Versi 1.3.2</h2>
+<p>Versi Windows kembali masuk ke Microsoft Store.</p>
+<ul>
+  <li><strong>Pembaruan Store diperbaiki.</strong> Microsoft Store menolak paket 1.3.1 karena baris perintah merupakan aplikasi terpisah yang tersembunyi di dalamnya. Perintah <code>thermalprint</code> kini menjadi bagian dari ThermalPrint sendiri dan berfungsi persis seperti sebelumnya. Di <a href="command-line.html">alias eksekusi aplikasi</a> Windows, perintah ini tercantum sebagai <strong>ThermalPrint</strong> (<code>thermalprint.exe</code>).</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Build Linux dan Mac sama dengan 1.3.1.</li>
+</ul>
+
+<h2 id="version-1-3-1">Versi 1.3.1</h2>
+<p>Aplikasi dan baris perintah berbagi catatannya dengan aman.</p>
+<ul>
+  <li><strong>Tidak ada cetakan ganda.</strong> Saat aplikasi mencetak folder pantauan secara otomatis sementara sebuah <a href="command-line.html#folders">perintah</a> atau aplikasi AI memproses label yang sama, hanya salah satunya yang mencetak setiap label. Riwayat menyimpan setiap cetakan dari keduanya.</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Perintah, server MCP, dan aplikasi berfungsi seperti di 1.3.0.</li>
+</ul>
+
+<h2 id="version-1-3-0">Versi 1.3.0</h2>
+<p>ThermalPrint dari baris perintah dan dari aplikasi AI.</p>
+<ul>
+  <li><strong>Baris perintah.</strong> Perintah seperti <code>thermalprint print label.pdf</code> mencetak label, desain, baris spreadsheet, dan rangkaian bernomor; menyimpan pratinjau dan ekspor; memproses folder berisi label; dan mencetak ulang dari riwayat. Tambahkan <code>--json</code> untuk skrip. Lihat <a href="command-line.html">Baris perintah dan aplikasi AI</a>.</li>
+  <li><strong>Aplikasi AI.</strong> <code>thermalprint mcp</code> adalah server MCP lokal, sehingga Claude dan aplikasi AI lain dapat mencantumkan printer, menampilkan pratinjau, mencetak, dan membuat desain untuk Anda. Server ini hanya berjalan di komputer Anda. Lihat <a href="command-line.html#ai-apps">Menggunakan ThermalPrint dari aplikasi AI</a>.</li>
+  <li><strong>Di setiap platform.</strong> Versi Microsoft Store menambahkan perintah <code>thermalprint</code> ke terminal; paket Linux dan aplikasi Mac menyertakan halaman manual (<code>man thermalprint</code>).</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Menjalankan ThermalPrint tanpa perintah membuka aplikasi seperti sebelumnya.</li>
+</ul>
+
+<h2 id="version-1-2-1">Versi 1.2.1</h2>
+<p>Label tercetak yang dapat Anda kenali dari namanya.</p>
+<ul>
+  <li><strong>Beri nama label yang diproses menurut tanggal dan penerima.</strong> Kotak centang opsional di bawah <strong>Pindahkan label yang sudah dicetak ke folder Processed</strong> menyimpan setiap label yang dicetak dengan nama tanggal cetak dan nama penerima, seperti <code>2026-12-14_Jane_Doe.pdf</code>, dengan spasi diganti garis bawah. Lihat <a href="automation.html#name-by-recipient">Memberi nama label yang diproses</a>.</li>
+  <li><strong>Hanya jika nama ditemukan.</strong> Label yang nama penerimanya tidak dapat dibaca tetap memakai nama filenya sendiri. Opsi ini nonaktif secara bawaan.</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Desain tersimpan, pengaturan, dan pencetakan berfungsi seperti sebelumnya.</li>
+</ul>
+
+<h2 id="version-1-2-0">Versi 1.2.0</h2>
+<p>ThermalPrint untuk Mac.</p>
+<ul>
+  <li><strong>Versi Mac.</strong> Satu aplikasi untuk Mac Apple Silicon dan Intel, di macOS 11 atau lebih baru, diunduh sebagai disk image dari rilis GitHub. Lihat <a href="install.html#macos">Memulai di macOS</a>.</li>
+  <li><strong>Terasa seperti di rumah di Mac.</strong> Tombol jendela merah, kuning, dan hijau berada di kiri bilah judul, <kbd>⌘</kbd>+<kbd>Q</kbd> keluar, pintasan menggunakan tombol Command, klik ganda file <code>.thermalprint</code> di Finder membukanya, bahasa mengikuti Pengaturan Sistem, dan pencetakan latar belakang menggunakan ikon bar menu.</li>
+  <li><strong>Pemberitahuan pembaruan.</strong> Sekali sehari versi Mac memeriksa GitHub untuk rilis yang lebih baru dan menampilkan tombol <strong>Versi … tersedia</strong> di bilah judul yang membuka halaman unduhan. Tidak ada yang terinstal sendiri, dan <strong>☰ → Periksa pembaruan</strong> mematikannya.</li>
+  <li><strong>Aplikasi yang sama.</strong> Setiap fitur berfungsi seperti di Linux dan Windows. Aplikasi mencetak melalui CUPS, sistem pencetakan bawaan macOS, dan menyertakan PDFium untuk impor PDF.</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Desain tersimpan, pengaturan, dan pencetakan di Linux dan Windows berfungsi seperti sebelumnya.</li>
+</ul>
+
+<h2 id="version-1-1-0">Versi 1.1.0</h2>
+<p>ThermalPrint yang lebih sederhana dan lebih jelas. Setiap fitur berfungsi seperti sebelumnya; hanya tampilan dan tata letak yang berubah.</p>
+<ul>
+  <li><strong>Kontrol yang lebih mudah dilihat.</strong> Tombol, kolom, dan kotak centang memiliki garis tepi yang terlihat dalam mode terang dan gelap, dan Beranda menggunakan satu warna teal untuk tombol utamanya.</li>
+  <li><strong>Desainer Label.</strong> Strip alat menamai setiap alat di bawah ikonnya. <strong>Properti</strong> dikelompokkan menjadi <strong>Posisi dan ukuran</strong>, <strong>Isi</strong>, dan <strong>Atur</strong>, yang dapat Anda ciutkan. Tombol <strong>Balik</strong>, <strong>Tengahkan pada label</strong>, dan <strong>Ratakan</strong> menyebutkan arah kerjanya, dan objek diberi nama sesuai isinya, seperti <strong>Barcode: TP-1048</strong>. Lihat <a href="designer.html">Desainer Label</a>.</li>
+  <li><strong>Bilah alat.</strong> Buka dan Simpan adalah tombol ikon dan juga ada di menu <strong>File</strong>. Menu <strong>Label</strong> kini disebut <strong>Alat</strong>: menu ini berisi footer, <strong>Periksa barcode</strong>, dan <strong>Fokus kanvas</strong>.</li>
+  <li><strong>Catatan yang dapat disembunyikan.</strong> Catatan bahwa printer tidak melaporkan batas yang tidak dapat dicetak memiliki <strong>×</strong> untuk menyembunyikannya. Penjelasan yang sama tetap ada di <strong>Tampilkan area cetak</strong> di menu Tampilan.</li>
+  <li><strong>Impor &amp; Konversi.</strong> Langkah-langkahnya berada di kanan, seperti properti Desainer. <strong>Ekstrak</strong>, <strong>Kertas &amp; tata letak</strong>, dan <strong>Cetak &amp; ekspor</strong> terbuka satu per satu dan menampilkan ringkasan saat ditutup. <strong>Opsi Cetak semua</strong> berisi dua pengaturan Cetak semua, dan tombol di atas pratinjau kini bernama <strong>Cetak label ini</strong>. Lihat <a href="import.html">Impor &amp; Konversi</a>.</li>
+  <li><strong>Pusat Cetak dan Beranda.</strong> Setelah printer dan media dipilih, asisten penyiapan menjadi satu baris, dan tombol segarkan berada di samping daftar printer. Beranda menampilkan dokumen terbaru Anda di atas templat, dengan petunjuk <strong>Lainnya di bawah</strong> selama halaman berlanjut.</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Desain tersimpan, pengaturan, dan pencetakan berfungsi seperti sebelumnya.</li>
+</ul>
+
+<h2 id="version-1-0-0">Versi 1.0.0</h2>
+<p>ThermalPrint 1.0: buka label ZPL, cetak dari workbook Excel dan LibreOffice, pilih stok label berdasarkan nomor produk, dan lanjutkan nomor seri di antara cetakan.</p>
+<ul>
+  <li><strong>Buka file ZPL.</strong> Label kurir yang disimpan sebagai <code>.zpl</code> terbuka seperti PDF. Setiap label digambar, termasuk barcode dan MaxiCode, sehingga Anda dapat memeriksanya, memotongnya, dan mencetaknya di printer apa pun. Lihat <a href="import.html#zpl-files">File ZPL</a>.</li>
+  <li><strong>Workbook Excel dan LibreOffice.</strong> Pencetakan batch membaca file <code>.xlsx</code>, <code>.xls</code>, dan <code>.ods</code> secara langsung, dengan daftar <strong>Sheet</strong> untuk workbook dengan beberapa sheet. Tidak perlu mengekspor CSV terlebih dahulu. Lihat <a href="batch.html#workbooks">Workbook Excel dan LibreOffice</a>.</li>
+  <li><strong>Stok label berdasarkan nomor produk.</strong> Di tab Label, ketik nomor pada kotak, seperti DYMO 30252, Brother DK-1201, atau Avery 5160, untuk mengatur ukuran label dalam satu langkah. Lembar Avery juga menyiapkan <strong>Cetak pada lembar</strong>, yang kini memiliki jarak terpisah antarkolom dan antarbaris. Lihat <a href="designer.html#label-stock">Stok label berdasarkan nomor produk</a>.</li>
+  <li><strong>Nomor seri yang berlanjut.</strong> Aktifkan <strong>Lanjutkan penomoran setelah setiap cetakan</strong> dan cetakan, rentang nomor, batch, atau lembar berikutnya dimulai di tempat yang terakhir berakhir. Desain tersimpan menyimpan nomor berikutnya. Opsi ini aktif sejak awal; matikan di tab Label untuk mencetak nomor yang sama setiap kali. Lihat <a href="designer.html#label-tab">Pengaturan label</a>.</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Desain tersimpan, file CSV, dan pencetakan berfungsi seperti sebelumnya.</li>
+</ul>
+
+<h2 id="version-0-23-0">Versi 0.23.0</h2>
+<p>Salinan di samping Cetak, dan tombol penengahan yang melakukan apa yang ditunjukkan ikonnya.</p>
+<ul>
+  <li><strong>Salinan di samping Cetak.</strong> Bilah alat Desainer Label memiliki kotak <strong>Salinan</strong> tepat di samping <strong>Cetak</strong>, sehingga Anda memilih jumlah salinan di tempat Anda mencetak. Jumlahnya sama dengan kotak Salinan di tab Label, jadi mengubah salah satunya mengubah keduanya. Lihat <a href="designer.html#toolbar">Bilah alat</a>.</li>
+  <li><strong>Tengahkan pada label diperbaiki.</strong> Dua tombol <strong>Tengahkan pada label</strong> melakukan tugas satu sama lain. Tombol dengan ikon tinggi kini menengahkan dari atas ke bawah (vertikal) dan yang dengan ikon lebar menengahkan dari kiri ke kanan (horizontal), baik untuk satu objek maupun untuk beberapa objek yang dipilih.</li>
+  <li><strong>Tidak ada yang lain berubah.</strong> Desain tersimpan, label impor, dan pencetakan berfungsi persis seperti sebelumnya.</li>
+</ul>
+
+<h2 id="version-0-22-1">Versi 0.22.1</h2>
+<p>Manual pengguna dalam keenam bahasa yang digunakan aplikasi.</p>
+<ul>
+  <li><strong>Manual dalam setiap bahasa.</strong> 16 halaman, tangkapan layar, dan pencarian yang sama kini diterbitkan dalam bahasa Inggris, Spanyol, Jerman, Prancis, Portugis (Brasil), dan Italia.</li>
+  <li><strong>Bantuan terbuka dalam bahasa Anda.</strong> <strong>Bantuan &amp; Manual</strong> dan <kbd>F1</kbd> membuka edisi yang sesuai dengan bahasa sistem Anda, dan pengalih bahasa di bilah atas berpindah di antara keenamnya di setiap halaman.</li>
+  <li><strong>Jalan kembali ke bahasa Inggris.</strong> Setiap edisi terjemahan dibuka dengan catatan singkat yang menautkan ke manual bahasa Inggris sebagai acuan.</li>
+</ul>
+
+<h2 id="version-0-22-0">Versi 0.22.0</h2>
+<p>Label bulat dalam ukuran lingkaran yang dijual untuk gulungan termal, dan teks yang mengikuti tepinya.</p>
+<ul>
+  <li><strong>Label bulat die-cut.</strong> Cetak stiker bulat, seperti label termal lingkaran 2 inci. Label adalah lingkaran terbesar di dalam stok persegi, dan semua yang di luar lingkaran dicetak putih alih-alih ke kertas pelapis.</li>
+  <li><strong>Satu ukuran untuk diatur.</strong> Centang <strong>Label bulat (die cut)</strong> di tab Label dan pilih <strong>Diameter</strong>. <strong>Ukuran umum</strong> menawarkan diameter yang dijual untuk gulungan ini, dari 1 in hingga 4 in, dan diameter apa pun dari 1 hingga 2.000 mm dapat digunakan. Lihat <a href="designer.html#round-labels">Label bulat</a>.</li>
+  <li><strong>Tidak ada apa pun di luar lingkaran.</strong> Desainer menggambar stok bulat sebagai lingkaran, mengarsir bagian yang tidak akan dicetak, dan menyebutkan objek apa pun yang keluar dari lingkaran. Rangkaian bernomor, batch, lembar, ekspor PDF dan PNG, serta keluaran ZPL dan TSPL semuanya mempertahankan lingkaran.</li>
+  <li><strong>Teks melengkung.</strong> Objek teks apa pun dapat mengikuti busur, dengan radius serta sudut awal dan akhir, sehingga tulisan dapat melingkari tepi label bulat. Templat baru <strong>Teks tepi bulat</strong> menampilkan teks di tepi atas dan bawah.</li>
+  <li><strong>Label bulat sekali klik.</strong> Templat <strong>Bulat 2 in</strong> di Beranda dan di menu templat membuka stiker lingkaran 2 inci dengan kode QR dan kode produk, siap diedit.</li>
+  <li><strong>Salinan saat Anda mencetak secara manual.</strong> Kotak <strong>Salinan</strong> di tab Label Desainer Label mengatur berapa banyak salinan label yang sama yang dicetak, mulai dari 1. Label yang dicetak otomatis selalu mencetak satu salinan, sehingga file yang masuk tidak pernah menjadi tumpukan. Lihat <a href="designer.html#label-tab">Tab Label</a>.</li>
+  <li><strong>Stabil dalam setiap bahasa.</strong> Bilah alat Desainer Label tetap dalam satu baris dan bergulir ke samping saat jendela sempit, alih-alih membesar memenuhi jendela; nama tombol bahasa Spanyol, Jerman, dan Prancis yang lebih panjang tidak lagi mendorong kanvas dan panel properti keluar dari tampilan.</li>
+  <li><strong>Manual dalam bahasa Anda.</strong> Manual pengguna diterbitkan dalam bahasa Inggris, Spanyol, Jerman, Prancis, Portugis (Brasil), dan Italia. <strong>Bantuan &amp; Manual</strong> dan <kbd>F1</kbd> membuka edisi yang sesuai dengan bahasa sistem Anda, dan pengalih bahasa di setiap halaman berpindah di antaranya.</li>
+  <li><strong>Tidak berubah untuk persegi panjang.</strong> Label persegi panjang dan desain yang disimpan sebelumnya terbuka dan dicetak persis seperti sebelumnya.</li>
+</ul>
+<p><a href="print-center.html">Pusat Cetak</a> juga menawarkan ukuran keluaran bulat dari 1 in hingga 4 in saat driver printer tidak mencantumkannya. <a href="settings.html#round-stock-sizes">Tabel ukuran stok bulat</a> mencantumkan setiap diameter dan batasan yang berlaku.</p>
+
+{{figure:designer-curved-text-id|Label bulat 2 in dengan tulisan melengkung di tepi atas dan bawahnya serta kontrol lengkungan di panel properti|Teks melengkung pada label bulat, baru di 0.22.0.}}
+
+<h2 id="version-0-21-0">Versi 0.21.0</h2>
+<p>Dua alat offline untuk memeriksa label impor sebelum mencetak.</p>
+<ul>
+  <li><strong>Bantuan Potong</strong> menyarankan wilayah saat pemotongan otomatis menemukan beberapa area dan perlu ditinjau. Tinjau garis tepinya dan sesuaikan potongan sebelum mengonfirmasi. Snap menyertakan Tesseract. Paket lain menggunakan instalasi Tesseract lokal dengan data bahasa Inggris.</li>
+  <li><strong>Periksa label</strong> membandingkan kode yang dapat dibacanya di halaman asli dengan kode di label yang disiapkan. Jika memungkinkan, alat ini menyorot kode yang hilang atau tidak dapat dibaca pada halaman asli.</li>
+  <li>Kedua alat berjalan saat dipilih dan aturan pencetakan otomatis tetap berlaku. Lihat <a href="import.html#assist-crop">Bantuan Potong</a> dan <a href="import.html#check-label">Periksa label</a>.</li>
+</ul>
+
+<h2 id="version-0-20-0">Versi 0.20.0</h2>
+<p>Dua bahasa baru, dan jauh lebih sedikit bahasa Inggris yang tersisa di bahasa lainnya.</p>
+<ul>
+  <li><strong>Portugis dan Italia.</strong> ThermalPrint kini mengikuti bahasa sistem Portugis atau Italia. Terjemahan Portugis adalah Portugis Brasil dan digunakan untuk setiap lokal Portugis. Lihat <a href="workspace.html#language">Bahasa</a>.</li>
+  <li><strong>Pesan dalam bahasa Anda.</strong> Pesan status, peringatan, dan pesan kesalahan diterjemahkan ke bahasa Spanyol, Jerman, Prancis, Portugis, dan Italia. Teks yang berasal dari sistem atau layanan printer Anda, seperti balasan CUPS, tetap seperti yang ditulis layanan tersebut.</li>
+  <li><strong>Istilah pencetakan dalam bahasa Anda.</strong> Panduan <a href="workspace.html#the-main-menu">Istilah pencetakan</a> dan pencariannya berfungsi dalam setiap bahasa.</li>
+  <li><strong>Templat dan teks contoh.</strong> Templat bawaan, objek teks dan alamat baru, serta pesan footer bawaan dimulai dalam bahasa Anda. Teks templat mengecil bila perlu agar tetap di dalam kotaknya. Label yang Anda simpan sebelumnya tidak diubah.</li>
+  <li><strong>Perbaikan.</strong> Asisten penyiapan printer bahasa Spanyol kini menomori langkahnya dengan kata yang benar, dan beberapa label yang terpotong kini muat.</li>
+</ul>
+
+<h2 id="version-0-19-1">Versi 0.19.1</h2>
+<p>Perbaikan pengemasan agar paket Fedora dan Copr 0.19 dapat dibangun. Aplikasinya sendiri tidak berubah dari 0.19.0.</p>
+
+<h2 id="version-0-19-0">Versi 0.19.0</h2>
+<p>Pencetakan langsung untuk printer label TSPL, dan seluruh aplikasi dalam bahasa Anda.</p>
+<ul>
+  <li><strong>Pencetakan TSPL.</strong> Banyak printer label pengiriman 4 × 6 berbiaya rendah, seperti model Munbyn, iDPRT, dan TSC, menggunakan TSPL alih-alih ZPL. Di Desainer Label, <strong>Ekspor</strong> kini memilih cara label dicetak: melalui driver printer, sebagai ZPL mentah, atau sebagai TSPL mentah. Menu ini juga menyimpan file <em>label TSPL</em>. TSPL mengatur ukuran label dan mempertahankan kalibrasi celah printer sendiri. Pencetakan batch dan cetak ulang dari riwayat cetak menggunakan bahasa yang sama. Lihat <a href="export.html#printing-raw-zpl">Mencetak ZPL atau TSPL mentah</a>.</li>
+  <li><strong>Layar yang sepenuhnya diterjemahkan.</strong> Bahasa Spanyol, Jerman, dan Prancis kini mencakup bagian yang masih berbahasa Inggris: antrean Impor &amp; Konversi dan langkah-langkahnya, mode potong, dan opsi tata letak; ringkasan Pusat Cetak tentang salinan, media printer, dan label dalam antrean; petunjuk jenis printer; dan bilah status Desainer Label.</li>
+</ul>
+
+<h2 id="version-0-18-0">Versi 0.18.0</h2>
+<p>Pencetakan Windows kini mengikuti media label yang dipilih dan area cetak sebenarnya dari driver printer.</p>
+<ul>
+  <li><strong>Uji penyelarasan yang menghormati margin printer.</strong> Pola uji menggunakan stok, orientasi, DPI printer sebenarnya, dan area cetak driver Windows yang dipilih. Tandanya tetap di dalam margin yang dapat dicetak; pemotongan yang sesungguhnya tetap memiliki penjelasan yang dapat ditindaklanjuti.</li>
+  <li><strong>Media dan keluaran tetap selaras.</strong> Mengubah printer, ukuran label, atau orientasi memperbarui media dan dimensi halaman yang sesuai. Windows menerima ukuran kertas dan orientasi yang dipilih secara eksplisit, dan keluaran normal dipaskan ke media yang dipilih tanpa meregangkan atau memotong.</li>
+  <li><strong>Pencetakan latar belakang tetap di baki.</strong> Menutup jendela utama membuat pencetakan latar belakang tetap aktif, dan kesalahan cetak di kemudian hari tidak lagi memunculkan kembali jendela.</li>
+</ul>
+
+<h2 id="version-0-17-0">Versi 0.17.0</h2>
+<p>Penyiapan printer yang lebih mudah, profil stok yang jelas digunakan, dan setiap ukuran kertas yang didukung printer Anda.</p>
+<ul>
+  <li><strong>Asisten penyiapan langkah demi langkah.</strong> Empat langkah bernomor, Printer, Ukuran kertas atau label, Penyelarasan, dan Simpan, masing-masing dengan kontrolnya sendiri, dan halaman akhir yang mengonfirmasi bahwa profil telah disimpan dan kini aktif. Lihat <a href="print-center.html#guided-setup">Asisten penyiapan printer</a>.</li>
+  <li><strong>Profil stok, dengan jelas.</strong> Menu <strong>Profil aktif</strong> di Pusat Cetak dan Impor &amp; Konversi selalu menampilkan profil yang digunakan dan beralih ke profil lain dalam satu langkah, lintas printer. Label impor dan desain di Desainer Label mengambil ukuran label profil secara otomatis. Perbarui profil setelah mengubahnya, hapus profil yang tidak lagi Anda perlukan, dan simpan sebanyak yang Anda mau per printer. Profil untuk printer lain tidak lagi hilang dari daftar, dan menyimpan tidak lagi dapat diam-diam menggantikan profil. Lihat <a href="print-center.html#stock-profiles">Profil stok</a>.</li>
+  <li><strong>Ukuran kertas apa pun yang didukung printer.</strong> Printer kantor menawarkan semua kertasnya, termasuk Letter dan Legal, di Pusat Cetak, Impor &amp; Konversi, <strong>Ukuran kertas printer</strong> baru di Desainer Label, dan <strong>Cetak pada lembar…</strong>. Memilih ukuran mengatur keluaran agar sesuai. Halaman hingga US Legal dicetak pada 600 DPI.</li>
+  <li><strong>Tidak perlu lagi menunggu printer yang macet.</strong> Printer ditemukan di latar belakang dan sekaligus, dan setiap panggilan ke sistem pencetakan memiliki batas waktu. Printer yang dijeda, offline, atau tidak menjawab dicantumkan dengan catatan alih-alih membekukan aplikasi.</li>
+</ul>
+
+<h2 id="version-0-16-0">Versi 0.16.0</h2>
+<p>Antarmuka yang didesain ulang dan lebih tertata. Setiap fitur masih ada; semuanya dikelompokkan sehingga setiap layar menampilkan apa yang Anda perlukan untuk tugas di depan Anda.</p>
+<ul>
+  <li><strong>Tampilan baru yang khas.</strong> Aksen teal yang diambil dari ikon aplikasi, font antarmuka yang bersih (Segoe UI di Windows, Inter atau Noto Sans di Linux), kartu yang lebih datar, dan satu radius sudut yang konsisten. ThermalPrint tidak lagi meniru gaya satu desktop.</li>
+  <li><strong>Kontrol jendela yang sesuai dengan sistem Anda.</strong> Windows mendapatkan tombol minimalkan, maksimalkan, dan tutup yang lebar dan familier, dengan tombol tutup merah; Linux mendapatkan tombol bulat kecil. Judul jendela dan layar kini berada di kiri. Lihat <a href="workspace.html#the-window-at-a-glance">Sekilas tentang jendela</a>.</li>
+  <li><strong>Ikon di setiap tombol</strong>, dengan namanya tertulis di sampingnya, sehingga tindakan cepat ditemukan dan mudah dibedakan.</li>
+  <li><strong>Bilah alat Desainer Label dalam kelompok.</strong> Dokumen, edit, zoom, serta menu Tampilan, Ekspor, dan <strong>Label</strong> yang baru, dengan <strong>Cetak</strong> sendirian di kanan. <em>Footer label…</em>, <em>Periksa barcode</em>, dan <em>Fokus kanvas</em> kini berada di menu Label, dan persentase zoom kembali ke 100 % saat diklik. Lihat <a href="designer.html#toolbar">Bilah alat</a>.</li>
+  <li><strong>Tab panel properti.</strong> <strong>Objek</strong>, <strong>Label</strong>, dan <strong>Footer</strong> menggantikan satu gulungan panjang; tab Objek terbuka sendiri saat Anda memilih sesuatu. Lihat <a href="designer.html#the-properties-panel">Panel properti</a>.</li>
+  <li><strong>Satu baris catatan di bawah kanvas.</strong> Catatan terpenting ditampilkan; <strong>Catatan lainnya</strong> mencantumkan sisanya. Lihat <a href="designer.html#notes-under-the-canvas">Catatan di bawah kanvas</a>.</li>
+  <li><strong>Tab Pusat Cetak:</strong> <strong>Printer</strong>, <strong>Stok label</strong>, dan <strong>Cetakan terbaru</strong>. Lihat <a href="print-center.html">Pusat Cetak</a>.</li>
+  <li><strong>Tab Impor &amp; Konversi:</strong> <strong>Label</strong> untuk label di depan Anda, dan <strong>Otomatisasi</strong> untuk pencetakan latar belakang, folder pantauan, dan pencetakan otomatis. Baris Memantau tetap terlihat di keduanya. Lihat <a href="import.html#the-sidebar-tabs">Bilah samping</a>.</li>
+  <li><strong>Tata letak ringkas</strong> di menu utama untuk layar kecil. Lihat <a href="workspace.html#the-main-menu">Menu utama</a>.</li>
+  <li><strong>Aksesibilitas.</strong> Cincin fokus yang terlihat di setiap kontrol, tab diumumkan sebagai tab dengan status terpilihnya, nama untuk setiap tombol ikon, dan teks yang memenuhi kontras WCAG AA dalam mode terang dan gelap, diperiksa oleh tes aplikasi. Lihat <a href="workspace.html#accessibility">Aksesibilitas</a>.</li>
+</ul>
+
+<h2 id="version-0-15-0">Versi 0.15.0</h2>
+<ul>
+  <li><strong>Footer label pindah ke Desainer Label.</strong> Aktifkan, edit, ratakan, dan atur ulang di bagian baru <strong>Footer label</strong> di panel properti, atau tekan <strong>Footer</strong> di bilah alat Desainer. Pusat Cetak tidak lagi memiliki kontrol footer. Lihat <a href="designer.html#label-footer">Footer label</a>.</li>
+  <li><strong>Perataan footer.</strong> Tempatkan seluruh footer, termasuk kode QR, di kiri, tengah, atau kanan tepi bawah. Footer hanya masuk ke ruang kosong di dalam area cetak, ukuran label tidak pernah berubah, dan sebuah catatan menjelaskan apa yang ditinggalkan saat footer tidak muat.</li>
+  <li><strong>Label pengiriman impor tidak pernah mendapatkan footer.</strong> Cetakan langsung, cetak ulang, dan pencetakan otomatis label impor tidak membawa teks, kode QR, atau konten promosi dari ThermalPrint, dan pengaturan footer tidak berpengaruh pada tata letak, skala, atau keluarannya.</li>
+  <li><strong>Peringatan tumpang tindih.</strong> Begitu barcode atau kode QR tumpang tindih dengan objek lain, peringatan menyebutkannya dan Cetak dinonaktifkan sampai objek dipisahkan. Kanvas tetap terlihat dan dapat diedit, sehingga Anda dapat memindahkan, mengubah ukuran, atau mengubah urutan objek tanpa mengurungkan. Lihat <a href="designer.html#overlap-warning">Saat kode tumpang tindih dengan objek lain</a>.</li>
+  <li><strong>Lebih banyak simbol pengiriman.</strong> <em>Jangan ditumpuk</em>, <em>Simpan di tempat sejuk</em>, <em>Jauhkan dari sinar matahari</em>, dan <em>Paket</em> bergabung dengan pemilih <strong>Simbol dan logo</strong>. Lihat <a href="objects.html#symbols-and-logos">Simbol dan logo</a>.</li>
+</ul>
+
+<h2 id="version-0-14-0">Versi 0.14.0</h2>
+<ul>
+  <li><strong>Footer label.</strong> Cetak pesan kecil, seperti <em>Dicetak dengan ThermalPrint</em>, di sepanjang bagian bawah setiap label, dengan kode QR opsional sebelumnya yang menautkan ke manual ini atau ke situs Anda sendiri. Footer berada di kiri bawah, jauh dari barcode pelacakan kurir. Footer nonaktif secara bawaan. Di versi 0.15.0 footer pindah ke Desainer Label dan tidak lagi berlaku untuk label impor; lihat <a href="designer.html#label-footer">Footer label</a>.</li>
+  <li><strong>Label tidak pernah diperkecil demi footer.</strong> Footer hanya dicetak di ruang kosong di bagian bawah label, sehingga setiap barcode dicetak persis seperti tanpa footer. Saat kode QR tidak muat, hanya pesan yang dicetak; saat pesan juga tidak muat, footer ditinggalkan dan sebuah catatan menjelaskan alasannya. File yang diekspor tidak pernah menyertakannya.</li>
+  <li><strong>Pemotongan otomatis yang lebih akurat.</strong> Bagian dengan barcode-nya sendiri kini tetap bersama label. Label FedEx Ground Economy mempertahankan bagian USPS <em>Deliver to</em> di bawah dan barcode pelacakannya, sementara instruksi tercetak, seperti pada label FedEx Vinted, tetap dipotong. Lihat <a href="import.html">Mengimpor label</a>.</li>
+  <li><strong>Windows di halaman proyek.</strong> Halaman proyek kini menampilkan cara menginstal ThermalPrint di Windows 11 dari Microsoft Store.</li>
+</ul>
+
+<h2 id="version-0-13-1">Versi 0.13.1</h2>
+<ul>
+  <li><strong>Pemulihan baki saat startup.</strong> Linux mencoba lagi saat baki statusnya belum siap saat login, menggunakan kueri kesiapan yang kompatibel dengan kurungan Snap yang ketat. Windows memeriksa pendaftaran ikon notifikasi dan mencoba lagi pendaftaran yang gagal. Startup latar belakang disembunyikan setelah bingkai pertama dan inisialisasi baki; baki yang tidak tersedia meninggalkan jendela cadangan yang terlihat. Membuka atau berinteraksi dengan aplikasi sendiri membuatnya tetap terlihat. Lihat <a href="automation.html#background-printing">Pencetakan latar belakang</a>.</li>
+  <li><strong>Aktivasi login berulang.</strong> Meluncurkan instans latar belakang lain tidak lagi memunculkan jendela yang sudah ada. Membuka label tersimpan tetap memunculkannya untuk ditinjau.</li>
+  <li><strong>Menu utama.</strong> <strong>Bantuan &amp; Manual</strong> menggantikan <em>Manual pengguna</em>, dan pemisah memisahkan <strong>Keluar</strong> dari tindakan bantuan dan Tentang.</li>
+</ul>
+
+<h2 id="version-0-13-0">Versi 0.13.0</h2>
+<ul>
+  <li><strong>Pencetakan latar belakang.</strong> Kontrol baki opsional memungkinkan pemantauan folder dan pencetakan otomatis berlanjut setelah jendela ditutup. Startup saat login bersifat opsional. Baki desktop yang didukung diperlukan. Lihat <a href="automation.html">Otomatisasi</a>.</li>
+  <li><strong>Perlindungan duplikat.</strong> Pencetakan otomatis mengingat isi file meskipun unduhan diganti nama dan aplikasi dimulai ulang. Pengiriman yang tidak pasti dijeda untuk ditinjau. Pencetakan manual tetap tersedia saat salinan lain memang diinginkan.</li>
+  <li><strong>Cetak ulang dari riwayat.</strong> Tinjau dan konfirmasi pekerjaan terbaru menggunakan pengaturan printer yang tercatat. Dokumen sumber yang berubah atau hilang memerlukan peninjauan. Lihat <a href="print-center.html">Pusat Cetak</a>.</li>
+  <li><strong>Penyiapan printer dan profil stok.</strong> Asisten terpandu membantu mencocokkan dimensi, media, DPI, dan penyelarasan. Simpan profil stok bernama untuk setiap printer.</li>
+  <li><strong>Periksa barcode.</strong> Validasi isi, ukuran, dan ruang kosong kode yang dibuat sebelum mencetak. Periksa cetakan fisik dengan pemindai Anda. Lihat <a href="designer.html">Desainer Label</a>.</li>
+  <li><strong>Empat templat baru.</strong> Bendera kabel, Harga dan barcode, Barcode rak, dan QR produk kecil memiliki ikon yang sesuai di menu templat.</li>
+</ul>
+
+<h2 id="version-0-12-1">Versi 0.12.1</h2>
+<ul>
+  <li><strong>Kontrol lapisan Desainer Label.</strong> <strong>Maju</strong> dinonaktifkan saat objek yang dipilih sudah berada di depan, dan <strong>Mundur</strong> dinonaktifkan saat sudah berada di belakang. Setiap perpindahan memakan satu langkah urungkan. Ulangi menerapkan perpindahan lagi. Lihat <a href="designer.html#the-properties-panel">Panel properti</a>.</li>
+</ul>
+
+<h2 id="version-0-12-0">Versi 0.12.0</h2>
+<ul>
+  <li><strong>Edisi Windows 11 x64.</strong> Build Windows pertama menambahkan pencetakan Windows native dan menyertakan PDFium untuk impor PDF. ThermalPrint tersedia di <a href="https://apps.microsoft.com/detail/9NXDXRSQW0ZF">Microsoft Store</a>. Lihat <a href="install.html#windows-11">Penyiapan Windows</a>.</li>
+  <li><strong>Label yang disimpan saat ThermalPrint ditutup.</strong> Folder pantauan dulu mengabaikan semua yang sudah ada di dalamnya saat aplikasi dibuka, sehingga label yang diunduh saat ThermalPrint ditutup tidak pernah diambil. Kini ThermalPrint mengingat kapan terakhir memeriksa folder, dan saat dibuka aplikasi menambahkan label yang disimpan sejak saat itu, dengan pesan yang menyebutkan jumlahnya. Dengan <strong>Cetak label secara otomatis</strong> aktif, label tersebut dicetak seperti label baru lainnya, masing-masing setelah hitungan mundur Batal. File yang sudah ada saat Anda mengaktifkan pemantauan tetap diabaikan. Lihat <a href="automation.html#watching-a-folder">Memantau folder</a>.</li>
+</ul>
+
+<h2 id="version-0-11-1">Versi 0.11.1</h2>
+<ul>
+  <li><strong>Lebih mudah ditemukan.</strong> Mencari kata seperti <em>label pengiriman</em>, <em>printer termal</em>, <em>4x6</em>, <em>barcode</em>, <em>ZPL</em>, atau <em>Vinted</em> kini menemukan ThermalPrint di pusat perangkat lunak dan di pencarian aplikasi desktop Anda. Tidak ada hal lain yang berubah di aplikasi.</li>
+</ul>
+
+<h2 id="version-0-11-0">Versi 0.11.0</h2>
+<ul>
+  <li><strong>Lima font bawaan baru.</strong> Condensed, Monospace, Serif, Headline, dan Rounded bergabung dengan font bawaan. Font ini disertakan dengan ThermalPrint, sehingga desain dicetak sama di setiap komputer. Lihat <a href="objects.html#fonts">Font</a>.</li>
+  <li><strong>Font komputer Anda.</strong> Teks label dapat menggunakan font yang terinstal di komputer Anda, ditemukan berdasarkan nama dengan kotak pencarian. Font yang dibuat hanya untuk sistem tulisan lain tidak disertakan.</li>
+  <li><strong>Pilih font.</strong> Tombol font objek teks membuka jendela yang menampilkan nama setiap font dalam font itu sendiri, terbuka pada font teks saat ini, dan tertutup saat Anda memilih salah satunya.</li>
+  <li><strong>Font terakhir Anda diingat.</strong> Teks baru dimulai dengan font yang terakhir Anda pilih, atau font bawaan sampai Anda memilihnya. <strong>Tebal</strong> menggunakan bentuk tebal font jika ada.</li>
+</ul>
+
+<h2 id="version-0-10-0">Versi 0.10.0</h2>
+<ul>
+  <li><strong>Pencetakan diputar.</strong> Pengaturan opsional di <strong>Penyiapan label</strong> Desainer Label: centang <strong>Putar 90° saat mencetak</strong> untuk mendesain label lebar dalam posisi menyamping, sehingga teks terbaca lurus saat Anda bekerja, dan label diputar 90° saat dicetak agar pas dengan stok label seperti yang dimuat. Spanduk di atas kanvas menyebutkannya, kartu <strong>Seperti dicetak</strong> menampilkan bagaimana label keluar dari printer, dan <strong>Putar ke arah lain</strong> memutarnya ke arah sebaliknya. Pencetakan, rangkaian bernomor, batch, lembar, dan ZPL diputar; ekspor PDF, PNG, dan SVG tidak. Lihat <a href="designer.html#rotated-printing">Pencetakan diputar</a>.</li>
+</ul>
+
+<h2 id="version-0-9-2">Versi 0.9.2</h2>
+<ul>
+  <li><strong>0.9.1 untuk Debian dan Ubuntu.</strong> Perubahan 0.9.1 di bawah tidak sampai ke repositori APT; 0.9.2 membawanya ke sana. Tidak ada hal lain yang berubah di aplikasi. Tangkapan layar di manual ini menampilkan bilah judul baru.</li>
+</ul>
+
+<h2 id="version-0-9-1">Versi 0.9.1</h2>
+<ul>
+  <li><strong>Bilah judul seperti aplikasi GNOME lainnya.</strong> Nama aplikasi dan menu utama (<strong>☰</strong>) berada di atas bilah samping, nama area tempat Anda berada ditengahkan di atas ruang kerja, dan tombol jendela kecil dan bulat. Lihat <a href="workspace.html#the-window-at-a-glance">Sekilas tentang jendela</a>.</li>
+  <li><strong>Terang dan gelap mengikuti sistem Anda.</strong> Pilihan Tampilan dihapus dari menu utama: ThermalPrint selalu terang atau gelap seperti desktop Anda. Lihat <a href="workspace.html#themes">Mode terang dan gelap</a>.</li>
+</ul>
+
+<h2 id="version-0-9-0">Versi 0.9.0</h2>
+<ul>
+  <li><strong>Cetak label secara otomatis.</strong> Opsi baru di bawah <strong>Pantau folder</strong>, <strong>nonaktif secara bawaan dan diingat</strong>, mencetak sendiri label satu halaman yang potongannya tidak perlu ditinjau saat label masuk ke folder pantauan. Masing-masing menunggu 5 detik dengan tombol <strong>Batal</strong>, tombol <strong>Jeda cetak otomatis</strong> menghentikan semuanya, <strong>Maksimum per menit</strong> membatasi lonjakan, <strong>Hanya file bernama</strong> menyaring berdasarkan nama, setiap file dicetak sekali, dan kegagalan menjeda pencetakan otomatis dengan sebuah pesan. Pertama kali Anda mengaktifkannya, peringatan menjelaskan risikonya dan menyarankan folder yang hanya digunakan untuk label. Lihat <a href="automation.html#printing-automatically">Mencetak label secara otomatis</a>.</li>
+  <li><strong>Area cetak menjelaskan dirinya sendiri.</strong> Saat <em>Tampilkan area cetak</em> tidak memiliki apa pun untuk diarsir, catatan singkat menjelaskan alasannya, misalnya bahwa driver printer tidak melaporkan batas yang tidak dapat dicetak, yang umum untuk printer termal.</li>
+  <li><strong>Margin aman.</strong> <strong>Tampilan → Margin aman</strong> (juga di Pusat Cetak) menjaga isi pada jarak tertentu dari tepi, dari 0 hingga 10 mm, dan diingat untuk setiap printer. Margin ini diarsir di kanvas dan objek di dalamnya ditandai, bahkan saat driver tidak melaporkan batas. Lihat <a href="designer.html#safe-margin">Margin aman</a>. Arsirannya juga lebih kuat.</li>
+</ul>
+
+<h2 id="version-0-8-0">Versi 0.8.0</h2>
+<ul>
+  <li><strong>Logo di tengah kode QR.</strong> Pilih kode QR, tekan <strong>Tambah logo…</strong> di bawah <strong>Logo di tengah</strong>, dan pilih gambar atau salah satu logo tersimpan Anda. Kode beralih ke koreksi kesalahan tertinggi dan tidak pernah lebih kecil dari 37 × 37 kotak, dan kotak kosong untuk logo dibatasi hingga 30 % dari lebar kode, yang diperiksa dengan mendekode kode yang dirender dalam tes aplikasi. Catatan merah menyebutkan seberapa lebar kode harus dibuat agar logo dapat dipindai, dan kode yang terlalu kecil untuk logo ditolak alih-alih dicetak tidak terbaca. Lihat <a href="objects.html#a-logo-in-the-middle">Logo di tengah</a>.</li>
+</ul>
+
+<h2 id="version-0-7-2">Versi 0.7.2</h2>
+<ul>
+  <li><strong>Aplikasi selalu terbuka di Beranda.</strong> Versi 0.7.0 langsung melompat ke Impor &amp; Konversi saat antrean tersimpan sedang menunggu. Kini Beranda selalu yang pertama, dan kartu <strong>Pulihkan antrean terakhir Anda?</strong> muncul di sana dengan tombol besar <strong>Pulihkan</strong> dan <strong>Buang</strong>. Lihat <a href="import.html#keeping-the-queue-between-sessions">Menyimpan antrean antarsesi</a>.</li>
+</ul>
+
+<h2 id="version-0-7-1">Versi 0.7.1</h2>
+<ul>
+  <li><strong>Layar Beranda yang lebih modern dan lebih besar.</strong> Dua kartu awal lebih besar dan berfungsi sebagai tombol di seluruh lebarnya, dengan tombol berwarna yang tinggi dan panah. Templat berupa ubin ikon besar, dokumen terbaru berupa baris yang dapat diklik, dan printer berupa chip status di kanan atas. Lihat <a href="workspace.html#the-home-screen">Layar Beranda</a>.</li>
+  <li><strong>Tombol Cetak di samping pratinjau.</strong> Baris baru di atas pratinjau memiliki <strong>sebelumnya / berikutnya</strong> dengan penghitung <em>Label 2 dari 5</em>, kotak centang <strong>Sudah ditinjau</strong>, dan tombol hijau <strong>Cetak</strong> dengan ikon printer, sehingga Anda tidak lagi menggulir ke bagian bawah bilah samping. Saat Cetak tidak tersedia, arahkan penunjuk ke tombol itu untuk membaca alasannya. Fungsinya sama dengan <strong>Cetak label</strong> di bilah samping dan <kbd>Ctrl</kbd>+<kbd>P</kbd>. Lihat <a href="import.html#the-preview">Pratinjau</a>.</li>
+</ul>
+
+<h2 id="version-0-7-0">Versi 0.7.0</h2>
+<h3>Folder pantauan</h3>
+<ul>
+  <li><strong>Indikator Memantau yang terlihat.</strong> Titik hijau, kata Memantau, dan nama folder tetap di bagian atas bilah samping selama pemantauan aktif. Jika folder tidak dapat dibaca, pesan merah menjelaskan alasannya, pemantauan terus mencoba, dan <strong>Aktifkan pemantauan lagi</strong> memulainya kembali. Lihat <a href="automation.html#watching-a-folder">Memantau folder</a>.</li>
+  <li><strong>Urungkan untuk Processed.</strong> Setelah label dipindahkan, tombol <strong>Urungkan</strong> ditawarkan selama 12 detik, dan <strong>Tambah dari Processed…</strong> mengembalikan label lama mana pun.</li>
+  <li><strong>Printer untuk label yang dipantau.</strong> Pilih satu printer untuk label dari folder pantauan; aplikasi beralih ke printer itu secara otomatis.</li>
+</ul>
+<h3>Antrean cetak</h3>
+<ul>
+  <li><strong>Thumbnail</strong> untuk setiap label dalam antrean, dan <kbd>Alt</kbd>+<kbd>←</kbd> / <kbd>Alt</kbd>+<kbd>→</kbd> untuk berpindah antarlabel. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> mencetak label saat ini dan menampilkan label berikutnya. Lihat <a href="import.html#the-print-queue">Antrean cetak</a>.</li>
+  <li><strong>Antrean diingat.</strong> Setelah aplikasi dimulai ulang atau mogok, Anda dapat <strong>Memulihkan</strong> atau <strong>Membuang</strong> antrean.</li>
+  <li><strong>Lanjutkan jika label gagal</strong> memungkinkan Cetak semua melewati label yang gagal dan melanjutkan, dan <strong>Lewati peninjauan untuk potongan otomatis</strong> menghapus waktu tunggu peninjauan untuk tata letak yang Anda percayai.</li>
+  <li>Ringkasan <strong>Akan dicetak</strong>: salinan, ukuran, printer, dan resolusi ditampilkan tepat sebelum tombol Cetak.</li>
+</ul>
+<h3>Pesan dan memulai</h3>
+<ul>
+  <li><strong>Pesan yang tetap ada.</strong> Hasil dan kesalahan muncul di kotak pesan selama beberapa detik, dan tombol <strong>Pesan</strong> di samping bilah status mencantumkan 30 pesan terakhir. Lihat <a href="workspace.html">Ruang kerja</a>.</li>
+  <li><strong>Bersiap mencetak.</strong> Pengguna baru melihat daftar periksa singkat di Beranda sampai printer dan media dipilih.</li>
+  <li><strong>Setiap teks layar diterjemahkan.</strong> Sebuah tes kini gagal jika label baru tidak memiliki terjemahan bahasa Spanyol, Jerman, atau Prancis.</li>
+</ul>
+
+<h2 id="version-0-6-3">Versi 0.6.3</h2>
+<ul>
+  <li><strong>Pindahkan label yang sudah dicetak ke folder Processed.</strong> Kotak centang baru di bawah Pantau folder memindahkan setiap label yang Anda cetak dari folder pantauan ke subfolder <code>Processed</code> dan mengeluarkannya dari antrean, lalu menampilkan label berikutnya. Opsi ini nonaktif secara bawaan. Lihat <a href="automation.html">Otomatisasi</a>.</li>
+  <li><strong>Lebih sedikit label yang terlewat.</strong> Folder pantauan tidak lagi mengabaikan file baru yang memakai ulang nama file yang Anda impor sebelumnya, dan mampu menangani folder yang sangat besar.</li>
+</ul>
+
+<h2 id="version-0-6-2">Versi 0.6.2</h2>
+<ul>
+  <li><strong>Pratinjau label tersimpan di pengelola file Anda.</strong> Paket Debian dan Fedora kini menyertakan pembuat thumbnail, sehingga file <code>.thermalprint</code> menampilkan gambar label alih-alih ikon umum. Pengelola file menjalankan <code>thermalprint --thumbnail</code> untuk Anda; perintah ini menggambar label tanpa membuka jendela. Thumbnail muncul setelah paket diperbarui dan pengelola file dimulai ulang. Lihat <a href="install.html#opening-saved-designs-by-double-click">Membuka desain tersimpan</a>.</li>
+  <li><strong>Perbaikan ikon untuk Snap.</strong> <a href="snap.html#saved-designs-and-double-click-opening">Pembantu pendaftaran</a> kini juga menyalin ikon file ke folder tema ikon Anda saat ini, yang memperbaiki tema seperti Zorin yang menampilkan ikon umum. Jalankan sekali lagi setelah memperbarui.</li>
+  <li><strong>Berfungsi dengan printer biasa.</strong> Dokumentasi dan deskripsi toko kini menyatakan bahwa, meskipun ThermalPrint dibuat untuk printer termal, aplikasi ini juga berfungsi dengan printer laser dan inkjet (lihat <a href="glossary.html#frequently-asked-questions">FAQ</a>).</li>
+</ul>
+
+<h2 id="version-0-6-1">Versi 0.6.1</h2>
+<ul>
+  <li><strong>Tombol hapus.</strong> Tombol hapus di daftar buku alamat, logo, dan templat kini berupa ikon tempat sampah. Setiap tombol ikon juga memiliki nama yang dapat diakses untuk pembaca layar.</li>
+  <li><strong>Simbol dalam mode gelap.</strong> Pratinjau simbol dan logo berada di atas latar putih sehingga terlihat di tema gelap.</li>
+  <li><strong>Ikon file.</strong> File <code>.thermalprint</code> yang disimpan menampilkan ikon ThermalPrint di pengelola file. Pengguna Snap menjalankan <a href="snap.html#saved-designs-and-double-click-opening">pembantu pendaftaran</a> sekali lagi setelah memperbarui.</li>
+</ul>
+
+<h2 id="version-0-6-0">Versi 0.6.0</h2>
+<h3>Mengatur dan memeriksa desain</h3>
+<table>
+  <tr><th>Alat</th><th>Cara kerjanya</th><th>Baca lebih lanjut</th></tr>
+  <tr><td>Ratakan, distribusikan, tengahkan</td><td>Pilih beberapa objek dengan <kbd>Shift</kbd>+klik dan gunakan tombol ikon di panel properti. Distribusikan membuat jarak sama di antara tiga objek atau lebih; dua objek terluar tetap di tempat.</td><td><a href="designer.html#the-properties-panel">Panel properti</a></td></tr>
+  <tr><td>Putar 90°, balik, kunci</td><td>Tombol pada satu objek. Balik mencerminkan objek sebelum diputar. Objek yang dikunci tidak dapat dipindahkan, diubah ukurannya, diputar, digeser, atau dihapus dari kanvas.</td><td><a href="objects.html">Objek</a></td></tr>
+  <tr><td>Menggeser dengan tombol panah</td><td>Tombol panah memindahkan pilihan 0,1 mm; <kbd>Shift</kbd>+panah memindahkannya 1 mm.</td><td><a href="workspace.html#keyboard-shortcuts">Pintasan</a></td></tr>
+  <tr><td>Panduan pintar dan ukuran grid</td><td>Saat Anda menyeret, objek menempel ke tepi dan tengah objek lain serta label; garis magenta menunjukkan kecocokan. Jarak grid diatur di Penyiapan label.</td><td><a href="designer.html#working-on-the-canvas">Bekerja di kanvas</a></td></tr>
+  <tr><td>Area cetak</td><td>Batas printer yang tidak dapat dicetak, dibaca dari drivernya, diarsir kuning tua, dan objek yang menjangkaunya disebutkan di bilah status.</td><td><a href="designer.html#the-printable-area">Area cetak</a></td></tr>
+</table>
+
+<h3>Teks, gambar, dan kode</h3>
+<table>
+  <tr><th>Alat</th><th>Cara kerjanya</th><th>Baca lebih lanjut</th></tr>
+  <tr><td>Bungkus, perkecil agar muat, jarak baris, miring, terbalik</td><td>Pengaturan teks: pembungkusan memutus baris di spasi; perkecil membuat teks lebih kecil sampai muat di kotak; terbalik menggambar huruf putih di kotak hitam.</td><td><a href="objects.html#text">Teks</a></td></tr>
+  <tr><td>Teks melengkung</td><td>Tulisan mengikuti busur alih-alih garis lurus: atur radius serta sudut awal dan akhir. Teks ditengahkan di busur dan mengecil agar muat, begitulah kata-kata melingkari tepi label bulat.</td><td><a href="objects.html#curved-text">Teks melengkung</a></td></tr>
+  <tr><td>Font Anda sendiri</td><td>Tombol <strong>T</strong> di samping daftar font menyalin file <code>.ttf</code> atau <code>.otf</code> ke ThermalPrint. Desain hanya menyimpan nama font.</td><td><a href="objects.html#text">Teks</a></td></tr>
+  <tr><td>Mode gambar</td><td>Asli, hitam putih di sekitar ambang, atau dithering (difusi kesalahan mempertahankan gradasi foto). Kontras dan pembalikan diterapkan terlebih dahulu.</td><td><a href="objects.html#images-and-logos">Gambar dan logo</a></td></tr>
+  <tr><td>Teks barcode dan digit periksa</td><td>Pilih ukuran teks yang dapat dibaca atau taruh di atas batang. Untuk EAN-13, EAN-8, dan UPC-A, masukkan angka tanpa digit terakhir dan digit periksa ditambahkan.</td><td><a href="objects.html#barcodes">Barcode</a></td></tr>
+  <tr><td>Koreksi kesalahan QR dan penyusun isi</td><td>Pilih Rendah, Sedang, Kuartil, atau Tinggi, dan isi formulir untuk situs web, Wi-Fi, kartu kontak, email, atau nomor telepon.</td><td><a href="objects.html#qr-codes">Kode QR</a></td></tr>
+  <tr><td>GS1-128, GS1 Data Matrix, bantuan SSCC</td><td>Ketik data GS1 seperti <code>(01)09506000134352(10)LOT7</code>. Setiap pengenal diperiksa dan digit periksa yang hilang ditambahkan.</td><td><a href="barcodes.html#gs1-barcodes">Barcode GS1</a></td></tr>
+  <tr><td>Format tanggal dan serial berpadding</td><td><code>${date:%d/%m/%Y}</code> dan <code>${serial:4}</code> (misalnya <code>0007</code>).</td><td><a href="objects.html#dynamic-text-date-and-serial-number">Teks dinamis</a></td></tr>
+</table>
+
+<h3>Pencetakan</h3>
+<table>
+  <tr><th>Alat</th><th>Cara kerjanya</th><th>Baca lebih lanjut</th></tr>
+  <tr><td>Rentang nomor</td><td><strong>File → Cetak rentang nomor…</strong>: nomor pertama, langkah, dan jumlah. Semua label digambar terlebih dahulu, sehingga tidak ada yang dicetak jika salah satunya buruk.</td><td><a href="designer.html#numbered-runs-and-sheets">Rangkaian bernomor dan lembar</a></td></tr>
+  <tr><td>Label pada lembar</td><td><strong>File → Cetak pada lembar…</strong>: grid label pada A4 atau Letter, untuk dicetak atau disimpan sebagai PDF.</td><td><a href="designer.html#numbered-runs-and-sheets">Rangkaian bernomor dan lembar</a></td></tr>
+  <tr><td>Label panjang otomatis</td><td>Untuk gulungan kontinu: panjang cetakan mengikuti objek terbawah ditambah margin bawah.</td><td><a href="designer.html#labels-with-no-fixed-length">Label tanpa panjang tetap</a></td></tr>
+</table>
+
+<h3>Menggunakan kembali pekerjaan Anda</h3>
+<table>
+  <tr><th>Alat</th><th>Cara kerjanya</th><th>Baca lebih lanjut</th></tr>
+  <tr><td>Simpan sebagai templat, galeri templat</td><td><strong>File → Simpan sebagai templat…</strong> menyimpan desain; galeri menampilkan templat bawaan dan tersimpan sebagai pratinjau.</td><td><a href="designer.html#the-template-gallery">Galeri templat</a></td></tr>
+  <tr><td>Simbol dan logo tersimpan</td><td>Simbol pengiriman siap pakai, dan gambar yang Anda simpan dengan <strong>Simpan sebagai logo</strong>.</td><td><a href="objects.html#symbols-and-logos">Simbol dan logo</a></td></tr>
+  <tr><td>Buku alamat</td><td>Simpan objek teks dengan nama baris pertamanya, lalu tambahkan ke label mana pun dari palet.</td><td><a href="objects.html#address-book">Buku alamat</a></td></tr>
+  <tr><td>Salinan pemulihan</td><td>Perubahan yang belum disimpan disimpan dan ditawarkan kembali setelah aplikasi keluar secara tak terduga.</td><td><a href="designer.html#if-the-app-closes-unexpectedly">Jika aplikasi tertutup secara tak terduga</a></td></tr>
+</table>
+
+<div class="callout note"><p>Dua ide yang belum ada di aplikasi: membaca kembali barcode untuk mengujinya, dan mengubah label PDF impor menjadi desain yang dapat diedit. ThermalPrint mencetak apa yang Anda desain dan apa yang Anda impor, tetapi tidak memindai barcode dan menyimpan label impor sebagai gambar.</p></div>
