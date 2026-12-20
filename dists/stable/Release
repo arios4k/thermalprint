@@ -2,19 +2,19 @@ Origin: ThermalPrint
 Label: ThermalPrint
 Suite: stable
 Codename: stable
-Date: Sun, 20 Dec 2026 01:40:56 UTC
+Date: Sun, 20 Dec 2026 10:43:32 UTC
 Architectures: amd64
 Components: main
 Description: ThermalPrint APT repository
 MD5Sum:
- 9bc571157f310da51f980d835b1eb18c 844 main/binary-amd64/Packages
- 0b0e9fb99f964e359979754c5f019e7b 560 main/binary-amd64/Packages.gz
+ 0129bc669b1915aa05e9ebf41ba20f9b 844 main/binary-amd64/Packages
+ 4efc51bfb9f4340f864b1bbf676bcb97 563 main/binary-amd64/Packages.gz
  9230664d81f9a1f816ef0822bc532106 134 main/binary-amd64/Release
 SHA1:
- 2066eb8788f9fe9e4b6d4dcdde397decc422b65a 844 main/binary-amd64/Packages
- 3f0e101a8c5feeac5927fa2521584705373ee0b0 560 main/binary-amd64/Packages.gz
+ 4d4352970d2f96d4835cdc94296dd52c2da0cd67 844 main/binary-amd64/Packages
+ 85802044601dc93ef3b4f48528b90658d8bc3029 563 main/binary-amd64/Packages.gz
  30a256550a6f6850587689acafd8d74ee66735b6 134 main/binary-amd64/Release
 SHA256:
- a12d870d67809174597bdc19d398dd74ccf4668e886c20c1cc8d1b06b0f65135 844 main/binary-amd64/Packages
- b7bcb8fc7e3a5a6be97d06699a7529458cd90a4f16501ebe672be165457156fc 560 main/binary-amd64/Packages.gz
+ 42f69ad54d418c68d93dfb3e70bf15b0ef03d07a698ae9ad607a8e018e7a055a 844 main/binary-amd64/Packages
+ ee1bb0b47ccf0cefe23a4d3866e2d77f8f0862e89c753f1eb3d6bc507d50b9ea 563 main/binary-amd64/Packages.gz
  57b90879fd1d7762a531e013981642892fba51f3007598e75f29cfd09bfeb169 134 main/binary-amd64/Release
