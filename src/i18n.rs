@@ -4139,6 +4139,70 @@ const ES: &[(&str, &str)] = &[
         "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
         "Para salir más tarde, elige Salir en el menú de la bandeja o en el menú principal. Puedes desactivar la impresión en segundo plano en Importar y convertir, en la pestaña Automatización.",
     ),
+    (
+        "Your {name} sign-in has run out. Open AI settings and press Connect next to {name}.",
+        "Tu sesión de {name} ha caducado. Abre los ajustes de IA y pulsa Conectar junto a {name}.",
+    ),
+    ("Added a picture", "Imagen añadida"),
+    ("Connecting your services…", "Conectando tus servicios…"),
+    ("Adding the picture…", "Añadiendo la imagen…"),
+    ("Your AI", "Tu IA"),
+    ("Connected services", "Servicios conectados"),
+    ("Using {service}…", "Usando {service}…"),
+    (
+        "Let the AI use your other apps while it works on labels, with every AI you set up. It uses a service only when you ask for it.",
+        "Deja que la IA use tus otras aplicaciones mientras trabaja en etiquetas, con cualquier IA que configures. Solo usa un servicio cuando se lo pides.",
+    ),
+    ("Signing in…", "Iniciando sesión…"),
+    ("✓ Connected", "✓ Conectado"),
+    ("Connected, turned off", "Conectado, desactivado"),
+    ("Not connected", "No conectado"),
+    ("Remove this service", "Quitar este servicio"),
+    ("Sign out", "Cerrar sesión"),
+    (
+        "Forget the sign-in on this computer",
+        "Olvidar la sesión en este equipo",
+    ),
+    ("Use with AI", "Usar con la IA"),
+    ("Sign in in your browser", "Inicia sesión en tu navegador"),
+    (
+        "Finish signing in in your browser, then come back here.",
+        "Termina de iniciar sesión en tu navegador y vuelve aquí.",
+    ),
+    ("Open the page again", "Abrir la página de nuevo"),
+    ("Add a service", "Añadir un servicio"),
+    (
+        "Services are reached straight from this computer, under your own account, and only while they're connected. Sign-ins are kept in your system's password store.",
+        "Los servicios se contactan directamente desde este equipo, con tu propia cuenta, y solo mientras estén conectados. Las sesiones se guardan en el almacén de contraseñas del sistema.",
+    ),
+    (
+        "Any service that offers an MCP server on the web. Its website gives the address, which often ends in /mcp.",
+        "Cualquier servicio que ofrezca un servidor MCP en la web. Su sitio web indica la dirección, que suele terminar en /mcp.",
+    ),
+    ("Such as My Shop", "Por ejemplo, Mi tienda"),
+    ("Key (optional)", "Clave (opcional)"),
+    (
+        "Only if the service gave you one",
+        "Solo si el servicio te dio una",
+    ),
+    ("Add and connect", "Añadir y conectar"),
+    (
+        "Enter the server's address, starting with https://",
+        "Escribe la dirección del servidor, empezando por https://",
+    ),
+    (
+        "✓ {name} is connected. Ask the AI to use it, such as \"put my {name} logo on this label\".",
+        "✓ {name} está conectado. Pide a la IA que lo use, por ejemplo: \"pon mi logo de {name} en esta etiqueta\".",
+    ),
+    (
+        "✓ {name} is connected with your key.",
+        "✓ {name} está conectado con tu clave.",
+    ),
+    (
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
+        "Busca tus diseños de Canva y ponlos en etiquetas, o deja que la IA cree diseños nuevos en tu cuenta de Canva. Funciona con una cuenta gratuita de Canva.",
+    ),
+    ("My Shop", "Mi tienda"),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -8008,6 +8072,73 @@ const DE: &[(&str, &str)] = &[
         "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
         "Zum Beenden wähle später Beenden im Menü des Infobereichs oder im Hauptmenü. Das Drucken im Hintergrund schaltest du unter Importieren auf dem Tab Automatisierung aus.",
     ),
+    (
+        "Your {name} sign-in has run out. Open AI settings and press Connect next to {name}.",
+        "Deine Anmeldung bei {name} ist abgelaufen. Öffne die KI-Einstellungen und klicke neben {name} auf Verbinden.",
+    ),
+    ("Added a picture", "Bild hinzugefügt"),
+    (
+        "Connecting your services…",
+        "Deine Dienste werden verbunden…",
+    ),
+    ("Adding the picture…", "Bild wird hinzugefügt…"),
+    ("Your AI", "Deine KI"),
+    ("Connected services", "Verbundene Dienste"),
+    ("Using {service}…", "{service} wird verwendet…"),
+    (
+        "Let the AI use your other apps while it works on labels, with every AI you set up. It uses a service only when you ask for it.",
+        "Lass die KI beim Gestalten von Etiketten deine anderen Apps nutzen, mit jeder eingerichteten KI. Sie nutzt einen Dienst nur, wenn du sie darum bittest.",
+    ),
+    ("Signing in…", "Anmeldung läuft…"),
+    ("✓ Connected", "✓ Verbunden"),
+    ("Connected, turned off", "Verbunden, ausgeschaltet"),
+    ("Not connected", "Nicht verbunden"),
+    ("Remove this service", "Diesen Dienst entfernen"),
+    ("Sign out", "Abmelden"),
+    (
+        "Forget the sign-in on this computer",
+        "Anmeldung auf diesem Computer vergessen",
+    ),
+    ("Use with AI", "Mit KI verwenden"),
+    ("Sign in in your browser", "Im Browser anmelden"),
+    (
+        "Finish signing in in your browser, then come back here.",
+        "Schließe die Anmeldung im Browser ab und kehre dann hierher zurück.",
+    ),
+    ("Open the page again", "Seite erneut öffnen"),
+    ("Add a service", "Dienst hinzufügen"),
+    (
+        "Services are reached straight from this computer, under your own account, and only while they're connected. Sign-ins are kept in your system's password store.",
+        "Dienste werden direkt von diesem Computer aus mit deinem eigenen Konto erreicht, und nur solange sie verbunden sind. Anmeldungen werden im Passwortspeicher deines Systems aufbewahrt.",
+    ),
+    (
+        "Any service that offers an MCP server on the web. Its website gives the address, which often ends in /mcp.",
+        "Jeder Dienst, der einen MCP-Server im Web anbietet. Seine Website nennt die Adresse, die oft auf /mcp endet.",
+    ),
+    ("Such as My Shop", "Zum Beispiel Mein Shop"),
+    ("Key (optional)", "Schlüssel (optional)"),
+    (
+        "Only if the service gave you one",
+        "Nur, wenn der Dienst dir einen gegeben hat",
+    ),
+    ("Add and connect", "Hinzufügen und verbinden"),
+    (
+        "Enter the server's address, starting with https://",
+        "Gib die Adresse des Servers ein, beginnend mit https://",
+    ),
+    (
+        "✓ {name} is connected. Ask the AI to use it, such as \"put my {name} logo on this label\".",
+        "✓ {name} ist verbunden. Bitte die KI, es zu nutzen, etwa: \"setz mein {name}-Logo auf dieses Etikett\".",
+    ),
+    (
+        "✓ {name} is connected with your key.",
+        "✓ {name} ist mit deinem Schlüssel verbunden.",
+    ),
+    (
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
+        "Finde deine Canva-Designs und setze sie auf Etiketten, oder lass die KI neue Designs in deinem Canva-Konto erstellen. Funktioniert mit einem kostenlosen Canva-Konto.",
+    ),
+    ("My Shop", "Mein Shop"),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -11964,6 +12095,70 @@ const FR: &[(&str, &str)] = &[
         "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
         "Pour quitter plus tard, choisissez Quitter dans le menu de la zone de notification ou dans le menu principal. Vous pouvez désactiver l’impression en arrière-plan dans Importer et convertir, onglet Automatisation.",
     ),
+    (
+        "Your {name} sign-in has run out. Open AI settings and press Connect next to {name}.",
+        "Votre connexion à {name} a expiré. Ouvrez les réglages de l'IA et cliquez sur Connecter à côté de {name}.",
+    ),
+    ("Added a picture", "Image ajoutée"),
+    ("Connecting your services…", "Connexion à vos services…"),
+    ("Adding the picture…", "Ajout de l'image…"),
+    ("Your AI", "Votre IA"),
+    ("Connected services", "Services connectés"),
+    ("Using {service}…", "Utilisation de {service}…"),
+    (
+        "Let the AI use your other apps while it works on labels, with every AI you set up. It uses a service only when you ask for it.",
+        "Laissez l'IA utiliser vos autres applications pendant qu'elle travaille sur les étiquettes, avec chaque IA configurée. Elle n'utilise un service que si vous le demandez.",
+    ),
+    ("Signing in…", "Connexion en cours…"),
+    ("✓ Connected", "✓ Connecté"),
+    ("Connected, turned off", "Connecté, désactivé"),
+    ("Not connected", "Non connecté"),
+    ("Remove this service", "Retirer ce service"),
+    ("Sign out", "Se déconnecter"),
+    (
+        "Forget the sign-in on this computer",
+        "Oublier la connexion sur cet ordinateur",
+    ),
+    ("Use with AI", "Utiliser avec l'IA"),
+    ("Sign in in your browser", "Se connecter dans le navigateur"),
+    (
+        "Finish signing in in your browser, then come back here.",
+        "Terminez la connexion dans votre navigateur, puis revenez ici.",
+    ),
+    ("Open the page again", "Rouvrir la page"),
+    ("Add a service", "Ajouter un service"),
+    (
+        "Services are reached straight from this computer, under your own account, and only while they're connected. Sign-ins are kept in your system's password store.",
+        "Les services sont contactés directement depuis cet ordinateur, avec votre propre compte, et seulement tant qu'ils sont connectés. Les connexions sont conservées dans le trousseau de votre système.",
+    ),
+    (
+        "Any service that offers an MCP server on the web. Its website gives the address, which often ends in /mcp.",
+        "Tout service qui propose un serveur MCP sur le web. Son site indique l'adresse, qui se termine souvent par /mcp.",
+    ),
+    ("Such as My Shop", "Par exemple Ma boutique"),
+    ("Key (optional)", "Clé (facultative)"),
+    (
+        "Only if the service gave you one",
+        "Seulement si le service vous en a donné une",
+    ),
+    ("Add and connect", "Ajouter et connecter"),
+    (
+        "Enter the server's address, starting with https://",
+        "Saisissez l'adresse du serveur, commençant par https://",
+    ),
+    (
+        "✓ {name} is connected. Ask the AI to use it, such as \"put my {name} logo on this label\".",
+        "✓ {name} est connecté. Demandez à l'IA de l'utiliser, par exemple : \"mets mon logo {name} sur cette étiquette\".",
+    ),
+    (
+        "✓ {name} is connected with your key.",
+        "✓ {name} est connecté avec votre clé.",
+    ),
+    (
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
+        "Retrouvez vos créations Canva et placez-les sur des étiquettes, ou laissez l'IA créer de nouveaux designs dans votre compte Canva. Fonctionne avec un compte Canva gratuit.",
+    ),
+    ("My Shop", "Ma boutique"),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -15876,6 +16071,70 @@ const PT: &[(&str, &str)] = &[
         "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
         "Para sair depois, escolha Sair no menu da bandeja ou no menu principal. Você pode desativar a impressão em segundo plano em Importar e converter, na aba Automação.",
     ),
+    (
+        "Your {name} sign-in has run out. Open AI settings and press Connect next to {name}.",
+        "Sua sessão do {name} expirou. Abra as configurações de IA e clique em Conectar ao lado de {name}.",
+    ),
+    ("Added a picture", "Imagem adicionada"),
+    ("Connecting your services…", "Conectando seus serviços…"),
+    ("Adding the picture…", "Adicionando a imagem…"),
+    ("Your AI", "Sua IA"),
+    ("Connected services", "Serviços conectados"),
+    ("Using {service}…", "Usando {service}…"),
+    (
+        "Let the AI use your other apps while it works on labels, with every AI you set up. It uses a service only when you ask for it.",
+        "Deixe a IA usar seus outros aplicativos enquanto trabalha nas etiquetas, com qualquer IA que você configurar. Ela só usa um serviço quando você pede.",
+    ),
+    ("Signing in…", "Entrando…"),
+    ("✓ Connected", "✓ Conectado"),
+    ("Connected, turned off", "Conectado, desativado"),
+    ("Not connected", "Não conectado"),
+    ("Remove this service", "Remover este serviço"),
+    ("Sign out", "Sair"),
+    (
+        "Forget the sign-in on this computer",
+        "Esquecer o login neste computador",
+    ),
+    ("Use with AI", "Usar com a IA"),
+    ("Sign in in your browser", "Entrar no navegador"),
+    (
+        "Finish signing in in your browser, then come back here.",
+        "Termine de entrar no navegador e volte aqui.",
+    ),
+    ("Open the page again", "Abrir a página de novo"),
+    ("Add a service", "Adicionar um serviço"),
+    (
+        "Services are reached straight from this computer, under your own account, and only while they're connected. Sign-ins are kept in your system's password store.",
+        "Os serviços são acessados diretamente deste computador, com sua própria conta, e só enquanto estiverem conectados. Os logins ficam no armazenamento de senhas do sistema.",
+    ),
+    (
+        "Any service that offers an MCP server on the web. Its website gives the address, which often ends in /mcp.",
+        "Qualquer serviço que ofereça um servidor MCP na web. O site dele informa o endereço, que costuma terminar em /mcp.",
+    ),
+    ("Such as My Shop", "Por exemplo, Minha loja"),
+    ("Key (optional)", "Chave (opcional)"),
+    (
+        "Only if the service gave you one",
+        "Só se o serviço lhe deu uma",
+    ),
+    ("Add and connect", "Adicionar e conectar"),
+    (
+        "Enter the server's address, starting with https://",
+        "Digite o endereço do servidor, começando com https://",
+    ),
+    (
+        "✓ {name} is connected. Ask the AI to use it, such as \"put my {name} logo on this label\".",
+        "✓ {name} está conectado. Peça à IA para usá-lo, por exemplo: \"coloque meu logo do {name} nesta etiqueta\".",
+    ),
+    (
+        "✓ {name} is connected with your key.",
+        "✓ {name} está conectado com sua chave.",
+    ),
+    (
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
+        "Encontre seus designs do Canva e coloque-os em etiquetas, ou deixe a IA criar novos designs na sua conta do Canva. Funciona com uma conta gratuita do Canva.",
+    ),
+    ("My Shop", "Minha loja"),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -19830,6 +20089,70 @@ const IT: &[(&str, &str)] = &[
         "To quit later, choose Quit in the tray menu or in the main menu. You can turn background printing off in Import & Convert, on the Automation tab.",
         "Per uscire in seguito, scegli Esci nel menu dell’area di notifica o nel menu principale. Puoi disattivare la stampa in background in Importa e converti, nella scheda Automazione.",
     ),
+    (
+        "Your {name} sign-in has run out. Open AI settings and press Connect next to {name}.",
+        "L'accesso a {name} è scaduto. Apri le impostazioni IA e premi Connetti accanto a {name}.",
+    ),
+    ("Added a picture", "Immagine aggiunta"),
+    ("Connecting your services…", "Connessione ai tuoi servizi…"),
+    ("Adding the picture…", "Aggiunta dell'immagine…"),
+    ("Your AI", "La tua IA"),
+    ("Connected services", "Servizi collegati"),
+    ("Using {service}…", "Uso di {service}…"),
+    (
+        "Let the AI use your other apps while it works on labels, with every AI you set up. It uses a service only when you ask for it.",
+        "Lascia che l'IA usi le tue altre app mentre lavora alle etichette, con ogni IA che configuri. Usa un servizio solo quando glielo chiedi.",
+    ),
+    ("Signing in…", "Accesso in corso…"),
+    ("✓ Connected", "✓ Collegato"),
+    ("Connected, turned off", "Collegato, disattivato"),
+    ("Not connected", "Non collegato"),
+    ("Remove this service", "Rimuovi questo servizio"),
+    ("Sign out", "Esci"),
+    (
+        "Forget the sign-in on this computer",
+        "Dimentica l'accesso su questo computer",
+    ),
+    ("Use with AI", "Usa con l'IA"),
+    ("Sign in in your browser", "Accedi nel browser"),
+    (
+        "Finish signing in in your browser, then come back here.",
+        "Completa l'accesso nel browser, poi torna qui.",
+    ),
+    ("Open the page again", "Apri di nuovo la pagina"),
+    ("Add a service", "Aggiungi un servizio"),
+    (
+        "Services are reached straight from this computer, under your own account, and only while they're connected. Sign-ins are kept in your system's password store.",
+        "I servizi vengono raggiunti direttamente da questo computer, con il tuo account, e solo finché sono collegati. Gli accessi sono conservati nell'archivio password del sistema.",
+    ),
+    (
+        "Any service that offers an MCP server on the web. Its website gives the address, which often ends in /mcp.",
+        "Qualsiasi servizio che offre un server MCP sul web. Il suo sito indica l'indirizzo, che spesso termina con /mcp.",
+    ),
+    ("Such as My Shop", "Ad esempio Il mio negozio"),
+    ("Key (optional)", "Chiave (facoltativa)"),
+    (
+        "Only if the service gave you one",
+        "Solo se il servizio te ne ha data una",
+    ),
+    ("Add and connect", "Aggiungi e collega"),
+    (
+        "Enter the server's address, starting with https://",
+        "Inserisci l'indirizzo del server, che inizia con https://",
+    ),
+    (
+        "✓ {name} is connected. Ask the AI to use it, such as \"put my {name} logo on this label\".",
+        "✓ {name} è collegato. Chiedi all'IA di usarlo, ad esempio: \"metti il mio logo di {name} su questa etichetta\".",
+    ),
+    (
+        "✓ {name} is connected with your key.",
+        "✓ {name} è collegato con la tua chiave.",
+    ),
+    (
+        "Find your Canva designs and put them on labels, or let the AI make new designs in your Canva account. Works with a free Canva account.",
+        "Trova i tuoi design di Canva e mettili sulle etichette, oppure lascia che l'IA crei nuovi design nel tuo account Canva. Funziona con un account Canva gratuito.",
+    ),
+    ("My Shop", "Il mio negozio"),
 ];
 
 #[cfg(test)]

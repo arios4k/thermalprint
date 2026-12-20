@@ -4537,6 +4537,10 @@ impl eframe::App for ThermalPrint {
                     self.settings.ai_default = default;
                     self.persist();
                 }
+                if let Some(services) = self.designer.ai_services_request.take() {
+                    self.settings.ai_services = services;
+                    self.persist();
+                }
                 if let Some(cloud) = self.designer.ai_voice_request.take() {
                     self.settings.ai_voice_cloud = cloud;
                     self.persist();

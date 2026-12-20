@@ -9,6 +9,7 @@ pub mod command_line;
 pub mod keys;
 pub mod local_speech;
 pub mod provider;
+pub mod services;
 pub mod tools;
 pub mod voice;
 
@@ -331,7 +332,7 @@ How labels work:
 
 How to work:
 - Make the change the person asks for with as few tool calls as you can, then reply in one to three short sentences saying what you changed. Answer in the person's language.
-- Use add_objects for new content and update_object, move_objects, align_objects and delete_objects to change what is there. Use start_from_template only when the person asks for a new label.
+- Use add_objects for new content and add_image for a picture from an https address. Use update_object, move_objects, align_objects and delete_objects to change what is there. Use start_from_template only when the person asks for a new label.
 - Run check_barcodes after adding or changing barcodes and fix what it reports.
 - Locked objects belong to the person: leave them alone.
 - Never print unless the person asks you to print. Printing asks the person to confirm.

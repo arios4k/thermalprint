@@ -1,0 +1,55 @@
+<!--
+title: Connected services: Canva and more
+group: Start here
+summary: Connect Canva, or any other service with an MCP server, so the AI assistant can use it while it designs labels, with every AI you set up.
+-->
+<div class="callout spotlight"><p><strong>Put your Canva designs on labels by asking for them.</strong> Connect Canva once in AI settings, then ask the AI assistant, for example, <em>“put my Canva logo in the top left corner”</em> or <em>“find my Thank you sticker in Canva and make it fill this label”</em>. It works with every AI you set up, and with a free Canva account. New in version 1.5.0.</p></div>
+<p>A <strong>connected service</strong> is another app whose tools the AI may use while it works on your label. ThermalPrint talks to it through an MCP server, the same kind of connection Claude, ChatGPT, and other AI apps use. Canva comes built in. You can add other services that offer an MCP server on the web, and more built-in services may come in later versions.</p>
+{{figure:ai-services|AI settings on the Connected services tab, with Canva connected and a service called My Shop added but not connected yet|The Connected services tab in AI settings. Canva is connected; My Shop was added by its address and still needs Connect.}}
+
+<h2 id="connect-canva">Connect Canva</h2>
+<ol>
+  <li>Open the Label Designer and press <strong>Ask AI</strong>. If you haven't set up an AI yet, do that first: see <a href="ai-assistant.html#set-up">Set up your AI</a>.</li>
+  <li>Press <strong>⚙</strong> in the AI panel to open <strong>AI settings</strong>, then choose the <strong>Connected services</strong> tab.</li>
+  <li>Press <strong>Connect</strong> next to <strong>Canva</strong>. Your browser opens Canva's own sign-in page. Sign in to Canva and press <strong>Allow</strong>.</li>
+  <li>The browser says <strong>Connected</strong>. Go back to ThermalPrint: the Canva row says <strong>✓ Connected</strong>.</li>
+</ol>
+<p>That's all. Every AI you set up can now use Canva, whether it is an AI app on this computer (Claude Code, Codex, Antigravity CLI, GitHub Copilot) or an AI with an API key (Claude, OpenAI, Gemini, Grok, or a compatible service). There is nothing to set up inside each AI app.</p>
+<div class="callout note"><p><strong>Which Canva plan?</strong> Finding designs and exporting them works with a free Canva account. A few Canva features, such as filling brand templates, need a paid Canva plan; when one does, the AI tells you what Canva said.</p></div>
+
+<h2 id="use-canva">Use Canva from the chat</h2>
+<p>Ask in your own words. The AI finds the design in your Canva account, exports it as a picture at the size the label needs, and places it on the label with the new <strong>add image</strong> tool. Some ideas:</p>
+<ul>
+  <li><em>“Put my Canva logo in the top left corner, 20 mm wide.”</em></li>
+  <li><em>“Find my Thank you sticker design in Canva and make it fill this label, then print 20.”</em></li>
+  <li><em>“Make a simple black and white ‘Handmade with love’ badge in Canva and add it under the address.”</em></li>
+</ul>
+<p>As with every AI change, the picture appears on the canvas at once, <kbd>Ctrl</kbd>+<kbd>Z</kbd> takes it back, and nothing prints until you confirm.</p>
+<div class="callout tip"><p><strong>Thermal printers print black and white.</strong> Colors and photos are turned into fine dots (dithering), and logos and text can be made crisp instead: ask for <em>“crisp black and white”</em>, or select the picture and change it in the Properties panel. Simple, high-contrast designs made at the label's size look best.</p></div>
+
+<h2 id="add-service">Add another service</h2>
+<p>Any service that offers an MCP server on the web can be added. Its website gives the address, which often ends in <code>/mcp</code>.</p>
+<ol>
+  <li>On the <strong>Connected services</strong> tab, press <strong>Add a service</strong>.</li>
+  <li>Type a <strong>Name</strong> (it starts the names of the service's tools, so keep it short) and the <strong>Address</strong>, starting with <code>https://</code>.</li>
+  <li>If the service gave you a key, paste it in <strong>Key (optional)</strong>. Otherwise leave it empty.</li>
+  <li>Press <strong>Add and connect</strong>. Without a key, your browser opens the service's sign-in page, as for Canva.</li>
+</ol>
+<p>To stop the AI from using a service for a while, clear <strong>Use with AI</strong>. <strong>Sign out</strong> forgets the sign-in on this computer, and the bin button removes a service you added.</p>
+
+<h2 id="privacy">Privacy and what is sent</h2>
+<ul>
+  <li>ThermalPrint reaches a service straight from your computer, under your own account, and only while it is connected and turned on. Nothing goes through ThermalPrint's developer.</li>
+  <li>Sign-ins are kept in your system's password store (Windows Credential Manager, the macOS Keychain, or the Secret Service on Linux), never in the settings file.</li>
+  <li>The AI uses a service only when your request needs it. What it asks the service, and what the service answers, also goes to the AI you chose.</li>
+  <li>Without a connected service, ThermalPrint works fully on your computer, as before. MCP clients that start <code>thermalprint mcp</code> themselves, such as Claude Desktop, still get only ThermalPrint's own tools.</li>
+</ul>
+
+<h2 id="troubleshooting">If something goes wrong</h2>
+<ul>
+  <li><strong>“Your Canva sign-in has run out.”</strong> Open <strong>AI settings → Connected services</strong> and press <strong>Connect</strong> next to Canva again.</li>
+  <li><strong>The browser didn't open.</strong> Press <strong>Open the page again</strong> under the service. Signing in must finish within five minutes; press <strong>Cancel</strong> and <strong>Connect</strong> to start over.</li>
+  <li><strong>The AI says it couldn't download the picture.</strong> Export links from Canva work for a short time. Ask the AI to export the design again.</li>
+  <li><strong>An added service says it doesn't say how to sign in.</strong> The service may need a key instead: remove it and add it again with the key, or check its address.</li>
+  <li><strong>The AI doesn't use the service.</strong> Check that <strong>Use with AI</strong> is on, then name the service in your request, such as <em>“from Canva”</em>.</li>
+</ul>

@@ -1,8 +1,9 @@
-.TH THERMALPRINT\-MCP 1 2026-12-18 "ThermalPrint 1.4.4" "User Commands"
+.TH THERMALPRINT\-MCP 1 2026-12-20 "ThermalPrint 1.5.0" "User Commands"
 .SH NAME
 thermalprint\-mcp \- let AI apps print labels with ThermalPrint through the Model Context Protocol
 .SH SYNOPSIS
 .B thermalprint mcp
+.RB [ \-\-services ]
 .SH DESCRIPTION
 .B thermalprint mcp
 runs a Model Context Protocol (MCP) server, so AI apps on this computer, such as Claude
@@ -18,6 +19,15 @@ The server prints with the same settings and checks as the app and the
 .BR thermalprint (1)
 commands, and never changes the app's settings. AI apps usually ask before each tool runs;
 printing uses real labels, so read what a print tool will do before allowing it.
+.SH OPTIONS
+.TP
+.B \-\-services
+Also offer the tools of the services connected in the Label Designer's AI settings, such
+as Canva, by passing them on from the web. Their tool names start with the service's name,
+such as
+.BR canva__export\-design .
+The Label Designer's AI assistant starts the server this way for AI apps on this computer;
+without it, the server offers only ThermalPrint's own tools and reaches no network service.
 .SH TOOLS
 .TP
 .B list_printers

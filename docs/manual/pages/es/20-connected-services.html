@@ -1,0 +1,55 @@
+<!--
+title: Servicios conectados: Canva y más
+group: Start here
+summary: Conecte Canva, o cualquier otro servicio con un servidor MCP, para que el asistente de IA lo use mientras diseña etiquetas, con cualquier IA que configure.
+-->
+<div class="callout spotlight"><p><strong>Ponga sus diseños de Canva en etiquetas con solo pedirlo.</strong> Conecte Canva una vez en los ajustes de IA y pida al asistente de IA, por ejemplo, <em>“pon mi logo de Canva en la esquina superior izquierda”</em> o <em>“busca mi pegatina de Gracias en Canva y haz que ocupe toda la etiqueta”</em>. Funciona con cualquier IA que configure y con una cuenta gratuita de Canva. Novedad de la versión 1.5.0.</p></div>
+<p>Un <strong>servicio conectado</strong> es otra aplicación cuyas herramientas puede usar la IA mientras trabaja en su etiqueta. ThermalPrint se comunica con ella mediante un servidor MCP, el mismo tipo de conexión que usan Claude, ChatGPT y otras aplicaciones de IA. Canva viene incluido. Puede añadir otros servicios que ofrezcan un servidor MCP en la web, y versiones futuras pueden incluir más servicios.</p>
+{{figure:ai-services-es|Los ajustes de IA en la pestaña Servicios conectados, con Canva conectado y un servicio llamado Mi tienda añadido pero aún sin conectar|La pestaña Servicios conectados de los ajustes de IA. Canva está conectado; Mi tienda se añadió por su dirección y aún necesita Conectar.}}
+
+<h2 id="connect-canva">Conectar Canva</h2>
+<ol>
+  <li>Abra el Diseñador de etiquetas y pulse <strong>Pedir a la IA</strong>. Si aún no ha configurado una IA, hágalo primero: consulte <a href="ai-assistant.html#set-up">Configure su IA</a>.</li>
+  <li>Pulse <strong>⚙</strong> en el panel de IA para abrir los <strong>Ajustes de IA</strong> y elija la pestaña <strong>Servicios conectados</strong>.</li>
+  <li>Pulse <strong>Conectar</strong> junto a <strong>Canva</strong>. Su navegador abre la página de inicio de sesión de Canva. Inicie sesión en Canva y pulse <strong>Permitir</strong>.</li>
+  <li>El navegador dice <strong>Connected</strong>. Vuelva a ThermalPrint: la fila de Canva dice <strong>✓ Conectado</strong>.</li>
+</ol>
+<p>Eso es todo. Cualquier IA que configure puede usar Canva ahora, tanto si es una aplicación de IA en este equipo (Claude Code, Codex, Antigravity CLI, GitHub Copilot) como una IA con clave de API (Claude, OpenAI, Gemini, Grok o un servicio compatible). No hay nada que configurar dentro de cada aplicación de IA.</p>
+<div class="callout note"><p><strong>¿Qué plan de Canva?</strong> Buscar diseños y exportarlos funciona con una cuenta gratuita de Canva. Algunas funciones de Canva, como rellenar plantillas de marca, necesitan un plan de pago; cuando es así, la IA le dice lo que respondió Canva.</p></div>
+
+<h2 id="use-canva">Usar Canva desde el chat</h2>
+<p>Pídalo con sus propias palabras. La IA busca el diseño en su cuenta de Canva, lo exporta como imagen al tamaño que necesita la etiqueta y lo coloca en ella con la nueva herramienta <strong>añadir imagen</strong>. Algunas ideas:</p>
+<ul>
+  <li><em>“Pon mi logo de Canva en la esquina superior izquierda, de 20 mm de ancho.”</em></li>
+  <li><em>“Busca mi diseño de pegatina de Gracias en Canva, haz que ocupe toda la etiqueta e imprime 20.”</em></li>
+  <li><em>“Crea en Canva una insignia sencilla en blanco y negro que diga ‘Hecho a mano con cariño’ y añádela debajo de la dirección.”</em></li>
+</ul>
+<p>Como con cualquier cambio de la IA, la imagen aparece en el lienzo al instante, <kbd>Ctrl</kbd>+<kbd>Z</kbd> la deshace y nada se imprime hasta que usted lo confirme.</p>
+<div class="callout tip"><p><strong>Las impresoras térmicas imprimen en blanco y negro.</strong> Los colores y las fotos se convierten en puntos finos (tramado), y los logos y el texto pueden quedar nítidos: pida <em>“blanco y negro nítido”</em>, o seleccione la imagen y cámbiela en el panel Propiedades. Los diseños sencillos, con mucho contraste y hechos al tamaño de la etiqueta, son los que mejor quedan.</p></div>
+
+<h2 id="add-service">Añadir otro servicio</h2>
+<p>Se puede añadir cualquier servicio que ofrezca un servidor MCP en la web. Su sitio web indica la dirección, que suele terminar en <code>/mcp</code>.</p>
+<ol>
+  <li>En la pestaña <strong>Servicios conectados</strong>, pulse <strong>Añadir un servicio</strong>.</li>
+  <li>Escriba un <strong>Nombre</strong> (inicia los nombres de las herramientas del servicio, así que conviene que sea corto) y la <strong>Dirección</strong>, que empieza por <code>https://</code>.</li>
+  <li>Si el servicio le dio una clave, péguela en <strong>Clave (opcional)</strong>. Si no, déjelo vacío.</li>
+  <li>Pulse <strong>Añadir y conectar</strong>. Sin clave, su navegador abre la página de inicio de sesión del servicio, como con Canva.</li>
+</ol>
+<p>Para que la IA deje de usar un servicio durante un tiempo, desmarque <strong>Usar con la IA</strong>. <strong>Cerrar sesión</strong> olvida la sesión en este equipo, y el botón de la papelera quita un servicio que haya añadido.</p>
+
+<h2 id="privacy">Privacidad y qué se envía</h2>
+<ul>
+  <li>ThermalPrint contacta con un servicio directamente desde su equipo, con su propia cuenta, y solo mientras está conectado y activado. Nada pasa por el desarrollador de ThermalPrint.</li>
+  <li>Las sesiones se guardan en el almacén de contraseñas del sistema (Administrador de credenciales de Windows, el Llavero de macOS o el Secret Service en Linux), nunca en el archivo de ajustes.</li>
+  <li>La IA usa un servicio solo cuando su petición lo necesita. Lo que pregunta al servicio, y lo que este responde, también llega a la IA que eligió.</li>
+  <li>Sin un servicio conectado, ThermalPrint funciona por completo en su equipo, como antes. Los clientes MCP que inician <code>thermalprint mcp</code> por su cuenta, como Claude Desktop, siguen recibiendo solo las herramientas propias de ThermalPrint.</li>
+</ul>
+
+<h2 id="troubleshooting">Si algo sale mal</h2>
+<ul>
+  <li><strong>“Tu sesión de Canva ha caducado.”</strong> Abra <strong>Ajustes de IA → Servicios conectados</strong> y vuelva a pulsar <strong>Conectar</strong> junto a Canva.</li>
+  <li><strong>El navegador no se abrió.</strong> Pulse <strong>Abrir la página de nuevo</strong> debajo del servicio. El inicio de sesión debe terminar en cinco minutos; pulse <strong>Cancelar</strong> y <strong>Conectar</strong> para empezar de nuevo.</li>
+  <li><strong>La IA dice que no pudo descargar la imagen.</strong> Los enlaces de exportación de Canva funcionan poco tiempo. Pida a la IA que vuelva a exportar el diseño.</li>
+  <li><strong>Un servicio añadido dice que no indica cómo iniciar sesión.</strong> Puede que el servicio necesite una clave: quítelo y vuelva a añadirlo con la clave, o compruebe su dirección.</li>
+  <li><strong>La IA no usa el servicio.</strong> Compruebe que <strong>Usar con la IA</strong> está activado y nombre el servicio en su petición, por ejemplo <em>“de Canva”</em>.</li>
+</ul>

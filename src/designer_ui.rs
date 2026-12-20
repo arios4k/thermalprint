@@ -1,4 +1,5 @@
 mod ai_panel;
+mod ai_services;
 
 use crate::symbols::Symbol;
 use crate::{
@@ -312,6 +313,8 @@ pub struct Designer {
     pub ai_settings_request: Option<(Vec<crate::ai::Provider>, String)>,
     /// Voice typing should (true) or shouldn't use a connected AI's speech service.
     pub ai_voice_request: Option<bool>,
+    /// Connected services changed in AI settings, to save.
+    pub ai_services_request: Option<Vec<crate::ai::services::Service>>,
 }
 impl Default for Designer {
     fn default() -> Self {
@@ -399,6 +402,7 @@ impl Designer {
             ai: Default::default(),
             ai_settings_request: None,
             ai_voice_request: None,
+            ai_services_request: None,
         }
     }
     /// Select the first text object and open the font chooser with a search typed in

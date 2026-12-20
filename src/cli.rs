@@ -218,12 +218,13 @@ from automatically.",
     Command {
         name: "mcp",
         aliases: &["mcp-server"],
-        usage: "thermalprint mcp",
+        usage: "thermalprint mcp [--services]",
         summary: "Run the MCP server so AI apps can use ThermalPrint",
         details: "Speaks the Model Context Protocol over standard input and output. AI apps such as\n\
 Claude Desktop and Claude Code start it themselves; see the manual's \"Command line and\n\
 AI apps\" chapter for their settings. It works only on this computer and opens no\n\
-network port.",
+network port. --services also offers the tools of the services connected in the\n\
+Label Designer's AI settings, such as Canva (the assistant uses this).",
     },
     Command {
         name: "help",
@@ -377,6 +378,7 @@ const SWITCHES: &[&str] = &[
     "no-rename",
     "allow-duplicates",
     "include-existing",
+    "services",
 ];
 
 /// Arguments after the command: words, and flags with their values in order.
@@ -934,8 +936,12 @@ fn execute(command: &Command, args: &Args, json: bool) -> Result<i32, Problem> {
             });
         }
         "mcp" => {
-            args.only(&[])?;
-            crate::mcp::serve(std::io::stdin().lock(), std::io::stdout())?;
+            args.only(&["services"])?;
+            crate::mcp::serve(
+                std::io::stdin().lock(),
+                std::io::stdout(),
+                args.flag("services"),
+            )?;
         }
         other => return Err(usage(format!("unknown command {other}"))),
     }

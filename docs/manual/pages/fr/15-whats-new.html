@@ -1,10 +1,18 @@
 <!--
 title: Nouveautés
 group: Reference
-summary: Modifications apportées aux versions 0.6.0 à 1.4.4, comment elles fonctionnent et où en savoir plus.
+summary: Modifications apportées aux versions 0.6.0 à 1.5.0, comment elles fonctionnent et où en savoir plus.
 -->
 <p>Cette page répertorie les changements récents et propose des liens vers l'explication complète de chaque outil. Votre version est affichée dans <strong>☰ → À propos de ThermalPrint</strong>.</p>
-<div class="callout spotlight"><p><strong>Nouveau dans la 1.4.0 : <a href="ai-assistant.html">assistant IA dans le Concepteur d’étiquettes</a>.</strong> Connectez Claude, ChatGPT, Gemini, Grok, un modèle local ou une app d’IA que vous utilisez déjà, et créez des étiquettes en discutant, à côté du canevas. La page explique la configuration pas à pas pour chaque IA.</p></div>
+<div class="callout spotlight"><p><strong>Nouveau dans la 1.5.0 : <a href="connected-services.html">Services connectés</a>.</strong> Connectez Canva, ou un autre service doté d’un serveur MCP, et l’assistant IA pourra l’utiliser pendant qu’il crée votre étiquette, avec chaque IA configurée. Demandez une création Canva et elle arrive sur l’étiquette, prête à imprimer.</p></div>
+
+<h2 id="version-1-5-0">Version 1.5.0</h2>
+<p>L’assistant IA peut utiliser Canva et d’autres services connectés.</p>
+<ul>
+  <li><strong>Services connectés, à commencer par Canva.</strong> Les réglages de l’IA ont un nouvel onglet <strong>Services connectés</strong>. Appuyez sur <strong>Connecter</strong> à côté de Canva, connectez-vous dans votre navigateur, et chaque IA configurée peut trouver vos créations Canva, les exporter et les placer sur l’étiquette. Voir <a href="connected-services.html">Services connectés</a>.</li>
+  <li><strong>Ajoutez vos propres services.</strong> <strong>Ajouter un service</strong> connecte n’importe quel serveur MCP sur le web par son adresse, avec une connexion dans le navigateur ou une clé. Les connexions sont conservées dans le trousseau de votre système, et <strong>Utiliser avec l’IA</strong> désactive un service sans vous déconnecter.</li>
+  <li><strong>Des images du web sur les étiquettes.</strong> L’IA peut placer une image depuis une adresse https avec le nouvel outil ajouter une image, ajustée à l’étiquette et convertie en noir et blanc pour l’imprimante. Les applications d’IA de cet ordinateur reçoivent les services par le serveur MCP de ThermalPrint (<code>thermalprint mcp --services</code>) ; les autres clients MCP ne changent pas.</li>
+</ul>
 
 <h2 id="version-1-4-4">Version 1.4.4</h2>
 <p>GitHub Copilot rejoint l’assistant IA.</p>

@@ -76,6 +76,66 @@ pub fn remove(provider_id: &str) {
     }
 }
 
+/// Windows Credential Manager holds at most 2,560 bytes per entry, and sign-in tokens can
+/// be longer, so a long secret is split over numbered entries (`name`, `name#1`, …).
+const PIECE: usize = 1000;
+const MAX_PIECES: usize = 16;
+
+/// Save a secret of any length, such as a service's sign-in tokens. Returns where it went.
+pub fn save_long(name: &str, secret: &str) -> Stored {
+    remove_long(name);
+    if secret.is_empty() {
+        return Stored::Keychain;
+    }
+    let chars: Vec<char> = secret.chars().collect();
+    let pieces: Vec<String> = chars.chunks(PIECE).map(|c| c.iter().collect()).collect();
+    let mut stored = Stored::Keychain;
+    for (index, piece) in pieces.iter().enumerate().take(MAX_PIECES) {
+        let value = if index == 0 {
+            format!("{}:{piece}", pieces.len())
+        } else {
+            piece.clone()
+        };
+        if save(&piece_name(name, index), &value) == Stored::SessionOnly {
+            stored = Stored::SessionOnly;
+        }
+    }
+    stored
+}
+
+/// A secret saved with [`save_long`].
+pub fn load_long(name: &str) -> Option<String> {
+    let first = load(&piece_name(name, 0))?;
+    let (count, start) = first.split_once(':')?;
+    let count: usize = count.parse().ok()?;
+    let mut secret = start.to_owned();
+    for index in 1..count.min(MAX_PIECES) {
+        secret.push_str(&load(&piece_name(name, index))?);
+    }
+    Some(secret)
+}
+
+pub fn remove_long(name: &str) {
+    let count = load(&piece_name(name, 0))
+        .and_then(|first| {
+            first
+                .split_once(':')
+                .and_then(|(n, _)| n.parse::<usize>().ok())
+        })
+        .unwrap_or(1);
+    for index in 0..count.clamp(1, MAX_PIECES) {
+        remove(&piece_name(name, index));
+    }
+}
+
+fn piece_name(name: &str, index: usize) -> String {
+    if index == 0 {
+        name.to_owned()
+    } else {
+        format!("{name}#{index}")
+    }
+}
+
 /// The key shortened for display, such as `sk-a…9f2c`, so it can be recognised but not read.
 pub fn masked(key: &str) -> String {
     let chars: Vec<char> = key.trim().chars().collect();
@@ -105,5 +165,20 @@ mod tests {
         assert_eq!(masked("short"), "•••••");
         save("test-provider", "");
         assert_eq!(load("test-provider"), None);
+    }
+
+    #[test]
+    fn long_secrets_are_split_and_joined_again() {
+        let secret: String = (0..2600)
+            .map(|i| char::from(b'a' + (i % 26) as u8))
+            .collect();
+        save_long("test-long", &secret);
+        assert_eq!(load("test-long#2").map(|p| p.len()), Some(600));
+        assert_eq!(load_long("test-long").as_deref(), Some(secret.as_str()));
+        save_long("test-long", "short");
+        assert_eq!(load_long("test-long").as_deref(), Some("short"));
+        assert_eq!(load("test-long#1"), None);
+        remove_long("test-long");
+        assert_eq!(load_long("test-long"), None);
     }
 }

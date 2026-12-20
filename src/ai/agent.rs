@@ -18,6 +18,9 @@ const MAX_ROUNDS: usize = 40;
 /// MCP server tools the assistant may use as they are, unchanged. All of them only read.
 pub const SHARED_TOOLS: [&str; 3] = ["search_stock", "list_templates", "list_printers"];
 
+/// The "working" line while the connected services' tools are fetched.
+pub const SERVICES_TOOL: &str = "connected services";
+
 /// The tool that prints the open label. The person confirms every print.
 pub const PRINT_TOOL: &str = "print_label";
 
@@ -45,8 +48,9 @@ pub struct Running {
     pub stop: Arc<AtomicBool>,
 }
 
-/// Every tool the AI is offered.
-pub fn tool_defs() -> Vec<ToolDef> {
+/// Every tool the AI is offered: the label tools, lookups, printing, and the tools of the
+/// connected services.
+pub fn tool_defs(remote: &[super::services::RemoteTool]) -> Vec<ToolDef> {
     let mut defs: Vec<ToolDef> = super::tools::definitions()
         .into_iter()
         .map(|t| ToolDef {
@@ -73,6 +77,11 @@ pub fn tool_defs() -> Vec<ToolDef> {
             "additionalProperties": false,
         }),
     });
+    defs.extend(remote.iter().map(|tool| ToolDef {
+        name: tool.name.clone(),
+        description: format!("{} (from {})", tool.description, tool.service.name),
+        schema: tool.schema.clone(),
+    }));
     defs
 }
 
@@ -112,6 +121,7 @@ fn transcript(history: &[Msg]) -> String {
 }
 
 /// Start a request in the background. `repaint` wakes the window when something arrives.
+#[allow(clippy::too_many_arguments)]
 pub fn start(
     provider: &Provider,
     mut history: Vec<Msg>,
@@ -119,6 +129,7 @@ pub fn start(
     attachments: Vec<super::attachments::Attachment>,
     doc: &LabelDocument,
     selected: &[u64],
+    services: Vec<super::services::Service>,
     repaint: Arc<dyn Fn() + Send + Sync>,
 ) -> Running {
     let (sender, events) = mpsc::channel();
@@ -153,10 +164,15 @@ pub fn start(
             }
             history.push(Msg::User { text: turn, attachments });
             let endpoint = provider.endpoint();
-            let defs = tool_defs();
+            if services.iter().any(|s| s.active()) {
+                send(Event::Working(SERVICES_TOOL.into()));
+            }
+            let (remote, notes) = super::services::gather(&services);
+            let system = format!("{}{}", super::SYSTEM_PROMPT, super::services::instructions(&remote, &notes));
+            let defs = tool_defs(&remote);
             for _ in 0..MAX_ROUNDS {
                 let mut on_text = |piece: &str| send(Event::Text(piece.to_owned()));
-                let reply = match provider::chat(&endpoint, super::SYSTEM_PROMPT, &defs, &history, &mut on_text, &flag) {
+                let reply = match provider::chat(&endpoint, &system, &defs, &history, &mut on_text, &flag) {
                     Ok(reply) => reply,
                     Err(error) => {
                         let error = if flag.load(Ordering::Relaxed) { "Stopped".to_owned() } else { super::explain(&error, &provider) };
@@ -180,7 +196,7 @@ pub fn start(
                         continue;
                     }
                     send(Event::Working(call.name.clone()));
-                    results.push(run_tool(call, &send, &flag));
+                    results.push(run_tool(call, &remote, &send, &flag));
                 }
                 history.push(Msg::Results(results));
                 if flag.load(Ordering::Relaxed) {
@@ -194,9 +210,31 @@ pub fn start(
     Running { events, stop }
 }
 
-fn run_tool(call: Call, send: &impl Fn(Event), stop: &AtomicBool) -> ToolResult {
+fn run_tool(
+    mut call: Call,
+    remote: &[super::services::RemoteTool],
+    send: &impl Fn(Event),
+    stop: &AtomicBool,
+) -> ToolResult {
     let id = call.id.clone();
     let name = call.name.clone();
+    if let Some(tool) = remote.iter().find(|t| t.name == name) {
+        let (content, is_error) = super::services::call(tool, call.args);
+        return ToolResult {
+            id,
+            name,
+            content,
+            is_error,
+        };
+    }
+    if let Err(error) = super::tools::prefetch(&name, &mut call.args) {
+        return ToolResult {
+            id,
+            name,
+            content: format!("{error:#}"),
+            is_error: true,
+        };
+    }
     if SHARED_TOOLS.contains(&name.as_str()) {
         return match crate::mcp::call_shared(&name, call.args) {
             Ok(value) => ToolResult {
@@ -271,7 +309,7 @@ mod tests {
 
     #[test]
     fn the_ai_is_offered_label_tools_lookups_and_printing() {
-        let names: Vec<String> = tool_defs().into_iter().map(|t| t.name).collect();
+        let names: Vec<String> = tool_defs(&[]).into_iter().map(|t| t.name).collect();
         for name in [
             "get_label",
             "add_objects",
