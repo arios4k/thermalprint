@@ -60,11 +60,25 @@ summary: Hubungkan Canva, Shippo, Shopify, Square, Airtable, atau layanan lain d
 <p>Shopify tidak mengizinkan aplikasi seperti ThermalPrint masuk ke toko yang sudah ada melalui server MCP-nya, jadi ThermalPrint membaca toko Anda melalui API Shopify sendiri, dengan aplikasi kecil yang Anda buat sekali di toko Anda. Gratis dan memakan waktu sekitar lima menit:</p>
 <ol>
   <li>Tekan <strong>Hubungkan</strong> di samping <strong>Shopify</strong>. Formulir singkat terbuka dengan langkah-langkah dan tautan ke <strong>Dev Dashboard</strong>.</li>
-  <li>Buka Shopify Dev Dashboard (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) dengan akun pemilik toko Anda, dan buat aplikasi bernama <strong>ThermalPrint</strong>.</li>
-  <li>Buat versi aplikasi dengan cakupan <code>read_orders</code> dan <code>read_products</code>, lalu rilis.</li>
+  <li>Buka Shopify Dev Dashboard (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) dengan akun pemilik toko Anda, tekan <strong>Create app</strong>, lalu isi halamannya seperti <a href="#shopify-fields">tabel di bawah</a>.</li>
+  <li>Tekan <strong>Create app</strong> di kanan atas, lalu rilis versinya jika Shopify memintanya.</li>
   <li>Di halaman ringkasan aplikasi, tekan <strong>Install app</strong> dan pilih toko Anda.</li>
   <li>Di <strong>Settings</strong> aplikasi, salin <strong>Client ID</strong> dan <strong>Client secret</strong>. Tempel di ThermalPrint beserta alamat toko Anda (seperti <code>my-store.myshopify.com</code>) dan tekan <strong>Hubungkan</strong>.</li>
 </ol>
+<h3 id="shopify-fields">Apa yang ditulis di halaman Create an app</h3>
+<p>ThermalPrint hanya memakai aplikasi ini untuk mendapatkan kunci yang membaca toko Anda, jadi sebagian besar kolom dibiarkan kosong. Nama kolom ditulis seperti yang ditampilkan Shopify, dalam bahasa Inggris.</p>
+<table><thead><tr><th>Kolom</th><th>Apa yang ditulis</th></tr></thead><tbody>
+<tr><td><strong>App name</strong></td><td><strong>ThermalPrint</strong>.</td></tr>
+<tr><td><strong>Version name (optional)</strong></td><td>Biarkan kosong.</td></tr>
+<tr><td><strong>App URL</strong></td><td>Biarkan <code>https://example.com</code>. ThermalPrint tidak punya halaman di dalam Shopify, jadi alamat ini tidak pernah dibuka.</td></tr>
+<tr><td><strong>Embed app in Shopify admin</strong></td><td>Hapus centangnya, karena tidak ada yang ditampilkan di dalam Shopify.</td></tr>
+<tr><td><strong>Allowed redirection URL(s)</strong></td><td>Biarkan kosong. ThermalPrint tidak memakai pengalihan masuk.</td></tr>
+<tr><td><strong>Use legacy install flow</strong></td><td>Biarkan tidak dicentang.</td></tr>
+<tr><td><strong>Privacy policy URL, Terms of service URL</strong></td><td>Biarkan kosong. Shopify hanya memerlukannya untuk aplikasi yang terdaftar di Shopify App Store.</td></tr>
+<tr><td><strong>Scopes</strong></td><td><code>read_orders,read_products</code>, persis seperti ini. Cakupan ini hanya mengizinkan ThermalPrint membaca toko Anda, tidak pernah mengubahnya.</td></tr>
+<tr><td><strong>Webhooks API version</strong></td><td>Biarkan <strong>2026-10</strong>, versi yang dipakai ThermalPrint. ThermalPrint tidak memakai webhook.</td></tr>
+</tbody></table>
+<div class="callout note"><p>Buat aplikasi di organisasi Shopify yang sama dengan toko Anda. Dev Dashboard menampilkan organisasi di bagian atas halaman (nomornya ada di alamat, <code>dev.shopify.com/dashboard/…</code>). Jika toko milik organisasi lain, Shopify tidak menerima kuncinya.</p></div>
 {{figure:ai-shopify-id|Kartu Shopify di pengaturan AI dengan formulirnya terbuka: empat langkah, tautan ke Dev Dashboard dan panduan ini, serta kotak Toko, Client ID, dan Client secret|Formulir Shopify: alamat toko Anda dan kunci aplikasi yang Anda buat untuk ThermalPrint.}}
 <p>Lalu minta, misalnya, <em>“buat slip pengemasan untuk pesanan #1001”</em>, <em>“cetak label pengiriman untuk pesanan hari ini yang belum dipenuhi”</em>, atau <em>“label harga dengan barcode untuk setiap produk bertag sale”</em>. AI hanya membaca toko Anda; AI tidak pernah mengubah pesanan atau produk. Jika Anda sudah memiliki token akses Admin API (<code>shpat_…</code>) dari aplikasi kustom lama, tempel di <strong>Client secret</strong> dan biarkan <strong>Client ID</strong> kosong.</p>
 <div class="callout note"><p>Jika nama atau alamat penerima kembali kosong, Shopify menyembunyikan detail pelanggan dari aplikasi: di Dev Dashboard, aktifkan akses ke data pelanggan yang dilindungi (nama dan alamat) untuk aplikasi, rilis versi baru, dan perbarui di toko Anda.</p></div>
@@ -101,6 +115,7 @@ summary: Hubungkan Canva, Shippo, Shopify, Square, Airtable, atau layanan lain d
   <li><strong>Layanan yang ditambahkan mengatakan tidak menjelaskan cara masuk.</strong> Layanan mungkin memerlukan kunci sebagai gantinya: hapus dan tambahkan lagi dengan kunci, atau periksa alamatnya.</li>
   <li><strong>AI tidak menggunakan layanan.</strong> Periksa bahwa <strong>Gunakan dengan AI</strong> aktif, lalu sebutkan layanan dalam permintaan Anda, seperti <em>“dari Canva”</em>.</li>
   <li><strong>Shopify mengatakan tidak menerima Client ID dan Client secret.</strong> Salin keduanya lagi dari Settings aplikasi di Dev Dashboard, dan periksa bahwa aplikasi terinstal di toko Anda. Secret diawali <code>shpss_</code>; token akses diawali <code>shpat_</code>.</li>
+  <li><strong>Shopify mengatakan aplikasi milik organisasi lain.</strong> Aplikasi dan toko harus berada di organisasi Shopify yang sama. Buka Dev Dashboard organisasi pemilik toko, buat aplikasinya di sana, lalu salin Client ID dan Client secret yang baru.</li>
   <li><strong>Shopify mengatakan aplikasi tidak memiliki izin.</strong> Berikan aplikasi cakupan <code>read_orders</code> dan <code>read_products</code>, rilis versi baru, dan perbarui di toko Anda.</li>
   <li><strong>Shippo meminta Anda masuk lagi.</strong> Data masuk Shippo kedaluwarsa setelah beberapa waktu. Tekan <strong>Hubungkan</strong> di samping Shippo lagi.</li>
 </ul>

@@ -60,11 +60,25 @@ summary: Connect Canva, Shippo, Shopify, Square, Airtable, or any other service 
 <p>Shopify doesn't let apps like ThermalPrint sign in to an existing store through its MCP server, so ThermalPrint reads your store through Shopify's own API, with a small app you make once in your store. It is free and takes about five minutes:</p>
 <ol>
   <li>Press <strong>Connect</strong> next to <strong>Shopify</strong>. A short form opens with the steps and a link to the <strong>Dev Dashboard</strong>.</li>
-  <li>Open the Shopify Dev Dashboard (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) with the account that owns your store, and create an app named <strong>ThermalPrint</strong>.</li>
-  <li>Create a version of the app with the scopes <code>read_orders</code> and <code>read_products</code>, and release it.</li>
+  <li>Open the Shopify Dev Dashboard (<a href="https://dev.shopify.com/dashboard">dev.shopify.com</a>) with the account that owns your store, press <strong>Create app</strong>, and fill in the page as <a href="#shopify-fields">the table below</a> shows.</li>
+  <li>Press <strong>Create app</strong> at the top right, and release the version if Shopify asks you to.</li>
   <li>On the app's overview page, press <strong>Install app</strong> and choose your store.</li>
   <li>In the app's <strong>Settings</strong>, copy the <strong>Client ID</strong> and <strong>Client secret</strong>. Paste them in ThermalPrint with your store's address (such as <code>my-store.myshopify.com</code>) and press <strong>Connect</strong>.</li>
 </ol>
+<h3 id="shopify-fields">What to write on the Create an app page</h3>
+<p>ThermalPrint only uses this app to get a key that reads your store, so most fields stay empty. The fields are named as Shopify shows them, in English.</p>
+<table><thead><tr><th>Field</th><th>What to write</th></tr></thead><tbody>
+<tr><td><strong>App name</strong></td><td><strong>ThermalPrint</strong>.</td></tr>
+<tr><td><strong>Version name (optional)</strong></td><td>Leave it empty.</td></tr>
+<tr><td><strong>App URL</strong></td><td>Keep <code>https://example.com</code>. ThermalPrint has no page inside Shopify, so this address is never opened.</td></tr>
+<tr><td><strong>Embed app in Shopify admin</strong></td><td>Uncheck it, because there is nothing to show inside Shopify.</td></tr>
+<tr><td><strong>Allowed redirection URL(s)</strong></td><td>Leave it empty. ThermalPrint doesn't use a sign-in redirect.</td></tr>
+<tr><td><strong>Use legacy install flow</strong></td><td>Leave it unchecked.</td></tr>
+<tr><td><strong>Privacy policy URL, Terms of service URL</strong></td><td>Leave them empty. Shopify only needs them for apps listed in the Shopify App Store.</td></tr>
+<tr><td><strong>Scopes</strong></td><td><code>read_orders,read_products</code>, exactly like this. They only let ThermalPrint read your store, never change it.</td></tr>
+<tr><td><strong>Webhooks API version</strong></td><td>Keep <strong>2026-10</strong>, the version ThermalPrint uses. ThermalPrint doesn't use webhooks.</td></tr>
+</tbody></table>
+<div class="callout note"><p>Make the app in the same Shopify organization as your store. The Dev Dashboard shows the organization at the top of the page (its number is in the address, <code>dev.shopify.com/dashboard/…</code>). If the store belongs to another organization, Shopify won't accept the keys.</p></div>
 {{figure:ai-shopify|The Shopify card in AI settings with its form open: the four steps, links to the Dev Dashboard and this guide, and the Store, Client ID, and Client secret boxes|Shopify's form: your store's address and the keys of the app you made for ThermalPrint.}}
 <p>Then ask, for example, <em>“make a packing slip for order #1001”</em>, <em>“print shipping labels for today's unfulfilled orders”</em>, or <em>“price tags with barcodes for every product tagged sale”</em>. The AI only reads your store; it never changes orders or products. If you already have an Admin API access token (<code>shpat_…</code>) from an older custom app, paste it in <strong>Client secret</strong> and leave <strong>Client ID</strong> empty.</p>
 <div class="callout note"><p>If ship-to names or addresses come back empty, Shopify is hiding customer details from the app: in the Dev Dashboard, turn on access to protected customer data (names and addresses) for the app, release a new version, and update it in your store.</p></div>
@@ -101,6 +115,7 @@ summary: Connect Canva, Shippo, Shopify, Square, Airtable, or any other service 
   <li><strong>An added service says it doesn't say how to sign in.</strong> The service may need a key instead: remove it and add it again with the key, or check its address.</li>
   <li><strong>The AI doesn't use the service.</strong> Check that <strong>Use with AI</strong> is on, then name the service in your request, such as <em>“from Canva”</em>.</li>
   <li><strong>Shopify says it didn't accept the Client ID and Client secret.</strong> Copy both again from the app's Settings in the Dev Dashboard, and check that the app is installed in your store. A secret starts with <code>shpss_</code>; an access token starts with <code>shpat_</code>.</li>
+  <li><strong>Shopify says the app belongs to another organization.</strong> The app and the store must be in the same Shopify organization. Open the Dev Dashboard of the organization that owns the store, make the app there, and copy its new Client ID and Client secret.</li>
   <li><strong>Shopify says the app doesn't have permission.</strong> Give the app the <code>read_orders</code> and <code>read_products</code> scopes, release a new version, and update it in your store.</li>
   <li><strong>Shippo asks you to sign in again.</strong> Shippo sign-ins expire after a while. Press <strong>Connect</strong> next to Shippo again.</li>
 </ul>
