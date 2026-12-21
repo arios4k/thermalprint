@@ -92,7 +92,7 @@ pub fn image(source: &RgbImage, degrees: f32) -> RgbImage {
     let mut out = RgbImage::from_pixel(out_w, out_h, Rgb([255; 3]));
     for (row, line) in out.chunks_exact_mut(out_w as usize * 3).enumerate() {
         let dy = row as f32 + 0.5 - oy;
-        for (column, pixel) in line.chunks_exact_mut(3).enumerate() {
+        for (column, pixel) in line.as_chunks_mut::<3>().0.iter_mut().enumerate() {
             let dx = column as f32 + 0.5 - ox;
             // The inverse turn finds which original point shows here.
             let sx = dx * cos + dy * sin + cx - 0.5;
