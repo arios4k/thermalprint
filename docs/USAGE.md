@@ -76,6 +76,8 @@ Automatic mode identifies non-white content and proposes an outer crop with a sa
 
 Switch to **Original / crop**. Drag on the page to draw a crop, drag inside it to move it, or drag a corner to resize it. The green boundary describes the crop on the **original**, before rotation. The source document is never modified. Confirm the crop after checking its edges.
 
+A crooked label can be straightened first. Automatic levels a page whose label sits crooked, and, when the label size is smaller than the page, prefers the region shaped like the label and turns a sideways label a quarter so it fills the paper. In Manual, **Straighten automatically** levels the page and puts the crop box around the label; the slider and **−**/**+** fine-tune the angle a tenth of a degree at a time, **Turn 90°** turns the page a quarter counterclockwise, and **Undo turns** shows it as it was. With a turn, the green boundary describes the crop on the straightened page. **Keep the label's shape** (on by default) keeps the crop box the shape of the label size, such as 4 × 6 in, while you draw or resize it.
+
 ### Full page
 
 Fits the complete page to the selected paper. This is useful when the source is already a label, when boundaries are ambiguous, or when you need to preserve everything on the page.

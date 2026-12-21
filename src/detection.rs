@@ -229,6 +229,12 @@ pub fn target(settings: &crate::settings::Settings) -> Option<(f32, f32)> {
     })
 }
 
+/// A crop on a page turned a quarter counterclockwise more: the turn that stands up a
+/// label printed sideways on a Letter page, such as a USPS Click-N-Ship label.
+pub fn quarter_turned_back(c: Crop) -> Crop {
+    quarter_turned(quarter_turned(quarter_turned(c)))
+}
+
 /// A crop on a page turned a quarter clockwise more.
 pub fn quarter_turned(c: Crop) -> Crop {
     Crop {
@@ -285,9 +291,9 @@ pub fn detect_page(
         let region = found.proposed.w * width as f32 / (found.proposed.h * height as f32);
         let sideways = (region > 1.15 && shape < 1. / 1.15) || (region < 1. / 1.15 && shape > 1.15);
         if sideways {
-            found.proposed = quarter_turned(found.proposed);
-            found.candidates = found.candidates.into_iter().map(quarter_turned).collect();
-            angle = straighten::normalized(angle + 90.);
+            found.proposed = quarter_turned_back(found.proposed);
+            found.candidates = found.candidates.into_iter().map(quarter_turned_back).collect();
+            angle = straighten::normalized(angle - 90.);
             notes.push(crate::i18n::tr("Turned a quarter to fill the label.").into());
         }
     }
@@ -666,12 +672,13 @@ mod tests {
     #[test]
     fn a_sideways_label_turns_a_quarter_for_smaller_portrait_paper() {
         let mut page = RgbImage::from_pixel(850, 1100, image::Rgb([255; 3]));
-        let sideways = image::imageops::rotate270(&shipping_label());
+        // Printed with its top to the right, as on a USPS Click-N-Ship Letter page.
+        let sideways = image::imageops::rotate90(&shipping_label());
         image::imageops::replace(&mut page, &sideways, 100, 100);
         let page = page_of(page);
         let found = detect_page(&page, Some((101.6, 152.4)), Straighten::Auto);
-        assert_eq!(found.proposed.angle, 90.);
-        let (w, h) = crate::straighten::size(850, 1100, 90.);
+        assert_eq!(found.proposed.angle, -90.);
+        let (w, h) = crate::straighten::size(850, 1100, -90.);
         assert!(
             found.proposed.w * (w as f32) < found.proposed.h * h as f32,
             "now portrait"

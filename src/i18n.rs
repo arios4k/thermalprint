@@ -2388,8 +2388,8 @@ const ES: &[(&str, &str)] = &[
     ),
     ("Turn 90°", "Girar 90°"),
     (
-        "Turn the page a quarter clockwise, for a label printed sideways",
-        "Gira la página un cuarto de vuelta en sentido horario, para una etiqueta impresa de lado",
+        "Turn the page a quarter counterclockwise, for a label printed sideways",
+        "Gira la página un cuarto de vuelta en sentido antihorario, para una etiqueta impresa de lado",
     ),
     ("Undo turns", "Deshacer giros"),
     (
@@ -6488,8 +6488,8 @@ const DE: &[(&str, &str)] = &[
     ),
     ("Turn 90°", "90° drehen"),
     (
-        "Turn the page a quarter clockwise, for a label printed sideways",
-        "Die Seite eine Vierteldrehung im Uhrzeigersinn drehen, für ein seitlich gedrucktes Etikett",
+        "Turn the page a quarter counterclockwise, for a label printed sideways",
+        "Die Seite eine Vierteldrehung gegen den Uhrzeigersinn drehen, für ein seitlich gedrucktes Etikett",
     ),
     ("Undo turns", "Drehungen zurücksetzen"),
     (
@@ -10603,8 +10603,8 @@ const FR: &[(&str, &str)] = &[
     ),
     ("Turn 90°", "Tourner de 90°"),
     (
-        "Turn the page a quarter clockwise, for a label printed sideways",
-        "Tourner la page d’un quart de tour dans le sens horaire, pour une étiquette imprimée de côté",
+        "Turn the page a quarter counterclockwise, for a label printed sideways",
+        "Tourner la page d’un quart de tour dans le sens antihoraire, pour une étiquette imprimée de côté",
     ),
     ("Undo turns", "Annuler les rotations"),
     (
@@ -14707,8 +14707,8 @@ const PT: &[(&str, &str)] = &[
     ),
     ("Turn 90°", "Girar 90°"),
     (
-        "Turn the page a quarter clockwise, for a label printed sideways",
-        "Gira a página um quarto de volta no sentido horário, para uma etiqueta impressa de lado",
+        "Turn the page a quarter counterclockwise, for a label printed sideways",
+        "Gira a página um quarto de volta no sentido anti-horário, para uma etiqueta impressa de lado",
     ),
     ("Undo turns", "Desfazer giros"),
     (
@@ -18832,8 +18832,8 @@ const IT: &[(&str, &str)] = &[
     ),
     ("Turn 90°", "Ruota di 90°"),
     (
-        "Turn the page a quarter clockwise, for a label printed sideways",
-        "Ruota la pagina di un quarto di giro in senso orario, per un’etichetta stampata di lato",
+        "Turn the page a quarter counterclockwise, for a label printed sideways",
+        "Ruota la pagina di un quarto di giro in senso antiorario, per un’etichetta stampata di lato",
     ),
     ("Undo turns", "Annulla rotazioni"),
     (
@@ -22872,8 +22872,8 @@ const ID: &[(&str, &str)] = &[
     ),
     ("Turn 90°", "Putar 90°"),
     (
-        "Turn the page a quarter clockwise, for a label printed sideways",
-        "Putar halaman seperempat putaran searah jarum jam, untuk label yang dicetak menyamping",
+        "Turn the page a quarter counterclockwise, for a label printed sideways",
+        "Putar halaman seperempat putaran berlawanan arah jarum jam, untuk label yang dicetak menyamping",
     ),
     ("Undo turns", "Batalkan putaran"),
     (

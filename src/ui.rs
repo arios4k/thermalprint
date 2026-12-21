@@ -3917,13 +3917,13 @@ impl ThermalPrint {
                 ui,
                 "Rotate 90",
                 "Turn 90°",
-                "Turn the page a quarter clockwise, for a label printed sideways",
+                "Turn the page a quarter counterclockwise, for a label printed sideways",
                 true,
                 false,
             )
             .clicked()
             {
-                self.crop = detection::quarter_turned(self.crop);
+                self.crop = detection::quarter_turned_back(self.crop);
                 self.reviewed = false;
                 self.dirty = true;
             }

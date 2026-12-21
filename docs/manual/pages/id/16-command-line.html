@@ -47,6 +47,7 @@ thermalprint print order.pdf --pages 2 --crop full --size 4x6in</code></pre>
   <tr><td><code>--profile NAME</code></td><td>Profil stok yang disimpan untuk printer di Pusat Cetak.</td></tr>
   <tr><td><code>--pages LIST</code></td><td>Halaman file PDF atau ZPL: <code>2</code>, <code>1-3</code>, <code>1,4</code>, atau <code>3-</code> untuk halaman 3 sampai akhir.</td></tr>
   <tr><td><code>--crop MODE</code></td><td><code>auto</code> (bawaan), <code>full</code> untuk seluruh halaman, atau empat pecahan halaman, seperti <code>0,0,0.5,1</code> untuk separuh kiri.</td></tr>
+  <tr><td><code>--straighten MODE</code></td><td>Meluruskan halaman yang miring sebelum dipotong. <code>auto</code> (bawaan dengan potongan otomatis) mengukur kemiringan; jika ukuran label lebih kecil dari halaman, label yang menyamping juga diputar seperempat putaran agar memenuhi label. <code>off</code> (bawaan dengan <code>full</code> atau potongan Anda sendiri) membiarkan halaman apa adanya. Angka memutar halaman sebanyak itu derajat searah jarum jam, misalnya <code>-3.5</code> atau <code>90</code>. Dengan potongan Anda sendiri, pecahannya mengacu pada halaman yang sudah diluruskan.</td></tr>
   <tr><td><code>--rotate</code>, <code>--scale</code></td><td>Putar label 90, 180, atau 270 derajat; cetak <code>fit</code>, ukuran <code>actual</code>, atau pada persentase.</td></tr>
   <tr><td><code>--dpi N</code></td><td>Resolusi: 203, 300, atau 600 dpi.</td></tr>
   <tr><td><code>--no-footer</code></td><td>Tinggalkan pesan footer dan kode QR yang diatur di Pusat Cetak.</td></tr>
