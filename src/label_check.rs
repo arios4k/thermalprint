@@ -135,6 +135,7 @@ fn location(code: &RXingResult, image: &RgbImage) -> Option<Crop> {
         y: top / height,
         w: (right - left) / width,
         h: (bottom - top) / height,
+        angle: 0.,
     })
 }
 

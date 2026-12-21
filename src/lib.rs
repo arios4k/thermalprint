@@ -30,6 +30,7 @@ pub mod settings;
 pub mod sheet;
 pub mod ship_to;
 pub mod stock;
+pub mod straighten;
 pub mod symbols;
 pub mod thumbnail;
 pub mod tspl;

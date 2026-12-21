@@ -428,6 +428,7 @@ mod recipe_tests {
             y: 0.2,
             w: 0.6,
             h: 0.7,
+            angle: -3.5,
         };
         let entry = import_entry(&source, 2, "printer", 1).with_settings(&settings, Some(crop));
         let restored: Entry = serde_json::from_slice(&serde_json::to_vec(&entry).unwrap()).unwrap();

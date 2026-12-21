@@ -53,6 +53,7 @@ const MANUAL_SCREENS: &[&str] = &[
     "designer-round",
     "designer-curved-text",
     "assist-crop",
+    "straighten-crop",
     "label-check",
     "ai-assistant",
     "ai-settings",
@@ -168,6 +169,7 @@ impl Capture {
                 | "import-autoprint-warning"
                 | "import-background"
                 | "assist-crop"
+                | "straighten-crop"
                 | "label-check" => Area::Import,
                 "print-center" | "print-center-full" | "printer-setup" | "print-history"
                 | "print-center-stock" | "history-reprint" => Area::PrintCenter,
@@ -344,6 +346,50 @@ impl Capture {
                     )
                     .into();
                 }
+                "straighten-crop" => {
+                    // A 4 × 6 label printed crooked on a US Letter page, straightened and
+                    // cropped to the label's shape as Straighten automatically does.
+                    seed(app, ctx);
+                    let page = straighten_demo(app);
+                    app.import_tab = ImportTab::Label;
+                    app.import_step = 1;
+                    app.settings.mode = Mode::Manual;
+                    app.settings.width_mm = 101.6;
+                    app.settings.height_mm = 152.4;
+                    app.settings.rotation = 0;
+                    app.settings.keep_label_shape = true;
+                    let found = crate::detection::detect_page(
+                        &page,
+                        crate::detection::target(&app.settings),
+                        crate::detection::Straighten::Auto,
+                    );
+                    app.page = Some(page.clone());
+                    app.straightened(found.clone());
+                    let output = crate::layout::render(&page, app.crop, &app.settings)
+                        .expect("render the straightened demo");
+                    app.detection = Some(found);
+                    app.original_texture =
+                        Some(ThermalPrint::texture(ctx, "straighten-original", &page.image));
+                    app.output_texture =
+                        Some(ThermalPrint::texture(ctx, "straighten-output", &output.image));
+                    let thumb = ThermalPrint::thumbnail(ctx, &page.image);
+                    app.queue = vec![QueueItem {
+                        thumb: Some(thumb),
+                        path: page.path.clone(),
+                        page: 0,
+                        crop: app.crop,
+                        reviewed: false,
+                        mode: Mode::Manual,
+                    }];
+                    app.selected = Some(0);
+                    app.output = Some(Arc::new(output));
+                    app.original = true;
+                    app.zoom = 1.;
+                    app.reviewed = false;
+                    app.dirty = false;
+                    app.drag = None;
+                    app.label_check = None;
+                }
                 "label-check" => {
                     // Start from the demo label, so the scene does not depend on the previous one.
                     seed(app, ctx);
@@ -367,6 +413,7 @@ impl Capture {
                         y: 590. / 2373.,
                         w: 812. / 1678.,
                         h: 748. / 2373.,
+                        angle: 0.,
                     };
                     app.settings.mode = Mode::Manual;
                     app.original = true;
@@ -855,6 +902,7 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
         y: 120. / 2373.,
         w: output.image.width() as f32 / 1678.,
         h: output.image.height() as f32 / 2373.,
+        angle: 0.,
     };
     let page = Arc::new(Page {
         image: page_image,
@@ -884,6 +932,32 @@ pub(super) fn seed(app: &mut ThermalPrint, ctx: &egui::Context) {
         })
         .collect();
     app.status = crate::i18n::tr("Demo workspace · All sample labels are fictional").into();
+}
+
+/// The seeded demo label, bordered and printed 4.5° crooked on a US Letter page at 203 DPI.
+fn straighten_demo(app: &ThermalPrint) -> Arc<Page> {
+    let mut label = crate::design_render::render_label(&app.designer.doc, 203)
+        .expect("render demo label")
+        .image;
+    let (w, h) = label.dimensions();
+    for y in 0..h {
+        for x in 0..w {
+            if x < 6 || y < 6 || x >= w - 6 || y >= h - 6 {
+                label.put_pixel(x, y, image::Rgb([0; 3]));
+            }
+        }
+    }
+    let crooked = crate::straighten::image(&label, -4.5);
+    let mut page = image::RgbImage::from_pixel(1726, 2233, image::Rgb([255; 3]));
+    image::imageops::replace(&mut page, &crooked, 330, 140);
+    Arc::new(Page {
+        image: page,
+        width_mm: 215.9,
+        height_mm: 279.4,
+        index: 0,
+        count: 1,
+        path: PathBuf::from("crooked-label-letter.pdf"),
+    })
 }
 
 /// A small imported page with a packing slip above the label, in two bordered groups
