@@ -10,6 +10,14 @@ pub struct Crop {
     pub y: f32,
     pub w: f32,
     pub h: f32,
+    /// Degrees clockwise that the page is turned before cropping, to straighten a crooked
+    /// label or turn it a quarter to fit the paper. With a turn, `x`, `y`, `w` and `h` are
+    /// fractions of the turned page (see [`crate::straighten`]).
+    #[serde(default, skip_serializing_if = "is_level")]
+    pub angle: f32,
+}
+fn is_level(angle: &f32) -> bool {
+    *angle == 0.
 }
 impl Crop {
     pub const FULL: Self = Self {
@@ -17,13 +25,21 @@ impl Crop {
         y: 0.,
         w: 1.,
         h: 1.,
+        angle: 0.,
     };
+    /// The whole page, turned by `angle`.
+    pub fn turned(angle: f32) -> Self {
+        Self {
+            angle: crate::straighten::normalized(angle),
+            ..Self::FULL
+        }
+    }
     pub fn bounded(self) -> Self {
         if ![self.x, self.y, self.w, self.h]
             .iter()
             .all(|n| n.is_finite())
         {
-            return Self::FULL;
+            return Self::turned(self.angle);
         }
         let x = self.x.clamp(0., 0.99);
         let y = self.y.clamp(0., 0.99);
@@ -32,6 +48,7 @@ impl Crop {
             y,
             w: self.w.clamp(0.01, 1. - x),
             h: self.h.clamp(0.01, 1. - y),
+            angle: crate::straighten::normalized(self.angle),
         }
     }
     pub fn pixels(self, width: u32, height: u32) -> (u32, u32, u32, u32) {
@@ -89,6 +106,7 @@ pub fn detect(image: &RgbImage) -> Detection {
             y: top as f32 / h as f32,
             w: (c.saturating_add(pad).min(w) - left) as f32 / w as f32,
             h: (d.saturating_add(pad).min(h) - top) as f32 / h as f32,
+            angle: 0.,
         }
     };
     let whole = padded(x0, y0, x1, y1);
@@ -185,6 +203,181 @@ pub fn detect(image: &RgbImage) -> Detection {
     }
 }
 
+/// How a page is straightened before its label is found.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Straighten {
+    /// Level a crooked page when its lines show a clear tilt.
+    Auto,
+    /// Leave the page as it is: no tilt and no quarter turn.
+    Off,
+    /// Turn the page by this many degrees clockwise.
+    Angle(f32),
+}
+
+/// The paper a label is fitted to, as the label's width and height before ThermalPrint's
+/// own Rotate setting turns it: `None` when there is no paper to fit.
+pub fn target(settings: &crate::settings::Settings) -> Option<(f32, f32)> {
+    let margin = settings.margin_mm.max(0.) * 2.;
+    let (w, h) = (settings.width_mm - margin, settings.height_mm - margin);
+    if !(w.is_finite() && h.is_finite()) || w <= 0. || h <= 0. {
+        return None;
+    }
+    Some(if settings.rotation % 180 == 90 {
+        (h, w)
+    } else {
+        (w, h)
+    })
+}
+
+/// A crop on a page turned a quarter clockwise more.
+pub fn quarter_turned(c: Crop) -> Crop {
+    Crop {
+        x: 1. - (c.y + c.h),
+        y: c.x,
+        w: c.h,
+        h: c.w,
+        angle: crate::straighten::normalized(c.angle + 90.),
+    }
+}
+
+/// [`detect`] for a whole page: straightens a crooked page first and, when the paper
+/// (`target`, from [`target`]) is smaller than the page, prefers the region shaped like
+/// the paper and turns a sideways label a quarter so it fills the paper. Every crop that
+/// comes back carries the turn in its `angle`.
+pub fn detect_page(
+    page: &crate::document::Page,
+    target: Option<(f32, f32)>,
+    straighten: Straighten,
+) -> Detection {
+    use crate::straighten;
+    let tilt = match straighten {
+        Straighten::Auto => straighten::estimate(&page.image).unwrap_or(0.),
+        Straighten::Off => 0.,
+        Straighten::Angle(angle) => straighten::normalized(angle),
+    };
+    let turned = if tilt == 0. {
+        std::borrow::Cow::Borrowed(&page.image)
+    } else {
+        std::borrow::Cow::Owned(straighten::image(&page.image, tilt))
+    };
+    let mut found = detect(&turned);
+    let mut notes = vec![];
+    if straighten == Straighten::Auto && tilt != 0. {
+        notes.push(crate::i18n::trf!(
+            "Straightened by {value}°.",
+            value = format!("{tilt:.1}")
+        ));
+    }
+    let mut angle = tilt;
+    let smaller = target.filter(|&(w, h)| {
+        straighten != Straighten::Off && page.width_mm * page.height_mm > w * h * 1.3
+    });
+    if let Some((w, h)) = smaller {
+        let shape = w / h;
+        if found.proposed == Crop::FULL
+            && found.needs_review
+            && let Some(region) = shaped_like(&turned, &found.candidates, shape)
+        {
+            found.proposed = region;
+            found.message = crate::i18n::tr("The region shaped like your label is selected. Check every edge and barcode quiet zone before confirming.").into();
+        }
+        let (width, height) = turned.dimensions();
+        let region = found.proposed.w * width as f32 / (found.proposed.h * height as f32);
+        let sideways = (region > 1.15 && shape < 1. / 1.15) || (region < 1. / 1.15 && shape > 1.15);
+        if sideways {
+            found.proposed = quarter_turned(found.proposed);
+            found.candidates = found.candidates.into_iter().map(quarter_turned).collect();
+            angle = straighten::normalized(angle + 90.);
+            notes.push(crate::i18n::tr("Turned a quarter to fill the label.").into());
+        }
+    }
+    found.proposed.angle = angle;
+    for candidate in &mut found.candidates {
+        candidate.angle = angle;
+    }
+    if !notes.is_empty() {
+        notes.push(found.message);
+        found.message = notes.join(" ");
+    }
+    found
+}
+
+/// `crop` made `shape` (width / height) around its center, growing to hold what it held
+/// and shrinking only to stay on a `width` × `height` pixel page.
+pub fn reshaped(crop: Crop, shape: f32, width: f32, height: f32) -> Crop {
+    if !(shape.is_finite() && shape > 0. && width > 0. && height > 0.) {
+        return crop;
+    }
+    let c = crop.bounded();
+    let (cx, cy) = ((c.x + c.w / 2.) * width, (c.y + c.h / 2.) * height);
+    let (mut w, mut h) = (c.w * width, c.h * height);
+    if w / h < shape {
+        w = h * shape;
+    } else {
+        h = w / shape;
+    }
+    let fit = (width / w).min(height / h).min(1.);
+    (w, h) = (w * fit, h * fit);
+    let x = (cx - w / 2.).clamp(0., width - w);
+    let y = (cy - h / 2.).clamp(0., height - h);
+    Crop {
+        x: x / width,
+        y: y / height,
+        w: w / width,
+        h: h / height,
+        angle: c.angle,
+    }
+}
+
+/// A `shape` (width / height) box with one corner at `anchor`, reaching toward `pointer`
+/// as far as the `width` × `height` pixel page allows. Points are fractions of the page.
+pub fn shaped_box(
+    anchor: (f32, f32),
+    pointer: (f32, f32),
+    shape: f32,
+    width: f32,
+    height: f32,
+    angle: f32,
+) -> Crop {
+    let (ax, ay) = (anchor.0 * width, anchor.1 * height);
+    let (dx, dy) = (pointer.0 * width - ax, pointer.1 * height - ay);
+    let (mut w, mut h) = if dx.abs() < dy.abs() * shape {
+        (dy.abs() * shape, dy.abs())
+    } else {
+        (dx.abs(), dx.abs() / shape)
+    };
+    let room_x = if dx >= 0. { width - ax } else { ax };
+    let room_y = if dy >= 0. { height - ay } else { ay };
+    let fit = (room_x / w.max(1e-3)).min(room_y / h.max(1e-3)).min(1.);
+    (w, h) = (w * fit, h * fit);
+    let x = if dx >= 0. { ax } else { ax - w };
+    let y = if dy >= 0. { ay } else { ay - h };
+    Crop {
+        x: x / width,
+        y: y / height,
+        w: w / width,
+        h: h / height,
+        angle,
+    }
+}
+
+/// The one region with a barcode whose shape is close to the paper's, either way up.
+fn shaped_like(image: &RgbImage, candidates: &[Crop], shape: f32) -> Option<Crop> {
+    let close = |ratio: f32| {
+        [shape, 1. / shape]
+            .iter()
+            .any(|s| (ratio / s).max(s / ratio) <= 1.35)
+    };
+    let mut fitting = candidates.iter().filter(|c| {
+        let (_, _, w, h) = c.pixels(image.width(), image.height());
+        close(w as f32 / h as f32) && has_linear_barcode_pattern(image, **c)
+    });
+    match (fitting.next(), fitting.next()) {
+        (Some(only), None) => Some(*only),
+        _ => None,
+    }
+}
+
 /// The chosen label, extended to take in every other section that carries a barcode.
 fn keep_barcode_sections(image: &RgbImage, candidates: &[Crop], label: usize) -> Crop {
     candidates
@@ -200,6 +393,7 @@ fn union(a: Crop, b: Crop) -> Crop {
         y,
         w: (a.x + a.w).max(b.x + b.w) - x,
         h: (a.y + a.h).max(b.y + b.h) - y,
+        angle: a.angle,
     }
 }
 fn contains(outer: Crop, inner: Crop) -> bool {
@@ -427,6 +621,124 @@ mod tests {
         assert!(!has_stable_bars(&im, Crop::FULL));
         bars(&mut im, 100, 900, 900, 150);
         assert!(has_stable_bars(&im, Crop::FULL));
+    }
+    fn page_of(image: RgbImage) -> crate::document::Page {
+        // 100 pixels per inch, so a 850 × 1100 page is US Letter.
+        crate::document::Page {
+            width_mm: image.width() as f32 * 0.254,
+            height_mm: image.height() as f32 * 0.254,
+            image,
+            index: 0,
+            count: 1,
+            path: "label.png".into(),
+        }
+    }
+    /// A 4 × 6 in label at 100 pixels per inch, with a border, text and barcodes.
+    fn shipping_label() -> RgbImage {
+        let mut im = RgbImage::from_pixel(400, 600, image::Rgb([255; 3]));
+        block(&mut im, 0, 0, 400, 4);
+        block(&mut im, 0, 596, 400, 4);
+        block(&mut im, 0, 0, 4, 600);
+        block(&mut im, 396, 0, 4, 600);
+        text(&mut im, 20, 20, 360, 5);
+        bars(&mut im, 30, 200, 340, 120);
+        text(&mut im, 20, 350, 360, 3);
+        bars(&mut im, 30, 450, 340, 110);
+        im
+    }
+    #[test]
+    fn a_crooked_label_on_a_letter_page_is_straightened() {
+        let mut page = RgbImage::from_pixel(850, 1100, image::Rgb([255; 3]));
+        let crooked = crate::straighten::image(&shipping_label(), -6.);
+        image::imageops::replace(&mut page, &crooked, 150, 120);
+        let found = detect_page(&page_of(page), Some((101.6, 152.4)), Straighten::Auto);
+        assert!(
+            (found.proposed.angle - 6.).abs() <= 0.2,
+            "{:?}",
+            found.proposed
+        );
+        assert!(found.message.contains("6.0"), "{}", found.message);
+        // The straightened label is about 4 × 6 in: the crop is close to its shape.
+        let (w, h) = crate::straighten::size(850, 1100, found.proposed.angle);
+        let ratio = found.proposed.w * w as f32 / (found.proposed.h * h as f32);
+        assert!((ratio - 4. / 6.).abs() < 0.08, "ratio {ratio}");
+    }
+    #[test]
+    fn a_sideways_label_turns_a_quarter_for_smaller_portrait_paper() {
+        let mut page = RgbImage::from_pixel(850, 1100, image::Rgb([255; 3]));
+        let sideways = image::imageops::rotate270(&shipping_label());
+        image::imageops::replace(&mut page, &sideways, 100, 100);
+        let page = page_of(page);
+        let found = detect_page(&page, Some((101.6, 152.4)), Straighten::Auto);
+        assert_eq!(found.proposed.angle, 90.);
+        let (w, h) = crate::straighten::size(850, 1100, 90.);
+        assert!(
+            found.proposed.w * (w as f32) < found.proposed.h * h as f32,
+            "now portrait"
+        );
+        // Paper the same shape as the label, or no paper, leaves it alone.
+        let found = detect_page(&page, Some((152.4, 101.6)), Straighten::Auto);
+        assert_eq!(found.proposed.angle, 0.);
+        assert_eq!(
+            detect_page(&page, None, Straighten::Auto).proposed.angle,
+            0.
+        );
+        assert_eq!(
+            detect_page(&page, Some((101.6, 152.4)), Straighten::Off)
+                .proposed
+                .angle,
+            0.
+        );
+    }
+    #[test]
+    fn a_level_label_is_not_turned() {
+        let mut page = RgbImage::from_pixel(850, 1100, image::Rgb([255; 3]));
+        image::imageops::replace(&mut page, &shipping_label(), 150, 120);
+        let found = detect_page(&page_of(page), Some((101.6, 152.4)), Straighten::Auto);
+        assert_eq!(found.proposed.angle, 0.);
+        assert!(!found.needs_review);
+    }
+    #[test]
+    fn quarter_turned_crops_follow_the_page() {
+        let crop = Crop {
+            x: 0.1,
+            y: 0.2,
+            w: 0.3,
+            h: 0.4,
+            angle: 0.,
+        };
+        let turned = quarter_turned(crop);
+        assert_eq!(turned.angle, 90.);
+        assert!((turned.x - 0.4).abs() < 1e-6 && (turned.y - 0.1).abs() < 1e-6);
+        assert!((turned.w - 0.4).abs() < 1e-6 && (turned.h - 0.3).abs() < 1e-6);
+        let back = quarter_turned(quarter_turned(quarter_turned(turned)));
+        assert_eq!(back.angle, 0.);
+        assert!((back.x - crop.x).abs() < 1e-6 && (back.y - crop.y).abs() < 1e-6);
+    }
+    #[test]
+    fn shape_locked_boxes_keep_the_label_shape() {
+        let shape = 4. / 6.;
+        let (pw, ph) = (850., 1100.);
+        let ratio = |c: Crop| c.w * pw / (c.h * ph);
+        let wide = Crop {
+            x: 0.2,
+            y: 0.3,
+            w: 0.5,
+            h: 0.2,
+            angle: 2.,
+        };
+        let r = reshaped(wide, shape, pw, ph);
+        assert!((ratio(r) - shape).abs() < 1e-3);
+        assert!(r.w >= wide.w - 1e-6, "still holds what it held");
+        assert_eq!(r.angle, 2.);
+        assert!(r.x >= 0. && r.y >= 0. && r.x + r.w <= 1.0001 && r.y + r.h <= 1.0001);
+        // Up and to the left from the anchor, and stopped by the page edge.
+        let drawn = shaped_box((0.5, 0.5), (0.1, 0.45), shape, pw, ph, 0.);
+        assert!((ratio(drawn) - shape).abs() < 1e-3);
+        assert!((drawn.x + drawn.w - 0.5).abs() < 1e-5 && (drawn.y + drawn.h - 0.5).abs() < 1e-5);
+        let edge = shaped_box((0.9, 0.1), (1.0, 1.0), shape, pw, ph, 0.);
+        assert!(edge.x + edge.w <= 1.0001 && edge.y + edge.h <= 1.0001);
+        assert!((ratio(edge) - shape).abs() < 1e-3);
     }
     #[test]
     fn blank_is_not_discarded() {

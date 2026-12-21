@@ -49,6 +49,10 @@ enum Area {
 enum Message {
     Loaded(Arc<Page>, Detection),
     CropAssisted(Arc<Page>, Crop, anyhow::Result<Option<Crop>>),
+    /// The page was straightened and its label looked for again from the Crop label step.
+    Straightened(Arc<Page>, Detection),
+    /// The automatic crop, found again for new paper.
+    Redetected(Arc<Page>, Detection),
     LabelChecked(
         Arc<Output>,
         label_check::Target,
@@ -150,6 +154,10 @@ pub struct ThermalPrint {
     detection: Option<Detection>,
     assisted_crop: Option<Crop>,
     finding_crop: bool,
+    /// The page is being straightened in the background.
+    straightening: bool,
+    /// The paper the automatic crop was found for (see [`detection::target`]).
+    detected_for: Option<(f32, f32)>,
     checking_label: bool,
     label_check: Option<(label_check::Target, crate::label_check::Report)>,
     crop: Crop,
@@ -282,6 +290,8 @@ impl ThermalPrint {
             detection: None,
             assisted_crop: None,
             finding_crop: false,
+            straightening: false,
+            detected_for: None,
             checking_label: false,
             label_check: None,
             crop: Crop::FULL,
@@ -409,11 +419,12 @@ impl ThermalPrint {
         });
     }
     fn load(&mut self, path: PathBuf, index: usize) {
+        let target = detection::target(&self.settings);
         self.task(
             crate::i18n::tr("Rendering document at 300 DPI…"),
             move || {
                 let page = Arc::new(document::load(&path, index)?);
-                let detection = detection::detect(&page.image);
+                let detection = detection::detect_page(&page, target, detection::Straighten::Auto);
                 Ok(Message::Loaded(page, detection))
             },
         );
@@ -1071,7 +1082,11 @@ impl ThermalPrint {
         while let Ok(msg) = self.rx.try_recv() {
             if !matches!(
                 msg,
-                Message::Printers(_) | Message::CropAssisted(..) | Message::LabelChecked(..)
+                Message::Printers(_)
+                    | Message::CropAssisted(..)
+                    | Message::Straightened(..)
+                    | Message::Redetected(..)
+                    | Message::LabelChecked(..)
             ) {
                 self.busy = false;
             }
@@ -1103,6 +1118,41 @@ impl ThermalPrint {
                                 self.notices.push(format!("{error:#}"), true, None);
                             }
                         }
+                    }
+                }
+                Message::Straightened(page, found) => {
+                    self.straightening = false;
+                    if self.settings.mode == Mode::Manual
+                        && self
+                            .page
+                            .as_ref()
+                            .is_some_and(|current| Arc::ptr_eq(current, &page))
+                    {
+                        self.straightened(found);
+                    }
+                }
+                Message::Redetected(page, found) => {
+                    self.straightening = false;
+                    let unchanged = self
+                        .detection
+                        .as_ref()
+                        .is_some_and(|d| d.proposed == self.crop);
+                    if self.settings.mode == Mode::Automatic
+                        && unchanged
+                        && self
+                            .page
+                            .as_ref()
+                            .is_some_and(|current| Arc::ptr_eq(current, &page))
+                    {
+                        self.crop = found.proposed;
+                        self.reviewed = !found.needs_review || self.settings.trust_auto_crop;
+                        if let Some(item) = self.selected.and_then(|i| self.queue.get_mut(i)) {
+                            item.crop = found.proposed;
+                            item.reviewed = self.reviewed;
+                        }
+                        self.assisted_crop = None;
+                        self.detection = Some(found);
+                        self.dirty = true;
                     }
                 }
                 Message::LabelChecked(output, target, result) => {
@@ -1151,6 +1201,7 @@ impl ThermalPrint {
                     self.reviewed = self.queue[selected].reviewed;
                     self.settings.mode = self.queue[selected].mode;
                     self.detection = Some(d);
+                    self.detected_for = detection::target(&self.settings);
                     self.page = Some(page);
                     self.output = None;
                     self.output_texture = None;
@@ -3473,9 +3524,9 @@ impl ThermalPrint {
                         self.status=crate::i18n::tr("Review each detected region before printing all").into();
             }
             self.assist_crop_controls(ui);
-            if self.settings.mode==Mode::Manual {ui.label(RichText::new(crate::i18n::tr("Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.")).small());}
+            if self.settings.mode==Mode::Manual {self.straighten_controls(ui);ui.label(RichText::new(crate::i18n::tr("Drag to draw. Drag inside to move; drag a corner to resize. Crop coordinates refer to the original page.")).small());}
             if self.page.is_some()&&self.settings.mode!=Mode::FullPage {
-                if crate::designer_ui::icon_action(ui, "Fit preview", "Reset to entire page", "Reset the crop to use the entire original page", true, false).clicked(){self.assisted_crop=None;self.crop=Crop::FULL;self.dirty=true;self.reviewed=false;}
+                if crate::designer_ui::icon_action(ui, "Fit preview", "Reset to entire page", "Reset the crop to use the entire original page", true, false).clicked(){self.assisted_crop=None;self.crop=Crop::turned(self.crop.angle);self.dirty=true;self.reviewed=false;}
                 ui.checkbox(&mut self.reviewed,crate::i18n::tr("I checked the crop and barcode edges"));
             }
             });
@@ -3695,7 +3746,17 @@ impl ThermalPrint {
             let ctx = ui.ctx().clone();
             let original_crop = self.crop;
             std::thread::spawn(move || {
-                let result = detection::ocr::suggest(&page.image, &candidates);
+                // The candidates are regions of the straightened page.
+                let angle = original_crop.angle;
+                let result = if angle == 0. {
+                    detection::ocr::suggest(&page.image, &candidates)
+                } else {
+                    detection::ocr::suggest(
+                        &crate::straighten::image(&page.image, angle),
+                        &candidates,
+                    )
+                }
+                .map(|found| found.map(|crop| Crop { angle, ..crop }));
                 let _ = tx.send(Message::CropAssisted(page, original_crop, result));
                 ctx.request_repaint();
             });
@@ -3705,6 +3766,220 @@ impl ThermalPrint {
                 ui.spinner();
                 ui.label(tr("Looking for shipping label text…"));
             });
+        }
+    }
+
+    /// When the paper changes while an automatic crop is shown, finds the crop again: a
+    /// smaller paper can pick a different region or turn a sideways label.
+    fn redetect_for_new_paper(&mut self, ctx: &egui::Context) {
+        let target = detection::target(&self.settings);
+        if target == self.detected_for || self.straightening || self.drag.is_some() {
+            return;
+        }
+        self.detected_for = target;
+        let unchanged = self
+            .detection
+            .as_ref()
+            .is_some_and(|d| d.proposed == self.crop);
+        let Some(page) = self
+            .page
+            .clone()
+            .filter(|_| unchanged && self.settings.mode == Mode::Automatic)
+        else {
+            return;
+        };
+        self.straightening = true;
+        let tx = self.tx.clone();
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            let found = detection::detect_page(&page, target, detection::Straighten::Auto);
+            let _ = tx.send(Message::Redetected(page, found));
+            ctx.request_repaint();
+        });
+    }
+
+    /// The paper's shape (width / height) that a shape-locked manual crop keeps.
+    fn label_shape(&self) -> Option<f32> {
+        detection::target(&self.settings).map(|(w, h)| w / h)
+    }
+
+    /// The size in pixels of the page as the crop sees it: turned by the crop's angle.
+    fn turned_size(&self) -> Option<(f32, f32)> {
+        self.page.as_ref().map(|page| {
+            let (w, h) =
+                crate::straighten::size(page.image.width(), page.image.height(), self.crop.angle);
+            (w as f32, h as f32)
+        })
+    }
+
+    /// Takes a straightened page's new crop from [`detection::detect_page`].
+    fn straightened(&mut self, found: Detection) {
+        let angle = found.proposed.angle;
+        let mut crop = found.proposed;
+        if self.settings.keep_label_shape
+            && let (Some(shape), Some(page)) = (self.label_shape(), self.page.as_ref())
+        {
+            let (w, h) = crate::straighten::size(page.image.width(), page.image.height(), angle);
+            crop = detection::reshaped(crop, shape, w as f32, h as f32);
+        }
+        self.crop = crop;
+        self.reviewed = false;
+        self.drag = None;
+        self.dirty = true;
+        let turn = angle - (angle / 90.).round() * 90.;
+        self.status = if turn == 0. {
+            crate::i18n::tr(
+                "The page already looks straight. The crop box was placed around the label.",
+            )
+            .into()
+        } else {
+            crate::i18n::trf!("Straightened by {value}°.", value = format!("{turn:.1}"))
+        };
+    }
+
+    /// Straighten and shape-lock controls of a manual crop.
+    fn straighten_controls(&mut self, ui: &mut egui::Ui) {
+        use crate::i18n::tr;
+        let Some(page) = self.page.clone() else {
+            return;
+        };
+        ui.add_space(4.);
+        ui.label(RichText::new(tr("Straighten")).strong());
+        ui.horizontal_wrapped(|ui| {
+            if crate::designer_ui::icon_action(
+                ui,
+                "Auto extract",
+                "Straighten automatically",
+                "Level a crooked label and put the crop box around it",
+                !self.straightening && !self.busy,
+                false,
+            )
+            .clicked()
+            {
+                self.straightening = true;
+                let tx = self.tx.clone();
+                let ctx = ui.ctx().clone();
+                let target = detection::target(&self.settings);
+                // The quarter turn stays as the person set it; only the tilt is measured.
+                let quarter = (self.crop.angle / 90.).round() * 90.;
+                std::thread::spawn(move || {
+                    let turned = crate::straighten::page(&page, quarter);
+                    let tilt = crate::straighten::estimate(&turned.image).unwrap_or(0.);
+                    let found = detection::detect_page(
+                        &page,
+                        target,
+                        detection::Straighten::Angle(quarter + tilt),
+                    );
+                    let _ = tx.send(Message::Straightened(page, found));
+                    ctx.request_repaint();
+                });
+            }
+            if self.straightening {
+                ui.spinner();
+            }
+        });
+        ui.horizontal_wrapped(|ui| {
+            let quarter = (self.crop.angle / 90.).round() * 90.;
+            let mut tilt = self.crop.angle - quarter;
+            let before = tilt;
+            if ui
+                .small_button("−")
+                .on_hover_text(tr("Turn a tenth of a degree counterclockwise"))
+                .clicked()
+            {
+                tilt -= 0.1;
+            }
+            ui.add(
+                egui::Slider::new(&mut tilt, -45.0..=45.0)
+                    .step_by(0.1)
+                    .fixed_decimals(1)
+                    .suffix("°"),
+            )
+            .on_hover_text(tr(
+                "Drag until the label's lines are level with the crop box",
+            ));
+            if ui
+                .small_button("+")
+                .on_hover_text(tr("Turn a tenth of a degree clockwise"))
+                .clicked()
+            {
+                tilt += 0.1;
+            }
+            if tilt != before {
+                self.crop.angle = crate::straighten::normalized(quarter + tilt.clamp(-45., 45.));
+                self.crop = self.crop.bounded();
+                self.reviewed = false;
+                self.dirty = true;
+            }
+        });
+        ui.horizontal_wrapped(|ui| {
+            if crate::designer_ui::icon_action(
+                ui,
+                "Rotate 90",
+                "Turn 90°",
+                "Turn the page a quarter clockwise, for a label printed sideways",
+                true,
+                false,
+            )
+            .clicked()
+            {
+                self.crop = detection::quarter_turned(self.crop);
+                self.reviewed = false;
+                self.dirty = true;
+            }
+            if crate::designer_ui::icon_action(
+                ui,
+                "Refresh",
+                "Undo turns",
+                "Show the page as it was, without any turn",
+                self.crop.angle != 0.,
+                false,
+            )
+            .clicked()
+            {
+                self.crop = Crop::FULL;
+                self.reviewed = false;
+                self.dirty = true;
+            }
+        });
+        let Some(shape) = self.label_shape() else {
+            return;
+        };
+        let (w, h) = if self.settings.rotation % 180 == 90 {
+            (self.settings.height_mm, self.settings.width_mm)
+        } else {
+            (self.settings.width_mm, self.settings.height_mm)
+        };
+        let size = if (w / 25.4 * 4.).fract().abs() < 0.01 && (h / 25.4 * 4.).fract().abs() < 0.01 {
+            format!("{} × {} in", trim_number(w / 25.4), trim_number(h / 25.4))
+        } else {
+            format!("{w:.0} × {h:.0} mm")
+        };
+        ui.add_space(4.);
+        let keep = ui
+            .checkbox(
+                &mut self.settings.keep_label_shape,
+                crate::i18n::trf!("Keep the label's shape ({size})", size = size),
+            )
+            .on_hover_text(tr("The crop box keeps the shape of the label paper, so the label fills it without empty bands"));
+        if keep.changed() {
+            self.persist();
+        }
+        if self.settings.keep_label_shape
+            && let Some((pw, ph)) = self.turned_size()
+            && crate::designer_ui::icon_action(
+                ui,
+                "Fit preview",
+                "Fit crop box to label shape",
+                "Make the crop box the label's shape around what it holds now",
+                true,
+                false,
+            )
+            .clicked()
+        {
+            self.crop = detection::reshaped(self.crop, shape, pw, ph);
+            self.reviewed = false;
+            self.dirty = true;
         }
     }
 
@@ -3842,7 +4117,11 @@ impl ThermalPrint {
             return;
         };
         let available = ui.available_size() - Vec2::splat(40.);
-        let aspect = texture.size_vec2();
+        // The original page is shown turned as the crop turns it.
+        let turned = self.turned_size().filter(|_| {
+            self.original && self.crop.angle != 0. && self.settings.mode != Mode::FullPage
+        });
+        let aspect = turned.map_or(texture.size_vec2(), |(w, h)| Vec2::new(w, h));
         let fit = (available.x / aspect.x)
             .min(available.y / aspect.y)
             .max(0.05);
@@ -3857,12 +4136,23 @@ impl ThermalPrint {
                 let rect = Rect::from_center_size(outer.center(), size);
                 ui.painter()
                     .rect_filled(rect.expand(3.), 2., Color32::from_gray(130));
-                ui.painter().image(
-                    texture.id(),
-                    rect,
-                    Rect::from_min_max(Pos2::ZERO, Pos2::new(1., 1.)),
-                    Color32::WHITE,
-                );
+                if let (Some(page), Some(_)) = (self.page.as_ref(), turned) {
+                    ui.painter().rect_filled(rect, 0., Color32::WHITE);
+                    paint_turned(
+                        ui.painter(),
+                        texture.id(),
+                        rect,
+                        page.image.dimensions(),
+                        self.crop.angle,
+                    );
+                } else {
+                    ui.painter().image(
+                        texture.id(),
+                        rect,
+                        Rect::from_min_max(Pos2::ZERO, Pos2::new(1., 1.)),
+                        Color32::WHITE,
+                    );
+                }
                 if self.original {
                     self.draw_label_check_markers(ui, rect);
                 }
@@ -3941,32 +4231,41 @@ impl ThermalPrint {
                                 ((pos.y - rect.min.y) / size.y).clamp(0., 1.),
                             );
                             let c = d.crop;
+                            // Drawn and resized boxes keep the label's shape when asked.
+                            let shaped = self
+                                .label_shape()
+                                .filter(|_| self.settings.keep_label_shape)
+                                .zip(self.turned_size());
+                            let from = |anchor: Pos2| match shaped {
+                                Some((shape, (w, h))) => detection::shaped_box(
+                                    (anchor.x, anchor.y),
+                                    (p.x, p.y),
+                                    shape,
+                                    w,
+                                    h,
+                                    c.angle,
+                                ),
+                                None => Crop {
+                                    x: p.x.min(anchor.x),
+                                    y: p.y.min(anchor.y),
+                                    w: (p.x - anchor.x).abs(),
+                                    h: (p.y - anchor.y).abs(),
+                                    angle: c.angle,
+                                },
+                            };
                             self.crop = match d.kind {
                                 DragKind::Move => Crop {
                                     x: (c.x + p.x - d.start.x).clamp(0., 1. - c.w),
                                     y: (c.y + p.y - d.start.y).clamp(0., 1. - c.h),
                                     ..c
                                 },
-                                DragKind::Draw => Crop {
-                                    x: p.x.min(d.start.x),
-                                    y: p.y.min(d.start.y),
-                                    w: (p.x - d.start.x).abs(),
-                                    h: (p.y - d.start.y).abs(),
-                                },
-                                DragKind::Corner(i) => {
-                                    let opposite = match i {
-                                        0 => Pos2::new(c.x + c.w, c.y + c.h),
-                                        1 => Pos2::new(c.x, c.y + c.h),
-                                        2 => Pos2::new(c.x, c.y),
-                                        _ => Pos2::new(c.x + c.w, c.y),
-                                    };
-                                    Crop {
-                                        x: p.x.min(opposite.x),
-                                        y: p.y.min(opposite.y),
-                                        w: (p.x - opposite.x).abs(),
-                                        h: (p.y - opposite.y).abs(),
-                                    }
-                                }
+                                DragKind::Draw => from(d.start),
+                                DragKind::Corner(i) => from(match i {
+                                    0 => Pos2::new(c.x + c.w, c.y + c.h),
+                                    1 => Pos2::new(c.x, c.y + c.h),
+                                    2 => Pos2::new(c.x, c.y),
+                                    _ => Pos2::new(c.x + c.w, c.y),
+                                }),
                             }
                             .bounded();
                             self.reviewed = false;
@@ -4641,6 +4940,7 @@ impl eframe::App for ThermalPrint {
         self.close_to_tray_dialog(&ctx);
         window_chrome::resize_edges(&ctx);
         self.save_selection();
+        self.redetect_for_new_paper(&ctx);
         if self.dirty && !self.busy && self.drag.is_none() {
             self.render();
             self.persist();
@@ -4654,6 +4954,43 @@ impl eframe::App for ThermalPrint {
     fn save(&mut self, _: &mut dyn eframe::Storage) {
         self.persist();
     }
+}
+
+/// A number with at most two decimals and no trailing zeros, such as 4, 2.25 or 1.5.
+fn trim_number(value: f32) -> String {
+    let text = format!("{value:.2}");
+    text.trim_end_matches('0').trim_end_matches('.').to_owned()
+}
+
+/// Paints a page's texture into `rect` turned by `angle` degrees clockwise, where `rect`
+/// is the whole turned page (see [`crate::straighten::size`]).
+fn paint_turned(
+    painter: &egui::Painter,
+    texture: egui::TextureId,
+    rect: Rect,
+    (width, height): (u32, u32),
+    angle: f32,
+) {
+    let (turned_w, _) = crate::straighten::size(width, height, angle);
+    let scale = rect.width() / turned_w as f32;
+    let mut mesh = egui::Mesh::with_texture(texture);
+    let (w, h) = (width as f32, height as f32);
+    for (x, y, u, v) in [
+        (0., 0., 0., 0.),
+        (w, 0., 1., 0.),
+        (w, h, 1., 1.),
+        (0., h, 0., 1.),
+    ] {
+        let (tx, ty) = crate::straighten::forward(width, height, angle, (x, y));
+        mesh.vertices.push(egui::epaint::Vertex {
+            pos: rect.min + Vec2::new(tx, ty) * scale,
+            uv: Pos2::new(u, v),
+            color: Color32::WHITE,
+        });
+    }
+    mesh.add_triangle(0, 1, 2);
+    mesh.add_triangle(0, 2, 3);
+    painter.with_clip_rect(rect).add(egui::Shape::mesh(mesh));
 }
 
 #[cfg(test)]

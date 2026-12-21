@@ -216,6 +216,25 @@ gives the crop as fractions of the page, such as
 .B 0,0,0.5,1
 for the left half.
 .TP
+.BI \-\-straighten " MODE"
+Level a crooked page before cropping.
+.B auto
+(the default with the automatic crop) measures the tilt of the label's lines and turns the
+page to level them; when the label size is smaller than the page, it also turns a sideways
+label a quarter so it fills the label.
+.B off
+(the default with
+.B full
+or
+.IR x,y,w,h )
+leaves the page as it is. A number turns the page that many degrees clockwise, such as
+.B \-3.5
+or
+.BR 90 .
+With
+.IR x,y,w,h ,
+the fractions are of the straightened page.
+.TP
 .BI \-\-rotate " DEGREES"
 0, 90, 180 or 270.
 .TP

@@ -103,6 +103,8 @@ pub struct Settings {
     pub rename_processed: bool,
     /// Treat every automatic crop as reviewed, so Print all does not wait for a review.
     pub trust_auto_crop: bool,
+    /// While drawing or resizing a manual crop, keep the box the shape of the label paper.
+    pub keep_label_shape: bool,
     /// When a label fails in Print all, skip it and continue with the rest.
     pub keep_going: bool,
     /// A printer to switch to whenever a label from the watch folder is shown.
@@ -209,6 +211,7 @@ impl Default for Settings {
             move_printed: false,
             rename_processed: false,
             trust_auto_crop: false,
+            keep_label_shape: true,
             keep_going: false,
             watch_printer: None,
             watch_checked_at: None,

@@ -307,6 +307,7 @@ fn label_properties() -> Map<String, Value> {
         string("PDF and ZPL files: pages such as all (default), 2, 1-3 or 1,4."),
     );
     p.insert("crop".into(), string("PDF, image and ZPL files: auto (default), full, or x,y,w,h as fractions of the page, such as 0,0,0.5,1 for the left half."));
+    p.insert("straighten".into(), string("PDF, image and ZPL files: level a crooked page before cropping. auto (default with an automatic crop), off (default with full or x,y,w,h), or degrees clockwise such as -3.5 or 90. With x,y,w,h, the fractions are of the straightened page."));
     p.insert("values".into(), json!({"type": "object", "additionalProperties": {"type": "string"}, "description": "Designs: values for ${name} placeholders, such as {\"name\": \"Ana\"}."}));
     p.insert("data".into(), string("Designs: absolute path of a CSV, TSV, Excel or LibreOffice file; one label per row, columns fill placeholders of the same name."));
     p.insert(

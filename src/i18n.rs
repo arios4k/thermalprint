@@ -2355,6 +2355,63 @@ const ES: &[(&str, &str)] = &[
         "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
         "Espacios en blanco recortados con un margen de seguridad. Revisa todos los bordes y las zonas libres de los códigos antes de imprimir.",
     ),
+    ("Straightened by {value}°.", "Enderezada {value}°."),
+    (
+        "The region shaped like your label is selected. Check every edge and barcode quiet zone before confirming.",
+        "Se seleccionó la región con la forma de tu etiqueta. Revisa cada borde y zona libre de los códigos antes de confirmar.",
+    ),
+    (
+        "Turned a quarter to fill the label.",
+        "Girada un cuarto de vuelta para llenar la etiqueta.",
+    ),
+    (
+        "The page already looks straight. The crop box was placed around the label.",
+        "La página ya se ve recta. El recuadro de recorte se colocó alrededor de la etiqueta.",
+    ),
+    ("Straighten", "Enderezar"),
+    ("Straighten automatically", "Enderezar automáticamente"),
+    (
+        "Level a crooked label and put the crop box around it",
+        "Nivela una etiqueta torcida y coloca el recuadro de recorte a su alrededor",
+    ),
+    (
+        "Turn a tenth of a degree counterclockwise",
+        "Girar una décima de grado en sentido antihorario",
+    ),
+    (
+        "Drag until the label's lines are level with the crop box",
+        "Arrastra hasta que las líneas de la etiqueta queden niveladas con el recuadro de recorte",
+    ),
+    (
+        "Turn a tenth of a degree clockwise",
+        "Girar una décima de grado en sentido horario",
+    ),
+    ("Turn 90°", "Girar 90°"),
+    (
+        "Turn the page a quarter clockwise, for a label printed sideways",
+        "Gira la página un cuarto de vuelta en sentido horario, para una etiqueta impresa de lado",
+    ),
+    ("Undo turns", "Deshacer giros"),
+    (
+        "Show the page as it was, without any turn",
+        "Muestra la página como era, sin ningún giro",
+    ),
+    (
+        "Keep the label's shape ({size})",
+        "Mantener la forma de la etiqueta ({size})",
+    ),
+    (
+        "The crop box keeps the shape of the label paper, so the label fills it without empty bands",
+        "El recuadro de recorte mantiene la forma del papel de la etiqueta, para que la etiqueta lo llene sin franjas vacías",
+    ),
+    (
+        "Fit crop box to label shape",
+        "Ajustar el recorte a la forma de la etiqueta",
+    ),
+    (
+        "Make the crop box the label's shape around what it holds now",
+        "Da al recuadro de recorte la forma de la etiqueta alrededor de lo que contiene ahora",
+    ),
     (
         "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
         "Se seleccionó la probable etiqueta de envío; las instrucciones aparte quedan fuera de la vista previa y la impresión. Revisa cada borde y zona libre antes de confirmar.",
@@ -6397,6 +6454,63 @@ const DE: &[(&str, &str)] = &[
     (
         "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
         "Leerraum mit Sicherheitsabstand abgeschnitten. Prüfen Sie vor dem Drucken alle Kanten und die Ruhezonen der Barcodes.",
+    ),
+    ("Straightened by {value}°.", "Um {value}° begradigt."),
+    (
+        "The region shaped like your label is selected. Check every edge and barcode quiet zone before confirming.",
+        "Der Bereich in der Form Ihres Etiketts ist ausgewählt. Prüfen Sie vor dem Bestätigen jeden Rand und jede Ruhezone der Codes.",
+    ),
+    (
+        "Turned a quarter to fill the label.",
+        "Um eine Vierteldrehung gedreht, um das Etikett zu füllen.",
+    ),
+    (
+        "The page already looks straight. The crop box was placed around the label.",
+        "Die Seite ist bereits gerade. Der Zuschneiderahmen wurde um das Etikett gelegt.",
+    ),
+    ("Straighten", "Begradigen"),
+    ("Straighten automatically", "Automatisch begradigen"),
+    (
+        "Level a crooked label and put the crop box around it",
+        "Ein schiefes Etikett ausrichten und den Zuschneiderahmen darum legen",
+    ),
+    (
+        "Turn a tenth of a degree counterclockwise",
+        "Ein Zehntelgrad gegen den Uhrzeigersinn drehen",
+    ),
+    (
+        "Drag until the label's lines are level with the crop box",
+        "Ziehen, bis die Linien des Etiketts waagerecht zum Zuschneiderahmen sind",
+    ),
+    (
+        "Turn a tenth of a degree clockwise",
+        "Ein Zehntelgrad im Uhrzeigersinn drehen",
+    ),
+    ("Turn 90°", "90° drehen"),
+    (
+        "Turn the page a quarter clockwise, for a label printed sideways",
+        "Die Seite eine Vierteldrehung im Uhrzeigersinn drehen, für ein seitlich gedrucktes Etikett",
+    ),
+    ("Undo turns", "Drehungen zurücksetzen"),
+    (
+        "Show the page as it was, without any turn",
+        "Die Seite wie geladen zeigen, ohne Drehung",
+    ),
+    (
+        "Keep the label's shape ({size})",
+        "Form des Etiketts beibehalten ({size})",
+    ),
+    (
+        "The crop box keeps the shape of the label paper, so the label fills it without empty bands",
+        "Der Zuschneiderahmen behält die Form des Etikettenpapiers, damit das Etikett es ohne leere Streifen füllt",
+    ),
+    (
+        "Fit crop box to label shape",
+        "Zuschneiderahmen an Etikettenform anpassen",
+    ),
+    (
+        "Make the crop box the label's shape around what it holds now",
+        "Dem Zuschneiderahmen die Form des Etiketts um seinen jetzigen Inhalt geben",
     ),
     (
         "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
@@ -10456,6 +10570,63 @@ const FR: &[(&str, &str)] = &[
         "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
         "Blancs rognés avec une marge de sécurité. Vérifiez tous les bords et les zones libres des codes avant d’imprimer.",
     ),
+    ("Straightened by {value}°.", "Redressée de {value}°."),
+    (
+        "The region shaped like your label is selected. Check every edge and barcode quiet zone before confirming.",
+        "La zone ayant la forme de votre étiquette est sélectionnée. Vérifiez chaque bord et chaque zone de silence des codes avant de confirmer.",
+    ),
+    (
+        "Turned a quarter to fill the label.",
+        "Tournée d’un quart de tour pour remplir l’étiquette.",
+    ),
+    (
+        "The page already looks straight. The crop box was placed around the label.",
+        "La page semble déjà droite. Le cadre de recadrage a été placé autour de l’étiquette.",
+    ),
+    ("Straighten", "Redresser"),
+    ("Straighten automatically", "Redresser automatiquement"),
+    (
+        "Level a crooked label and put the crop box around it",
+        "Remettre droite une étiquette de travers et placer le cadre de recadrage autour",
+    ),
+    (
+        "Turn a tenth of a degree counterclockwise",
+        "Tourner d’un dixième de degré dans le sens antihoraire",
+    ),
+    (
+        "Drag until the label's lines are level with the crop box",
+        "Faites glisser jusqu’à ce que les lignes de l’étiquette soient alignées avec le cadre de recadrage",
+    ),
+    (
+        "Turn a tenth of a degree clockwise",
+        "Tourner d’un dixième de degré dans le sens horaire",
+    ),
+    ("Turn 90°", "Tourner de 90°"),
+    (
+        "Turn the page a quarter clockwise, for a label printed sideways",
+        "Tourner la page d’un quart de tour dans le sens horaire, pour une étiquette imprimée de côté",
+    ),
+    ("Undo turns", "Annuler les rotations"),
+    (
+        "Show the page as it was, without any turn",
+        "Afficher la page telle qu’elle était, sans rotation",
+    ),
+    (
+        "Keep the label's shape ({size})",
+        "Garder la forme de l’étiquette ({size})",
+    ),
+    (
+        "The crop box keeps the shape of the label paper, so the label fills it without empty bands",
+        "Le cadre de recadrage garde la forme du papier de l’étiquette, pour que l’étiquette le remplisse sans bandes vides",
+    ),
+    (
+        "Fit crop box to label shape",
+        "Ajuster le cadre à la forme de l’étiquette",
+    ),
+    (
+        "Make the crop box the label's shape around what it holds now",
+        "Donner au cadre de recadrage la forme de l’étiquette autour de ce qu’il contient",
+    ),
     (
         "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
         "Étiquette d’expédition probable sélectionnée ; les instructions séparées sont exclues de l’aperçu et de l’impression. Vérifiez chaque bord et zone libre avant de confirmer.",
@@ -14502,6 +14673,63 @@ const PT: &[(&str, &str)] = &[
     (
         "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
         "Espaços em branco aparados com folga de segurança. Confira todas as bordas e áreas livres dos códigos antes de imprimir.",
+    ),
+    ("Straightened by {value}°.", "Endireitada em {value}°."),
+    (
+        "The region shaped like your label is selected. Check every edge and barcode quiet zone before confirming.",
+        "A região com o formato da sua etiqueta foi selecionada. Verifique cada borda e zona livre dos códigos antes de confirmar.",
+    ),
+    (
+        "Turned a quarter to fill the label.",
+        "Girada um quarto de volta para preencher a etiqueta.",
+    ),
+    (
+        "The page already looks straight. The crop box was placed around the label.",
+        "A página já parece reta. A caixa de recorte foi colocada ao redor da etiqueta.",
+    ),
+    ("Straighten", "Endireitar"),
+    ("Straighten automatically", "Endireitar automaticamente"),
+    (
+        "Level a crooked label and put the crop box around it",
+        "Nivela uma etiqueta torta e coloca a caixa de recorte ao redor dela",
+    ),
+    (
+        "Turn a tenth of a degree counterclockwise",
+        "Girar um décimo de grau no sentido anti-horário",
+    ),
+    (
+        "Drag until the label's lines are level with the crop box",
+        "Arraste até que as linhas da etiqueta fiquem niveladas com a caixa de recorte",
+    ),
+    (
+        "Turn a tenth of a degree clockwise",
+        "Girar um décimo de grau no sentido horário",
+    ),
+    ("Turn 90°", "Girar 90°"),
+    (
+        "Turn the page a quarter clockwise, for a label printed sideways",
+        "Gira a página um quarto de volta no sentido horário, para uma etiqueta impressa de lado",
+    ),
+    ("Undo turns", "Desfazer giros"),
+    (
+        "Show the page as it was, without any turn",
+        "Mostra a página como era, sem nenhum giro",
+    ),
+    (
+        "Keep the label's shape ({size})",
+        "Manter o formato da etiqueta ({size})",
+    ),
+    (
+        "The crop box keeps the shape of the label paper, so the label fills it without empty bands",
+        "A caixa de recorte mantém o formato do papel da etiqueta, para que a etiqueta a preencha sem faixas vazias",
+    ),
+    (
+        "Fit crop box to label shape",
+        "Ajustar recorte ao formato da etiqueta",
+    ),
+    (
+        "Make the crop box the label's shape around what it holds now",
+        "Dá à caixa de recorte o formato da etiqueta ao redor do que ela contém agora",
     ),
     (
         "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
@@ -18571,6 +18799,63 @@ const IT: &[(&str, &str)] = &[
         "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
         "Spazi bianchi rifilati con un margine di sicurezza. Controlla tutti i bordi e le zone libere dei codici prima di stampare.",
     ),
+    ("Straightened by {value}°.", "Raddrizzata di {value}°."),
+    (
+        "The region shaped like your label is selected. Check every edge and barcode quiet zone before confirming.",
+        "È selezionata l’area con la forma della tua etichetta. Controlla ogni bordo e zona di rispetto dei codici prima di confermare.",
+    ),
+    (
+        "Turned a quarter to fill the label.",
+        "Ruotata di un quarto di giro per riempire l’etichetta.",
+    ),
+    (
+        "The page already looks straight. The crop box was placed around the label.",
+        "La pagina sembra già dritta. Il riquadro di ritaglio è stato messo intorno all’etichetta.",
+    ),
+    ("Straighten", "Raddrizza"),
+    ("Straighten automatically", "Raddrizza automaticamente"),
+    (
+        "Level a crooked label and put the crop box around it",
+        "Raddrizza un’etichetta storta e mette il riquadro di ritaglio intorno",
+    ),
+    (
+        "Turn a tenth of a degree counterclockwise",
+        "Ruota di un decimo di grado in senso antiorario",
+    ),
+    (
+        "Drag until the label's lines are level with the crop box",
+        "Trascina finché le righe dell’etichetta sono in linea con il riquadro di ritaglio",
+    ),
+    (
+        "Turn a tenth of a degree clockwise",
+        "Ruota di un decimo di grado in senso orario",
+    ),
+    ("Turn 90°", "Ruota di 90°"),
+    (
+        "Turn the page a quarter clockwise, for a label printed sideways",
+        "Ruota la pagina di un quarto di giro in senso orario, per un’etichetta stampata di lato",
+    ),
+    ("Undo turns", "Annulla rotazioni"),
+    (
+        "Show the page as it was, without any turn",
+        "Mostra la pagina com’era, senza rotazioni",
+    ),
+    (
+        "Keep the label's shape ({size})",
+        "Mantieni la forma dell’etichetta ({size})",
+    ),
+    (
+        "The crop box keeps the shape of the label paper, so the label fills it without empty bands",
+        "Il riquadro di ritaglio mantiene la forma della carta dell’etichetta, così l’etichetta lo riempie senza bande vuote",
+    ),
+    (
+        "Fit crop box to label shape",
+        "Adatta il ritaglio alla forma dell’etichetta",
+    ),
+    (
+        "Make the crop box the label's shape around what it holds now",
+        "Dà al riquadro di ritaglio la forma dell’etichetta intorno a ciò che contiene ora",
+    ),
     (
         "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",
         "Selezionata la probabile etichetta di spedizione; le istruzioni separate sono escluse da anteprima e stampa. Controlla ogni bordo e zona libera prima di confermare.",
@@ -22553,6 +22838,63 @@ const ID: &[(&str, &str)] = &[
     (
         "Whitespace trimmed with a safety buffer. Check all edges and barcode quiet zones before printing.",
         "Ruang kosong dipangkas dengan batas aman. Periksa semua tepi dan zona sunyi barcode sebelum mencetak.",
+    ),
+    ("Straightened by {value}°.", "Diluruskan {value}°."),
+    (
+        "The region shaped like your label is selected. Check every edge and barcode quiet zone before confirming.",
+        "Area yang berbentuk seperti label Anda dipilih. Periksa setiap tepi dan zona kosong kode sebelum mengonfirmasi.",
+    ),
+    (
+        "Turned a quarter to fill the label.",
+        "Diputar seperempat putaran agar memenuhi label.",
+    ),
+    (
+        "The page already looks straight. The crop box was placed around the label.",
+        "Halaman sudah tampak lurus. Kotak potong ditempatkan di sekitar label.",
+    ),
+    ("Straighten", "Luruskan"),
+    ("Straighten automatically", "Luruskan otomatis"),
+    (
+        "Level a crooked label and put the crop box around it",
+        "Luruskan label yang miring dan tempatkan kotak potong di sekitarnya",
+    ),
+    (
+        "Turn a tenth of a degree counterclockwise",
+        "Putar sepersepuluh derajat berlawanan arah jarum jam",
+    ),
+    (
+        "Drag until the label's lines are level with the crop box",
+        "Seret sampai garis-garis label sejajar dengan kotak potong",
+    ),
+    (
+        "Turn a tenth of a degree clockwise",
+        "Putar sepersepuluh derajat searah jarum jam",
+    ),
+    ("Turn 90°", "Putar 90°"),
+    (
+        "Turn the page a quarter clockwise, for a label printed sideways",
+        "Putar halaman seperempat putaran searah jarum jam, untuk label yang dicetak menyamping",
+    ),
+    ("Undo turns", "Batalkan putaran"),
+    (
+        "Show the page as it was, without any turn",
+        "Tampilkan halaman seperti semula, tanpa putaran",
+    ),
+    (
+        "Keep the label's shape ({size})",
+        "Pertahankan bentuk label ({size})",
+    ),
+    (
+        "The crop box keeps the shape of the label paper, so the label fills it without empty bands",
+        "Kotak potong mempertahankan bentuk kertas label, sehingga label mengisinya tanpa pita kosong",
+    ),
+    (
+        "Fit crop box to label shape",
+        "Sesuaikan kotak potong dengan bentuk label",
+    ),
+    (
+        "Make the crop box the label's shape around what it holds now",
+        "Beri kotak potong bentuk label di sekitar isinya saat ini",
     ),
     (
         "Likely shipping label selected; separate instructions are excluded from the processed preview and print. Check every edge and barcode quiet zone before confirming.",

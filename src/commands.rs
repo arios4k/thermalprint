@@ -6,8 +6,9 @@ use crate::{
     batch::{self, Table},
     design::{self, BarcodeKind, Element, LabelDocument, TextAlign},
     design_render,
-    detection::{self, Crop},
-    document, export,
+    detection::{self, Crop, Detection, Straighten},
+    document::{self, Page},
+    export,
     layout::{self, Output},
     printing::{self, Printer},
     raw::RawLanguage,
@@ -51,6 +52,9 @@ pub struct JobOptions {
     pub pages: Option<String>,
     /// `auto` (default), `full`, or a crop as fractions of the page: `x,y,w,h`.
     pub crop: Option<String>,
+    /// Straighten a crooked page before cropping: `auto` (default with an automatic crop),
+    /// `off` (default with `full` or `x,y,w,h`), or degrees clockwise such as `-3.5` or `90`.
+    pub straighten: Option<String>,
     /// Imported labels: rotate by 0, 90, 180 or 270 degrees.
     pub rotation: Option<u16>,
     /// Imported labels: `fit` (default), `actual`, or a percentage such as `85`.
@@ -188,7 +192,72 @@ fn parse_crop(text: &str) -> Result<Option<Crop>> {
                 [x, y, w, h].iter().all(|v| (0. ..=1.).contains(v)) && w > 0. && h > 0.,
                 "Crop values are fractions of the page from 0 to 1, such as 0,0,0.5,1 for the left half"
             );
-            Ok(Some(Crop { x, y, w, h }.bounded()))
+            Ok(Some(
+                Crop {
+                    x,
+                    y,
+                    w,
+                    h,
+                    angle: 0.,
+                }
+                .bounded(),
+            ))
+        }
+    }
+}
+
+/// How to straighten pages, from `--straighten`; `automatic` says the crop is automatic.
+fn parse_straighten(text: Option<&str>, automatic: bool) -> Result<Straighten> {
+    let Some(text) = text.map(|t| t.trim().to_ascii_lowercase()) else {
+        return Ok(if automatic {
+            Straighten::Auto
+        } else {
+            Straighten::Off
+        });
+    };
+    match text.as_str() {
+        "auto" | "automatic" | "on" => Ok(Straighten::Auto),
+        "off" | "none" | "no" => Ok(Straighten::Off),
+        degrees => {
+            let angle = degrees
+                .trim_end_matches('°')
+                .parse::<f32>()
+                .ok()
+                .filter(|a| a.is_finite() && a.abs() <= 360.);
+            let angle = angle.ok_or_else(|| {
+                anyhow!("Write --straighten as auto, off, or degrees clockwise such as -3.5 or 90")
+            })?;
+            Ok(Straighten::Angle(angle))
+        }
+    }
+}
+
+/// The crop to use on `page`: the automatic one when `choice` is `None`, otherwise the
+/// chosen one turned as `straighten` says.
+fn crop_for(
+    page: &Page,
+    choice: Option<Crop>,
+    straighten: Straighten,
+    settings: &Settings,
+) -> (Crop, Option<Detection>) {
+    match choice {
+        None => {
+            let found = detection::detect_page(page, detection::target(settings), straighten);
+            (found.proposed, Some(found))
+        }
+        Some(crop) => {
+            let angle = match straighten {
+                Straighten::Auto => crate::straighten::estimate(&page.image).unwrap_or(0.),
+                Straighten::Off => 0.,
+                Straighten::Angle(angle) => angle,
+            };
+            (
+                Crop {
+                    angle: crate::straighten::normalized(angle),
+                    ..crop
+                },
+                None,
+            )
         }
     }
 }
@@ -624,6 +693,7 @@ fn render_import(
         "A command prints at most {MAX_LABELS} labels"
     );
     let crop_choice = parse_crop(options.crop.as_deref().unwrap_or("auto"))?;
+    let straighten = parse_straighten(options.straighten.as_deref(), crop_choice.is_none())?;
     let mut notes = Vec::new();
     let mut rendered = Vec::new();
     for index in pages {
@@ -633,10 +703,9 @@ fn render_import(
             document::load(path, index)?
         };
         let name = page_name(path, index, first.count);
-        let crop = match crop_choice {
-            Some(crop) => crop,
-            None => {
-                let found = detection::detect(&page.image);
+        let crop = match crop_for(&page, crop_choice, straighten, settings) {
+            (crop, None) => crop,
+            (_, Some(found)) => {
                 if found.needs_review && !options.force && !settings.trust_auto_crop {
                     bail!(
                         "The automatic crop of {name} is unsure: {} Look at it with `thermalprint preview`, then use --crop full, --crop x,y,w,h, or --force",
@@ -912,8 +981,8 @@ fn print_design(
     printers: &[Printer],
 ) -> Result<Value> {
     ensure!(
-        options.pages.is_none() && options.crop.is_none(),
-        "--pages and --crop are for imported labels; {} is a design",
+        options.pages.is_none() && options.crop.is_none() && options.straighten.is_none(),
+        "--pages, --crop and --straighten are for imported labels; {} is a design",
         path.display()
     );
     let raw = parse_raw(options.raw.as_deref())?;
@@ -1193,7 +1262,7 @@ pub fn inspect(path: &Path) -> Result<Value> {
         Source::Import(path) => {
             let page = document::load(&path, 0)
                 .with_context(|| format!("Cannot read {}", path.display()))?;
-            let found = detection::detect(&page.image);
+            let found = detection::detect_page(&page, None, Straighten::Auto);
             let ship_to = std::panic::catch_unwind(|| crate::ship_to::name_in_file(&path))
                 .ok()
                 .flatten();
@@ -1206,6 +1275,7 @@ pub fn inspect(path: &Path) -> Result<Value> {
                 "automatic_crop": {
                     "x": found.proposed.x, "y": found.proposed.y,
                     "w": found.proposed.w, "h": found.proposed.h,
+                    "straighten_degrees": found.proposed.angle,
                     "needs_review": found.needs_review,
                     "message": found.message,
                 },
@@ -1840,7 +1910,7 @@ fn process_one(
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_default();
     let page = document::load(path, 0)?;
-    let found = detection::detect(&page.image);
+    let found = detection::detect_page(&page, detection::target(&job.settings), Straighten::Auto);
     let fingerprint = crate::duplicates::fingerprint(path, 0)?;
     let already = !options.allow_duplicates && crate::duplicates::contains(&fingerprint)?;
     let arrival = crate::autoprint::Arrival {
@@ -1931,6 +2001,25 @@ mod tests {
         assert!(parse_list(Some("0"), 3, "page").is_err());
     }
 
+    #[test]
+    fn straightening_is_auto_with_an_automatic_crop_and_off_otherwise() {
+        assert_eq!(parse_straighten(None, true).unwrap(), Straighten::Auto);
+        assert_eq!(parse_straighten(None, false).unwrap(), Straighten::Off);
+        assert_eq!(
+            parse_straighten(Some("off"), true).unwrap(),
+            Straighten::Off
+        );
+        assert_eq!(
+            parse_straighten(Some("AUTO"), false).unwrap(),
+            Straighten::Auto
+        );
+        assert_eq!(
+            parse_straighten(Some("-3.5°"), true).unwrap(),
+            Straighten::Angle(-3.5)
+        );
+        assert!(parse_straighten(Some("crooked"), true).is_err());
+        assert!(parse_straighten(Some("NaN"), true).is_err());
+    }
     #[test]
     fn crops_are_auto_full_or_four_fractions() {
         assert_eq!(parse_crop("auto").unwrap(), None);

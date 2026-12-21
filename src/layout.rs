@@ -139,6 +139,13 @@ pub fn render(page: &Page, crop: Crop, s: &Settings) -> Result<Output> {
     if margin * 2 >= width || margin * 2 >= height {
         bail!("{}", crate::i18n::tr("Margins leave no printable area"));
     }
+    let turned;
+    let page = if crate::straighten::normalized(crop.angle) == 0. {
+        page
+    } else {
+        turned = crate::straighten::page(page, crop.angle);
+        &turned
+    };
     let (x, y, w, h) = crop.pixels(page.image.width(), page.image.height());
     let source = imageops::crop_imm(&page.image, x, y, w, h).to_image();
     let mut mm_w = page.width_mm * w as f32 / page.image.width() as f32;

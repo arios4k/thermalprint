@@ -36,6 +36,9 @@ Printer and paper:
 PDF, image and ZPL files:
       --pages LIST        Pages to print: all (default), 2, 1-3, 1,4.
       --crop MODE         auto (default), full, or x,y,w,h as fractions of the page.
+      --straighten MODE   Level a crooked page before cropping: auto (default with an
+                          automatic crop), off, or degrees clockwise such as -3.5 or 90.
+                          With x,y,w,h, the fractions are of the straightened page.
       --rotate DEGREES    0, 90, 180 or 270.
       --scale MODE        fit (default), actual, or a percentage such as 85.
       --force             Print even when the automatic crop is unsure.
@@ -485,6 +488,7 @@ const JOB_OPTIONS: &[&str] = &[
     "profile",
     "pages",
     "crop",
+    "straighten",
     "rotate",
     "scale",
     "force",
@@ -556,6 +560,7 @@ fn job_options(args: &Args) -> Result<JobOptions, Problem> {
         profile: args.value("profile").map(Into::into),
         pages: args.value("pages").map(Into::into),
         crop: args.value("crop").map(Into::into),
+        straighten: args.value("straighten").map(Into::into),
         rotation: args.number("rotate")?,
         scale: args.value("scale").map(Into::into),
         force: args.flag("force"),

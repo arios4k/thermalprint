@@ -3,6 +3,7 @@ use crate::{
     i18n::tr,
     label_check::{self, Report},
     layout::Output,
+    settings::Mode,
 };
 use eframe::egui::{self, Color32, Rect, RichText, Stroke, StrokeKind, Vec2};
 use std::sync::Arc;
@@ -140,17 +141,45 @@ impl ThermalPrint {
 
     pub(super) fn draw_label_check_markers(&self, ui: &egui::Ui, page: Rect) {
         if let Some(report) = self.current_label_check() {
+            let stroke = Stroke::new(3., Color32::from_rgb(227, 112, 24));
+            // Locations are on the page as loaded; the view may show it turned.
+            let turn = self
+                .page
+                .as_ref()
+                .filter(|_| self.crop.angle != 0. && self.settings.mode != Mode::FullPage)
+                .map(|p| p.image.dimensions());
             for location in &report.locations {
+                if let Some((w, h)) = turn {
+                    let (turned_w, turned_h) = crate::straighten::size(w, h, self.crop.angle);
+                    let corners = [
+                        (location.x, location.y),
+                        (location.x + location.w, location.y),
+                        (location.x + location.w, location.y + location.h),
+                        (location.x, location.y + location.h),
+                    ]
+                    .map(|(x, y)| {
+                        let (tx, ty) = crate::straighten::forward(
+                            w,
+                            h,
+                            self.crop.angle,
+                            (x * w as f32, y * h as f32),
+                        );
+                        page.min
+                            + Vec2::new(
+                                tx / turned_w as f32 * page.width(),
+                                ty / turned_h as f32 * page.height(),
+                            )
+                    });
+                    ui.painter()
+                        .add(egui::Shape::closed_line(corners.to_vec(), stroke));
+                    continue;
+                }
                 let marker = Rect::from_min_size(
                     page.min + Vec2::new(location.x * page.width(), location.y * page.height()),
                     Vec2::new(location.w * page.width(), location.h * page.height()),
                 );
-                ui.painter().rect_stroke(
-                    marker,
-                    0.,
-                    Stroke::new(3., Color32::from_rgb(227, 112, 24)),
-                    StrokeKind::Inside,
-                );
+                ui.painter()
+                    .rect_stroke(marker, 0., stroke, StrokeKind::Inside);
             }
         }
     }

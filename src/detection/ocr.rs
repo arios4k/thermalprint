@@ -86,6 +86,7 @@ fn choose_region(tsv: &str, (width, height): (u32, u32), candidates: &[Crop]) ->
             y: y as f32 / height as f32,
             w: w as f32 / width as f32,
             h: h as f32 / height as f32,
+            angle: 0.,
         };
         let mut containing = candidates
             .iter()
