@@ -841,7 +841,7 @@ impl ThermalPrint {
         let mut saved = false;
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Stock profile name"));
-            ui.add(egui::TextEdit::singleline(&mut self.stock_name).char_limit(80).hint_text(tr("For example: 4 × 6 shipping labels")))
+            ui.add(egui::TextEdit::singleline(&mut self.stock_name).char_limit(80).hint_text(tr("For example: 4 × 6 shipping labels"))).text_menu(&mut self.stock_name)
                 .accessible_name(tr("Stock profile name"));
             let name = self.stock_name.trim().to_owned();
             let key = crate::settings::stock_key(&self.settings.printer, &name);

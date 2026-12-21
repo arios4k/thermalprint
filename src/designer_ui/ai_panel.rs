@@ -11,6 +11,7 @@ use crate::ai::{
 use crate::design::LabelDocument;
 use crate::printing::Printer;
 use crate::settings::Settings;
+use crate::ui::text_menu::TextMenu;
 use eframe::egui::{self, Color32, RichText, Vec2};
 use std::sync::{Arc, mpsc};
 
@@ -71,8 +72,6 @@ pub(crate) struct AiPanel {
     request_undo: bool,
     settings: Option<SettingsWindow>,
     pub(crate) focus_input: bool,
-    /// The message box's selection when its right-click menu opened.
-    menu_selection: Option<egui::text::CCursorRange>,
     /// Files attached to the message being written.
     attachments: Vec<Attachment>,
     /// Why a file could not be attached.
@@ -507,6 +506,27 @@ impl Designer {
                     recipient: "Jane Doe".into(),
                     saved: 0,
                 }],
+                ..Default::default()
+            },
+        ];
+    }
+
+    /// A reply written in Markdown, shown formatted: a table, a heading, lists, code and
+    /// a link (documentation screenshots only; nothing is bought).
+    pub(crate) fn ai_demo_formatted(&mut self) {
+        self.ai.open = true;
+        self.ai.bubbles = vec![
+            Bubble {
+                from_ai: false,
+                text: crate::i18n::tr("Which labels did I buy this week?").into(),
+                ..Default::default()
+            },
+            Bubble {
+                from_ai: true,
+                text: crate::i18n::tr(
+                    "Here are the **3 labels** you bought this week:\n\n| Recipient | Price |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Next steps\n1. Press **Open label** to check one in Import & Convert.\n2. Print it when you're ready; *nothing has been printed yet*.\n\n- Tracking for Jane: `9400111899223344556677`\n- Track it on [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
+                )
+                .into(),
                 ..Default::default()
             },
         ];
@@ -957,60 +977,18 @@ impl Designer {
         let mut send = focused
             && self.ai.running.is_none()
             && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Enter));
-        let edit = ui.add(
-            egui::TextEdit::multiline(&mut self.ai.input)
-                .id(input_id)
-                .hint_text(crate::i18n::tr(
-                    "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
-                ))
-                .desired_rows(6)
-                .desired_width(f32::INFINITY),
-        );
+        let edit = ui
+            .add(
+                egui::TextEdit::multiline(&mut self.ai.input)
+                    .id(input_id)
+                    .hint_text(crate::i18n::tr(
+                        "Describe a label or a change… (Enter sends, Shift+Enter adds a line)",
+                    ))
+                    .desired_rows(6)
+                    .desired_width(f32::INFINITY),
+            )
+            .text_menu(&mut self.ai.input);
         let edit = edit.accessible_name(crate::i18n::tr("Message to the AI"));
-        // egui's text fields have no right-click menu. A field that loses focus to the menu
-        // also loses its selection, so the selection is kept from when the menu opens.
-        if edit.secondary_clicked() {
-            self.ai.menu_selection = egui::text_edit::TextEditState::load(ui.ctx(), input_id)
-                .and_then(|state| state.cursor.char_range())
-                .filter(|range| !range.is_empty());
-        }
-        let selection = self.ai.menu_selection;
-        let mut chosen = None;
-        edit.context_menu(|ui| {
-            for (label, needs_selection) in [("Cut", true), ("Copy", true), ("Paste", false)] {
-                let enabled = !needs_selection || selection.is_some();
-                if ui
-                    .add_enabled(enabled, egui::Button::new(crate::i18n::tr(label)))
-                    .clicked()
-                {
-                    chosen = Some(label);
-                    ui.close();
-                }
-            }
-        });
-        match (chosen, selection) {
-            // Reading the clipboard is the integration's job; it pastes into the focused field.
-            (Some("Paste"), _) => {
-                edit.request_focus();
-                ui.ctx()
-                    .send_viewport_cmd(egui::ViewportCommand::RequestPaste);
-            }
-            (Some(action), Some(range)) => {
-                ui.ctx()
-                    .copy_text(range.slice_str(&self.ai.input).to_owned());
-                if action == "Cut" {
-                    let at = egui::TextBuffer::delete_selected(&mut self.ai.input, &range);
-                    let mut state = egui::text_edit::TextEditState::load(ui.ctx(), input_id)
-                        .unwrap_or_default();
-                    state
-                        .cursor
-                        .set_char_range(Some(egui::text::CCursorRange::one(at)));
-                    state.store(ui.ctx(), input_id);
-                }
-                edit.request_focus();
-            }
-            _ => {}
-        }
         if std::mem::take(&mut self.ai.focus_input) {
             edit.request_focus();
         }
@@ -1707,15 +1685,15 @@ fn provider_steps(
         .show(ui, |ui| {
             egui::Grid::new("ai-advanced-grid").num_columns(2).spacing([8., 6.]).show(ui, |ui| {
                 ui.label(crate::i18n::tr("Name"));
-                ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(240.));
+                ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(240.)).text_menu(&mut p.name);
                 ui.end_row();
                 if p.kind == Kind::CommandLine {
                     ui.label(crate::i18n::tr("Command"));
-                    ui.add(egui::TextEdit::multiline(&mut p.command).desired_rows(2).desired_width(300.));
+                    ui.add(egui::TextEdit::multiline(&mut p.command).desired_rows(2).desired_width(300.)).text_menu(&mut p.command);
                     ui.end_row();
                 } else {
                     ui.label(crate::i18n::tr("Address"));
-                    ui.add(egui::TextEdit::singleline(&mut p.base_url).desired_width(300.));
+                    ui.add(egui::TextEdit::singleline(&mut p.base_url).desired_width(300.)).text_menu(&mut p.base_url);
                     ui.end_row();
                     if matches!(p.kind, Kind::OpenAi | Kind::Compatible) {
                         ui.label(crate::i18n::tr("Speech model"));
@@ -1723,7 +1701,7 @@ fn provider_steps(
                             egui::TextEdit::singleline(&mut p.speech_model)
                                 .hint_text(if p.kind == Kind::OpenAi { ai::voice::OPENAI_SPEECH_MODEL } else { "whisper-large-v3-turbo" })
                                 .desired_width(200.),
-                        )
+                        ).text_menu(&mut p.speech_model)
                         .on_hover_text(crate::i18n::tr("For voice typing: the model that turns speech into text. Leave it empty for OpenAI's default; for other services, enter one they offer to turn voice typing on."));
                         ui.end_row();
                     }
@@ -1799,7 +1777,8 @@ fn model_row(ui: &mut egui::Ui, p: &mut Provider, listed: &[String]) {
                 egui::TextEdit::singleline(&mut p.model)
                     .hint_text(crate::i18n::tr("Model name"))
                     .desired_width(200.),
-            );
+            )
+            .text_menu(&mut p.model);
         }
     });
     ui.data_mut(|d| d.insert_temp(other_id, other));
@@ -1826,17 +1805,19 @@ fn key_row(
     connect: &mut bool,
 ) {
     ui.horizontal_wrapped(|ui| {
-        let field = ui.add(
-            egui::TextEdit::singleline(key)
-                .password(true)
-                .desired_width(260.)
-                .hint_text(match saved {
-                    Some(saved) => {
-                        crate::i18n::trf!("Saved key {key}", key = ai::keys::masked(saved))
-                    }
-                    None => crate::i18n::tr("Paste your key here").to_owned(),
-                }),
-        );
+        let field = ui
+            .add(
+                egui::TextEdit::singleline(key)
+                    .password(true)
+                    .desired_width(260.)
+                    .hint_text(match saved {
+                        Some(saved) => {
+                            crate::i18n::trf!("Saved key {key}", key = ai::keys::masked(saved))
+                        }
+                        None => crate::i18n::tr("Paste your key here").to_owned(),
+                    }),
+            )
+            .secret_text_menu(key);
         let field = field.accessible_name(crate::i18n::tr("API key"));
         if field.lost_focus()
             && ui.input(|i| i.key_pressed(egui::Key::Enter))
@@ -1952,7 +1933,18 @@ fn bubble_ui(
                             .wrap(),
                         );
                     }
-                    if !bubble.text.is_empty() {
+                    if bubble.from_ai && !bubble.error && !bubble.text.is_empty() {
+                        // Replies are written in Markdown: show them formatted.
+                        super::ai_markdown::show(
+                            ui,
+                            &bubble.text,
+                            super::ai_markdown::Colors {
+                                text: text_color,
+                                link: visuals.hyperlink_color,
+                                code_background: visuals.code_bg_color,
+                            },
+                        );
+                    } else if !bubble.text.is_empty() {
                         ui.add(
                             egui::Label::new(RichText::new(&bubble.text).color(text_color))
                                 .selectable(true)
@@ -1981,7 +1973,11 @@ fn bubble_ui(
                                 .on_hover_text(crate::i18n::tr("Copy this reply"))
                                 .clicked()
                             {
-                                ctx.copy_text(bubble.text.clone());
+                                ctx.copy_text(if bubble.error {
+                                    bubble.text.clone()
+                                } else {
+                                    super::ai_markdown::plain(&bubble.text)
+                                });
                             }
                         });
                     }

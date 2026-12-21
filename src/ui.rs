@@ -4,6 +4,7 @@ mod label_check;
 mod navigation;
 mod notices;
 mod screenshots;
+pub(crate) mod text_menu;
 pub(crate) mod theme;
 mod window_chrome;
 mod workflows;
@@ -24,6 +25,7 @@ use std::{
     sync::{Arc, mpsc},
     time::{Duration, Instant},
 };
+use text_menu::TextMenu;
 
 /// The tabs of Print Center.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -818,6 +820,7 @@ impl ThermalPrint {
                                 .hint_text("label*.pdf, order-*")
                                 .desired_width(150.),
                         )
+                        .text_menu(&mut pattern)
                         .on_hover_text(crate::i18n::tr(
                             "Leave empty to print every label. Use * for any letters and ? for one letter; separate several names with commas.",
                         ))
@@ -2782,6 +2785,7 @@ impl ThermalPrint {
                     egui::TextEdit::singleline(&mut self.history_query)
                         .hint_text(crate::i18n::tr("Search")),
                 )
+                .text_menu(&mut self.history_query)
                 .accessible_name(crate::i18n::tr("Recent prints"));
                 if !self.history_query.is_empty()
                     && crate::designer_ui::icon_button(ui, "Clear", crate::i18n::tr("Clear"))

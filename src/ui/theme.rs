@@ -145,22 +145,61 @@ pub fn card(ui: &egui::Ui) -> egui::Frame {
 }
 
 /// Use a neutral interface font from the computer when one is there: Segoe UI on Windows,
-/// Inter or Noto Sans on Linux. The bundled DejaVu Sans is used otherwise. egui's own
-/// default font stays behind it for any character the chosen font lacks.
+/// Inter or Noto Sans on Linux. The bundled DejaVu Sans is used otherwise. DejaVu Sans then
+/// stands behind the chosen font for symbols it lacks (Segoe UI has no ✓, for example), so
+/// no symbol shows as an empty box on any system; egui's own fonts come last.
 pub fn install_fonts(ctx: &egui::Context) {
-    let bytes = crate::fonts::interface_font()
-        .unwrap_or_else(|| include_bytes!("../../assets/fonts/DejaVuSans.ttf").to_vec());
+    ctx.set_fonts(font_definitions(
+        crate::fonts::interface_font(),
+        crate::fonts::interface_bold_font(),
+    ));
+}
+
+/// The family for bold words, such as **bold** text in an AI reply.
+pub fn bold_family() -> egui::FontFamily {
+    egui::FontFamily::Name("bold".into())
+}
+
+fn font_definitions(regular: Option<Vec<u8>>, bold: Option<Vec<u8>>) -> egui::FontDefinitions {
+    let font = |bytes: Vec<u8>| std::sync::Arc::new(egui::FontData::from_owned(bytes));
     let mut fonts = egui::FontDefinitions::default();
+    let dejavu = include_bytes!("../../assets/fonts/DejaVuSans.ttf");
     fonts.font_data.insert(
         "interface".into(),
-        std::sync::Arc::new(egui::FontData::from_owned(bytes)),
+        font(regular.unwrap_or_else(|| dejavu.to_vec())),
     );
     fonts
+        .font_data
+        .insert("symbols".into(), font(dejavu.to_vec()));
+    fonts.font_data.insert(
+        "symbols-mono".into(),
+        font(include_bytes!("../../assets/fonts/DejaVuSansMono.ttf").to_vec()),
+    );
+    let dejavu_bold = include_bytes!("../../assets/fonts/DejaVuSans-Bold.ttf");
+    fonts.font_data.insert(
+        "interface-bold".into(),
+        font(bold.unwrap_or_else(|| dejavu_bold.to_vec())),
+    );
+    fonts
+        .font_data
+        .insert("symbols-bold".into(), font(dejavu_bold.to_vec()));
+    let proportional = fonts
         .families
         .entry(egui::FontFamily::Proportional)
-        .or_default()
-        .insert(0, "interface".into());
-    ctx.set_fonts(fonts);
+        .or_default();
+    proportional.insert(0, "interface".into());
+    proportional.insert(1, "symbols".into());
+    let fallback = proportional.clone();
+    let monospace = fonts
+        .families
+        .entry(egui::FontFamily::Monospace)
+        .or_default();
+    let at = 1.min(monospace.len());
+    monospace.insert(at, "symbols-mono".into());
+    let mut bold = vec!["interface-bold".to_owned(), "symbols-bold".to_owned()];
+    bold.extend(fallback);
+    fonts.families.insert(bold_family(), bold);
+    fonts
 }
 
 /// A row of tabs, each with an icon: the selected one is underlined in the accent color.
@@ -389,6 +428,58 @@ mod tests {
                     "{label} {language:?}"
                 );
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod symbol_font_tests {
+    use super::*;
+
+    /// Every symbol the interface writes (✓, ⚠, ■, →, ⌘, …) must have a glyph even when
+    /// the computer's own interface font lacks it, as Segoe UI on Windows lacks ✓.
+    #[test]
+    fn every_interface_symbol_has_a_glyph_on_every_system() {
+        let mut symbols = std::collections::BTreeSet::new();
+        let mut folders = vec![std::path::PathBuf::from(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/src"
+        ))];
+        while let Some(folder) = folders.pop() {
+            for entry in std::fs::read_dir(folder).unwrap().flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    folders.push(path);
+                } else if path.extension().is_some_and(|e| e == "rs") {
+                    let text = std::fs::read_to_string(&path).unwrap();
+                    for line in text.lines().filter(|line| !line.contains("emoji")) {
+                        symbols.extend(line.chars().filter(|c| {
+                            let c = u32::from(*c);
+                            c >= 0x2000 && !(0x3040..=0x9fff).contains(&c)
+                        }));
+                    }
+                }
+            }
+        }
+        assert!(symbols.contains(&'✓'));
+        // A font with no ✓ in front, standing in for Segoe UI.
+        let lacking = include_bytes!("../../assets/fonts/VarelaRound-Regular.ttf").to_vec();
+        let ctx = egui::Context::default();
+        ctx.set_fonts(font_definitions(Some(lacking), None));
+        ctx.run_ui(egui::RawInput::default(), |_| {})
+            .textures_delta
+            .clear();
+        for family in [
+            egui::FontFamily::Proportional,
+            egui::FontFamily::Monospace,
+            bold_family(),
+        ] {
+            let font = egui::FontId::new(14., family);
+            let missing: String = symbols
+                .iter()
+                .filter(|c| !ctx.fonts_mut(|fonts| fonts.has_glyph(&font, **c)))
+                .collect();
+            assert!(missing.is_empty(), "{font:?} has no glyph for {missing}");
         }
     }
 }

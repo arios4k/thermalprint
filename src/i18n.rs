@@ -3754,6 +3754,7 @@ const ES: &[(&str, &str)] = &[
     ("Copy", "Copiar"),
     ("Cut", "Cortar"),
     ("Paste", "Pegar"),
+    ("Select all", "Seleccionar todo"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Describe una etiqueta con tus palabras y tu IA la crea aquí. Usa el servicio de IA que ya pagas: Claude, OpenAI, Gemini, Grok, un modelo local o una herramienta de IA de línea de comandos. Configura uno y prueba la conexión para activar el chat.",
@@ -4388,6 +4389,14 @@ const ES: &[(&str, &str)] = &[
     (
         "Buy the cheapest USPS label for Jane Doe's order.",
         "Compra la etiqueta de USPS más barata para el pedido de Jane Doe.",
+    ),
+    (
+        "Which labels did I buy this week?",
+        "¿Qué etiquetas compré esta semana?",
+    ),
+    (
+        "Here are the **3 labels** you bought this week:\n\n| Recipient | Price |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Next steps\n1. Press **Open label** to check one in Import & Convert.\n2. Print it when you're ready; *nothing has been printed yet*.\n\n- Tracking for Jane: `9400111899223344556677`\n- Track it on [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
+        "Estas son las **3 etiquetas** que compraste esta semana:\n\n| Destinatario | Precio |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Próximos pasos\n1. Pulsa **Abrir etiqueta** para revisar una en Importar y convertir.\n2. Imprímela cuando quieras; *todavía no se ha impreso nada*.\n\n- Seguimiento de Jane: `9400111899223344556677`\n- Síguela en [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
     ),
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
@@ -7874,6 +7883,7 @@ const DE: &[(&str, &str)] = &[
     ("Copy", "Kopieren"),
     ("Cut", "Ausschneiden"),
     ("Paste", "Einfügen"),
+    ("Select all", "Alles auswählen"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Beschreibe ein Etikett mit deinen eigenen Worten, und deine KI erstellt es hier. Nutze den KI-Dienst, für den du schon bezahlst: Claude, OpenAI, Gemini, Grok, ein lokales Modell oder ein KI-Befehlszeilenwerkzeug. Richte einen ein und teste die Verbindung, um den Chat einzuschalten.",
@@ -8508,6 +8518,14 @@ const DE: &[(&str, &str)] = &[
     (
         "Buy the cheapest USPS label for Jane Doe's order.",
         "Kaufe das günstigste USPS-Etikett für die Bestellung von Jane Doe.",
+    ),
+    (
+        "Which labels did I buy this week?",
+        "Welche Etiketten habe ich diese Woche gekauft?",
+    ),
+    (
+        "Here are the **3 labels** you bought this week:\n\n| Recipient | Price |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Next steps\n1. Press **Open label** to check one in Import & Convert.\n2. Print it when you're ready; *nothing has been printed yet*.\n\n- Tracking for Jane: `9400111899223344556677`\n- Track it on [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
+        "Das sind die **3 Etiketten**, die du diese Woche gekauft hast:\n\n| Empfänger | Preis |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Nächste Schritte\n1. Drücke **Etikett öffnen**, um eines unter Importieren zu prüfen.\n2. Drucke es, wenn du so weit bist; *es wurde noch nichts gedruckt*.\n\n- Sendungsnummer für Jane: `9400111899223344556677`\n- Verfolgen auf [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
     ),
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
@@ -12084,6 +12102,7 @@ const FR: &[(&str, &str)] = &[
     ("Copy", "Copier"),
     ("Cut", "Couper"),
     ("Paste", "Coller"),
+    ("Select all", "Tout sélectionner"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Décrivez une étiquette avec vos mots et votre IA la crée ici. Utilisez le service d’IA que vous payez déjà : Claude, OpenAI, Gemini, Grok, un modèle local ou un outil d’IA en ligne de commande. Configurez-en un et testez la connexion pour activer le chat.",
@@ -12712,6 +12731,14 @@ const FR: &[(&str, &str)] = &[
     (
         "Buy the cheapest USPS label for Jane Doe's order.",
         "Achète l'étiquette USPS la moins chère pour la commande de Jane Doe.",
+    ),
+    (
+        "Which labels did I buy this week?",
+        "Quelles étiquettes ai-je achetées cette semaine ?",
+    ),
+    (
+        "Here are the **3 labels** you bought this week:\n\n| Recipient | Price |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Next steps\n1. Press **Open label** to check one in Import & Convert.\n2. Print it when you're ready; *nothing has been printed yet*.\n\n- Tracking for Jane: `9400111899223344556677`\n- Track it on [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
+        "Voici les **3 étiquettes** achetées cette semaine :\n\n| Destinataire | Prix |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Étapes suivantes\n1. Appuyez sur **Ouvrir l'étiquette** pour en vérifier une dans Importer et convertir.\n2. Imprimez-la quand vous êtes prêt ; *rien n’a encore été imprimé*.\n\n- Suivi pour Jane : `9400111899223344556677`\n- Suivez-la sur [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
     ),
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
@@ -16247,6 +16274,7 @@ const PT: &[(&str, &str)] = &[
     ("Copy", "Copiar"),
     ("Cut", "Recortar"),
     ("Paste", "Colar"),
+    ("Select all", "Selecionar tudo"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Descreva uma etiqueta com suas palavras e sua IA a cria aqui. Use o serviço de IA que você já paga: Claude, OpenAI, Gemini, Grok, um modelo local ou uma ferramenta de IA de linha de comando. Configure um e teste a conexão para ativar o chat.",
@@ -16872,6 +16900,14 @@ const PT: &[(&str, &str)] = &[
     (
         "Buy the cheapest USPS label for Jane Doe's order.",
         "Compre a etiqueta USPS mais barata para o pedido de Jane Doe.",
+    ),
+    (
+        "Which labels did I buy this week?",
+        "Quais etiquetas comprei esta semana?",
+    ),
+    (
+        "Here are the **3 labels** you bought this week:\n\n| Recipient | Price |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Next steps\n1. Press **Open label** to check one in Import & Convert.\n2. Print it when you're ready; *nothing has been printed yet*.\n\n- Tracking for Jane: `9400111899223344556677`\n- Track it on [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
+        "Estas são as **3 etiquetas** que você comprou esta semana:\n\n| Destinatário | Preço |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Próximos passos\n1. Toque em **Abrir etiqueta** para conferir uma em Importar e converter.\n2. Imprima quando quiser; *nada foi impresso ainda*.\n\n- Rastreio da Jane: `9400111899223344556677`\n- Acompanhe em [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
     ),
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
@@ -20443,6 +20479,7 @@ const IT: &[(&str, &str)] = &[
     ("Copy", "Copia"),
     ("Cut", "Taglia"),
     ("Paste", "Incolla"),
+    ("Select all", "Seleziona tutto"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Descrivi un’etichetta con parole tue e la tua IA la crea qui. Usa il servizio di IA che già paghi: Claude, OpenAI, Gemini, Grok, un modello locale o uno strumento di IA da riga di comando. Configurane uno e prova la connessione per attivare la chat.",
@@ -21074,6 +21111,14 @@ const IT: &[(&str, &str)] = &[
     (
         "Buy the cheapest USPS label for Jane Doe's order.",
         "Compra l'etichetta USPS più economica per l'ordine di Jane Doe.",
+    ),
+    (
+        "Which labels did I buy this week?",
+        "Quali etichette ho acquistato questa settimana?",
+    ),
+    (
+        "Here are the **3 labels** you bought this week:\n\n| Recipient | Price |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Next steps\n1. Press **Open label** to check one in Import & Convert.\n2. Print it when you're ready; *nothing has been printed yet*.\n\n- Tracking for Jane: `9400111899223344556677`\n- Track it on [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
+        "Ecco le **3 etichette** acquistate questa settimana:\n\n| Destinatario | Prezzo |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Prossimi passi\n1. Premi **Apri etichetta** per controllarne una in Importa e converti.\n2. Stampala quando sei pronto; *non è stato ancora stampato nulla*.\n\n- Tracciamento per Jane: `9400111899223344556677`\n- Seguila su [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
     ),
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
@@ -24482,6 +24527,7 @@ const ID: &[(&str, &str)] = &[
     ("Copy", "Salin"),
     ("Cut", "Potong"),
     ("Paste", "Tempel"),
+    ("Select all", "Pilih semua"),
     (
         "Describe a label in your own words and your AI makes it here. Use the AI service you already pay for: Claude, OpenAI, Gemini, Grok, a local model, or an AI command line tool. Set one up and test its connection to turn on the chat.",
         "Jelaskan label dengan kata-kata Anda sendiri dan AI Anda membuatnya di sini. Gunakan layanan AI yang sudah Anda bayar: Claude, OpenAI, Gemini, Grok, model lokal, atau alat baris perintah AI. Atur salah satunya dan uji koneksinya untuk mengaktifkan obrolan.",
@@ -25098,6 +25144,14 @@ const ID: &[(&str, &str)] = &[
     (
         "Buy the cheapest USPS label for Jane Doe's order.",
         "Beli label USPS termurah untuk pesanan Jane Doe.",
+    ),
+    (
+        "Which labels did I buy this week?",
+        "Label apa saja yang saya beli minggu ini?",
+    ),
+    (
+        "Here are the **3 labels** you bought this week:\n\n| Recipient | Price |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Next steps\n1. Press **Open label** to check one in Import & Convert.\n2. Print it when you're ready; *nothing has been printed yet*.\n\n- Tracking for Jane: `9400111899223344556677`\n- Track it on [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
+        "Ini **3 label** yang kamu beli minggu ini:\n\n| Penerima | Harga |\n|---|---|\n| Jane Doe | 5.40 USD |\n| Ana Ruiz | 9.85 USD |\n| Sam Lee | 11.20 USD |\n\n### Langkah berikutnya\n1. Tekan **Buka label** untuk memeriksanya di Impor & Konversi.\n2. Cetak saat kamu siap; *belum ada yang dicetak*.\n\n- Pelacakan untuk Jane: `9400111899223344556677`\n- Lacak di [usps.com](https://tools.usps.com/go/TrackConfirmAction)",
     ),
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",

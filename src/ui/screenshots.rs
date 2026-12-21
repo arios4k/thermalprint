@@ -62,6 +62,7 @@ const MANUAL_SCREENS: &[&str] = &[
     "ai-services",
     "ai-shopify",
     "ai-label-saved",
+    "ai-formatted",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -162,7 +163,8 @@ impl Capture {
                 | "ai-voice"
                 | "ai-services"
                 | "ai-shopify"
-                | "ai-label-saved" => Area::Designer,
+                | "ai-label-saved"
+                | "ai-formatted" => Area::Designer,
                 "import"
                 | "import-watch"
                 | "import-autoprint"
@@ -197,7 +199,7 @@ impl Capture {
                     app.designer.ai_open_settings(&app.settings);
                 }
                 "ai-assistant" | "ai-settings" | "ai-voice" | "ai-services" | "ai-shopify"
-                | "ai-label-saved" => {
+                | "ai-label-saved" | "ai-formatted" => {
                     let mut claude = crate::ai::Provider::new(crate::ai::Kind::Claude);
                     claude.id = "claude-demo".into();
                     claude.verified = true;
@@ -212,6 +214,8 @@ impl Capture {
                         app.designer.ai_demo(app.settings.dpi);
                     } else if scene == "ai-label-saved" {
                         app.designer.ai_demo_label_saved();
+                    } else if scene == "ai-formatted" {
+                        app.designer.ai_demo_formatted();
                     } else if scene == "ai-services" {
                         // Canva and Shippo signed in (made-up sign-ins, never saved); the
                         // other built-in services not connected yet.

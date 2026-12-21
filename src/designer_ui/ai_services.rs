@@ -4,6 +4,7 @@
 //! password store.
 use super::{icon_button, primary_button};
 use crate::ai::services::{self, Service, SignIn, SignInEvent};
+use crate::ui::text_menu::TextMenu;
 use eframe::egui::{self, Color32, RichText, Vec2};
 use std::sync::Arc;
 
@@ -369,14 +370,16 @@ fn add_form(ui: &mut egui::Ui, ctx: &egui::Context, state: &mut ServicesState) {
                 egui::TextEdit::singleline(&mut state.new_name)
                     .desired_width(300.)
                     .hint_text(crate::i18n::tr("Such as My Shop")),
-            );
+            )
+            .text_menu(&mut state.new_name);
             ui.end_row();
             ui.label(crate::i18n::tr("Address"));
             ui.add(
                 egui::TextEdit::singleline(&mut state.new_url)
                     .desired_width(300.)
                     .hint_text("https://example.com/mcp"),
-            );
+            )
+            .text_menu(&mut state.new_url);
             ui.end_row();
             ui.label(crate::i18n::tr("Key (optional)"));
             ui.add(
@@ -385,6 +388,7 @@ fn add_form(ui: &mut egui::Ui, ctx: &egui::Context, state: &mut ServicesState) {
                     .desired_width(300.)
                     .hint_text(crate::i18n::tr("Only if the service gave you one")),
             )
+            .secret_text_menu(&mut state.new_key)
             .accessible_name(crate::i18n::tr("Key (optional)"));
             ui.end_row();
         });
@@ -481,10 +485,12 @@ fn shopify_form(
                 egui::TextEdit::singleline(store)
                     .desired_width(300.)
                     .hint_text("my-store.myshopify.com"),
-            );
+            )
+            .text_menu(store);
             ui.end_row();
             ui.label(crate::i18n::tr("Client ID"));
-            ui.add(egui::TextEdit::singleline(client_id).desired_width(300.));
+            ui.add(egui::TextEdit::singleline(client_id).desired_width(300.))
+                .text_menu(client_id);
             ui.end_row();
             ui.label(crate::i18n::tr("Client secret"));
             ui.add(
@@ -493,6 +499,7 @@ fn shopify_form(
                     .desired_width(300.)
                     .hint_text(crate::i18n::tr("Or an Admin API access token (shpat_…)")),
             )
+            .secret_text_menu(secret)
             .accessible_name(crate::i18n::tr("Client secret"));
             ui.end_row();
         });
