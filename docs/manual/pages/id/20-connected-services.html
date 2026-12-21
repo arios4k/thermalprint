@@ -40,11 +40,21 @@ summary: Hubungkan Canva, Shippo, Shopify, Square, Airtable, atau layanan lain d
 <p>Tekan <strong>Hubungkan</strong> di samping <strong>Shippo</strong> dan masuk ke akun Shippo Anda (atau buat akun gratis). Lalu minta dengan kata-kata Anda sendiri:</p>
 <ul>
   <li><em>“Berapa biaya mengirim kotak 2 lb dari alamat saya ke 123 Main St, Austin, TX 78701?”</em></li>
-  <li><em>“Beli label USPS Ground Advantage termurah untuk itu dan cetak.”</em></li>
+  <li><em>“Beli label USPS Ground Advantage termurah untuk itu.”</em></li>
   <li><em>“Di mana paket yang saya kirim kemarin?”</em></li>
 </ul>
-<p>AI membandingkan tarif dan memberi tahu Anda kurir, layanan, dan harganya. <strong>AI hanya membeli label setelah Anda setuju</strong>, karena membeli label menagih akun Shippo Anda. AI meminta PDF 4 x 6 in dari Shippo dan mencetaknya dengan pemotongan dan penyesuaian yang sama seperti <a href="import.html">Impor &amp; Konversi</a>, setelah Anda mengonfirmasi pencetakan di obrolan. Tarif, pemeriksaan alamat, dan pelacakan label yang dibeli melalui Shippo gratis.</p>
+<p>AI membandingkan tarif dan memberi tahu Anda kurir, layanan, dan harganya. <strong>AI hanya membeli label setelah Anda setuju</strong>, karena pembelian label ditagihkan ke akun Shippo Anda. AI meminta PDF 4 x 6 in ke Shippo. <strong>ThermalPrint langsung menyimpan label itu</strong> di <strong>Dokumen › ThermalPrint › Label pengiriman</strong>, dinamai menurut tanggal, penerima, kurir, dan nomor pelacakan, lalu menambahkannya ke <a href="import.html">Impor &amp; Konversi</a>, tempat label mendapat pratinjau, pemotongan, dan Pemeriksaan label seperti biasa. Balasan AI menampilkan kurir, layanan, harga, dan nomor pelacakan dengan tombol <strong>Buka label</strong>. Tidak ada yang dicetak sampai Anda menekan <strong>Cetak</strong>; katakan <em>“beli dan cetak”</em> jika ingin langsung dicetak, setelah Anda konfirmasi. Tarif, pemeriksaan alamat, dan pelacakan label yang dibeli lewat Shippo gratis.</p>
 <div class="callout tip"><p>Shippo bekerja pada akun aktif Anda, jadi label yang dibeli AI adalah sungguhan. Untuk membatalkan label yang tidak Anda gunakan, buka di akun Shippo Anda dan ajukan pengembalian dana di sana.</p></div>
+{{figure:ai-label-saved-id|Asisten AI setelah membeli label USPS lewat Shippo: balasannya dengan harga dan nomor pelacakan, serta kartu yang menyatakan label pengiriman disimpan di Dokumen › ThermalPrint › Label pengiriman dan belum dicetak, dengan tombol Buka label|Label yang dibeli AI disimpan dan menunggu di Impor &amp; Konversi. Buka label menampilkannya di sana.}}
+<h3 id="earlier-labels">Mengambil kembali label sebelumnya</h3>
+<p>Label hilang, antrean dikosongkan, atau file terhapus? Minta lagi, misalnya <em>“cari label yang saya beli untuk Jane Doe minggu lalu”</em> atau <em>“ambil label dengan nomor pelacakan 9400…”</em>. AI mencari di label Shippo Anda berdasarkan penerima, tanggal, atau nomor pelacakan, menunjukkan hasilnya (kurir, tanggal, penerima, dan nomor pelacakan), dan bertanya sebelum membukanya. Lalu AI mengunduh label itu lagi ke folder yang sama dan membukanya di Impor &amp; Konversi. Mengunduh ulang label yang sudah dibeli itu gratis.</p>
+<ul>
+  <li><strong>Label yang sudah di-refund atau dibatalkan</strong> dilaporkan, tidak dibuka, karena tidak bisa dipakai lagi.</li>
+  <li><strong>Shippo menyimpan file label sekitar satu tahun.</strong> Untuk label yang lebih lama, AI memberi tahu bahwa filenya sudah tidak tersedia.</li>
+  <li><strong>Hanya label yang dibeli lewat akun Shippo Anda</strong> yang bisa ditemukan dengan cara ini, bukan label yang dibeli di situs web kurir atau layanan lain.</li>
+</ul>
+<h3 id="service-files">File dari layanan lain</h3>
+<p>Setiap file jadi yang dikembalikan layanan terhubung untuk dicetak apa adanya, seperti desain Canva yang Anda minta diekspor sebagai PDF, ditangani dengan cara yang sama: disimpan di <strong>Dokumen › ThermalPrint › Dari layanan</strong> dan dibuka di Impor &amp; Konversi. Gambar, desain, dan data untuk label yang sedang Anda desain tetap masuk ke label di Desainer Label, seperti sebelumnya. Aplikasi AI di komputer ini (seperti Claude Code) menyimpan file dengan cara yang sama; file muncul di Impor &amp; Konversi setelah aplikasi AI selesai.</p>
 
 <h2 id="shopify">Menghubungkan Shopify</h2>
 <p>Shopify tidak mengizinkan aplikasi seperti ThermalPrint masuk ke toko yang sudah ada melalui server MCP-nya, jadi ThermalPrint membaca toko Anda melalui API Shopify sendiri, dengan aplikasi kecil yang Anda buat sekali di toko Anda. Gratis dan memakan waktu sekitar lima menit:</p>

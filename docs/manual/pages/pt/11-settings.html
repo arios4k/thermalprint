@@ -25,7 +25,8 @@ summary: O que o ThermalPrint lembra, onde está armazenado, os limites integrad
   <tr><td>Imprimir etiquetas automaticamente, o filtro de nome de arquivo e o máximo por minuto</td><td>Sim. <strong>Desativado por padrão.</strong> O primeiro aviso será lembrado assim que você aceitá-lo. A pausa <em>não</em> é lembrada.</td></tr>
   <tr><td>Ignorar revisão para cortes automáticos e continuar se um rótulo falhar</td><td>Sim. Ambos desativados por padrão.</td></tr>
   <tr><td>A lista de verificação Prepare-se para imprimir na página inicial</td><td>Oculto para sempre quando você pressiona Ocultar isto.</td></tr>
-  <tr><td>Documentos recentes (até 8 locais de arquivo)</td><td>Sim.</td></tr>
+  <tr><td>Arquivos recentes no Início (até 8 locais de arquivo)</td><td>Sim.</td></tr>
+  <tr><td>Contadores de impressão no Início (etiquetas impressas por dia por 60 dias, e no total)</td><td>Sim, em <code>print-counts.json</code> ao lado do histórico de impressão. Limpar o histórico os mantém.</td></tr>
   <tr><td>Impressões recentes (até 50)</td><td>Sim, em um arquivo separado, com configurações gravadas e instantâneos de design retidos, quando disponíveis.</td></tr>
   <tr><td>Tamanho e posição da janela</td><td>Sim.</td></tr>
   <tr><td>A fila de impressão em Importar e Converter</td><td>Sim, como locais de arquivos, páginas e cortes. Na próxima inicialização você escolhe <strong>Restaurar</strong> ou <strong>Descartar</strong>. Os estados de revisão não são mantidos.</td></tr>
@@ -51,7 +52,7 @@ summary: O que o ThermalPrint lembra, onde está armazenado, os limites integrad
 <p>No Windows, os arquivos de configuração usam <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, a recuperação do designer usa <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> e <code>app.ron</code> usa <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. No Linux, os valores personalizados <code>XDG_CONFIG_HOME</code> e <code>XDG_DATA_HOME</code> podem alterar os caminhos mostrados acima. No macOS, todos esses arquivos ficam em <code>~/Library/Application Support/org.ThermalPrint.ThermalPrint</code>, e <strong>Iniciar ao fazer login</strong> grava <code>~/Library/LaunchAgents/org.thermalprint.ThermalPrint.plist</code>.</p>
 <p>Desative <strong>Iniciar no login</strong> antes de remover as configurações se você também quiser remover a entrada de inicialização do ThermalPrint. Com o modo de segundo plano ativado, fechar a janela não encerra o processo: escolha <strong>Sair</strong> no aplicativo ou no menu da bandeja antes de gerenciar seus arquivos.</p>
 <p>Um arquivo danificado com proteção contra duplicação pausa a impressão automática em vez de ser ignorado, portanto, um registro ilegível não pode causar a repetição silenciosa de trabalhos. Revise trabalhos anteriores antes de usar <strong>Limpar proteção duplicada…</strong>. Limpar o histórico de impressão não apaga esses registros.</p>
-<div class="callout note"><p>Documentos recentes e impressões recentes contêm <strong>nomes e locais de arquivos</strong> e o conteúdo de um design impresso. Use <strong>Limpar histórico</strong> no Central de impressão antes de compartilhar sua pasta de configurações.</p></div>
+<div class="callout note"><p>Arquivos recentes e impressões recentes contêm <strong>nomes e locais de arquivos</strong> e o conteúdo de um design impresso. Use <strong>Limpar histórico</strong> na Central de impressão antes de compartilhar sua pasta de configurações.</p></div>
 
 <h2>Privacidade</h2>
 <ul>

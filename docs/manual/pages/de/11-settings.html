@@ -25,7 +25,8 @@ summary: Was ThermalPrint speichert, wo es gespeichert wird, welche integrierten
   <tr><td>Etiketten automatisch drucken, Dateinamenfilter und Anzahl pro Minute</td><td>Ja. <strong>Standardmäßig deaktiviert.</strong> Die erstmalige Warnung wird gespeichert, sobald Sie sie akzeptieren. Das Pausieren wird <em>nicht</em> gespeichert.</td></tr>
   <tr><td>Überspringen Sie die Überprüfung für automatische Zuschnitte und fahren Sie fort, wenn ein Etikett fehlschlägt</td><td>Ja. Beide sind standardmäßig deaktiviert.</td></tr>
   <tr><td>Die Checkliste „Vorbereiten zum Drucken auf der Start“</td><td>Endgültig ausgeblendet, sobald Sie auf „Dies ausblenden“ klicken.</td></tr>
-  <tr><td>Aktuelle Dokumente (bis zu 8 Dateispeicherorte)</td><td>Ja.</td></tr>
+  <tr><td>Zuletzt verwendete Dateien auf der Startseite (bis zu 8 Dateispeicherorte)</td><td>Ja.</td></tr>
+  <tr><td>Druckzähler auf der Startseite (gedruckte Etiketten pro Tag für 60 Tage und insgesamt)</td><td>Ja, in <code>print-counts.json</code> neben dem Druckverlauf. Beim Löschen des Verlaufs bleiben sie erhalten.</td></tr>
   <tr><td>Neueste Ausdrucke (bis zu 50)</td><td>Ja, in einer separaten Datei, mit aufgezeichneten Einstellungen und beibehaltenen Design-Schnappschüssen, sofern verfügbar.</td></tr>
   <tr><td>Fenstergröße und -position</td><td>Ja.</td></tr>
   <tr><td>Die Druckwarteschlange in Importieren</td><td>Ja, als Dateispeicherorte, Seiten und Zuschnitte. Beim nächsten Start wählen Sie <strong>Wiederherstellen</strong> oder <strong>Verwerfen</strong>. Überprüfungsstatus werden nicht beibehalten.</td></tr>
@@ -51,7 +52,7 @@ summary: Was ThermalPrint speichert, wo es gespeichert wird, welche integrierten
 <p>Unter Windows verwenden Konfigurationsdateien <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, Designer-Wiederherstellung verwendet <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> und <code>app.ron</code> verwendet <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. Unter Linux können benutzerdefinierte Werte <code>XDG_CONFIG_HOME</code> und <code>XDG_DATA_HOME</code> die oben gezeigten Pfade ändern. Unter macOS liegen alle diese Dateien in <code>~/Library/Application Support/org.ThermalPrint.ThermalPrint</code>, und <strong>Bei der Anmeldung starten</strong> schreibt <code>~/Library/LaunchAgents/org.thermalprint.ThermalPrint.plist</code>.</p>
 <p>Deaktivieren Sie <strong>Beim Anmelden starten</strong>, bevor Sie Einstellungen entfernen, wenn Sie auch den Starteintrag von ThermalPrint entfernen möchten. Wenn der Hintergrundmodus aktiviert ist, wird der Vorgang durch Schließen des Fensters nicht beendet: Wählen Sie <strong>Beenden</strong> aus der App oder dem Taskleistenmenü, bevor Sie die Dateien verwalten.</p>
 <p>Eine beschädigte Duplikatschutzdatei unterbricht den automatischen Druck, anstatt ignoriert zu werden, sodass ein unlesbarer Datensatz nicht stillschweigend Wiederholungsaufträge verursachen kann. Überprüfen Sie frühere Aufträge, bevor Sie <strong>Duplikatschutz löschen…</strong> verwenden. Durch das Löschen des Druckverlaufs werden diese Datensätze nicht gelöscht.</p>
-<div class="callout note"><p>Aktuelle Dokumente und aktuelle Drucke enthalten <strong>Dateinamen und Speicherorte</strong> sowie den Inhalt eines gedruckten Designs. Verwenden Sie <strong>Verlauf löschen</strong> im Druckcenter, bevor Sie Ihren Einstellungsordner freigeben.</p></div>
+<div class="callout note"><p>Zuletzt verwendete Dateien und aktuelle Drucke enthalten <strong>Dateinamen und Speicherorte</strong> sowie den Inhalt eines gedruckten Designs. Verwenden Sie <strong>Verlauf löschen</strong> im Druckcenter, bevor Sie Ihren Einstellungsordner freigeben.</p></div>
 
 <h2>Datenschutz</h2>
 <ul>

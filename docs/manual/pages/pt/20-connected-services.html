@@ -40,11 +40,21 @@ summary: Conecte o Canva, Shippo, Shopify, Square, Airtable ou qualquer outro se
 <p>Pressione <strong>Conectar</strong> ao lado de <strong>Shippo</strong> e entre na sua conta da Shippo (ou crie uma gratuita). Depois peça com suas palavras:</p>
 <ul>
   <li><em>“Quanto custa enviar uma caixa de 2 lb do meu endereço para 123 Main St, Austin, TX 78701?”</em></li>
-  <li><em>“Compre a etiqueta USPS Ground Advantage mais barata e imprima.”</em></li>
+  <li><em>“Compre a etiqueta USPS Ground Advantage mais barata.”</em></li>
   <li><em>“Onde está o pacote que enviei ontem?”</em></li>
 </ul>
-<p>A IA compara tarifas e informa a transportadora, o serviço e o preço. <strong>Ela só compra uma etiqueta depois que você diz sim</strong>, porque a compra é cobrada na sua conta da Shippo. Ela pede à Shippo um PDF de 4 x 6 in e o imprime com o mesmo recorte e ajuste de <a href="import.html">Importar e converter</a>, depois que você confirma a impressão no chat. Tarifas, verificação de endereço e rastreamento de etiquetas compradas pela Shippo são grátis.</p>
+<p>A IA compara tarifas e informa a transportadora, o serviço e o preço. <strong>Ela só compra uma etiqueta depois que você disser sim</strong>, porque a compra é cobrada na sua conta Shippo. Ela pede à Shippo um PDF de 4 x 6 in. <strong>O ThermalPrint salva a etiqueta na hora</strong> em <strong>Documentos › ThermalPrint › Etiquetas de envio</strong>, com um nome por data, destinatário, transportadora e código de rastreio, e a adiciona a <a href="import.html">Importar e converter</a>, onde ela recebe a prévia, o recorte e a verificação de etiqueta de sempre. A resposta da IA mostra a transportadora, o serviço, o preço e o código de rastreio com um botão <strong>Abrir etiqueta</strong>. Nada é impresso até você pressionar <strong>Imprimir</strong>; diga <em>“compre e imprima”</em> se quiser imprimir na hora, depois de confirmar. Tarifas, verificação de endereços e rastreio de etiquetas compradas pela Shippo são gratuitos.</p>
 <div class="callout tip"><p>A Shippo trabalha na sua conta real, então as etiquetas que a IA compra são reais. Para anular uma etiqueta não usada, abra-a na sua conta da Shippo e peça o reembolso lá.</p></div>
+{{figure:ai-label-saved-pt|O assistente de IA depois de comprar uma etiqueta USPS pela Shippo: a resposta com o preço e o código de rastreio, e um cartão dizendo que a etiqueta de envio foi salva em Documentos › ThermalPrint › Etiquetas de envio, ainda não impressa, com um botão Abrir etiqueta|Uma etiqueta que a IA comprou fica salva e esperando em Importar e converter. Abrir etiqueta a mostra lá.}}
+<h3 id="earlier-labels">Trazer de volta uma etiqueta anterior</h3>
+<p>Perdeu uma etiqueta, limpou a fila ou apagou o arquivo? Peça de novo, por exemplo <em>“encontre a etiqueta que comprei para Jane Doe na semana passada”</em> ou <em>“traga a etiqueta com o código de rastreio 9400…”</em>. A IA procura nas suas etiquetas da Shippo por destinatário, data ou código de rastreio, mostra o resultado (transportadora, data, destinatário e código de rastreio) e pergunta antes de abri-la. Depois baixa a etiqueta de novo na mesma pasta e a abre em Importar e converter. Baixar de novo uma etiqueta já comprada é gratuito.</p>
+<ul>
+  <li><strong>Etiquetas reembolsadas ou anuladas</strong> são informadas, não abertas, porque não podem mais ser usadas.</li>
+  <li><strong>A Shippo guarda os arquivos de etiquetas por cerca de um ano.</strong> Para etiquetas mais antigas, a IA avisa que o arquivo não está mais disponível.</li>
+  <li><strong>Só etiquetas compradas pela sua conta Shippo</strong> podem ser encontradas assim, não as compradas no site de uma transportadora ou em outro serviço.</li>
+</ul>
+<h3 id="service-files">Arquivos de outros serviços</h3>
+<p>Qualquer arquivo pronto que um serviço conectado devolve para imprimir como está, como um design do Canva que você pede para exportar em PDF, é tratado do mesmo jeito: é salvo em <strong>Documentos › ThermalPrint › De serviços</strong> e aberto em Importar e converter. Imagens, designs e dados para a etiqueta que você está criando continuam indo para a etiqueta no Editor de etiquetas, como antes. Apps de IA neste computador (como o Claude Code) salvam arquivos da mesma forma; eles aparecem em Importar e converter quando o app de IA termina.</p>
 
 <h2 id="shopify">Conectar a Shopify</h2>
 <p>A Shopify não deixa apps como o ThermalPrint entrarem em uma loja existente pelo servidor MCP dela, então o ThermalPrint lê sua loja pela própria API da Shopify, com um pequeno app que você cria uma vez na sua loja. É grátis e leva uns cinco minutos:</p>

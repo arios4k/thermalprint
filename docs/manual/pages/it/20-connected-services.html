@@ -40,11 +40,21 @@ summary: Collega Canva, Shippo, Shopify, Square, Airtable o qualsiasi altro serv
 <p>Premi <strong>Collega</strong> accanto a <strong>Shippo</strong> e accedi al tuo account Shippo (o creane uno gratuito). Poi chiedi con parole tue:</p>
 <ul>
   <li><em>“Quanto costa spedire una scatola da 2 lb dal mio indirizzo a 123 Main St, Austin, TX 78701?”</em></li>
-  <li><em>“Compra l’etichetta USPS Ground Advantage più economica e stampala.”</em></li>
+  <li><em>“Compra l’etichetta USPS Ground Advantage più economica.”</em></li>
   <li><em>“Dov’è il pacco che ho spedito ieri?”</em></li>
 </ul>
-<p>L’IA confronta le tariffe e ti indica corriere, servizio e prezzo. <strong>Acquista un’etichetta solo dopo il tuo sì</strong>, perché l’acquisto viene addebitato sul tuo account Shippo. Chiede a Shippo un PDF da 4 x 6 in e lo stampa con lo stesso ritaglio e adattamento di <a href="import.html">Importa e converti</a>, dopo che hai confermato la stampa nella chat. Tariffe, verifica degli indirizzi e tracciamento delle etichette acquistate tramite Shippo sono gratuiti.</p>
+<p>L’IA confronta le tariffe e ti indica il corriere, il servizio e il prezzo. <strong>Acquista un’etichetta solo dopo il tuo sì</strong>, perché l’acquisto viene addebitato sul tuo account Shippo. Chiede a Shippo un PDF da 4 x 6 in. <strong>ThermalPrint salva subito l’etichetta</strong> in <strong>Documenti › ThermalPrint › Etichette di spedizione</strong>, con un nome per data, destinatario, corriere e numero di tracciamento, e la aggiunge a <a href="import.html">Importa e converti</a>, dove riceve la solita anteprima, il ritaglio e il controllo dell’etichetta. La risposta dell’IA mostra corriere, servizio, prezzo e numero di tracciamento con un pulsante <strong>Apri etichetta</strong>. Non si stampa nulla finché non premi <strong>Stampa</strong>; di’ <em>“compra e stampa”</em> se la vuoi stampata subito, dopo la conferma. Tariffe, verifica degli indirizzi e tracciamento delle etichette acquistate con Shippo sono gratuiti.</p>
 <div class="callout tip"><p>Shippo lavora sul tuo account reale, quindi le etichette acquistate dall’IA sono reali. Per annullare un’etichetta non usata, aprila nel tuo account Shippo e chiedi lì il rimborso.</p></div>
+{{figure:ai-label-saved-it|L’assistente IA dopo aver acquistato un’etichetta USPS con Shippo: la risposta con prezzo e numero di tracciamento, e una scheda che indica che l’etichetta di spedizione è salvata in Documenti › ThermalPrint › Etichette di spedizione, non ancora stampata, con un pulsante Apri etichetta|Un’etichetta acquistata dall’IA è salvata e ti aspetta in Importa e converti. Apri etichetta la mostra lì.}}
+<h3 id="earlier-labels">Recuperare un’etichetta precedente</h3>
+<p>Hai perso un’etichetta, svuotato la coda o cancellato il file? Chiedila di nuovo, per esempio <em>“trova l’etichetta che ho comprato per Jane Doe la settimana scorsa”</em> o <em>“recupera l’etichetta con il numero di tracciamento 9400…”</em>. L’IA cerca tra le tue etichette Shippo per destinatario, data o numero di tracciamento, ti mostra la corrispondenza (corriere, data, destinatario e numero di tracciamento) e chiede prima di aprirla. Poi riscarica l’etichetta nella stessa cartella e la apre in Importa e converti. Riscaricare un’etichetta già acquistata è gratuito.</p>
+<ul>
+  <li><strong>Le etichette rimborsate o annullate</strong> vengono segnalate, non aperte, perché non si possono più usare.</li>
+  <li><strong>Shippo conserva i file delle etichette per circa un anno.</strong> Per le etichette più vecchie l’IA ti dice che il file non è più disponibile.</li>
+  <li><strong>Solo le etichette acquistate con il tuo account Shippo</strong> si trovano così, non quelle comprate sul sito di un corriere o con un altro servizio.</li>
+</ul>
+<h3 id="service-files">File da altri servizi</h3>
+<p>Qualsiasi file finito che un servizio collegato restituisce da stampare così com’è, come un progetto Canva che chiedi di esportare in PDF, viene gestito allo stesso modo: è salvato in <strong>Documenti › ThermalPrint › Dai servizi</strong> e aperto in Importa e converti. Immagini, progetti e dati per l’etichetta che stai progettando continuano ad andare sull’etichetta nell’Editor etichette, come prima. Le app di IA su questo computer (come Claude Code) salvano i file allo stesso modo; compaiono in Importa e converti quando l’app di IA ha finito.</p>
 
 <h2 id="shopify">Collegare Shopify</h2>
 <p>Shopify non permette ad app come ThermalPrint di accedere a un negozio esistente tramite il suo server MCP, quindi ThermalPrint legge il tuo negozio con l’API di Shopify, grazie a una piccola app che crei una volta nel tuo negozio. È gratis e richiede circa cinque minuti:</p>

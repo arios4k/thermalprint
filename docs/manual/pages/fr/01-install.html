@@ -15,7 +15,7 @@ summary: Installez ThermalPrint, configurez votre imprimante et imprimez votre p
 <p>Pour continuer à surveiller les étiquettes après la fermeture de la fenêtre, ouvrez <strong>Importer et convertir → Automatisation → Impression en arrière-plan</strong> et activez <strong>Continuer à fonctionner lorsque la fenêtre est fermée</strong>. Ensuite, activez éventuellement <strong>Démarrer à la connexion</strong>. L'édition Store utilise une tâche de démarrage Windows ; le menu de la barre d'état vous permet de rouvrir, de mettre en pause ou de quitter l'application. Voir <a href="automation.html#background-printing">Impression avec la fenêtre fermée</a> pour la configuration complète.</p>
 
 <h2 id="macos">macOS</h2>
-<p>ThermalPrint pour Mac est une seule application pour les Mac Apple Silicon (M1 et ultérieurs) et Intel, sous macOS 11 Big Sur ou ultérieur. Elle est gratuite, comme les autres versions, et n’est pas sur le Mac App Store : téléchargez <code>ThermalPrint-1.5.2-macOS-universal.dmg</code> depuis la <a href="https://github.com/arios4k/thermalprint/releases/latest">dernière version</a>. L’application comprend PDFium pour l’importation de PDF.</p>
+<p>ThermalPrint pour Mac est une seule application pour les Mac Apple Silicon (M1 et ultérieurs) et Intel, sous macOS 11 Big Sur ou ultérieur. Elle est gratuite, comme les autres versions, et n’est pas sur le Mac App Store : téléchargez <code>ThermalPrint-1.5.3-macOS-universal.dmg</code> depuis la <a href="https://github.com/arios4k/thermalprint/releases/latest">dernière version</a>. L’application comprend PDFium pour l’importation de PDF.</p>
 <ol>
   <li>Ouvrez le fichier <code>.dmg</code> téléchargé et faites glisser <strong>ThermalPrint</strong> sur le dossier <strong>Applications</strong>.</li>
   <li>Ouvrez ThermalPrint depuis Applications. L’application n’est pas encore signée avec un Apple Developer ID : la première fois, macOS indique qu’il n’a pas pu vérifier que ThermalPrint ne contient pas de logiciel malveillant. Cliquez sur <strong>Terminé</strong> (sur les macOS plus anciens, <strong>OK</strong>).</li>
@@ -72,7 +72,7 @@ cargo run --release --locked</code></pre>
   <li><strong>Imprimez le test d'alignement</strong> si vous le souhaitez (<a href="print-center.html#alignment-and-printer-profiles">détails</a>).</li>
 </ol>
 <p>ThermalPrint mémorise votre imprimante, votre support et d'autres choix, séparément pour chaque imprimante.</p>
-{{figure:home-fr|L'écran d'accueil au premier lancement, avec les cartes Créer une nouvelle étiquette et Ouvrir les étiquettes existantes au-dessus de la grille des modèles.|L'accueil est le premier écran : créez une nouvelle étiquette, ouvrez des étiquettes existantes ou choisissez un modèle.}}
+{{figure:home-fr|L’écran d’accueil de ThermalPrint : à gauche deux grandes cartes de démarrage et la liste Récents marquée Imprimée ou Non imprimée, à droite un dessin d’imprimante, les étiquettes imprimées aujourd’hui, cette semaine, ce mois-ci et au total, et une astuce|L'accueil est le premier écran : créez une nouvelle étiquette, ouvrez des étiquettes existantes ou choisissez un modèle.}}
 
 <h2 id="your-first-label">Votre premier libellé</h2>
 <p>Il existe deux manières courantes de commencer. Choisissez celui qui correspond à ce que vous avez devant vous.</p>
