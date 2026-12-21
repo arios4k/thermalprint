@@ -1,4 +1,5 @@
 //! Short explanations shared by contextual help and the printing glossary.
+use crate::ui::text_menu::TextMenu;
 use eframe::egui;
 
 pub const PRINT_SERVICE: &str = crate::printing::platform_message("CUPS", "Windows print queue");
@@ -172,7 +173,8 @@ pub fn glossary(ui: &mut egui::Ui, search: &mut String) {
                 egui::TextEdit::singleline(search)
                     .hint_text(crate::i18n::tr("Search terms or explanations…"))
                     .desired_width((ui.available_width() - 120.).max(120.)),
-            );
+            )
+            .text_menu(search);
             if ui
                 .button(crate::i18n::tr("Clear"))
                 .on_hover_text(crate::i18n::tr("Show all printing terms"))

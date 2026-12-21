@@ -1,7 +1,9 @@
+mod ai_markdown;
 mod ai_panel;
 mod ai_services;
 
 use crate::symbols::Symbol;
+use crate::ui::text_menu::TextMenu;
 use crate::{
     design::{
         self, BarcodeKind, DesignObject, Element, LabelDocument, LabelShape, ShapeKind, TextAlign,
@@ -110,6 +112,7 @@ fn qr_builder_ui(ui: &mut egui::Ui, form: &mut QrForm, data: &mut String) -> boo
             let line = |ui: &mut egui::Ui, label: &str, text: &mut String| {
                 ui.label(crate::i18n::tr(label));
                 ui.add(egui::TextEdit::singleline(text))
+                    .text_menu(text)
                     .accessible_name(crate::i18n::tr(label));
             };
             match form.kind {
@@ -1417,6 +1420,7 @@ impl Designer {
                 ui.horizontal(|ui| {
                     ui.label(crate::i18n::tr("Search"));
                     ui.add(egui::TextEdit::singleline(&mut query))
+                        .text_menu(&mut query)
                         .accessible_name(crate::i18n::tr("Search templates"));
                 });
                 let needle = query.trim().to_lowercase();
@@ -2355,7 +2359,7 @@ impl Designer {
                     egui::TextEdit::singleline(&mut self.stock_search)
                         .hint_text(crate::i18n::tr("For example 30252, DK-1201, or 5160"))
                         .desired_width(240.),
-                )
+                ).text_menu(&mut self.stock_search)
                 .accessible_name(crate::i18n::tr("Search label stock"));
                 let found = crate::stock::search(&self.stock_search, crate::i18n::tr);
                 if found.is_empty() {
@@ -2430,7 +2434,7 @@ impl Designer {
         let before = self.doc.clone();
         ui.vertical(|ui| {
                 let label = ui.label(crate::i18n::tr("Label name"));
-                ui.text_edit_singleline(&mut self.doc.title)
+                ui.text_edit_singleline(&mut self.doc.title).text_menu(&mut self.doc.title)
                     .labelled_by(label.id);
                 self.stock_picker(ui);
                 if !self.printer_sizes.is_empty() {
@@ -2669,7 +2673,7 @@ impl Designer {
                             .char_limit(crate::footer::MAX_MESSAGE_CHARS)
                             .hint_text(crate::i18n::tr(crate::footer::DEFAULT_MESSAGE))
                             .desired_width(f32::INFINITY),
-                    )
+                    ).text_menu(&mut footer.message)
                     .labelled_by(label.id)
                     .accessible_name(crate::i18n::tr("Footer message"));
                     ui.checkbox(&mut footer.qr_enabled, crate::i18n::tr("Add a QR code before the message"));
@@ -2680,7 +2684,7 @@ impl Designer {
                                 .char_limit(crate::footer::MAX_QR_CHARS)
                                 .hint_text(crate::footer::DEFAULT_QR_TEXT)
                                 .desired_width(f32::INFINITY),
-                        )
+                        ).text_menu(&mut footer.qr_text)
                         .labelled_by(label.id)
                         .accessible_name(crate::i18n::tr("Footer QR code content"));
                     });
@@ -4086,7 +4090,7 @@ impl Designer {
                         save_address = Some(text.clone());
                     }
                     ui.label(crate::i18n::tr("Text · ${date} and ${serial} are dynamic"));
-                    ui.add(egui::TextEdit::multiline(text).desired_rows(6))
+                    ui.add(egui::TextEdit::multiline(text).desired_rows(6)).text_menu(text)
                         .accessible_name(crate::i18n::tr("Object text"));
                     ui.add(
                         egui::DragValue::new(font_pt)
@@ -4299,7 +4303,7 @@ impl Designer {
                     show_text,
                 } => {
                     ui.label(crate::i18n::tr("Enter your real product code or reference"));
-                    ui.text_edit_singleline(data)
+                    ui.text_edit_singleline(data).text_menu(data)
                         .accessible_name(crate::i18n::tr("Barcode or QR code content"));
                     egui::ComboBox::from_id_salt("barcode-kind")
                         .selected_text(barcode_name(*kind))
@@ -4365,7 +4369,7 @@ impl Designer {
                 Element::Qr { data } => {
                     ui.label(crate::i18n::tr("QR content"))
                         .on_hover_text(crate::help::explanation("QR"));
-                    ui.add(egui::TextEdit::multiline(data).desired_rows(4))
+                    ui.add(egui::TextEdit::multiline(data).desired_rows(4)).text_menu(data)
                         .accessible_name(crate::i18n::tr("QR code content"));
                     qr_builder_ui(ui, &mut self.qr_form, data);
                     ui.add_enabled_ui(o.options.qr_logo.is_empty(), |ui| {
@@ -5615,6 +5619,7 @@ fn font_chooser(
                         .hint_text(crate::i18n::tr("Search fonts"))
                         .desired_width(f32::INFINITY),
                 )
+                .text_menu(search)
                 .accessible_name(crate::i18n::tr("Search fonts"));
             if !field.has_focus() && !ui.memory(|m| m.focused().is_some()) {
                 field.request_focus();
@@ -6083,10 +6088,10 @@ fn gs1_helper(ui: &mut egui::Ui, kind: BarcodeKind, data: &mut String, form: &mu
                     .accessible_name(crate::i18n::tr("Extension digit"));
             });
             ui.label(crate::i18n::tr("Company prefix"));
-            ui.add(egui::TextEdit::singleline(&mut form.prefix))
+            ui.add(egui::TextEdit::singleline(&mut form.prefix)).text_menu(&mut form.prefix)
                 .accessible_name(crate::i18n::tr("Company prefix"));
             ui.label(crate::i18n::tr("Serial reference"));
-            ui.add(egui::TextEdit::singleline(&mut form.serial))
+            ui.add(egui::TextEdit::singleline(&mut form.serial)).text_menu(&mut form.serial)
                 .accessible_name(crate::i18n::tr("Serial reference"));
             if icon_action(
                 ui,

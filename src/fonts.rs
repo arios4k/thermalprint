@@ -279,11 +279,28 @@ pub fn system_fonts() -> &'static [SystemFont] {
 /// A neutral interface font from this computer, if it has one: Segoe UI on Windows, and
 /// Inter or Noto Sans on Linux. It is read once, when the app starts.
 pub fn interface_font() -> Option<Vec<u8>> {
+    interface_face(false).map(|(_, bytes)| bytes)
+}
+
+/// The bold face of the same interface font, for bold words in AI replies. None when the
+/// computer has no separate bold file for it (a variable font, for example), so the caller
+/// uses the bundled DejaVu Sans Bold instead of drawing bold text in the regular weight.
+pub fn interface_bold_font() -> Option<Vec<u8>> {
+    let (bold, bytes) = interface_face(true)?;
+    let regular = interface_face(false).map(|(path, _)| path);
+    (regular.as_ref() != Some(&bold)).then_some(bytes)
+}
+
+fn interface_face(bold: bool) -> Option<(PathBuf, Vec<u8>)> {
     let candidates: Vec<PathBuf> = if cfg!(windows) {
         let root =
             std::env::var_os("WINDIR").map_or_else(|| PathBuf::from(r"C:\Windows"), PathBuf::from);
-        vec![root.join("Fonts").join("segoeui.ttf")]
+        vec![
+            root.join("Fonts")
+                .join(if bold { "segoeuib.ttf" } else { "segoeui.ttf" }),
+        ]
     } else {
+        let style = if bold { "Bold" } else { "Regular" };
         ["Inter", "Noto Sans"]
             .iter()
             .filter_map(|family| {
@@ -291,7 +308,7 @@ pub fn interface_font() -> Option<Vec<u8>> {
                     std::process::Command::new("fc-match").args([
                         "--format",
                         "%{family[0]}\t%{file}",
-                        &format!("{family}:style=Regular"),
+                        &format!("{family}:style={style}"),
                     ]),
                     std::time::Duration::from_secs(5),
                 )
@@ -312,7 +329,7 @@ pub fn interface_font() -> Option<Vec<u8>> {
         let bytes = std::fs::read(&path).ok()?;
         // Only a font the interface can actually draw with.
         Font::from_bytes(bytes.as_slice(), FontSettings::default()).ok()?;
-        Some(bytes)
+        Some((path, bytes))
     })
 }
 

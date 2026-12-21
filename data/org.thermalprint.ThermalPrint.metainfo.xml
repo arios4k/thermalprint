@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.5.4" date="2026-12-21">
+      <description>
+        <p>Easier to read AI replies, and Cut, Copy and Paste everywhere.</p>
+        <ul>
+          <li>The AI assistant's replies are shown formatted, with bold text, italics, headings, lists, quotes, code, tables and clickable links, instead of raw Markdown marks. Copy gives the reply as clean text.</li>
+          <li>Every text box in the app has a right-click menu with Cut, Copy, Paste and Select all. Key and password boxes can be pasted into but never copied from.</li>
+          <li>Check marks and other symbols no longer show as empty boxes on Windows; a bundled font fills in any symbol the system font lacks, on Windows, macOS and Linux.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.5.3" date="2026-12-21">
       <description>
         <p>Labels bought through the AI are kept and opened for you, and Home is redesigned.</p>
