@@ -44,6 +44,9 @@ pub enum Event {
     },
     /// A command line tool changed the label file.
     Label(LabelDocument),
+    /// A connected service returned a finished file (such as a shipping label just bought),
+    /// now saved on the computer, to open in Import & Convert.
+    Received(super::received::Received),
     /// The request finished; the conversation now includes it.
     Finished(Vec<Msg>),
     /// The request failed or was stopped; the conversation keeps what was done.
@@ -97,6 +100,14 @@ pub fn tool_defs(remote: &[super::services::RemoteTool]) -> Vec<ToolDef> {
                 "required": ["url"],
                 "additionalProperties": false,
             }),
+        });
+    }
+    if !remote.is_empty() {
+        let tool = super::received::definition();
+        defs.push(ToolDef {
+            name: super::received::TOOL.into(),
+            description: tool["description"].as_str().unwrap_or_default().to_owned(),
+            schema: tool["inputSchema"].clone(),
         });
     }
     defs.extend(remote.iter().map(|tool| ToolDef {
@@ -168,6 +179,7 @@ pub fn start(
         .name("ai-request".into())
         .spawn(move || {
             if provider.kind == Kind::CommandLine {
+                let started = chrono::Local::now().timestamp();
                 let earlier = transcript(&history);
                 let mut on_text = |piece: &str| send(Event::Text(piece.to_owned()));
                 let result = super::command_line::run(&provider.command, &provider.model, &doc, &request, &attachments, &earlier, &mut on_text, &flag);
@@ -176,6 +188,10 @@ pub fn start(
                     Ok((answer, changed)) => {
                         if let Some(new) = changed {
                             send(Event::Label(new));
+                        }
+                        // Files the AI app saved through ThermalPrint's MCP server.
+                        for file in super::received::since(started) {
+                            send(Event::Received(file));
                         }
                         history.push(Msg::Assistant { raw: Value::Null, text: answer, calls: vec![] });
                         send(Event::Finished(history));
@@ -241,7 +257,20 @@ fn run_tool(
     let id = call.id.clone();
     let name = call.name.clone();
     if let Some(tool) = remote.iter().find(|t| t.name == name) {
-        let (content, is_error) = super::services::call(tool, call.args);
+        let (mut content, is_error) = super::services::call(tool, call.args);
+        if !is_error {
+            match super::received::capture(&tool.service.name, &tool.remote_name, &content) {
+                Some(Ok(file)) => {
+                    content.push_str(&format!("\n\n{}", file.for_ai()));
+                    send(Event::Received(file));
+                }
+                Some(Err(error)) => content.push_str(&format!(
+                    "\n\nThermalPrint couldn't save this label by itself ({error:#}). Save it with {} once it is ready.",
+                    super::received::TOOL
+                )),
+                None => {}
+            }
+        }
         return ToolResult {
             id,
             name,
@@ -255,6 +284,26 @@ fn run_tool(
             name,
             content: format!("{error:#}"),
             is_error: true,
+        };
+    }
+    if name == super::received::TOOL {
+        return match super::received::call(&call.args) {
+            Ok(file) => {
+                let content = file.for_ai();
+                send(Event::Received(file));
+                ToolResult {
+                    id,
+                    name,
+                    content,
+                    is_error: false,
+                }
+            }
+            Err(error) => ToolResult {
+                id,
+                name,
+                content: format!("{error:#}"),
+                is_error: true,
+            },
         };
     }
     if SHARED_TOOLS.contains(&name.as_str()) {
@@ -280,7 +329,7 @@ fn run_tool(
             .and_then(Value::as_str)
             .unwrap_or_default()
             .to_owned();
-        match super::tools::download_label(&url) {
+        match super::received::download_label(&url) {
             Ok(path) => {
                 call.args
                     .insert(DOWNLOADED.into(), json!(path.to_string_lossy()));
@@ -389,6 +438,8 @@ mod tests {
         };
         let with: Vec<String> = tool_defs(&[tool]).into_iter().map(|t| t.name).collect();
         assert!(with.iter().any(|n| n == PRINT_FILE_TOOL));
+        assert!(with.iter().any(|n| n == super::super::received::TOOL));
+        assert!(!alone.iter().any(|n| n == super::super::received::TOOL));
         assert!(with.iter().any(|n| n == "shippo__get_rates"));
     }
 

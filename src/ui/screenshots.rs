@@ -60,6 +60,7 @@ const MANUAL_SCREENS: &[&str] = &[
     "ai-voice",
     "ai-services",
     "ai-shopify",
+    "ai-label-saved",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -159,7 +160,8 @@ impl Capture {
                 | "ai-choose"
                 | "ai-voice"
                 | "ai-services"
-                | "ai-shopify" => Area::Designer,
+                | "ai-shopify"
+                | "ai-label-saved" => Area::Designer,
                 "import"
                 | "import-watch"
                 | "import-autoprint"
@@ -192,7 +194,8 @@ impl Capture {
                     app.designer.ai.open = true;
                     app.designer.ai_open_settings(&app.settings);
                 }
-                "ai-assistant" | "ai-settings" | "ai-voice" | "ai-services" | "ai-shopify" => {
+                "ai-assistant" | "ai-settings" | "ai-voice" | "ai-services" | "ai-shopify"
+                | "ai-label-saved" => {
                     let mut claude = crate::ai::Provider::new(crate::ai::Kind::Claude);
                     claude.id = "claude-demo".into();
                     claude.verified = true;
@@ -205,6 +208,8 @@ impl Capture {
                     app.settings.ai_default = "claude-demo".into();
                     if scene == "ai-assistant" {
                         app.designer.ai_demo(app.settings.dpi);
+                    } else if scene == "ai-label-saved" {
+                        app.designer.ai_demo_label_saved();
                     } else if scene == "ai-services" {
                         // Canva and Shippo signed in (made-up sign-ins, never saved); the
                         // other built-in services not connected yet.
@@ -498,6 +503,19 @@ impl Capture {
                         PathBuf::from("/home/demo/Downloads/demo-order-1047.pdf"),
                         PathBuf::from("/home/demo/Documents/Labels/demo-return-label.png"),
                     ];
+                    // Home counts this week's prints, so the demo prints are dated today.
+                    let today = chrono::Local::now().format("%Y-%m-%d").to_string();
+                    app.history = demo_history()
+                        .into_iter()
+                        .map(|mut entry| {
+                            entry.time = format!("{today}{}", &entry.time[10..]);
+                            entry
+                        })
+                        .collect();
+                    // Printed from a file Recent documents lists, so Home leaves it out of
+                    // Recent prints.
+                    app.history[1].source =
+                        Some(PathBuf::from("/home/demo/Downloads/demo-order-1048.pdf"));
                 }
                 "import-watch" => {
                     app.import_tab = ImportTab::Automation;

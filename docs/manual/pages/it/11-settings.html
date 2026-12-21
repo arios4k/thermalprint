@@ -25,7 +25,8 @@ summary: Cosa ricorda ThermalPrint, dove viene archiviato, i limiti integrati e 
   <tr><td>Stampa automaticamente le etichette, il filtro del nome file e il massimo al minuto</td><td>Sì. <strong>Disattivato per impostazione predefinita.</strong> Il primo avviso viene ricordato una volta accettato. La pausa <em>non</em> viene ricordata.</td></tr>
   <tr><td>Salta la revisione per i ritagli automatici e continua se un'etichetta fallisce</td><td>Sì. Entrambi disattivati per impostazione predefinita.</td></tr>
   <tr><td>L'elenco di controllo Preparati a stampare sulla Home</td><td>Nascosto per sempre dopo aver premuto Nascondi questo.</td></tr>
-  <tr><td>Documenti recenti (fino a 8 posizioni di file)</td><td>Sì.</td></tr>
+  <tr><td>File recenti nella Home (fino a 8 posizioni di file)</td><td>Sì.</td></tr>
+  <tr><td>Contatori di stampa nella Home (etichette stampate al giorno per 60 giorni, e in totale)</td><td>Sì, in <code>print-counts.json</code> accanto alla cronologia di stampa. Cancellare la cronologia li mantiene.</td></tr>
   <tr><td>Stampe recenti (fino a 50)</td><td>Sì, in un file separato, con impostazioni registrate e istantanee del progetto conservate quando disponibili.</td></tr>
   <tr><td>Dimensioni e posizione della finestra</td><td>Sì.</td></tr>
   <tr><td>La coda di stampa in Importa e converti</td><td>Sì, come posizioni dei file, pagine e ritagli. Al successivo avvio scegli <strong>Ripristina</strong> o <strong>Elimina</strong>. Gli stati di revisione non vengono mantenuti.</td></tr>
@@ -51,7 +52,7 @@ summary: Cosa ricorda ThermalPrint, dove viene archiviato, i limiti integrati e 
 <p>Su Windows, i file di configurazione utilizzano <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, il ripristino del designer utilizza <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> e <code>app.ron</code> utilizza <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. Su Linux, i valori personalizzati <code>XDG_CONFIG_HOME</code> e <code>XDG_DATA_HOME</code> possono modificare i percorsi mostrati sopra. Su macOS, tutti questi file si trovano in <code>~/Library/Application Support/org.ThermalPrint.ThermalPrint</code>, e <strong>Avvia all’accesso</strong> scrive <code>~/Library/LaunchAgents/org.thermalprint.ThermalPrint.plist</code>.</p>
 <p>Disabilita <strong>Avvia all'accesso</strong> prima di rimuovere le impostazioni se desideri rimuovere anche la voce di avvio di ThermalPrint. Con la modalità background abilitata, la chiusura della finestra non interrompe il processo: scegli <strong>Esci</strong> dall'app o dal menu della barra delle applicazioni prima di gestire i suoi file.</p>
 <p>Un file di protezione dai duplicati danneggiato sospende la stampa automatica invece di essere ignorato, quindi un record illeggibile non può causare la ripetizione silenziosa dei processi. Rivedi i lavori precedenti prima di utilizzare <strong>Cancella protezione duplicati…</strong>. La cancellazione della cronologia di stampa non cancella questi record.</p>
-<div class="callout note"><p>I documenti e le stampe recenti contengono <strong>nomi e posizioni di file</strong> e il contenuto di un disegno stampato. Utilizza <strong>Cancella cronologia</strong> nel Centro Stampa prima di condividere la cartella delle impostazioni.</p></div>
+<div class="callout note"><p>I file e le stampe recenti contengono <strong>nomi e posizioni di file</strong> e il contenuto di un progetto stampato. Usa <strong>Cancella cronologia</strong> in Centro stampa prima di condividere la cartella delle impostazioni.</p></div>
 
 <h2>Privacy</h2>
 <ul>

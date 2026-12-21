@@ -15,7 +15,7 @@ summary: Instale o ThermalPrint, configure sua impressora e imprima sua primeira
 <p>Para continuar observando as etiquetas após fechar a janela, abra <strong>Importar e converter → Automação → Impressão em segundo plano</strong> e ative <strong>Continuar executando quando a janela for fechada</strong>. Em seguida, ative opcionalmente <strong>Iniciar no login</strong>. A edição Store usa uma tarefa de inicialização do Windows; o menu da bandeja permite reabrir, pausar ou sair do aplicativo. Consulte <a href="automation.html#background-printing">Imprimindo com a janela fechada</a> para obter a configuração completa.</p>
 
 <h2 id="macos">macOS</h2>
-<p>O ThermalPrint para Mac é um só aplicativo para Macs com Apple Silicon (M1 e posteriores) e Intel, no macOS 11 Big Sur ou posterior. Ele é gratuito, como as outras versões, e não está na Mac App Store: baixe <code>ThermalPrint-1.5.2-macOS-universal.dmg</code> da <a href="https://github.com/arios4k/thermalprint/releases/latest">versão mais recente</a>. O aplicativo inclui o PDFium para importar PDFs.</p>
+<p>O ThermalPrint para Mac é um só aplicativo para Macs com Apple Silicon (M1 e posteriores) e Intel, no macOS 11 Big Sur ou posterior. Ele é gratuito, como as outras versões, e não está na Mac App Store: baixe <code>ThermalPrint-1.5.3-macOS-universal.dmg</code> da <a href="https://github.com/arios4k/thermalprint/releases/latest">versão mais recente</a>. O aplicativo inclui o PDFium para importar PDFs.</p>
 <ol>
   <li>Abra o arquivo <code>.dmg</code> baixado e arraste o <strong>ThermalPrint</strong> para a pasta <strong>Aplicativos</strong>.</li>
   <li>Abra o ThermalPrint em Aplicativos. O aplicativo ainda não é assinado com um Apple Developer ID, então na primeira vez o macOS diz que não conseguiu verificar se o ThermalPrint está livre de malware. Clique em <strong>OK</strong> (ou <strong>Concluído</strong>).</li>
@@ -72,7 +72,7 @@ cargo run --release --locked</code></pre>
   <li><strong>Imprima o teste de alinhamento</strong> se desejar (<a href="print-center.html#alignment-and-printer-profiles">detalhes</a>).</li>
 </ol>
 <p>O ThermalPrint lembra sua impressora, mídia e outras opções, separadamente para cada impressora.</p>
-{{figure:home-pt|A tela inicial na primeira inicialização, com os cartões Criar nova etiqueta e Abrir etiquetas existentes acima da grade do modelo|A página inicial é a primeira tela: inicie um novo rótulo, abra rótulos existentes ou escolha um modelo.}}
+{{figure:home-pt|A tela inicial do ThermalPrint: à esquerda dois cartões grandes de início e a lista Recentes marcada Impressa ou Não impressa, à direita um desenho de impressora, as etiquetas impressas hoje, nesta semana, neste mês e no total, e uma dica|A página inicial é a primeira tela: inicie um novo rótulo, abra rótulos existentes ou escolha um modelo.}}
 
 <h2 id="your-first-label">Seu primeiro rótulo</h2>
 <p>Existem duas maneiras comuns de começar. Escolha aquele que corresponde ao que você tem à sua frente.</p>

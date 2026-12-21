@@ -60,6 +60,16 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.5.3" date="2026-12-21">
+      <description>
+        <p>Labels bought through the AI are kept and opened for you, and Home is redesigned.</p>
+        <ul>
+          <li>A shipping label the AI buys through Shippo is saved at once in Documents/ThermalPrint/Shipping labels and opened in Import &amp; Convert, where you see it, check it, and print it when you are ready. Other finished files from connected services, such as a design exported as PDF, work the same way.</li>
+          <li>The AI can find an earlier Shippo label by recipient, date, or tracking number and bring it back, even if it is gone from ThermalPrint and the computer. Refunded labels are reported, not opened.</li>
+          <li>Home uses wide windows better: a side column with a printer illustration, labels printed today, this week, this month, and in all, and a daily tip. Opened files and printed labels are one Recent list, each marked Printed or Not printed.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.5.2" date="2026-12-20">
       <description>
         <p>ThermalPrint speaks Indonesian.</p>

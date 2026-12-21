@@ -40,11 +40,21 @@ summary: Connect Canva, Shippo, Shopify, Square, Airtable, or any other service 
 <p>Press <strong>Connect</strong> next to <strong>Shippo</strong> and sign in to your Shippo account (or create a free one). Then ask in your own words:</p>
 <ul>
   <li><em>“What does it cost to send a 2 lb box from my address to 123 Main St, Austin, TX 78701?”</em></li>
-  <li><em>“Buy the cheapest USPS Ground Advantage label for it and print it.”</em></li>
+  <li><em>“Buy the cheapest USPS Ground Advantage label for it.”</em></li>
   <li><em>“Where is the package I sent yesterday?”</em></li>
 </ul>
-<p>The AI compares rates and tells you the carrier, service, and price. <strong>It buys a label only after you say yes</strong>, because buying a label charges your Shippo account. It asks Shippo for a 4 x 6 in PDF and prints it with the same cropping and fitting as <a href="import.html">Import &amp; Convert</a>, after you confirm the print in the chat. Rates, address checks, and tracking of labels bought through Shippo are free.</p>
+<p>The AI compares rates and tells you the carrier, service, and price. <strong>It buys a label only after you say yes</strong>, because buying a label charges your Shippo account. It asks Shippo for a 4 x 6 in PDF. <strong>ThermalPrint saves the label at once</strong> in <strong>Documents › ThermalPrint › Shipping labels</strong>, named by date, recipient, carrier, and tracking number, and adds it to <a href="import.html">Import &amp; Convert</a>, where it gets the usual preview, crop, and Label check. The AI's reply shows the carrier, service, price, and tracking number with an <strong>Open label</strong> button. Nothing prints until you press <strong>Print</strong>; say <em>“buy and print”</em> if you want it printed right away, after you confirm. Rates, address checks, and tracking of labels bought through Shippo are free.</p>
 <div class="callout tip"><p>Shippo works on your live account, so labels the AI buys are real. To void a label you didn't use, open it in your Shippo account and request a refund there.</p></div>
+{{figure:ai-label-saved|The AI assistant after buying a USPS label through Shippo: its reply with the price and tracking number, and a card that says the shipping label was saved in Documents › ThermalPrint › Shipping labels, is not printed yet, and has an Open label button|A label the AI bought is saved and waiting in Import &amp; Convert. Open label shows it there.}}
+<h3 id="earlier-labels">Bring back an earlier label</h3>
+<p>Lost a label, cleared the queue, or deleted the file? Ask for it again, for example <em>“find the label I bought for Jane Doe last week”</em> or <em>“get the label with tracking number 9400…”</em>. The AI looks through your Shippo labels by recipient, date, or tracking number, shows you the match (carrier, date, recipient, and tracking number), and asks before opening it. It then downloads the label again into the same folder and opens it in Import &amp; Convert. Downloading a label you already bought is free.</p>
+<ul>
+  <li><strong>Refunded or voided labels</strong> are reported, not opened, because they can no longer be used.</li>
+  <li><strong>Shippo keeps label files for about a year.</strong> For older labels the AI tells you the file is no longer available.</li>
+  <li><strong>Only labels bought through your Shippo account</strong> can be found this way, not labels bought on a carrier's website or another service.</li>
+</ul>
+<h3 id="service-files">Files from other services</h3>
+<p>Any finished file a connected service returns to print as it is, such as a Canva design you ask to export as a PDF, is handled the same way: it is saved in <strong>Documents › ThermalPrint › From services</strong> and opened in Import &amp; Convert. Pictures, designs, and data for the label you are designing still go onto the label in the Label Designer, as before. AI apps on this computer (such as Claude Code) save files the same way; they appear in Import &amp; Convert when the AI app finishes.</p>
 
 <h2 id="shopify">Connect Shopify</h2>
 <p>Shopify doesn't let apps like ThermalPrint sign in to an existing store through its MCP server, so ThermalPrint reads your store through Shopify's own API, with a small app you make once in your store. It is free and takes about five minutes:</p>

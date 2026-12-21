@@ -25,7 +25,8 @@ summary: What ThermalPrint remembers, where it is stored, the built-in limits, a
   <tr><td>Print labels automatically, the file-name filter, and Most per minute</td><td>Yes. <strong>Off by default.</strong> The first-time warning is remembered once you accept it. Pausing is <em>not</em> remembered.</td></tr>
   <tr><td>Skip review for automatic crops, and Keep going if a label fails</td><td>Yes. Both off by default.</td></tr>
   <tr><td>The Get ready to print checklist on Home</td><td>Hidden for good once you press Hide this.</td></tr>
-  <tr><td>Recent documents (up to 8 file locations)</td><td>Yes.</td></tr>
+  <tr><td>Recent files on Home (up to 8 file locations)</td><td>Yes.</td></tr>
+  <tr><td>Print counts on Home (labels printed per day for 60 days, and in all)</td><td>Yes, in <code>print-counts.json</code> next to the print history. Clearing the history keeps them.</td></tr>
   <tr><td>Recent prints (up to 50)</td><td>Yes, in a separate file, with recorded settings and retained design snapshots when available.</td></tr>
   <tr><td>Window size and position</td><td>Yes.</td></tr>
   <tr><td>The print queue in Import &amp; Convert</td><td>Yes, as file locations, pages, and crops. At the next start you choose <strong>Restore</strong> or <strong>Discard</strong>. Review states are not kept.</td></tr>
@@ -51,7 +52,7 @@ summary: What ThermalPrint remembers, where it is stored, the built-in limits, a
 <p>On Windows, configuration files use <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, designer recovery uses <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code>, and <code>app.ron</code> uses <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. On Linux, custom <code>XDG_CONFIG_HOME</code> and <code>XDG_DATA_HOME</code> values can change the paths shown above. On macOS, all of these files are in <code>~/Library/Application Support/org.ThermalPrint.ThermalPrint</code>, and <strong>Start at login</strong> writes <code>~/Library/LaunchAgents/org.thermalprint.ThermalPrint.plist</code>.</p>
 <p>Disable <strong>Start at login</strong> before removing settings if you also want to remove ThermalPrint's startup entry. With background mode enabled, closing the window does not quit the process: choose <strong>Quit</strong> from the app or tray menu before managing its files.</p>
 <p>A damaged duplicate-protection file pauses automatic printing instead of being ignored, so an unreadable record cannot silently cause repeat jobs. Review previous jobs before using <strong>Clear duplicate protection…</strong>. Clearing print history does not clear these records.</p>
-<div class="callout note"><p>Recent documents and recent prints contain <strong>file names and locations</strong>, and a printed design's contents. Use <strong>Clear history</strong> in Print Center before sharing your settings folder.</p></div>
+<div class="callout note"><p>Recent files and recent prints contain <strong>file names and locations</strong>, and a printed design's contents. Use <strong>Clear history</strong> in Print Center before sharing your settings folder.</p></div>
 
 <h2>Privacy</h2>
 <ul>

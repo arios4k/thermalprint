@@ -9,6 +9,7 @@ pub mod command_line;
 pub mod keys;
 pub mod local_speech;
 pub mod provider;
+pub mod received;
 pub mod services;
 pub mod shopify;
 pub mod tools;

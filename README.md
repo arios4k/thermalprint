@@ -66,12 +66,13 @@ The AI assistant can use your other apps while it designs and prints. Open **AI 
 | Service | Ask, for example | Plan you need with the service |
 |---|---|---|
 | **Canva** (1.5) | “Put my Canva logo in the top left corner” | A free account works |
-| **Shippo** (new in 1.5.1) | “Buy the cheapest USPS label for this address and print it” | A free account works; you pay Shippo only for the labels you buy |
+| **Shippo** (1.5.1) | “Buy the cheapest USPS label for this address”, “Find the label I bought for Jane last week” | A free account works; you pay Shippo only for the labels you buy |
 | **Shopify** (new in 1.5.1) | “Make a packing slip for order #1001” | Any Shopify plan, including the free trial; connect with a small app you make once in your store |
 | **Square** (new in 1.5.1) | “Shelf labels for every item in the Coffee category” | A free account works |
 | **Airtable** (new in 1.5.1) | “A name badge for everyone in my Event guests table” | A free account works |
 
 - **ThermalPrint is free.** It never charges you or asks for a subscription; if a service needs a paid plan, you pay that service directly.
+- **Labels you buy are kept (new in 1.5.3):** a shipping label the AI buys is saved in *Documents › ThermalPrint › Shipping labels* and opened in Import & Convert, ready to check and print. The AI can bring back an earlier Shippo label by recipient, date, or tracking number, even after it is gone from your computer, and finished files from other services (such as a Canva PDF) are saved and opened the same way.
 - **You stay in control:** the AI asks before it buys a shipping label, ThermalPrint asks before anything prints, and Shopify and Square are read only.
 - **Works with every AI you set up**, both AI apps on your computer and API keys, with nothing to configure inside each app. **Add your own:** any MCP server on the web, by its address.
 - **Private by default:** services are reached straight from your computer under your own account, only while connected; sign-ins stay in the system password store. Without a connected service, ThermalPrint works fully offline as before.

@@ -25,7 +25,8 @@ summary: Qué recuerda ThermalPrint, dónde se almacena, los límites integrados
   <tr><td>Imprimir etiquetas automáticamente, el filtro de nombre de archivo y Máximo por minuto</td><td>Sí. <strong>Desactivado de forma predeterminada.</strong> La primera advertencia se recuerda una vez que la acepta. La pausa <em>no</em> se recuerda.</td></tr>
   <tr><td>Omitir revisión para recortes automáticos y continuar si falla una etiqueta</td><td>Sí. Ambos desactivados de forma predeterminada.</td></tr>
   <tr><td>La lista de verificación Prepárate para imprimir en Inicio</td><td>Oculto para siempre una vez que presionas Ocultar esto.</td></tr>
-  <tr><td>Documentos recientes (hasta 8 ubicaciones de archivos)</td><td>Sí.</td></tr>
+  <tr><td>Archivos recientes en Inicio (hasta 8 ubicaciones de archivos)</td><td>Sí.</td></tr>
+  <tr><td>Contadores de impresión en Inicio (etiquetas impresas por día durante 60 días, y en total)</td><td>Sí, en <code>print-counts.json</code> junto al historial de impresión. Borrar el historial los conserva.</td></tr>
   <tr><td>Impresiones recientes (hasta 50)</td><td>Sí, en un archivo separado, con configuraciones registradas y instantáneas de diseño conservadas cuando estén disponibles.</td></tr>
   <tr><td>Tamaño y posición de la ventana</td><td>Sí.</td></tr>
   <tr><td>La cola de impresión en Importar y Convertir</td><td>Sí, como ubicaciones de archivos, páginas y recortes. En el siguiente inicio, elige <strong>Restaurar</strong> o <strong>Descartar</strong>. Los estados de revisión no se mantienen.</td></tr>
@@ -51,7 +52,7 @@ summary: Qué recuerda ThermalPrint, dónde se almacena, los límites integrados
 <p>En Windows, los archivos de configuración usan <code>%APPDATA%\ThermalPrint\ThermalPrint\config</code>, la recuperación del diseñador usa <code>%LOCALAPPDATA%\ThermalPrint\ThermalPrint\data</code> y <code>app.ron</code> usa <code>%APPDATA%\org.thermalprint.ThermalPrint\data</code>. En Linux, los valores personalizados <code>XDG_CONFIG_HOME</code> y <code>XDG_DATA_HOME</code> pueden cambiar las rutas que se muestran arriba. En macOS, todos estos archivos están en <code>~/Library/Application Support/org.ThermalPrint.ThermalPrint</code>, e <strong>Iniciar al iniciar sesión</strong> escribe <code>~/Library/LaunchAgents/org.thermalprint.ThermalPrint.plist</code>.</p>
 <p>Desactive <strong>Iniciar al iniciar sesión</strong> antes de eliminar la configuración si también desea eliminar la entrada de inicio de ThermalPrint. Con el modo en segundo plano habilitado, cerrar la ventana no cierra el proceso: elige <strong>Salir</strong> en la aplicación o en el menú de la bandeja antes de administrar sus archivos.</p>
 <p>Un archivo de protección contra duplicados dañado detiene la impresión automática en lugar de ser ignorado, por lo que un registro ilegible no puede provocar silenciosamente la repetición de trabajos. Revise trabajos anteriores antes de usar <strong>Borrar protección contra duplicados…</strong>. Borrar el historial de impresión no borra estos registros.</p>
-<div class="callout note"><p>Los documentos e impresiones recientes contienen <strong>nombres y ubicaciones de archivos</strong> y el contenido de un diseño impreso. Utilice <strong>Borrar historial</strong> en el Centro de impresión antes de compartir su carpeta de configuración.</p></div>
+<div class="callout note"><p>Los archivos e impresiones recientes contienen <strong>nombres y ubicaciones de archivos</strong> y el contenido de un diseño impreso. Utilice <strong>Borrar historial</strong> en el Centro de impresión antes de compartir su carpeta de configuración.</p></div>
 
 <h2>Privacidad</h2>
 <ul>
