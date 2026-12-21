@@ -292,7 +292,11 @@ pub fn detect_page(
         let sideways = (region > 1.15 && shape < 1. / 1.15) || (region < 1. / 1.15 && shape > 1.15);
         if sideways {
             found.proposed = quarter_turned_back(found.proposed);
-            found.candidates = found.candidates.into_iter().map(quarter_turned_back).collect();
+            found.candidates = found
+                .candidates
+                .into_iter()
+                .map(quarter_turned_back)
+                .collect();
             angle = straighten::normalized(angle - 90.);
             notes.push(crate::i18n::tr("Turned a quarter to fill the label.").into());
         }
