@@ -818,9 +818,9 @@ pub fn download_image(url: &str) -> Result<Vec<u8>> {
         .context("Couldn't download the picture, or it is larger than 20 MB")
 }
 
-/// Download a label file, such as a shipping label a connected service bought, to print it:
-/// a PDF, PNG, JPG or ZPL file from an https address. Returns where it was saved.
-pub fn download_label(url: &str) -> Result<std::path::PathBuf> {
+/// Download a label file, such as a shipping label a connected service bought: a PDF, PNG,
+/// JPG or ZPL file from an https address. Returns its bytes and its file extension.
+pub fn download_label_bytes(url: &str) -> Result<(Vec<u8>, &'static str)> {
     let url = url.trim();
     ensure!(
         url.starts_with("https://"),
@@ -846,18 +846,11 @@ pub fn download_label(url: &str) -> Result<std::path::PathBuf> {
             "The address didn't give a label file ThermalPrint can print (PDF, PNG, JPG or ZPL)"
         )
     })?;
-    let folder = std::env::temp_dir().join("thermalprint-labels");
-    std::fs::create_dir_all(&folder).context("Couldn't save the label")?;
-    let path = folder.join(format!(
-        "label-{}.{extension}",
-        chrono::Local::now().format("%Y%m%d-%H%M%S-%3f")
-    ));
-    std::fs::write(&path, &bytes).context("Couldn't save the label")?;
-    Ok(path)
+    Ok((bytes, extension))
 }
 
 /// The kind of label file, from its first bytes.
-fn label_kind(bytes: &[u8]) -> Option<&'static str> {
+pub fn label_kind(bytes: &[u8]) -> Option<&'static str> {
     let start = String::from_utf8_lossy(&bytes[..bytes.len().min(512)]).into_owned();
     if bytes.starts_with(b"%PDF") {
         Some("pdf")
@@ -1052,7 +1045,7 @@ mod tests {
         assert_eq!(label_kind(&[0xFF, 0xD8, 0xFF, 0xE0]), Some("jpg"));
         assert_eq!(label_kind(b"\n^XA^FO50,50^FDHi^FS^XZ"), Some("zpl"));
         assert_eq!(label_kind(b"<html>"), None);
-        assert!(download_label("http://example.com/label.pdf").is_err());
+        assert!(download_label_bytes("http://example.com/label.pdf").is_err());
     }
 
     #[test]

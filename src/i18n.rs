@@ -441,10 +441,6 @@ const ES: &[(&str, &str)] = &[
         "El código es pequeño para un logotipo. Hazlo al menos así de ancho:",
     ),
     ("No printer selected", "Ninguna impresora seleccionada"),
-    (
-        "No recent documents yet. Labels you open will appear here.",
-        "Aún no hay documentos recientes. Las etiquetas que abras aparecerán aquí.",
-    ),
     ("Reviewed", "Revisada"),
     (
         "Print this label (Ctrl+P)",
@@ -877,7 +873,6 @@ const ES: &[(&str, &str)] = &[
         "Raw ZPL: verify printer compatibility and loaded label size.",
         "ZPL sin procesar: verifica la compatibilidad de la impresora y el tamaño de etiqueta cargado.",
     ),
-    ("Recent documents", "Documentos recientes"),
     ("Recent prints", "Impresiones recientes"),
     ("Redo (Ctrl+Y)", "Rehacer (Ctrl+Y)"),
     ("Refresh printers", "Actualizar impresoras"),
@@ -4274,6 +4269,73 @@ const ES: &[(&str, &str)] = &[
         "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
         "La IA quiere imprimir {copies} copias de una etiqueta de un servicio conectado en {printer}.",
     ),
+    ("At a glance", "De un vistazo"),
+    ("Today", "Hoy"),
+    ("This week", "Esta semana"),
+    ("This month", "Este mes"),
+    ("All time", "En total"),
+    (
+        "Labels printed on this computer",
+        "Etiquetas impresas en este equipo",
+    ),
+    ("TIP", "CONSEJO"),
+    ("Shipping label saved", "Etiqueta de envío guardada"),
+    ("File saved", "Archivo guardado"),
+    (
+        "Not printed yet. Check it in Import & Convert, then press Print.",
+        "Aún no se ha impreso. Revísala en Importar y convertir y pulsa Imprimir.",
+    ),
+    ("Open label", "Abrir etiqueta"),
+    ("Open file", "Abrir archivo"),
+    (
+        "{name} in Documents › ThermalPrint › {folder}",
+        "{name} en Documentos › ThermalPrint › {folder}",
+    ),
+    ("Shipping labels", "Etiquetas de envío"),
+    ("From services", "De servicios"),
+    (
+        "Drop PDF or image files anywhere on the window to import them.",
+        "Suelta archivos PDF o de imagen en cualquier parte de la ventana para importarlos.",
+    ),
+    (
+        "Press Ctrl+Enter in Import & Convert to print a label and show the next one.",
+        "Pulsa Ctrl+Intro en Importar y convertir para imprimir una etiqueta y mostrar la siguiente.",
+    ),
+    (
+        "Put ${column} placeholders on a label and print from a spreadsheet to make one label per row.",
+        "Pon marcadores ${column} en una etiqueta e imprime desde una hoja de cálculo para obtener una etiqueta por fila.",
+    ),
+    (
+        "Use Watch a folder in Import & Convert's Automation tab to pick up new shipping labels by themselves.",
+        "Usa Vigilar una carpeta en la pestaña Automatización de Importar y convertir para recoger solas las nuevas etiquetas de envío.",
+    ),
+    (
+        "Ask AI in the Label Designer can build a label from a sentence, a photo or a connected service.",
+        "Pedir a la IA, en el Diseñador de etiquetas, puede crear una etiqueta a partir de una frase, una foto o un servicio conectado.",
+    ),
+    (
+        "Open a past label from Recent prints to check it before printing it again.",
+        "Abre una etiqueta anterior desde Impresiones recientes para revisarla antes de volver a imprimirla.",
+    ),
+    ("Recent", "Recientes"),
+    (
+        "Nothing here yet. Labels you open or print will appear here.",
+        "Aún no hay nada. Aquí aparecerán las etiquetas que abras o imprimas.",
+    ),
+    (
+        "See all prints in Print Center",
+        "Ver todas las impresiones en el Centro de impresión",
+    ),
+    ("Printed", "Impresa"),
+    ("Not printed", "Sin imprimir"),
+    (
+        "Buy the cheapest USPS label for Jane Doe's order.",
+        "Compra la etiqueta de USPS más barata para el pedido de Jane Doe.",
+    ),
+    (
+        "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
+        "Listo. Compré USPS Ground Advantage por 5.40 USD (seguimiento 9400111899223344556677). La etiqueta está guardada y te espera en Importar y convertir, para que la revises y la imprimas cuando quieras.",
+    ),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -4514,10 +4576,6 @@ const DE: &[(&str, &str)] = &[
         "Der Code ist für ein Logo zu klein. Machen Sie ihn mindestens so breit:",
     ),
     ("No printer selected", "Kein Drucker ausgewählt"),
-    (
-        "No recent documents yet. Labels you open will appear here.",
-        "Noch keine zuletzt geöffneten Dokumente. Etiketten, die Sie öffnen, erscheinen hier.",
-    ),
     ("Reviewed", "Geprüft"),
     (
         "Print this label (Ctrl+P)",
@@ -4932,7 +4990,6 @@ const DE: &[(&str, &str)] = &[
         "Raw ZPL: verify printer compatibility and loaded label size.",
         "Roh-ZPL: Druckerkompatibilität und eingelegte Etikettengröße prüfen.",
     ),
-    ("Recent documents", "Zuletzt verwendet"),
     ("Recent prints", "Letzte Drucke"),
     ("Redo (Ctrl+Y)", "Wiederholen (Strg+Y)"),
     ("Refresh printers", "Drucker aktualisieren"),
@@ -8275,6 +8332,73 @@ const DE: &[(&str, &str)] = &[
         "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
         "Die KI möchte {copies} Exemplare eines Etiketts aus einem verbundenen Dienst auf {printer} drucken.",
     ),
+    ("At a glance", "Auf einen Blick"),
+    ("Today", "Heute"),
+    ("This week", "Diese Woche"),
+    ("This month", "Diesen Monat"),
+    ("All time", "Insgesamt"),
+    (
+        "Labels printed on this computer",
+        "Auf diesem Computer gedruckte Etiketten",
+    ),
+    ("TIP", "TIPP"),
+    ("Shipping label saved", "Versandetikett gespeichert"),
+    ("File saved", "Datei gespeichert"),
+    (
+        "Not printed yet. Check it in Import & Convert, then press Print.",
+        "Noch nicht gedruckt. Prüfen Sie es unter Importieren und klicken Sie dann auf Drucken.",
+    ),
+    ("Open label", "Etikett öffnen"),
+    ("Open file", "Datei öffnen"),
+    (
+        "{name} in Documents › ThermalPrint › {folder}",
+        "{name} in Dokumente › ThermalPrint › {folder}",
+    ),
+    ("Shipping labels", "Versandetiketten"),
+    ("From services", "Von Diensten"),
+    (
+        "Drop PDF or image files anywhere on the window to import them.",
+        "Ziehen Sie PDF- oder Bilddateien irgendwo ins Fenster, um sie zu importieren.",
+    ),
+    (
+        "Press Ctrl+Enter in Import & Convert to print a label and show the next one.",
+        "Drücken Sie unter Importieren Strg+Eingabe, um ein Etikett zu drucken und das nächste anzuzeigen.",
+    ),
+    (
+        "Put ${column} placeholders on a label and print from a spreadsheet to make one label per row.",
+        "Setzen Sie ${column}-Platzhalter auf ein Etikett und drucken Sie aus einer Tabelle, um ein Etikett pro Zeile zu erhalten.",
+    ),
+    (
+        "Use Watch a folder in Import & Convert's Automation tab to pick up new shipping labels by themselves.",
+        "Mit „Ordner überwachen“ auf dem Tab Automatisierung unter Importieren werden neue Versandetiketten von selbst übernommen.",
+    ),
+    (
+        "Ask AI in the Label Designer can build a label from a sentence, a photo or a connected service.",
+        "KI fragen im Etikettendesigner erstellt ein Etikett aus einem Satz, einem Foto oder einem verbundenen Dienst.",
+    ),
+    (
+        "Open a past label from Recent prints to check it before printing it again.",
+        "Öffnen Sie ein früheres Etikett unter Letzte Drucke, um es vor dem erneuten Drucken zu prüfen.",
+    ),
+    ("Recent", "Zuletzt verwendet"),
+    (
+        "Nothing here yet. Labels you open or print will appear here.",
+        "Noch nichts hier. Etiketten, die Sie öffnen oder drucken, erscheinen hier.",
+    ),
+    (
+        "See all prints in Print Center",
+        "Alle Drucke im Druckcenter ansehen",
+    ),
+    ("Printed", "Gedruckt"),
+    ("Not printed", "Nicht gedruckt"),
+    (
+        "Buy the cheapest USPS label for Jane Doe's order.",
+        "Kaufe das günstigste USPS-Etikett für die Bestellung von Jane Doe.",
+    ),
+    (
+        "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
+        "Erledigt. Ich habe USPS Ground Advantage für 5.40 USD gekauft (Sendungsnummer 9400111899223344556677). Das Etikett ist gespeichert und wartet unter Importieren, damit Sie es prüfen und drucken können, wann Sie möchten.",
+    ),
 ];
 const FR: &[(&str, &str)] = &[
     ("Check label", "Vérifier l’étiquette"),
@@ -8521,10 +8645,6 @@ const FR: &[(&str, &str)] = &[
         "Le code est petit pour un logo. Donnez-lui au moins cette largeur :",
     ),
     ("No printer selected", "Aucune imprimante sélectionnée"),
-    (
-        "No recent documents yet. Labels you open will appear here.",
-        "Aucun document récent pour l'instant. Les étiquettes que vous ouvrez apparaîtront ici.",
-    ),
     ("Reviewed", "Vérifiée"),
     (
         "Print this label (Ctrl+P)",
@@ -8945,7 +9065,6 @@ const FR: &[(&str, &str)] = &[
         "Raw ZPL: verify printer compatibility and loaded label size.",
         "ZPL brut : vérifiez la compatibilité de l'imprimante et la taille d'étiquette chargée.",
     ),
-    ("Recent documents", "Documents récents"),
     ("Recent prints", "Impressions récentes"),
     ("Redo (Ctrl+Y)", "Rétablir (Ctrl+Y)"),
     ("Refresh printers", "Actualiser les imprimantes"),
@@ -12360,6 +12479,73 @@ const FR: &[(&str, &str)] = &[
         "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
         "L'IA veut imprimer {copies} exemplaires d'une étiquette d'un service connecté sur {printer}.",
     ),
+    ("At a glance", "En un coup d'œil"),
+    ("Today", "Aujourd'hui"),
+    ("This week", "Cette semaine"),
+    ("This month", "Ce mois-ci"),
+    ("All time", "Au total"),
+    (
+        "Labels printed on this computer",
+        "Étiquettes imprimées sur cet ordinateur",
+    ),
+    ("TIP", "ASTUCE"),
+    ("Shipping label saved", "Étiquette d'expédition enregistrée"),
+    ("File saved", "Fichier enregistré"),
+    (
+        "Not printed yet. Check it in Import & Convert, then press Print.",
+        "Pas encore imprimé. Vérifiez-le dans Importer et convertir, puis appuyez sur Imprimer.",
+    ),
+    ("Open label", "Ouvrir l'étiquette"),
+    ("Open file", "Ouvrir le fichier"),
+    (
+        "{name} in Documents › ThermalPrint › {folder}",
+        "{name} dans Documents › ThermalPrint › {folder}",
+    ),
+    ("Shipping labels", "Étiquettes d'expédition"),
+    ("From services", "Depuis les services"),
+    (
+        "Drop PDF or image files anywhere on the window to import them.",
+        "Déposez des fichiers PDF ou image n'importe où dans la fenêtre pour les importer.",
+    ),
+    (
+        "Press Ctrl+Enter in Import & Convert to print a label and show the next one.",
+        "Appuyez sur Ctrl+Entrée dans Importer et convertir pour imprimer une étiquette et afficher la suivante.",
+    ),
+    (
+        "Put ${column} placeholders on a label and print from a spreadsheet to make one label per row.",
+        "Placez des champs ${column} sur une étiquette et imprimez depuis un tableur pour obtenir une étiquette par ligne.",
+    ),
+    (
+        "Use Watch a folder in Import & Convert's Automation tab to pick up new shipping labels by themselves.",
+        "Utilisez Surveiller un dossier dans l'onglet Automatisation d'Importer et convertir pour récupérer seules les nouvelles étiquettes d'expédition.",
+    ),
+    (
+        "Ask AI in the Label Designer can build a label from a sentence, a photo or a connected service.",
+        "Demander à l’IA, dans le Concepteur d'étiquettes, peut créer une étiquette à partir d'une phrase, d'une photo ou d'un service connecté.",
+    ),
+    (
+        "Open a past label from Recent prints to check it before printing it again.",
+        "Ouvrez une ancienne étiquette depuis Impressions récentes pour la vérifier avant de la réimprimer.",
+    ),
+    ("Recent", "Récents"),
+    (
+        "Nothing here yet. Labels you open or print will appear here.",
+        "Rien pour l'instant. Les étiquettes que vous ouvrez ou imprimez apparaîtront ici.",
+    ),
+    (
+        "See all prints in Print Center",
+        "Voir toutes les impressions dans le Centre d'impression",
+    ),
+    ("Printed", "Imprimée"),
+    ("Not printed", "Non imprimée"),
+    (
+        "Buy the cheapest USPS label for Jane Doe's order.",
+        "Achète l'étiquette USPS la moins chère pour la commande de Jane Doe.",
+    ),
+    (
+        "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
+        "C'est fait. J'ai acheté USPS Ground Advantage pour 5.40 USD (suivi 9400111899223344556677). L'étiquette est enregistrée et vous attend dans Importer et convertir : vérifiez-la et imprimez-la quand vous voulez.",
+    ),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -12607,10 +12793,6 @@ const PT: &[(&str, &str)] = &[
         "O código é pequeno para um logotipo. Use pelo menos esta largura:",
     ),
     ("No printer selected", "Nenhuma impressora selecionada"),
-    (
-        "No recent documents yet. Labels you open will appear here.",
-        "Ainda não há documentos recentes. As etiquetas que você abrir aparecerão aqui.",
-    ),
     ("Reviewed", "Revisada"),
     (
         "Print this label (Ctrl+P)",
@@ -13031,7 +13213,6 @@ const PT: &[(&str, &str)] = &[
         "Raw ZPL: verify printer compatibility and loaded label size.",
         "ZPL bruto: confira a compatibilidade da impressora e o tamanho da etiqueta carregada.",
     ),
-    ("Recent documents", "Documentos recentes"),
     ("Recent prints", "Impressões recentes"),
     ("Redo (Ctrl+Y)", "Refazer (Ctrl+Y)"),
     ("Refresh printers", "Atualizar impressoras"),
@@ -16401,6 +16582,73 @@ const PT: &[(&str, &str)] = &[
         "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
         "A IA quer imprimir {copies} cópias de uma etiqueta de um serviço conectado em {printer}.",
     ),
+    ("At a glance", "Visão geral"),
+    ("Today", "Hoje"),
+    ("This week", "Esta semana"),
+    ("This month", "Este mês"),
+    ("All time", "No total"),
+    (
+        "Labels printed on this computer",
+        "Etiquetas impressas neste computador",
+    ),
+    ("TIP", "DICA"),
+    ("Shipping label saved", "Etiqueta de envio salva"),
+    ("File saved", "Arquivo salvo"),
+    (
+        "Not printed yet. Check it in Import & Convert, then press Print.",
+        "Ainda não impresso. Confira em Importar e converter e pressione Imprimir.",
+    ),
+    ("Open label", "Abrir etiqueta"),
+    ("Open file", "Abrir arquivo"),
+    (
+        "{name} in Documents › ThermalPrint › {folder}",
+        "{name} em Documentos › ThermalPrint › {folder}",
+    ),
+    ("Shipping labels", "Etiquetas de envio"),
+    ("From services", "De serviços"),
+    (
+        "Drop PDF or image files anywhere on the window to import them.",
+        "Solte arquivos PDF ou de imagem em qualquer lugar da janela para importá-los.",
+    ),
+    (
+        "Press Ctrl+Enter in Import & Convert to print a label and show the next one.",
+        "Pressione Ctrl+Enter em Importar e converter para imprimir uma etiqueta e mostrar a próxima.",
+    ),
+    (
+        "Put ${column} placeholders on a label and print from a spreadsheet to make one label per row.",
+        "Coloque marcadores ${column} em uma etiqueta e imprima de uma planilha para gerar uma etiqueta por linha.",
+    ),
+    (
+        "Use Watch a folder in Import & Convert's Automation tab to pick up new shipping labels by themselves.",
+        "Use Monitorar uma pasta na aba Automação de Importar e converter para pegar sozinho as novas etiquetas de envio.",
+    ),
+    (
+        "Ask AI in the Label Designer can build a label from a sentence, a photo or a connected service.",
+        "Pedir à IA, no Editor de etiquetas, cria uma etiqueta a partir de uma frase, uma foto ou um serviço conectado.",
+    ),
+    (
+        "Open a past label from Recent prints to check it before printing it again.",
+        "Abra uma etiqueta anterior em Impressões recentes para conferi-la antes de imprimir de novo.",
+    ),
+    ("Recent", "Recentes"),
+    (
+        "Nothing here yet. Labels you open or print will appear here.",
+        "Nada aqui ainda. As etiquetas que você abrir ou imprimir aparecerão aqui.",
+    ),
+    (
+        "See all prints in Print Center",
+        "Ver todas as impressões na Central de impressão",
+    ),
+    ("Printed", "Impressa"),
+    ("Not printed", "Não impressa"),
+    (
+        "Buy the cheapest USPS label for Jane Doe's order.",
+        "Compre a etiqueta USPS mais barata para o pedido de Jane Doe.",
+    ),
+    (
+        "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
+        "Pronto. Comprei USPS Ground Advantage por 5.40 USD (rastreio 9400111899223344556677). A etiqueta está salva e esperando em Importar e converter, para você conferir e imprimir quando quiser.",
+    ),
 ];
 
 const IT: &[(&str, &str)] = &[
@@ -16648,10 +16896,6 @@ const IT: &[(&str, &str)] = &[
         "Il codice è piccolo per un logo. Rendilo largo almeno:",
     ),
     ("No printer selected", "Nessuna stampante selezionata"),
-    (
-        "No recent documents yet. Labels you open will appear here.",
-        "Nessun documento recente. Le etichette che apri compariranno qui.",
-    ),
     ("Reviewed", "Controllata"),
     (
         "Print this label (Ctrl+P)",
@@ -17084,7 +17328,6 @@ const IT: &[(&str, &str)] = &[
         "Raw ZPL: verify printer compatibility and loaded label size.",
         "ZPL raw: verifica la compatibilità della stampante e il formato di etichetta caricato.",
     ),
-    ("Recent documents", "Documenti recenti"),
     ("Recent prints", "Stampe recenti"),
     ("Redo (Ctrl+Y)", "Ripeti (Ctrl+Y)"),
     ("Refresh printers", "Aggiorna stampanti"),
@@ -20484,6 +20727,73 @@ const IT: &[(&str, &str)] = &[
         "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
         "L'IA vuole stampare {copies} copie di un'etichetta di un servizio collegato su {printer}.",
     ),
+    ("At a glance", "In breve"),
+    ("Today", "Oggi"),
+    ("This week", "Questa settimana"),
+    ("This month", "Questo mese"),
+    ("All time", "In totale"),
+    (
+        "Labels printed on this computer",
+        "Etichette stampate su questo computer",
+    ),
+    ("TIP", "SUGGERIMENTO"),
+    ("Shipping label saved", "Etichetta di spedizione salvata"),
+    ("File saved", "File salvato"),
+    (
+        "Not printed yet. Check it in Import & Convert, then press Print.",
+        "Non ancora stampato. Controllalo in Importa e converti, poi premi Stampa.",
+    ),
+    ("Open label", "Apri etichetta"),
+    ("Open file", "Apri file"),
+    (
+        "{name} in Documents › ThermalPrint › {folder}",
+        "{name} in Documenti › ThermalPrint › {folder}",
+    ),
+    ("Shipping labels", "Etichette di spedizione"),
+    ("From services", "Dai servizi"),
+    (
+        "Drop PDF or image files anywhere on the window to import them.",
+        "Trascina file PDF o immagini in un punto qualsiasi della finestra per importarli.",
+    ),
+    (
+        "Press Ctrl+Enter in Import & Convert to print a label and show the next one.",
+        "Premi Ctrl+Invio in Importa e converti per stampare un'etichetta e mostrare la successiva.",
+    ),
+    (
+        "Put ${column} placeholders on a label and print from a spreadsheet to make one label per row.",
+        "Inserisci segnaposto ${column} in un'etichetta e stampa da un foglio di calcolo per ottenere un'etichetta per riga.",
+    ),
+    (
+        "Use Watch a folder in Import & Convert's Automation tab to pick up new shipping labels by themselves.",
+        "Usa Monitora una cartella nella scheda Automazione di Importa e converti per prendere da sole le nuove etichette di spedizione.",
+    ),
+    (
+        "Ask AI in the Label Designer can build a label from a sentence, a photo or a connected service.",
+        "Chiedi all’IA, nell'Editor etichette, può creare un'etichetta da una frase, una foto o un servizio collegato.",
+    ),
+    (
+        "Open a past label from Recent prints to check it before printing it again.",
+        "Apri un'etichetta precedente da Stampe recenti per controllarla prima di ristamparla.",
+    ),
+    ("Recent", "Recenti"),
+    (
+        "Nothing here yet. Labels you open or print will appear here.",
+        "Ancora niente. Qui compariranno le etichette che apri o stampi.",
+    ),
+    (
+        "See all prints in Print Center",
+        "Vedi tutte le stampe in Centro stampa",
+    ),
+    ("Printed", "Stampata"),
+    ("Not printed", "Non stampata"),
+    (
+        "Buy the cheapest USPS label for Jane Doe's order.",
+        "Compra l'etichetta USPS più economica per l'ordine di Jane Doe.",
+    ),
+    (
+        "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
+        "Fatto. Ho acquistato USPS Ground Advantage per 5.40 USD (tracciamento 9400111899223344556677). L'etichetta è salvata e ti aspetta in Importa e converti, così puoi controllarla e stamparla quando vuoi.",
+    ),
 ];
 
 const ID: &[(&str, &str)] = &[
@@ -20719,10 +21029,6 @@ const ID: &[(&str, &str)] = &[
         "Kode ini terlalu kecil untuk logo. Buat selebar setidaknya:",
     ),
     ("No printer selected", "Belum ada printer yang dipilih"),
-    (
-        "No recent documents yet. Labels you open will appear here.",
-        "Belum ada dokumen terbaru. Label yang Anda buka akan muncul di sini.",
-    ),
     ("Reviewed", "Sudah ditinjau"),
     ("Print this label (Ctrl+P)", "Cetak label ini (Ctrl+P)"),
     ("Add a label first", "Tambahkan label terlebih dahulu"),
@@ -21122,7 +21428,6 @@ const ID: &[(&str, &str)] = &[
         "Raw ZPL: verify printer compatibility and loaded label size.",
         "ZPL mentah: pastikan printer kompatibel dan ukuran label yang terpasang sesuai.",
     ),
-    ("Recent documents", "Dokumen terbaru"),
     ("Recent prints", "Cetakan terbaru"),
     ("Redo (Ctrl+Y)", "Ulangi (Ctrl+Y)"),
     ("Refresh printers", "Muat ulang printer"),
@@ -24388,6 +24693,73 @@ const ID: &[(&str, &str)] = &[
     (
         "The AI wants to print {copies} copies of a label from a connected service on {printer}.",
         "AI ingin mencetak {copies} salinan label dari layanan terhubung di {printer}.",
+    ),
+    ("At a glance", "Sekilas"),
+    ("Today", "Hari ini"),
+    ("This week", "Minggu ini"),
+    ("This month", "Bulan ini"),
+    ("All time", "Sepanjang waktu"),
+    (
+        "Labels printed on this computer",
+        "Label yang dicetak di komputer ini",
+    ),
+    ("TIP", "TIPS"),
+    ("Shipping label saved", "Label pengiriman disimpan"),
+    ("File saved", "File disimpan"),
+    (
+        "Not printed yet. Check it in Import & Convert, then press Print.",
+        "Belum dicetak. Periksa di Impor & Konversi, lalu tekan Cetak.",
+    ),
+    ("Open label", "Buka label"),
+    ("Open file", "Buka file"),
+    (
+        "{name} in Documents › ThermalPrint › {folder}",
+        "{name} di Dokumen › ThermalPrint › {folder}",
+    ),
+    ("Shipping labels", "Label pengiriman"),
+    ("From services", "Dari layanan"),
+    (
+        "Drop PDF or image files anywhere on the window to import them.",
+        "Jatuhkan file PDF atau gambar di mana saja pada jendela untuk mengimpornya.",
+    ),
+    (
+        "Press Ctrl+Enter in Import & Convert to print a label and show the next one.",
+        "Tekan Ctrl+Enter di Impor & Konversi untuk mencetak label dan menampilkan label berikutnya.",
+    ),
+    (
+        "Put ${column} placeholders on a label and print from a spreadsheet to make one label per row.",
+        "Taruh placeholder ${column} pada label dan cetak dari spreadsheet untuk membuat satu label per baris.",
+    ),
+    (
+        "Use Watch a folder in Import & Convert's Automation tab to pick up new shipping labels by themselves.",
+        "Gunakan Pantau folder di tab Otomatisasi pada Impor & Konversi untuk mengambil label pengiriman baru secara otomatis.",
+    ),
+    (
+        "Ask AI in the Label Designer can build a label from a sentence, a photo or a connected service.",
+        "Tanya AI di Desainer Label bisa membuat label dari sebuah kalimat, foto, atau layanan terhubung.",
+    ),
+    (
+        "Open a past label from Recent prints to check it before printing it again.",
+        "Buka label lama dari Cetakan terbaru untuk memeriksanya sebelum mencetaknya lagi.",
+    ),
+    ("Recent", "Terbaru"),
+    (
+        "Nothing here yet. Labels you open or print will appear here.",
+        "Belum ada apa-apa. Label yang Anda buka atau cetak akan muncul di sini.",
+    ),
+    (
+        "See all prints in Print Center",
+        "Lihat semua cetakan di Pusat Cetak",
+    ),
+    ("Printed", "Dicetak"),
+    ("Not printed", "Belum dicetak"),
+    (
+        "Buy the cheapest USPS label for Jane Doe's order.",
+        "Beli label USPS termurah untuk pesanan Jane Doe.",
+    ),
+    (
+        "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
+        "Selesai. Saya membeli USPS Ground Advantage seharga 5.40 USD (pelacakan 9400111899223344556677). Label sudah disimpan dan menunggu di Impor & Konversi, jadi Anda bisa memeriksanya dan mencetaknya kapan saja.",
     ),
 ];
 

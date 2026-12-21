@@ -1,4 +1,5 @@
 mod about;
+mod home_side;
 mod label_check;
 mod navigation;
 mod notices;
@@ -872,6 +873,25 @@ impl ThermalPrint {
         self.save_selection();
         self.pending_files.extend(files);
         self.load_next_file();
+    }
+    /// Files a connected service returned through the AI assistant, such as a shipping
+    /// label just bought: queued in Import & Convert, and shown there when asked.
+    fn take_received_files(&mut self) {
+        let files: Vec<PathBuf> = std::mem::take(&mut self.designer.import_request)
+            .into_iter()
+            .filter(|p| p.is_file() && !self.queue.iter().any(|q| &q.path == p))
+            .collect();
+        self.append_files(files);
+        if let Some(path) = self.designer.show_import_request.take() {
+            self.area = Area::Import;
+            self.import_tab = ImportTab::Label;
+            match self.queue.iter().position(|q| q.path == path) {
+                Some(i) if self.selected != Some(i) => self.select(i),
+                Some(_) => {}
+                None if self.pending_files.contains(&path) => {}
+                None => self.append_files(vec![path]),
+            }
+        }
     }
     fn load_next_file(&mut self) {
         if let Some(path) = self.pending_files.pop_front() {
@@ -1981,19 +2001,41 @@ impl ThermalPrint {
         });
     }
     fn home(&mut self, ui: &mut egui::Ui) {
-        // A centered column, so the page does not stretch across a very wide window.
+        // A centered page, so it does not stretch across a very wide window. Wide windows
+        // get a side column with an illustration, prints at a glance and a tip.
         let available = ui.available_width();
-        let width = (available - 48.).clamp(320., 1040.);
-        let margin = ((available - width) / 2.).max(0.);
+        let total = (available - 48.).clamp(320., 1400.);
+        let side = home_side::side_width(total);
+        let main = if side > 0. {
+            (total - side - home_side::GAP).min(1040.)
+        } else {
+            total.min(1040.)
+        };
+        let used = if side > 0. {
+            main + home_side::GAP + side
+        } else {
+            main
+        };
+        let margin = ((available - used) / 2.).max(0.);
         ui.horizontal_top(|ui| {
+            ui.spacing_mut().item_spacing.x = 0.;
             ui.add_space(margin);
             ui.vertical(|ui| {
-                ui.set_width(width);
-                self.home_content(ui, width);
+                ui.set_width(main);
+                ui.spacing_mut().item_spacing.x = 8.;
+                self.home_content(ui, main, side == 0.);
             });
+            if side > 0. {
+                ui.add_space(home_side::GAP);
+                ui.vertical(|ui| {
+                    ui.spacing_mut().item_spacing.x = 8.;
+                    ui.add_space(26.);
+                    self.home_side(ui, side);
+                });
+            }
         });
     }
-    fn home_content(&mut self, ui: &mut egui::Ui, width: f32) {
+    fn home_content(&mut self, ui: &mut egui::Ui, width: f32, chip: bool) {
         let dark = ui.visuals().dark_mode;
         let accent = if dark {
             Color32::from_rgb(88, 199, 173)
@@ -2022,9 +2064,11 @@ impl ThermalPrint {
                     .weak(),
                 );
             });
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::TOP), |ui| {
-                self.printer_chip(ui);
-            });
+            if chip {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::TOP), |ui| {
+                    self.printer_chip(ui);
+                });
+            }
         });
         ui.add_space(22.);
         self.restore_card(ui);
@@ -2085,26 +2129,46 @@ impl ThermalPrint {
         }
         ui.add_space(28.);
     }
-    /// Labels opened before, one click from reopening.
+    /// Labels opened or printed before, in one list, one click from reopening: files
+    /// opened but not printed yet first, then printed labels (designs too), newest first.
     fn recent_documents(&mut self, ui: &mut egui::Ui, width: f32) {
-        Self::section_title(ui, "Recent documents");
-        if self.settings.recent.is_empty() {
+        Self::section_title(ui, "Recent");
+        if self.capture.is_none() {
+            self.refresh_history();
+        }
+        let items = home_side::merged_recent(&self.settings.recent, &self.history, 8);
+        if items.is_empty() {
             ui.label(
                 RichText::new(crate::i18n::tr(
-                    "No recent documents yet. Labels you open will appear here.",
+                    "Nothing here yet. Labels you open or print will appear here.",
                 ))
                 .weak(),
             );
         }
         let mut open = None;
-        for path in &self.settings.recent {
-            if Self::recent_row(ui, path, width).clicked() {
-                open = Some(path.clone());
+        for item in &items {
+            if self.recent_item_row(ui, item, width).clicked() {
+                open = Some(item.clone());
             }
         }
-        if let Some(path) = open {
-            self.area = Area::Import;
-            self.append_files(vec![path]);
+        if !self.history.is_empty()
+            && ui
+                .link(crate::i18n::tr("See all prints in Print Center"))
+                .clicked()
+        {
+            self.area = Area::PrintCenter;
+            self.print_tab = PrintTab::History;
+        }
+        match open {
+            Some(home_side::RecentItem::File(path)) => {
+                self.area = Area::Import;
+                self.append_files(vec![path]);
+            }
+            Some(home_side::RecentItem::Print(index)) => {
+                let entry = self.history[index].clone();
+                self.reopen(&entry);
+            }
+            None => {}
         }
     }
     /// A small "More below" pill at the bottom of a scrolled page while more of it is
@@ -2324,18 +2388,17 @@ impl ThermalPrint {
         response
     }
     /// One recently opened file: its name and folder, clickable across the whole row.
-    fn recent_row(ui: &mut egui::Ui, path: &std::path::Path, width: f32) -> egui::Response {
-        let name = path
-            .file_name()
-            .unwrap_or_default()
-            .to_string_lossy()
-            .into_owned();
-        let folder = path
-            .parent()
-            .map(|p| p.display().to_string())
-            .unwrap_or_default();
+    fn recent_row(
+        ui: &mut egui::Ui,
+        name: &str,
+        detail: &str,
+        icon: &str,
+        hover: &str,
+        printed: bool,
+        width: f32,
+    ) -> egui::Response {
         let (rect, response) = ui.allocate_exact_size(Vec2::new(width, 54.), Sense::click());
-        response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, &name));
+        response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
         let dark = ui.visuals().dark_mode;
         let accent = theme::accent(ui.visuals());
         let hovered = response.hovered() || response.has_focus();
@@ -2366,9 +2429,48 @@ impl ThermalPrint {
             10.,
             accent.gamma_multiply(if dark { 0.25 } else { 0.10 }),
         );
-        crate::designer_ui::paint_tool_icon(ui.painter(), badge.center(), accent, "Import label");
+        crate::designer_ui::paint_tool_icon(ui.painter(), badge.center(), accent, icon);
+        // A pill at the right: Printed (with a check) or Not printed.
+        let pill_text = crate::i18n::tr(if printed { "Printed" } else { "Not printed" });
+        let pill_font = egui::FontId::proportional(12.);
+        let pill_galley =
+            ui.painter()
+                .layout_no_wrap(pill_text.to_owned(), pill_font.clone(), Color32::WHITE);
+        let pill_width = pill_galley.size().x + if printed { 36. } else { 22. };
+        let pill = Rect::from_center_size(
+            Pos2::new(rect.right() - 16. - pill_width / 2., rect.center().y),
+            Vec2::new(pill_width, 24.),
+        );
+        let (pill_fill, pill_color) = if printed {
+            (theme::ACCENT_LIGHT, Color32::WHITE)
+        } else if dark {
+            (Color32::from_rgb(52, 60, 64), ui.visuals().text_color())
+        } else {
+            (
+                Color32::from_rgb(236, 239, 241),
+                Color32::from_rgb(70, 78, 82),
+            )
+        };
+        ui.painter().rect_filled(pill, 12., pill_fill);
+        let mut label_x = pill.left() + 11.;
+        if printed {
+            let c = Pos2::new(pill.left() + 15., pill.center().y);
+            let tick = Stroke::new(1.8, Color32::WHITE);
+            ui.painter()
+                .line_segment([c + Vec2::new(-4., 0.), c + Vec2::new(-1., 3.)], tick);
+            ui.painter()
+                .line_segment([c + Vec2::new(-1., 3.), c + Vec2::new(4.5, -3.5)], tick);
+            label_x += 14.;
+        }
+        ui.painter().text(
+            Pos2::new(label_x, pill.center().y),
+            egui::Align2::LEFT_CENTER,
+            pill_text,
+            pill_font,
+            pill_color,
+        );
         let text_x = rect.left() + 64.;
-        let max_width = (rect.right() - text_x - 16.).max(40.);
+        let max_width = (pill.left() - text_x - 12.).max(40.);
         let clip = ui.painter().with_clip_rect(Rect::from_min_max(
             Pos2::new(text_x, rect.top()),
             Pos2::new(text_x + max_width, rect.bottom()),
@@ -2376,19 +2478,19 @@ impl ThermalPrint {
         clip.text(
             Pos2::new(text_x, rect.top() + 9.),
             egui::Align2::LEFT_TOP,
-            &name,
+            name,
             egui::FontId::proportional(15.),
             ui.visuals().strong_text_color(),
         );
         clip.text(
             Pos2::new(text_x, rect.top() + 30.),
             egui::Align2::LEFT_TOP,
-            &folder,
+            detail,
             egui::FontId::proportional(12.),
             ui.visuals().weak_text_color(),
         );
         ui.add_space(2.);
-        response.on_hover_text(path.display().to_string())
+        response.on_hover_text(hover)
     }
     fn select_default_media(&mut self) {
         let previous = (
@@ -4117,6 +4219,7 @@ impl eframe::App for ThermalPrint {
                 self.area = Area::Import;
                 self.append_files(dropped);
             }
+            self.take_received_files();
             if !self.about_open
                 && !self.license_open
                 && !self.terms_open

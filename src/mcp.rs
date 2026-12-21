@@ -121,6 +121,9 @@ impl Server {
             "ping" => Ok(json!({})),
             "tools/list" if self.services => {
                 let mut list = tools();
+                if !self.remote().0.is_empty() {
+                    list.push(crate::ai::received::definition());
+                }
                 list.extend(self.remote().0.iter().map(|t| {
                     json!({"name": t.name, "description": format!("{} (from {})", t.description, t.service.name), "inputSchema": t.schema})
                 }));
@@ -131,10 +134,28 @@ impl Server {
                 "ttlMs": 3_600_000,
                 "cacheScope": "public",
             })),
+            "tools/call" if self.services && params["name"] == crate::ai::received::TOOL => {
+                let args = params["arguments"].as_object().cloned().unwrap_or_default();
+                let (text, failed) = match crate::ai::received::call(&args) {
+                    Ok(file) => (file.for_ai(), false),
+                    Err(error) => (format!("{error:#}"), true),
+                };
+                Ok(json!({"content": [{"type": "text", "text": text}], "isError": failed}))
+            }
             "tools/call" => match self.remote_tool(&params) {
                 Some(tool) => {
                     let args = params["arguments"].as_object().cloned().unwrap_or_default();
-                    let (text, failed) = crate::ai::services::call(&tool, args);
+                    let (mut text, failed) = crate::ai::services::call(&tool, args);
+                    // A label just bought is kept and opened in ThermalPrint at once.
+                    if !failed
+                        && let Some(Ok(file)) = crate::ai::received::capture(
+                            &tool.service.name,
+                            &tool.remote_name,
+                            &text,
+                        )
+                    {
+                        text.push_str(&format!("\n\n{}", file.for_ai()));
+                    }
                     Ok(json!({"content": [{"type": "text", "text": text}], "isError": failed}))
                 }
                 None => call_tool(&params),
@@ -628,7 +649,7 @@ pub fn call_shared(name: &str, args: Map<String, Value>) -> Result<Value> {
 /// through a connected service), which is downloaded first.
 fn label_path(path: &str) -> Result<PathBuf> {
     if path.trim().starts_with("https://") {
-        return crate::ai::tools::download_label(path);
+        return crate::ai::received::download_label(path);
     }
     Ok(expand(path))
 }

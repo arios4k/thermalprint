@@ -151,6 +151,7 @@ pub fn record_to(path: &Path, entry: Entry) -> Result<()> {
 }
 fn record_unlocked(path: &Path, entry: Entry) -> Result<()> {
     let mut entries = load_from(path);
+    count_to(&counts_path(path), &entries, &entry);
     entries.retain(|e| {
         !(e.kind == entry.kind
             && e.source == entry.source
@@ -184,6 +185,90 @@ pub fn record(entry: Entry) {
         && let Err(error) = record_to(&path, entry)
     {
         tracing::warn!(%error, "Could not save print history");
+    }
+}
+
+/// Labels printed, counting copies: in all, and per day for the last few weeks. Kept apart
+/// from the history list, which holds only the latest labels and can be cleared, so the
+/// counts on Home stay right.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Counts {
+    pub total: u64,
+    /// Labels per day, by date (`YYYY-MM-DD`).
+    pub days: std::collections::BTreeMap<String, u64>,
+}
+
+/// How many days of daily counts are kept.
+const COUNT_DAYS: usize = 60;
+
+impl Counts {
+    /// Labels printed on `today` and in the seven days up to it.
+    pub fn today_and_week(&self, today: chrono::NaiveDate) -> (u64, u64) {
+        let day = |d: chrono::NaiveDate| {
+            self.days
+                .get(&d.format("%Y-%m-%d").to_string())
+                .copied()
+                .unwrap_or(0)
+        };
+        let week = (0..7).map(|n| day(today - chrono::Duration::days(n))).sum();
+        (day(today), week)
+    }
+
+    /// Labels printed in `today`'s calendar month.
+    pub fn month(&self, today: chrono::NaiveDate) -> u64 {
+        let prefix = today.format("%Y-%m-").to_string();
+        self.days
+            .iter()
+            .filter(|(date, _)| date.starts_with(&prefix))
+            .map(|(_, n)| n)
+            .sum()
+    }
+
+    fn add(&mut self, time: &str, copies: u64) {
+        self.total += copies;
+        if let Some(date) = time.get(..10) {
+            *self.days.entry(date.to_owned()).or_default() += copies;
+        }
+        while self.days.len() > COUNT_DAYS {
+            let oldest = self.days.keys().next().cloned().unwrap_or_default();
+            self.days.remove(&oldest);
+        }
+    }
+}
+
+fn counts_path(history: &Path) -> PathBuf {
+    history.with_file_name("print-counts.json")
+}
+
+pub fn load_counts_from(path: &Path) -> Option<Counts> {
+    std::fs::read(path)
+        .ok()
+        .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+}
+
+/// The counts on this computer. Before the first count was kept, the history list stands in.
+pub fn counts() -> Counts {
+    let Some(history) = history_path() else {
+        return Counts::default();
+    };
+    load_counts_from(&counts_path(&history)).unwrap_or_else(|| seed(&load_from(&history)))
+}
+
+fn seed(entries: &[Entry]) -> Counts {
+    let mut counts = Counts::default();
+    for entry in entries.iter().rev() {
+        counts.add(&entry.time, u64::from(entry.copies.max(1)));
+    }
+    counts
+}
+
+/// Count a print. Best effort, like the rest of the history.
+fn count_to(path: &Path, earlier: &[Entry], entry: &Entry) {
+    let mut counts = load_counts_from(path).unwrap_or_else(|| seed(earlier));
+    counts.add(&entry.time, u64::from(entry.copies.max(1)));
+    if let Ok(bytes) = serde_json::to_vec(&counts) {
+        let _ = std::fs::write(path, bytes);
     }
 }
 
@@ -221,6 +306,32 @@ mod tests {
 
     fn entry(title: &str) -> Entry {
         import_entry(Path::new(&format!("/tmp/{title}.pdf")), 0, "ORGSTA", 1)
+    }
+
+    #[test]
+    fn labels_are_counted_for_all_time_even_after_the_history_is_cleared() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("history.json");
+        let mut first = entry("a");
+        first.time = "2026-12-01 10:00".into();
+        first.copies = 3;
+        // The first count starts from the labels already in the history.
+        save_to(&path, &[first]).unwrap();
+        let mut second = entry("b");
+        second.time = "2026-12-20 10:00".into();
+        second.copies = 2;
+        record_to(&path, second.clone()).unwrap();
+        std::fs::remove_file(&path).unwrap();
+        record_to(&path, second).unwrap();
+        let counts = load_counts_from(&counts_path(&path)).unwrap();
+        assert_eq!(counts.total, 7);
+        let today = chrono::NaiveDate::from_ymd_opt(2026, 12, 20).unwrap();
+        assert_eq!(counts.today_and_week(today), (4, 4));
+        assert_eq!(counts.month(today), 7);
+        assert_eq!(
+            counts.today_and_week(chrono::NaiveDate::from_ymd_opt(2026, 12, 2).unwrap()),
+            (0, 3)
+        );
     }
 
     #[test]

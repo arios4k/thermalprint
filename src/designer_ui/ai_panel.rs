@@ -24,6 +24,9 @@ pub(crate) struct Bubble {
     /// What the AI changed on the label while writing this reply.
     pub changes: Vec<String>,
     pub error: bool,
+    /// Finished files from connected services, such as a shipping label just bought, saved
+    /// on the computer and opened in Import & Convert.
+    pub received: Vec<ai::received::Received>,
 }
 
 /// The test of one provider in AI settings, running in the background.
@@ -156,6 +159,18 @@ impl Designer {
                         self.ai_record_change(before, change);
                     }
                     let _ = reply.send(result);
+                }
+                Event::Received(file) => {
+                    // Kept on the computer and queued in Import & Convert at once, so a
+                    // label the person paid for is never lost; printing waits for them.
+                    if !self.import_request.contains(&file.path) {
+                        self.import_request.push(file.path.clone());
+                    }
+                    if let Some(bubble) = self.ai.bubbles.last_mut().filter(|b| b.from_ai)
+                        && !bubble.received.iter().any(|r| r.path == file.path)
+                    {
+                        bubble.received.push(file);
+                    }
                 }
                 Event::Label(new) => {
                     let before = std::mem::replace(&mut self.doc, new);
@@ -461,6 +476,42 @@ impl Designer {
         self.ai.speech_offer = true;
     }
 
+    /// A shipping label bought through Shippo, saved and waiting in Import & Convert
+    /// (documentation screenshots only; nothing is bought).
+    pub(crate) fn ai_demo_label_saved(&mut self) {
+        let folder = std::env::temp_dir().join("thermalprint-demo-labels");
+        let _ = std::fs::create_dir_all(&folder);
+        let path = folder.join("2026-12-20_Jane-Doe_USPS_9400111899223344556677.pdf");
+        let _ = std::fs::write(&path, b"%PDF-1.4 demo");
+        self.ai.open = true;
+        self.ai.bubbles = vec![
+            Bubble {
+                from_ai: false,
+                text: crate::i18n::tr("Buy the cheapest USPS label for Jane Doe's order.").into(),
+                ..Default::default()
+            },
+            Bubble {
+                from_ai: true,
+                text: crate::i18n::tr(
+                    "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
+                )
+                .into(),
+                received: vec![ai::received::Received {
+                    path,
+                    service: "Shippo".into(),
+                    shipping_label: true,
+                    carrier: "USPS".into(),
+                    level: "Ground Advantage".into(),
+                    price: "5.40 USD".into(),
+                    tracking: "9400111899223344556677".into(),
+                    recipient: "Jane Doe".into(),
+                    saved: 0,
+                }],
+                ..Default::default()
+            },
+        ];
+    }
+
     /// A finished sample conversation that really changed the label (documentation
     /// screenshots only).
     pub(crate) fn ai_demo(&mut self, dpi: u32) {
@@ -513,6 +564,7 @@ impl Designer {
                 files: Vec::new(),
                 changes: Vec::new(),
                 error: false,
+                ..Default::default()
             },
             Bubble {
                 from_ai: true,
@@ -523,6 +575,7 @@ impl Designer {
                 files: Vec::new(),
                 changes,
                 error: false,
+                ..Default::default()
             },
         ];
         self.ai.input = crate::i18n::tr("Print 3 copies").into();
@@ -704,7 +757,9 @@ impl Designer {
                 let count = self.ai.bubbles.len();
                 for (index, bubble) in self.ai.bubbles.iter().enumerate() {
                     let last = index + 1 == count;
-                    bubble_ui(ui, bubble, width, &ctx, &provider);
+                    if let Some(path) = bubble_ui(ui, bubble, width, &ctx, &provider) {
+                        self.show_import_request = Some(path);
+                    }
                     if last
                         && bubble.error
                         && provider.kind == Kind::CommandLine
@@ -746,6 +801,7 @@ impl Designer {
                 files: vec![],
                 changes: vec![],
                 error: true,
+                ..Default::default()
             });
         }
         let composer_top = ui.cursor().top();
@@ -1837,13 +1893,16 @@ fn test_provider(p: &Provider) -> Result<(String, Vec<String>), String> {
     ))
 }
 
+/// One message in the chat. Returns a saved file to show in Import & Convert when the
+/// person presses its Open button.
 fn bubble_ui(
     ui: &mut egui::Ui,
     bubble: &Bubble,
     width: f32,
     ctx: &egui::Context,
     provider: &Provider,
-) {
+) -> Option<std::path::PathBuf> {
+    let mut open = None;
     let visuals = ui.visuals().clone();
     let (fill, text_color) = if bubble.from_ai {
         (
@@ -1910,6 +1969,11 @@ fn bubble_ui(
                             .wrap(),
                         );
                     }
+                    for file in &bubble.received {
+                        if received_card(ui, file) {
+                            open = Some(file.path.clone());
+                        }
+                    }
                     if bubble.from_ai && !bubble.text.is_empty() {
                         ui.horizontal(|ui| {
                             if ui
@@ -1924,6 +1988,72 @@ fn bubble_ui(
                 });
         });
     });
+    open
+}
+
+/// A file a connected service returned, as a card in the AI's reply: what it is, where it
+/// was saved, and a button that shows it in Import & Convert. Returns true when pressed.
+fn received_card(ui: &mut egui::Ui, file: &ai::received::Received) -> bool {
+    let accent = crate::ui::theme::accent(ui.visuals());
+    let mut pressed = false;
+    ui.add_space(6.);
+    egui::Frame::new()
+        .fill(crate::ui::theme::card_fill(ui.visuals()))
+        .stroke(egui::Stroke::new(1., accent))
+        .corner_radius(10.)
+        .inner_margin(egui::Margin::symmetric(10, 8))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            let title = if file.shipping_label {
+                crate::i18n::tr("Shipping label saved")
+            } else {
+                crate::i18n::tr("File saved")
+            };
+            let from = if file.service.is_empty() {
+                title.to_owned()
+            } else {
+                format!("{title} · {}", file.service)
+            };
+            ui.label(RichText::new(from).strong());
+            let summary = file.summary();
+            if !summary.is_empty() {
+                ui.add(egui::Label::new(RichText::new(summary)).wrap());
+            }
+            ui.add(
+                egui::Label::new(
+                    RichText::new(crate::i18n::trf!(
+                        "{name} in Documents › ThermalPrint › {folder}",
+                        name = file.file_name(),
+                        folder = crate::i18n::tr(if file.shipping_label {
+                            "Shipping labels"
+                        } else {
+                            "From services"
+                        })
+                    ))
+                    .small()
+                    .weak(),
+                )
+                .wrap(),
+            )
+            .on_hover_text(file.path.display().to_string());
+            ui.label(
+                RichText::new(crate::i18n::tr(
+                    "Not printed yet. Check it in Import & Convert, then press Print.",
+                ))
+                .small(),
+            );
+            ui.add_space(4.);
+            let action = if file.shipping_label {
+                crate::i18n::tr("Open label")
+            } else {
+                crate::i18n::tr("Open file")
+            };
+            if primary_button(ui, file.path.is_file(), "Import label", action, Vec2::ZERO).clicked()
+            {
+                pressed = true;
+            }
+        });
+    pressed
 }
 
 /// A selectable row whose text stays readable on the accent fill: egui draws

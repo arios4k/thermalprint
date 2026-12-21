@@ -315,6 +315,11 @@ pub struct Designer {
     pub ai_voice_request: Option<bool>,
     /// Connected services changed in AI settings, to save.
     pub ai_services_request: Option<Vec<crate::ai::services::Service>>,
+    /// Files from connected services to add to Import & Convert's queue, without leaving the
+    /// Label Designer.
+    pub import_request: Vec<PathBuf>,
+    /// A file from a connected service to show in Import & Convert now.
+    pub show_import_request: Option<PathBuf>,
 }
 impl Default for Designer {
     fn default() -> Self {
@@ -403,6 +408,8 @@ impl Designer {
             ai_settings_request: None,
             ai_voice_request: None,
             ai_services_request: None,
+            import_request: Vec::new(),
+            show_import_request: None,
         }
     }
     /// Select the first text object and open the font chooser with a search typed in
