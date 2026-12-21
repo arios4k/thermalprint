@@ -60,6 +60,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.5.5" date="2026-12-21">
+      <description>
+        <p>Full-page labels with extra information are cropped and stood up by themselves.</p>
+        <ul>
+          <li>A label printed sideways on a full page, such as a USPS Click-N-Ship page with its cut line, instructions and receipt, is now found by its barcode, cropped to just the label and turned upright when the printer paper is 4 × 6 in or smaller than the page. No manual cropping or turning is needed.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.5.4" date="2026-12-21">
       <description>
         <p>Easier to read AI replies, and Cut, Copy and Paste everywhere.</p>

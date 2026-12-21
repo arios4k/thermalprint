@@ -372,20 +372,26 @@ pub fn shaped_box(
 }
 
 /// The one region with a barcode whose shape is close to the paper's, either way up.
+/// When such regions nest, as a label inside the same label with its cut line, the
+/// innermost one is the label.
 fn shaped_like(image: &RgbImage, candidates: &[Crop], shape: f32) -> Option<Crop> {
     let close = |ratio: f32| {
         [shape, 1. / shape]
             .iter()
             .any(|s| (ratio / s).max(s / ratio) <= 1.35)
     };
-    let mut fitting = candidates.iter().filter(|c| {
-        let (_, _, w, h) = c.pixels(image.width(), image.height());
-        close(w as f32 / h as f32) && has_linear_barcode_pattern(image, **c)
-    });
-    match (fitting.next(), fitting.next()) {
-        (Some(only), None) => Some(*only),
-        _ => None,
-    }
+    let fitting: Vec<Crop> = candidates
+        .iter()
+        .filter(|c| {
+            let (_, _, w, h) = c.pixels(image.width(), image.height());
+            close(w as f32 / h as f32) && has_stable_bars(image, **c)
+        })
+        .copied()
+        .collect();
+    fitting
+        .iter()
+        .find(|inner| fitting.iter().all(|outer| contains(*outer, **inner)))
+        .copied()
 }
 
 /// The chosen label, extended to take in every other section that carries a barcode.
@@ -415,36 +421,48 @@ fn contains(outer: Crop, inner: Crop) -> bool {
 }
 /// Whether a region holds a linear barcode: many rows in a row cross the same bars, with
 /// every bar edge at the same place. Text lines are too short and their letter edges move
-/// from row to row, so instructions do not qualify.
-fn has_stable_bars(image: &RgbImage, crop: Crop) -> bool {
+/// from row to row, so instructions do not qualify. Columns are checked too, for a label
+/// printed sideways, whose bars lie across the page.
+pub fn has_stable_bars(image: &RgbImage, crop: Crop) -> bool {
     let (x, y, w, h) = crop.pixels(image.width(), image.height());
     // Bars must stand at least this tall: taller than a line of text.
-    let tall = (image.height() / 80).max(12);
-    let edges = |row: u32| -> Vec<u32> {
+    let across = stable_run(w, h, (image.height() / 80).max(12), |a, b| {
+        ink(image.get_pixel(x + a, y + b))
+    });
+    across
+        || stable_run(h, w, (image.width() / 80).max(12), |a, b| {
+            ink(image.get_pixel(x + b, y + a))
+        })
+}
+
+/// Whether `tall` lines in a row, each `length` long and `count` of them in all, cross
+/// at least 24 ink edges at the same places. `black(along, line)` reads one pixel.
+fn stable_run(length: u32, count: u32, tall: u32, black: impl Fn(u32, u32) -> bool) -> bool {
+    let edges = |line: u32| -> Vec<u32> {
         let mut previous = false;
         let mut found = vec![];
-        for xx in x..x + w {
-            let black = ink(image.get_pixel(xx, row));
-            if xx > x && black != previous {
-                found.push(xx);
+        for along in 0..length {
+            let ink = black(along, line);
+            if along > 0 && ink != previous {
+                found.push(along);
             }
-            previous = black;
+            previous = ink;
         }
         found
     };
     let same = |a: &[u32], b: &[u32]| {
         a.len() == b.len() && a.iter().zip(b).all(|(p, q)| p.abs_diff(*q) <= 1)
     };
-    let mut run_start = y;
+    let mut run_start = 0;
     let mut previous: Vec<u32> = vec![];
-    for row in y..y + h {
-        let current = edges(row);
+    for line in 0..count {
+        let current = edges(line);
         if current.len() >= 24 && same(&current, &previous) {
-            if row - run_start >= tall {
+            if line - run_start >= tall {
                 return true;
             }
         } else {
-            run_start = row;
+            run_start = line;
         }
         previous = current;
     }
@@ -700,6 +718,53 @@ mod tests {
                 .angle,
             0.
         );
+    }
+    #[test]
+    fn sideways_bars_count_as_a_barcode() {
+        let sideways = image::imageops::rotate90(&shipping_label());
+        assert!(has_stable_bars(&sideways, Crop::FULL));
+        let mut im = RgbImage::from_pixel(1800, 1200, image::Rgb([255; 3]));
+        let words = image::imageops::rotate90(&{
+            let mut t = RgbImage::from_pixel(1200, 1800, image::Rgb([255; 3]));
+            text(&mut t, 50, 50, 1100, 20);
+            t
+        });
+        image::imageops::replace(&mut im, &words, 0, 0);
+        assert!(!has_stable_bars(&im, Crop::FULL));
+    }
+    /// A USPS Click-N-Ship style Letter page: the label sideways in the top half, and
+    /// a block of instructions about the same shape below it.
+    fn click_n_ship_page(cut_line: bool) -> RgbImage {
+        let mut page = RgbImage::from_pixel(850, 1100, image::Rgb([255; 3]));
+        let sideways = image::imageops::rotate90(&shipping_label());
+        image::imageops::replace(&mut page, &sideways, 120, 40);
+        if cut_line {
+            // A dashed cut line just under the label, wider than it.
+            for x in (40..800).step_by(30) {
+                block(&mut page, x, 470, 16, 3);
+            }
+        } else {
+            text(&mut page, 80, 560, 690, 14);
+        }
+        page
+    }
+    #[test]
+    fn the_sideways_label_is_picked_over_instructions_and_stood_up() {
+        for cut_line in [false, true] {
+            let found = detect_page(
+                &page_of(click_n_ship_page(cut_line)),
+                Some((97.6, 148.4)),
+                Straighten::Auto,
+            );
+            assert_eq!(found.proposed.angle, -90., "cut line {cut_line}");
+            let back = quarter_turned(found.proposed);
+            let (x, y, w, h) = back.pixels(850, 1100);
+            assert!(
+                x <= 120 && y <= 40 && x + w >= 720 && y + h >= 440,
+                "label cut off: {back:?}, cut line {cut_line}"
+            );
+            assert!(y + h < 500 && x > 60, "took more than the label: {back:?}");
+        }
     }
     #[test]
     fn a_level_label_is_not_turned() {
