@@ -3718,8 +3718,22 @@ const ES: &[(&str, &str)] = &[
     ("Advanced", "Avanzado"),
     ("An AI app on this computer", "Una app de IA en este equipo"),
     (
-        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
-        "Adjuntar archivos: imágenes, PDF, texto, CSV, hojas de cálculo o ZPL. También puedes soltarlos en la ventana.",
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window.",
+        "Adjuntar archivos: imágenes, PDF, texto, CSV, hojas de cálculo o ZPL. También puedes pegarlos en el mensaje o soltarlos en la ventana.",
+    ),
+    ("Pasted image", "Imagen pegada"),
+    ("Pasted text", "Texto pegado"),
+    (
+        "Make a label that looks like this picture.",
+        "Haz una etiqueta que se parezca a esta imagen.",
+    ),
+    (
+        "Done. The label has the same layout as your picture, with a real barcode you can scan.",
+        "Listo. La etiqueta tiene el mismo diseño que tu imagen, con un código de barras real que se puede escanear.",
+    ),
+    (
+        "Now use the first address in this list",
+        "Ahora usa la primera dirección de esta lista",
     ),
     (
         "Center everything and make the title bold",
@@ -7847,8 +7861,22 @@ const DE: &[(&str, &str)] = &[
         "Eine KI-App auf diesem Computer",
     ),
     (
-        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
-        "Dateien anhängen: Bilder, PDFs, Text, CSV, Tabellen oder ZPL. Du kannst Dateien auch ins Fenster ziehen.",
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window.",
+        "Dateien anhängen: Bilder, PDFs, Text, CSV, Tabellen oder ZPL. Du kannst sie auch in die Nachricht einfügen oder ins Fenster ziehen.",
+    ),
+    ("Pasted image", "Eingefügtes Bild"),
+    ("Pasted text", "Eingefügter Text"),
+    (
+        "Make a label that looks like this picture.",
+        "Erstelle ein Etikett, das wie dieses Bild aussieht.",
+    ),
+    (
+        "Done. The label has the same layout as your picture, with a real barcode you can scan.",
+        "Fertig. Das Etikett ist wie dein Bild aufgebaut, mit einem echten, scanbaren Barcode.",
+    ),
+    (
+        "Now use the first address in this list",
+        "Nimm jetzt die erste Adresse aus dieser Liste",
     ),
     (
         "Center everything and make the title bold",
@@ -12066,8 +12094,22 @@ const FR: &[(&str, &str)] = &[
         "Une app d’IA sur cet ordinateur",
     ),
     (
-        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
-        "Joindre des fichiers : images, PDF, texte, CSV, tableurs ou ZPL. Vous pouvez aussi les déposer sur la fenêtre.",
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window.",
+        "Joindre des fichiers : images, PDF, texte, CSV, tableurs ou ZPL. Vous pouvez aussi les coller dans le message ou les déposer sur la fenêtre.",
+    ),
+    ("Pasted image", "Image collée"),
+    ("Pasted text", "Texte collé"),
+    (
+        "Make a label that looks like this picture.",
+        "Fais une étiquette qui ressemble à cette image.",
+    ),
+    (
+        "Done. The label has the same layout as your picture, with a real barcode you can scan.",
+        "C'est fait. L'étiquette reprend la mise en page de votre image, avec un vrai code-barres lisible au scanner.",
+    ),
+    (
+        "Now use the first address in this list",
+        "Utilise maintenant la première adresse de cette liste",
     ),
     (
         "Center everything and make the title bold",
@@ -16238,8 +16280,22 @@ const PT: &[(&str, &str)] = &[
         "Um app de IA neste computador",
     ),
     (
-        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
-        "Anexar arquivos: imagens, PDFs, texto, CSV, planilhas ou ZPL. Você também pode soltar arquivos na janela.",
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window.",
+        "Anexar arquivos: imagens, PDFs, texto, CSV, planilhas ou ZPL. Você também pode colá-los na mensagem ou soltá-los na janela.",
+    ),
+    ("Pasted image", "Imagem colada"),
+    ("Pasted text", "Texto colado"),
+    (
+        "Make a label that looks like this picture.",
+        "Faça uma etiqueta parecida com esta imagem.",
+    ),
+    (
+        "Done. The label has the same layout as your picture, with a real barcode you can scan.",
+        "Pronto. A etiqueta tem o mesmo layout da sua imagem, com um código de barras real que pode ser lido.",
+    ),
+    (
+        "Now use the first address in this list",
+        "Agora use o primeiro endereço desta lista",
     ),
     (
         "Center everything and make the title bold",
@@ -20443,8 +20499,22 @@ const IT: &[(&str, &str)] = &[
         "Un’app di IA su questo computer",
     ),
     (
-        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
-        "Allega file: immagini, PDF, testo, CSV, fogli di calcolo o ZPL. Puoi anche trascinarli nella finestra.",
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window.",
+        "Allega file: immagini, PDF, testo, CSV, fogli di calcolo o ZPL. Puoi anche incollarli nel messaggio o trascinarli nella finestra.",
+    ),
+    ("Pasted image", "Immagine incollata"),
+    ("Pasted text", "Testo incollato"),
+    (
+        "Make a label that looks like this picture.",
+        "Crea un'etichetta simile a questa immagine.",
+    ),
+    (
+        "Done. The label has the same layout as your picture, with a real barcode you can scan.",
+        "Fatto. L'etichetta ha la stessa disposizione della tua immagine, con un vero codice a barre leggibile.",
+    ),
+    (
+        "Now use the first address in this list",
+        "Ora usa il primo indirizzo di questo elenco",
     ),
     (
         "Center everything and make the title bold",
@@ -24491,8 +24561,22 @@ const ID: &[(&str, &str)] = &[
     ("Advanced", "Lanjutan"),
     ("An AI app on this computer", "Aplikasi AI di komputer ini"),
     (
-        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window.",
-        "Lampirkan file: gambar, PDF, teks, CSV, spreadsheet, atau ZPL. Anda juga dapat meletakkan file di jendela.",
+        "Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window.",
+        "Lampirkan file: gambar, PDF, teks, CSV, spreadsheet, atau ZPL. Anda juga dapat menempelkannya di pesan atau meletakkannya di jendela.",
+    ),
+    ("Pasted image", "Gambar tempelan"),
+    ("Pasted text", "Teks tempelan"),
+    (
+        "Make a label that looks like this picture.",
+        "Buat label yang mirip dengan gambar ini.",
+    ),
+    (
+        "Done. The label has the same layout as your picture, with a real barcode you can scan.",
+        "Selesai. Label ini memiliki tata letak yang sama dengan gambar Anda, dengan barcode asli yang dapat dipindai.",
+    ),
+    (
+        "Now use the first address in this list",
+        "Sekarang gunakan alamat pertama di daftar ini",
     ),
     (
         "Center everything and make the title bold",

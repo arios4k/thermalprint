@@ -4411,9 +4411,10 @@ dependencies = [
 
 [[package]]
 name = "thermalprint"
-version = "1.5.5"
+version = "1.5.6"
 dependencies = [
  "anyhow",
+ "arboard",
  "barcoders",
  "base64 0.22.1",
  "calamine",

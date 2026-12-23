@@ -1,3 +1,4 @@
+mod ai_files;
 mod ai_markdown;
 mod ai_panel;
 mod ai_services;
@@ -210,6 +211,7 @@ pub struct Designer {
     close_approved: bool,
     selected: Vec<u64>,
     clipboard: Vec<DesignObject>,
+    paste_keys: ai_files::PasteKeys,
     undo: Vec<LabelDocument>,
     redo: Vec<LabelDocument>,
     pub focus_canvas: bool,
@@ -341,6 +343,7 @@ impl Designer {
             close_approved: false,
             selected: vec![],
             clipboard: vec![],
+            paste_keys: Default::default(),
             undo: vec![],
             redo: vec![],
             focus_canvas: false,
@@ -578,11 +581,13 @@ impl Designer {
         }
         self.checkpoint();
         self.selected.clear();
-        for mut o in self.clipboard.clone() {
+        for copied in &mut self.clipboard {
+            // Each paste lands a little further, so repeated ones don't hide each other.
+            copied.x_mm += 3.;
+            copied.y_mm += 3.;
+            let mut o = copied.clone();
             o.id = self.doc.next_id;
             self.doc.next_id += 1;
-            o.x_mm += 3.;
-            o.y_mm += 3.;
             self.selected.push(o.id);
             self.doc.objects.push(o);
         }
@@ -2835,6 +2840,9 @@ impl Designer {
         }
     }
     fn shortcut(&mut self, ctx: &egui::Context) {
+        // Followed on every frame, so a key pressed in a text box isn't mistaken for a
+        // paste when it comes up after the box lost the focus.
+        let pasted = ctx.input(|i| self.paste_keys.pasted(&i.events));
         if ctx.memory(|memory| memory.top_modal_layer().is_some()) {
             return;
         }
@@ -2850,10 +2858,11 @@ impl Designer {
         if ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::Y)) {
             self.redo();
         }
-        if ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::C)) {
+        // egui turns Ctrl+C and Ctrl+V into copy and paste events; the keys never arrive.
+        if !self.selected.is_empty() && ctx.input(|i| i.events.contains(&egui::Event::Copy)) {
             self.copy();
         }
-        if ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::V)) {
+        if pasted {
             self.paste();
         }
         if ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::D)) {
@@ -7174,6 +7183,52 @@ mod document_lifecycle_tests {
         assert_eq!(designer.print_settings(&settings).copies, 3);
         designer.copies = 0;
         assert_eq!(designer.print_settings(&settings).copies, 1);
+    }
+
+    #[test]
+    fn the_keyboard_copies_and_pastes_objects() {
+        let ctx = egui::Context::default();
+        let mut designer = Designer::new();
+        designer.doc = LabelDocument::blank(100., 100.);
+        let shape = Element::Shape {
+            kind: ShapeKind::Rectangle,
+            stroke_mm: 0.4,
+            filled: true,
+        };
+        let id = designer.doc.add(shape, 10., 10., 30., 30.);
+        let press = |designer: &mut Designer, events| {
+            let input = egui::RawInput {
+                events,
+                ..Default::default()
+            };
+            let mut output = ctx.run_ui(input, |ui| designer.shortcut(ui.ctx()));
+            output.textures_delta.clear();
+        };
+        let release = || egui::Event::Key {
+            key: egui::Key::V,
+            physical_key: None,
+            pressed: false,
+            repeat: false,
+            modifiers: egui::Modifiers::COMMAND,
+        };
+        designer.selected = vec![id];
+        press(&mut designer, vec![egui::Event::Copy]);
+        // Whatever text the system clipboard holds, the copied object is pasted, once.
+        press(&mut designer, vec![egui::Event::Paste("text".into())]);
+        press(&mut designer, vec![release()]);
+        assert_eq!(designer.doc.objects.len(), 2);
+        assert_eq!(designer.doc.objects[1].x_mm, 13.);
+        // With an empty system clipboard only the key's release arrives.
+        press(&mut designer, vec![release()]);
+        assert_eq!(designer.doc.objects.len(), 3);
+        assert_eq!(designer.doc.objects[2].x_mm, 16.);
+        // Copying with nothing selected keeps what was copied before.
+        designer.selected.clear();
+        press(&mut designer, vec![egui::Event::Copy]);
+        press(&mut designer, vec![egui::Event::Paste("text".into())]);
+        assert_eq!(designer.doc.objects.len(), 4);
+        designer.undo();
+        assert_eq!(designer.doc.objects.len(), 3);
     }
 
     #[test]

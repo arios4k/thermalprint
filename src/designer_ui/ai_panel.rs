@@ -1,6 +1,7 @@
 //! The AI assistant panel of the Label Designer: a chat with the AI service the person
 //! set up (bring your own AI), and the AI settings window. Every change the AI makes is
 //! applied to the open label at once, and each request is one undo step.
+use super::ai_files::{self, Pasted, Preview};
 use super::{Designer, icon_button, icon_button_enabled, primary_button, window_start};
 use crate::ai::{
     self, Kind, Provider,
@@ -20,8 +21,8 @@ use std::sync::{Arc, mpsc};
 pub(crate) struct Bubble {
     pub from_ai: bool,
     pub text: String,
-    /// Names of files attached to the person's message.
-    pub files: Vec<String>,
+    /// Previews of the files attached to the person's message.
+    pub files: Vec<Preview>,
     /// What the AI changed on the label while writing this reply.
     pub changes: Vec<String>,
     pub error: bool,
@@ -73,7 +74,8 @@ pub(crate) struct AiPanel {
     settings: Option<SettingsWindow>,
     pub(crate) focus_input: bool,
     /// Files attached to the message being written.
-    attachments: Vec<Attachment>,
+    attachments: Vec<(Attachment, Preview)>,
+    paste_keys: ai_files::PasteKeys,
     /// Why a file could not be attached.
     attach_note: Option<String>,
     /// Voice typing: the recording in progress, the text on its way back, and why it failed.
@@ -335,18 +337,21 @@ impl Designer {
     }
 
     /// Attach files to the message being written.
-    pub fn ai_attach(&mut self, paths: Vec<std::path::PathBuf>) {
+    pub fn ai_attach(&mut self, ctx: &egui::Context, paths: Vec<std::path::PathBuf>) {
         self.ai.attach_note = None;
         for path in paths {
-            if self.ai.attachments.len() >= ai::attachments::MAX_FILES {
-                self.ai.attach_note =
-                    Some(crate::i18n::tr("A message can carry up to 10 files.").into());
-                break;
+            if self
+                .ai
+                .attachments
+                .iter()
+                .any(|(a, _)| a.path.as_ref() == Some(&path))
+            {
+                continue;
             }
             match ai::attachments::read(&path) {
                 Ok(file) => {
-                    if !self.ai.attachments.iter().any(|a| a.path == file.path) {
-                        self.ai.attachments.push(file);
+                    if !self.ai_add_attachment(ctx, file) {
+                        break;
                     }
                 }
                 Err(error) => self.ai.attach_note = Some(format!("{error:#}")),
@@ -355,9 +360,57 @@ impl Designer {
         self.ai.focus_input = true;
     }
 
+    /// Add one attachment with its preview, or say that the message is full.
+    fn ai_add_attachment(&mut self, ctx: &egui::Context, file: Attachment) -> bool {
+        if self.ai.attachments.len() >= ai::attachments::MAX_FILES {
+            self.ai.attach_note =
+                Some(crate::i18n::tr("A message can carry up to 10 files.").into());
+            return false;
+        }
+        let preview = Preview::new(ctx, &file);
+        self.ai.attachments.push((file, preview));
+        true
+    }
+
+    /// Attach what was pasted into the message box: files, a picture or long text.
+    fn ai_paste(&mut self, ctx: &egui::Context, pasted: Pasted) {
+        self.ai.attach_note = None;
+        let unused = |name: &str, extension: &str| {
+            let taken = |name: &str| self.ai.attachments.iter().any(|(a, _)| a.name == name);
+            let mut full = format!("{name}.{extension}");
+            let mut number = 2;
+            while taken(&full) {
+                full = format!("{name} {number}.{extension}");
+                number += 1;
+            }
+            full
+        };
+        match pasted {
+            Pasted::Files(paths) => self.ai_attach(ctx, paths),
+            Pasted::Picture(image) => {
+                let name = unused(crate::i18n::tr("Pasted image"), "png");
+                match Attachment::pasted_picture(name, image) {
+                    Ok(file) => {
+                        self.ai_add_attachment(ctx, file);
+                    }
+                    Err(error) => self.ai.attach_note = Some(format!("{error:#}")),
+                }
+            }
+            Pasted::LongText(text) => {
+                let name = unused(crate::i18n::tr("Pasted text"), "txt");
+                self.ai_add_attachment(ctx, Attachment::pasted_text(name, text));
+            }
+        }
+    }
+
+    /// Whether there is something to send: words, or files on their own.
+    fn ai_can_send(&self) -> bool {
+        !self.ai.input.trim().is_empty() || !self.ai.attachments.is_empty()
+    }
+
     fn ai_send(&mut self, ctx: &egui::Context, provider: &Provider, settings: &Settings) {
         let request = self.ai.input.trim().to_owned();
-        if request.is_empty() || self.ai.running.is_some() {
+        if !self.ai_can_send() || self.ai.running.is_some() {
             return;
         }
         if self.ai.history_provider != provider.id {
@@ -366,14 +419,20 @@ impl Designer {
             self.ai.history_provider = provider.id.clone();
         }
         self.ai.input.clear();
-        let attachments = std::mem::take(&mut self.ai.attachments);
+        let (attachments, files): (Vec<_>, Vec<_>) =
+            std::mem::take(&mut self.ai.attachments).into_iter().unzip();
         self.ai.attach_note = None;
         self.ai.bubbles.push(Bubble {
             from_ai: false,
             text: request.clone(),
-            files: attachments.iter().map(|a| a.name.clone()).collect(),
+            files,
             ..Default::default()
         });
+        let request = if request.is_empty() {
+            "Look at the attached files.".to_owned()
+        } else {
+            request
+        };
         self.ai.bubbles.push(Bubble {
             from_ai: true,
             ..Default::default()
@@ -530,6 +589,45 @@ impl Designer {
                 ..Default::default()
             },
         ];
+    }
+
+    /// A picture sent with a message, and a picture, a list and pasted text waiting in the
+    /// message box (documentation screenshots only).
+    pub(crate) fn ai_demo_attachments(&mut self, ctx: &egui::Context) {
+        self.ai.open = true;
+        let picture = crate::design_render::render_label(&self.doc, 203)
+            .ok()
+            .and_then(|label| {
+                let name = format!("{}.png", crate::i18n::tr("Pasted image"));
+                Attachment::pasted_picture(name, image::DynamicImage::from(label.image)).ok()
+            });
+        self.ai.bubbles = vec![
+            Bubble {
+                from_ai: false,
+                text: crate::i18n::tr("Make a label that looks like this picture.").into(),
+                files: picture.iter().map(|file| Preview::new(ctx, file)).collect(),
+                ..Default::default()
+            },
+            Bubble {
+                from_ai: true,
+                text: crate::i18n::tr(
+                    "Done. The label has the same layout as your picture, with a real barcode you can scan.",
+                )
+                .into(),
+                ..Default::default()
+            },
+        ];
+        let list = "name,address,city\nJane Doe,12 Oak St,Austin TX\nAna Ruiz,8 Elm Ave,Miami FL\nSam Lee,40 Pine Rd,Reno NV";
+        for file in picture.into_iter().chain([
+            Attachment::pasted_text("orders.csv".into(), list.into()),
+            Attachment::pasted_text(
+                format!("{}.txt", crate::i18n::tr("Pasted text")),
+                "^XA\n^FO50,50^A0N,40^FDJane Doe^FS\n^FO50,110^A0N,30^FD12 Oak St^FS\n^FO50,160^BCN,80^FDTP-1048^FS\n^XZ".into(),
+            ),
+        ]) {
+            self.ai_add_attachment(ctx, file);
+        }
+        self.ai.input = crate::i18n::tr("Now use the first address in this list").into();
     }
 
     /// A finished sample conversation that really changed the label (documentation
@@ -925,36 +1023,19 @@ impl Designer {
             self.ai_revert();
         }
         if !self.ai.attachments.is_empty() {
-            let mut drop: Option<usize> = None;
-            ui.horizontal_wrapped(|ui| {
-                for (index, file) in self.ai.attachments.iter().enumerate() {
-                    egui::Frame::new()
-                        .fill(ui.visuals().faint_bg_color)
-                        .corner_radius(8.)
-                        .inner_margin(egui::Margin::symmetric(6, 2))
-                        .show(ui, |ui| {
-                            ui.horizontal(|ui| {
-                                ui.label(
-                                    RichText::new(format!(
-                                        "{} · {}",
-                                        file.name,
-                                        crate::i18n::tr(file.kind())
-                                    ))
-                                    .small(),
-                                );
-                                if ui
-                                    .small_button("×")
-                                    .on_hover_text(crate::i18n::tr("Remove this file"))
-                                    .clicked()
-                                {
-                                    drop = Some(index);
-                                }
-                            });
-                        });
-                }
-            });
-            if let Some(index) = drop {
+            ui.add_space(2.);
+            let remove = egui::ScrollArea::vertical()
+                .id_salt("ai-attachments")
+                .max_height(ai_files::CARD.y * 2. + 12.)
+                .show(ui, |ui| {
+                    let files: Vec<&Preview> = self.ai.attachments.iter().map(|(_, p)| p).collect();
+                    ai_files::cards(ui, &files, true)
+                })
+                .inner;
+            if let Some(index) = remove {
                 self.ai.attachments.remove(index);
+                self.ai.attach_note = None;
+                self.ai.focus_input = true;
             }
         }
         if let Some(note) = &self.ai.attach_note {
@@ -977,6 +1058,9 @@ impl Designer {
         let mut send = focused
             && self.ai.running.is_none()
             && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Enter));
+        if let Some(pasted) = self.ai.paste_keys.take(ui, focused) {
+            self.ai_paste(&ctx, pasted);
+        }
         let edit = ui
             .add(
                 egui::TextEdit::multiline(&mut self.ai.input)
@@ -989,6 +1073,11 @@ impl Designer {
             )
             .text_menu(&mut self.ai.input);
         let edit = edit.accessible_name(crate::i18n::tr("Message to the AI"));
+        if crate::ui::text_menu::take_paste(&ctx, input_id)
+            && let Some(files) = ai_files::copied_files()
+        {
+            self.ai_paste(&ctx, Pasted::Files(files));
+        }
         if std::mem::take(&mut self.ai.focus_input) {
             edit.request_focus();
         }
@@ -997,17 +1086,17 @@ impl Designer {
                 if icon_button(ui, "Pause", crate::i18n::tr("Stop")).on_hover_text(crate::i18n::tr("Stop the AI. Changes already made stay on the label.")).clicked() {
                     self.ai_stop();
                 }
-            } else if primary_button(ui, !self.ai.input.trim().is_empty(), "Play", crate::i18n::tr("Send"), Vec2::ZERO).clicked() {
+            } else if primary_button(ui, self.ai_can_send(), "Play", crate::i18n::tr("Send"), Vec2::ZERO).clicked() {
                 send = true;
             }
             if icon_button(ui, "Attach", "")
-                .on_hover_text(crate::i18n::tr("Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also drop files on the window."))
+                .on_hover_text(crate::i18n::tr("Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window."))
                 .clicked()
                 && let Some(paths) = rfd::FileDialog::new()
                     .add_filter(crate::i18n::tr("Files for the AI"), &ai::attachments::extensions())
                     .pick_files()
             {
-                self.ai_attach(paths);
+                self.ai_attach(&ctx, paths);
             }
             self.ai_voice_controls(ui, settings);
             ui.label(RichText::new(&provider.name).small().weak());
@@ -1925,13 +2014,12 @@ fn bubble_ui(
                 .inner_margin(egui::Margin::symmetric(12, 9))
                 .show(ui, |ui| {
                     ui.set_max_width(max - 20.);
-                    for file in &bubble.files {
-                        ui.add(
-                            egui::Label::new(
-                                RichText::new(file).small().italics().color(text_color),
-                            )
-                            .wrap(),
-                        );
+                    if !bubble.files.is_empty() {
+                        let files: Vec<&Preview> = bubble.files.iter().collect();
+                        ai_files::cards(ui, &files, false);
+                        if !bubble.text.is_empty() {
+                            ui.add_space(4.);
+                        }
                     }
                     if bubble.from_ai && !bubble.error && !bubble.text.is_empty() {
                         // Replies are written in Markdown: show them formatted.
