@@ -24,6 +24,13 @@ impl TextMenu for egui::Response {
     }
 }
 
+/// Whether Paste was chosen in the menu of the text box `id` since the last call. The window
+/// only pastes text and pictures, so a box that also takes copied files asks for itself.
+pub(crate) fn take_paste(ctx: &egui::Context, id: egui::Id) -> bool {
+    ctx.data_mut(|data| data.remove_temp::<bool>(id.with("text-menu-paste")))
+        .unwrap_or_default()
+}
+
 #[derive(Clone, Copy, PartialEq)]
 enum Action {
     Cut,
@@ -110,6 +117,7 @@ fn menu(response: egui::Response, text: &mut dyn egui::TextBuffer, secret: bool)
             // clipboard is the window's job: it pastes into the box that has the focus.
             state.cursor.set_char_range(range);
             ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste);
+            ctx.data_mut(|data| data.insert_temp(id.with("text-menu-paste"), true));
         }
         Action::SelectAll => {
             state.cursor.set_char_range(Some(CCursorRange::two(

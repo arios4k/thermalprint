@@ -438,15 +438,15 @@ pub fn run(
             "permissions": {"allow": ["mcp(thermalprint/*)"]},
         }))?,
     )?;
-    // Attached files are copied next to the label, where the tool may read them.
+    // Attached files, and pasted pictures and text, are saved next to the label, where the tool may read them.
     let folder = dir.path().join("attachments");
     let mut files = Vec::new();
     for (index, file) in attachments.iter().enumerate() {
         std::fs::create_dir_all(&folder)?;
-        let copy = folder.join(format!("{}-{}", index + 1, file.name));
-        if std::fs::copy(&file.path, &copy).is_ok() {
-            files.push(copy);
-        }
+        files.push(
+            file.save_in(&folder, index + 1)
+                .with_context(|| format!("Cannot pass {} to the AI app", file.name))?,
+        );
     }
     let text = prompt(&label, request, &files, transcript, doc);
     let request_file = dir.path().join("request.md");

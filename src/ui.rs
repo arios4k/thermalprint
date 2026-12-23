@@ -4515,7 +4515,7 @@ impl eframe::App for ThermalPrint {
                 && self.designer.ai_takes_dropped_files(&self.settings)
             {
                 // With the AI assistant open, dropped files are attached to the message.
-                self.designer.ai_attach(dropped);
+                self.designer.ai_attach(&ctx, dropped);
             } else if dropped.len() == 1 && design::is_design_path(&dropped[0]) {
                 self.open_path(dropped[0].clone());
             } else if !dropped.is_empty() {

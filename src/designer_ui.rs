@@ -1,3 +1,4 @@
+mod ai_files;
 mod ai_markdown;
 mod ai_panel;
 mod ai_services;

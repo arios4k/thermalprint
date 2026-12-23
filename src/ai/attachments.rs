@@ -1,4 +1,4 @@
-//! Files the person attaches to a chat message: pictures (a logo, a photo of a label),
+//! Files the person attaches or pastes into a chat message: pictures (a logo, a photo of a label),
 //! PDFs, text, CSV and spreadsheets, and ZPL or TSPL label code. Each is sent the way the
 //! provider reads it best: pictures as pictures, PDFs as documents to Claude and as text
 //! plus a picture of the first page to the others, and everything else as text.
@@ -14,6 +14,12 @@ const MAX_TEXT: usize = 100_000;
 const MAX_PIXELS: u32 = 1568;
 /// The most files on one message.
 pub const MAX_FILES: usize = 10;
+/// Pasted text this long, in characters or lines, becomes an attachment instead of filling
+/// the message box.
+const LONG_TEXT: usize = 2000;
+const LONG_LINES: usize = 25;
+/// The preview picture is at most this many pixels on the longer side.
+const PREVIEW_PIXELS: u32 = 640;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Content {
@@ -32,8 +38,8 @@ pub enum Content {
 #[derive(Clone, Debug, PartialEq)]
 pub struct Attachment {
     pub name: String,
-    /// Where the file is on this computer, for AI command line tools.
-    pub path: PathBuf,
+    /// Where the file is on this computer; nothing for a pasted picture or text.
+    pub path: Option<PathBuf>,
     pub content: Content,
 }
 
@@ -46,6 +52,85 @@ impl Attachment {
             Content::Text(_) => "Text",
         }
     }
+
+    /// A picture pasted from the clipboard.
+    pub fn pasted_picture(name: String, image: image::DynamicImage) -> Result<Self> {
+        Ok(Self {
+            name,
+            path: None,
+            content: Content::Image {
+                media_type: "image/png".into(),
+                base64: picture(image)?,
+            },
+        })
+    }
+
+    /// Long text pasted from the clipboard.
+    pub fn pasted_text(name: String, text: String) -> Self {
+        Self {
+            name,
+            path: None,
+            content: Content::Text(shorten(text)),
+        }
+    }
+
+    /// A small picture of the attachment for its preview card: the picture itself, or the
+    /// first page of a PDF.
+    pub fn preview_picture(&self) -> Option<image::RgbaImage> {
+        let base64 = match &self.content {
+            Content::Image { base64, .. } => base64,
+            Content::Pdf { first_page_png, .. } => first_page_png.as_ref()?,
+            Content::Text(_) => return None,
+        };
+        let bytes = base64::engine::general_purpose::STANDARD
+            .decode(base64)
+            .ok()?;
+        let image = image::load_from_memory(&bytes).ok()?;
+        let image = if image.width().max(image.height()) > PREVIEW_PIXELS {
+            image.thumbnail(PREVIEW_PIXELS, PREVIEW_PIXELS)
+        } else {
+            image
+        };
+        Some(image.into_rgba8())
+    }
+
+    /// The start of the attachment's text for its preview card.
+    pub fn preview_text(&self) -> String {
+        let text = match &self.content {
+            Content::Text(text) | Content::Pdf { text, .. } => text,
+            Content::Image { .. } => return String::new(),
+        };
+        text.trim_start()
+            .lines()
+            .take(24)
+            .map(|line| line.chars().take(120).collect::<String>())
+            .collect::<Vec<_>>()
+            .join("\n")
+    }
+
+    /// Put the attachment in `folder` for an AI command line tool to read: a copy of the
+    /// file, or what was pasted.
+    pub fn save_in(&self, folder: &Path, number: usize) -> Result<PathBuf> {
+        let target = folder.join(format!("{number}-{}", self.name));
+        if let Some(path) = &self.path
+            && std::fs::copy(path, &target).is_ok()
+        {
+            return Ok(target);
+        }
+        match &self.content {
+            Content::Image { base64, .. } | Content::Pdf { base64, .. } => std::fs::write(
+                &target,
+                base64::engine::general_purpose::STANDARD.decode(base64)?,
+            )?,
+            Content::Text(text) => std::fs::write(&target, text)?,
+        }
+        Ok(target)
+    }
+}
+
+/// Whether pasted text is long enough to become an attachment.
+pub fn is_long(text: &str) -> bool {
+    text.chars().nth(LONG_TEXT).is_some() || text.lines().nth(LONG_LINES).is_some()
 }
 
 const TEXT_EXTENSIONS: &[&str] = &[
@@ -99,10 +184,12 @@ pub fn read(path: &Path) -> Result<Attachment> {
         .file_name()
         .map(|n| n.to_string_lossy().into_owned())
         .unwrap_or_else(|| "file".into());
-    let size = std::fs::metadata(path)
-        .with_context(|| format!("Cannot open {name}"))?
-        .len();
-    ensure!(size <= MAX_BYTES, "{name} is larger than 20 MB");
+    let metadata = std::fs::metadata(path).with_context(|| format!("Cannot open {name}"))?;
+    ensure!(
+        !metadata.is_dir(),
+        "{name} is a folder. Attach the files inside it instead"
+    );
+    ensure!(metadata.len() <= MAX_BYTES, "{name} is larger than 20 MB");
     let extension = path
         .extension()
         .map(|e| e.to_string_lossy().to_ascii_lowercase())
@@ -151,7 +238,7 @@ pub fn read(path: &Path) -> Result<Attachment> {
     };
     Ok(Attachment {
         name,
-        path: path.to_path_buf(),
+        path: Some(path.to_path_buf()),
         content,
     })
 }
@@ -189,6 +276,46 @@ mod tests {
                 .unwrap_err()
                 .to_string()
                 .contains("cannot be attached")
+        );
+    }
+
+    #[test]
+    fn pasted_pictures_and_text_have_previews_and_are_saved_for_ai_apps() {
+        let dir = tempfile::tempdir().unwrap();
+        let shot = image::RgbaImage::from_pixel(1200, 300, image::Rgba([200, 0, 0, 255]));
+        let pasted = Attachment::pasted_picture("Pasted image.png".into(), shot.into()).unwrap();
+        assert_eq!(pasted.path, None);
+        let preview = pasted.preview_picture().unwrap();
+        assert_eq!(preview.dimensions(), (640, 160));
+        assert_eq!(preview.get_pixel(5, 5).0, [200, 0, 0, 255]);
+        let saved = pasted.save_in(dir.path(), 1).unwrap();
+        assert_eq!(saved.file_name().unwrap(), "1-Pasted image.png");
+        assert_eq!(image::open(saved).unwrap().width(), 1200);
+
+        let text = Attachment::pasted_text("Pasted text.txt".into(), "a,b\n1,2".into());
+        assert_eq!(text.preview_text(), "a,b\n1,2");
+        assert!(text.preview_picture().is_none());
+        let saved = text.save_in(dir.path(), 2).unwrap();
+        assert_eq!(std::fs::read_to_string(saved).unwrap(), "a,b\n1,2");
+    }
+
+    #[test]
+    fn only_long_pasted_text_becomes_an_attachment() {
+        assert!(!is_long("Center the title and make it bold"));
+        assert!(!is_long(&"x".repeat(LONG_TEXT)));
+        assert!(is_long(&"x".repeat(LONG_TEXT + 1)));
+        assert!(!is_long(&"row\n".repeat(LONG_LINES)));
+        assert!(is_long(&"row\n".repeat(LONG_LINES + 1)));
+    }
+
+    #[test]
+    fn folders_are_refused_with_a_plain_reason() {
+        let dir = tempfile::tempdir().unwrap();
+        assert!(
+            read(dir.path())
+                .unwrap_err()
+                .to_string()
+                .contains("is a folder")
         );
     }
 }

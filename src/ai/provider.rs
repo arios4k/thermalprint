@@ -730,7 +730,7 @@ data: [DONE]
         let files = vec![
             Attachment {
                 name: "logo.png".into(),
-                path: "logo.png".into(),
+                path: Some("logo.png".into()),
                 content: Content::Image {
                     media_type: "image/png".into(),
                     base64: "AAA".into(),
@@ -738,7 +738,7 @@ data: [DONE]
             },
             Attachment {
                 name: "a.pdf".into(),
-                path: "a.pdf".into(),
+                path: Some("a.pdf".into()),
                 content: Content::Pdf {
                     base64: "PDF".into(),
                     text: "Ship to".into(),
@@ -747,7 +747,7 @@ data: [DONE]
             },
             Attachment {
                 name: "l.zpl".into(),
-                path: "l.zpl".into(),
+                path: Some("l.zpl".into()),
                 content: Content::Text("^XA^XZ".into()),
             },
         ];
