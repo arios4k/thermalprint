@@ -67,6 +67,7 @@
           <li>Paste a picture, such as a screenshot, into the AI assistant's message box with Ctrl+V or the right-click menu. Files copied in the file manager (PDF, spreadsheets, CSV, text, ZPL) can be pasted the same way, and long pasted text becomes an attachment instead of filling the box.</li>
           <li>Every attachment shows as a card with a preview: the picture, the first page of a PDF, or the start of the text. Point at a card to see it larger, or press × to remove it before sending. The cards stay visible in the conversation.</li>
           <li>Files can be sent on their own, without typing a message.</li>
+          <li>Ctrl+C and Ctrl+V copy and paste objects in the Label Designer again.</li>
         </ul>
       </description>
     </release>

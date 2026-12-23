@@ -58,8 +58,8 @@ pub(crate) fn copied_files() -> Option<Vec<std::path::PathBuf>> {
     (!files.is_empty()).then_some(files)
 }
 
-/// Watches the message box for pastes. egui reports pasted text and pictures, but says
-/// nothing when the clipboard holds only files (as on Windows): it takes the key press, and
+/// Watches for pastes. egui reports pasted text and pictures, but says
+/// nothing when the clipboard is empty or holds only files (as on Windows): it takes the key press, and
 /// just the release of a key that was never seen going down gets through.
 #[derive(Default)]
 pub(crate) struct PasteKeys {
@@ -90,6 +90,14 @@ impl PasteKeys {
             }
         }
         silent
+    }
+
+    /// Whether these events include a paste of any kind, for pasting objects on the label.
+    pub(crate) fn pasted(&mut self, events: &[egui::Event]) -> bool {
+        self.silent_paste(events)
+            || events
+                .iter()
+                .any(|e| matches!(e, egui::Event::Paste(_) | egui::Event::PasteImage(_)))
     }
 
     /// Take a paste that becomes an attachment before the message box sees it. Short text is
