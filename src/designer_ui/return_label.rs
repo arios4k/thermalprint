@@ -259,7 +259,7 @@ impl Designer {
             .show(ctx, |ui| {
                 // As tall as its content, and scrolling only when the app window is short.
                 // Print stays below it, always in sight.
-                let below = if form.copy.is_some() { 235. } else { 150. };
+                let below = if form.copy.is_some() { 245. } else { 150. };
                 let height = (ctx.content_rect().height() - below).max(200.);
                 egui::ScrollArea::vertical()
                     .max_height(height)
@@ -335,14 +335,18 @@ impl Designer {
                         let ok = match form.preview.as_ref().map(|(_, drawn)| drawn) {
                             Some(Ok(texture)) => {
                                 let size = texture.size_vec2();
-                                let scale = (420. / size.x).min(150. / size.y).min(1.);
+                                // A tall label gets more room when the app window has it.
+                                let roomy = ctx.content_rect().height() > 800.;
+                                let height = if roomy { 230. } else { 150. };
+                                let scale = (420. / size.x).min(height / size.y).min(1.);
                                 ui.vertical_centered(|ui| {
-                                    egui::Frame::new()
-                                        .fill(Color32::WHITE)
-                                        .stroke(ui.visuals().widgets.noninteractive.bg_stroke)
-                                        .show(ui, |ui| {
-                                            ui.image((texture.id(), size * scale));
-                                        });
+                                    let label = ui.image((texture.id(), size * scale)).rect;
+                                    ui.painter().rect_stroke(
+                                        label,
+                                        0.,
+                                        ui.visuals().widgets.noninteractive.bg_stroke,
+                                        StrokeKind::Outside,
+                                    );
                                 });
                                 true
                             }
@@ -595,7 +599,12 @@ impl ReturnForm {
                 ui.colored_label(ui.visuals().warn_fg_color, why);
             }
         }
-        ui.link(tr("Edit in Label Designer")).clicked()
+        ui.horizontal(|ui| {
+            let edit = icon_button(ui, "Design label", tr("Edit in Label Designer"));
+            ui.label(RichText::new(tr("Optional")).small().weak());
+            edit.clicked()
+        })
+        .inner
     }
 
     fn size_picker(&mut self, ui: &mut egui::Ui, printer: &[(String, String, f32, f32)]) {
@@ -922,6 +931,20 @@ mod tests {
         assert_eq!((doc.width_mm, doc.height_mm), (50.8, 25.4));
         designer.apply_action(PendingAction::Return(Box::new(doc)));
         assert!(designer.is_modified() && designer.doc.objects.len() == 1);
+
+        // There it is changed like any other label, and the code still is Amazon's.
+        let qr = &mut designer.doc.objects[0];
+        (qr.x_mm, qr.width_mm, qr.height_mm) = (2., 20., 20.);
+        let added = Element::Text {
+            text: "Box 2".into(),
+            font_pt: 9.,
+            bold: false,
+            align: TextAlign::Left,
+        };
+        designer.doc.add(added, 24., 4., 20., 8.);
+        let output = design_render::render_label(&designer.doc, 203).unwrap();
+        let copy = crate::qr_reader::read(&output.image).unwrap();
+        assert_eq!(copy.text, "RETURN-1");
 
         // A PDF goes to Import & Convert instead.
         let pdf = PathBuf::from("Return label.PDF");

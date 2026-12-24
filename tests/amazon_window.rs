@@ -99,7 +99,9 @@ fn open(kind: &'static str, body: Vec<u8>) -> Option<Vec<u8>> {
         }
         if start.elapsed() > Duration::from_secs(90) {
             window.kill().unwrap();
-            panic!("the window did not finish");
+            let mut steps = String::new();
+            let _ = window.stderr.take().unwrap().read_to_string(&mut steps);
+            panic!("the window did not finish: {steps}");
         }
         std::thread::sleep(Duration::from_millis(100));
     };

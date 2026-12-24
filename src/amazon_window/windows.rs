@@ -11,12 +11,12 @@ use std::{
 };
 use webview2_com::{
     CallDevToolsProtocolMethodCompletedHandler, ClearBrowsingDataCompletedHandler,
-    CreateCoreWebView2ControllerCompletedHandler, CreateCoreWebView2EnvironmentCompletedHandler,
-    DevToolsProtocolEventReceivedEventHandler,
+    CoreWebView2EnvironmentOptions, CreateCoreWebView2ControllerCompletedHandler,
+    CreateCoreWebView2EnvironmentCompletedHandler, DevToolsProtocolEventReceivedEventHandler,
     Microsoft::Web::WebView2::Win32::{
         CreateCoreWebView2EnvironmentWithOptions, GetAvailableCoreWebView2BrowserVersionString,
         ICoreWebView2, ICoreWebView2_13, ICoreWebView2Controller, ICoreWebView2Environment,
-        ICoreWebView2Profile2,
+        ICoreWebView2EnvironmentOptions, ICoreWebView2Profile2,
     },
     NavigationCompletedEventHandler, NewWindowRequestedEventHandler, SourceChangedEventHandler,
     WebMessageReceivedEventHandler, take_pwstr,
@@ -194,11 +194,17 @@ unsafe fn new_environment() -> Result<ICoreWebView2Environment> {
             Ok(())
         },
     ));
+    // Edge draws nothing while another window covers this one, and then never gives the
+    // picture of the page. The page is also read when it is covered.
+    let options = CoreWebView2EnvironmentOptions::default();
     unsafe {
+        options.set_additional_browser_arguments(
+            "--disable-features=CalculateNativeWinOcclusion --disable-backgrounding-occluded-windows --disable-renderer-backgrounding".into(),
+        );
         CreateCoreWebView2EnvironmentWithOptions(
             PCWSTR::null(),
             &HSTRING::from(folder.as_path()),
-            None,
+            &ICoreWebView2EnvironmentOptions::from(options),
             &done,
         )?;
     }
@@ -433,13 +439,17 @@ impl Window {
         then: impl FnOnce(Rc<Self>, Result<Value>) + 'static,
     ) {
         let then: Rc<Cell<Option<Answer>>> = Rc::new(Cell::new(Some(Box::new(then))));
-        let (window, after) = (self.clone(), then.clone());
+        let (window, after, method) = (self.clone(), then.clone(), name.to_owned());
         let done = CallDevToolsProtocolMethodCompletedHandler::create(Box::new(
             move |result, answer: String| {
                 if let Some(then) = after.take() {
                     let answer = result
                         .map_err(anyhow::Error::from)
                         .and_then(|()| Ok(serde_json::from_str(&answer)?));
+                    if test_page().is_some() {
+                        let how = if answer.is_ok() { "answered" } else { "failed" };
+                        eprintln!("{method} {how}");
+                    }
                     then(window, answer);
                 }
                 Ok(())
