@@ -45,6 +45,9 @@ whisper-rs = "0.16"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 zbus = "5.19"
+# Choosing X11 on Wayland desktops for background printing. Same versions as eframe uses.
+winit = { version = "0.30", default-features = false, features = ["rwh_06", "x11"] }
+x11rb = { version = "0.13", default-features = false }
 
 [target.'cfg(not(any(windows, target_os = "macos")))'.dependencies]
 # Voice typing: PulseAudio's protocol in pure Rust (PipeWire serves it too), so building
@@ -80,7 +83,7 @@ maintainer = "Alexis Rios-Negron <182820807+arios4k@users.noreply.github.com>"
 copyright = "2026, Alexis Rios-Negron"
 section = "graphics"
 priority = "optional"
-depends = "$auto, cups-client, poppler-utils, shared-mime-info, desktop-file-utils"
+depends = "$auto, cups-client, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, poppler-utils, shared-mime-info, desktop-file-utils"
 extended-description = "ThermalPrint imports shipping labels, extracts the printable region, and prints through CUPS. It also includes a custom thermal label designer with real barcodes and QR codes."
 assets = [
     ["target/release/thermalprint", "usr/bin/", "755"],
