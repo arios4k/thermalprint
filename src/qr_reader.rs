@@ -71,7 +71,7 @@ pub fn read(image: &RgbImage) -> Result<QrCopy> {
                 _ => bail!(
                     "{}",
                     crate::i18n::tr(
-                        "The picture has more than one QR code. Crop it to the code you need and try again"
+                        "The picture has more than one QR code. Select only one return and try again"
                     )
                 ),
             }
@@ -80,7 +80,7 @@ pub fn read(image: &RgbImage) -> Result<QrCopy> {
     bail!(
         "{}",
         crate::i18n::tr(
-            "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code"
+            "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again"
         )
     )
 }

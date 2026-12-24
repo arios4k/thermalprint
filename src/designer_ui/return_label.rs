@@ -41,6 +41,8 @@ pub(super) struct ReturnForm {
     picture: Option<egui::TextureHandle>,
     /// The file window, open on its own thread so the app keeps responding.
     choosing: Option<mpsc::Receiver<Option<PathBuf>>>,
+    /// A screenshot being taken; it holds nothing when it was cancelled.
+    capturing: Option<mpsc::Receiver<anyhow::Result<Option<image::DynamicImage>>>>,
     paste_keys: ai_files::PasteKeys,
     error: Option<String>,
     number: String,
@@ -189,6 +191,7 @@ impl Designer {
         ctx: &egui::Context,
         settings: &Settings,
         printers: &[Printer],
+        window_can_hide: bool,
     ) {
         let Some(mut form) = self.return_form.take() else {
             return;
@@ -274,12 +277,7 @@ impl Designer {
                             return;
                         }
                         if form.copy.is_none() {
-                        for how in [
-                            tr("Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it."),
-                            tr("Or only the code: in your browser, right-click the QR code and choose Copy image."),
-                        ] {
-                            ui.label(RichText::new(format!("• {how}")).small());
-                        }
+                        capture_guide(ui);
                         }
                         if form.paste_area(ui).clicked() {
                             form.paste(ctx);
@@ -287,8 +285,8 @@ impl Designer {
                         ui.add_space(4.);
                         ui.horizontal_wrapped(|ui| {
                             let ready = form.reading.is_none();
-                            if icon_button_enabled(ui, ready, "Duplicate", tr("Paste a picture")).clicked() {
-                                form.paste(ctx);
+                            if icon_button_enabled(ui, ready, "Crop label", tr("Take a screenshot")).clicked() {
+                                form.capture(ctx, window_can_hide);
                             }
                             if icon_button_enabled(ui, ready && form.choosing.is_none(), "Import label", tr("Choose a PDF or picture…")).clicked() {
                                 form.choose(ctx);
@@ -476,6 +474,25 @@ impl ReturnForm {
                 }
             }
         }
+        if let Some(capturing) = &self.capturing {
+            match capturing.try_recv() {
+                Err(mpsc::TryRecvError::Empty) => {
+                    ctx.request_repaint_after(std::time::Duration::from_millis(200));
+                }
+                result => {
+                    self.capturing = None;
+                    match result {
+                        Ok(Ok(Some(picture))) => self.read_picture(ctx, picture),
+                        Ok(Err(error)) => {
+                            tracing::warn!("Cannot take a screenshot: {error:#}");
+                            // The cause is technical; the message says what to do instead.
+                            self.error = Some(error.to_string());
+                        }
+                        _ => {}
+                    }
+                }
+            }
+        }
         if let Some(printing) = &self.printing {
             match printing.try_recv() {
                 Err(mpsc::TryRecvError::Empty) => {
@@ -498,6 +515,31 @@ impl ReturnForm {
                 result.ok().flatten()
             }
         }
+    }
+
+    /// Let the person select the return page on the screen, with this window out of the way.
+    /// Wayland cannot bring a minimized window back, so there it stays; its screenshot tool
+    /// can pick a window behind this one.
+    fn capture(&mut self, ctx: &egui::Context, window_can_hide: bool) {
+        let (tx, rx) = mpsc::channel();
+        self.error = None;
+        self.capturing = Some(rx);
+        let ctx = ctx.clone();
+        if window_can_hide {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
+        }
+        std::thread::spawn(move || {
+            if window_can_hide {
+                // Give the desktop time to finish hiding it.
+                std::thread::sleep(std::time::Duration::from_millis(500));
+            }
+            let _ = tx.send(crate::screenshot::take());
+            if window_can_hide {
+                ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+                ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+            }
+            ctx.request_repaint();
+        });
     }
 
     /// Open the file window.
@@ -647,18 +689,16 @@ impl ReturnForm {
                     if details.product.is_some() {
                         found.push(tr("Product name read"));
                     }
-                    let any = found.len() > 1;
+                    let all = found.len() == 3;
                     for text in found {
                         ui.label(RichText::new(format!("✔ {text}")).strong().color(accent));
                     }
-                    ui.label(
-                        RichText::new(if any {
-                            tr("Check the details below before you print.")
-                        } else {
-                            tr("Type the RMA number and product name below if you want them on the label.")
-                        })
-                        .small(),
-                    );
+                    let next = if all {
+                        tr("Check the details below before you print.")
+                    } else {
+                        tr("Type what is missing below, or take the screenshot again with it in the picture.")
+                    };
+                    ui.add(egui::Label::new(RichText::new(next).small()).wrap());
                 });
             }
         } else {
@@ -757,6 +797,109 @@ impl ReturnForm {
             .accessible_name(tr(label));
         }
     }
+}
+
+/// What to select on the return page, with a drawing of it.
+fn capture_guide(ui: &mut egui::Ui) {
+    ui.horizontal_top(|ui| {
+        let (page, _) = ui.allocate_exact_size(Vec2::new(116., 96.), Sense::hover());
+        sample_page(ui, page);
+        ui.add_space(4.);
+        ui.vertical(|ui| {
+            ui.label(RichText::new(tr("What to capture")).strong());
+            ui.label(tr("Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number."));
+            ui.label(
+                RichText::new(tr("Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser."))
+                    .small()
+                    .weak(),
+            );
+        });
+    });
+}
+
+/// A made-up return page with a dashed selection around the parts to capture.
+fn sample_page(ui: &egui::Ui, page: Rect) {
+    let painter = ui.painter();
+    let gray = Color32::from_gray(205);
+    let ink = Color32::from_gray(60);
+    let at = |x: f32, y: f32, w: f32, h: f32| {
+        Rect::from_min_size(page.min + Vec2::new(x, y), Vec2::new(w, h))
+    };
+    painter.rect(
+        page,
+        6.,
+        Color32::WHITE,
+        Stroke::new(1., gray),
+        StrokeKind::Inside,
+    );
+    // Page parts that are left out.
+    for part in [
+        at(8., 7., 30., 5.),
+        at(78., 7., 30., 5.),
+        at(8., 84., 46., 5.),
+        at(62., 84., 46., 5.),
+    ] {
+        painter.rect_filled(part, 2., gray);
+    }
+    // A QR code: three corner squares and some dots.
+    let cell = 3.;
+    let origin = page.min + Vec2::new(15., 28.);
+    let square = |x: f32, y: f32, size: f32, color: Color32| {
+        let min = origin + Vec2::new(x, y) * cell;
+        painter.rect_filled(
+            Rect::from_min_size(min, Vec2::splat(size * cell)),
+            0.,
+            color,
+        );
+    };
+    for (x, y) in [(0., 0.), (8., 0.), (0., 8.)] {
+        square(x, y, 5., ink);
+        square(x + 1., y + 1., 3., Color32::WHITE);
+        square(x + 1.5, y + 1.5, 2., ink);
+    }
+    for (x, y) in [
+        (6., 1.),
+        (6., 4.),
+        (1., 6.),
+        (4., 6.),
+        (7., 6.),
+        (10., 6.),
+        (12., 7.),
+        (6., 8.),
+        (8., 9.),
+        (10., 10.),
+        (7., 11.),
+        (12., 12.),
+        (9., 12.),
+        (12., 9.),
+    ] {
+        square(x, y, 1., ink);
+    }
+    // The product name, and the return number below it.
+    for part in [at(62., 32., 40., 5.), at(62., 40., 30., 5.)] {
+        painter.rect_filled(part, 2., ink);
+    }
+    painter.text(
+        page.min + Vec2::new(62., 58.),
+        egui::Align2::LEFT_CENTER,
+        "RMA",
+        egui::FontId::proportional(11.),
+        ink,
+    );
+    painter.rect_filled(at(62., 65., 34., 4.), 2., ink);
+    let selection = at(7., 19., 102., 59.);
+    painter.extend(egui::Shape::dashed_line(
+        &[
+            selection.left_top(),
+            selection.right_top(),
+            selection.right_bottom(),
+            selection.left_bottom(),
+            selection.left_top(),
+        ],
+        Stroke::new(2., Color32::from_rgb(20, 118, 104)),
+        5.,
+        3.,
+    ));
 }
 
 /// The settings and printer for a label of this size, or what is missing.
@@ -882,7 +1025,7 @@ mod tests {
             ..Default::default()
         };
         ctx.run_ui(input, |ui| {
-            designer.return_window(ui.ctx(), settings, &[]);
+            designer.return_window(ui.ctx(), settings, &[], true);
         })
         .textures_delta
         .clear();

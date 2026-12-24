@@ -4454,14 +4454,19 @@ const ES: &[(&str, &str)] = &[
     ("Choose a PDF or picture…", "Elegir un PDF o una imagen…"),
     ("PDFs and pictures", "PDF e imágenes"),
     ("All files", "Todos los archivos"),
-    ("Paste a picture", "Pegar una imagen"),
+    ("Take a screenshot", "Hacer una captura"),
     (
-        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
-        "Lo mejor: haz una captura de toda la página de la devolución. ThermalPrint también lee en ella el número de RMA y el nombre del producto.",
+        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
+        "No se pudo usar la herramienta de capturas. Haz tú la captura y pégala aquí",
+    ),
+    ("What to capture", "Qué capturar"),
+    (
+        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
+        "Abre la página de la devolución en el navegador, haz clic en Hacer una captura y selecciona una devolución: el código QR entero, el nombre del producto y el número de RMA.",
     ),
     (
-        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
-        "O solo el código: en el navegador, haz clic derecho en el código QR y elige Copiar imagen.",
+        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
+        "Deja fuera otros productos, anuncios y códigos QR. Si no cabe todo en la pantalla, reduce el zoom del navegador.",
     ),
     (
         "Paste the return page or QR code here",
@@ -4478,8 +4483,8 @@ const ES: &[(&str, &str)] = &[
         "Revisa los datos de abajo antes de imprimir.",
     ),
     (
-        "Type the RMA number and product name below if you want them on the label.",
-        "Escribe abajo el número de RMA y el nombre del producto si los quieres en la etiqueta.",
+        "Type what is missing below, or take the screenshot again with it in the picture.",
+        "Escribe abajo lo que falta, o repite la captura para que aparezca en la imagen.",
     ),
     ("Reading the picture…", "Leyendo la imagen…"),
     ("QR code read", "Código QR leído"),
@@ -4531,12 +4536,12 @@ const ES: &[(&str, &str)] = &[
         "Copia exacta del código de tu imagen. Si cambias el contenido o añades un logotipo, se crea un código nuevo.",
     ),
     (
-        "The picture has more than one QR code. Crop it to the code you need and try again",
-        "La imagen tiene más de un código QR. Recórtala para dejar solo el que necesitas e inténtalo de nuevo",
+        "The picture has more than one QR code. Select only one return and try again",
+        "La imagen tiene más de un código QR. Selecciona solo una devolución e inténtalo de nuevo",
     ),
     (
-        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
-        "No se pudo leer ningún código QR en esta imagen. Usa una captura nítida que muestre el código completo",
+        "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again",
+        "No se pudo leer ningún código QR en esta imagen. Selecciona el código entero, con el borde blanco que lo rodea, e inténtalo de nuevo",
     ),
     (
         "The copied QR code is damaged",
@@ -8726,14 +8731,19 @@ const DE: &[(&str, &str)] = &[
     ("Choose a PDF or picture…", "PDF oder Bild auswählen…"),
     ("PDFs and pictures", "PDFs und Bilder"),
     ("All files", "Alle Dateien"),
-    ("Paste a picture", "Bild einfügen"),
+    ("Take a screenshot", "Screenshot aufnehmen"),
     (
-        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
-        "Am besten: Machen Sie einen Screenshot der ganzen Rücksendeseite. ThermalPrint liest daraus auch die RMA-Nummer und den Produktnamen.",
+        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
+        "Das Screenshot-Werkzeug konnte nicht verwendet werden. Machen Sie selbst einen Screenshot und fügen Sie ihn hier ein",
+    ),
+    ("What to capture", "Was aufs Bild gehört"),
+    (
+        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
+        "Öffnen Sie die Rücksendeseite im Browser, klicken Sie auf „Screenshot aufnehmen“ und wählen Sie eine Rücksendung aus: den ganzen QR-Code, den Produktnamen und die RMA-Nummer.",
     ),
     (
-        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
-        "Oder nur den Code: Klicken Sie im Browser mit der rechten Maustaste auf den QR-Code und wählen Sie „Bild kopieren“.",
+        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
+        "Lassen Sie andere Produkte, Werbung und QR-Codes weg. Passt nicht alles auf den Bildschirm, verkleinern Sie die Ansicht im Browser.",
     ),
     (
         "Paste the return page or QR code here",
@@ -8750,8 +8760,8 @@ const DE: &[(&str, &str)] = &[
         "Prüfen Sie die Angaben unten vor dem Drucken.",
     ),
     (
-        "Type the RMA number and product name below if you want them on the label.",
-        "Geben Sie unten die RMA-Nummer und den Produktnamen ein, wenn sie auf dem Etikett stehen sollen.",
+        "Type what is missing below, or take the screenshot again with it in the picture.",
+        "Geben Sie unten ein, was fehlt, oder machen Sie den Screenshot noch einmal, sodass es im Bild ist.",
     ),
     ("Reading the picture…", "Bild wird gelesen…"),
     ("QR code read", "QR-Code gelesen"),
@@ -8803,12 +8813,12 @@ const DE: &[(&str, &str)] = &[
         "Exakte Kopie des Codes in Ihrem Bild. Wenn Sie den Inhalt ändern oder ein Logo hinzufügen, entsteht ein neuer Code.",
     ),
     (
-        "The picture has more than one QR code. Crop it to the code you need and try again",
-        "Das Bild enthält mehr als einen QR-Code. Schneiden Sie es auf den gewünschten Code zu und versuchen Sie es erneut",
+        "The picture has more than one QR code. Select only one return and try again",
+        "Das Bild enthält mehr als einen QR-Code. Wählen Sie nur eine Rücksendung aus und versuchen Sie es erneut",
     ),
     (
-        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
-        "In diesem Bild konnte kein QR-Code gelesen werden. Verwenden Sie einen scharfen Screenshot, der den ganzen Code zeigt",
+        "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again",
+        "In diesem Bild konnte kein QR-Code gelesen werden. Wählen Sie den ganzen Code mit dem weißen Rand aus und versuchen Sie es erneut",
     ),
     (
         "The copied QR code is damaged",
@@ -13082,14 +13092,19 @@ const FR: &[(&str, &str)] = &[
     ("Choose a PDF or picture…", "Choisir un PDF ou une image…"),
     ("PDFs and pictures", "PDF et images"),
     ("All files", "Tous les fichiers"),
-    ("Paste a picture", "Coller une image"),
+    ("Take a screenshot", "Faire une capture"),
     (
-        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
-        "Le mieux : faites une capture de toute la page de retour. ThermalPrint y lit aussi le numéro RMA et le nom du produit.",
+        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
+        "L'outil de capture n'a pas pu être utilisé. Faites vous-même une capture, puis collez-la ici",
+    ),
+    ("What to capture", "Ce qu'il faut capturer"),
+    (
+        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
+        "Ouvrez la page de retour dans votre navigateur, cliquez sur Faire une capture et sélectionnez un seul retour : le QR code entier, le nom du produit et le numéro RMA.",
     ),
     (
-        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
-        "Ou seulement le code : dans votre navigateur, faites un clic droit sur le QR code et choisissez Copier l'image.",
+        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
+        "Laissez de côté les autres produits, publicités et QR codes. Si tout ne tient pas à l'écran, réduisez le zoom de votre navigateur.",
     ),
     (
         "Paste the return page or QR code here",
@@ -13106,8 +13121,8 @@ const FR: &[(&str, &str)] = &[
         "Vérifiez les informations ci-dessous avant d'imprimer.",
     ),
     (
-        "Type the RMA number and product name below if you want them on the label.",
-        "Saisissez ci-dessous le numéro RMA et le nom du produit si vous les voulez sur l'étiquette.",
+        "Type what is missing below, or take the screenshot again with it in the picture.",
+        "Saisissez ci-dessous ce qui manque, ou refaites la capture en l'incluant dans l'image.",
     ),
     ("Reading the picture…", "Lecture de l'image…"),
     ("QR code read", "QR code lu"),
@@ -13162,12 +13177,12 @@ const FR: &[(&str, &str)] = &[
         "Copie exacte du code de votre image. Modifier le contenu ou ajouter un logo crée un nouveau code.",
     ),
     (
-        "The picture has more than one QR code. Crop it to the code you need and try again",
-        "L'image contient plusieurs QR codes. Recadrez-la sur celui dont vous avez besoin et réessayez",
+        "The picture has more than one QR code. Select only one return and try again",
+        "L'image contient plusieurs QR codes. Sélectionnez un seul retour et réessayez",
     ),
     (
-        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
-        "Aucun QR code n'a pu être lu dans cette image. Utilisez une capture nette qui montre le code en entier",
+        "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again",
+        "Aucun QR code n'a pu être lu dans cette image. Sélectionnez le code entier, avec la bordure blanche qui l'entoure, et réessayez",
     ),
     (
         "The copied QR code is damaged",
@@ -17394,14 +17409,19 @@ const PT: &[(&str, &str)] = &[
     ("Choose a PDF or picture…", "Escolher um PDF ou uma imagem…"),
     ("PDFs and pictures", "PDFs e imagens"),
     ("All files", "Todos os arquivos"),
-    ("Paste a picture", "Colar uma imagem"),
+    ("Take a screenshot", "Fazer uma captura de tela"),
     (
-        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
-        "Melhor: faça uma captura de tela da página inteira da devolução. O ThermalPrint também lê nela o número de RMA e o nome do produto.",
+        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
+        "Não foi possível usar a ferramenta de captura. Faça você mesmo a captura e cole-a aqui",
+    ),
+    ("What to capture", "O que capturar"),
+    (
+        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
+        "Abra a página da devolução no navegador, clique em Fazer uma captura de tela e selecione uma devolução: o código QR inteiro, o nome do produto e o número de RMA.",
     ),
     (
-        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
-        "Ou só o código: no navegador, clique com o botão direito no código QR e escolha Copiar imagem.",
+        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
+        "Deixe de fora outros produtos, anúncios e códigos QR. Se não couber tudo na tela, diminua o zoom do navegador.",
     ),
     (
         "Paste the return page or QR code here",
@@ -17418,8 +17438,8 @@ const PT: &[(&str, &str)] = &[
         "Confira os dados abaixo antes de imprimir.",
     ),
     (
-        "Type the RMA number and product name below if you want them on the label.",
-        "Digite abaixo o número de RMA e o nome do produto se quiser que apareçam na etiqueta.",
+        "Type what is missing below, or take the screenshot again with it in the picture.",
+        "Digite abaixo o que falta ou refaça a captura incluindo isso na imagem.",
     ),
     ("Reading the picture…", "Lendo a imagem…"),
     ("QR code read", "Código QR lido"),
@@ -17471,12 +17491,12 @@ const PT: &[(&str, &str)] = &[
         "Cópia exata do código da sua imagem. Alterar o conteúdo ou adicionar um logotipo cria um novo código.",
     ),
     (
-        "The picture has more than one QR code. Crop it to the code you need and try again",
-        "A imagem tem mais de um código QR. Recorte-a deixando só o código necessário e tente de novo",
+        "The picture has more than one QR code. Select only one return and try again",
+        "A imagem tem mais de um código QR. Selecione apenas uma devolução e tente de novo",
     ),
     (
-        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
-        "Nenhum código QR pôde ser lido nesta imagem. Use uma captura nítida que mostre o código inteiro",
+        "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again",
+        "Nenhum código QR pôde ser lido nesta imagem. Selecione o código inteiro, com a borda branca ao redor, e tente de novo",
     ),
     (
         "The copied QR code is damaged",
@@ -21751,14 +21771,19 @@ const IT: &[(&str, &str)] = &[
     ("Choose a PDF or picture…", "Scegli un PDF o un'immagine…"),
     ("PDFs and pictures", "PDF e immagini"),
     ("All files", "Tutti i file"),
-    ("Paste a picture", "Incolla un'immagine"),
+    ("Take a screenshot", "Fai uno screenshot"),
     (
-        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
-        "Meglio: fai uno screenshot dell'intera pagina del reso. ThermalPrint vi legge anche il numero RMA e il nome del prodotto.",
+        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
+        "Impossibile usare lo strumento per gli screenshot. Fai tu uno screenshot e incollalo qui",
+    ),
+    ("What to capture", "Che cosa catturare"),
+    (
+        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
+        "Apri la pagina del reso nel browser, fai clic su Fai uno screenshot e seleziona un solo reso: l'intero codice QR, il nome del prodotto e il numero RMA.",
     ),
     (
-        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
-        "Oppure solo il codice: nel browser, fai clic destro sul codice QR e scegli Copia immagine.",
+        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
+        "Escludi altri prodotti, annunci e codici QR. Se non entra tutto nello schermo, riduci lo zoom del browser.",
     ),
     (
         "Paste the return page or QR code here",
@@ -21775,8 +21800,8 @@ const IT: &[(&str, &str)] = &[
         "Controlla i dati qui sotto prima di stampare.",
     ),
     (
-        "Type the RMA number and product name below if you want them on the label.",
-        "Scrivi qui sotto il numero RMA e il nome del prodotto se li vuoi sull'etichetta.",
+        "Type what is missing below, or take the screenshot again with it in the picture.",
+        "Scrivi qui sotto ciò che manca, oppure rifai lo screenshot includendolo nell'immagine.",
     ),
     ("Reading the picture…", "Lettura dell'immagine…"),
     ("QR code read", "Codice QR letto"),
@@ -21828,12 +21853,12 @@ const IT: &[(&str, &str)] = &[
         "Copia esatta del codice nella tua immagine. Se cambi il contenuto o aggiungi un logo, viene creato un nuovo codice.",
     ),
     (
-        "The picture has more than one QR code. Crop it to the code you need and try again",
-        "L'immagine contiene più di un codice QR. Ritagliala sul codice che ti serve e riprova",
+        "The picture has more than one QR code. Select only one return and try again",
+        "L'immagine contiene più di un codice QR. Seleziona un solo reso e riprova",
     ),
     (
-        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
-        "Nessun codice QR leggibile in questa immagine. Usa uno screenshot nitido che mostri l'intero codice",
+        "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again",
+        "Nessun codice QR è stato letto in questa immagine. Seleziona l'intero codice, con il bordo bianco intorno, e riprova",
     ),
     (
         "The copied QR code is damaged",
@@ -25924,14 +25949,19 @@ const ID: &[(&str, &str)] = &[
     ("Choose a PDF or picture…", "Pilih PDF atau gambar…"),
     ("PDFs and pictures", "PDF dan gambar"),
     ("All files", "Semua file"),
-    ("Paste a picture", "Tempel gambar"),
+    ("Take a screenshot", "Ambil tangkapan layar"),
     (
-        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
-        "Terbaik: ambil tangkapan layar seluruh halaman pengembalian. ThermalPrint juga membaca nomor RMA dan nama produk darinya.",
+        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
+        "Alat tangkapan layar tidak dapat digunakan. Ambil tangkapan layar sendiri, lalu tempel di sini",
+    ),
+    ("What to capture", "Apa yang perlu ditangkap"),
+    (
+        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
+        "Buka halaman pengembalian di browser, klik Ambil tangkapan layar, lalu pilih satu pengembalian: seluruh kode QR, nama produk, dan nomor RMA.",
     ),
     (
-        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
-        "Atau hanya kodenya: di browser, klik kanan kode QR lalu pilih Salin gambar.",
+        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
+        "Jangan sertakan produk, iklan, dan kode QR lain. Jika tidak semuanya muat di layar, perkecil tampilan browser.",
     ),
     (
         "Paste the return page or QR code here",
@@ -25948,8 +25978,8 @@ const ID: &[(&str, &str)] = &[
         "Periksa detail di bawah sebelum mencetak.",
     ),
     (
-        "Type the RMA number and product name below if you want them on the label.",
-        "Ketik nomor RMA dan nama produk di bawah jika Anda ingin keduanya ada di label.",
+        "Type what is missing below, or take the screenshot again with it in the picture.",
+        "Ketik yang belum ada di bawah, atau ambil ulang tangkapan layar yang memuatnya.",
     ),
     ("Reading the picture…", "Membaca gambar…"),
     ("QR code read", "Kode QR terbaca"),
@@ -25998,12 +26028,12 @@ const ID: &[(&str, &str)] = &[
         "Salinan persis kode di gambar Anda. Mengubah isi atau menambahkan logo membuat kode baru.",
     ),
     (
-        "The picture has more than one QR code. Crop it to the code you need and try again",
-        "Gambar berisi lebih dari satu kode QR. Potong hingga hanya kode yang Anda perlukan, lalu coba lagi",
+        "The picture has more than one QR code. Select only one return and try again",
+        "Gambar memuat lebih dari satu kode QR. Pilih satu pengembalian saja, lalu coba lagi",
     ),
     (
-        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
-        "Tidak ada kode QR yang terbaca di gambar ini. Gunakan tangkapan layar tajam yang menampilkan seluruh kode",
+        "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again",
+        "Tidak ada kode QR yang terbaca di gambar ini. Pilih seluruh kode beserta tepi putih di sekelilingnya, lalu coba lagi",
     ),
     (
         "The copied QR code is damaged",

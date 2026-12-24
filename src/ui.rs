@@ -5070,7 +5070,7 @@ impl eframe::App for ThermalPrint {
             }
         }
         self.designer
-            .return_window(&ctx, &self.settings, &self.printers);
+            .return_window(&ctx, &self.settings, &self.printers, self.window_can_hide);
         if let Some(site) = self.designer.amazon_site_request.take() {
             self.settings.amazon_site = site;
             self.persist();
