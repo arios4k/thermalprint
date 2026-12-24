@@ -65,7 +65,7 @@ const MANUAL_SCREENS: &[&str] = &[
     "ai-formatted",
     "ai-attachments",
     "amazon-return",
-    "amazon-return-paste",
+    "amazon-return-start",
     "amazon-return-label",
 ];
 
@@ -266,7 +266,7 @@ impl Capture {
                     }
                     app.designer.demo_return(false);
                 }
-                "amazon-return-paste" => app.designer.open_return(),
+                "amazon-return-start" => app.designer.open_return(),
                 "amazon-return-label" => app.designer.demo_return(true),
                 "designer-sheet" | "designer-range" => {
                     if let Some(printer) = app.printers.first_mut() {

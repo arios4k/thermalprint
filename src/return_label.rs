@@ -72,6 +72,12 @@ pub fn build(
     doc.title = crate::i18n::tr("Amazon return").into();
     let (inner_w, inner_h) = (width_mm - 2. * QR_MARGIN_MM, height_mm - 2. * QR_MARGIN_MM);
     let has_text = !(number.is_empty() && product.is_empty());
+    // Office printers cannot print near the edge, and a large label has room to stay clear of it.
+    let side_margin = if width_mm.min(height_mm) >= 70. {
+        5.
+    } else {
+        MARGIN_MM
+    };
     let beside = width_mm >= height_mm * 1.4;
     let side = if !has_text {
         inner_w.min(inner_h)
@@ -111,12 +117,17 @@ pub fn build(
         let quiet = 4. / (4. * copy.version as f32 + 25.) * side;
         let inset = if side > 35. { quiet } else { 0.5 };
         let x = qr_x + side;
-        (x, qr_y + inset, width_mm - MARGIN_MM - x, side - 2. * inset)
+        (
+            x,
+            qr_y + inset,
+            width_mm - side_margin - x,
+            side - 2. * inset,
+        )
     } else {
         (
-            MARGIN_MM,
+            side_margin,
             qr_y + side,
-            width_mm - 2. * MARGIN_MM,
+            width_mm - 2. * side_margin,
             text_h - (MARGIN_MM - QR_MARGIN_MM),
         )
     };

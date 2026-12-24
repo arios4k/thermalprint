@@ -4431,83 +4431,42 @@ const ES: &[(&str, &str)] = &[
         "Imprimir la etiqueta de devolución de Amazon o poner su código QR en una etiqueta de cualquier tamaño",
     ),
     ("Amazon return", "Devolución de Amazon"),
-    (
-        "1. Get the label or QR code from Amazon",
-        "1. Obtén la etiqueta o el código QR de Amazon",
-    ),
     ("Amazon store", "Tienda de Amazon"),
-    ("Open my Amazon orders", "Abrir mis pedidos de Amazon"),
     (
         "Open Amazon in ThermalPrint",
         "Abrir Amazon en ThermalPrint",
     ),
     ("Use this return", "Usar esta devolución"),
+    ("Get the return", "Obtener la devolución"),
+    ("Check the label", "Revisar la etiqueta"),
+    ("Print and stick it on", "Imprimir y pegar"),
+    ("Open Amazon and sign in.", "Abre Amazon e inicia sesión."),
+    (
+        "Open the return that shows its QR code.",
+        "Abre la devolución que muestra su código QR.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Pulsa Usar esta devolución. ThermalPrint lee toda la página por ti.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Tú inicias sesión en Amazon. ThermalPrint nunca lee tu contraseña.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Elige el archivo que descargaste. ThermalPrint lo ajusta a tu papel.",
+    ),
+    ("Next return", "Siguiente devolución"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Enviado a la impresora. Pega la etiqueta en este producto y pulsa Siguiente devolución.",
+    ),
     ("Sign out and forget", "Cerrar sesión y olvidar"),
-    (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Abre tus pedidos en el navegador o en ThermalPrint, inicia sesión en Amazon allí y abre la devolución que muestra el código QR. ThermalPrint guarda su propia sesión en este equipo hasta que pulses Cerrar sesión y olvidar. Nunca lee tu contraseña y solo lee la página abierta, y solo cuando pulsas Usar esta devolución.",
-    ),
-    (
-        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
-        "No se pudo usar la ventana de Amazon. Abre tus pedidos en el navegador y haz una captura de pantalla",
-    ),
-    (
-        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
-        "Tus pedidos se abren en el navegador, donde inicias sesión en Amazon. Inicia o abre allí la devolución y guarda la etiqueta, o guarda o copia una imagen del código QR. ThermalPrint nunca ve tu cuenta de Amazon.",
-    ),
-    ("2. What did Amazon give you?", "2. ¿Qué te dio Amazon?"),
     ("A QR code", "Un código QR"),
-    ("A label to print", "Una etiqueta para imprimir"),
-    (
-        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
-        "Abre el PDF o la imagen. ThermalPrint encuentra la etiqueta en la página y la ajusta a tu papel.",
-    ),
-    (
-        "A PDF opens in Import & Convert, and its label prints unchanged.",
-        "Un PDF se abre en Importar y convertir y su etiqueta se imprime sin cambios.",
-    ),
-    ("Choose a PDF or picture…", "Elegir un PDF o una imagen…"),
     ("PDFs and pictures", "PDF e imágenes"),
     ("All files", "Todos los archivos"),
-    ("Take a screenshot", "Hacer una captura"),
-    (
-        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
-        "No se pudo usar la herramienta de capturas. Haz tú la captura y pégala aquí",
-    ),
-    ("What to capture", "Qué capturar"),
-    (
-        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
-        "Abre la página de la devolución en el navegador, haz clic en Hacer una captura y selecciona una devolución: el código QR entero, el nombre del producto y el número de RMA.",
-    ),
-    (
-        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
-        "Deja fuera otros productos, anuncios y códigos QR. Si no cabe todo en la pantalla, reduce el zoom del navegador.",
-    ),
-    (
-        "Paste the return page or QR code here",
-        "Pega aquí la página de la devolución o el código QR",
-    ),
-    (
-        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
-        "Haz clic aquí o pulsa {keys} para pegar la imagen que copiaste, o suelta aquí su archivo.",
-    ),
-    ("RMA number read", "Número de RMA leído"),
-    ("Product name read", "Nombre del producto leído"),
-    (
-        "Check the details below before you print.",
-        "Revisa los datos de abajo antes de imprimir.",
-    ),
-    (
-        "Type what is missing below, or take the screenshot again with it in the picture.",
-        "Escribe abajo lo que falta, o repite la captura para que aparezca en la imagen.",
-    ),
-    ("Reading the picture…", "Leyendo la imagen…"),
     ("Reading the page…", "Leyendo la página…"),
-    ("QR code read", "Código QR leído"),
-    (
-        "3. Add the details and choose the label size",
-        "3. Añade los datos y elige el tamaño de la etiqueta",
-    ),
     ("RMA number", "Número de RMA"),
     ("Product name", "Nombre del producto"),
     ("Optional", "Opcional"),
@@ -4521,10 +4480,6 @@ const ES: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Imprime una etiqueta en {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Enviada a la impresora. Pega la siguiente devolución cuando quieras.",
     ),
     (
         "Edit in Label Designer",
@@ -4544,10 +4499,6 @@ const ES: &[(&str, &str)] = &[
     ),
     ("The picture could not be read", "No se pudo leer la imagen"),
     (
-        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
-        "Aún no hay ninguna imagen que pegar. Haz una captura de la página de la devolución, o haz clic derecho en el código QR en el navegador y elige Copiar imagen, y vuelve a pegar",
-    ),
-    (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
         "Copia exacta del código de tu imagen. Si cambias el contenido o añades un logotipo, se crea un código nuevo.",
     ),
@@ -4562,6 +4513,37 @@ const ES: &[(&str, &str)] = &[
     (
         "The copied QR code is damaged",
         "El código QR copiado está dañado",
+    ),
+    ("What did Amazon give you?", "¿Qué te dio Amazon?"),
+    (
+        "Amazon is open in its own window. Open your return there, then press Use this return.",
+        "Amazon está abierto en su propia ventana. Abre allí tu devolución y pulsa Usar esta devolución.",
+    ),
+    ("A full label (PDF)", "Una etiqueta completa (PDF)"),
+    ("Choose a PDF…", "Elegir un PDF…"),
+    (
+        "Check the details and choose the label size",
+        "Revisa los datos y elige el tamaño de la etiqueta",
+    ),
+    (
+        "The Amazon window could not be used. Close it and try again",
+        "No se pudo usar la ventana de Amazon. Ciérrala e inténtalo de nuevo",
+    ),
+    (
+        "There is more than one QR code here. Scroll to show only the one you want, then try again.",
+        "Aquí hay más de un código QR. Desplázate hasta ver solo el que quieres e inténtalo de nuevo.",
+    ),
+    (
+        "There is no QR code on this page. Open the return that shows it, then try again.",
+        "No hay ningún código QR en esta página. Abre la devolución que lo muestra e inténtalo de nuevo.",
+    ),
+    (
+        "This needs Microsoft Edge WebView2. Install it from Microsoft's website, then open ThermalPrint again.",
+        "Esto necesita Microsoft Edge WebView2. Instálalo desde el sitio web de Microsoft y vuelve a abrir ThermalPrint.",
+    ),
+    (
+        "This needs WebKitGTK. Install libwebkit2gtk-4.1-0 (Ubuntu, Debian) or webkit2gtk4.1 (Fedora), then open ThermalPrint again.",
+        "Esto necesita WebKitGTK. Instala libwebkit2gtk-4.1-0 (Ubuntu, Debian) o webkit2gtk4.1 (Fedora) y vuelve a abrir ThermalPrint.",
     ),
 ];
 const DE: &[(&str, &str)] = &[
@@ -8721,86 +8703,45 @@ const DE: &[(&str, &str)] = &[
         "Das Rücksendeetikett von Amazon drucken oder den QR-Code auf ein Etikett beliebiger Größe setzen",
     ),
     ("Amazon return", "Amazon-Rücksendung"),
-    (
-        "1. Get the label or QR code from Amazon",
-        "1. Etikett oder QR-Code bei Amazon holen",
-    ),
     ("Amazon store", "Amazon-Shop"),
-    ("Open my Amazon orders", "Meine Amazon-Bestellungen öffnen"),
     (
         "Open Amazon in ThermalPrint",
         "Amazon in ThermalPrint öffnen",
     ),
     ("Use this return", "Diese Rücksendung verwenden"),
+    ("Get the return", "Rücksendung holen"),
+    ("Check the label", "Etikett prüfen"),
+    ("Print and stick it on", "Drucken und aufkleben"),
+    (
+        "Open Amazon and sign in.",
+        "Öffnen Sie Amazon und melden Sie sich an.",
+    ),
+    (
+        "Open the return that shows its QR code.",
+        "Öffnen Sie die Rücksendung, die ihren QR-Code zeigt.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Klicken Sie auf „Diese Rücksendung verwenden“. ThermalPrint liest die ganze Seite für Sie.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Sie melden sich selbst bei Amazon an. ThermalPrint liest nie Ihr Passwort.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Wählen Sie die heruntergeladene Datei. ThermalPrint passt sie an Ihr Papier an.",
+    ),
+    ("Next return", "Nächste Rücksendung"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "An den Drucker gesendet. Kleben Sie das Etikett auf dieses Produkt und klicken Sie dann auf „Nächste Rücksendung“.",
+    ),
     ("Sign out and forget", "Abmelden und vergessen"),
-    (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Öffne deine Bestellungen im Browser oder in ThermalPrint, melde dich dort bei Amazon an und öffne die Rücksendung, die den QR-Code zeigt. ThermalPrint behält seine eigene Anmeldung auf diesem Computer, bis du auf Abmelden und vergessen klickst. Es liest nie dein Passwort und liest nur die geöffnete Seite, und nur wenn du auf Diese Rücksendung verwenden klickst.",
-    ),
-    (
-        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
-        "Das Amazon-Fenster konnte nicht verwendet werden. Öffne deine Bestellungen im Browser und mache stattdessen einen Screenshot",
-    ),
-    (
-        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
-        "Ihre Bestellungen öffnen sich im Browser, wo Sie sich bei Amazon anmelden. Starten oder öffnen Sie dort die Rücksendung und speichern Sie das Etikett, oder speichern oder kopieren Sie ein Bild des QR-Codes. ThermalPrint sieht Ihr Amazon-Konto nie.",
-    ),
-    (
-        "2. What did Amazon give you?",
-        "2. Was haben Sie von Amazon bekommen?",
-    ),
     ("A QR code", "Einen QR-Code"),
-    ("A label to print", "Ein Etikett zum Drucken"),
-    (
-        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
-        "Öffnen Sie die PDF-Datei oder das Bild. ThermalPrint findet das Etikett auf der Seite und passt es an Ihr Papier an.",
-    ),
-    (
-        "A PDF opens in Import & Convert, and its label prints unchanged.",
-        "Ein PDF öffnet sich unter „Importieren“, und sein Etikett wird unverändert gedruckt.",
-    ),
-    ("Choose a PDF or picture…", "PDF oder Bild auswählen…"),
     ("PDFs and pictures", "PDFs und Bilder"),
     ("All files", "Alle Dateien"),
-    ("Take a screenshot", "Screenshot aufnehmen"),
-    (
-        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
-        "Das Screenshot-Werkzeug konnte nicht verwendet werden. Machen Sie selbst einen Screenshot und fügen Sie ihn hier ein",
-    ),
-    ("What to capture", "Was aufs Bild gehört"),
-    (
-        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
-        "Öffnen Sie die Rücksendeseite im Browser, klicken Sie auf „Screenshot aufnehmen“ und wählen Sie eine Rücksendung aus: den ganzen QR-Code, den Produktnamen und die RMA-Nummer.",
-    ),
-    (
-        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
-        "Lassen Sie andere Produkte, Werbung und QR-Codes weg. Passt nicht alles auf den Bildschirm, verkleinern Sie die Ansicht im Browser.",
-    ),
-    (
-        "Paste the return page or QR code here",
-        "Rücksendeseite oder QR-Code hier einfügen",
-    ),
-    (
-        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
-        "Klicken Sie hier oder drücken Sie {keys}, um das kopierte Bild einzufügen, oder legen Sie die Datei hier ab.",
-    ),
-    ("RMA number read", "RMA-Nummer gelesen"),
-    ("Product name read", "Produktname gelesen"),
-    (
-        "Check the details below before you print.",
-        "Prüfen Sie die Angaben unten vor dem Drucken.",
-    ),
-    (
-        "Type what is missing below, or take the screenshot again with it in the picture.",
-        "Geben Sie unten ein, was fehlt, oder machen Sie den Screenshot noch einmal, sodass es im Bild ist.",
-    ),
-    ("Reading the picture…", "Bild wird gelesen…"),
     ("Reading the page…", "Seite wird gelesen…"),
-    ("QR code read", "QR-Code gelesen"),
-    (
-        "3. Add the details and choose the label size",
-        "3. Angaben ergänzen und Etikettengröße wählen",
-    ),
     ("RMA number", "RMA-Nummer"),
     ("Product name", "Produktname"),
     ("Optional", "Optional"),
@@ -8814,10 +8755,6 @@ const DE: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Druckt ein Etikett auf {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "An den Drucker gesendet. Fügen Sie die nächste Rücksendung ein, wenn Sie bereit sind.",
     ),
     ("Edit in Label Designer", "Im Etikettendesigner bearbeiten"),
     (
@@ -8837,10 +8774,6 @@ const DE: &[(&str, &str)] = &[
         "Das Bild konnte nicht gelesen werden",
     ),
     (
-        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
-        "Es gibt noch kein Bild zum Einfügen. Machen Sie einen Screenshot der Rücksendeseite, oder klicken Sie im Browser mit der rechten Maustaste auf den QR-Code und wählen Sie „Bild kopieren“, und fügen Sie es erneut ein",
-    ),
-    (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
         "Exakte Kopie des Codes in Ihrem Bild. Wenn Sie den Inhalt ändern oder ein Logo hinzufügen, entsteht ein neuer Code.",
     ),
@@ -8855,6 +8788,40 @@ const DE: &[(&str, &str)] = &[
     (
         "The copied QR code is damaged",
         "Der kopierte QR-Code ist beschädigt",
+    ),
+    (
+        "What did Amazon give you?",
+        "Was haben Sie von Amazon bekommen?",
+    ),
+    (
+        "Amazon is open in its own window. Open your return there, then press Use this return.",
+        "Amazon ist in einem eigenen Fenster geöffnet. Öffnen Sie dort Ihre Rücksendung und klicken Sie auf „Diese Rücksendung verwenden“.",
+    ),
+    ("A full label (PDF)", "Ein fertiges Etikett (PDF)"),
+    ("Choose a PDF…", "PDF auswählen…"),
+    (
+        "Check the details and choose the label size",
+        "Angaben prüfen und Etikettengröße wählen",
+    ),
+    (
+        "The Amazon window could not be used. Close it and try again",
+        "Das Amazon-Fenster konnte nicht verwendet werden. Schließen Sie es und versuchen Sie es erneut",
+    ),
+    (
+        "There is more than one QR code here. Scroll to show only the one you want, then try again.",
+        "Hier ist mehr als ein QR-Code. Scrollen Sie, bis nur der gewünschte zu sehen ist, und versuchen Sie es erneut.",
+    ),
+    (
+        "There is no QR code on this page. Open the return that shows it, then try again.",
+        "Auf dieser Seite ist kein QR-Code. Öffnen Sie die Rücksendung, die ihn zeigt, und versuchen Sie es erneut.",
+    ),
+    (
+        "This needs Microsoft Edge WebView2. Install it from Microsoft's website, then open ThermalPrint again.",
+        "Dafür wird Microsoft Edge WebView2 benötigt. Installieren Sie es von der Microsoft-Website und öffnen Sie ThermalPrint erneut.",
+    ),
+    (
+        "This needs WebKitGTK. Install libwebkit2gtk-4.1-0 (Ubuntu, Debian) or webkit2gtk4.1 (Fedora), then open ThermalPrint again.",
+        "Dafür wird WebKitGTK benötigt. Installieren Sie libwebkit2gtk-4.1-0 (Ubuntu, Debian) oder webkit2gtk4.1 (Fedora) und öffnen Sie ThermalPrint erneut.",
     ),
 ];
 const FR: &[(&str, &str)] = &[
@@ -13098,86 +13065,45 @@ const FR: &[(&str, &str)] = &[
         "Imprimer l'étiquette de retour d'Amazon ou placer son QR code sur une étiquette de n'importe quelle taille",
     ),
     ("Amazon return", "Retour Amazon"),
-    (
-        "1. Get the label or QR code from Amazon",
-        "1. Récupérez l'étiquette ou le QR code sur Amazon",
-    ),
     ("Amazon store", "Boutique Amazon"),
-    ("Open my Amazon orders", "Ouvrir mes commandes Amazon"),
     (
         "Open Amazon in ThermalPrint",
         "Ouvrir Amazon dans ThermalPrint",
     ),
     ("Use this return", "Utiliser ce retour"),
+    ("Get the return", "Obtenir le retour"),
+    ("Check the label", "Vérifier l'étiquette"),
+    ("Print and stick it on", "Imprimer et coller"),
+    (
+        "Open Amazon and sign in.",
+        "Ouvrez Amazon et connectez-vous.",
+    ),
+    (
+        "Open the return that shows its QR code.",
+        "Ouvrez le retour qui affiche son QR code.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Cliquez sur Utiliser ce retour. ThermalPrint lit toute la page pour vous.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Vous vous connectez vous-même à Amazon. ThermalPrint ne lit jamais votre mot de passe.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Choisissez le fichier téléchargé. ThermalPrint l'adapte à votre papier.",
+    ),
+    ("Next return", "Retour suivant"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Envoyé à l'imprimante. Collez l'étiquette sur ce produit, puis cliquez sur Retour suivant.",
+    ),
     ("Sign out and forget", "Se déconnecter et oublier"),
-    (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Ouvrez vos commandes dans votre navigateur ou dans ThermalPrint, connectez-vous à Amazon et ouvrez le retour qui affiche le code QR. ThermalPrint garde sa propre connexion sur cet ordinateur jusqu'à ce que vous cliquiez sur Se déconnecter et oublier. Il ne lit jamais votre mot de passe et ne lit que la page ouverte, et seulement lorsque vous cliquez sur Utiliser ce retour.",
-    ),
-    (
-        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
-        "La fenêtre Amazon n'a pas pu être utilisée. Ouvrez vos commandes dans votre navigateur et faites plutôt une capture d'écran",
-    ),
-    (
-        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
-        "Vos commandes s'ouvrent dans votre navigateur, où vous vous connectez à Amazon. Lancez ou ouvrez-y le retour, puis enregistrez l'étiquette, ou enregistrez ou copiez une image du QR code. ThermalPrint ne voit jamais votre compte Amazon.",
-    ),
-    (
-        "2. What did Amazon give you?",
-        "2. Que vous a donné Amazon ?",
-    ),
     ("A QR code", "Un QR code"),
-    ("A label to print", "Une étiquette à imprimer"),
-    (
-        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
-        "Ouvrez le PDF ou l'image. ThermalPrint trouve l'étiquette sur la page et l'adapte à votre papier.",
-    ),
-    (
-        "A PDF opens in Import & Convert, and its label prints unchanged.",
-        "Un PDF s'ouvre dans Importer et convertir, et son étiquette s'imprime sans modification.",
-    ),
-    ("Choose a PDF or picture…", "Choisir un PDF ou une image…"),
     ("PDFs and pictures", "PDF et images"),
     ("All files", "Tous les fichiers"),
-    ("Take a screenshot", "Faire une capture"),
-    (
-        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
-        "L'outil de capture n'a pas pu être utilisé. Faites vous-même une capture, puis collez-la ici",
-    ),
-    ("What to capture", "Ce qu'il faut capturer"),
-    (
-        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
-        "Ouvrez la page de retour dans votre navigateur, cliquez sur Faire une capture et sélectionnez un seul retour : le QR code entier, le nom du produit et le numéro RMA.",
-    ),
-    (
-        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
-        "Laissez de côté les autres produits, publicités et QR codes. Si tout ne tient pas à l'écran, réduisez le zoom de votre navigateur.",
-    ),
-    (
-        "Paste the return page or QR code here",
-        "Collez ici la page de retour ou le QR code",
-    ),
-    (
-        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
-        "Cliquez ici ou appuyez sur {keys} pour coller l'image copiée, ou déposez son fichier ici.",
-    ),
-    ("RMA number read", "Numéro RMA lu"),
-    ("Product name read", "Nom du produit lu"),
-    (
-        "Check the details below before you print.",
-        "Vérifiez les informations ci-dessous avant d'imprimer.",
-    ),
-    (
-        "Type what is missing below, or take the screenshot again with it in the picture.",
-        "Saisissez ci-dessous ce qui manque, ou refaites la capture en l'incluant dans l'image.",
-    ),
-    ("Reading the picture…", "Lecture de l'image…"),
     ("Reading the page…", "Lecture de la page…"),
-    ("QR code read", "QR code lu"),
-    (
-        "3. Add the details and choose the label size",
-        "3. Ajoutez les détails et choisissez la taille de l'étiquette",
-    ),
     ("RMA number", "Numéro RMA"),
     ("Product name", "Nom du produit"),
     ("Optional", "Facultatif"),
@@ -13191,10 +13117,6 @@ const FR: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Imprime une étiquette sur {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Envoyée à l'imprimante. Collez le retour suivant quand vous êtes prêt.",
     ),
     (
         "Edit in Label Designer",
@@ -13217,10 +13139,6 @@ const FR: &[(&str, &str)] = &[
         "L'image n'a pas pu être lue",
     ),
     (
-        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
-        "Il n'y a pas encore d'image à coller. Faites une capture de la page de retour, ou faites un clic droit sur le QR code dans votre navigateur et choisissez Copier l'image, puis collez à nouveau",
-    ),
-    (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
         "Copie exacte du code de votre image. Modifier le contenu ou ajouter un logo crée un nouveau code.",
     ),
@@ -13235,6 +13153,37 @@ const FR: &[(&str, &str)] = &[
     (
         "The copied QR code is damaged",
         "Le QR code copié est endommagé",
+    ),
+    ("What did Amazon give you?", "Que vous a donné Amazon ?"),
+    (
+        "Amazon is open in its own window. Open your return there, then press Use this return.",
+        "Amazon est ouvert dans sa propre fenêtre. Ouvrez-y votre retour, puis cliquez sur Utiliser ce retour.",
+    ),
+    ("A full label (PDF)", "Une étiquette complète (PDF)"),
+    ("Choose a PDF…", "Choisir un PDF…"),
+    (
+        "Check the details and choose the label size",
+        "Vérifiez les informations et choisissez la taille de l'étiquette",
+    ),
+    (
+        "The Amazon window could not be used. Close it and try again",
+        "La fenêtre Amazon n'a pas pu être utilisée. Fermez-la et réessayez",
+    ),
+    (
+        "There is more than one QR code here. Scroll to show only the one you want, then try again.",
+        "Il y a plusieurs QR codes ici. Faites défiler pour n'afficher que celui que vous voulez, puis réessayez.",
+    ),
+    (
+        "There is no QR code on this page. Open the return that shows it, then try again.",
+        "Il n'y a pas de QR code sur cette page. Ouvrez le retour qui l'affiche, puis réessayez.",
+    ),
+    (
+        "This needs Microsoft Edge WebView2. Install it from Microsoft's website, then open ThermalPrint again.",
+        "Microsoft Edge WebView2 est nécessaire. Installez-le depuis le site de Microsoft, puis rouvrez ThermalPrint.",
+    ),
+    (
+        "This needs WebKitGTK. Install libwebkit2gtk-4.1-0 (Ubuntu, Debian) or webkit2gtk4.1 (Fedora), then open ThermalPrint again.",
+        "WebKitGTK est nécessaire. Installez libwebkit2gtk-4.1-0 (Ubuntu, Debian) ou webkit2gtk4.1 (Fedora), puis rouvrez ThermalPrint.",
     ),
 ];
 
@@ -17434,86 +17383,45 @@ const PT: &[(&str, &str)] = &[
         "Imprimir a etiqueta de devolução da Amazon ou colocar o código QR em uma etiqueta de qualquer tamanho",
     ),
     ("Amazon return", "Devolução da Amazon"),
-    (
-        "1. Get the label or QR code from Amazon",
-        "1. Obtenha a etiqueta ou o código QR na Amazon",
-    ),
     ("Amazon store", "Loja da Amazon"),
-    ("Open my Amazon orders", "Abrir meus pedidos da Amazon"),
     (
         "Open Amazon in ThermalPrint",
         "Abrir a Amazon no ThermalPrint",
     ),
     ("Use this return", "Usar esta devolução"),
+    ("Get the return", "Obter a devolução"),
+    ("Check the label", "Conferir a etiqueta"),
+    ("Print and stick it on", "Imprimir e colar"),
+    (
+        "Open Amazon and sign in.",
+        "Abra a Amazon e entre na sua conta.",
+    ),
+    (
+        "Open the return that shows its QR code.",
+        "Abra a devolução que mostra o código QR.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Clique em Usar esta devolução. O ThermalPrint lê a página inteira para você.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Você entra na Amazon por conta própria. O ThermalPrint nunca lê sua senha.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Escolha o arquivo que você baixou. O ThermalPrint o ajusta ao seu papel.",
+    ),
+    ("Next return", "Próxima devolução"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Enviado para a impressora. Cole a etiqueta neste produto e clique em Próxima devolução.",
+    ),
     ("Sign out and forget", "Sair e esquecer"),
-    (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Abra seus pedidos no navegador ou no ThermalPrint, entre na Amazon por lá e abra a devolução que mostra o código QR. O ThermalPrint guarda o próprio acesso neste computador até você clicar em Sair e esquecer. Ele nunca lê sua senha e só lê a página aberta, e apenas quando você clica em Usar esta devolução.",
-    ),
-    (
-        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
-        "Não foi possível usar a janela da Amazon. Abra seus pedidos no navegador e faça uma captura de tela",
-    ),
-    (
-        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
-        "Seus pedidos abrem no navegador, onde você entra na Amazon. Inicie ou abra a devolução lá e salve a etiqueta, ou salve ou copie uma imagem do código QR. O ThermalPrint nunca vê sua conta da Amazon.",
-    ),
-    (
-        "2. What did Amazon give you?",
-        "2. O que a Amazon forneceu?",
-    ),
     ("A QR code", "Um código QR"),
-    ("A label to print", "Uma etiqueta para imprimir"),
-    (
-        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
-        "Abra o PDF ou a imagem. O ThermalPrint encontra a etiqueta na página e a ajusta ao seu papel.",
-    ),
-    (
-        "A PDF opens in Import & Convert, and its label prints unchanged.",
-        "Um PDF abre em Importar e converter, e a etiqueta é impressa sem alterações.",
-    ),
-    ("Choose a PDF or picture…", "Escolher um PDF ou uma imagem…"),
     ("PDFs and pictures", "PDFs e imagens"),
     ("All files", "Todos os arquivos"),
-    ("Take a screenshot", "Fazer uma captura de tela"),
-    (
-        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
-        "Não foi possível usar a ferramenta de captura. Faça você mesmo a captura e cole-a aqui",
-    ),
-    ("What to capture", "O que capturar"),
-    (
-        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
-        "Abra a página da devolução no navegador, clique em Fazer uma captura de tela e selecione uma devolução: o código QR inteiro, o nome do produto e o número de RMA.",
-    ),
-    (
-        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
-        "Deixe de fora outros produtos, anúncios e códigos QR. Se não couber tudo na tela, diminua o zoom do navegador.",
-    ),
-    (
-        "Paste the return page or QR code here",
-        "Cole aqui a página da devolução ou o código QR",
-    ),
-    (
-        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
-        "Clique aqui ou pressione {keys} para colar a imagem copiada, ou solte o arquivo aqui.",
-    ),
-    ("RMA number read", "Número de RMA lido"),
-    ("Product name read", "Nome do produto lido"),
-    (
-        "Check the details below before you print.",
-        "Confira os dados abaixo antes de imprimir.",
-    ),
-    (
-        "Type what is missing below, or take the screenshot again with it in the picture.",
-        "Digite abaixo o que falta ou refaça a captura incluindo isso na imagem.",
-    ),
-    ("Reading the picture…", "Lendo a imagem…"),
     ("Reading the page…", "Lendo a página…"),
-    ("QR code read", "Código QR lido"),
-    (
-        "3. Add the details and choose the label size",
-        "3. Adicione os dados e escolha o tamanho da etiqueta",
-    ),
     ("RMA number", "Número de RMA"),
     ("Product name", "Nome do produto"),
     ("Optional", "Opcional"),
@@ -17527,10 +17435,6 @@ const PT: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Imprime uma etiqueta em {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Enviada à impressora. Cole a próxima devolução quando quiser.",
     ),
     ("Edit in Label Designer", "Editar no Editor de etiquetas"),
     (
@@ -17550,10 +17454,6 @@ const PT: &[(&str, &str)] = &[
         "Não foi possível ler a imagem",
     ),
     (
-        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
-        "Ainda não há imagem para colar. Faça uma captura de tela da página da devolução, ou clique com o botão direito no código QR no navegador e escolha Copiar imagem, e cole novamente",
-    ),
-    (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
         "Cópia exata do código da sua imagem. Alterar o conteúdo ou adicionar um logotipo cria um novo código.",
     ),
@@ -17568,6 +17468,37 @@ const PT: &[(&str, &str)] = &[
     (
         "The copied QR code is damaged",
         "O código QR copiado está danificado",
+    ),
+    ("What did Amazon give you?", "O que a Amazon deu a você?"),
+    (
+        "Amazon is open in its own window. Open your return there, then press Use this return.",
+        "A Amazon está aberta em uma janela própria. Abra sua devolução nela e clique em Usar esta devolução.",
+    ),
+    ("A full label (PDF)", "Uma etiqueta completa (PDF)"),
+    ("Choose a PDF…", "Escolher um PDF…"),
+    (
+        "Check the details and choose the label size",
+        "Confira os dados e escolha o tamanho da etiqueta",
+    ),
+    (
+        "The Amazon window could not be used. Close it and try again",
+        "Não foi possível usar a janela da Amazon. Feche-a e tente de novo",
+    ),
+    (
+        "There is more than one QR code here. Scroll to show only the one you want, then try again.",
+        "Há mais de um código QR aqui. Role até mostrar apenas o que você quer e tente de novo.",
+    ),
+    (
+        "There is no QR code on this page. Open the return that shows it, then try again.",
+        "Não há nenhum código QR nesta página. Abra a devolução que o mostra e tente de novo.",
+    ),
+    (
+        "This needs Microsoft Edge WebView2. Install it from Microsoft's website, then open ThermalPrint again.",
+        "Isto precisa do Microsoft Edge WebView2. Instale-o pelo site da Microsoft e abra o ThermalPrint de novo.",
+    ),
+    (
+        "This needs WebKitGTK. Install libwebkit2gtk-4.1-0 (Ubuntu, Debian) or webkit2gtk4.1 (Fedora), then open ThermalPrint again.",
+        "Isto precisa do WebKitGTK. Instale libwebkit2gtk-4.1-0 (Ubuntu, Debian) ou webkit2gtk4.1 (Fedora) e abra o ThermalPrint de novo.",
     ),
 ];
 
@@ -21812,83 +21743,39 @@ const IT: &[(&str, &str)] = &[
         "Stampa l'etichetta di reso di Amazon o metti il codice QR su un'etichetta di qualsiasi dimensione",
     ),
     ("Amazon return", "Reso Amazon"),
-    (
-        "1. Get the label or QR code from Amazon",
-        "1. Ottieni l'etichetta o il codice QR da Amazon",
-    ),
     ("Amazon store", "Negozio Amazon"),
-    ("Open my Amazon orders", "Apri i miei ordini Amazon"),
     ("Open Amazon in ThermalPrint", "Apri Amazon in ThermalPrint"),
     ("Use this return", "Usa questo reso"),
+    ("Get the return", "Ottieni il reso"),
+    ("Check the label", "Controlla l'etichetta"),
+    ("Print and stick it on", "Stampa e incolla"),
+    ("Open Amazon and sign in.", "Apri Amazon e accedi."),
+    (
+        "Open the return that shows its QR code.",
+        "Apri il reso che mostra il suo codice QR.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Premi Usa questo reso. ThermalPrint legge tutta la pagina per te.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Accedi tu ad Amazon. ThermalPrint non legge mai la tua password.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Scegli il file che hai scaricato. ThermalPrint lo adatta alla tua carta.",
+    ),
+    ("Next return", "Reso successivo"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Inviato alla stampante. Attacca l'etichetta su questo prodotto, poi premi Reso successivo.",
+    ),
     ("Sign out and forget", "Esci e dimentica"),
-    (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Apri i tuoi ordini nel browser o in ThermalPrint, accedi ad Amazon e apri il reso che mostra il codice QR. ThermalPrint conserva il proprio accesso su questo computer finché non premi Esci e dimentica. Non legge mai la tua password e legge solo la pagina aperta, e solo quando premi Usa questo reso.",
-    ),
-    (
-        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
-        "Non è stato possibile usare la finestra di Amazon. Apri i tuoi ordini nel browser e fai uno screenshot",
-    ),
-    (
-        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
-        "I tuoi ordini si aprono nel browser, dove accedi ad Amazon. Avvia o apri lì il reso, poi salva l'etichetta, oppure salva o copia un'immagine del codice QR. ThermalPrint non vede mai il tuo account Amazon.",
-    ),
-    (
-        "2. What did Amazon give you?",
-        "2. Che cosa ti ha dato Amazon?",
-    ),
     ("A QR code", "Un codice QR"),
-    ("A label to print", "Un'etichetta da stampare"),
-    (
-        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
-        "Apri il PDF o l'immagine. ThermalPrint trova l'etichetta nella pagina e la adatta alla tua carta.",
-    ),
-    (
-        "A PDF opens in Import & Convert, and its label prints unchanged.",
-        "Un PDF si apre in Importa e converti e la sua etichetta viene stampata senza modifiche.",
-    ),
-    ("Choose a PDF or picture…", "Scegli un PDF o un'immagine…"),
     ("PDFs and pictures", "PDF e immagini"),
     ("All files", "Tutti i file"),
-    ("Take a screenshot", "Fai uno screenshot"),
-    (
-        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
-        "Impossibile usare lo strumento per gli screenshot. Fai tu uno screenshot e incollalo qui",
-    ),
-    ("What to capture", "Che cosa catturare"),
-    (
-        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
-        "Apri la pagina del reso nel browser, fai clic su Fai uno screenshot e seleziona un solo reso: l'intero codice QR, il nome del prodotto e il numero RMA.",
-    ),
-    (
-        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
-        "Escludi altri prodotti, annunci e codici QR. Se non entra tutto nello schermo, riduci lo zoom del browser.",
-    ),
-    (
-        "Paste the return page or QR code here",
-        "Incolla qui la pagina del reso o il codice QR",
-    ),
-    (
-        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
-        "Fai clic qui o premi {keys} per incollare l'immagine copiata, oppure trascina qui il file.",
-    ),
-    ("RMA number read", "Numero RMA letto"),
-    ("Product name read", "Nome del prodotto letto"),
-    (
-        "Check the details below before you print.",
-        "Controlla i dati qui sotto prima di stampare.",
-    ),
-    (
-        "Type what is missing below, or take the screenshot again with it in the picture.",
-        "Scrivi qui sotto ciò che manca, oppure rifai lo screenshot includendolo nell'immagine.",
-    ),
-    ("Reading the picture…", "Lettura dell'immagine…"),
     ("Reading the page…", "Lettura della pagina…"),
-    ("QR code read", "Codice QR letto"),
-    (
-        "3. Add the details and choose the label size",
-        "3. Aggiungi i dettagli e scegli la dimensione dell'etichetta",
-    ),
     ("RMA number", "Numero RMA"),
     ("Product name", "Nome del prodotto"),
     ("Optional", "Facoltativo"),
@@ -21902,10 +21789,6 @@ const IT: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Stampa un'etichetta su {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Inviata alla stampante. Incolla il prossimo reso quando vuoi.",
     ),
     ("Edit in Label Designer", "Modifica nell'Editor etichette"),
     (
@@ -21925,10 +21808,6 @@ const IT: &[(&str, &str)] = &[
         "Impossibile leggere l'immagine",
     ),
     (
-        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
-        "Non c'è ancora nessuna immagine da incollare. Fai uno screenshot della pagina del reso, oppure fai clic destro sul codice QR nel browser e scegli Copia immagine, poi incolla di nuovo",
-    ),
-    (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
         "Copia esatta del codice nella tua immagine. Se cambi il contenuto o aggiungi un logo, viene creato un nuovo codice.",
     ),
@@ -21943,6 +21822,37 @@ const IT: &[(&str, &str)] = &[
     (
         "The copied QR code is damaged",
         "Il codice QR copiato è danneggiato",
+    ),
+    ("What did Amazon give you?", "Che cosa ti ha dato Amazon?"),
+    (
+        "Amazon is open in its own window. Open your return there, then press Use this return.",
+        "Amazon è aperto in una finestra tutta sua. Apri lì il tuo reso, poi fai clic su Usa questo reso.",
+    ),
+    ("A full label (PDF)", "Un'etichetta completa (PDF)"),
+    ("Choose a PDF…", "Scegli un PDF…"),
+    (
+        "Check the details and choose the label size",
+        "Controlla i dati e scegli la dimensione dell'etichetta",
+    ),
+    (
+        "The Amazon window could not be used. Close it and try again",
+        "Impossibile usare la finestra di Amazon. Chiudila e riprova",
+    ),
+    (
+        "There is more than one QR code here. Scroll to show only the one you want, then try again.",
+        "Qui c'è più di un codice QR. Scorri fino a mostrare solo quello che vuoi, poi riprova.",
+    ),
+    (
+        "There is no QR code on this page. Open the return that shows it, then try again.",
+        "In questa pagina non c'è alcun codice QR. Apri il reso che lo mostra, poi riprova.",
+    ),
+    (
+        "This needs Microsoft Edge WebView2. Install it from Microsoft's website, then open ThermalPrint again.",
+        "Serve Microsoft Edge WebView2. Installalo dal sito di Microsoft, poi riapri ThermalPrint.",
+    ),
+    (
+        "This needs WebKitGTK. Install libwebkit2gtk-4.1-0 (Ubuntu, Debian) or webkit2gtk4.1 (Fedora), then open ThermalPrint again.",
+        "Serve WebKitGTK. Installa libwebkit2gtk-4.1-0 (Ubuntu, Debian) o webkit2gtk4.1 (Fedora), poi riapri ThermalPrint.",
     ),
 ];
 
@@ -26006,83 +25916,39 @@ const ID: &[(&str, &str)] = &[
         "Cetak label pengembalian Amazon, atau letakkan kode QR-nya di label ukuran apa pun",
     ),
     ("Amazon return", "Pengembalian Amazon"),
-    (
-        "1. Get the label or QR code from Amazon",
-        "1. Ambil label atau kode QR dari Amazon",
-    ),
     ("Amazon store", "Toko Amazon"),
-    ("Open my Amazon orders", "Buka pesanan Amazon saya"),
     ("Open Amazon in ThermalPrint", "Buka Amazon di ThermalPrint"),
     ("Use this return", "Gunakan pengembalian ini"),
+    ("Get the return", "Ambil pengembalian"),
+    ("Check the label", "Periksa label"),
+    ("Print and stick it on", "Cetak dan tempel"),
+    ("Open Amazon and sign in.", "Buka Amazon dan masuk."),
+    (
+        "Open the return that shows its QR code.",
+        "Buka pengembalian yang menampilkan kode QR-nya.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Tekan Gunakan pengembalian ini. ThermalPrint membaca seluruh halaman untuk Anda.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Anda sendiri yang masuk ke Amazon. ThermalPrint tidak pernah membaca kata sandi Anda.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Pilih file yang sudah Anda unduh. ThermalPrint menyesuaikannya dengan kertas Anda.",
+    ),
+    ("Next return", "Pengembalian berikutnya"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Terkirim ke printer. Tempelkan label pada produk ini, lalu tekan Pengembalian berikutnya.",
+    ),
     ("Sign out and forget", "Keluar dan lupakan"),
-    (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Buka pesanan Anda di browser atau di ThermalPrint, masuk ke Amazon di sana, lalu buka pengembalian yang menampilkan kode QR. ThermalPrint menyimpan proses masuknya sendiri di komputer ini sampai Anda menekan Keluar dan lupakan. Aplikasi ini tidak pernah membaca kata sandi Anda, dan hanya membaca halaman yang terbuka saat Anda menekan Gunakan pengembalian ini.",
-    ),
-    (
-        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
-        "Jendela Amazon tidak dapat digunakan. Buka pesanan Anda di browser dan ambil tangkapan layar sebagai gantinya",
-    ),
-    (
-        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
-        "Pesanan Anda terbuka di browser, tempat Anda masuk ke Amazon. Mulai atau buka pengembalian di sana, lalu simpan labelnya, atau simpan atau salin gambar kode QR-nya. ThermalPrint tidak pernah melihat akun Amazon Anda.",
-    ),
-    (
-        "2. What did Amazon give you?",
-        "2. Apa yang diberikan Amazon?",
-    ),
     ("A QR code", "Kode QR"),
-    ("A label to print", "Label untuk dicetak"),
-    (
-        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
-        "Buka PDF atau gambarnya. ThermalPrint menemukan label di halaman dan menyesuaikannya dengan kertas Anda.",
-    ),
-    (
-        "A PDF opens in Import & Convert, and its label prints unchanged.",
-        "PDF dibuka di Impor & Konversi, dan labelnya dicetak tanpa diubah.",
-    ),
-    ("Choose a PDF or picture…", "Pilih PDF atau gambar…"),
     ("PDFs and pictures", "PDF dan gambar"),
     ("All files", "Semua file"),
-    ("Take a screenshot", "Ambil tangkapan layar"),
-    (
-        "The screenshot tool could not be used. Take a screenshot yourself, then paste it here",
-        "Alat tangkapan layar tidak dapat digunakan. Ambil tangkapan layar sendiri, lalu tempel di sini",
-    ),
-    ("What to capture", "Apa yang perlu ditangkap"),
-    (
-        "Open the return page in your browser, click Take a screenshot, and select one return: the whole QR code, the product name and the RMA number.",
-        "Buka halaman pengembalian di browser, klik Ambil tangkapan layar, lalu pilih satu pengembalian: seluruh kode QR, nama produk, dan nomor RMA.",
-    ),
-    (
-        "Leave out other products, ads and QR codes. If it does not all fit on the screen, zoom out in your browser.",
-        "Jangan sertakan produk, iklan, dan kode QR lain. Jika tidak semuanya muat di layar, perkecil tampilan browser.",
-    ),
-    (
-        "Paste the return page or QR code here",
-        "Tempel halaman pengembalian atau kode QR di sini",
-    ),
-    (
-        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
-        "Klik di sini atau tekan {keys} untuk menempel gambar yang Anda salin, atau jatuhkan filenya di sini.",
-    ),
-    ("RMA number read", "Nomor RMA terbaca"),
-    ("Product name read", "Nama produk terbaca"),
-    (
-        "Check the details below before you print.",
-        "Periksa detail di bawah sebelum mencetak.",
-    ),
-    (
-        "Type what is missing below, or take the screenshot again with it in the picture.",
-        "Ketik yang belum ada di bawah, atau ambil ulang tangkapan layar yang memuatnya.",
-    ),
-    ("Reading the picture…", "Membaca gambar…"),
     ("Reading the page…", "Membaca halaman…"),
-    ("QR code read", "Kode QR terbaca"),
-    (
-        "3. Add the details and choose the label size",
-        "3. Tambahkan detail dan pilih ukuran label",
-    ),
     ("RMA number", "Nomor RMA"),
     ("Product name", "Nama produk"),
     ("Optional", "Opsional"),
@@ -26096,10 +25962,6 @@ const ID: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Mencetak satu label di {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Dikirim ke printer. Tempel pengembalian berikutnya saat Anda siap.",
     ),
     ("Edit in Label Designer", "Edit di Desainer Label"),
     (
@@ -26116,10 +25978,6 @@ const ID: &[(&str, &str)] = &[
     ),
     ("The picture could not be read", "Gambar tidak dapat dibaca"),
     (
-        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
-        "Belum ada gambar untuk ditempel. Ambil tangkapan layar halaman pengembalian, atau klik kanan kode QR di browser dan pilih Salin gambar, lalu tempel lagi",
-    ),
-    (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
         "Salinan persis kode di gambar Anda. Mengubah isi atau menambahkan logo membuat kode baru.",
     ),
@@ -26134,6 +25992,37 @@ const ID: &[(&str, &str)] = &[
     (
         "The copied QR code is damaged",
         "Kode QR yang disalin rusak",
+    ),
+    ("What did Amazon give you?", "Apa yang diberikan Amazon?"),
+    (
+        "Amazon is open in its own window. Open your return there, then press Use this return.",
+        "Amazon terbuka di jendelanya sendiri. Buka pengembalian Anda di sana, lalu klik Gunakan pengembalian ini.",
+    ),
+    ("A full label (PDF)", "Label lengkap (PDF)"),
+    ("Choose a PDF…", "Pilih PDF…"),
+    (
+        "Check the details and choose the label size",
+        "Periksa detail dan pilih ukuran label",
+    ),
+    (
+        "The Amazon window could not be used. Close it and try again",
+        "Jendela Amazon tidak dapat digunakan. Tutup, lalu coba lagi",
+    ),
+    (
+        "There is more than one QR code here. Scroll to show only the one you want, then try again.",
+        "Ada lebih dari satu kode QR di sini. Gulir hingga hanya kode yang Anda inginkan terlihat, lalu coba lagi.",
+    ),
+    (
+        "There is no QR code on this page. Open the return that shows it, then try again.",
+        "Tidak ada kode QR di halaman ini. Buka pengembalian yang menampilkannya, lalu coba lagi.",
+    ),
+    (
+        "This needs Microsoft Edge WebView2. Install it from Microsoft's website, then open ThermalPrint again.",
+        "Ini memerlukan Microsoft Edge WebView2. Instal dari situs web Microsoft, lalu buka ThermalPrint lagi.",
+    ),
+    (
+        "This needs WebKitGTK. Install libwebkit2gtk-4.1-0 (Ubuntu, Debian) or webkit2gtk4.1 (Fedora), then open ThermalPrint again.",
+        "Ini memerlukan WebKitGTK. Instal libwebkit2gtk-4.1-0 (Ubuntu, Debian) atau webkit2gtk4.1 (Fedora), lalu buka ThermalPrint lagi.",
     ),
 ];
 
