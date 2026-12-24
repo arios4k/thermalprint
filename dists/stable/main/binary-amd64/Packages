@@ -1,17 +1,17 @@
 Package: thermalprint
-Version: 1.5.6-1
+Version: 1.5.7-1
 Architecture: amd64
 Homepage: https://github.com/arios4k/thermalprint
 Maintainer: Alexis Rios-Negron <182820807+arios4k@users.noreply.github.com>
-Installed-Size: 48212
-Depends: cups-client, desktop-file-utils, libc6 (>= 2.35), libstdc++6 (>= 11), poppler-utils, shared-mime-info
+Installed-Size: 47957
+Depends: cups-client, desktop-file-utils, libc6 (>= 2.35), libstdc++6 (>= 11), libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, poppler-utils, shared-mime-info
 Priority: optional
 Section: graphics
-Filename: pool/main/t/thermalprint/thermalprint_1.5.6-1_amd64.deb
-Size: 11974756
-SHA256: 2ef6f09afe539dd937944bfbbf44ff8ad49676400fb1a46bc507fe7725661f5c
-SHA1: 15a8051c9d683be055908f6c4a26fb59399dc48f
-MD5sum: c530629803137fd79494252a3188c298
+Filename: pool/main/t/thermalprint/thermalprint_1.5.7-1_amd64.deb
+Size: 11965468
+SHA256: 2c68968bea50ca8c7e26f268b836db60e2b7395804273f4299e838e83a947f89
+SHA1: d230c522b879589320b3c22427062bc1ec14d2be
+MD5sum: 6c795ebec6480232e48cecd0e5702fc3
 Description: Prepare and print shipping labels on thermal printers
  ThermalPrint imports shipping labels, extracts the printable region, and prints
  through CUPS. It also includes a custom thermal label designer with real
