@@ -1,6 +1,15 @@
 //! Guided setup and review actions share the existing Print Center and print pipeline.
 use super::*;
 
+/// A Wayland window can only be minimized; the dock brings it back.
+fn hide_command(window_can_hide: bool) -> egui::ViewportCommand {
+    if window_can_hide {
+        egui::ViewportCommand::Visible(false)
+    } else {
+        egui::ViewportCommand::Minimized(true)
+    }
+}
+
 impl ThermalPrint {
     pub(super) fn show_window(&mut self, ctx: &egui::Context) {
         self.background_startup.cancel();
@@ -12,7 +21,7 @@ impl ThermalPrint {
 
     /// Hide the window and keep running in the tray, as background printing asks.
     pub(super) fn hide_to_tray(&mut self, ctx: &egui::Context) {
-        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+        ctx.send_viewport_cmd(hide_command(self.window_can_hide));
         self.background_hidden = true;
     }
 
@@ -144,8 +153,7 @@ impl ThermalPrint {
         {
             crate::background::StartupAction::Hide => {
                 tracing::info!("Background startup: hiding the window after tray initialization");
-                self.background_hidden = true;
-                ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+                self.hide_to_tray(ctx);
             }
             crate::background::StartupAction::Show => {
                 tracing::warn!(
@@ -202,6 +210,9 @@ impl ThermalPrint {
                         }
                     }
                 }
+            }
+            if self.settings.background_printing && !self.window_can_hide {
+                ui.label(crate::i18n::tr("On this desktop, X minimizes the window, and the dock brings it back. Restart ThermalPrint so it can hide in the tray instead, if the desktop allows it."));
             }
             ui.label(crate::i18n::tr("The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake."));
             let mut startup = self.settings.start_at_login;
@@ -1035,5 +1046,16 @@ impl ThermalPrint {
                 entry, &printer,
             )?))
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_window_that_cannot_hide_is_minimized() {
+        assert_eq!(hide_command(true), egui::ViewportCommand::Visible(false));
+        assert_eq!(hide_command(false), egui::ViewportCommand::Minimized(true));
     }
 }

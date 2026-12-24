@@ -76,6 +76,36 @@ fn acquire_in(dir: PathBuf, launch: &Launch) -> Result<Option<File>> {
     }
 }
 
+/// Wayland has no way to hide a window and bring it back, so background printing runs
+/// through XWayland there. Without it, `hide_to_tray` minimizes the window instead.
+#[cfg(target_os = "linux")]
+pub fn prefers_x11() -> bool {
+    let set = |name| std::env::var_os(name).is_some_and(|value| !value.is_empty());
+    needs_x11(
+        crate::settings::Settings::load().background_printing,
+        set("WAYLAND_DISPLAY") || set("WAYLAND_SOCKET"),
+        || x11rb::connect(None).is_ok(),
+    )
+}
+
+#[cfg(target_os = "linux")]
+fn needs_x11(background_printing: bool, wayland: bool, x11_works: impl FnOnce() -> bool) -> bool {
+    // winit cannot fall back to Wayland after X11 fails, so check the connection first.
+    background_printing && wayland && x11_works()
+}
+
+/// Whether the window can be hidden and shown again, which Wayland does not allow.
+#[cfg(target_os = "linux")]
+pub fn window_can_hide(cc: &eframe::CreationContext<'_>) -> bool {
+    use winit::raw_window_handle::{HasDisplayHandle, RawDisplayHandle};
+    !cc.display_handle()
+        .is_ok_and(|display| matches!(display.as_raw(), RawDisplayHandle::Wayland(_)))
+}
+#[cfg(not(target_os = "linux"))]
+pub fn window_can_hide(_: &eframe::CreationContext<'_>) -> bool {
+    true
+}
+
 #[derive(Debug, PartialEq)]
 pub enum StartupAction {
     Wait,
@@ -451,6 +481,15 @@ mod tests {
             Startup::new(false).poll_at(Duration::from_secs(1), true, true),
             StartupAction::Wait
         );
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn background_printing_uses_x11_on_wayland_only_when_it_works() {
+        assert!(needs_x11(true, true, || true));
+        assert!(!needs_x11(true, true, || false));
+        assert!(!needs_x11(false, true, || true));
+        assert!(!needs_x11(true, false, || true));
     }
 
     #[test]

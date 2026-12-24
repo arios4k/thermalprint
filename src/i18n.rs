@@ -260,6 +260,10 @@ const ES: &[(&str, &str)] = &[
         "Seguir ejecutándose al cerrar la ventana",
     ),
     (
+        "On this desktop, X minimizes the window, and the dock brings it back. Restart ThermalPrint so it can hide in the tray instead, if the desktop allows it.",
+        "En este escritorio, la X minimiza la ventana y puede recuperarla desde el dock. Reinicie ThermalPrint para que se oculte en la bandeja, si el escritorio lo permite.",
+    ),
+    (
         "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
         "El menú de la bandeja permite abrir ThermalPrint, pausar la impresión automática o salir. El equipo debe estar activo.",
     ),
@@ -4481,6 +4485,10 @@ const DE: &[(&str, &str)] = &[
         "Nach dem Schließen des Fensters weiterlaufen",
     ),
     (
+        "On this desktop, X minimizes the window, and the dock brings it back. Restart ThermalPrint so it can hide in the tray instead, if the desktop allows it.",
+        "Auf diesem Desktop minimiert X das Fenster, und das Dock holt es zurück. Starten Sie ThermalPrint neu, damit es sich stattdessen im Infobereich verbirgt, sofern der Desktop das zulässt.",
+    ),
+    (
         "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
         "Über das Infobereich-Menü können Sie ThermalPrint öffnen, den automatischen Druck pausieren oder beenden. Der Computer muss eingeschaltet sein.",
     ),
@@ -8622,6 +8630,10 @@ const FR: &[(&str, &str)] = &[
     (
         "Keep running when the window is closed",
         "Continuer après la fermeture de la fenêtre",
+    ),
+    (
+        "On this desktop, X minimizes the window, and the dock brings it back. Restart ThermalPrint so it can hide in the tray instead, if the desktop allows it.",
+        "Sur ce bureau, X réduit la fenêtre et le dock permet de la rouvrir. Redémarrez ThermalPrint pour qu’il se masque dans la zone de notification, si le bureau le permet.",
     ),
     (
         "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
@@ -12852,6 +12864,10 @@ const PT: &[(&str, &str)] = &[
         "Continuar em execução ao fechar a janela",
     ),
     (
+        "On this desktop, X minimizes the window, and the dock brings it back. Restart ThermalPrint so it can hide in the tray instead, if the desktop allows it.",
+        "Nesta área de trabalho, o X minimiza a janela, e o dock a traz de volta. Reinicie o ThermalPrint para que ele se oculte na bandeja, se a área de trabalho permitir.",
+    ),
+    (
         "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
         "O menu da bandeja abre o ThermalPrint, pausa a impressão automática ou encerra o aplicativo. O computador precisa estar ligado e ativo.",
     ),
@@ -17033,6 +17049,10 @@ const IT: &[(&str, &str)] = &[
     (
         "Keep running when the window is closed",
         "Continua l’esecuzione quando la finestra è chiusa",
+    ),
+    (
+        "On this desktop, X minimizes the window, and the dock brings it back. Restart ThermalPrint so it can hide in the tray instead, if the desktop allows it.",
+        "Su questo desktop, la X riduce a icona la finestra e il dock la riapre. Riavvia ThermalPrint perché si nasconda nell’area di notifica, se il desktop lo consente.",
     ),
     (
         "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",
@@ -21258,6 +21278,10 @@ const ID: &[(&str, &str)] = &[
     (
         "Keep running when the window is closed",
         "Tetap berjalan saat jendela ditutup",
+    ),
+    (
+        "On this desktop, X minimizes the window, and the dock brings it back. Restart ThermalPrint so it can hide in the tray instead, if the desktop allows it.",
+        "Di desktop ini, X meminimalkan jendela, dan dock menampilkannya kembali. Mulai ulang ThermalPrint agar dapat disembunyikan di baki, jika desktop mengizinkannya.",
     ),
     (
         "The tray menu opens ThermalPrint, pauses automatic printing, or quits. Your computer must be awake.",

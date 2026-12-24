@@ -4411,7 +4411,7 @@ dependencies = [
 
 [[package]]
 name = "thermalprint"
-version = "1.5.6"
+version = "1.5.7"
 dependencies = [
  "anyhow",
  "arboard",
@@ -4452,6 +4452,7 @@ dependencies = [
  "windows",
  "windows-sys 0.61.2",
  "winit",
+ "x11rb",
  "zbus",
 ]
 
