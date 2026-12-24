@@ -2955,15 +2955,15 @@ impl Designer {
                     ))
                     .accessible_name(crate::i18n::tr("Copies of this label to print"));
                 ui.label(crate::i18n::tr("Copies"));
-                ui.separator();
+                ui.add(egui::Separator::default().spacing(0.));
                 // The menus at the left come first: where these two names would push them out of
                 // view, their icons and tooltips still say what the buttons do.
                 let menus_width = egui::Id::unique("designer-toolbar-menus-width");
                 let menus = ui.data(|d| d.get_temp::<f32>(menus_width)).unwrap_or_default();
-                let room = ui.available_width() - menus - ui.spacing().item_spacing.x * 2.;
+                let room = ui.available_width() - menus - ui.spacing().item_spacing.x;
                 let width = |name| icon_action_width(ui, crate::i18n::tr(name));
-                let (ask, give_back) = if width("Ask AI") + width("Return") <= room {
-                    ("Ask AI", "Return")
+                let (ask, give_back) = if width("Ask AI") + width("Returns") <= room {
+                    ("Ask AI", "Returns")
                 } else if width("Ask AI") + width("") <= room {
                     ("Ask AI", "")
                 } else {
@@ -3001,7 +3001,7 @@ impl Designer {
                 // One row that scrolls sideways rather than wrapping: a wrapped row in this
                 // panel makes it as tall as the window and squeezes out the canvas.
                 let row = ui.spacing().interact_size.y + 8.0;
-                let shown = egui::ScrollArea::horizontal()
+                egui::ScrollArea::horizontal()
                     .id_salt("designer-toolbar-scroll")
                     .max_height(row)
                     .show(ui, |ui| {
@@ -3227,10 +3227,11 @@ impl Designer {
                     ui.checkbox(&mut self.focus_canvas, crate::i18n::tr("Focus canvas"))
                         .on_hover_text(crate::i18n::tr("Hide navigation and properties to expand the canvas"));
                 });
+                let used = ui.cursor().left() - ui.max_rect().left();
+                ui.data_mut(|d| d.insert_temp(menus_width, used));
                     },
                 );
                     });
-                ui.data_mut(|d| d.insert_temp(menus_width, shown.content_size.x));
             });
         });
         self.batch_window(&ctx, settings, printers);

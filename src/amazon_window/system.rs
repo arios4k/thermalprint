@@ -7,7 +7,10 @@ use std::{
     io::{Read, Write},
     os::{
         fd::{AsFd, OwnedFd},
-        unix::fs::{DirBuilderExt, PermissionsExt},
+        unix::{
+            ffi::{OsStrExt, OsStringExt},
+            fs::{DirBuilderExt, PermissionsExt},
+        },
     },
     path::{Path, PathBuf},
     process::{Command, Stdio},
@@ -27,27 +30,45 @@ pub fn available() -> bool {
     })
 }
 
-pub fn take(site: &str) -> Result<Option<DynamicImage>> {
+pub fn take(site: &str) -> Result<Option<Chosen>> {
     let mut child = Command::new(std::env::current_exe()?)
         .args([OPTION, site])
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .spawn()?;
-    let mut picture = Vec::new();
+    let mut answer = Vec::new();
     let read = child
         .stdout
         .take()
         .context("no pipe")?
-        .read_to_end(&mut picture);
+        .read_to_end(&mut answer);
     let status = child.wait()?;
     read?;
     if !status.success() {
         anyhow::bail!("the window ended with {status}");
     }
-    if picture.is_empty() {
+    if answer.is_empty() {
         return Ok(None);
     }
-    Ok(Some(image::load_from_memory(&picture)?))
+    // A path is absolute, so it cannot be mistaken for a picture.
+    if answer[0] == b'/' {
+        return Ok(Some(Chosen::File(std::ffi::OsString::from_vec(answer).into())));
+    }
+    Ok(Some(Chosen::Picture(image::load_from_memory(&answer)?)))
+}
+
+/// Where a downloaded label goes: a new file, never outside the folder.
+fn download_path(folder: &Path, suggested: &str) -> PathBuf {
+    let stem = Path::new(suggested)
+        .file_stem()
+        .map_or("Amazon return label".into(), |stem| stem.to_string_lossy());
+    let mut path = folder.join(format!("{stem}.pdf"));
+    let mut count = 1;
+    while path.exists() {
+        count += 1;
+        path = folder.join(format!("{stem} ({count}).pdf"));
+    }
+    path
 }
 
 /// Where the window keeps its sign-in, readable only by this person.
@@ -88,6 +109,8 @@ macro_rules! functions {
 }
 functions! {
     g_set_prgname: fn(*const c_char);
+    g_filename_to_uri: fn(*const c_char, *const c_char, *mut c_void) -> *mut c_char;
+    g_free: fn(*mut c_char);
     g_signal_connect_data: fn(Object, *const c_char, *const c_void, *mut c_void, *const c_void, c_int) -> u64;
     gtk_init_check: fn(*mut c_int, *mut c_void) -> c_int;
     gtk_main: fn();
@@ -117,6 +140,10 @@ functions! {
     webkit_web_view_load_request: fn(Object, Object);
     webkit_web_view_get_uri: fn(Object) -> *const c_char;
     webkit_web_view_go_back: fn(Object);
+    webkit_response_policy_decision_get_response: fn(Object) -> Object;
+    webkit_uri_response_get_mime_type: fn(Object) -> *const c_char;
+    webkit_policy_decision_download: fn(Object);
+    webkit_download_set_destination: fn(Object, *const c_char);
     webkit_navigation_action_get_request: fn(Object) -> Object;
     webkit_web_view_get_snapshot: fn(Object, c_int, c_uint, Object, Option<Ready>, *mut c_void);
     webkit_web_view_get_snapshot_finish: fn(Object, Object, *mut Object) -> Object;
@@ -137,6 +164,8 @@ struct Window {
     orders: CString,
     /// The picture, once "Use this return" was pressed.
     picture: Vec<u8>,
+    /// The label that was downloaded.
+    file: Option<PathBuf>,
     failed: bool,
 }
 
@@ -148,7 +177,6 @@ pub fn run(site: &str) -> Result<()> {
     unsafe { dup2(2, 1) };
     let profile = profile()?;
     let folder = |name: &str| -> Result<CString> {
-        use std::os::unix::ffi::OsStrExt;
         Ok(CString::new(profile.join(name).as_os_str().as_bytes())?)
     };
     let text = |text: &str| CString::new(text).unwrap_or_default();
@@ -217,6 +245,7 @@ pub fn run(site: &str) -> Result<()> {
             choose,
             orders,
             picture: Vec::new(),
+            file: None,
             failed: false,
         }));
         let f = &(*state).functions;
@@ -224,6 +253,8 @@ pub fn run(site: &str) -> Result<()> {
             (window, c"destroy", on_close as *const c_void),
             (view, c"notify::uri", on_address as *const c_void),
             (view, c"create", on_new_window as *const c_void),
+            (view, c"decide-policy", on_decide as *const c_void),
+            (context, c"download-started", on_download as *const c_void),
             (back, c"clicked", on_back as *const c_void),
             (forget, c"clicked", on_forget as *const c_void),
             (choose, c"clicked", on_choose as *const c_void),
@@ -236,7 +267,11 @@ pub fn run(site: &str) -> Result<()> {
         if (*state).failed {
             anyhow::bail!("no picture could be taken");
         }
-        std::fs::File::from(pipe).write_all(&(*state).picture)?;
+        let answer = match &(*state).file {
+            Some(file) => file.as_os_str().as_bytes(),
+            None => (*state).picture.as_slice(),
+        };
+        std::fs::File::from(pipe).write_all(answer)?;
     }
     Ok(())
 }
@@ -245,7 +280,11 @@ pub fn run(site: &str) -> Result<()> {
 // `g_signal_connect_data`, which is never freed.
 
 unsafe extern "C" fn on_close(_: Object, window: *mut Window) {
-    unsafe { ((*window).functions.gtk_main_quit)() }
+    unsafe {
+        // A download that was still running is not a label yet.
+        (*window).file = None;
+        ((*window).functions.gtk_main_quit)();
+    }
 }
 
 unsafe extern "C" fn on_address(view: Object, _: Object, window: *mut Window) {
@@ -266,6 +305,72 @@ unsafe extern "C" fn on_new_window(view: Object, action: Object, window: *mut Wi
         (f.webkit_web_view_load_request)(view, (f.webkit_navigation_action_get_request)(action));
     }
     null_mut()
+}
+
+/// Download a PDF, which is a finished label, instead of showing it.
+unsafe extern "C" fn on_decide(
+    _: Object,
+    decision: Object,
+    kind: c_int,
+    window: *mut Window,
+) -> c_int {
+    const RESPONSE: c_int = 2;
+    if kind != RESPONSE {
+        return 0;
+    }
+    unsafe {
+        let f = &(*window).functions;
+        let response = (f.webkit_response_policy_decision_get_response)(decision);
+        let kind = (f.webkit_uri_response_get_mime_type)(response);
+        if kind.is_null() || CStr::from_ptr(kind) != c"application/pdf" {
+            return 0;
+        }
+        (f.webkit_policy_decision_download)(decision);
+    }
+    1
+}
+
+unsafe extern "C" fn on_download(_: Object, download: Object, window: *mut Window) {
+    unsafe {
+        let f = &(*window).functions;
+        for (signal, handler) in [
+            (c"decide-destination", on_destination as *const c_void),
+            (c"failed", on_download_failed as *const c_void),
+            (c"finished", on_downloaded as *const c_void),
+        ] {
+            (f.g_signal_connect_data)(download, signal.as_ptr(), handler, window.cast(), null(), 0);
+        }
+    }
+}
+
+unsafe extern "C" fn on_destination(
+    download: Object,
+    suggested: *const c_char,
+    window: *mut Window,
+) -> c_int {
+    unsafe {
+        let Some(dirs) = directories::UserDirs::new() else {
+            return 0;
+        };
+        let folder = dirs.download_dir().unwrap_or(dirs.home_dir());
+        let path = download_path(folder, &CStr::from_ptr(suggested).to_string_lossy());
+        let f = &(*window).functions;
+        let name = CString::new(path.as_os_str().as_bytes()).unwrap_or_default();
+        let uri = (f.g_filename_to_uri)(name.as_ptr(), null(), null_mut());
+        (f.webkit_download_set_destination)(download, uri);
+        (f.g_free)(uri);
+        (*window).file = Some(path);
+    }
+    1
+}
+
+unsafe extern "C" fn on_download_failed(_: Object, _: Object, window: *mut Window) {
+    unsafe { (*window).failed = true }
+}
+
+/// Also called after a failure.
+unsafe extern "C" fn on_downloaded(_: Object, window: *mut Window) {
+    unsafe { ((*window).functions.gtk_main_quit)() }
 }
 
 unsafe extern "C" fn on_back(_: Object, window: *mut Window) {
@@ -349,6 +454,17 @@ mod tests {
         std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
         private_folder(&dir).unwrap();
         assert_eq!(mode(), 0o700);
+    }
+
+    #[test]
+    fn a_downloaded_label_is_a_new_pdf_in_its_folder() {
+        let base = tempfile::tempdir().unwrap();
+        let named = |suggested: &str| download_path(base.path(), suggested);
+        assert_eq!(named("../../label.pdf"), base.path().join("label.pdf"));
+        assert_eq!(named("print"), base.path().join("print.pdf"));
+        assert_eq!(named(""), base.path().join("Amazon return label.pdf"));
+        std::fs::write(named("label.pdf"), "").unwrap();
+        assert_eq!(named("label.pdf"), base.path().join("label (2).pdf"));
     }
 
     #[test]

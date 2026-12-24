@@ -1,22 +1,32 @@
 //! Amazon's website in a window of its own, for "Return an item to Amazon".
 //!
 //! The person signs in and opens the return there. Only when they press "Use this return"
-//! is a picture taken of the page as shown, which is then read like any other screenshot.
+//! is a picture taken of the page as shown, which is then read like any other screenshot. A
+//! PDF label they download there is saved in Downloads and handed over instead.
 //! ThermalPrint never reads the page itself, what is typed in it, or the sign-in.
 //!
 //! The window is a process of its own: GTK needs a main thread to itself, and a problem in
-//! a web page cannot take the open label with it. The picture comes back through a pipe, so
-//! no file is left behind.
+//! a web page cannot take the open label with it. The picture, or the path of the PDF, comes
+//! back through a pipe, so the picture is never a file.
 use anyhow::{Context, Result};
 use image::DynamicImage;
+use std::path::PathBuf;
+
+/// What the person chose in the window.
+pub enum Chosen {
+    /// The page as it was shown.
+    Picture(DynamicImage),
+    /// A label they downloaded.
+    File(PathBuf),
+}
 
 /// Whether this system can show the window.
 pub fn available() -> bool {
     system::available()
 }
 
-/// Open the window and wait for the picture. `None` when it was closed without choosing.
-pub fn take(site: &str) -> Result<Option<DynamicImage>> {
+/// Open the window and wait for the choice. `None` when it was closed without choosing.
+pub fn take(site: &str) -> Result<Option<Chosen>> {
     system::take(site).context(crate::i18n::tr(
         "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
     ))
@@ -57,7 +67,7 @@ mod system {
     pub fn available() -> bool {
         false
     }
-    pub fn take(_site: &str) -> Result<Option<DynamicImage>> {
+    pub fn take(_site: &str) -> Result<Option<Chosen>> {
         anyhow::bail!("not available on this system")
     }
     pub fn run(_site: &str) -> Result<()> {

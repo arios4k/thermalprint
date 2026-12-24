@@ -30,7 +30,7 @@ The macOS edition checks for a newer version at most once a day. It asks GitHub 
 
 From version 1.6.0, **Open Amazon in ThermalPrint** can show Amazon's website in a window of its own, so the user can open a return. It connects to Amazon, and to the services Amazon's pages use, only after the user presses that button; Amazon's own privacy policy applies there. The user signs in and browses; ThermalPrint does not browse by itself, read the contents of the pages, or read or store the password.
 
-Only when the user presses **Use this return** does ThermalPrint take a picture of the visible part of the page. The picture is read on the user's computer, is not saved to a file, and is not sent anywhere. The QR code, RMA number and product name found in it are placed on the label.
+Only when the user presses **Use this return** does ThermalPrint take a picture of the visible part of the page. The picture is read on the user's computer, is not saved to a file, and is not sent anywhere. The QR code, RMA number and product name found in it are placed on the label. A return label that the user downloads as a PDF there is saved in the Downloads folder and opened in ThermalPrint.
 
 Cookies and other website data, which keep the user signed in to Amazon, are stored on the computer in a folder that only the user's own account can open (`~/.local/share/thermalprint/amazon`). They stay until the user presses **Sign out and forget** or deletes that folder. When returns are opened in the user's browser instead, ThermalPrint has no access to the Amazon account.
 

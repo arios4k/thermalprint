@@ -2,7 +2,7 @@
 //! label it gives you, or put its QR code on a label with the return number and product.
 use super::*;
 use crate::{
-    amazon_window,
+    amazon_window::{self, Chosen},
     design::QrCopy,
     i18n::tr,
     return_label::{self, AMAZON_SITES},
@@ -43,10 +43,11 @@ pub(super) struct ReturnForm {
     /// The file window, open on its own thread so the app keeps responding.
     choosing: Option<mpsc::Receiver<Option<PathBuf>>>,
     /// A screenshot being taken; it holds nothing when it was cancelled.
-    capturing: Option<mpsc::Receiver<anyhow::Result<Option<image::DynamicImage>>>>,
+    capturing: Option<mpsc::Receiver<anyhow::Result<Option<Chosen>>>>,
     /// The picture comes from the Amazon window, which is open.
     in_amazon: bool,
     paste_keys: ai_files::PasteKeys,
+    pasted_file: Option<PathBuf>,
     error: Option<String>,
     number: String,
     product: String,
@@ -176,12 +177,16 @@ impl Designer {
         self.return_form.is_some()
     }
 
-    /// Use a file: a label goes to Import & Convert, a picture is searched for its QR code.
+    /// Use a file: a picture is searched for its QR code. A PDF is Amazon's finished label, so it
+    /// goes to Import & Convert, which prints it as it is.
     pub(crate) fn return_read(&mut self, ctx: &egui::Context, path: PathBuf) {
         let Some(form) = &mut self.return_form else {
             return;
         };
-        if form.qr {
+        let pdf = path
+            .extension()
+            .is_some_and(|ending| ending.eq_ignore_ascii_case("pdf"));
+        if form.qr && !pdf {
             form.read(ctx, move || read_file(&path));
         } else {
             self.show_import_request = Some(path);
@@ -304,6 +309,13 @@ impl Designer {
                                 form.choose(ctx);
                             }
                         });
+                        if form.copy.is_none() {
+                            ui.label(
+                                RichText::new(tr("A PDF opens in Import & Convert, and its label prints unchanged."))
+                                    .small()
+                                    .weak(),
+                            );
+                        }
                         if let Some(error) = &form.error {
                             ui.colored_label(ui.visuals().error_fg_color, error);
                         }
@@ -407,10 +419,11 @@ impl Designer {
             self.request_action(PendingAction::Return(Box::new(doc)));
             return;
         }
+        let file = chosen.or(form.pasted_file.take());
         if open {
             self.return_form = Some(form);
         }
-        if let Some(path) = chosen {
+        if let Some(path) = file {
             self.return_read(ctx, path);
         }
     }
@@ -495,9 +508,10 @@ impl ReturnForm {
                     self.capturing = None;
                     self.in_amazon = false;
                     match result {
-                        Ok(Ok(Some(picture))) => self.read_picture(ctx, picture),
+                        Ok(Ok(Some(Chosen::Picture(picture)))) => self.read_picture(ctx, picture),
+                        Ok(Ok(Some(Chosen::File(path)))) => self.pasted_file = Some(path),
                         Ok(Err(error)) => {
-                            tracing::warn!("Cannot take a screenshot: {error:#}");
+                            tracing::warn!("Cannot get the return: {error:#}");
                             // The cause is technical; the message says what to do instead.
                             self.error = Some(error.to_string());
                         }
@@ -546,7 +560,7 @@ impl ReturnForm {
                 // Give the desktop time to finish hiding it.
                 std::thread::sleep(std::time::Duration::from_millis(500));
             }
-            let _ = tx.send(crate::screenshot::take());
+            let _ = tx.send(crate::screenshot::take().map(|picture| picture.map(Chosen::Picture)));
             if window_can_hide {
                 ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
                 ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
@@ -752,7 +766,7 @@ impl ReturnForm {
     /// Use the picture, or the copied picture file, on the clipboard.
     fn paste(&mut self, ctx: &egui::Context) {
         if let Some(path) = ai_files::copied_files().and_then(|files| files.into_iter().next()) {
-            self.read(ctx, move || read_file(&path));
+            self.pasted_file = Some(path);
             return;
         }
         let image = arboard::Clipboard::new()
@@ -972,48 +986,24 @@ fn print_target(
     Ok((settings, printer.clone()))
 }
 
-/// Find the QR code and the return's details in a picture or PDF file.
+/// Find the QR code and the return's details in a picture file.
 fn read_file(path: &std::path::Path) -> Read {
-    let first = match crate::document::load(path, 0) {
-        Ok(page) => page,
-        Err(error) => {
-            return Read {
-                view: None,
-                copy: Err(error),
-                details: None,
-            };
-        }
-    };
-    let (count, mut image) = (first.count.min(5), first.image);
-    let mut copy = crate::qr_reader::read(&image);
-    // Amazon's page saved as a PDF can have the code on a later page.
-    for index in 1..count {
-        if copy.is_ok() {
-            break;
-        }
-        if let Ok(page) = crate::document::load(path, index)
-            && let Ok(found) = crate::qr_reader::read(&page.image)
-        {
-            (image, copy) = (page.image, Ok(found));
-        }
+    match crate::document::load(path, 0) {
+        Ok(page) => read_image(&page.image),
+        Err(error) => Read {
+            view: None,
+            copy: Err(error),
+            details: None,
+        },
     }
-    finish_read(&image, copy, return_page::pdf_lines(path))
 }
 
 fn read_image(image: &image::RgbImage) -> Read {
-    finish_read(image, crate::qr_reader::read(image), None)
-}
-
-/// Add the details from the page's own text or, without any, from the picture.
-fn finish_read(
-    image: &image::RgbImage,
-    copy: anyhow::Result<QrCopy>,
-    text: Option<Vec<String>>,
-) -> Read {
+    let copy = crate::qr_reader::read(image);
     let longest = image.width().max(image.height()).max(1);
     let side = |length: u32| (length * VIEW.min(longest) / longest).max(1);
     let details = copy.as_ref().ok().and_then(|copy| {
-        let lines = text.or_else(|| return_page::picture_lines(image));
+        let lines = return_page::picture_lines(image);
         // The code itself can hold the number even when no words could be read.
         let found = return_page::find(lines.as_deref().unwrap_or_default(), &copy.text);
         (lines.is_some() || found != Details::default()).then_some(found)
@@ -1117,7 +1107,14 @@ mod tests {
         // A label to print goes to Import & Convert instead.
         designer.return_form.as_mut().unwrap().qr = false;
         designer.return_read(&ctx, path.clone());
-        assert_eq!(designer.show_import_request, Some(path));
+        assert_eq!(designer.show_import_request.take(), Some(path));
+        assert!(!designer.return_takes_files());
+
+        // So does a PDF, even when a QR code was expected.
+        let pdf = folder.path().join("Return label.PDF");
+        designer.open_return();
+        designer.return_read(&ctx, pdf.clone());
+        assert_eq!(designer.show_import_request, Some(pdf));
         assert!(!designer.return_takes_files());
     }
 
