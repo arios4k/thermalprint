@@ -4437,11 +4437,20 @@ const ES: &[(&str, &str)] = &[
     ),
     ("Amazon store", "Tienda de Amazon"),
     ("Open my Amazon orders", "Abrir mis pedidos de Amazon"),
-    ("Open Amazon in ThermalPrint", "Abrir Amazon en ThermalPrint"),
+    (
+        "Open Amazon in ThermalPrint",
+        "Abrir Amazon en ThermalPrint",
+    ),
     ("Use this return", "Usar esta devolución"),
     ("Sign out and forget", "Cerrar sesión y olvidar"),
-    ("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.", "Abre tus pedidos en el navegador o en ThermalPrint, inicia sesión en Amazon allí y abre la devolución que muestra el código QR. ThermalPrint guarda su propia sesión en este equipo hasta que pulses Cerrar sesión y olvidar. Nunca lee tu contraseña y solo toma una imagen de la página cuando pulsas Usar esta devolución."),
-    ("The Amazon window could not be used. Open your orders in your browser and take a screenshot instead", "No se pudo usar la ventana de Amazon. Abre tus pedidos en el navegador y haz una captura de pantalla"),
+    (
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.",
+        "Abre tus pedidos en el navegador o en ThermalPrint, inicia sesión en Amazon allí y abre la devolución que muestra el código QR. ThermalPrint guarda su propia sesión en este equipo hasta que pulses Cerrar sesión y olvidar. Nunca lee tu contraseña y solo toma una imagen de la página cuando pulsas Usar esta devolución.",
+    ),
+    (
+        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
+        "No se pudo usar la ventana de Amazon. Abre tus pedidos en el navegador y haz una captura de pantalla",
+    ),
     (
         "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
         "Tus pedidos se abren en el navegador, donde inicias sesión en Amazon. Inicia o abre allí la devolución y guarda la etiqueta, o guarda o copia una imagen del código QR. ThermalPrint nunca ve tu cuenta de Amazon.",
@@ -8713,11 +8722,20 @@ const DE: &[(&str, &str)] = &[
     ),
     ("Amazon store", "Amazon-Shop"),
     ("Open my Amazon orders", "Meine Amazon-Bestellungen öffnen"),
-    ("Open Amazon in ThermalPrint", "Amazon in ThermalPrint öffnen"),
+    (
+        "Open Amazon in ThermalPrint",
+        "Amazon in ThermalPrint öffnen",
+    ),
     ("Use this return", "Diese Rücksendung verwenden"),
     ("Sign out and forget", "Abmelden und vergessen"),
-    ("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.", "Öffne deine Bestellungen im Browser oder in ThermalPrint, melde dich dort bei Amazon an und öffne die Rücksendung, die den QR-Code zeigt. ThermalPrint behält seine eigene Anmeldung auf diesem Computer, bis du auf Abmelden und vergessen klickst. Es liest nie dein Passwort und nimmt nur dann ein Bild der Seite auf, wenn du auf Diese Rücksendung verwenden klickst."),
-    ("The Amazon window could not be used. Open your orders in your browser and take a screenshot instead", "Das Amazon-Fenster konnte nicht verwendet werden. Öffne deine Bestellungen im Browser und mache stattdessen einen Screenshot"),
+    (
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.",
+        "Öffne deine Bestellungen im Browser oder in ThermalPrint, melde dich dort bei Amazon an und öffne die Rücksendung, die den QR-Code zeigt. ThermalPrint behält seine eigene Anmeldung auf diesem Computer, bis du auf Abmelden und vergessen klickst. Es liest nie dein Passwort und nimmt nur dann ein Bild der Seite auf, wenn du auf Diese Rücksendung verwenden klickst.",
+    ),
+    (
+        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
+        "Das Amazon-Fenster konnte nicht verwendet werden. Öffne deine Bestellungen im Browser und mache stattdessen einen Screenshot",
+    ),
     (
         "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
         "Ihre Bestellungen öffnen sich im Browser, wo Sie sich bei Amazon anmelden. Starten oder öffnen Sie dort die Rücksendung und speichern Sie das Etikett, oder speichern oder kopieren Sie ein Bild des QR-Codes. ThermalPrint sieht Ihr Amazon-Konto nie.",
@@ -13076,11 +13094,20 @@ const FR: &[(&str, &str)] = &[
     ),
     ("Amazon store", "Boutique Amazon"),
     ("Open my Amazon orders", "Ouvrir mes commandes Amazon"),
-    ("Open Amazon in ThermalPrint", "Ouvrir Amazon dans ThermalPrint"),
+    (
+        "Open Amazon in ThermalPrint",
+        "Ouvrir Amazon dans ThermalPrint",
+    ),
     ("Use this return", "Utiliser ce retour"),
     ("Sign out and forget", "Se déconnecter et oublier"),
-    ("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.", "Ouvrez vos commandes dans votre navigateur ou dans ThermalPrint, connectez-vous à Amazon et ouvrez le retour qui affiche le code QR. ThermalPrint garde sa propre connexion sur cet ordinateur jusqu'à ce que vous cliquiez sur Se déconnecter et oublier. Il ne lit jamais votre mot de passe et ne prend une image de la page que lorsque vous cliquez sur Utiliser ce retour."),
-    ("The Amazon window could not be used. Open your orders in your browser and take a screenshot instead", "La fenêtre Amazon n'a pas pu être utilisée. Ouvrez vos commandes dans votre navigateur et faites plutôt une capture d'écran"),
+    (
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.",
+        "Ouvrez vos commandes dans votre navigateur ou dans ThermalPrint, connectez-vous à Amazon et ouvrez le retour qui affiche le code QR. ThermalPrint garde sa propre connexion sur cet ordinateur jusqu'à ce que vous cliquiez sur Se déconnecter et oublier. Il ne lit jamais votre mot de passe et ne prend une image de la page que lorsque vous cliquez sur Utiliser ce retour.",
+    ),
+    (
+        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
+        "La fenêtre Amazon n'a pas pu être utilisée. Ouvrez vos commandes dans votre navigateur et faites plutôt une capture d'écran",
+    ),
     (
         "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
         "Vos commandes s'ouvrent dans votre navigateur, où vous vous connectez à Amazon. Lancez ou ouvrez-y le retour, puis enregistrez l'étiquette, ou enregistrez ou copiez une image du QR code. ThermalPrint ne voit jamais votre compte Amazon.",
@@ -17398,11 +17425,20 @@ const PT: &[(&str, &str)] = &[
     ),
     ("Amazon store", "Loja da Amazon"),
     ("Open my Amazon orders", "Abrir meus pedidos da Amazon"),
-    ("Open Amazon in ThermalPrint", "Abrir a Amazon no ThermalPrint"),
+    (
+        "Open Amazon in ThermalPrint",
+        "Abrir a Amazon no ThermalPrint",
+    ),
     ("Use this return", "Usar esta devolução"),
     ("Sign out and forget", "Sair e esquecer"),
-    ("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.", "Abra seus pedidos no navegador ou no ThermalPrint, entre na Amazon por lá e abra a devolução que mostra o código QR. O ThermalPrint guarda o próprio acesso neste computador até você clicar em Sair e esquecer. Ele nunca lê sua senha e só captura uma imagem da página quando você clica em Usar esta devolução."),
-    ("The Amazon window could not be used. Open your orders in your browser and take a screenshot instead", "Não foi possível usar a janela da Amazon. Abra seus pedidos no navegador e faça uma captura de tela"),
+    (
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.",
+        "Abra seus pedidos no navegador ou no ThermalPrint, entre na Amazon por lá e abra a devolução que mostra o código QR. O ThermalPrint guarda o próprio acesso neste computador até você clicar em Sair e esquecer. Ele nunca lê sua senha e só captura uma imagem da página quando você clica em Usar esta devolução.",
+    ),
+    (
+        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
+        "Não foi possível usar a janela da Amazon. Abra seus pedidos no navegador e faça uma captura de tela",
+    ),
     (
         "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
         "Seus pedidos abrem no navegador, onde você entra na Amazon. Inicie ou abra a devolução lá e salve a etiqueta, ou salve ou copie uma imagem do código QR. O ThermalPrint nunca vê sua conta da Amazon.",
@@ -21765,8 +21801,14 @@ const IT: &[(&str, &str)] = &[
     ("Open Amazon in ThermalPrint", "Apri Amazon in ThermalPrint"),
     ("Use this return", "Usa questo reso"),
     ("Sign out and forget", "Esci e dimentica"),
-    ("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.", "Apri i tuoi ordini nel browser o in ThermalPrint, accedi ad Amazon e apri il reso che mostra il codice QR. ThermalPrint conserva il proprio accesso su questo computer finché non premi Esci e dimentica. Non legge mai la tua password e acquisisce un'immagine della pagina solo quando premi Usa questo reso."),
-    ("The Amazon window could not be used. Open your orders in your browser and take a screenshot instead", "Non è stato possibile usare la finestra di Amazon. Apri i tuoi ordini nel browser e fai uno screenshot"),
+    (
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.",
+        "Apri i tuoi ordini nel browser o in ThermalPrint, accedi ad Amazon e apri il reso che mostra il codice QR. ThermalPrint conserva il proprio accesso su questo computer finché non premi Esci e dimentica. Non legge mai la tua password e acquisisce un'immagine della pagina solo quando premi Usa questo reso.",
+    ),
+    (
+        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
+        "Non è stato possibile usare la finestra di Amazon. Apri i tuoi ordini nel browser e fai uno screenshot",
+    ),
     (
         "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
         "I tuoi ordini si aprono nel browser, dove accedi ad Amazon. Avvia o apri lì il reso, poi salva l'etichetta, oppure salva o copia un'immagine del codice QR. ThermalPrint non vede mai il tuo account Amazon.",
@@ -25948,8 +25990,14 @@ const ID: &[(&str, &str)] = &[
     ("Open Amazon in ThermalPrint", "Buka Amazon di ThermalPrint"),
     ("Use this return", "Gunakan pengembalian ini"),
     ("Sign out and forget", "Keluar dan lupakan"),
-    ("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.", "Buka pesanan Anda di browser atau di ThermalPrint, masuk ke Amazon di sana, lalu buka pengembalian yang menampilkan kode QR. ThermalPrint menyimpan proses masuknya sendiri di komputer ini sampai Anda menekan Keluar dan lupakan. Aplikasi ini tidak pernah membaca kata sandi Anda, dan hanya mengambil gambar halaman saat Anda menekan Gunakan pengembalian ini."),
-    ("The Amazon window could not be used. Open your orders in your browser and take a screenshot instead", "Jendela Amazon tidak dapat digunakan. Buka pesanan Anda di browser dan ambil tangkapan layar sebagai gantinya"),
+    (
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.",
+        "Buka pesanan Anda di browser atau di ThermalPrint, masuk ke Amazon di sana, lalu buka pengembalian yang menampilkan kode QR. ThermalPrint menyimpan proses masuknya sendiri di komputer ini sampai Anda menekan Keluar dan lupakan. Aplikasi ini tidak pernah membaca kata sandi Anda, dan hanya mengambil gambar halaman saat Anda menekan Gunakan pengembalian ini.",
+    ),
+    (
+        "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
+        "Jendela Amazon tidak dapat digunakan. Buka pesanan Anda di browser dan ambil tangkapan layar sebagai gantinya",
+    ),
     (
         "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
         "Pesanan Anda terbuka di browser, tempat Anda masuk ke Amazon. Mulai atau buka pengembalian di sana, lalu simpan labelnya, atau simpan atau salin gambar kode QR-nya. ThermalPrint tidak pernah melihat akun Amazon Anda.",
