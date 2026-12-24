@@ -192,7 +192,7 @@ impl Designer {
                 }
             });
             if form.amazon.is_some() {
-                waiting(ui, tr(IN_AMAZON));
+                in_amazon(ui);
             } else if amazon_window::available() {
                 let note =
                     tr("You sign in to Amazon yourself. ThermalPrint never reads your password.");
@@ -288,7 +288,7 @@ impl Designer {
                             return;
                         }
                         if form.amazon.is_some() {
-                            waiting(ui, tr(IN_AMAZON));
+                            in_amazon(ui);
                         }
                         ui.label(
                             RichText::new(tr("Check the details and choose the label size")).strong(),
@@ -668,6 +668,17 @@ const MISSING: &str = if cfg!(windows) {
 /// Shown while the person looks for the return.
 const IN_AMAZON: &str =
     "Amazon is open in its own window. Open your return there, then press Use this return.";
+
+/// Holds still, unlike [`waiting`]: this can stay for minutes, and a spinner would keep the app
+/// drawing while Amazon's page needs the processor.
+fn in_amazon(ui: &mut egui::Ui) {
+    let accent = crate::ui::theme::accent(ui.visuals());
+    ui.horizontal(|ui| {
+        let (rect, _) = ui.allocate_exact_size(Vec2::splat(20.), Sense::hover());
+        paint_tool_icon_scaled(ui.painter(), rect.center(), accent, "Info", 1.);
+        ui.add(egui::Label::new(tr(IN_AMAZON)).wrap());
+    });
+}
 
 fn waiting(ui: &mut egui::Ui, text: &str) {
     ui.horizontal(|ui| {

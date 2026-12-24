@@ -10,13 +10,15 @@ use std::{
     sync::mpsc,
 };
 use webview2_com::{
-    CallDevToolsProtocolMethodCompletedHandler, ClearBrowsingDataCompletedHandler,
-    CoreWebView2EnvironmentOptions, CreateCoreWebView2ControllerCompletedHandler,
-    CreateCoreWebView2EnvironmentCompletedHandler, DevToolsProtocolEventReceivedEventHandler,
+    CallDevToolsProtocolMethodCompletedHandler, CapturePreviewCompletedHandler,
+    ClearBrowsingDataCompletedHandler, CoreWebView2EnvironmentOptions,
+    CreateCoreWebView2ControllerCompletedHandler, CreateCoreWebView2EnvironmentCompletedHandler,
+    DevToolsProtocolEventReceivedEventHandler,
     Microsoft::Web::WebView2::Win32::{
-        CreateCoreWebView2EnvironmentWithOptions, GetAvailableCoreWebView2BrowserVersionString,
-        ICoreWebView2, ICoreWebView2_13, ICoreWebView2Controller, ICoreWebView2Environment,
-        ICoreWebView2EnvironmentOptions, ICoreWebView2Profile2,
+        COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG, CreateCoreWebView2EnvironmentWithOptions,
+        GetAvailableCoreWebView2BrowserVersionString, ICoreWebView2, ICoreWebView2_13,
+        ICoreWebView2Controller, ICoreWebView2Environment, ICoreWebView2EnvironmentOptions,
+        ICoreWebView2Profile2,
     },
     NavigationCompletedEventHandler, NewWindowRequestedEventHandler, SourceChangedEventHandler,
     WebMessageReceivedEventHandler, take_pwstr,
@@ -29,7 +31,7 @@ use windows::{
         },
         Graphics::Gdi::{GetStockObject, HBRUSH, UpdateWindow, WHITE_BRUSH},
         System::{
-            Com::{COINIT_APARTMENTTHREADED, CoInitializeEx},
+            Com::{COINIT_APARTMENTTHREADED, CoInitializeEx, STREAM_SEEK_SET},
             LibraryLoader::GetModuleHandleW,
         },
         UI::{
@@ -37,18 +39,24 @@ use windows::{
                 DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2, GetDpiForSystem, GetDpiForWindow,
                 SetProcessDpiAwarenessContext,
             },
+            Shell::SHCreateMemStream,
             WindowsAndMessaging::{
                 CW_USEDEFAULT, CreateIconFromResourceEx, CreateWindowExW, DefWindowProcW,
                 DispatchMessageW, GetClientRect, GetMessageW, GetSystemMetrics, IDC_ARROW,
-                LR_DEFAULTCOLOR, LoadCursorW, MSG, PostQuitMessage, RegisterClassW, SM_CXSCREEN,
-                SM_CYSCREEN, SW_HIDE, SW_SHOWNORMAL, SWP_NOACTIVATE, SWP_NOZORDER,
-                SetForegroundWindow, SetWindowPos, ShowWindow, TranslateMessage, WINDOW_EX_STYLE,
-                WM_DESTROY, WM_DPICHANGED, WM_SETFOCUS, WM_SIZE, WNDCLASSW, WS_OVERLAPPEDWINDOW,
+                KillTimer, LR_DEFAULTCOLOR, LoadCursorW, MSG, PostQuitMessage, RegisterClassW,
+                SM_CXSCREEN, SM_CYSCREEN, SW_HIDE, SW_SHOWNORMAL, SWP_NOACTIVATE, SWP_NOZORDER,
+                SetForegroundWindow, SetTimer, SetWindowPos, ShowWindow, TranslateMessage,
+                WINDOW_EX_STYLE, WM_DESTROY, WM_DPICHANGED, WM_SETFOCUS, WM_SIZE, WM_TIMER,
+                WNDCLASSW, WS_OVERLAPPEDWINDOW,
             },
         },
     },
     core::{HSTRING, Interface, PCWSTR, PWSTR, w},
 };
+
+/// How long Edge gets for a picture, in milliseconds, before the other way is tried.
+const PICTURE_TIME: u32 = 5000;
+const PICTURE_TIMER: usize = 1;
 
 /// The height of the bar, before the screen's scale.
 const BAR: i32 = 48;
@@ -74,6 +82,10 @@ struct Window {
     busy: Cell<bool>,
     /// The page's words, once "Use this return" was pressed.
     words: RefCell<Vec<u8>>,
+    /// Which picture is being taken, so that a late one is not used.
+    picture: Cell<usize>,
+    /// Both ways to take it were tried.
+    second: Cell<bool>,
 }
 
 thread_local! {
@@ -106,20 +118,26 @@ pub fn run(site: &str) -> Result<()> {
             page: OnceCell::new(),
             busy: Cell::new(false),
             words: RefCell::default(),
+            picture: Cell::new(0),
+            second: Cell::new(false),
         });
         WINDOW.with(|cell| {
             let _ = cell.set(window.clone());
         });
+        // Shown before Edge starts: a view made in a hidden window may never draw.
+        let _ = ShowWindow(handle, SW_SHOWNORMAL);
+        let _ = SetForegroundWindow(handle);
         let environment = new_environment()?;
         let bar = new_controller(&environment, handle)?;
         let page = new_controller(&environment, handle)?;
         let _ = window.bar.set(bar);
         let _ = window.page.set(page);
         window.arrange();
+        for part in [window.bar.get(), window.page.get()].into_iter().flatten() {
+            part.SetIsVisible(true)?;
+        }
         window.connect()?;
-        let _ = ShowWindow(handle, SW_SHOWNORMAL);
         let _ = UpdateWindow(handle);
-        let _ = SetForegroundWindow(handle);
         let mut message = MSG::default();
         while GetMessageW(&mut message, None, 0, 0).as_bool() {
             let _ = TranslateMessage(&message);
@@ -258,6 +276,10 @@ unsafe extern "system" fn on_message(
                     SWP_NOZORDER | SWP_NOACTIVATE,
                 );
                 window.arrange();
+            }
+            (WM_TIMER, Some(window)) => {
+                let _ = KillTimer(Some(handle), PICTURE_TIMER);
+                window.pictured(window.picture.get(), Err(anyhow::anyhow!("no answer")));
             }
             // Closed without choosing: the program ends and sends nothing.
             (WM_DESTROY, _) => PostQuitMessage(0),
@@ -447,8 +469,8 @@ impl Window {
                         .map_err(anyhow::Error::from)
                         .and_then(|()| Ok(serde_json::from_str(&answer)?));
                     if test_page().is_some() {
-                        let how = if answer.is_ok() { "answered" } else { "failed" };
-                        eprintln!("{method} {how}");
+                        let answer = format!("{answer:?}");
+                        eprintln!("{method}: {}", answer.chars().take(200).collect::<String>());
                     }
                     then(window, answer);
                 }
@@ -550,28 +572,85 @@ impl Window {
         });
     }
 
-    /// Take the picture and end, or go on when the code is not in it.
+    /// Take the picture and end, or go on when the code is not in it. When Edge does not give
+    /// it in one way, the other way is tried, so that the person never waits for nothing.
     fn take_picture(self: &Rc<Self>) {
-        let png = json!({"format": "png"});
-        self.call("Page.captureScreenshot", &png, |window, answer| {
-            let picture = answer.and_then(|answer| {
-                let data = answer["data"].as_str().context("no picture")?;
-                Ok(base64::engine::general_purpose::STANDARD.decode(data)?)
+        let number = self.picture.get() + 1;
+        self.picture.set(number);
+        unsafe { SetTimer(Some(self.handle), PICTURE_TIMER, PICTURE_TIME, None) };
+        if self.second.get() {
+            let png = json!({"format": "png"});
+            self.call("Page.captureScreenshot", &png, move |window, answer| {
+                let picture = answer.and_then(|answer| {
+                    let data = answer["data"].as_str().context("no picture")?;
+                    Ok(base64::engine::general_purpose::STANDARD.decode(data)?)
+                });
+                window.pictured(number, picture);
             });
-            let picture = match picture {
-                Ok(picture) => picture,
-                Err(error) => fail(&error),
-            };
-            let words = window.words.borrow().clone();
-            match next(&words, &picture) {
-                Next::Done => window.finish(&super::answer(None, &words, &picture)),
-                Next::Further(state) => window.read_page(state),
-                Next::Stay(why) => {
-                    window.busy.set(false);
-                    window.show(why);
-                }
+        } else if let Err(error) = unsafe { self.preview(number) } {
+            self.pictured(number, Err(error));
+        }
+    }
+
+    unsafe fn preview(self: &Rc<Self>, number: usize) -> Result<()> {
+        unsafe {
+            let stream = SHCreateMemStream(None).context("no memory")?;
+            let (window, written) = (self.clone(), stream.clone());
+            let done = CapturePreviewCompletedHandler::create(Box::new(move |result| {
+                let picture = result.map_err(anyhow::Error::from).and_then(|()| {
+                    written.Seek(0, STREAM_SEEK_SET, None)?;
+                    let (mut picture, mut part) = (Vec::new(), vec![0_u8; 1 << 16]);
+                    loop {
+                        let mut length = 0;
+                        written
+                            .Read(
+                                part.as_mut_ptr().cast(),
+                                part.len() as u32,
+                                Some(&mut length),
+                            )
+                            .ok()?;
+                        if length == 0 {
+                            return Ok(picture);
+                        }
+                        picture.extend_from_slice(&part[..length as usize]);
+                    }
+                });
+                window.pictured(number, picture);
+                Ok(())
+            }));
+            self.view()?.CapturePreview(
+                COREWEBVIEW2_CAPTURE_PREVIEW_IMAGE_FORMAT_PNG,
+                &stream,
+                &done,
+            )?;
+        }
+        Ok(())
+    }
+
+    /// Use picture `number`, unless another one was started since.
+    fn pictured(self: &Rc<Self>, number: usize, picture: Result<Vec<u8>>) {
+        if number != self.picture.get() {
+            return;
+        }
+        self.picture.set(number + 1);
+        let _ = unsafe { KillTimer(Some(self.handle), PICTURE_TIMER) };
+        if test_page().is_some() {
+            eprintln!("Picture: {:?}", picture.as_ref().map(Vec::len));
+        }
+        let picture = match picture {
+            Ok(picture) => picture,
+            Err(_) if !self.second.replace(true) => return self.take_picture(),
+            Err(error) => fail(&error),
+        };
+        let words = self.words.borrow().clone();
+        match next(&words, &picture) {
+            Next::Done => self.finish(&super::answer(None, &words, &picture)),
+            Next::Further(state) => self.read_page(state),
+            Next::Stay(why) => {
+                self.busy.set(false);
+                self.show(why);
             }
-        });
+        }
     }
 
     fn finish(&self, answer: &[u8]) {
