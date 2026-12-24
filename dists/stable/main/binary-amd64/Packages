@@ -1,18 +1,18 @@
 Package: thermalprint
-Version: 1.6.0-1
+Version: 1.6.1-1
 Architecture: amd64
 Homepage: https://github.com/arios4k/thermalprint
 Maintainer: Alexis Rios-Negron <182820807+arios4k@users.noreply.github.com>
-Installed-Size: 48055
-Depends: cups-client, desktop-file-utils, libc6 (>= 2.35), libstdc++6 (>= 11), libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, poppler-utils, shared-mime-info
-Recommends: tesseract-ocr, libwebkit2gtk-4.1-0
+Installed-Size: 48145
+Depends: cups-client, desktop-file-utils, libc6 (>= 2.35), libstdc++6 (>= 11), libwebkit2gtk-4.1-0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, poppler-utils, shared-mime-info
+Recommends: tesseract-ocr
 Priority: optional
 Section: graphics
-Filename: pool/main/t/thermalprint/thermalprint_1.6.0-1_amd64.deb
-Size: 12054520
-SHA256: 290ee0f06a99ef54cf22ffa691ae1387f58250efdd407437206306134f4a62f6
-SHA1: 3abc173ea2a3c69c8d433d8b165013acc37768c0
-MD5sum: 91c4ec4f2086725b1c1e59886b1081cb
+Filename: pool/main/t/thermalprint/thermalprint_1.6.1-1_amd64.deb
+Size: 12005564
+SHA256: 1d9ba495a041d128773ebf92b851cb64400a5a39ab4b13e7be12c376efc4639e
+SHA1: 38c3f3f823b5ba1eb9f58422074bb29143941cdd
+MD5sum: 347688e1eda9f94631522f6f78033703
 Description: Prepare and print shipping labels on thermal printers
  ThermalPrint imports shipping labels, extracts the printable region, and prints
  through CUPS. It also includes a custom thermal label designer with real
