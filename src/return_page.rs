@@ -3,7 +3,6 @@
 //! The words come from the PDF itself or from Tesseract, and pages differ, so these are
 //! suggestions for the user to check. Anything uncertain is left empty.
 use image::{RgbImage, imageops};
-use std::path::Path;
 
 /// Headings of the return number, longest first so that all of the heading is skipped.
 const NUMBER_HEADINGS: [&str; 11] = [
@@ -119,21 +118,6 @@ pub fn picture_lines(image: &RgbImage) -> Option<Vec<String>> {
     let path = dir.path().join("page.png");
     gray.save(&path).ok()?;
     crate::ship_to::ocr_lines(&path, "3")
-}
-
-/// The text of a PDF file that has any, line by line.
-pub fn pdf_lines(path: &Path) -> Option<Vec<String>> {
-    if !path
-        .extension()
-        .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
-    {
-        return None;
-    }
-    let lines = crate::document::pdf_text(path, 5).ok()?;
-    lines
-        .iter()
-        .any(|line| !line.trim().is_empty())
-        .then_some(lines)
 }
 
 /// Find the details in the page's lines. `code` is the text of its QR code, which is exact

@@ -4421,7 +4421,7 @@ const ES: &[(&str, &str)] = &[
         "Listo. Compré USPS Ground Advantage por 5.40 USD (seguimiento 9400111899223344556677). La etiqueta está guardada y te espera en Importar y convertir, para que la revises y la imprimas cuando quieras.",
     ),
     ("Return an item to Amazon", "Devolver un artículo a Amazon"),
-    ("Return", "Devolver"),
+    ("Returns", "Devoluciones"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Imprime la etiqueta de devolución o pon el código QR de Amazon en una etiqueta que se ajuste a tu papel.",
@@ -4447,6 +4447,10 @@ const ES: &[(&str, &str)] = &[
     (
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Abre el PDF o la imagen. ThermalPrint encuentra la etiqueta en la página y la ajusta a tu papel.",
+    ),
+    (
+        "A PDF opens in Import & Convert, and its label prints unchanged.",
+        "Un PDF se abre en Importar y convertir y su etiqueta se imprime sin cambios.",
     ),
     ("Choose a PDF or picture…", "Elegir un PDF o una imagen…"),
     ("PDFs and pictures", "PDF e imágenes"),
@@ -8692,7 +8696,7 @@ const DE: &[(&str, &str)] = &[
         "Erledigt. Ich habe USPS Ground Advantage für 5.40 USD gekauft (Sendungsnummer 9400111899223344556677). Das Etikett ist gespeichert und wartet unter Importieren, damit Sie es prüfen und drucken können, wann Sie möchten.",
     ),
     ("Return an item to Amazon", "Artikel an Amazon zurücksenden"),
-    ("Return", "Retoure"),
+    ("Returns", "Retouren"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Drucken Sie das Rücksendeetikett oder setzen Sie den QR-Code von Amazon auf ein Etikett, das zu Ihrem Papier passt.",
@@ -8721,6 +8725,10 @@ const DE: &[(&str, &str)] = &[
     (
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Öffnen Sie die PDF-Datei oder das Bild. ThermalPrint findet das Etikett auf der Seite und passt es an Ihr Papier an.",
+    ),
+    (
+        "A PDF opens in Import & Convert, and its label prints unchanged.",
+        "Ein PDF öffnet sich unter „Importieren“, und sein Etikett wird unverändert gedruckt.",
     ),
     ("Choose a PDF or picture…", "PDF oder Bild auswählen…"),
     ("PDFs and pictures", "PDFs und Bilder"),
@@ -13050,7 +13058,7 @@ const FR: &[(&str, &str)] = &[
         "C'est fait. J'ai acheté USPS Ground Advantage pour 5.40 USD (suivi 9400111899223344556677). L'étiquette est enregistrée et vous attend dans Importer et convertir : vérifiez-la et imprimez-la quand vous voulez.",
     ),
     ("Return an item to Amazon", "Retourner un article à Amazon"),
-    ("Return", "Retour"),
+    ("Returns", "Retours"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Imprimez l'étiquette de retour, ou placez le QR code d'Amazon sur une étiquette adaptée à votre papier.",
@@ -13079,6 +13087,10 @@ const FR: &[(&str, &str)] = &[
     (
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Ouvrez le PDF ou l'image. ThermalPrint trouve l'étiquette sur la page et l'adapte à votre papier.",
+    ),
+    (
+        "A PDF opens in Import & Convert, and its label prints unchanged.",
+        "Un PDF s'ouvre dans Importer et convertir, et son étiquette s'imprime sans modification.",
     ),
     ("Choose a PDF or picture…", "Choisir un PDF ou une image…"),
     ("PDFs and pictures", "PDF et images"),
@@ -17367,7 +17379,7 @@ const PT: &[(&str, &str)] = &[
         "Pronto. Comprei USPS Ground Advantage por 5.40 USD (rastreio 9400111899223344556677). A etiqueta está salva e esperando em Importar e converter, para você conferir e imprimir quando quiser.",
     ),
     ("Return an item to Amazon", "Devolver um item à Amazon"),
-    ("Return", "Devolver"),
+    ("Returns", "Devoluções"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Imprima a etiqueta de devolução ou coloque o código QR da Amazon em uma etiqueta que caiba no seu papel.",
@@ -17396,6 +17408,10 @@ const PT: &[(&str, &str)] = &[
     (
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Abra o PDF ou a imagem. O ThermalPrint encontra a etiqueta na página e a ajusta ao seu papel.",
+    ),
+    (
+        "A PDF opens in Import & Convert, and its label prints unchanged.",
+        "Um PDF abre em Importar e converter, e a etiqueta é impressa sem alterações.",
     ),
     ("Choose a PDF or picture…", "Escolher um PDF ou uma imagem…"),
     ("PDFs and pictures", "PDFs e imagens"),
@@ -21726,7 +21742,7 @@ const IT: &[(&str, &str)] = &[
         "Return an item to Amazon",
         "Restituisci un articolo ad Amazon",
     ),
-    ("Return", "Reso"),
+    ("Returns", "Resi"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Stampa l'etichetta di reso o metti il codice QR di Amazon su un'etichetta adatta alla tua carta.",
@@ -21755,6 +21771,10 @@ const IT: &[(&str, &str)] = &[
     (
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Apri il PDF o l'immagine. ThermalPrint trova l'etichetta nella pagina e la adatta alla tua carta.",
+    ),
+    (
+        "A PDF opens in Import & Convert, and its label prints unchanged.",
+        "Un PDF si apre in Importa e converti e la sua etichetta viene stampata senza modifiche.",
     ),
     ("Choose a PDF or picture…", "Scegli un PDF o un'immagine…"),
     ("PDFs and pictures", "PDF e immagini"),
@@ -25904,7 +25924,7 @@ const ID: &[(&str, &str)] = &[
         "Selesai. Saya membeli USPS Ground Advantage seharga 5.40 USD (pelacakan 9400111899223344556677). Label sudah disimpan dan menunggu di Impor & Konversi, jadi Anda bisa memeriksanya dan mencetaknya kapan saja.",
     ),
     ("Return an item to Amazon", "Kembalikan barang ke Amazon"),
-    ("Return", "Retur"),
+    ("Returns", "Retur"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Cetak label pengembalian, atau letakkan kode QR Amazon di label yang pas dengan kertas Anda.",
@@ -25933,6 +25953,10 @@ const ID: &[(&str, &str)] = &[
     (
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Buka PDF atau gambarnya. ThermalPrint menemukan label di halaman dan menyesuaikannya dengan kertas Anda.",
+    ),
+    (
+        "A PDF opens in Import & Convert, and its label prints unchanged.",
+        "PDF dibuka di Impor & Konversi, dan labelnya dicetak tanpa diubah.",
     ),
     ("Choose a PDF or picture…", "Pilih PDF atau gambar…"),
     ("PDFs and pictures", "PDF dan gambar"),
