@@ -36,6 +36,93 @@ summary: Buka label PDF dan gambar, potong instruksi, periksa hasilnya, dan ceta
   <li>Jika file menggunakan jenis barcode yang belum dapat digambar ThermalPrint, atau format tersimpan (<code>^DF</code> dan <code>^XF</code>), sebuah pesan memberitahukannya dan tidak ada yang ditambahkan. Cetak label tersebut dari PDF kurir sebagai gantinya.</li>
 </ul>
 <div class="callout note"><p>Label yang dibuka dari ZPL dicetak sebagai gambar pada resolusi printer Anda, sehingga berfungsi di printer apa pun. Pindai label pertama sebelum mencetak batch besar.</p></div>
+<h2 id="amazon-return">Kembalikan barang ke Amazon</h2>
+<p>ThermalPrint mencetak apa yang Amazon berikan untuk pengembalian: label pengembalian yang sudah jadi, atau kode QR pada label ukuran apa pun dengan nomor RMA dan nama produk di sampingnya. Ini berfungsi dari Beranda dan dari tombol <strong>Retur</strong> (dengan logo Amazon) di bagian atas Desainer Label. ThermalPrint tidak berafiliasi dengan Amazon.</p>
+
+<h3 id="amazon-return-why">Mengapa mencetaknya daripada menunjukkan ponsel?</h3>
+<ul>
+  <li><strong>Beberapa produk: masing-masing membawa kodenya sendiri.</strong> Setiap pengembalian punya kode QR sendiri. Di ponsel, Anda harus menemukan yang benar untuk setiap barang di konter, dan mudah sekali menunjukkan yang salah. Dengan label, Anda mencocokkannya sekali saja, di rumah.</li>
+  <li><strong>Anda bisa melihat mana yang mana.</strong> Label menunjukkan nama produk dan nomor RMA di samping kode.</li>
+  <li><strong>Tanpa ponsel di konter.</strong> Tanpa masuk akun, mencari email, sinyal lemah, baterai habis, atau layar retak.</li>
+  <li><strong>Siapa pun bisa mengantarkannya</strong>, tanpa ponsel atau akun Amazon Anda.</li>
+</ul>
+<p>Contoh: tiga pengembalian, tiga label, masing-masing ditempel pada produknya, diserahkan bersama.</p>
+<table>
+  <tr><th>Di ponsel Anda</th><th>Label tercetak</th></tr>
+  <tr><td>Beberapa produk: Anda mencari satu kode per barang dan menunjukkan layar yang benar setiap kali.</td><td>Setiap produk punya label dan kodenya sendiri, siap diserahkan.</td></tr>
+  <tr><td>Mencocokkan kode dengan produk: mudah menunjukkan yang salah di konter.</td><td>Nama produk dan nomor RMA ada di samping kode.</td></tr>
+  <tr><td>Orang lain yang mengantarkannya: ia perlu ponsel dan akun Amazon Anda.</td><td>Siapa pun bisa mengantarkannya, tanpa ponsel atau akun.</td></tr>
+</table>
+<p>Jujur saja: untuk satu barang, ponsel juga bisa. Simpan kode di ponsel sebagai cadangan, dan ikuti petunjuk Amazon untuk pengembalian itu. Beberapa pengembalian memakai satu kode untuk beberapa barang; maka satu label sudah cukup. Jangan beranggapan semua tempat pengantaran menerima kode tercetak.</p>
+
+<h3 id="amazon-return-quick">Langkah cepat</h3>
+<ol>
+  <li>Klik <strong>Retur</strong> (dengan logo Amazon) di bagian atas Desainer Label, atau <strong>Kembalikan barang ke Amazon</strong> di Beranda. Di jendela sempit tombolnya hanya menampilkan logo.</li>
+  <li>Buka pengembalian Anda di Amazon, dengan salah satu dari dua cara di <a href="#amazon-return-ways">Dua cara mendapatkan pengembalian dari Amazon</a>.</li>
+  <li>Periksa nomor RMA dan nama produk.</li>
+  <li>Pilih ukuran label, misalnya 2 × 1 in.</li>
+  <li>Klik <strong>Cetak</strong>, lalu tempel label pada produk itu.</li>
+</ol>
+
+<h3 id="amazon-return-ways">Dua cara mendapatkan pengembalian dari Amazon</h3>
+<table>
+  <tr><th></th><th>Jendela Amazon</th><th>Browser Anda sendiri</th></tr>
+  <tr><td>Tombol</td><td><strong>Buka Amazon di ThermalPrint</strong></td><td><strong>Buka pesanan Amazon saya</strong></td></tr>
+  <tr><td>Berfungsi di</td><td>Linux</td><td>Linux, Windows, dan Mac</td></tr>
+  <tr><td>Masuk</td><td>Sekali, di jendela itu</td><td>Seperti biasa di browser Anda</td></tr>
+  <tr><td>Lalu klik</td><td><strong>Gunakan pengembalian ini</strong></td><td><strong>Ambil tangkapan layar</strong></td></tr>
+</table>
+
+<h3 id="amazon-window">Cara A: jendela Amazon (Linux)</h3>
+<ol>
+  <li>Pilih toko Amazon Anda, lalu klik <strong>Buka Amazon di ThermalPrint</strong>. Amazon terbuka di jendelanya sendiri.</li>
+  <li>Masuk. Ini terpisah dari browser Anda, jadi perlu dilakukan sekali walau Anda sudah masuk di sana.</li>
+  <li>Buka pengembalian yang menampilkan kode QR. Anda tidak perlu menggulir ke sana. Buka bagian yang masih tertutup. Jika halaman menampilkan beberapa pengembalian, gulir ke yang Anda inginkan.</li>
+  <li>Klik <strong>Gunakan pengembalian ini</strong>. “Membaca halaman…” tampil beberapa detik saat ThermalPrint menggulir halaman. Jendela lalu menutup, dan kode QR, nomor RMA, serta nama produk terisi.</li>
+</ol>
+<p>Proses masuk tetap ada di komputer ini sampai Anda mengklik <strong>Keluar dan lupakan</strong>. ThermalPrint hanya membaca halaman saat Anda mengklik <strong>Gunakan pengembalian ini</strong>, dan tidak pernah membaca kata sandi Anda. Tombolnya hanya tampil jika WebKitGTK terpasang (<code>libwebkit2gtk-4.1-0</code> di Ubuntu dan Debian, <code>webkit2gtk4.1</code> di Fedora), dan tidak tampil di Snap. Tanpanya, gunakan cara B.</p>
+
+<h3 id="amazon-screenshot">Cara B: browser Anda dan tangkapan layar (semua sistem)</h3>
+<ol>
+  <li>Klik <strong>Buka pesanan Amazon saya</strong>. Browser Anda terbuka; masuk dan buka pengembalian dengan kode QR.</li>
+  <li>Kembali ke ThermalPrint dan klik <strong>Ambil tangkapan layar</strong>. ThermalPrint menyingkir dan alat tangkapan layar sistem terbuka.</li>
+  <li>Pilih pengembalian dan konfirmasi. ThermalPrint kembali dengan <strong>✔ Kode QR terbaca</strong>, serta <strong>✔ Nomor RMA terbaca</strong> dan <strong>✔ Nama produk terbaca</strong> jika ditemukan. Membatalkan tidak mengubah apa pun.</li>
+</ol>
+{{figure:amazon-return-paste-id|Jendela pengembalian dengan kode QR, nomor RMA, dan nama produk yang terbaca, pratinjau label, dan gambar bagian yang perlu ditangkap|Jendela pengembalian setelah tangkapan layar: periksa detail, pilih ukuran, lalu cetak.}}
+<h4 id="amazon-capture">Apa yang perlu ditangkap</h4>
+<p>Tangkap seluruh kode QR beserta tepi putih di sekelilingnya, nama produk, dan nomor RMA jika halamannya menampilkannya. Hanya satu pengembalian: jangan sertakan produk, iklan, dan kode QR lain. Jika tidak semuanya muat di layar, perkecil tampilan browser. Gambar di atas menunjukkan contoh yang diberikan aplikasi.</p>
+<p><strong>Cara lain memasukkan gambar:</strong></p>
+<ul>
+  <li>Tempel: salin tangkapan layar, lalu klik kotak <strong>Tempel halaman pengembalian atau kode QR di sini</strong> atau tekan <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> di Mac).</li>
+  <li>Hanya kodenya: klik kanan di browser, pilih <strong>Salin gambar</strong>, lalu tempel. Ketik sisanya.</li>
+  <li>Gambar tersimpan (PNG, JPG, WebP, BMP, TIFF): klik <strong>Pilih PDF atau gambar…</strong>, atau jatuhkan filenya ke jendela.</li>
+</ul>
+<div class="callout note"><p>ThermalPrint tidak menyimpan tangkapan layar, tetapi sistem mungkin menyimpan salinannya (di GNOME, di Gambar › Tangkapan layar). Tangkapan itu bisa menampilkan detail pesanan, jadi hapus jika tidak Anda inginkan. Di Mac, macOS meminta sekali izin Perekaman Layar di Pengaturan Sistem › Privasi &amp; Keamanan.</p></div>
+
+<h3 id="amazon-print">Periksa dan cetak</h3>
+<ol>
+  <li>Bandingkan nomor RMA dan nama produk dengan halaman Amazon; dari gambar bisa terbaca salah. Keduanya opsional dan bisa diketik.</li>
+  <li>Pilih ukuran label di printer Anda. Pratinjau mengikuti setiap perubahan.</li>
+  <li>Klik <strong>Cetak</strong>. Aplikasi mengirim satu label ke printer yang tertera di bawah tombol, lalu menampilkan “Dikirim ke printer. Tempel pengembalian berikutnya saat Anda siap.”.</li>
+  <li>Pindai label pertama dengan ponsel. Tempel rata, jangan sampai melewati tepi atau sambungan.</li>
+</ol>
+{{figure:amazon-return-id|Jendela pengembalian dengan kode, nomor RMA, dan nama produk terisi serta pratinjau label|Jendela pengembalian siap cetak: periksa detail, pilih ukuran, lalu klik Cetak.}}
+<p><strong>Edit di Desainer Label</strong> membuka label di sana sebagai gantinya, tanpa mencetak.</p>
+{{figure:amazon-return-label-id|Label yang dibuka di Desainer Label dengan kode QR, nama produk, dan nomor RMA|Edit di Desainer Label: periksa atau ubah label sebelum mencetaknya.}}
+
+<h3 id="amazon-several">Beberapa pengembalian</h3>
+<p>Selesaikan satu produk sebelum yang berikutnya: ambil pengembalian, periksa, cetak, tempel. Jendela tetap terbuka, dan setiap pengembalian baru menggantikan kode, nomor RMA, dan nama produk sebelumnya.</p>
+
+<h3 id="amazon-pdf">Saat Amazon memberi label PDF</h3>
+<p>Itu label pengiriman yang sudah jadi, jadi ThermalPrint tidak mengubah atau menggambarnya ulang.</p>
+<ul>
+  <li>Di jendela Amazon, klik labelnya: file disimpan di Downloads dan terbuka di Impor &amp; Konversi.</li>
+  <li>Dari browser Anda, unduh labelnya, lalu gunakan <strong>Pilih PDF atau gambar…</strong> atau jatuhkan ke jendela pengembalian. File juga terbuka di Impor &amp; Konversi, baik <strong>Kode QR</strong> maupun <strong>Label untuk dicetak</strong> yang dipilih.</li>
+  <li>Di sana, ThermalPrint menemukan label di halaman dan menyesuaikannya dengan kertas. Gunakan 4 × 6 in: pada 2 × 1 in barcode terlalu kecil untuk dipindai. Label baru dicetak saat Anda mengklik Cetak.</li>
+</ul>
+
+<h3 id="amazon-good-to-know">Perlu diketahui</h3>
+<p>Kodenya adalah salinan persis kode Amazon, dengan semua datanya. Membaca nomor RMA dan nama produk dari tangkapan layar memerlukan Tesseract (disertakan di Snap, direkomendasikan oleh paket deb dan RPM, dipasang terpisah di Windows dan Mac); tanpanya, ketik keduanya. ThermalPrint tidak berafiliasi dengan Amazon.</p>
 
 <h2>Antrean cetak</h2>
 <p>Semua yang Anda tambahkan masuk ke <strong>antrean cetak</strong>. Antrean menampilkan <em>Label 1 dari 3</em> dengan tombol sebelumnya dan berikutnya, deretan <strong>thumbnail</strong> kecil, dan daftar <strong>Label dalam antrean</strong>.</p>

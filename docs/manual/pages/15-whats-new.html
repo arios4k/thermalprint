@@ -1,11 +1,24 @@
 <!--
 title: What's new
 group: Reference
-summary: Changes in versions 0.6.0 to 1.5.7, how they work, and where to read more.
+summary: Changes in versions 0.6.0 to 1.6.0, how they work, and where to read more.
 -->
 <p>This page lists what changed recently and links to the full explanation of each tool. Your version is shown in <strong>☰ → About ThermalPrint</strong>.</p>
+<div class="callout spotlight"><p><strong>New in 1.6.0: return an item to Amazon with a label of any size.</strong> Each product carries its own code, so no phone is needed at the counter. See <a href="import.html#amazon-return-why">Why print it instead of showing your phone?</a></p></div>
 <div class="callout spotlight"><p><strong>New in 1.5.7: X closes the window on Wayland desktops.</strong> With background printing on, X hides ThermalPrint to the tray and Open brings it back, as on X11.</p></div>
 <div class="callout spotlight"><p><strong>New in 1.5.6: paste pictures and documents into the AI chat.</strong> Paste a picture such as a screenshot, or files copied in your file manager, straight into the AI assistant's message box, with a preview card for each one.</p></div>
+
+<h2 id="version-1-6-0">Version 1.6.0</h2>
+<p>Return an item to Amazon with a label of any size. Each product carries its own code, so no phone is needed at the counter. See <a href="import.html#amazon-return-why">Why print it instead of showing your phone?</a> and <a href="import.html#amazon-return">Return an item to Amazon</a>.</p>
+<ul>
+  <li><strong>Returns button.</strong> Click <strong>Returns</strong>, with the Amazon logo, at the top of the Label Designer, or <strong>Return an item to Amazon</strong> on Home. It opens your orders on Amazon in your browser, then prints what Amazon gives you: a return label fitted to your paper, or a QR code on a label with the RMA number and product name.</li>
+  <li><strong>Read the return from a screenshot.</strong> Click <strong>Take a screenshot</strong> and select the return on Amazon's page, or paste or drop a picture of it: ThermalPrint reads the QR code, and with Tesseract installed the RMA number and product name too. Check them, click <strong>Print</strong>, and paste the next one.</li>
+  <li><strong>The Amazon window.</strong> Or click <strong>Open Amazon in ThermalPrint</strong> to sign in to Amazon in a window of its own (needs WebKitGTK). Open the return and click <strong>Use this return</strong>: the window closes and the details are filled in. The sign-in stays on your computer until you click <strong>Sign out and forget</strong>, and ThermalPrint reads only the page that is open, only when you click.</li>
+  <li><strong>PDF return labels.</strong> A PDF return label opens in Import &amp; Convert, which fits it to your paper and prints it unchanged.</li>
+  <li><strong>Capital file endings on Linux.</strong> File windows now also show files whose endings are in capital letters, such as <code>.JPEG</code>.</li>
+  <li><strong>Exact QR copy.</strong> The QR code is an exact copy: ThermalPrint reads it from a saved or pasted picture and redraws it sharp with all of its data, at any label size, down to 2 × 1 in and smaller.</li>
+  <li><strong>Laid out for the label.</strong> The label is laid out for the size you choose, with nothing overlapping, and opens in the Label Designer to check, change and print.</li>
+</ul>
 
 <h2 id="version-1-5-7">Version 1.5.7</h2>
 <p>The X closes the window on Wayland desktops.</p>

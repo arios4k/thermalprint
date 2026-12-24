@@ -36,6 +36,93 @@ summary: Öffnen Sie PDF- und Bildetiketten, schneiden Sie Anweisungen weg, übe
   <li>Verwendet eine Datei einen Barcodetyp, den ThermalPrint noch nicht zeichnen kann, oder gespeicherte Formate (<code>^DF</code> und <code>^XF</code>), weist eine Meldung darauf hin und nichts wird hinzugefügt. Drucken Sie dieses Etikett stattdessen aus dem PDF des Versanddienstleisters.</li>
 </ul>
 <div class="callout note"><p>Ein aus ZPL geöffnetes Etikett wird als Bild in der Auflösung Ihres Druckers gedruckt und funktioniert daher auf jedem Drucker. Scannen Sie das erste Etikett, bevor Sie einen großen Stapel drucken.</p></div>
+<h2 id="amazon-return">Artikel an Amazon zurücksenden</h2>
+<p>ThermalPrint druckt, was Amazon Ihnen für eine Rücksendung gibt: ein fertiges Rücksendeetikett oder einen QR-Code auf einem Etikett beliebiger Größe mit der RMA-Nummer und dem Produktnamen daneben. Das funktioniert über den Startbildschirm und über die Schaltfläche <strong>Retouren</strong> (mit dem Amazon-Logo) oben im Etikettendesigner. ThermalPrint ist nicht mit Amazon verbunden.</p>
+
+<h3 id="amazon-return-why">Warum drucken statt das Telefon zu zeigen?</h3>
+<ul>
+  <li><strong>Mehrere Produkte: Jedes trägt seinen eigenen Code.</strong> Jede Rücksendung hat ihren eigenen QR-Code. Am Telefon müssen Sie am Schalter den richtigen für jeden Artikel finden, und schnell zeigen Sie den falschen. Mit Etiketten ordnen Sie sie einmal zu Hause zu.</li>
+  <li><strong>Sie sehen, was wozu gehört.</strong> Das Etikett zeigt den Produktnamen und die RMA-Nummer neben dem Code.</li>
+  <li><strong>Kein Telefon am Schalter.</strong> Kein Anmelden, keine E-Mail-Suche, kein schwaches Signal, kein leerer Akku und kein gesprungenes Display.</li>
+  <li><strong>Jeder kann sie abgeben</strong>, ohne Ihr Telefon und ohne Ihr Amazon-Konto.</li>
+</ul>
+<p>Beispiel: drei Rücksendungen, drei Etiketten, jedes auf sein Produkt geklebt, zusammen abgegeben.</p>
+<table>
+  <tr><th>Auf dem Telefon</th><th>Gedrucktes Etikett</th></tr>
+  <tr><td>Mehrere Produkte: Sie suchen einen Code pro Artikel und zeigen jedes Mal den richtigen Bildschirm.</td><td>Jedes Produkt hat sein eigenes Etikett und seinen Code, bereit zur Abgabe.</td></tr>
+  <tr><td>Code und Produkt zuordnen: Am Schalter zeigt man leicht den falschen.</td><td>Produktname und RMA-Nummer stehen neben dem Code.</td></tr>
+  <tr><td>Jemand anderes gibt sie ab: Er braucht Ihr Telefon und Ihr Amazon-Konto.</td><td>Jeder kann sie abgeben, ohne Telefon und Konto.</td></tr>
+</table>
+<p>Ganz ehrlich: Für einen einzelnen Artikel geht auch das Telefon. Behalten Sie den Code auf dem Telefon als Sicherung und folgen Sie den Anweisungen von Amazon für diese Rücksendung. Manche Rücksendungen nutzen einen Code für mehrere Artikel; dann reicht ein Etikett. Gehen Sie nicht davon aus, dass jede Abgabestelle einen gedruckten Code annimmt.</p>
+
+<h3 id="amazon-return-quick">Kurze Schritte</h3>
+<ol>
+  <li>Klicken Sie oben im Etikettendesigner auf <strong>Retouren</strong> (mit dem Amazon-Logo) oder auf dem Startbildschirm auf <strong>Artikel an Amazon zurücksenden</strong>. In einem schmalen Fenster zeigt die Schaltfläche nur das Logo.</li>
+  <li>Öffnen Sie Ihre Rücksendung auf Amazon, auf eine der beiden Arten in <a href="#amazon-return-ways">Zwei Wege zur Rücksendung von Amazon</a>.</li>
+  <li>Prüfen Sie die RMA-Nummer und den Produktnamen.</li>
+  <li>Wählen Sie die Etikettengröße, zum Beispiel 2 × 1 in.</li>
+  <li>Klicken Sie auf <strong>Drucken</strong> und kleben Sie das Etikett auf dieses Produkt.</li>
+</ol>
+
+<h3 id="amazon-return-ways">Zwei Wege zur Rücksendung von Amazon</h3>
+<table>
+  <tr><th></th><th>Amazon-Fenster</th><th>Ihr eigener Browser</th></tr>
+  <tr><td>Schaltfläche</td><td><strong>Amazon in ThermalPrint öffnen</strong></td><td><strong>Meine Amazon-Bestellungen öffnen</strong></td></tr>
+  <tr><td>Funktioniert unter</td><td>Linux</td><td>Linux, Windows und Mac</td></tr>
+  <tr><td>Anmelden</td><td>Einmal, in diesem Fenster</td><td>Wie gewohnt in Ihrem Browser</td></tr>
+  <tr><td>Dann klicken</td><td><strong>Diese Rücksendung verwenden</strong></td><td><strong>Screenshot aufnehmen</strong></td></tr>
+</table>
+
+<h3 id="amazon-window">Weg A: das Amazon-Fenster (Linux)</h3>
+<ol>
+  <li>Wählen Sie Ihren Amazon-Shop und klicken Sie auf <strong>Amazon in ThermalPrint öffnen</strong>. Amazon öffnet sich in einem eigenen Fenster.</li>
+  <li>Melden Sie sich an. Das ist getrennt von Ihrem Browser, daher ist es einmal nötig, auch wenn Sie dort angemeldet sind.</li>
+  <li>Öffnen Sie die Rücksendung, die den QR-Code zeigt. Sie müssen nicht dorthin scrollen. Öffnen Sie einen Bereich, der zugeklappt ist. Zeigt die Seite mehrere Rücksendungen, scrollen Sie zu der gewünschten.</li>
+  <li>Klicken Sie auf <strong>Diese Rücksendung verwenden</strong>. „Seite wird gelesen…“ erscheint einige Sekunden, während ThermalPrint die Seite durchscrollt. Dann schließt sich das Fenster, und QR-Code, RMA-Nummer und Produktname sind eingetragen.</li>
+</ol>
+<p>Die Anmeldung bleibt auf diesem Computer, bis Sie auf <strong>Abmelden und vergessen</strong> klicken. ThermalPrint liest die Seite nur, wenn Sie auf <strong>Diese Rücksendung verwenden</strong> klicken, und liest nie Ihr Passwort. Die Schaltfläche erscheint nur, wenn WebKitGTK installiert ist (<code>libwebkit2gtk-4.1-0</code> unter Ubuntu und Debian, <code>webkit2gtk4.1</code> unter Fedora), und erscheint nicht im Snap. Ohne sie verwenden Sie Weg B.</p>
+
+<h3 id="amazon-screenshot">Weg B: Ihr Browser und ein Screenshot (jedes System)</h3>
+<ol>
+  <li>Klicken Sie auf <strong>Meine Amazon-Bestellungen öffnen</strong>. Ihr Browser öffnet sich; melden Sie sich an und öffnen Sie die Rücksendung mit dem QR-Code.</li>
+  <li>Kehren Sie zu ThermalPrint zurück und klicken Sie auf <strong>Screenshot aufnehmen</strong>. ThermalPrint weicht zur Seite und das Screenshot-Werkzeug des Systems öffnet sich.</li>
+  <li>Wählen Sie die Rücksendung aus und bestätigen Sie. ThermalPrint kehrt mit <strong>✔ QR-Code gelesen</strong> zurück und mit <strong>✔ RMA-Nummer gelesen</strong> und <strong>✔ Produktname gelesen</strong>, wenn es sie gefunden hat. Abbrechen ändert nichts.</li>
+</ol>
+{{figure:amazon-return-paste-de|Das Rücksendefenster mit gelesenem QR-Code, RMA-Nummer und Produktnamen, der Etikettenvorschau und der Zeichnung, was aufs Bild gehört|Das Rücksendefenster nach einem Screenshot: Angaben prüfen, Größe wählen und drucken.}}
+<h4 id="amazon-capture">Was aufs Bild gehört</h4>
+<p>Erfassen Sie den ganzen QR-Code mit dem weißen Rand um ihn, den Produktnamen und die RMA-Nummer, wenn die Seite sie zeigt. Nur eine Rücksendung: Lassen Sie andere Produkte, Werbung und andere QR-Codes weg. Passt es nicht auf den Bildschirm, verkleinern Sie die Ansicht im Browser. Das Bild oben zeigt die Zeichnung, die die App gibt.</p>
+<p><strong>Andere Wege für das Bild:</strong></p>
+<ul>
+  <li>Einfügen: Kopieren Sie einen Screenshot, klicken Sie dann auf das Feld <strong>Rücksendeseite oder QR-Code hier einfügen</strong> oder drücken Sie <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> auf einem Mac).</li>
+  <li>Nur der Code: Klicken Sie mit der rechten Maustaste darauf im Browser, wählen Sie <strong>Bild kopieren</strong> und fügen Sie es ein. Tippen Sie den Rest ein.</li>
+  <li>Ein gespeichertes Bild (PNG, JPG, WebP, BMP, TIFF): Klicken Sie auf <strong>PDF oder Bild auswählen…</strong> oder legen Sie die Datei im Fenster ab.</li>
+</ul>
+<div class="callout note"><p>ThermalPrint speichert den Screenshot nicht, aber das System kann eine Kopie behalten (unter GNOME in Bilder › Screenshots). Er kann Bestelldaten zeigen, also löschen Sie ihn, wenn Sie ihn nicht wollen. Auf einem Mac fragt macOS einmal nach der Bildschirmaufnahme unter Systemeinstellungen › Datenschutz &amp; Sicherheit.</p></div>
+
+<h3 id="amazon-print">Prüfen und drucken</h3>
+<ol>
+  <li>Vergleichen Sie RMA-Nummer und Produktnamen mit Amazons Seite; aus einem Bild können sie falsch gelesen werden. Beide sind optional und können getippt werden.</li>
+  <li>Wählen Sie die Größe des Etiketts in Ihrem Drucker. Die Vorschau folgt jeder Änderung.</li>
+  <li>Klicken Sie auf <strong>Drucken</strong>. Es sendet ein Etikett an den unter der Schaltfläche genannten Drucker und zeigt dann „An den Drucker gesendet. Fügen Sie die nächste Rücksendung ein, wenn Sie bereit sind.“.</li>
+  <li>Scannen Sie das erste Etikett mit einem Telefon. Kleben Sie es flach, nicht über eine Kante oder Naht.</li>
+</ol>
+{{figure:amazon-return-de|Das Rücksendefenster mit eingetragenem Code, RMA-Nummer und Produktnamen und der Etikettenvorschau|Das Rücksendefenster druckbereit: Angaben prüfen, Größe wählen und auf Drucken klicken.}}
+<p><strong>Im Etikettendesigner bearbeiten</strong> öffnet das Etikett stattdessen dort, ohne zu drucken.</p>
+{{figure:amazon-return-label-de|Das im Etikettendesigner geöffnete Etikett mit QR-Code, Produktname und RMA-Nummer|Im Etikettendesigner bearbeiten: Prüfen oder ändern Sie das Etikett, bevor Sie es drucken.}}
+
+<h3 id="amazon-several">Mehrere Rücksendungen</h3>
+<p>Erledigen Sie ein Produkt vor dem nächsten: Rücksendung holen, prüfen, drucken, kleben. Das Fenster bleibt offen, und jede neue Rücksendung ersetzt den letzten Code, die RMA-Nummer und den Produktnamen.</p>
+
+<h3 id="amazon-pdf">Wenn Amazon ein PDF-Etikett gibt</h3>
+<p>Es ist ein fertiges Versandetikett, daher ändert oder zeichnet ThermalPrint es nicht neu.</p>
+<ul>
+  <li>Klicken Sie im Amazon-Fenster auf das Etikett: Es wird in Downloads gespeichert und öffnet sich in Importieren &amp; Konvertieren.</li>
+  <li>Laden Sie es aus Ihrem Browser herunter und verwenden Sie dann <strong>PDF oder Bild auswählen…</strong> oder legen Sie es im Rücksendefenster ab. Es öffnet sich ebenfalls in Importieren &amp; Konvertieren, ob <strong>Einen QR-Code</strong> oder <strong>Ein Etikett zum Drucken</strong> ausgewählt ist.</li>
+  <li>Dort findet ThermalPrint das Etikett auf der Seite und passt es an das Papier an. Verwenden Sie 4 × 6 in: Auf 2 × 1 in ist der Barcode zu klein zum Scannen. Gedruckt wird nur, wenn Sie auf Drucken klicken.</li>
+</ul>
+
+<h3 id="amazon-good-to-know">Gut zu wissen</h3>
+<p>Der Code ist eine exakte Kopie von Amazons Code, mit all seinen Daten. Um RMA-Nummer und Produktnamen aus einem Screenshot zu lesen, ist Tesseract nötig (im Snap enthalten, von den deb- und RPM-Paketen empfohlen, unter Windows und Mac separat installiert); ohne es tippen Sie sie ein. ThermalPrint ist nicht mit Amazon verbunden.</p>
 
 <h2>Die Druckwarteschlange</h2>
 <p>Alles, was Sie hinzufügen, wird in die <strong>Druckwarteschlange</strong> aufgenommen. Die Warteschlange zeigt <em>Label 1 von 3</em> mit den Schaltflächen „Zurück“ und „Weiter“, einen Streifen kleiner <strong>Miniaturansichten</strong> und eine Liste <strong>Beschriftungen in der Warteschlange</strong>.</p>

@@ -1,11 +1,24 @@
 <!--
 title: Neuigkeiten
 group: Reference
-summary: Änderungen in den Versionen 0.6.0 bis 1.5.7, wie sie funktionieren und wo Sie mehr lesen können.
+summary: Änderungen in den Versionen 0.6.0 bis 1.6.0, wie sie funktionieren und wo Sie mehr lesen können.
 -->
 <p>Auf dieser Seite werden die letzten Änderungen aufgeführt und Links zu den vollständigen Erläuterungen zu jedem Tool bereitgestellt. Ihre Version wird unter <strong>☰ → Über ThermalPrint</strong> angezeigt.</p>
+<div class="callout spotlight"><p><strong>Neu in 1.6.0: Senden Sie einen Artikel an Amazon zurück, mit einem Etikett beliebiger Größe.</strong> Jedes Produkt trägt seinen eigenen Code, so ist am Schalter kein Telefon nötig. Siehe <a href="import.html#amazon-return-why">Warum drucken statt das Telefon zu zeigen?</a></p></div>
 <div class="callout spotlight"><p><strong>Neu in 1.5.7: Die X schließt das Fenster auf Wayland-Desktops.</strong> Bei aktivem Hintergrunddruck verbirgt X ThermalPrint im Infobereich, und „Öffnen“ holt es zurück, wie unter X11.</p></div>
 <div class="callout spotlight"><p><strong>Neu in 1.5.6: Bilder und Dokumente in den KI-Chat einfügen.</strong> Fügen Sie ein Bild wie einen Screenshot oder im Dateimanager kopierte Dateien direkt in das Nachrichtenfeld des KI-Assistenten ein, mit einer Vorschaukarte für jedes.</p></div>
+
+<h2 id="version-1-6-0">Version 1.6.0</h2>
+<p>Senden Sie einen Artikel an Amazon zurück, mit einem Etikett beliebiger Größe. Jedes Produkt trägt seinen eigenen Code, so ist am Schalter kein Telefon nötig. Siehe <a href="import.html#amazon-return-why">Warum drucken statt das Telefon zu zeigen?</a> und <a href="import.html#amazon-return">Artikel an Amazon zurücksenden</a>.</p>
+<ul>
+  <li><strong>Schaltfläche Retouren.</strong> Klicken Sie oben im Etikettendesigner auf <strong>Retouren</strong> mit dem Amazon-Logo oder auf dem Startbildschirm auf <strong>Artikel an Amazon zurücksenden</strong>. Sie öffnet Ihre Amazon-Bestellungen im Browser und druckt dann, was Amazon Ihnen gibt: ein Rücksendeetikett, angepasst an Ihr Papier, oder einen QR-Code auf einem Etikett mit RMA-Nummer und Produktname.</li>
+  <li><strong>Die Rücksendung aus einem Screenshot lesen.</strong> Klicken Sie auf <strong>Screenshot aufnehmen</strong> und wählen Sie die Rücksendung auf Amazons Seite aus, oder fügen Sie ein Bild davon ein oder legen Sie es ab: ThermalPrint liest den QR-Code und mit installiertem Tesseract auch RMA-Nummer und Produktname. Prüfen Sie sie, klicken Sie auf <strong>Drucken</strong> und fügen Sie die nächste ein.</li>
+  <li><strong>Das Amazon-Fenster.</strong> Oder klicken Sie auf <strong>Amazon in ThermalPrint öffnen</strong>, um sich in einem eigenen Fenster bei Amazon anzumelden (braucht WebKitGTK). Öffnen Sie die Rücksendung und klicken Sie auf <strong>Diese Rücksendung verwenden</strong>: Das Fenster schließt sich und die Angaben sind eingetragen. Die Anmeldung bleibt auf Ihrem Computer, bis Sie auf <strong>Abmelden und vergessen</strong> klicken, und ThermalPrint liest nur die geöffnete Seite, nur wenn Sie klicken.</li>
+  <li><strong>Rücksendeetiketten als PDF.</strong> Ein PDF-Rücksendeetikett öffnet sich in Importieren &amp; Konvertieren, das es an Ihr Papier anpasst und unverändert druckt.</li>
+  <li><strong>Großgeschriebene Dateiendungen unter Linux.</strong> Dateifenster zeigen jetzt auch Dateien mit großgeschriebenen Endungen, wie <code>.JPEG</code>.</li>
+  <li><strong>Exakte QR-Kopie.</strong> Der QR-Code ist eine exakte Kopie: ThermalPrint liest ihn aus einem gespeicherten oder eingefügten Bild und zeichnet ihn scharf mit all seinen Daten neu, in jeder Etikettengröße, bis hinunter zu 2 × 1 in und kleiner.</li>
+  <li><strong>Für das Etikett gestaltet.</strong> Das Etikett wird für die gewählte Größe gestaltet, ohne Überlappungen, und öffnet sich im Etikettendesigner zum Prüfen, Ändern und Drucken.</li>
+</ul>
 
 <h2 id="version-1-5-7">Version 1.5.7</h2>
 <p>Die X schließt das Fenster auf Wayland-Desktops.</p>

@@ -36,6 +36,93 @@ summary: Open PDF and image labels, crop away instructions, check the result, an
   <li>If a file uses a barcode type ThermalPrint cannot draw yet, or stored formats (<code>^DF</code> and <code>^XF</code>), a message says so and nothing is added. Print that label from the carrier's PDF instead.</li>
 </ul>
 <div class="callout note"><p>A label opened from ZPL prints as a picture at your printer's resolution, so it works on any printer. Scan the first label before you print a large batch.</p></div>
+<h2 id="amazon-return">Return an item to Amazon</h2>
+<p>ThermalPrint prints what Amazon gives you for a return: a finished return label, or a QR code on a label of any size, with the RMA number and product name beside it. This works from Home and from the <strong>Returns</strong> button (with the Amazon logo) at the top of the Label Designer. ThermalPrint is not affiliated with Amazon.</p>
+
+<h3 id="amazon-return-why">Why print it instead of showing your phone?</h3>
+<ul>
+  <li><strong>Several products: each one carries its own code.</strong> Every return has its own QR code. On a phone you must find the right one for each item at the counter, and it is easy to show the wrong one. With labels you match them once, at home.</li>
+  <li><strong>You can see which is which.</strong> The label shows the product name and RMA number beside the code.</li>
+  <li><strong>No phone at the counter.</strong> No signing in, searching emails, weak signal, empty battery or cracked screen.</li>
+  <li><strong>Anyone can drop them off</strong>, without your phone or your Amazon account.</li>
+</ul>
+<p>Example: three returns, three labels, each stuck on its product, handed over together.</p>
+<table>
+  <tr><th>On your phone</th><th>Printed label</th></tr>
+  <tr><td>Several products: you find one code per item and show the right screen each time.</td><td>Each product has its own label and code, ready to hand over.</td></tr>
+  <tr><td>Matching the code to the product: easy to show the wrong one at the counter.</td><td>The product name and RMA number are beside the code.</td></tr>
+  <tr><td>Someone else drops them off: they need your phone and your Amazon account.</td><td>Anyone can drop them off, with no phone or account.</td></tr>
+</table>
+<p>Be fair: for one item, the phone works too. Keep the code on the phone as a backup, and follow Amazon's instructions for that return. Some returns use one code for several items; then one label is enough. Do not assume that every drop-off place accepts a printed code.</p>
+
+<h3 id="amazon-return-quick">Quick steps</h3>
+<ol>
+  <li>Click <strong>Returns</strong> (with the Amazon logo) at the top of the Label Designer, or <strong>Return an item to Amazon</strong> on Home. In a narrow window the button shows only the logo.</li>
+  <li>Open your return on Amazon, in one of the two ways in <a href="#amazon-return-ways">Two ways to get the return from Amazon</a>.</li>
+  <li>Check the RMA number and product name.</li>
+  <li>Choose the label size, such as 2 × 1 in.</li>
+  <li>Click <strong>Print</strong>, and stick the label on that product.</li>
+</ol>
+
+<h3 id="amazon-return-ways">Two ways to get the return from Amazon</h3>
+<table>
+  <tr><th></th><th>Amazon window</th><th>Your own browser</th></tr>
+  <tr><td>Button</td><td><strong>Open Amazon in ThermalPrint</strong></td><td><strong>Open my Amazon orders</strong></td></tr>
+  <tr><td>Works on</td><td>Linux</td><td>Linux, Windows and Mac</td></tr>
+  <tr><td>Sign in</td><td>Once, in that window</td><td>As usual in your browser</td></tr>
+  <tr><td>Then click</td><td><strong>Use this return</strong></td><td><strong>Take a screenshot</strong></td></tr>
+</table>
+
+<h3 id="amazon-window">Way A: the Amazon window (Linux)</h3>
+<ol>
+  <li>Choose your Amazon store, then click <strong>Open Amazon in ThermalPrint</strong>. Amazon opens in a window of its own.</li>
+  <li>Sign in. This is separate from your browser, so it is needed once even if you are signed in there.</li>
+  <li>Open the return that shows the QR code. You do not have to scroll to it. Open a section that is folded shut. If the page shows several returns, scroll to the one you want.</li>
+  <li>Click <strong>Use this return</strong>. “Reading the page…” shows for a few seconds while ThermalPrint scrolls through the page. The window then closes, and the QR code, RMA number and product name are filled in.</li>
+</ol>
+<p>The sign-in stays on this computer until you click <strong>Sign out and forget</strong>. ThermalPrint reads the page only when you click <strong>Use this return</strong>, and never your password. The button shows only when WebKitGTK is installed (<code>libwebkit2gtk-4.1-0</code> on Ubuntu and Debian, <code>webkit2gtk4.1</code> on Fedora), and does not show in the Snap. Without it, use way B.</p>
+
+<h3 id="amazon-screenshot">Way B: your browser and a screenshot (every system)</h3>
+<ol>
+  <li>Click <strong>Open my Amazon orders</strong>. Your browser opens; sign in and open the return with the QR code.</li>
+  <li>Go back to ThermalPrint and click <strong>Take a screenshot</strong>. ThermalPrint moves out of the way and the system's screenshot tool opens.</li>
+  <li>Select the return and confirm. ThermalPrint comes back with <strong>✔ QR code read</strong>, and <strong>✔ RMA number read</strong> and <strong>✔ Product name read</strong> when it found them. Cancelling changes nothing.</li>
+</ol>
+{{figure:amazon-return-paste|The return window with the QR code, RMA number and product name read, the label preview and the drawing of what to capture|The return window after a screenshot: check the details, choose the size and print.}}
+<h4 id="amazon-capture">What to capture</h4>
+<p>Capture the whole QR code with the white border around it, the product name, and the RMA number if the page shows it. One return only: leave out other products, ads and other QR codes. If it does not fit on the screen, zoom out in your browser. The picture above shows the drawing the app gives.</p>
+<p><strong>Other ways to bring in the picture:</strong></p>
+<ul>
+  <li>Paste: copy a screenshot, then click the box <strong>Paste the return page or QR code here</strong> or press <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> on a Mac).</li>
+  <li>Only the code: right-click it in the browser, choose <strong>Copy image</strong>, and paste it. Type the rest.</li>
+  <li>A saved picture (PNG, JPG, WebP, BMP, TIFF): click <strong>Choose a PDF or picture…</strong>, or drop the file on the window.</li>
+</ul>
+<div class="callout note"><p>ThermalPrint does not save the screenshot, but the system may keep a copy (on GNOME in Pictures › Screenshots). It can show order details, so delete it if you do not want it. On a Mac, macOS asks once to allow Screen Recording in System Settings › Privacy &amp; Security.</p></div>
+
+<h3 id="amazon-print">Check and print</h3>
+<ol>
+  <li>Compare the RMA number and product name with Amazon's page; they can be read wrong from a picture. Both are optional and can be typed.</li>
+  <li>Choose the size of the label in your printer. The preview follows every change.</li>
+  <li>Click <strong>Print</strong>. It sends one label to the printer named under the button, then shows “Sent to the printer. Paste the next return when you are ready.”</li>
+  <li>Scan the first label with a phone. Stick it flat, not over an edge or seam.</li>
+</ol>
+{{figure:amazon-return|The return window with the code, RMA number and product name filled in and the label preview|The return window ready to print: check the details, choose the size and click Print.}}
+<p><strong>Edit in Label Designer</strong> opens the label there instead, without printing.</p>
+{{figure:amazon-return-label|The label opened in the Label Designer with the QR code, product name and RMA number|Edit in Label Designer: check or change the label before you print it.}}
+
+<h3 id="amazon-several">Several returns</h3>
+<p>Finish one product before the next: get the return, check, print, stick. The window stays open, and each new return replaces the last code, RMA number and product name.</p>
+
+<h3 id="amazon-pdf">When Amazon gives a PDF label</h3>
+<p>It is a finished shipping label, so ThermalPrint does not change or redraw it.</p>
+<ul>
+  <li>In the Amazon window, click the label: it is saved in Downloads and opens in Import &amp; Convert.</li>
+  <li>From your browser, download it, then use <strong>Choose a PDF or picture…</strong> or drop it on the return window. It opens in Import &amp; Convert too, whether <strong>A QR code</strong> or <strong>A label to print</strong> is selected.</li>
+  <li>There, ThermalPrint finds the label on the page and fits it to the paper. Use 4 × 6 in: on 2 × 1 in the barcode is too small to scan. It prints only when you click Print.</li>
+</ul>
+
+<h3 id="amazon-good-to-know">Good to know</h3>
+<p>The code is an exact copy of Amazon's, with all of its data. Reading the RMA number and product name from a screenshot needs Tesseract (included in the Snap, recommended by the deb and RPM packages, installed separately on Windows and Mac); without it, type them. ThermalPrint is not affiliated with Amazon.</p>
 
 <h2>The print queue</h2>
 <p>Everything you add joins the <strong>print queue</strong>. The queue shows <em>Label 1 of 3</em> with previous and next buttons, a strip of small <strong>thumbnails</strong>, and a <strong>Queued labels</strong> list.</p>
