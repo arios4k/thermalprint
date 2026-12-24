@@ -4421,10 +4421,7 @@ const ES: &[(&str, &str)] = &[
         "Listo. Compré USPS Ground Advantage por 5.40 USD (seguimiento 9400111899223344556677). La etiqueta está guardada y te espera en Importar y convertir, para que la revises y la imprimas cuando quieras.",
     ),
     ("Return an item to Amazon", "Devolver un artículo a Amazon"),
-    (
-        "Return an item to Amazon…",
-        "Devolver un artículo a Amazon…",
-    ),
+    ("Return", "Devolver"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Imprime la etiqueta de devolución o pon el código QR de Amazon en una etiqueta que se ajuste a tu papel.",
@@ -8695,10 +8692,7 @@ const DE: &[(&str, &str)] = &[
         "Erledigt. Ich habe USPS Ground Advantage für 5.40 USD gekauft (Sendungsnummer 9400111899223344556677). Das Etikett ist gespeichert und wartet unter Importieren, damit Sie es prüfen und drucken können, wann Sie möchten.",
     ),
     ("Return an item to Amazon", "Artikel an Amazon zurücksenden"),
-    (
-        "Return an item to Amazon…",
-        "Artikel an Amazon zurücksenden…",
-    ),
+    ("Return", "Retoure"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Drucken Sie das Rücksendeetikett oder setzen Sie den QR-Code von Amazon auf ein Etikett, das zu Ihrem Papier passt.",
@@ -13056,10 +13050,7 @@ const FR: &[(&str, &str)] = &[
         "C'est fait. J'ai acheté USPS Ground Advantage pour 5.40 USD (suivi 9400111899223344556677). L'étiquette est enregistrée et vous attend dans Importer et convertir : vérifiez-la et imprimez-la quand vous voulez.",
     ),
     ("Return an item to Amazon", "Retourner un article à Amazon"),
-    (
-        "Return an item to Amazon…",
-        "Retourner un article à Amazon…",
-    ),
+    ("Return", "Retour"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Imprimez l'étiquette de retour, ou placez le QR code d'Amazon sur une étiquette adaptée à votre papier.",
@@ -17376,7 +17367,7 @@ const PT: &[(&str, &str)] = &[
         "Pronto. Comprei USPS Ground Advantage por 5.40 USD (rastreio 9400111899223344556677). A etiqueta está salva e esperando em Importar e converter, para você conferir e imprimir quando quiser.",
     ),
     ("Return an item to Amazon", "Devolver um item à Amazon"),
-    ("Return an item to Amazon…", "Devolver um item à Amazon…"),
+    ("Return", "Devolver"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Imprima a etiqueta de devolução ou coloque o código QR da Amazon em uma etiqueta que caiba no seu papel.",
@@ -21735,10 +21726,7 @@ const IT: &[(&str, &str)] = &[
         "Return an item to Amazon",
         "Restituisci un articolo ad Amazon",
     ),
-    (
-        "Return an item to Amazon…",
-        "Restituisci un articolo ad Amazon…",
-    ),
+    ("Return", "Reso"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Stampa l'etichetta di reso o metti il codice QR di Amazon su un'etichetta adatta alla tua carta.",
@@ -25916,7 +25904,7 @@ const ID: &[(&str, &str)] = &[
         "Selesai. Saya membeli USPS Ground Advantage seharga 5.40 USD (pelacakan 9400111899223344556677). Label sudah disimpan dan menunggu di Impor & Konversi, jadi Anda bisa memeriksanya dan mencetaknya kapan saja.",
     ),
     ("Return an item to Amazon", "Kembalikan barang ke Amazon"),
-    ("Return an item to Amazon…", "Kembalikan barang ke Amazon…"),
+    ("Return", "Retur"),
     (
         "Print the return label, or put Amazon's QR code on a label that fits your paper.",
         "Cetak label pengembalian, atau letakkan kode QR Amazon di label yang pas dengan kertas Anda.",

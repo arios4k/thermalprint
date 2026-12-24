@@ -2956,11 +2956,24 @@ impl Designer {
                     .accessible_name(crate::i18n::tr("Copies of this label to print"));
                 ui.label(crate::i18n::tr("Copies"));
                 ui.separator();
+                // The menus at the left come first: where these two names would push them out of
+                // view, their icons and tooltips still say what the buttons do.
+                let menus_width = egui::Id::unique("designer-toolbar-menus-width");
+                let menus = ui.data(|d| d.get_temp::<f32>(menus_width)).unwrap_or_default();
+                let room = ui.available_width() - menus - ui.spacing().item_spacing.x * 2.;
+                let width = |name| icon_action_width(ui, crate::i18n::tr(name));
+                let (ask, give_back) = if width("Ask AI") + width("Return") <= room {
+                    ("Ask AI", "Return")
+                } else if width("Ask AI") + width("") <= room {
+                    ("Ask AI", "")
+                } else {
+                    ("", "")
+                };
                 // The AI assistant opens beside the canvas, like a chat in other apps.
                 if icon_action(
                     ui,
                     "AI assistant",
-                    "Ask AI",
+                    ask,
                     "Open the AI assistant: describe a label in your own words and your own AI makes it",
                     true,
                     self.ai.open,
@@ -2973,10 +2986,22 @@ impl Designer {
                         self.ai.focus_input = true;
                     }
                 }
+                if icon_action(
+                    ui,
+                    "amazon",
+                    give_back,
+                    "Print Amazon's return label, or put its QR code on a label of any size",
+                    true,
+                    self.return_form.is_some(),
+                )
+                .clicked()
+                {
+                    self.open_return();
+                }
                 // One row that scrolls sideways rather than wrapping: a wrapped row in this
                 // panel makes it as tall as the window and squeezes out the canvas.
                 let row = ui.spacing().interact_size.y + 8.0;
-                egui::ScrollArea::horizontal()
+                let shown = egui::ScrollArea::horizontal()
                     .id_salt("designer-toolbar-scroll")
                     .max_height(row)
                     .show(ui, |ui| {
@@ -3012,13 +3037,6 @@ impl Designer {
                         .clicked()
                     {
                         self.gallery = Some(String::new());
-                        ui.close();
-                    }
-                    if icon_button(ui, "Add QR code", crate::i18n::tr("Return an item to Amazon…"))
-                        .on_hover_text(crate::i18n::tr("Print Amazon's return label, or put its QR code on a label of any size"))
-                        .clicked()
-                    {
-                        self.open_return();
                         ui.close();
                     }
                     if icon_button(ui, "Print device", crate::i18n::tr("Print on a sheet…"))
@@ -3212,6 +3230,7 @@ impl Designer {
                     },
                 );
                     });
+                ui.data_mut(|d| d.insert_temp(menus_width, shown.content_size.x));
             });
         });
         self.batch_window(&ctx, settings, printers);
@@ -7170,6 +7189,19 @@ pub(crate) fn icon_menu(
     response
 }
 
+/// How wide [`icon_action`] is with this translated label.
+fn icon_action_width(ui: &egui::Ui, label: &str) -> f32 {
+    if label.is_empty() {
+        return 36.;
+    }
+    // Reserve actual icon, gap, and text widths instead of padding with spaces.
+    let font = egui::TextStyle::Button.resolve(ui.style());
+    let text = ui
+        .painter()
+        .layout_no_wrap(label.into(), font, Color32::WHITE);
+    53. + text.size().x
+}
+
 pub(crate) fn icon_action(
     ui: &mut egui::Ui,
     icon: &str,
@@ -7180,17 +7212,7 @@ pub(crate) fn icon_action(
 ) -> egui::Response {
     let (label, tooltip) = (crate::i18n::tr(label), crate::i18n::tr(tooltip));
     let font = egui::TextStyle::Button.resolve(ui.style());
-    let text_width = ui
-        .painter()
-        .layout_no_wrap(label.into(), font.clone(), Color32::WHITE)
-        .size()
-        .x;
-    // Reserve actual icon, gap, and text widths instead of padding with spaces.
-    let width = if label.is_empty() {
-        36.
-    } else {
-        53. + text_width
-    };
+    let width = icon_action_width(ui, label);
     let response = ui
         .add_enabled(
             enabled,
@@ -7214,7 +7236,13 @@ pub(crate) fn icon_action(
     } else {
         ui.style().interact(&response).fg_stroke.color
     };
-    crate::designer_ui::paint_tool_icon(ui.painter(), center, color, icon);
+    if icon == "amazon" {
+        let logo = Rect::from_center_size(center, Vec2::splat(20.));
+        let mut logo_ui = ui.new_child(egui::UiBuilder::new().max_rect(logo));
+        ai_panel::logo_named(&mut logo_ui, "amazon", 20.);
+    } else {
+        crate::designer_ui::paint_tool_icon(ui.painter(), center, color, icon);
+    }
     if !label.is_empty() {
         ui.painter().text(
             Pos2::new(response.rect.left() + 41., response.rect.center().y),
