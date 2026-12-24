@@ -27,6 +27,29 @@ use std::{
 };
 use text_menu::TextMenu;
 
+/// The file endings for a file window. Linux compares names letter by letter, so capital
+/// endings such as .JPG are listed too.
+pub(crate) fn any_case(endings: &[&str]) -> Vec<String> {
+    endings
+        .iter()
+        .flat_map(|ending| [ending.to_lowercase(), ending.to_uppercase()])
+        .collect()
+}
+
+/// A file window for labels and pictures, where "All files" shows files with other names.
+pub(crate) fn label_file_dialog() -> rfd::FileDialog {
+    let endings = any_case(&[
+        "pdf", "png", "jpg", "jpeg", "jfif", "webp", "bmp", "tif", "tiff", "zpl", "prn",
+    ]);
+    let dialog = rfd::FileDialog::new().add_filter(crate::i18n::tr("PDFs and pictures"), &endings);
+    // The Mac file window joins all filters into one, so it has no use for this one.
+    if cfg!(target_os = "macos") {
+        dialog
+    } else {
+        dialog.add_filter(crate::i18n::tr("All files"), &["*"])
+    }
+}
+
 /// The tabs of Print Center.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum PrintTab {
@@ -440,12 +463,7 @@ impl ThermalPrint {
     /// Choose label files, starting in `dir` when it exists.
     fn open_in(&mut self, dir: Option<PathBuf>) {
         self.task(crate::i18n::tr("Choose shipping labels…"), move || {
-            let mut dialog = rfd::FileDialog::new().add_filter(
-                crate::i18n::tr("Labels"),
-                &[
-                    "pdf", "zpl", "prn", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp",
-                ],
-            );
+            let mut dialog = label_file_dialog();
             if let Some(dir) = dir.filter(|d| d.is_dir()) {
                 dialog = dialog.set_directory(dir);
             }
@@ -2156,6 +2174,10 @@ impl ThermalPrint {
                 self.open();
             }
         });
+        ui.add_space(16.);
+        if self.designer.return_card(ui).clicked() {
+            self.designer.open_return();
+        }
         self.first_steps(ui);
         // Recent work comes first, so it is one click away when you come back.
         if !self.settings.recent.is_empty() {
@@ -4512,7 +4534,9 @@ impl eframe::App for ThermalPrint {
                     .map(|f| f.path().to_path_buf())
                     .collect::<Vec<_>>()
             });
-            if !dropped.is_empty()
+            if !dropped.is_empty() && self.designer.return_takes_files() {
+                self.designer.return_read(&ctx, dropped[0].clone());
+            } else if !dropped.is_empty()
                 && self.area == Area::Designer
                 && self.designer.ai_takes_dropped_files(&self.settings)
             {
@@ -5045,7 +5069,16 @@ impl eframe::App for ThermalPrint {
                 self.license_open = false;
             }
         }
+        self.designer
+            .return_window(&ctx, &self.settings, &self.printers, self.window_can_hide);
+        if let Some(site) = self.designer.amazon_site_request.take() {
+            self.settings.amazon_site = site;
+            self.persist();
+        }
         self.designer.confirm_pending(&ctx);
+        if std::mem::take(&mut self.designer.show_designer_request) {
+            self.area = Area::Designer;
+        }
         self.close_to_tray_dialog(&ctx);
         window_chrome::resize_edges(&ctx);
         self.save_selection();

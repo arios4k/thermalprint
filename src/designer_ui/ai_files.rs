@@ -131,7 +131,7 @@ impl PasteKeys {
     }
 }
 
-fn picture(image: &egui::ColorImage) -> Option<image::DynamicImage> {
+pub(super) fn picture(image: &egui::ColorImage) -> Option<image::DynamicImage> {
     let bytes = image
         .pixels
         .iter()

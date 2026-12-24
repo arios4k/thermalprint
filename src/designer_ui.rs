@@ -2,6 +2,7 @@ mod ai_files;
 mod ai_markdown;
 mod ai_panel;
 mod ai_services;
+mod return_label;
 
 use crate::symbols::Symbol;
 use crate::ui::text_menu::TextMenu;
@@ -42,6 +43,8 @@ enum PendingAction {
     Template(usize),
     /// A past print reopened as an unsaved copy.
     Copy(Box<LabelDocument>),
+    /// A return label made from a QR code, with its size as the printer's paper.
+    Return(Box<LabelDocument>),
     Close,
 }
 
@@ -325,6 +328,12 @@ pub struct Designer {
     pub import_request: Vec<PathBuf>,
     /// A file from a connected service to show in Import & Convert now.
     pub show_import_request: Option<PathBuf>,
+    /// The "Return an item to Amazon" window, while it is open.
+    return_form: Option<return_label::ReturnForm>,
+    /// The Amazon store was just changed there; the app saves it in the settings.
+    pub amazon_site_request: Option<String>,
+    /// A return label was just made; the app shows the Label Designer.
+    pub show_designer_request: bool,
 }
 impl Default for Designer {
     fn default() -> Self {
@@ -416,6 +425,9 @@ impl Designer {
             ai_services_request: None,
             import_request: Vec::new(),
             show_import_request: None,
+            return_form: None,
+            amazon_site_request: None,
+            show_designer_request: false,
         }
     }
     /// Select the first text object and open the font chooser with a search typed in
@@ -957,6 +969,15 @@ impl Designer {
                 self.status =
                     crate::i18n::tr("Past label opened as a copy · save to keep it").into();
             }
+            PendingAction::Return(doc) => {
+                self.request_media(doc.width_mm, doc.height_mm);
+                self.replace_document(*doc, None, false);
+                self.status = crate::i18n::tr(
+                    "Return label ready · scan the preview or a test print before you go",
+                )
+                .into();
+                self.error = false;
+            }
             PendingAction::Open(path) => match LabelDocument::load(&path) {
                 Ok(doc) => {
                     self.replace_document(doc, Some(path), true);
@@ -1279,7 +1300,10 @@ impl Designer {
         let mut extensions = vec!["csv", "tsv", "txt"];
         extensions.extend(crate::batch::WORKBOOK_EXTENSIONS);
         let Some(path) = rfd::FileDialog::new()
-            .add_filter(crate::i18n::tr("Spreadsheets"), &extensions)
+            .add_filter(
+                crate::i18n::tr("Spreadsheets"),
+                &crate::ui::any_case(&extensions),
+            )
             .pick_file()
         else {
             return;
@@ -2411,12 +2435,14 @@ impl Designer {
         self.doc.set_rotated_printing(layout.rotated_printing);
         self.zoom = 1.;
         self.pan = Vec2::ZERO;
-        // Ask Print Center for the printer's matching paper size, when it has one.
-        if let Some((code, ..)) = self.printer_sizes.iter().find(|(_, _, w, h)| {
-            (w - across).abs() < 1. && ((h - along).abs() < 1. || layout.auto_length)
-        }) {
-            self.media_request = Some(code.clone());
-        }
+        self.request_media(
+            across,
+            if layout.auto_length {
+                f32::INFINITY
+            } else {
+                along
+            },
+        );
         self.stock_chosen = Some(stock);
         self.stock_search.clear();
         self.changed();
@@ -2433,6 +2459,15 @@ impl Designer {
             ),
         };
         self.error = false;
+    }
+    /// Ask Print Center for the printer's matching paper size, when it has one. An infinite
+    /// length matches any.
+    fn request_media(&mut self, across: f32, along: f32) {
+        if let Some((code, ..)) = self.printer_sizes.iter().find(|(_, _, w, h)| {
+            (w - across).abs() < 1. && ((h - along).abs() < 1. || along.is_infinite())
+        }) {
+            self.media_request = Some(code.clone());
+        }
     }
     /// The Label tab of the properties panel: the label's name, size, and options.
     fn label_setup(&mut self, ui: &mut egui::Ui) {
@@ -2890,19 +2925,7 @@ impl Designer {
         if self.footer_request.is_none() {
             self.footer = settings.footer.clone();
         }
-        self.printer_sizes = printers
-            .iter()
-            .find(|p| p.name == settings.printer)
-            .map(|p| {
-                p.media
-                    .iter()
-                    .filter_map(|code| {
-                        let &(w, h) = p.media_sizes.get(code)?;
-                        Some((code.clone(), p.media_label(code), w, h))
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
+        self.printer_sizes = printer_sizes(settings, printers);
         self.poll(&ctx);
         self.poll_job(&ctx);
         self.ai_poll(&ctx, settings);
@@ -2932,12 +2955,25 @@ impl Designer {
                     ))
                     .accessible_name(crate::i18n::tr("Copies of this label to print"));
                 ui.label(crate::i18n::tr("Copies"));
-                ui.separator();
+                ui.add(egui::Separator::default().spacing(0.));
+                // The menus at the left come first: where these two names would push them out of
+                // view, their icons and tooltips still say what the buttons do.
+                let menus_width = egui::Id::unique("designer-toolbar-menus-width");
+                let menus = ui.data(|d| d.get_temp::<f32>(menus_width)).unwrap_or_default();
+                let room = ui.available_width() - menus - ui.spacing().item_spacing.x;
+                let width = |name| icon_action_width(ui, crate::i18n::tr(name));
+                let (ask, give_back) = if width("Ask AI") + width("Returns") <= room {
+                    ("Ask AI", "Returns")
+                } else if width("Ask AI") + width("") <= room {
+                    ("Ask AI", "")
+                } else {
+                    ("", "")
+                };
                 // The AI assistant opens beside the canvas, like a chat in other apps.
                 if icon_action(
                     ui,
                     "AI assistant",
-                    "Ask AI",
+                    ask,
                     "Open the AI assistant: describe a label in your own words and your own AI makes it",
                     true,
                     self.ai.open,
@@ -2949,6 +2985,18 @@ impl Designer {
                         self.focus_canvas = false;
                         self.ai.focus_input = true;
                     }
+                }
+                if icon_action(
+                    ui,
+                    "amazon",
+                    give_back,
+                    "Print Amazon's return label, or put its QR code on a label of any size",
+                    true,
+                    self.return_form.is_some(),
+                )
+                .clicked()
+                {
+                    self.open_return();
                 }
                 // One row that scrolls sideways rather than wrapping: a wrapped row in this
                 // panel makes it as tall as the window and squeezes out the canvas.
@@ -3179,6 +3227,8 @@ impl Designer {
                     ui.checkbox(&mut self.focus_canvas, crate::i18n::tr("Focus canvas"))
                         .on_hover_text(crate::i18n::tr("Hide navigation and properties to expand the canvas"));
                 });
+                let used = ui.cursor().left() - ui.max_rect().left();
+                ui.data_mut(|d| d.insert_temp(menus_width, used));
                     },
                 );
                     });
@@ -3635,7 +3685,7 @@ impl Designer {
                 if let Some(path) = rfd::FileDialog::new()
                     .add_filter(
                         crate::i18n::tr("Image"),
-                        &["png", "jpg", "jpeg", "webp", "bmp"],
+                        &crate::ui::any_case(&["png", "jpg", "jpeg", "webp", "bmp"]),
                     )
                     .pick_file()
                 {
@@ -4381,7 +4431,15 @@ impl Designer {
                     ui.add(egui::TextEdit::multiline(data).desired_rows(4)).text_menu(data)
                         .accessible_name(crate::i18n::tr("QR code content"));
                     qr_builder_ui(ui, &mut self.qr_form, data);
-                    ui.add_enabled_ui(o.options.qr_logo.is_empty(), |ui| {
+                    let copied = o.options.copied_qr(data).is_some();
+                    if copied {
+                        ui.label(
+                            RichText::new(crate::i18n::tr("Exact copy of the code in your picture. Changing the content or adding a logo makes a new code."))
+                                .small()
+                                .weak(),
+                        );
+                    }
+                    ui.add_enabled_ui(o.options.qr_logo.is_empty() && !copied, |ui| {
                     egui::ComboBox::from_id_salt("qr-level")
                         .selected_text(qr_level_name(o.options.qr_level))
                         .show_ui(ui, |ui| {
@@ -4631,7 +4689,10 @@ impl Designer {
             });
         if add_font
             && let Some(path) = rfd::FileDialog::new()
-                .add_filter(crate::i18n::tr("Font"), &["ttf", "otf"])
+                .add_filter(
+                    crate::i18n::tr("Font"),
+                    &crate::ui::any_case(&["ttf", "otf"]),
+                )
                 .pick_file()
         {
             match crate::fonts::install(&path) {
@@ -4655,7 +4716,7 @@ impl Designer {
             && let Some(path) = rfd::FileDialog::new()
                 .add_filter(
                     crate::i18n::tr("Image"),
-                    &["png", "jpg", "jpeg", "webp", "bmp"],
+                    &crate::ui::any_case(&["png", "jpg", "jpeg", "webp", "bmp"]),
                 )
                 .pick_file()
         {
@@ -5296,6 +5357,23 @@ fn on_white(image: &image::RgbaImage) -> egui::ColorImage {
         }
     }
     egui::ColorImage::from_rgb([image.width() as usize, image.height() as usize], &rgb)
+}
+
+/// The selected printer's paper sizes: driver code, name, width and height in mm.
+fn printer_sizes(settings: &Settings, printers: &[Printer]) -> Vec<(String, String, f32, f32)> {
+    printers
+        .iter()
+        .find(|p| p.name == settings.printer)
+        .map(|p| {
+            p.media
+                .iter()
+                .filter_map(|code| {
+                    let &(w, h) = p.media_sizes.get(code)?;
+                    Some((code.clone(), p.media_label(code), w, h))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 /// Where a new window opens: near the middle top of the application window.
@@ -7112,6 +7190,19 @@ pub(crate) fn icon_menu(
     response
 }
 
+/// How wide [`icon_action`] is with this translated label.
+fn icon_action_width(ui: &egui::Ui, label: &str) -> f32 {
+    if label.is_empty() {
+        return 36.;
+    }
+    // Reserve actual icon, gap, and text widths instead of padding with spaces.
+    let font = egui::TextStyle::Button.resolve(ui.style());
+    let text = ui
+        .painter()
+        .layout_no_wrap(label.into(), font, Color32::WHITE);
+    53. + text.size().x
+}
+
 pub(crate) fn icon_action(
     ui: &mut egui::Ui,
     icon: &str,
@@ -7122,17 +7213,7 @@ pub(crate) fn icon_action(
 ) -> egui::Response {
     let (label, tooltip) = (crate::i18n::tr(label), crate::i18n::tr(tooltip));
     let font = egui::TextStyle::Button.resolve(ui.style());
-    let text_width = ui
-        .painter()
-        .layout_no_wrap(label.into(), font.clone(), Color32::WHITE)
-        .size()
-        .x;
-    // Reserve actual icon, gap, and text widths instead of padding with spaces.
-    let width = if label.is_empty() {
-        36.
-    } else {
-        53. + text_width
-    };
+    let width = icon_action_width(ui, label);
     let response = ui
         .add_enabled(
             enabled,
@@ -7156,7 +7237,13 @@ pub(crate) fn icon_action(
     } else {
         ui.style().interact(&response).fg_stroke.color
     };
-    crate::designer_ui::paint_tool_icon(ui.painter(), center, color, icon);
+    if icon == "amazon" {
+        let logo = Rect::from_center_size(center, Vec2::splat(20.));
+        let mut logo_ui = ui.new_child(egui::UiBuilder::new().max_rect(logo));
+        ai_panel::logo_named(&mut logo_ui, "amazon", 20.);
+    } else {
+        crate::designer_ui::paint_tool_icon(ui.painter(), center, color, icon);
+    }
     if !label.is_empty() {
         ui.painter().text(
             Pos2::new(response.rect.left() + 41., response.rect.center().y),

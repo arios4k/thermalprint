@@ -1093,7 +1093,7 @@ impl Designer {
                 .on_hover_text(crate::i18n::tr("Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window."))
                 .clicked()
                 && let Some(paths) = rfd::FileDialog::new()
-                    .add_filter(crate::i18n::tr("Files for the AI"), &ai::attachments::extensions())
+                    .add_filter(crate::i18n::tr("Files for the AI"), &crate::ui::any_case(&ai::attachments::extensions()))
                     .pick_files()
             {
                 self.ai_attach(&ctx, paths);
@@ -2207,6 +2207,7 @@ pub(crate) fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> eg
         "shippo" => (include_bytes!("../../assets/ai/shippo.png"), false),
         "shopify" => (include_bytes!("../../assets/ai/shopify.png"), true),
         "square" => (include_bytes!("../../assets/ai/square.png"), false),
+        "amazon" => (include_bytes!("../../assets/ai/amazon.png"), false),
         "airtable" => (include_bytes!("../../assets/ai/airtable.png"), true),
         _ => (include_bytes!("../../assets/ai/terminal.png"), false),
     };

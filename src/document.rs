@@ -17,7 +17,7 @@ pub struct Page {
     pub count: usize,
     pub path: PathBuf,
 }
-fn opaque(image: DynamicImage) -> RgbImage {
+pub(crate) fn opaque(image: DynamicImage) -> RgbImage {
     let rgba = image.to_rgba8();
     RgbImage::from_fn(rgba.width(), rgba.height(), |x, y| {
         let p = rgba.get_pixel(x, y).0;
