@@ -29,20 +29,24 @@ const PRODUCT_HEADINGS: [&str; 7] = [
     "RETURNING",
 ];
 /// Words of the page around the product, not of its name.
-const PAGE_WORDS: [&str; 48] = [
+const PAGE_WORDS: [&str; 60] = [
     "account",
     "amazon",
+    "associate",
     "authorization",
+    "balance",
     "bring",
     "buy",
     "cancel",
     "carrier",
+    "cart",
     "code",
     "conditions",
     "confirmation",
     "confirmed",
     "credit",
     "date",
+    "deals",
     "deliver",
     "delivered",
     "drop",
@@ -50,10 +54,14 @@ const PAGE_WORDS: [&str; 48] = [
     "emailed",
     "gift",
     "help",
+    "initiated",
     "instructions",
+    "invoice",
+    "keep",
     "label",
     "location",
     "locations",
+    "manufacturer",
     "needed",
     "order",
     "ordered",
@@ -65,13 +73,17 @@ const PAGE_WORDS: [&str; 48] = [
     "reason",
     "refund",
     "refunded",
+    "refunds",
     "return",
     "returned",
     "returns",
     "rma",
     "scan",
+    "shipping",
+    "shopping",
     "show",
     "sold",
+    "sponsored",
     "store",
     "ups",
     "visa",
@@ -129,7 +141,11 @@ pub fn pdf_lines(path: &Path) -> Option<Vec<String>> {
 pub fn find(lines: &[String], code: &str) -> Details {
     let lines: Vec<&str> = lines
         .iter()
-        .map(|line| line.trim())
+        // Icons are read as stray signs in front of the words.
+        .map(|line| {
+            line.trim()
+                .trim_start_matches(|c: char| !c.is_alphanumeric())
+        })
         .filter(|line| !line.is_empty())
         .collect();
     let in_code = code
@@ -193,7 +209,7 @@ fn product(lines: &[&str]) -> Option<String> {
                 rest
             };
             if is_name(first, 1) {
-                return Some(with_next_line(first, lines.get(at + 1)));
+                return Some(whole_words(&with_next_line(first, lines.get(at + 1))));
             }
         }
     }
@@ -205,12 +221,40 @@ fn product(lines: &[&str]) -> Option<String> {
     {
         return None;
     }
-    let (index, line) = lines
-        .iter()
-        .enumerate()
-        .filter(|(_, line)| is_name(line, 3))
-        .max_by_key(|(index, line)| (line.chars().count(), std::cmp::Reverse(*index)))?;
-    Some(with_next_line(line, lines.get(index + 1)))
+    (0..lines.len())
+        .filter_map(|index| {
+            let name = narrow_name(&lines[index..]).or_else(|| {
+                is_name(lines[index], 3).then(|| with_next_line(lines[index], lines.get(index + 1)))
+            })?;
+            Some((index, name))
+        })
+        .max_by_key(|(index, name)| (name.chars().count(), std::cmp::Reverse(*index)))
+        .map(|(_, name)| whole_words(&name))
+}
+
+/// A name in a narrow column: two or three short lines, the last one cut off with dots.
+fn narrow_name(lines: &[&str]) -> Option<String> {
+    let count = lines.iter().take(3).position(|line| is_cut(line))? + 1;
+    let lines = &lines[..count];
+    (count > 1
+        && lines
+            .iter()
+            .all(|line| line.chars().count() <= 40 && is_name(line, 1)))
+    .then(|| lines.join(" "))
+}
+
+fn is_cut(line: &str) -> bool {
+    line.ends_with("...") || line.ends_with('…')
+}
+
+/// A name the page cut off with dots, without the dots and the half word before them.
+fn whole_words(name: &str) -> String {
+    if !is_cut(name) {
+        return name.to_owned();
+    }
+    let kept = name.rsplit_once(' ').map_or(name, |(kept, _)| kept);
+    kept.trim_end_matches(|c: char| !c.is_alphanumeric() && c != ')')
+        .to_owned()
 }
 
 /// The text after a heading at the start of `line`, which ends there or has a colon or dash.
@@ -245,6 +289,8 @@ fn is_name(line: &str, least_words: usize) -> bool {
         && letters * 2 > line.chars().filter(|c| !c.is_whitespace()).count()
         && !line.contains(['$', '€', '£', '@'])
         && !line.contains("://")
+        // A sentence of the instructions.
+        && (!line.ends_with('.') || is_cut(line))
         && !words.iter().any(|w| PAGE_WORDS.contains(&w.as_str()))
 }
 
@@ -296,6 +342,37 @@ mod tests {
                 "x|DxR4tKq2RRMA|1"
             ),
             some("DxR4tKq2RRMA", product)
+        );
+    }
+
+    /// The words of Amazon's own page (2026), as Tesseract reads them.
+    #[test]
+    fn amazons_return_page_gives_the_product_not_its_instructions() {
+        let steps = "Whole Foods return instructions\nNo shipping box required\n(SH)\n\
+            = Keep the item in its original manufacturer packaging.\n\
+            Poyys? Show QR code to the store associate\naa Any store associate can help you to ship your return.\n\
+            i~ Bring your return to any Whole Foods location\nSee full instructions\n@\n\
+            ACME 2 Pack for Phone\n16 Plus Screen\nProtector, 1-Step...\nReturn code\nDownload";
+        let code = "a|b|DxR4tKq2RRMA|c";
+        assert_eq!(
+            found(steps, code),
+            some(
+                "DxR4tKq2RRMA",
+                "ACME 2 Pack for Phone 16 Plus Screen Protector"
+            )
+        );
+        let page = format!(
+            "@ We've credited your refund\nYou're all set Continue shoppin\nAdd to cart B\n\
+            Products related to your re\nOther Phone 16\nKKKKI 2,97\n\
+            ACME 2 Pack for Phone 16 Plus Screen Protector, 1-Step Install | Auto Dust Removal, Full Coverag...\n\
+            Quantity: 1\nTotal refund $10.89 v\n{steps}"
+        );
+        assert_eq!(
+            found(&page, code),
+            some(
+                "DxR4tKq2RRMA",
+                "ACME 2 Pack for Phone 16 Plus Screen Protector, 1-Step Install | Auto Dust Removal, Full"
+            )
         );
     }
 

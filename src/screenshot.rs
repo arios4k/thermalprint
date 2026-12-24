@@ -13,7 +13,11 @@ pub fn take() -> Result<Option<DynamicImage>> {
 #[cfg(target_os = "linux")]
 mod system {
     use super::*;
-    use std::{collections::HashMap, path::PathBuf};
+    use std::{
+        collections::HashMap,
+        path::{Path, PathBuf},
+        time::{Duration, Instant},
+    };
     use zbus::{
         blocking::{Connection, Proxy},
         zvariant::{OwnedObjectPath, OwnedValue, Value},
@@ -24,8 +28,24 @@ mod system {
             return Ok(None);
         };
         // The desktop's tool may keep its picture, as it does for any other screenshot.
-        let picture = image::ImageReader::open(path)?.with_guessed_format()?;
-        Ok(Some(picture.decode()?))
+        open(&path, Duration::from_secs(5)).map(Some)
+    }
+
+    /// Open the picture, which the tool may still be writing when it answers.
+    pub(super) fn open(path: &Path, patience: Duration) -> Result<DynamicImage> {
+        let start = Instant::now();
+        loop {
+            let picture = image::ImageReader::open(path)
+                .and_then(image::ImageReader::with_guessed_format)
+                .map_err(anyhow::Error::from)
+                .and_then(|reader| Ok(reader.decode()?));
+            match picture {
+                Err(_) if start.elapsed() < patience => {
+                    std::thread::sleep(Duration::from_millis(100));
+                }
+                result => return result.context("the picture could not be opened"),
+            }
+        }
     }
 
     /// The desktop portal: GNOME, KDE and others show their own tool, also on Wayland and
@@ -67,7 +87,7 @@ mod system {
                 Ok(Some(file_path(uri.downcast_ref::<&str>()?)?))
             }
             1 => Ok(None),
-            _ => anyhow::bail!("the screenshot tool failed"),
+            _ => anyhow::bail!("the screenshot tool answered {code}: {results:?}"),
         }
     }
 
@@ -160,7 +180,7 @@ mod system {
 
 #[cfg(all(test, target_os = "linux"))]
 mod tests {
-    use super::system::{ask, file_path};
+    use super::system::{ask, file_path, open};
     use std::{
         collections::HashMap,
         io::BufRead,
@@ -185,6 +205,28 @@ mod tests {
             assert_eq!(file_path(uri).unwrap(), Path::new(path));
         }
         assert!(file_path("https://example.com/a.png").is_err());
+    }
+
+    #[test]
+    fn a_picture_still_being_written_is_waited_for() {
+        use std::time::Duration;
+        let folder = tempfile::tempdir().unwrap();
+        let path = folder.path().join("page.png");
+        assert!(open(&path, Duration::ZERO).is_err());
+        let mut bytes = std::io::Cursor::new(Vec::new());
+        image::RgbImage::new(40, 30)
+            .write_to(&mut bytes, image::ImageFormat::Png)
+            .unwrap();
+        let bytes = bytes.into_inner();
+        std::fs::write(&path, &bytes[..bytes.len() / 2]).unwrap();
+        let late = path.clone();
+        let writer = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(300));
+            std::fs::write(late, bytes).unwrap();
+        });
+        let picture = open(&path, Duration::from_secs(5)).unwrap();
+        assert_eq!((picture.width(), picture.height()), (40, 30));
+        writer.join().unwrap();
     }
 
     struct Bus(Child);

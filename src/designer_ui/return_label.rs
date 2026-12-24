@@ -200,7 +200,7 @@ impl Designer {
             form.site = return_label::amazon_site(&settings.amazon_site).into();
         }
         if form.size.0 <= 0. {
-            form.size = (settings.width_mm, settings.height_mm);
+            form.size = start_size(settings);
         }
         // Home can open this window before the Label Designer was ever shown.
         self.printer_sizes = printer_sizes(settings, printers);
@@ -902,6 +902,16 @@ fn sample_page(ui: &egui::Ui, page: Rect) {
     ));
 }
 
+/// The paper in use when it is a label. A code for a return never needs a full page.
+fn start_size(settings: &Settings) -> (f32, f32) {
+    let (width, height) = (settings.width_mm, settings.height_mm);
+    if width.min(height) > 110. || width.max(height) > 160. {
+        (SIZES[0].1, SIZES[0].2)
+    } else {
+        (width, height)
+    }
+}
+
 /// The settings and printer for a label of this size, or what is missing.
 fn print_target(
     settings: &Settings,
@@ -1137,5 +1147,19 @@ mod tests {
         assert_eq!((used.media.as_str(), used.copies), ("small", 1));
         assert!(print_target(&settings, &printers, (76.2, 25.4)).is_err());
         assert!(print_target(&settings, &[], (50.8, 25.4)).is_err());
+    }
+
+    #[test]
+    fn full_page_paper_starts_with_a_small_label() {
+        let size = |width_mm, height_mm| {
+            start_size(&Settings {
+                width_mm,
+                height_mm,
+                ..Default::default()
+            })
+        };
+        assert_eq!(size(215.9, 279.4), (50.8, 25.4));
+        assert_eq!(size(101.6, 152.4), (101.6, 152.4));
+        assert_eq!(size(62., 29.), (62., 29.));
     }
 }
