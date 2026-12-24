@@ -84,6 +84,15 @@ fn main() -> eframe::Result {
             builder.with_default_menu(false);
             thermalprint::macos::install();
         })),
+        #[cfg(target_os = "linux")]
+        event_loop_builder: (std::env::var_os("THERMALPRINT_SCREENSHOTS").is_none()
+            && thermalprint::background::prefers_x11())
+        .then(|| -> eframe::EventLoopBuilderHook {
+            Box::new(|builder| {
+                use winit::platform::x11::EventLoopBuilderExtX11;
+                builder.with_x11();
+            })
+        }),
         ..Default::default()
     };
     eframe::run_native(

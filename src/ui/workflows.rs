@@ -11,8 +11,13 @@ impl ThermalPrint {
     }
 
     /// Hide the window and keep running in the tray, as background printing asks.
+    /// A Wayland window can only be minimized; the dock brings it back.
     pub(super) fn hide_to_tray(&mut self, ctx: &egui::Context) {
-        ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+        ctx.send_viewport_cmd(if self.window_can_hide {
+            egui::ViewportCommand::Visible(false)
+        } else {
+            egui::ViewportCommand::Minimized(true)
+        });
         self.background_hidden = true;
     }
 
@@ -144,8 +149,7 @@ impl ThermalPrint {
         {
             crate::background::StartupAction::Hide => {
                 tracing::info!("Background startup: hiding the window after tray initialization");
-                self.background_hidden = true;
-                ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+                self.hide_to_tray(ctx);
             }
             crate::background::StartupAction::Show => {
                 tracing::warn!(

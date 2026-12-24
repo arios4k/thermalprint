@@ -60,6 +60,15 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.5.7" date="2026-12-24">
+      <description>
+        <p>The X closes the window on Wayland desktops.</p>
+        <ul>
+          <li>With background printing on, clicking X on a Wayland desktop did nothing. ThermalPrint now goes to the tray, and Open in the tray menu brings it back, as on X11.</li>
+          <li>Start at login keeps ThermalPrint in the tray on Wayland too, instead of opening its window.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.5.6" date="2026-12-23">
       <description>
         <p>Paste pictures and documents into the AI chat.</p>
