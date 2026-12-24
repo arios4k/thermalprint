@@ -1,11 +1,24 @@
 <!--
 title: Nouveautés
 group: Reference
-summary: Modifications apportées aux versions 0.6.0 à 1.5.7, comment elles fonctionnent et où en savoir plus.
+summary: Modifications apportées aux versions 0.6.0 à 1.6.0, comment elles fonctionnent et où en savoir plus.
 -->
 <p>Cette page répertorie les changements récents et propose des liens vers l'explication complète de chaque outil. Votre version est affichée dans <strong>☰ → À propos de ThermalPrint</strong>.</p>
+<div class="callout spotlight"><p><strong>Nouveau dans 1.6.0 : retournez un article à Amazon avec une étiquette de n'importe quelle taille.</strong> Chaque produit porte son propre code, donc pas besoin de téléphone au comptoir. Voir <a href="import.html#amazon-return-why">Pourquoi l'imprimer plutôt que montrer votre téléphone ?</a></p></div>
 <div class="callout spotlight"><p><strong>Nouveau dans la 1.5.7 : la X ferme la fenêtre sur les bureaux Wayland.</strong> Avec l’impression en arrière-plan activée, la X masque ThermalPrint dans la zone de notification et Ouvrir le rouvre, comme sous X11.</p></div>
 <div class="callout spotlight"><p><strong>Nouveau dans la 1.5.6 : collez des images et des documents dans le chat IA.</strong> Collez une image comme une capture d’écran, ou des fichiers copiés dans votre gestionnaire de fichiers, directement dans la zone de message de l’assistant IA, avec une carte d’aperçu pour chacun.</p></div>
+
+<h2 id="version-1-6-0">Version 1.6.0</h2>
+<p>Retournez un article à Amazon avec une étiquette de n'importe quelle taille. Chaque produit porte son propre code, donc pas besoin de téléphone au comptoir. Voir <a href="import.html#amazon-return-why">Pourquoi l'imprimer plutôt que montrer votre téléphone ?</a> et <a href="import.html#amazon-return">Retourner un article à Amazon</a>.</p>
+<ul>
+  <li><strong>Bouton Retours.</strong> Cliquez sur <strong>Retours</strong>, avec le logo Amazon, en haut du concepteur d'étiquettes, ou sur <strong>Retourner un article à Amazon</strong> sur l'écran d'accueil. Il ouvre vos commandes Amazon dans votre navigateur, puis imprime ce qu'Amazon vous donne : une étiquette de retour adaptée à votre papier, ou un QR code sur une étiquette avec le numéro RMA et le nom du produit.</li>
+  <li><strong>Lire le retour depuis une capture.</strong> Cliquez sur <strong>Faire une capture</strong> et sélectionnez le retour sur la page d'Amazon, ou collez ou déposez une image de celui-ci : ThermalPrint lit le QR code et, avec Tesseract installé, le numéro RMA et le nom du produit aussi. Vérifiez-les, cliquez sur <strong>Imprimer</strong> et collez le suivant.</li>
+  <li><strong>La fenêtre Amazon.</strong> Ou cliquez sur <strong>Ouvrir Amazon dans ThermalPrint</strong> pour vous connecter à Amazon dans sa propre fenêtre (nécessite WebKitGTK). Ouvrez le retour et cliquez sur <strong>Utiliser ce retour</strong> : la fenêtre se ferme et les informations sont remplies. La connexion reste sur votre ordinateur jusqu'à ce que vous cliquiez sur <strong>Se déconnecter et oublier</strong>, et ThermalPrint ne lit que la page ouverte, seulement quand vous cliquez.</li>
+  <li><strong>Étiquettes de retour PDF.</strong> Une étiquette de retour PDF s'ouvre dans Importer et convertir, qui l'adapte à votre papier et l'imprime sans modification.</li>
+  <li><strong>Extensions en majuscules sous Linux.</strong> Les fenêtres de fichiers affichent maintenant aussi les fichiers aux extensions en majuscules, comme <code>.JPEG</code>.</li>
+  <li><strong>Copie exacte du QR.</strong> Le QR code est une copie exacte : ThermalPrint le lit depuis une image enregistrée ou collée et le redessine net avec toutes ses données, à toute taille d'étiquette, jusqu'à 2 × 1 in et plus petit.</li>
+  <li><strong>Mise en page pour l'étiquette.</strong> L'étiquette est mise en page pour la taille que vous choisissez, sans chevauchement, et s'ouvre dans le concepteur d'étiquettes pour vérifier, modifier et imprimer.</li>
+</ul>
 
 <h2 id="version-1-5-7">Version 1.5.7</h2>
 <p>La X ferme la fenêtre sur les bureaux Wayland.</p>

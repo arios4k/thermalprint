@@ -1,11 +1,24 @@
 <!--
 title: Novidades
 group: Reference
-summary: Mudanças nas versões 0.6.0 a 1.5.7, como funcionam e onde ler mais.
+summary: Mudanças nas versões 0.6.0 a 1.6.0, como funcionam e onde ler mais.
 -->
 <p>Esta página lista o que mudou recentemente e links para a explicação completa de cada ferramenta. Sua versão é mostrada em <strong>☰ → Sobre ThermalPrint</strong>.</p>
+<div class="callout spotlight"><p><strong>Novo na 1.6.0: devolva um item à Amazon com uma etiqueta de qualquer tamanho.</strong> Cada produto leva o próprio código, então não é preciso telefone no balcão. Veja <a href="import.html#amazon-return-why">Por que imprimir em vez de mostrar o telefone?</a></p></div>
 <div class="callout spotlight"><p><strong>Novo na 1.5.7: o X fecha a janela em áreas de trabalho Wayland.</strong> Com a impressão em segundo plano ativada, o X oculta o ThermalPrint na bandeja e Abrir o traz de volta, como no X11.</p></div>
 <div class="callout spotlight"><p><strong>Novo na 1.5.6: cole imagens e documentos no chat de IA.</strong> Cole uma imagem como uma captura de tela, ou arquivos copiados no seu gerenciador de arquivos, direto na caixa de mensagem do assistente de IA, com um cartão de visualização para cada um.</p></div>
+
+<h2 id="version-1-6-0">Versão 1.6.0</h2>
+<p>Devolva um item à Amazon com uma etiqueta de qualquer tamanho. Cada produto leva o próprio código, então não é preciso telefone no balcão. Veja <a href="import.html#amazon-return-why">Por que imprimir em vez de mostrar o telefone?</a> e <a href="import.html#amazon-return">Devolver um item à Amazon</a>.</p>
+<ul>
+  <li><strong>Botão Devoluções.</strong> Clique em <strong>Devoluções</strong>, com o logotipo da Amazon, na parte superior do Editor de etiquetas, ou em <strong>Devolver um item à Amazon</strong> na página inicial. Ele abre os seus pedidos da Amazon no navegador e depois imprime o que a Amazon fornece: uma etiqueta de devolução ajustada ao seu papel, ou um código QR em uma etiqueta com o número de RMA e o nome do produto.</li>
+  <li><strong>Ler a devolução de uma captura.</strong> Clique em <strong>Fazer uma captura de tela</strong> e selecione a devolução na página da Amazon, ou cole ou solte uma imagem dela: o ThermalPrint lê o código QR e, com o Tesseract instalado, também o número de RMA e o nome do produto. Confira-os, clique em <strong>Imprimir</strong> e cole a próxima.</li>
+  <li><strong>A janela da Amazon.</strong> Ou clique em <strong>Abrir a Amazon no ThermalPrint</strong> para entrar na Amazon em uma janela própria (precisa do WebKitGTK). Abra a devolução e clique em <strong>Usar esta devolução</strong>: a janela fecha e os dados são preenchidos. O acesso permanece no seu computador até você clicar em <strong>Sair e esquecer</strong>, e o ThermalPrint lê só a página aberta, só quando você clica.</li>
+  <li><strong>Etiquetas de devolução em PDF.</strong> Uma etiqueta de devolução em PDF abre em Importar e converter, que a ajusta ao seu papel e a imprime sem mudanças.</li>
+  <li><strong>Extensões em maiúsculas no Linux.</strong> As janelas de arquivos agora também mostram arquivos com extensões em maiúsculas, como <code>.JPEG</code>.</li>
+  <li><strong>Cópia exata do QR.</strong> O código QR é uma cópia exata: o ThermalPrint o lê de uma imagem salva ou colada e o redesenha nítido com todos os seus dados, em qualquer tamanho de etiqueta, até 2 × 1 in e menor.</li>
+  <li><strong>Montada para a etiqueta.</strong> A etiqueta é montada para o tamanho que você escolher, sem nada sobreposto, e abre no Editor de etiquetas para conferir, mudar e imprimir.</li>
+</ul>
 
 <h2 id="version-1-5-7">Versão 1.5.7</h2>
 <p>O X fecha a janela em áreas de trabalho Wayland.</p>

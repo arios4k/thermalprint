@@ -1,11 +1,24 @@
 <!--
 title: Yang baru
 group: Reference
-summary: Perubahan di versi 0.6.0 hingga 1.5.7, cara kerjanya, dan tempat membaca lebih lanjut.
+summary: Perubahan di versi 0.6.0 hingga 1.6.0, cara kerjanya, dan tempat membaca lebih lanjut.
 -->
 <p>Halaman ini mencantumkan apa yang berubah baru-baru ini dan menautkan ke penjelasan lengkap setiap alat. Versi Anda ditampilkan di <strong>☰ → Tentang ThermalPrint</strong>.</p>
+<div class="callout spotlight"><p><strong>Baru di 1.6.0: kembalikan barang ke Amazon dengan label ukuran apa pun.</strong> Setiap produk membawa kodenya sendiri, jadi tidak perlu ponsel di konter. Lihat <a href="import.html#amazon-return-why">Mengapa mencetaknya daripada menunjukkan ponsel?</a></p></div>
 <div class="callout spotlight"><p><strong>Baru di 1.5.7: X menutup jendela di desktop Wayland.</strong> Dengan pencetakan latar belakang aktif, X menyembunyikan ThermalPrint ke baki dan Buka mengembalikannya, seperti di X11.</p></div>
 <div class="callout spotlight"><p><strong>Baru di 1.5.6: tempel gambar dan dokumen ke chat AI.</strong> Tempel gambar seperti tangkapan layar, atau file yang disalin di pengelola file Anda, langsung ke kotak pesan asisten AI, dengan kartu pratinjau untuk masing-masing.</p></div>
+
+<h2 id="version-1-6-0">Versi 1.6.0</h2>
+<p>Kembalikan barang ke Amazon dengan label ukuran apa pun. Setiap produk membawa kodenya sendiri, jadi tidak perlu ponsel di konter. Lihat <a href="import.html#amazon-return-why">Mengapa mencetaknya daripada menunjukkan ponsel?</a> dan <a href="import.html#amazon-return">Kembalikan barang ke Amazon</a>.</p>
+<ul>
+  <li><strong>Tombol Retur.</strong> Klik <strong>Retur</strong>, dengan logo Amazon, di bagian atas Desainer Label, atau <strong>Kembalikan barang ke Amazon</strong> di Beranda. Ini membuka pesanan Anda di Amazon di browser, lalu mencetak apa yang Amazon berikan: label pengembalian yang disesuaikan dengan kertas, atau kode QR pada label dengan nomor RMA dan nama produk.</li>
+  <li><strong>Baca pengembalian dari tangkapan layar.</strong> Klik <strong>Ambil tangkapan layar</strong> dan pilih pengembalian di halaman Amazon, atau tempel atau jatuhkan gambarnya: ThermalPrint membaca kode QR, dan jika Tesseract terpasang juga nomor RMA dan nama produk. Periksa, klik <strong>Cetak</strong>, lalu tempel yang berikutnya.</li>
+  <li><strong>Jendela Amazon.</strong> Atau klik <strong>Buka Amazon di ThermalPrint</strong> untuk masuk ke Amazon di jendelanya sendiri (perlu WebKitGTK). Buka pengembalian dan klik <strong>Gunakan pengembalian ini</strong>: jendela menutup dan detailnya terisi. Proses masuk tetap di komputer Anda sampai Anda mengklik <strong>Keluar dan lupakan</strong>, dan ThermalPrint hanya membaca halaman yang terbuka, hanya saat Anda mengklik.</li>
+  <li><strong>Label pengembalian PDF.</strong> Label pengembalian PDF terbuka di Impor &amp; Konversi, yang menyesuaikannya dengan kertas dan mencetaknya tanpa diubah.</li>
+  <li><strong>Ekstensi huruf kapital di Linux.</strong> Jendela file sekarang juga menampilkan file dengan ekstensi huruf kapital, seperti <code>.JPEG</code>.</li>
+  <li><strong>Salinan QR persis.</strong> Kode QR adalah salinan persis: ThermalPrint membacanya dari gambar tersimpan atau tertempel dan menggambarnya ulang dengan tajam beserta semua datanya, di ukuran label apa pun, hingga 2 × 1 in dan lebih kecil.</li>
+  <li><strong>Ditata untuk labelnya.</strong> Label ditata untuk ukuran yang Anda pilih, tanpa tumpang tindih, dan terbuka di Desainer Label untuk diperiksa, diubah, dan dicetak.</li>
+</ul>
 
 <h2 id="version-1-5-7">Versi 1.5.7</h2>
 <p>X menutup jendela di desktop Wayland.</p>

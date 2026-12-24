@@ -1,11 +1,24 @@
 <!--
 title: Novità
 group: Reference
-summary: Cambiamenti nelle versioni da 0.6.0 a 1.5.7, come funzionano e dove leggere di più.
+summary: Cambiamenti nelle versioni da 0.6.0 a 1.6.0, come funzionano e dove leggere di più.
 -->
 <p>Questa pagina elenca cosa è cambiato di recente e si collega alla spiegazione completa di ciascuno strumento. La tua versione è mostrata in <strong>☰ → Informazioni sulla stampa termica</strong>.</p>
+<div class="callout spotlight"><p><strong>Nuovo nella 1.6.0: restituisci un articolo ad Amazon con un'etichetta di qualsiasi dimensione.</strong> Ogni prodotto porta il proprio codice, quindi al banco non serve un telefono. Vedi <a href="import.html#amazon-return-why">Perché stamparla invece di mostrare il telefono?</a></p></div>
 <div class="callout spotlight"><p><strong>Novità della 1.5.7: la X chiude la finestra sui desktop Wayland.</strong> Con la stampa in background attiva, la X nasconde ThermalPrint nell’area di notifica e Apri lo riporta, come su X11.</p></div>
 <div class="callout spotlight"><p><strong>Novità della 1.5.6: incolla immagini e documenti nella chat IA.</strong> Incolla un’immagine come uno screenshot, o file copiati nel tuo gestore di file, direttamente nella casella del messaggio dell’assistente IA, con una scheda di anteprima per ciascuno.</p></div>
+
+<h2 id="version-1-6-0">Versione 1.6.0</h2>
+<p>Restituisci un articolo ad Amazon con un'etichetta di qualsiasi dimensione. Ogni prodotto porta il proprio codice, quindi al banco non serve un telefono. Vedi <a href="import.html#amazon-return-why">Perché stamparla invece di mostrare il telefono?</a> e <a href="import.html#amazon-return">Restituisci un articolo ad Amazon</a>.</p>
+<ul>
+  <li><strong>Pulsante Resi.</strong> Fai clic su <strong>Resi</strong>, con il logo Amazon, in cima all'Editor etichette, oppure su <strong>Restituisci un articolo ad Amazon</strong> nella schermata iniziale. Apre i tuoi ordini Amazon nel browser, poi stampa quello che Amazon ti dà: un'etichetta di reso adattata alla tua carta, oppure un codice QR su un'etichetta con il numero RMA e il nome del prodotto.</li>
+  <li><strong>Leggi il reso da uno screenshot.</strong> Fai clic su <strong>Fai uno screenshot</strong> e seleziona il reso nella pagina di Amazon, oppure incolla o trascina un'immagine: ThermalPrint legge il codice QR e, con Tesseract installato, anche il numero RMA e il nome del prodotto. Controllali, fai clic su <strong>Stampa</strong> e incolla il successivo.</li>
+  <li><strong>La finestra Amazon.</strong> Oppure fai clic su <strong>Apri Amazon in ThermalPrint</strong> per accedere ad Amazon in una finestra propria (serve WebKitGTK). Apri il reso e fai clic su <strong>Usa questo reso</strong>: la finestra si chiude e i dati sono compilati. L'accesso resta sul tuo computer finché non fai clic su <strong>Esci e dimentica</strong>, e ThermalPrint legge solo la pagina aperta, solo quando fai clic.</li>
+  <li><strong>Etichette di reso PDF.</strong> Un'etichetta di reso PDF si apre in Importa e converti, che la adatta alla tua carta e la stampa senza modifiche.</li>
+  <li><strong>Estensioni in maiuscolo su Linux.</strong> Le finestre dei file ora mostrano anche file con estensioni in maiuscolo, come <code>.JPEG</code>.</li>
+  <li><strong>Copia esatta del QR.</strong> Il codice QR è una copia esatta: ThermalPrint lo legge da un'immagine salvata o incollata e lo ridisegna nitido con tutti i suoi dati, a qualsiasi dimensione di etichetta, fino a 2 × 1 in e più piccola.</li>
+  <li><strong>Impaginata per l'etichetta.</strong> L'etichetta è impaginata per la dimensione che scegli, senza sovrapposizioni, e si apre nell'Editor etichette per controllare, modificare e stampare.</li>
+</ul>
 
 <h2 id="version-1-5-7">Versione 1.5.7</h2>
 <p>La X chiude la finestra sui desktop Wayland.</p>
