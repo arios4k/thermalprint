@@ -2154,6 +2154,10 @@ impl ThermalPrint {
                 self.open();
             }
         });
+        ui.add_space(16.);
+        if self.designer.return_card(ui).clicked() {
+            self.designer.open_return();
+        }
         self.first_steps(ui);
         // Recent work comes first, so it is one click away when you come back.
         if !self.settings.recent.is_empty() {
@@ -4510,7 +4514,9 @@ impl eframe::App for ThermalPrint {
                     .map(|f| f.path().to_path_buf())
                     .collect::<Vec<_>>()
             });
-            if !dropped.is_empty()
+            if !dropped.is_empty() && self.designer.return_takes_files() {
+                self.designer.return_read(&ctx, dropped[0].clone());
+            } else if !dropped.is_empty()
                 && self.area == Area::Designer
                 && self.designer.ai_takes_dropped_files(&self.settings)
             {
@@ -5043,7 +5049,16 @@ impl eframe::App for ThermalPrint {
                 self.license_open = false;
             }
         }
+        self.designer
+            .return_window(&ctx, &self.settings, &self.printers);
+        if let Some(site) = self.designer.amazon_site_request.take() {
+            self.settings.amazon_site = site;
+            self.persist();
+        }
         self.designer.confirm_pending(&ctx);
+        if std::mem::take(&mut self.designer.show_designer_request) {
+            self.area = Area::Designer;
+        }
         self.close_to_tray_dialog(&ctx);
         window_chrome::resize_edges(&ctx);
         self.save_selection();

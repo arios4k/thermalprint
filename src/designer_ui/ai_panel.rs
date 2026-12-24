@@ -2207,6 +2207,7 @@ pub(crate) fn logo_named(ui: &mut egui::Ui, name: &'static str, size: f32) -> eg
         "shippo" => (include_bytes!("../../assets/ai/shippo.png"), false),
         "shopify" => (include_bytes!("../../assets/ai/shopify.png"), true),
         "square" => (include_bytes!("../../assets/ai/square.png"), false),
+        "amazon" => (include_bytes!("../../assets/ai/amazon.png"), false),
         "airtable" => (include_bytes!("../../assets/ai/airtable.png"), true),
         _ => (include_bytes!("../../assets/ai/terminal.png"), false),
     };

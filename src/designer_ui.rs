@@ -2,6 +2,7 @@ mod ai_files;
 mod ai_markdown;
 mod ai_panel;
 mod ai_services;
+mod return_label;
 
 use crate::symbols::Symbol;
 use crate::ui::text_menu::TextMenu;
@@ -42,6 +43,8 @@ enum PendingAction {
     Template(usize),
     /// A past print reopened as an unsaved copy.
     Copy(Box<LabelDocument>),
+    /// A return label made from a QR code, with its size as the printer's paper.
+    Return(Box<LabelDocument>),
     Close,
 }
 
@@ -325,6 +328,12 @@ pub struct Designer {
     pub import_request: Vec<PathBuf>,
     /// A file from a connected service to show in Import & Convert now.
     pub show_import_request: Option<PathBuf>,
+    /// The "Return an item to Amazon" window, while it is open.
+    return_form: Option<return_label::ReturnForm>,
+    /// The Amazon store was just changed there; the app saves it in the settings.
+    pub amazon_site_request: Option<String>,
+    /// A return label was just made; the app shows the Label Designer.
+    pub show_designer_request: bool,
 }
 impl Default for Designer {
     fn default() -> Self {
@@ -416,6 +425,9 @@ impl Designer {
             ai_services_request: None,
             import_request: Vec::new(),
             show_import_request: None,
+            return_form: None,
+            amazon_site_request: None,
+            show_designer_request: false,
         }
     }
     /// Select the first text object and open the font chooser with a search typed in
@@ -956,6 +968,15 @@ impl Designer {
                 self.replace_document(*doc, None, false);
                 self.status =
                     crate::i18n::tr("Past label opened as a copy · save to keep it").into();
+            }
+            PendingAction::Return(doc) => {
+                self.request_media(doc.width_mm, doc.height_mm);
+                self.replace_document(*doc, None, false);
+                self.status = crate::i18n::tr(
+                    "Return label ready · scan the preview or a test print before you go",
+                )
+                .into();
+                self.error = false;
             }
             PendingAction::Open(path) => match LabelDocument::load(&path) {
                 Ok(doc) => {
@@ -2411,12 +2432,14 @@ impl Designer {
         self.doc.set_rotated_printing(layout.rotated_printing);
         self.zoom = 1.;
         self.pan = Vec2::ZERO;
-        // Ask Print Center for the printer's matching paper size, when it has one.
-        if let Some((code, ..)) = self.printer_sizes.iter().find(|(_, _, w, h)| {
-            (w - across).abs() < 1. && ((h - along).abs() < 1. || layout.auto_length)
-        }) {
-            self.media_request = Some(code.clone());
-        }
+        self.request_media(
+            across,
+            if layout.auto_length {
+                f32::INFINITY
+            } else {
+                along
+            },
+        );
         self.stock_chosen = Some(stock);
         self.stock_search.clear();
         self.changed();
@@ -2433,6 +2456,15 @@ impl Designer {
             ),
         };
         self.error = false;
+    }
+    /// Ask Print Center for the printer's matching paper size, when it has one. An infinite
+    /// length matches any.
+    fn request_media(&mut self, across: f32, along: f32) {
+        if let Some((code, ..)) = self.printer_sizes.iter().find(|(_, _, w, h)| {
+            (w - across).abs() < 1. && ((h - along).abs() < 1. || along.is_infinite())
+        }) {
+            self.media_request = Some(code.clone());
+        }
     }
     /// The Label tab of the properties panel: the label's name, size, and options.
     fn label_setup(&mut self, ui: &mut egui::Ui) {
@@ -2890,19 +2922,7 @@ impl Designer {
         if self.footer_request.is_none() {
             self.footer = settings.footer.clone();
         }
-        self.printer_sizes = printers
-            .iter()
-            .find(|p| p.name == settings.printer)
-            .map(|p| {
-                p.media
-                    .iter()
-                    .filter_map(|code| {
-                        let &(w, h) = p.media_sizes.get(code)?;
-                        Some((code.clone(), p.media_label(code), w, h))
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
+        self.printer_sizes = printer_sizes(settings, printers);
         self.poll(&ctx);
         self.poll_job(&ctx);
         self.ai_poll(&ctx, settings);
@@ -2989,6 +3009,13 @@ impl Designer {
                         .clicked()
                     {
                         self.gallery = Some(String::new());
+                        ui.close();
+                    }
+                    if icon_button(ui, "Add QR code", crate::i18n::tr("Return an item to Amazon…"))
+                        .on_hover_text(crate::i18n::tr("Print Amazon's return label, or put its QR code on a label of any size"))
+                        .clicked()
+                    {
+                        self.open_return();
                         ui.close();
                     }
                     if icon_button(ui, "Print device", crate::i18n::tr("Print on a sheet…"))
@@ -4381,7 +4408,15 @@ impl Designer {
                     ui.add(egui::TextEdit::multiline(data).desired_rows(4)).text_menu(data)
                         .accessible_name(crate::i18n::tr("QR code content"));
                     qr_builder_ui(ui, &mut self.qr_form, data);
-                    ui.add_enabled_ui(o.options.qr_logo.is_empty(), |ui| {
+                    let copied = o.options.copied_qr(data).is_some();
+                    if copied {
+                        ui.label(
+                            RichText::new(crate::i18n::tr("Exact copy of the code in your picture. Changing the content or adding a logo makes a new code."))
+                                .small()
+                                .weak(),
+                        );
+                    }
+                    ui.add_enabled_ui(o.options.qr_logo.is_empty() && !copied, |ui| {
                     egui::ComboBox::from_id_salt("qr-level")
                         .selected_text(qr_level_name(o.options.qr_level))
                         .show_ui(ui, |ui| {
@@ -5296,6 +5331,23 @@ fn on_white(image: &image::RgbaImage) -> egui::ColorImage {
         }
     }
     egui::ColorImage::from_rgb([image.width() as usize, image.height() as usize], &rgb)
+}
+
+/// The selected printer's paper sizes: driver code, name, width and height in mm.
+fn printer_sizes(settings: &Settings, printers: &[Printer]) -> Vec<(String, String, f32, f32)> {
+    printers
+        .iter()
+        .find(|p| p.name == settings.printer)
+        .map(|p| {
+            p.media
+                .iter()
+                .filter_map(|code| {
+                    let &(w, h) = p.media_sizes.get(code)?;
+                    Some((code.clone(), p.media_label(code), w, h))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
 }
 
 /// Where a new window opens: near the middle top of the application window.

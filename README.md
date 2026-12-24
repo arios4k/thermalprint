@@ -97,6 +97,7 @@ ThermalPrint keeps three jobs in one clean window: **design** your own labels, *
 - **Templates and real codes.** Text, addresses, logos, shapes, shipping symbols, real barcodes (including GS1) and QR codes, with six built-in fonts chosen for labels, or any font on your computer.
 - **Precise layout.** Alignment and distribution tools, smart guides, a grid, exact millimeter fields, free rotation, and saved templates.
 - **A tidy workspace.** A tool strip that names every tool, a grouped toolbar with **Print** always at the right and a **Copies** box beside it, and a properties panel with **Object**, **Label**, and **Footer** tabs, grouped into sections you can collapse. Objects are listed by what they say, such as *Barcode: TP-1048*.
+- **Return an item to Amazon (new in 1.5.8).** Open your Amazon orders in your browser, then print the return label fitted to your paper, or place Amazon's QR code on a label of any size with the RMA number and product name. The code is read from a saved or pasted picture and copied exactly, with all of its data. ThermalPrint never sees your Amazon account, and is not affiliated with Amazon.
 - **Safe barcodes.** A warning appears as soon as a barcode or QR code overlaps another object, and Print stays off until it is fixed, while the canvas stays editable.
 - **Sign your designs.** An optional footer message, with or without a QR code, aligned left, center, or right. It uses only blank space inside the printable area and never changes the label size. Imported shipping labels never get one.
 

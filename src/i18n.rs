@@ -4416,6 +4416,85 @@ const ES: &[(&str, &str)] = &[
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
         "Listo. Compré USPS Ground Advantage por 5.40 USD (seguimiento 9400111899223344556677). La etiqueta está guardada y te espera en Importar y convertir, para que la revises y la imprimas cuando quieras.",
     ),
+    ("Return an item to Amazon", "Devolver un artículo a Amazon"),
+    (
+        "Return an item to Amazon…",
+        "Devolver un artículo a Amazon…",
+    ),
+    (
+        "Print the return label, or put Amazon's QR code on a label that fits your paper.",
+        "Imprime la etiqueta de devolución o pon el código QR de Amazon en una etiqueta que se ajuste a tu papel.",
+    ),
+    (
+        "Print Amazon's return label, or put its QR code on a label of any size",
+        "Imprimir la etiqueta de devolución de Amazon o poner su código QR en una etiqueta de cualquier tamaño",
+    ),
+    ("Amazon return", "Devolución de Amazon"),
+    (
+        "1. Get the label or QR code from Amazon",
+        "1. Obtén la etiqueta o el código QR de Amazon",
+    ),
+    ("Amazon store", "Tienda de Amazon"),
+    ("Open my Amazon orders", "Abrir mis pedidos de Amazon"),
+    (
+        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
+        "Tus pedidos se abren en el navegador, donde inicias sesión en Amazon. Inicia o abre allí la devolución y guarda la etiqueta, o guarda o copia una imagen del código QR. ThermalPrint nunca ve tu cuenta de Amazon.",
+    ),
+    ("2. What did Amazon give you?", "2. ¿Qué te dio Amazon?"),
+    ("A QR code", "Un código QR"),
+    ("A label to print", "Una etiqueta para imprimir"),
+    (
+        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
+        "Abre el PDF o la imagen. ThermalPrint encuentra la etiqueta en la página y la ajusta a tu papel.",
+    ),
+    ("Choose the label…", "Elegir la etiqueta…"),
+    ("Choose a picture…", "Elegir una imagen…"),
+    ("Paste a picture", "Pegar una imagen"),
+    ("Reading the QR code…", "Leyendo el código QR…"),
+    ("QR code read", "Código QR leído"),
+    (
+        "3. Add the details and choose the label size",
+        "3. Añade los datos y elige el tamaño de la etiqueta",
+    ),
+    ("RMA number", "Número de RMA"),
+    ("Product name", "Nombre del producto"),
+    ("Optional", "Opcional"),
+    ("Label size", "Tamaño de la etiqueta"),
+    ("Custom", "Personalizado"),
+    (
+        "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
+        "Este código tiene muchos datos, por lo que sus cuadros son muy pequeños en este tamaño. Usa una etiqueta más grande o escanea antes una impresión de prueba.",
+    ),
+    ("Create the return label", "Crear la etiqueta de devolución"),
+    (
+        "Opens in Label Designer, ready to check and print",
+        "Se abre en el Diseñador de etiquetas, lista para revisar e imprimir",
+    ),
+    (
+        "Return label ready · scan the preview or a test print before you go",
+        "Etiqueta de devolución lista · escanea la vista previa o una impresión de prueba antes de salir",
+    ),
+    ("The picture could not be read", "No se pudo leer la imagen"),
+    (
+        "There is no picture to paste. Copy a screenshot of the QR code first",
+        "No hay ninguna imagen que pegar. Copia primero una captura de pantalla del código QR",
+    ),
+    (
+        "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
+        "Copia exacta del código de tu imagen. Si cambias el contenido o añades un logotipo, se crea un código nuevo.",
+    ),
+    (
+        "The picture has more than one QR code. Crop it to the code you need and try again",
+        "La imagen tiene más de un código QR. Recórtala para dejar solo el que necesitas e inténtalo de nuevo",
+    ),
+    (
+        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
+        "No se pudo leer ningún código QR en esta imagen. Usa una captura nítida que muestre el código completo",
+    ),
+    (
+        "The copied QR code is damaged",
+        "El código QR copiado está dañado",
+    ),
 ];
 const DE: &[(&str, &str)] = &[
     ("Check label", "Etikett prüfen"),
@@ -8558,6 +8637,91 @@ const DE: &[(&str, &str)] = &[
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
         "Erledigt. Ich habe USPS Ground Advantage für 5.40 USD gekauft (Sendungsnummer 9400111899223344556677). Das Etikett ist gespeichert und wartet unter Importieren, damit Sie es prüfen und drucken können, wann Sie möchten.",
+    ),
+    ("Return an item to Amazon", "Artikel an Amazon zurücksenden"),
+    (
+        "Return an item to Amazon…",
+        "Artikel an Amazon zurücksenden…",
+    ),
+    (
+        "Print the return label, or put Amazon's QR code on a label that fits your paper.",
+        "Drucken Sie das Rücksendeetikett oder setzen Sie den QR-Code von Amazon auf ein Etikett, das zu Ihrem Papier passt.",
+    ),
+    (
+        "Print Amazon's return label, or put its QR code on a label of any size",
+        "Das Rücksendeetikett von Amazon drucken oder den QR-Code auf ein Etikett beliebiger Größe setzen",
+    ),
+    ("Amazon return", "Amazon-Rücksendung"),
+    (
+        "1. Get the label or QR code from Amazon",
+        "1. Etikett oder QR-Code bei Amazon holen",
+    ),
+    ("Amazon store", "Amazon-Shop"),
+    ("Open my Amazon orders", "Meine Amazon-Bestellungen öffnen"),
+    (
+        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
+        "Ihre Bestellungen öffnen sich im Browser, wo Sie sich bei Amazon anmelden. Starten oder öffnen Sie dort die Rücksendung und speichern Sie das Etikett, oder speichern oder kopieren Sie ein Bild des QR-Codes. ThermalPrint sieht Ihr Amazon-Konto nie.",
+    ),
+    (
+        "2. What did Amazon give you?",
+        "2. Was haben Sie von Amazon bekommen?",
+    ),
+    ("A QR code", "Einen QR-Code"),
+    ("A label to print", "Ein Etikett zum Drucken"),
+    (
+        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
+        "Öffnen Sie die PDF-Datei oder das Bild. ThermalPrint findet das Etikett auf der Seite und passt es an Ihr Papier an.",
+    ),
+    ("Choose the label…", "Etikett auswählen…"),
+    ("Choose a picture…", "Bild auswählen…"),
+    ("Paste a picture", "Bild einfügen"),
+    ("Reading the QR code…", "QR-Code wird gelesen…"),
+    ("QR code read", "QR-Code gelesen"),
+    (
+        "3. Add the details and choose the label size",
+        "3. Angaben ergänzen und Etikettengröße wählen",
+    ),
+    ("RMA number", "RMA-Nummer"),
+    ("Product name", "Produktname"),
+    ("Optional", "Optional"),
+    ("Label size", "Etikettengröße"),
+    ("Custom", "Benutzerdefiniert"),
+    (
+        "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
+        "Dieser Code enthält viele Daten, daher sind seine Quadrate bei dieser Größe sehr klein. Verwenden Sie ein größeres Etikett oder scannen Sie zuerst einen Testdruck.",
+    ),
+    ("Create the return label", "Rücksendeetikett erstellen"),
+    (
+        "Opens in Label Designer, ready to check and print",
+        "Öffnet sich im Etikettendesigner, bereit zum Prüfen und Drucken",
+    ),
+    (
+        "Return label ready · scan the preview or a test print before you go",
+        "Rücksendeetikett fertig · scannen Sie die Vorschau oder einen Testdruck, bevor Sie losgehen",
+    ),
+    (
+        "The picture could not be read",
+        "Das Bild konnte nicht gelesen werden",
+    ),
+    (
+        "There is no picture to paste. Copy a screenshot of the QR code first",
+        "Es gibt kein Bild zum Einfügen. Kopieren Sie zuerst einen Screenshot des QR-Codes",
+    ),
+    (
+        "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
+        "Exakte Kopie des Codes in Ihrem Bild. Wenn Sie den Inhalt ändern oder ein Logo hinzufügen, entsteht ein neuer Code.",
+    ),
+    (
+        "The picture has more than one QR code. Crop it to the code you need and try again",
+        "Das Bild enthält mehr als einen QR-Code. Schneiden Sie es auf den gewünschten Code zu und versuchen Sie es erneut",
+    ),
+    (
+        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
+        "In diesem Bild konnte kein QR-Code gelesen werden. Verwenden Sie einen scharfen Screenshot, der den ganzen Code zeigt",
+    ),
+    (
+        "The copied QR code is damaged",
+        "Der kopierte QR-Code ist beschädigt",
     ),
 ];
 const FR: &[(&str, &str)] = &[
@@ -12786,6 +12950,91 @@ const FR: &[(&str, &str)] = &[
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
         "C'est fait. J'ai acheté USPS Ground Advantage pour 5.40 USD (suivi 9400111899223344556677). L'étiquette est enregistrée et vous attend dans Importer et convertir : vérifiez-la et imprimez-la quand vous voulez.",
     ),
+    ("Return an item to Amazon", "Retourner un article à Amazon"),
+    (
+        "Return an item to Amazon…",
+        "Retourner un article à Amazon…",
+    ),
+    (
+        "Print the return label, or put Amazon's QR code on a label that fits your paper.",
+        "Imprimez l'étiquette de retour, ou placez le QR code d'Amazon sur une étiquette adaptée à votre papier.",
+    ),
+    (
+        "Print Amazon's return label, or put its QR code on a label of any size",
+        "Imprimer l'étiquette de retour d'Amazon ou placer son QR code sur une étiquette de n'importe quelle taille",
+    ),
+    ("Amazon return", "Retour Amazon"),
+    (
+        "1. Get the label or QR code from Amazon",
+        "1. Récupérez l'étiquette ou le QR code sur Amazon",
+    ),
+    ("Amazon store", "Boutique Amazon"),
+    ("Open my Amazon orders", "Ouvrir mes commandes Amazon"),
+    (
+        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
+        "Vos commandes s'ouvrent dans votre navigateur, où vous vous connectez à Amazon. Lancez ou ouvrez-y le retour, puis enregistrez l'étiquette, ou enregistrez ou copiez une image du QR code. ThermalPrint ne voit jamais votre compte Amazon.",
+    ),
+    (
+        "2. What did Amazon give you?",
+        "2. Que vous a donné Amazon ?",
+    ),
+    ("A QR code", "Un QR code"),
+    ("A label to print", "Une étiquette à imprimer"),
+    (
+        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
+        "Ouvrez le PDF ou l'image. ThermalPrint trouve l'étiquette sur la page et l'adapte à votre papier.",
+    ),
+    ("Choose the label…", "Choisir l'étiquette…"),
+    ("Choose a picture…", "Choisir une image…"),
+    ("Paste a picture", "Coller une image"),
+    ("Reading the QR code…", "Lecture du QR code…"),
+    ("QR code read", "QR code lu"),
+    (
+        "3. Add the details and choose the label size",
+        "3. Ajoutez les détails et choisissez la taille de l'étiquette",
+    ),
+    ("RMA number", "Numéro RMA"),
+    ("Product name", "Nom du produit"),
+    ("Optional", "Facultatif"),
+    ("Label size", "Taille de l'étiquette"),
+    ("Custom", "Personnalisé"),
+    (
+        "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
+        "Ce code contient beaucoup de données, ses carrés sont donc très petits à cette taille. Utilisez une étiquette plus grande ou scannez d'abord un test d'impression.",
+    ),
+    ("Create the return label", "Créer l'étiquette de retour"),
+    (
+        "Opens in Label Designer, ready to check and print",
+        "S'ouvre dans le Concepteur d'étiquettes, prête à vérifier et à imprimer",
+    ),
+    (
+        "Return label ready · scan the preview or a test print before you go",
+        "Étiquette de retour prête · scannez l'aperçu ou un test d'impression avant de partir",
+    ),
+    (
+        "The picture could not be read",
+        "L'image n'a pas pu être lue",
+    ),
+    (
+        "There is no picture to paste. Copy a screenshot of the QR code first",
+        "Il n'y a pas d'image à coller. Copiez d'abord une capture d'écran du QR code",
+    ),
+    (
+        "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
+        "Copie exacte du code de votre image. Modifier le contenu ou ajouter un logo crée un nouveau code.",
+    ),
+    (
+        "The picture has more than one QR code. Crop it to the code you need and try again",
+        "L'image contient plusieurs QR codes. Recadrez-la sur celui dont vous avez besoin et réessayez",
+    ),
+    (
+        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
+        "Aucun QR code n'a pu être lu dans cette image. Utilisez une capture nette qui montre le code en entier",
+    ),
+    (
+        "The copied QR code is damaged",
+        "Le QR code copié est endommagé",
+    ),
 ];
 
 const PT: &[(&str, &str)] = &[
@@ -16968,6 +17217,88 @@ const PT: &[(&str, &str)] = &[
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
         "Pronto. Comprei USPS Ground Advantage por 5.40 USD (rastreio 9400111899223344556677). A etiqueta está salva e esperando em Importar e converter, para você conferir e imprimir quando quiser.",
+    ),
+    ("Return an item to Amazon", "Devolver um item à Amazon"),
+    ("Return an item to Amazon…", "Devolver um item à Amazon…"),
+    (
+        "Print the return label, or put Amazon's QR code on a label that fits your paper.",
+        "Imprima a etiqueta de devolução ou coloque o código QR da Amazon em uma etiqueta que caiba no seu papel.",
+    ),
+    (
+        "Print Amazon's return label, or put its QR code on a label of any size",
+        "Imprimir a etiqueta de devolução da Amazon ou colocar o código QR em uma etiqueta de qualquer tamanho",
+    ),
+    ("Amazon return", "Devolução da Amazon"),
+    (
+        "1. Get the label or QR code from Amazon",
+        "1. Obtenha a etiqueta ou o código QR na Amazon",
+    ),
+    ("Amazon store", "Loja da Amazon"),
+    ("Open my Amazon orders", "Abrir meus pedidos da Amazon"),
+    (
+        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
+        "Seus pedidos abrem no navegador, onde você entra na Amazon. Inicie ou abra a devolução lá e salve a etiqueta, ou salve ou copie uma imagem do código QR. O ThermalPrint nunca vê sua conta da Amazon.",
+    ),
+    (
+        "2. What did Amazon give you?",
+        "2. O que a Amazon forneceu?",
+    ),
+    ("A QR code", "Um código QR"),
+    ("A label to print", "Uma etiqueta para imprimir"),
+    (
+        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
+        "Abra o PDF ou a imagem. O ThermalPrint encontra a etiqueta na página e a ajusta ao seu papel.",
+    ),
+    ("Choose the label…", "Escolher a etiqueta…"),
+    ("Choose a picture…", "Escolher uma imagem…"),
+    ("Paste a picture", "Colar uma imagem"),
+    ("Reading the QR code…", "Lendo o código QR…"),
+    ("QR code read", "Código QR lido"),
+    (
+        "3. Add the details and choose the label size",
+        "3. Adicione os dados e escolha o tamanho da etiqueta",
+    ),
+    ("RMA number", "Número de RMA"),
+    ("Product name", "Nome do produto"),
+    ("Optional", "Opcional"),
+    ("Label size", "Tamanho da etiqueta"),
+    ("Custom", "Personalizado"),
+    (
+        "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
+        "Este código tem muitos dados, por isso seus quadrados ficam muito pequenos neste tamanho. Use uma etiqueta maior ou leia antes uma impressão de teste.",
+    ),
+    ("Create the return label", "Criar a etiqueta de devolução"),
+    (
+        "Opens in Label Designer, ready to check and print",
+        "Abre no Editor de etiquetas, pronta para conferir e imprimir",
+    ),
+    (
+        "Return label ready · scan the preview or a test print before you go",
+        "Etiqueta de devolução pronta · leia a prévia ou uma impressão de teste antes de sair",
+    ),
+    (
+        "The picture could not be read",
+        "Não foi possível ler a imagem",
+    ),
+    (
+        "There is no picture to paste. Copy a screenshot of the QR code first",
+        "Não há imagem para colar. Copie primeiro uma captura de tela do código QR",
+    ),
+    (
+        "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
+        "Cópia exata do código da sua imagem. Alterar o conteúdo ou adicionar um logotipo cria um novo código.",
+    ),
+    (
+        "The picture has more than one QR code. Crop it to the code you need and try again",
+        "A imagem tem mais de um código QR. Recorte-a deixando só o código necessário e tente de novo",
+    ),
+    (
+        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
+        "Nenhum código QR pôde ser lido nesta imagem. Use uma captura nítida que mostre o código inteiro",
+    ),
+    (
+        "The copied QR code is damaged",
+        "O código QR copiado está danificado",
     ),
 ];
 
@@ -21194,6 +21525,94 @@ const IT: &[(&str, &str)] = &[
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
         "Fatto. Ho acquistato USPS Ground Advantage per 5.40 USD (tracciamento 9400111899223344556677). L'etichetta è salvata e ti aspetta in Importa e converti, così puoi controllarla e stamparla quando vuoi.",
     ),
+    (
+        "Return an item to Amazon",
+        "Restituisci un articolo ad Amazon",
+    ),
+    (
+        "Return an item to Amazon…",
+        "Restituisci un articolo ad Amazon…",
+    ),
+    (
+        "Print the return label, or put Amazon's QR code on a label that fits your paper.",
+        "Stampa l'etichetta di reso o metti il codice QR di Amazon su un'etichetta adatta alla tua carta.",
+    ),
+    (
+        "Print Amazon's return label, or put its QR code on a label of any size",
+        "Stampa l'etichetta di reso di Amazon o metti il codice QR su un'etichetta di qualsiasi dimensione",
+    ),
+    ("Amazon return", "Reso Amazon"),
+    (
+        "1. Get the label or QR code from Amazon",
+        "1. Ottieni l'etichetta o il codice QR da Amazon",
+    ),
+    ("Amazon store", "Negozio Amazon"),
+    ("Open my Amazon orders", "Apri i miei ordini Amazon"),
+    (
+        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
+        "I tuoi ordini si aprono nel browser, dove accedi ad Amazon. Avvia o apri lì il reso, poi salva l'etichetta, oppure salva o copia un'immagine del codice QR. ThermalPrint non vede mai il tuo account Amazon.",
+    ),
+    (
+        "2. What did Amazon give you?",
+        "2. Che cosa ti ha dato Amazon?",
+    ),
+    ("A QR code", "Un codice QR"),
+    ("A label to print", "Un'etichetta da stampare"),
+    (
+        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
+        "Apri il PDF o l'immagine. ThermalPrint trova l'etichetta nella pagina e la adatta alla tua carta.",
+    ),
+    ("Choose the label…", "Scegli l'etichetta…"),
+    ("Choose a picture…", "Scegli un'immagine…"),
+    ("Paste a picture", "Incolla un'immagine"),
+    ("Reading the QR code…", "Lettura del codice QR…"),
+    ("QR code read", "Codice QR letto"),
+    (
+        "3. Add the details and choose the label size",
+        "3. Aggiungi i dettagli e scegli la dimensione dell'etichetta",
+    ),
+    ("RMA number", "Numero RMA"),
+    ("Product name", "Nome del prodotto"),
+    ("Optional", "Facoltativo"),
+    ("Label size", "Dimensione etichetta"),
+    ("Custom", "Personalizzato"),
+    (
+        "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
+        "Questo codice contiene molti dati, quindi i suoi quadrati sono molto piccoli a questa dimensione. Usa un'etichetta più grande o scansiona prima una stampa di prova.",
+    ),
+    ("Create the return label", "Crea l'etichetta di reso"),
+    (
+        "Opens in Label Designer, ready to check and print",
+        "Si apre nell'Editor etichette, pronta da controllare e stampare",
+    ),
+    (
+        "Return label ready · scan the preview or a test print before you go",
+        "Etichetta di reso pronta · scansiona l'anteprima o una stampa di prova prima di andare",
+    ),
+    (
+        "The picture could not be read",
+        "Impossibile leggere l'immagine",
+    ),
+    (
+        "There is no picture to paste. Copy a screenshot of the QR code first",
+        "Non c'è nessuna immagine da incollare. Copia prima uno screenshot del codice QR",
+    ),
+    (
+        "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
+        "Copia esatta del codice nella tua immagine. Se cambi il contenuto o aggiungi un logo, viene creato un nuovo codice.",
+    ),
+    (
+        "The picture has more than one QR code. Crop it to the code you need and try again",
+        "L'immagine contiene più di un codice QR. Ritagliala sul codice che ti serve e riprova",
+    ),
+    (
+        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
+        "Nessun codice QR leggibile in questa immagine. Usa uno screenshot nitido che mostri l'intero codice",
+    ),
+    (
+        "The copied QR code is damaged",
+        "Il codice QR copiato è danneggiato",
+    ),
 ];
 
 const ID: &[(&str, &str)] = &[
@@ -25240,6 +25659,85 @@ const ID: &[(&str, &str)] = &[
     (
         "Done. I bought USPS Ground Advantage for 5.40 USD (tracking 9400111899223344556677). The label is saved and waiting in Import & Convert, so you can check it and print it when you're ready.",
         "Selesai. Saya membeli USPS Ground Advantage seharga 5.40 USD (pelacakan 9400111899223344556677). Label sudah disimpan dan menunggu di Impor & Konversi, jadi Anda bisa memeriksanya dan mencetaknya kapan saja.",
+    ),
+    ("Return an item to Amazon", "Kembalikan barang ke Amazon"),
+    ("Return an item to Amazon…", "Kembalikan barang ke Amazon…"),
+    (
+        "Print the return label, or put Amazon's QR code on a label that fits your paper.",
+        "Cetak label pengembalian, atau letakkan kode QR Amazon di label yang pas dengan kertas Anda.",
+    ),
+    (
+        "Print Amazon's return label, or put its QR code on a label of any size",
+        "Cetak label pengembalian Amazon, atau letakkan kode QR-nya di label ukuran apa pun",
+    ),
+    ("Amazon return", "Pengembalian Amazon"),
+    (
+        "1. Get the label or QR code from Amazon",
+        "1. Ambil label atau kode QR dari Amazon",
+    ),
+    ("Amazon store", "Toko Amazon"),
+    ("Open my Amazon orders", "Buka pesanan Amazon saya"),
+    (
+        "Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.",
+        "Pesanan Anda terbuka di browser, tempat Anda masuk ke Amazon. Mulai atau buka pengembalian di sana, lalu simpan labelnya, atau simpan atau salin gambar kode QR-nya. ThermalPrint tidak pernah melihat akun Amazon Anda.",
+    ),
+    (
+        "2. What did Amazon give you?",
+        "2. Apa yang diberikan Amazon?",
+    ),
+    ("A QR code", "Kode QR"),
+    ("A label to print", "Label untuk dicetak"),
+    (
+        "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
+        "Buka PDF atau gambarnya. ThermalPrint menemukan label di halaman dan menyesuaikannya dengan kertas Anda.",
+    ),
+    ("Choose the label…", "Pilih label…"),
+    ("Choose a picture…", "Pilih gambar…"),
+    ("Paste a picture", "Tempel gambar"),
+    ("Reading the QR code…", "Membaca kode QR…"),
+    ("QR code read", "Kode QR terbaca"),
+    (
+        "3. Add the details and choose the label size",
+        "3. Tambahkan detail dan pilih ukuran label",
+    ),
+    ("RMA number", "Nomor RMA"),
+    ("Product name", "Nama produk"),
+    ("Optional", "Opsional"),
+    ("Label size", "Ukuran label"),
+    ("Custom", "Khusus"),
+    (
+        "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
+        "Kode ini berisi banyak data, jadi kotaknya sangat kecil pada ukuran ini. Gunakan label yang lebih besar, atau pindai hasil cetak uji dulu.",
+    ),
+    ("Create the return label", "Buat label pengembalian"),
+    (
+        "Opens in Label Designer, ready to check and print",
+        "Terbuka di Desainer Label, siap diperiksa dan dicetak",
+    ),
+    (
+        "Return label ready · scan the preview or a test print before you go",
+        "Label pengembalian siap · pindai pratinjau atau hasil cetak uji sebelum berangkat",
+    ),
+    ("The picture could not be read", "Gambar tidak dapat dibaca"),
+    (
+        "There is no picture to paste. Copy a screenshot of the QR code first",
+        "Tidak ada gambar untuk ditempel. Salin dulu tangkapan layar kode QR",
+    ),
+    (
+        "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
+        "Salinan persis kode di gambar Anda. Mengubah isi atau menambahkan logo membuat kode baru.",
+    ),
+    (
+        "The picture has more than one QR code. Crop it to the code you need and try again",
+        "Gambar berisi lebih dari satu kode QR. Potong hingga hanya kode yang Anda perlukan, lalu coba lagi",
+    ),
+    (
+        "No QR code could be read in this picture. Use a sharp screenshot that shows the whole code",
+        "Tidak ada kode QR yang terbaca di gambar ini. Gunakan tangkapan layar tajam yang menampilkan seluruh kode",
+    ),
+    (
+        "The copied QR code is damaged",
+        "Kode QR yang disalin rusak",
     ),
 ];
 

@@ -15,7 +15,7 @@ use barcoders::sym::{
 use base64::Engine as _;
 use fontdue::{Font, FontSettings};
 use image::{Rgb, RgbImage, Rgba, RgbaImage, imageops};
-use qrcode::{Color, QrCode};
+use qrcode::QrCode;
 fn dots(mm: f32, dpi: u32) -> u32 {
     (mm * dpi as f32 / 25.4).round().max(0.) as u32
 }
@@ -679,7 +679,7 @@ pub fn prepare_qr_logo(bytes: &[u8]) -> Result<String> {
     }
     Ok(text)
 }
-fn qr_ec_level(level: QrLevel) -> qrcode::EcLevel {
+pub(crate) fn qr_ec_level(level: QrLevel) -> qrcode::EcLevel {
     match level {
         QrLevel::Low => qrcode::EcLevel::L,
         QrLevel::Medium => qrcode::EcLevel::M,
@@ -703,6 +703,9 @@ fn build_qr(text: &str, level: QrLevel, with_logo: bool) -> Result<QrCode> {
 /// How many modules wide the code is, not counting the quiet zone. Used by the editor to
 /// say how large the code has to be printed for a logo to scan.
 pub fn qr_modules(data: &str, options: &ObjectOptions) -> Option<u32> {
+    if let Some(copy) = options.copied_qr(data) {
+        return Some(4 * copy.version as u32 + 17);
+    }
     build_qr(
         &expand(data, 1),
         options.qr_level,
@@ -727,8 +730,15 @@ pub fn qr_logo_box(modules: u32, percent: u8) -> (u32, u32) {
 }
 fn draw_qr(im: &mut RgbaImage, data: &str, serial: u64, options: &ObjectOptions) -> Result<()> {
     let with_logo = !options.qr_logo.is_empty();
-    let code = build_qr(&expand(data, serial), options.qr_level, with_logo)?;
-    let modules = code.width() as u32 + 8;
+    let (dark, width) = match options.copied_qr(data) {
+        Some(copy) => crate::qr_reader::modules(copy)?,
+        None => {
+            let code = build_qr(&expand(data, serial), options.qr_level, with_logo)?;
+            (crate::qr_reader::dark(code.to_colors()), code.width())
+        }
+    };
+    let width = width as u32;
+    let modules = width + 8;
     let module = im.width().min(im.height()) / modules;
     if module < 2 {
         bail!(
@@ -746,7 +756,6 @@ fn draw_qr(im: &mut RgbaImage, data: &str, serial: u64, options: &ObjectOptions)
     }
     let left = (im.width() - modules * module) / 2 + 4 * module;
     let top = (im.height() - modules * module) / 2 + 4 * module;
-    let width = code.width() as u32;
     let clear = with_logo.then(|| qr_logo_box(width, options.qr_logo_percent));
     for y in 0..width {
         for x in 0..width {
@@ -756,7 +765,7 @@ fn draw_qr(im: &mut RgbaImage, data: &str, serial: u64, options: &ObjectOptions)
             {
                 continue;
             }
-            if code[(x as usize, y as usize)] == Color::Dark {
+            if dark[(y * width + x) as usize] {
                 fill(
                     im,
                     (left + x * module) as i32,

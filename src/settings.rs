@@ -92,6 +92,9 @@ pub struct Settings {
     /// The font last chosen for label text, which new text starts with; empty for the
     /// default font (DejaVu Sans).
     pub last_font: String,
+    /// The Amazon store whose orders page "Return an item to Amazon" opens; empty to follow
+    /// the language.
+    pub amazon_site: String,
     pub profiles: BTreeMap<String, PrinterProfile>,
     /// A folder to watch for new label files, and whether watching is on.
     pub watch_folder: Option<PathBuf>,
@@ -205,6 +208,7 @@ impl Default for Settings {
             offset_y_mm: 0.,
             safe_margin_mm: 0.,
             last_font: String::new(),
+            amazon_site: String::new(),
             profiles: BTreeMap::new(),
             watch_folder: None,
             watch_enabled: false,

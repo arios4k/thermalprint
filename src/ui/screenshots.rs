@@ -64,6 +64,8 @@ const MANUAL_SCREENS: &[&str] = &[
     "ai-label-saved",
     "ai-formatted",
     "ai-attachments",
+    "amazon-return",
+    "amazon-return-label",
 ];
 
 /// The screens to capture: the README set, or the named ones.
@@ -166,7 +168,8 @@ impl Capture {
                 | "ai-shopify"
                 | "ai-label-saved"
                 | "ai-formatted"
-                | "ai-attachments" => Area::Designer,
+                | "ai-attachments"
+                | "amazon-return-label" => Area::Designer,
                 "import"
                 | "import-watch"
                 | "import-autoprint"
@@ -255,6 +258,8 @@ impl Capture {
                     }
                 }
                 "designer-gallery" => app.designer.demo_window("gallery"),
+                "amazon-return" => app.designer.demo_return(false),
+                "amazon-return-label" => app.designer.demo_return(true),
                 "designer-sheet" | "designer-range" => {
                     if let Some(printer) = app.printers.first_mut() {
                         printer.media.push("A4".into());

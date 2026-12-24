@@ -183,6 +183,21 @@ pub struct ObjectOptions {
     pub qr_logo_percent: u8,
     /// Text: the name of a font installed in the fonts folder; empty is the built-in font.
     pub font: String,
+    /// QR: an exact copy of a code read from a picture. Used while the content is still the
+    /// text it was read as; see [`ObjectOptions::copied_qr`].
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub qr_copy: Option<QrCopy>,
+}
+/// A QR code as it was read from a picture: everything stored in it, not just its text.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct QrCopy {
+    /// The size, 1 (21 modules per side) to 40 (177).
+    pub version: i16,
+    pub level: QrLevel,
+    /// The data codewords, as base64.
+    pub codewords: String,
+    /// The content as readers show it.
+    pub text: String,
 }
 impl Default for ObjectOptions {
     fn default() -> Self {
@@ -203,10 +218,18 @@ impl Default for ObjectOptions {
             qr_logo: String::new(),
             qr_logo_percent: QR_LOGO_DEFAULT_PERCENT,
             font: String::new(),
+            qr_copy: None,
         }
     }
 }
 impl ObjectOptions {
+    /// The exact copy to print for a QR code with this content. Changing the content, or
+    /// adding a logo, makes a new code instead.
+    pub fn copied_qr(&self, data: &str) -> Option<&QrCopy> {
+        self.qr_copy
+            .as_ref()
+            .filter(|copy| copy.text == data && self.qr_logo.is_empty())
+    }
     pub fn is_default(&self) -> bool {
         *self == Self::default()
     }
@@ -245,6 +268,9 @@ impl ObjectOptions {
         }
         if self.qr_logo.len() > QR_LOGO_MAX_BASE64 {
             bail!("{}", crate::i18n::tr("QR logo is too large"));
+        }
+        if let Some(copy) = &self.qr_copy {
+            crate::qr_reader::modules(copy)?;
         }
         if !(1..=100).contains(&self.qr_logo_percent) {
             bail!("{}", crate::i18n::tr("Invalid QR logo size"));
