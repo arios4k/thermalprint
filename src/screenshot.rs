@@ -361,8 +361,21 @@ mod tests {
 
     #[test]
     fn the_portal_gives_a_picture_or_says_it_was_cancelled() {
+        // Unlike with --session, no service of the computer is started on this bus, such as
+        // the desktop's own portal.
+        let folder = tempfile::tempdir().unwrap();
+        let config = folder.path().join("bus.conf");
+        std::fs::write(
+            &config,
+            r#"<busconfig><type>session</type><listen>unix:tmpdir=/tmp</listen>
+            <policy context="default"><allow send_destination="*" eavesdrop="true"/>
+            <allow eavesdrop="true"/><allow own="*"/></policy></busconfig>"#,
+        )
+        .unwrap();
         let child = Command::new("dbus-daemon")
-            .args(["--session", "--nofork", "--print-address=1"])
+            .arg("--config-file")
+            .arg(&config)
+            .args(["--nofork", "--print-address=1"])
             .stdout(Stdio::piped())
             .spawn();
         let mut bus = match child {

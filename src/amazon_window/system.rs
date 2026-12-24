@@ -436,8 +436,8 @@ unsafe extern "C" fn picture_ready(view: Object, result: Object, window: *mut c_
 unsafe extern "C" fn add_bytes(window: *mut c_void, bytes: *const u8, count: c_uint) -> c_int {
     unsafe {
         let window: *mut Window = window.cast();
-        (&mut (*window).picture)
-            .extend_from_slice(std::slice::from_raw_parts(bytes, count as usize));
+        let picture = &mut (*window).picture;
+        picture.extend_from_slice(std::slice::from_raw_parts(bytes, count as usize));
     }
     0
 }
