@@ -60,6 +60,18 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="1.6.1" date="2026-12-24">
+      <description>
+        <p>Returning an item to Amazon is simpler, and works the same on Linux, Mac and Windows.</p>
+        <ul>
+          <li>There are now two choices. For a QR code, click Open Amazon in ThermalPrint, open your return and click Use this return. For a full label, choose its PDF.</li>
+          <li>The Amazon window is now on Mac and Windows too, and in the Snap.</li>
+          <li>ThermalPrint reads the whole page, also the parts you have to scroll to, and fills in the QR code, RMA number and product name.</li>
+          <li>On a page without a QR code the window stays open and says what to do.</li>
+          <li>Taking a screenshot, pasting a picture and opening the orders in your browser are gone from this window: they are no longer needed.</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.6.0" date="2026-12-24">
       <description>
         <p>Return an item to Amazon with a label of any size.</p>

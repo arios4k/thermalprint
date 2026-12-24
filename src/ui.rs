@@ -4535,7 +4535,7 @@ impl eframe::App for ThermalPrint {
                     .collect::<Vec<_>>()
             });
             if !dropped.is_empty() && self.designer.return_takes_files() {
-                self.designer.return_read(&ctx, dropped[0].clone());
+                self.designer.return_file(dropped[0].clone());
             } else if !dropped.is_empty()
                 && self.area == Area::Designer
                 && self.designer.ai_takes_dropped_files(&self.settings)
@@ -5070,7 +5070,7 @@ impl eframe::App for ThermalPrint {
             }
         }
         self.designer
-            .return_window(&ctx, &self.settings, &self.printers, self.window_can_hide);
+            .return_window(&ctx, &self.settings, &self.printers);
         if let Some(site) = self.designer.amazon_site_request.take() {
             self.settings.amazon_site = site;
             self.persist();

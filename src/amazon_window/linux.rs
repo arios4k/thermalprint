@@ -4,16 +4,15 @@ use super::*;
 use libloading::Library;
 use std::{
     ffi::{CStr, CString, c_char, c_int, c_uint, c_void},
-    io::{Read, Write},
+    io::Write,
     os::{
         fd::{AsFd, OwnedFd},
         unix::{
-            ffi::{OsStrExt, OsStringExt},
+            ffi::OsStrExt,
             fs::{DirBuilderExt, PermissionsExt},
         },
     },
     path::{Path, PathBuf},
-    process::{Command, Stdio},
     ptr::{null, null_mut},
 };
 
@@ -24,73 +23,12 @@ pub fn available() -> bool {
     static FOUND: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *FOUND.get_or_init(|| {
         let multiarch = format!("/usr/lib/{}-linux-gnu", std::env::consts::ARCH);
-        [multiarch.as_str(), "/usr/lib64", "/usr/lib"]
-            .iter()
-            .any(|dir| Path::new(dir).join(LIBRARY).exists())
+        // In the Snap it is part of the GNOME platform, which this variable names.
+        let given = std::env::var_os("LD_LIBRARY_PATH").unwrap_or_default();
+        std::env::split_paths(&given)
+            .chain([&multiarch, "/usr/lib64", "/usr/lib"].map(PathBuf::from))
+            .any(|dir| dir.join(LIBRARY).exists())
     })
-}
-
-pub fn take(site: &str) -> Result<Option<Chosen>> {
-    let mut child = Command::new(std::env::current_exe()?)
-        .args([OPTION, site])
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .spawn()?;
-    let mut answer = Vec::new();
-    let read = child
-        .stdout
-        .take()
-        .context("no pipe")?
-        .read_to_end(&mut answer);
-    let status = child.wait()?;
-    read?;
-    if !status.success() {
-        anyhow::bail!("the window ended with {status}");
-    }
-    if answer.is_empty() {
-        return Ok(None);
-    }
-    // A path is absolute, so it cannot be mistaken for a picture.
-    if answer[0] == b'/' {
-        return Ok(Some(Chosen::File(
-            std::ffi::OsString::from_vec(answer).into(),
-        )));
-    }
-    let (page, picture) = split(&answer);
-    Ok(Some(Chosen::Picture(
-        image::load_from_memory(picture)?,
-        page,
-    )))
-}
-
-/// The page's words, one line of JSON when there are any, and the picture after them. A
-/// picture never starts with a brace.
-fn split(answer: &[u8]) -> (Option<Page>, &[u8]) {
-    let Some(end) = answer
-        .starts_with(b"{")
-        .then(|| answer.iter().position(|byte| *byte == b'\n'))
-        .flatten()
-    else {
-        return (None, answer);
-    };
-    let page = serde_json::from_slice(&answer[..end])
-        .inspect_err(|error| tracing::warn!("Cannot read the page's words: {error}"))
-        .ok();
-    (page, &answer[end + 1..])
-}
-
-/// Where a downloaded label goes: a new file, never outside the folder.
-fn download_path(folder: &Path, suggested: &str) -> PathBuf {
-    let stem = Path::new(suggested)
-        .file_stem()
-        .map_or("Amazon return label".into(), |stem| stem.to_string_lossy());
-    let mut path = folder.join(format!("{stem}.pdf"));
-    let mut count = 1;
-    while path.exists() {
-        count += 1;
-        path = folder.join(format!("{stem} ({count}).pdf"));
-    }
-    path
 }
 
 /// Where the window keeps its sign-in, readable only by this person.
@@ -285,7 +223,7 @@ pub fn run(site: &str) -> Result<()> {
         (f.gtk_window_set_default_size)(window, 1100, 850);
         (f.gtk_container_add)(window, all);
 
-        let orders = text(&crate::return_label::orders_page(site));
+        let orders = text(&start_page(site));
         let state = Box::into_raw(Box::new(Window {
             functions: f,
             data,
@@ -312,6 +250,17 @@ pub fn run(site: &str) -> Result<()> {
         ] {
             (f.g_signal_connect_data)(object, signal.as_ptr(), handler, state.cast(), null(), 0);
         }
+        if test_page().is_some() {
+            let handler = on_test_loaded as *const c_void;
+            (f.g_signal_connect_data)(
+                view,
+                c"load-changed".as_ptr(),
+                handler,
+                state.cast(),
+                null(),
+                0,
+            );
+        }
         (f.webkit_web_view_load_uri)(view, (*state).orders.as_ptr());
         (f.gtk_widget_show_all)(window);
         (f.gtk_main)();
@@ -319,16 +268,11 @@ pub fn run(site: &str) -> Result<()> {
             anyhow::bail!("no picture could be taken");
         }
         let mut pipe = std::fs::File::from(pipe);
-        match &(*state).file {
-            Some(file) => pipe.write_all(file.as_os_str().as_bytes())?,
-            None => {
-                // Closed without choosing: nothing at all.
-                if !(*state).picture.is_empty() {
-                    pipe.write_all(&(*state).words)?;
-                }
-                pipe.write_all(&(*state).picture)?;
-            }
-        }
+        pipe.write_all(&answer(
+            (*state).file.as_deref(),
+            &(*state).words,
+            &(*state).picture,
+        ))?;
     }
     Ok(())
 }
@@ -406,11 +350,9 @@ unsafe extern "C" fn on_destination(
     window: *mut Window,
 ) -> c_int {
     unsafe {
-        let Some(dirs) = directories::UserDirs::new() else {
+        let Some(path) = new_download(&CStr::from_ptr(suggested).to_string_lossy()) else {
             return 0;
         };
-        let folder = dirs.download_dir().unwrap_or(dirs.home_dir());
-        let path = download_path(folder, &CStr::from_ptr(suggested).to_string_lossy());
         let f = &(*window).functions;
         let name = CString::new(path.as_os_str().as_bytes()).unwrap_or_default();
         let uri = (f.g_filename_to_uri)(name.as_ptr(), null(), null_mut());
@@ -456,6 +398,13 @@ unsafe extern "C" fn forgotten(_: Object, _: Object, window: *mut c_void) {
     }
 }
 
+unsafe extern "C" fn on_test_loaded(view: Object, event: c_int, window: *mut Window) {
+    const FINISHED: c_int = 3;
+    if event == FINISHED {
+        unsafe { on_choose(view, window) }
+    }
+}
+
 unsafe extern "C" fn on_choose(_: Object, window: *mut Window) {
     unsafe {
         let f = &(*window).functions;
@@ -469,8 +418,7 @@ unsafe extern "C" fn on_choose(_: Object, window: *mut Window) {
 /// Bring the next picture that can be the code into view and read the page's words.
 unsafe fn read_page(window: *mut Window, before: &serde_json::Value) {
     // Holds no zeros, as JSON writes them as text.
-    let script = format!("const before = {before};\n{}", include_str!("page.js"));
-    let script = CString::new(script).unwrap_or_default();
+    let script = CString::new(page_script(before)).unwrap_or_default();
     unsafe {
         match (*window).evaluate {
             // In a world of its own, the page's scripts cannot change what is read.
@@ -529,7 +477,7 @@ unsafe fn take_picture(window: *mut Window) {
     }
 }
 
-/// Keep the picture and close the window, or go on when the code is not in it.
+/// Close the window with this picture, or go on when the code is not in it.
 unsafe extern "C" fn picture_ready(view: Object, result: Object, window: *mut c_void) {
     let window: *mut Window = window.cast();
     unsafe {
@@ -540,22 +488,26 @@ unsafe extern "C" fn picture_ready(view: Object, result: Object, window: *mut c_
         if !surface.is_null() {
             (f.cairo_surface_destroy)(surface);
         }
-        if written && let Some(state) = look_further(&(*window).words, &(*window).picture) {
-            (*window).picture.clear();
-            read_page(window, &state);
-            return;
+        if written {
+            match next(&(*window).words, &(*window).picture) {
+                Next::Done => {}
+                Next::Further(state) => {
+                    (*window).picture.clear();
+                    read_page(window, &state);
+                    return;
+                }
+                Next::Stay(why) => {
+                    (*window).picture.clear();
+                    let why = CString::new(why).unwrap_or_default();
+                    (f.gtk_label_set_text)((*window).address, why.as_ptr());
+                    (f.gtk_widget_set_sensitive)((*window).choose, 1);
+                    return;
+                }
+            }
         }
         (*window).failed = !written;
         (f.gtk_main_quit)();
     }
-}
-
-/// How to go on when this picture has no code and another part of the page can still have it.
-fn look_further(words: &[u8], picture: &[u8]) -> Option<serde_json::Value> {
-    let page = split(words).0.filter(|page| page.more)?;
-    let picture = crate::document::opaque(image::load_from_memory(picture).ok()?);
-    let error = crate::qr_reader::read(&picture).err()?;
-    (!crate::qr_reader::is_several(&error)).then_some(page.state)
 }
 
 unsafe extern "C" fn add_bytes(window: *mut c_void, bytes: *const u8, count: c_uint) -> c_int {
@@ -581,27 +533,6 @@ mod tests {
         std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
         private_folder(&dir).unwrap();
         assert_eq!(mode(), 0o700);
-    }
-
-    #[test]
-    fn the_words_and_the_picture_are_told_apart() {
-        let words = br#"{"width":2,"height":1,"texts":[],"pictures":[],"others":["a\nb"]}"#;
-        let (page, picture) = split(b"\x89PNG\n{");
-        assert!(page.is_none() && picture == b"\x89PNG\n{");
-        let answer = [&words[..], b"\n\x89PNG\n"].concat();
-        let (page, picture) = split(&answer);
-        assert!(page.is_some() && picture == b"\x89PNG\n");
-    }
-
-    #[test]
-    fn a_downloaded_label_is_a_new_pdf_in_its_folder() {
-        let base = tempfile::tempdir().unwrap();
-        let named = |suggested: &str| download_path(base.path(), suggested);
-        assert_eq!(named("../../label.pdf"), base.path().join("label.pdf"));
-        assert_eq!(named("print"), base.path().join("print.pdf"));
-        assert_eq!(named(""), base.path().join("Amazon return label.pdf"));
-        std::fs::write(named("label.pdf"), "").unwrap();
-        assert_eq!(named("label.pdf"), base.path().join("label (2).pdf"));
     }
 
     #[test]
