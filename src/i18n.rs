@@ -4437,14 +4437,36 @@ const ES: &[(&str, &str)] = &[
         "Abrir Amazon en ThermalPrint",
     ),
     ("Use this return", "Usar esta devolución"),
+    ("Get the return", "Obtener la devolución"),
+    ("Check the label", "Revisar la etiqueta"),
+    ("Print and stick it on", "Imprimir y pegar"),
+    ("Open Amazon and sign in.", "Abre Amazon e inicia sesión."),
+    (
+        "Open the return that shows its QR code.",
+        "Abre la devolución que muestra su código QR.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Pulsa Usar esta devolución. ThermalPrint lee toda la página por ti.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Tú inicias sesión en Amazon. ThermalPrint nunca lee tu contraseña.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Elige el archivo que descargaste. ThermalPrint lo ajusta a tu papel.",
+    ),
+    ("Next return", "Siguiente devolución"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Enviado a la impresora. Pega la etiqueta en este producto y pulsa Siguiente devolución.",
+    ),
     ("Sign out and forget", "Cerrar sesión y olvidar"),
     ("A QR code", "Un código QR"),
     ("PDFs and pictures", "PDF e imágenes"),
     ("All files", "Todos los archivos"),
-    ("RMA number read", "Número de RMA leído"),
-    ("Product name read", "Nombre del producto leído"),
     ("Reading the page…", "Leyendo la página…"),
-    ("QR code read", "Código QR leído"),
     ("RMA number", "Número de RMA"),
     ("Product name", "Nombre del producto"),
     ("Optional", "Opcional"),
@@ -4458,10 +4480,6 @@ const ES: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Imprime una etiqueta en {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Enviada a la impresora. Pega la siguiente devolución cuando quieras.",
     ),
     (
         "Edit in Label Designer",
@@ -4498,28 +4516,15 @@ const ES: &[(&str, &str)] = &[
     ),
     ("What did Amazon give you?", "¿Qué te dio Amazon?"),
     (
-        "Open your Amazon orders, pick the return that shows the QR code, and press Use this return. ThermalPrint reads the whole page and fills in the label.",
-        "Abre tus pedidos de Amazon, elige la devolución que muestra el código QR y pulsa Usar esta devolución. ThermalPrint lee toda la página y rellena la etiqueta.",
-    ),
-    (
         "Amazon is open in its own window. Open your return there, then press Use this return.",
         "Amazon está abierto en su propia ventana. Abre allí tu devolución y pulsa Usar esta devolución.",
     ),
-    (
-        "You sign in to Amazon there. ThermalPrint keeps that sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Allí inicias sesión en Amazon. ThermalPrint guarda esa sesión en este equipo hasta que pulses Cerrar sesión y olvidar. Nunca lee tu contraseña y solo lee la página abierta, y solo cuando pulsas Usar esta devolución.",
-    ),
     ("A full label (PDF)", "Una etiqueta completa (PDF)"),
-    (
-        "It opens in Import & Convert, which fits it to your paper and prints it unchanged.",
-        "Se abre en Importar y convertir, que la ajusta a tu papel y la imprime sin cambios.",
-    ),
     ("Choose a PDF…", "Elegir un PDF…"),
     (
         "Check the details and choose the label size",
         "Revisa los datos y elige el tamaño de la etiqueta",
     ),
-    ("Type what is missing below.", "Escribe abajo lo que falta."),
     (
         "The Amazon window could not be used. Close it and try again",
         "No se pudo usar la ventana de Amazon. Ciérrala e inténtalo de nuevo",
@@ -8704,14 +8709,39 @@ const DE: &[(&str, &str)] = &[
         "Amazon in ThermalPrint öffnen",
     ),
     ("Use this return", "Diese Rücksendung verwenden"),
+    ("Get the return", "Rücksendung holen"),
+    ("Check the label", "Etikett prüfen"),
+    ("Print and stick it on", "Drucken und aufkleben"),
+    (
+        "Open Amazon and sign in.",
+        "Öffnen Sie Amazon und melden Sie sich an.",
+    ),
+    (
+        "Open the return that shows its QR code.",
+        "Öffnen Sie die Rücksendung, die ihren QR-Code zeigt.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Klicken Sie auf „Diese Rücksendung verwenden“. ThermalPrint liest die ganze Seite für Sie.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Sie melden sich selbst bei Amazon an. ThermalPrint liest nie Ihr Passwort.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Wählen Sie die heruntergeladene Datei. ThermalPrint passt sie an Ihr Papier an.",
+    ),
+    ("Next return", "Nächste Rücksendung"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "An den Drucker gesendet. Kleben Sie das Etikett auf dieses Produkt und klicken Sie dann auf „Nächste Rücksendung“.",
+    ),
     ("Sign out and forget", "Abmelden und vergessen"),
     ("A QR code", "Einen QR-Code"),
     ("PDFs and pictures", "PDFs und Bilder"),
     ("All files", "Alle Dateien"),
-    ("RMA number read", "RMA-Nummer gelesen"),
-    ("Product name read", "Produktname gelesen"),
     ("Reading the page…", "Seite wird gelesen…"),
-    ("QR code read", "QR-Code gelesen"),
     ("RMA number", "RMA-Nummer"),
     ("Product name", "Produktname"),
     ("Optional", "Optional"),
@@ -8725,10 +8755,6 @@ const DE: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Druckt ein Etikett auf {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "An den Drucker gesendet. Fügen Sie die nächste Rücksendung ein, wenn Sie bereit sind.",
     ),
     ("Edit in Label Designer", "Im Etikettendesigner bearbeiten"),
     (
@@ -8768,30 +8794,14 @@ const DE: &[(&str, &str)] = &[
         "Was haben Sie von Amazon bekommen?",
     ),
     (
-        "Open your Amazon orders, pick the return that shows the QR code, and press Use this return. ThermalPrint reads the whole page and fills in the label.",
-        "Öffnen Sie Ihre Amazon-Bestellungen, wählen Sie die Rücksendung mit dem QR-Code und klicken Sie auf „Diese Rücksendung verwenden“. ThermalPrint liest die ganze Seite und füllt das Etikett aus.",
-    ),
-    (
         "Amazon is open in its own window. Open your return there, then press Use this return.",
         "Amazon ist in einem eigenen Fenster geöffnet. Öffnen Sie dort Ihre Rücksendung und klicken Sie auf „Diese Rücksendung verwenden“.",
     ),
-    (
-        "You sign in to Amazon there. ThermalPrint keeps that sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Dort melden Sie sich bei Amazon an. ThermalPrint behält diese Anmeldung auf diesem Computer, bis Sie auf „Abmelden und vergessen“ klicken. Es liest nie Ihr Passwort und nur die geöffnete Seite, und nur, wenn Sie auf „Diese Rücksendung verwenden“ klicken.",
-    ),
     ("A full label (PDF)", "Ein fertiges Etikett (PDF)"),
-    (
-        "It opens in Import & Convert, which fits it to your paper and prints it unchanged.",
-        "Es öffnet sich in „Importieren“, wird an Ihr Papier angepasst und unverändert gedruckt.",
-    ),
     ("Choose a PDF…", "PDF auswählen…"),
     (
         "Check the details and choose the label size",
         "Angaben prüfen und Etikettengröße wählen",
-    ),
-    (
-        "Type what is missing below.",
-        "Ergänzen Sie unten, was fehlt.",
     ),
     (
         "The Amazon window could not be used. Close it and try again",
@@ -13061,14 +13071,39 @@ const FR: &[(&str, &str)] = &[
         "Ouvrir Amazon dans ThermalPrint",
     ),
     ("Use this return", "Utiliser ce retour"),
+    ("Get the return", "Obtenir le retour"),
+    ("Check the label", "Vérifier l'étiquette"),
+    ("Print and stick it on", "Imprimer et coller"),
+    (
+        "Open Amazon and sign in.",
+        "Ouvrez Amazon et connectez-vous.",
+    ),
+    (
+        "Open the return that shows its QR code.",
+        "Ouvrez le retour qui affiche son QR code.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Cliquez sur Utiliser ce retour. ThermalPrint lit toute la page pour vous.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Vous vous connectez vous-même à Amazon. ThermalPrint ne lit jamais votre mot de passe.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Choisissez le fichier téléchargé. ThermalPrint l'adapte à votre papier.",
+    ),
+    ("Next return", "Retour suivant"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Envoyé à l'imprimante. Collez l'étiquette sur ce produit, puis cliquez sur Retour suivant.",
+    ),
     ("Sign out and forget", "Se déconnecter et oublier"),
     ("A QR code", "Un QR code"),
     ("PDFs and pictures", "PDF et images"),
     ("All files", "Tous les fichiers"),
-    ("RMA number read", "Numéro RMA lu"),
-    ("Product name read", "Nom du produit lu"),
     ("Reading the page…", "Lecture de la page…"),
-    ("QR code read", "QR code lu"),
     ("RMA number", "Numéro RMA"),
     ("Product name", "Nom du produit"),
     ("Optional", "Facultatif"),
@@ -13082,10 +13117,6 @@ const FR: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Imprime une étiquette sur {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Envoyée à l'imprimante. Collez le retour suivant quand vous êtes prêt.",
     ),
     (
         "Edit in Label Designer",
@@ -13125,30 +13156,14 @@ const FR: &[(&str, &str)] = &[
     ),
     ("What did Amazon give you?", "Que vous a donné Amazon ?"),
     (
-        "Open your Amazon orders, pick the return that shows the QR code, and press Use this return. ThermalPrint reads the whole page and fills in the label.",
-        "Ouvrez vos commandes Amazon, choisissez le retour qui affiche le QR code et cliquez sur Utiliser ce retour. ThermalPrint lit toute la page et remplit l'étiquette.",
-    ),
-    (
         "Amazon is open in its own window. Open your return there, then press Use this return.",
         "Amazon est ouvert dans sa propre fenêtre. Ouvrez-y votre retour, puis cliquez sur Utiliser ce retour.",
     ),
-    (
-        "You sign in to Amazon there. ThermalPrint keeps that sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Vous vous y connectez à Amazon. ThermalPrint garde cette connexion sur cet ordinateur jusqu'à ce que vous cliquiez sur Se déconnecter et oublier. Il ne lit jamais votre mot de passe et ne lit que la page ouverte, et seulement quand vous cliquez sur Utiliser ce retour.",
-    ),
     ("A full label (PDF)", "Une étiquette complète (PDF)"),
-    (
-        "It opens in Import & Convert, which fits it to your paper and prints it unchanged.",
-        "Elle s'ouvre dans Importer et convertir, qui l'adapte à votre papier et l'imprime sans modification.",
-    ),
     ("Choose a PDF…", "Choisir un PDF…"),
     (
         "Check the details and choose the label size",
         "Vérifiez les informations et choisissez la taille de l'étiquette",
-    ),
-    (
-        "Type what is missing below.",
-        "Saisissez ci-dessous ce qui manque.",
     ),
     (
         "The Amazon window could not be used. Close it and try again",
@@ -17374,14 +17389,39 @@ const PT: &[(&str, &str)] = &[
         "Abrir a Amazon no ThermalPrint",
     ),
     ("Use this return", "Usar esta devolução"),
+    ("Get the return", "Obter a devolução"),
+    ("Check the label", "Conferir a etiqueta"),
+    ("Print and stick it on", "Imprimir e colar"),
+    (
+        "Open Amazon and sign in.",
+        "Abra a Amazon e entre na sua conta.",
+    ),
+    (
+        "Open the return that shows its QR code.",
+        "Abra a devolução que mostra o código QR.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Clique em Usar esta devolução. O ThermalPrint lê a página inteira para você.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Você entra na Amazon por conta própria. O ThermalPrint nunca lê sua senha.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Escolha o arquivo que você baixou. O ThermalPrint o ajusta ao seu papel.",
+    ),
+    ("Next return", "Próxima devolução"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Enviado para a impressora. Cole a etiqueta neste produto e clique em Próxima devolução.",
+    ),
     ("Sign out and forget", "Sair e esquecer"),
     ("A QR code", "Um código QR"),
     ("PDFs and pictures", "PDFs e imagens"),
     ("All files", "Todos os arquivos"),
-    ("RMA number read", "Número de RMA lido"),
-    ("Product name read", "Nome do produto lido"),
     ("Reading the page…", "Lendo a página…"),
-    ("QR code read", "Código QR lido"),
     ("RMA number", "Número de RMA"),
     ("Product name", "Nome do produto"),
     ("Optional", "Opcional"),
@@ -17395,10 +17435,6 @@ const PT: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Imprime uma etiqueta em {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Enviada à impressora. Cole a próxima devolução quando quiser.",
     ),
     ("Edit in Label Designer", "Editar no Editor de etiquetas"),
     (
@@ -17435,28 +17471,15 @@ const PT: &[(&str, &str)] = &[
     ),
     ("What did Amazon give you?", "O que a Amazon deu a você?"),
     (
-        "Open your Amazon orders, pick the return that shows the QR code, and press Use this return. ThermalPrint reads the whole page and fills in the label.",
-        "Abra seus pedidos da Amazon, escolha a devolução que mostra o código QR e clique em Usar esta devolução. O ThermalPrint lê a página inteira e preenche a etiqueta.",
-    ),
-    (
         "Amazon is open in its own window. Open your return there, then press Use this return.",
         "A Amazon está aberta em uma janela própria. Abra sua devolução nela e clique em Usar esta devolução.",
     ),
-    (
-        "You sign in to Amazon there. ThermalPrint keeps that sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Lá você entra na Amazon. O ThermalPrint mantém esse acesso neste computador até você clicar em Sair e esquecer. Ele nunca lê sua senha e lê apenas a página aberta, e só quando você clica em Usar esta devolução.",
-    ),
     ("A full label (PDF)", "Uma etiqueta completa (PDF)"),
-    (
-        "It opens in Import & Convert, which fits it to your paper and prints it unchanged.",
-        "Ela abre em Importar e converter, que a ajusta ao seu papel e a imprime sem alterações.",
-    ),
     ("Choose a PDF…", "Escolher um PDF…"),
     (
         "Check the details and choose the label size",
         "Confira os dados e escolha o tamanho da etiqueta",
     ),
-    ("Type what is missing below.", "Digite abaixo o que falta."),
     (
         "The Amazon window could not be used. Close it and try again",
         "Não foi possível usar a janela da Amazon. Feche-a e tente de novo",
@@ -21723,14 +21746,36 @@ const IT: &[(&str, &str)] = &[
     ("Amazon store", "Negozio Amazon"),
     ("Open Amazon in ThermalPrint", "Apri Amazon in ThermalPrint"),
     ("Use this return", "Usa questo reso"),
+    ("Get the return", "Ottieni il reso"),
+    ("Check the label", "Controlla l'etichetta"),
+    ("Print and stick it on", "Stampa e incolla"),
+    ("Open Amazon and sign in.", "Apri Amazon e accedi."),
+    (
+        "Open the return that shows its QR code.",
+        "Apri il reso che mostra il suo codice QR.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Premi Usa questo reso. ThermalPrint legge tutta la pagina per te.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Accedi tu ad Amazon. ThermalPrint non legge mai la tua password.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Scegli il file che hai scaricato. ThermalPrint lo adatta alla tua carta.",
+    ),
+    ("Next return", "Reso successivo"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Inviato alla stampante. Attacca l'etichetta su questo prodotto, poi premi Reso successivo.",
+    ),
     ("Sign out and forget", "Esci e dimentica"),
     ("A QR code", "Un codice QR"),
     ("PDFs and pictures", "PDF e immagini"),
     ("All files", "Tutti i file"),
-    ("RMA number read", "Numero RMA letto"),
-    ("Product name read", "Nome del prodotto letto"),
     ("Reading the page…", "Lettura della pagina…"),
-    ("QR code read", "Codice QR letto"),
     ("RMA number", "Numero RMA"),
     ("Product name", "Nome del prodotto"),
     ("Optional", "Facoltativo"),
@@ -21744,10 +21789,6 @@ const IT: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Stampa un'etichetta su {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Inviata alla stampante. Incolla il prossimo reso quando vuoi.",
     ),
     ("Edit in Label Designer", "Modifica nell'Editor etichette"),
     (
@@ -21784,30 +21825,14 @@ const IT: &[(&str, &str)] = &[
     ),
     ("What did Amazon give you?", "Che cosa ti ha dato Amazon?"),
     (
-        "Open your Amazon orders, pick the return that shows the QR code, and press Use this return. ThermalPrint reads the whole page and fills in the label.",
-        "Apri i tuoi ordini Amazon, scegli il reso che mostra il codice QR e fai clic su Usa questo reso. ThermalPrint legge tutta la pagina e compila l'etichetta.",
-    ),
-    (
         "Amazon is open in its own window. Open your return there, then press Use this return.",
         "Amazon è aperto in una finestra tutta sua. Apri lì il tuo reso, poi fai clic su Usa questo reso.",
     ),
-    (
-        "You sign in to Amazon there. ThermalPrint keeps that sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Lì accedi ad Amazon. ThermalPrint conserva l'accesso su questo computer finché non fai clic su Esci e dimentica. Non legge mai la tua password e legge solo la pagina aperta, e solo quando fai clic su Usa questo reso.",
-    ),
     ("A full label (PDF)", "Un'etichetta completa (PDF)"),
-    (
-        "It opens in Import & Convert, which fits it to your paper and prints it unchanged.",
-        "Si apre in Importa e converti, che la adatta alla tua carta e la stampa senza modifiche.",
-    ),
     ("Choose a PDF…", "Scegli un PDF…"),
     (
         "Check the details and choose the label size",
         "Controlla i dati e scegli la dimensione dell'etichetta",
-    ),
-    (
-        "Type what is missing below.",
-        "Scrivi qui sotto ciò che manca.",
     ),
     (
         "The Amazon window could not be used. Close it and try again",
@@ -25894,14 +25919,36 @@ const ID: &[(&str, &str)] = &[
     ("Amazon store", "Toko Amazon"),
     ("Open Amazon in ThermalPrint", "Buka Amazon di ThermalPrint"),
     ("Use this return", "Gunakan pengembalian ini"),
+    ("Get the return", "Ambil pengembalian"),
+    ("Check the label", "Periksa label"),
+    ("Print and stick it on", "Cetak dan tempel"),
+    ("Open Amazon and sign in.", "Buka Amazon dan masuk."),
+    (
+        "Open the return that shows its QR code.",
+        "Buka pengembalian yang menampilkan kode QR-nya.",
+    ),
+    (
+        "Press Use this return. ThermalPrint reads the whole page for you.",
+        "Tekan Gunakan pengembalian ini. ThermalPrint membaca seluruh halaman untuk Anda.",
+    ),
+    (
+        "You sign in to Amazon yourself. ThermalPrint never reads your password.",
+        "Anda sendiri yang masuk ke Amazon. ThermalPrint tidak pernah membaca kata sandi Anda.",
+    ),
+    (
+        "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+        "Pilih file yang sudah Anda unduh. ThermalPrint menyesuaikannya dengan kertas Anda.",
+    ),
+    ("Next return", "Pengembalian berikutnya"),
+    (
+        "Sent to the printer. Stick the label on this product, then press Next return.",
+        "Terkirim ke printer. Tempelkan label pada produk ini, lalu tekan Pengembalian berikutnya.",
+    ),
     ("Sign out and forget", "Keluar dan lupakan"),
     ("A QR code", "Kode QR"),
     ("PDFs and pictures", "PDF dan gambar"),
     ("All files", "Semua file"),
-    ("RMA number read", "Nomor RMA terbaca"),
-    ("Product name read", "Nama produk terbaca"),
     ("Reading the page…", "Membaca halaman…"),
-    ("QR code read", "Kode QR terbaca"),
     ("RMA number", "Nomor RMA"),
     ("Product name", "Nama produk"),
     ("Optional", "Opsional"),
@@ -25915,10 +25962,6 @@ const ID: &[(&str, &str)] = &[
     (
         "Prints one label on {printer}",
         "Mencetak satu label di {printer}",
-    ),
-    (
-        "Sent to the printer. Paste the next return when you are ready.",
-        "Dikirim ke printer. Tempel pengembalian berikutnya saat Anda siap.",
     ),
     ("Edit in Label Designer", "Edit di Desainer Label"),
     (
@@ -25952,30 +25995,14 @@ const ID: &[(&str, &str)] = &[
     ),
     ("What did Amazon give you?", "Apa yang diberikan Amazon?"),
     (
-        "Open your Amazon orders, pick the return that shows the QR code, and press Use this return. ThermalPrint reads the whole page and fills in the label.",
-        "Buka pesanan Amazon Anda, pilih pengembalian yang menampilkan kode QR, lalu klik Gunakan pengembalian ini. ThermalPrint membaca seluruh halaman dan mengisi label.",
-    ),
-    (
         "Amazon is open in its own window. Open your return there, then press Use this return.",
         "Amazon terbuka di jendelanya sendiri. Buka pengembalian Anda di sana, lalu klik Gunakan pengembalian ini.",
     ),
-    (
-        "You sign in to Amazon there. ThermalPrint keeps that sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
-        "Anda masuk ke Amazon di sana. ThermalPrint menyimpan proses masuk itu di komputer ini sampai Anda mengeklik Keluar dan lupakan. ThermalPrint tidak pernah membaca kata sandi Anda, dan hanya membaca halaman yang terbuka, dan hanya saat Anda mengeklik Gunakan pengembalian ini.",
-    ),
     ("A full label (PDF)", "Label lengkap (PDF)"),
-    (
-        "It opens in Import & Convert, which fits it to your paper and prints it unchanged.",
-        "Label terbuka di Impor & Konversi, yang menyesuaikannya dengan kertas Anda dan mencetaknya tanpa perubahan.",
-    ),
     ("Choose a PDF…", "Pilih PDF…"),
     (
         "Check the details and choose the label size",
         "Periksa detail dan pilih ukuran label",
-    ),
-    (
-        "Type what is missing below.",
-        "Ketik yang belum ada di bawah.",
     ),
     (
         "The Amazon window could not be used. Close it and try again",

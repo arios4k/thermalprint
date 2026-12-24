@@ -21,14 +21,10 @@ const SIZES: [(&str, f32, f32); 6] = [
 
 /// What a picture held.
 struct Read {
-    /// A small view of it, when it could be opened.
-    view: Option<image::RgbImage>,
     copy: anyhow::Result<QrCopy>,
     /// What else its page says; `None` when its words could not be read.
     details: Option<Details>,
 }
-/// Longest side, in pixels, of the view of the chosen picture.
-const VIEW: u32 = 240;
 
 #[derive(Default)]
 pub(super) struct ReturnForm {
@@ -36,8 +32,6 @@ pub(super) struct ReturnForm {
     site: String,
     copy: Option<QrCopy>,
     reading: Option<mpsc::Receiver<Read>>,
-    /// The page last read.
-    picture: Option<egui::TextureHandle>,
     /// The file window, open on its own thread so the app keeps responding.
     choosing: Option<mpsc::Receiver<Option<PathBuf>>>,
     /// The Amazon window, while it is open; it gives nothing when it is just closed.
@@ -45,8 +39,6 @@ pub(super) struct ReturnForm {
     error: Option<String>,
     number: String,
     product: String,
-    /// What the picture's page says, already copied to the two fields above.
-    details: Option<Details>,
     /// A print on its way, and whether the label shown was printed.
     printing: Option<mpsc::Receiver<anyhow::Result<String>>>,
     printed: bool,
@@ -88,7 +80,6 @@ impl Designer {
         }
         let (tx, rx) = mpsc::channel();
         let _ = tx.send(Read {
-            view: Some(image),
             copy: Ok(copy),
             details: Some(Details {
                 number: Some(number.into()),
@@ -162,6 +153,66 @@ impl Designer {
         response
     }
 
+    /// The two ways to start: Amazon's page for a QR code, or a file for a full label.
+    fn return_choices(&mut self, ui: &mut egui::Ui, form: &mut ReturnForm) {
+        let ctx = ui.ctx().clone();
+        ui.label(
+            RichText::new(tr("What did Amazon give you?"))
+                .strong()
+                .size(16.),
+        );
+        choice(ui, "Add QR code", tr("A QR code"), |ui| {
+            let steps = [
+                tr("Open Amazon and sign in."),
+                tr("Open the return that shows its QR code."),
+                tr("Press Use this return. ThermalPrint reads the whole page for you."),
+            ];
+            for (index, text) in steps.into_iter().enumerate() {
+                instruction(ui, index + 1, text);
+            }
+            ui.add_space(4.);
+            ui.horizontal_wrapped(|ui| {
+                ai_panel::logo_named(ui, "amazon", 24.);
+                egui::ComboBox::from_id_salt("amazon-site")
+                    .selected_text(form.site.as_str())
+                    .show_ui(ui, |ui| {
+                        for site in AMAZON_SITES {
+                            if ui.selectable_label(form.site == *site, *site).clicked() {
+                                form.site = (*site).into();
+                                self.amazon_site_request = Some(form.site.clone());
+                            }
+                        }
+                    })
+                    .response
+                    .accessible_name(tr("Amazon store"));
+                let ready = amazon_window::available() && form.amazon.is_none();
+                let label = tr("Open Amazon in ThermalPrint");
+                if primary_button(ui, ready, "Add QR code", label, Vec2::ZERO).clicked() {
+                    form.open_amazon(&ctx);
+                }
+            });
+            if form.amazon.is_some() {
+                waiting(ui, tr(IN_AMAZON));
+            } else if amazon_window::available() {
+                let note =
+                    tr("You sign in to Amazon yourself. ThermalPrint never reads your password.");
+                ui.label(RichText::new(note).small().weak());
+            } else {
+                ui.colored_label(ui.visuals().warn_fg_color, tr(MISSING));
+            }
+        });
+        ui.add_space(4.);
+        choice(ui, "Import label", tr("A full label (PDF)"), |ui| {
+            ui.label(tr(
+                "Choose the file you downloaded. ThermalPrint fits it to your paper.",
+            ));
+            let ready = form.choosing.is_none();
+            if icon_button_enabled(ui, ready, "Import label", tr("Choose a PDF…")).clicked() {
+                form.choose(&ctx);
+            }
+        });
+    }
+
     /// Whether files dropped on the window go to the return window.
     pub(crate) fn return_takes_files(&self) -> bool {
         self.return_form.is_some()
@@ -208,79 +259,40 @@ impl Designer {
             .show(ctx, |ui| {
                 // As tall as its content, and scrolling only when the app window is short.
                 // Print stays below it, always in sight.
-                let below = if form.copy.is_some() { 225. } else { 150. };
+                let below = if form.copy.is_some() { 235. } else { 150. };
                 let height = (ctx.content_rect().height() - below).max(200.);
                 egui::ScrollArea::vertical()
                     .max_height(height)
                     .min_scrolled_height(height)
                     .show(ui, |ui| {
-                        ui.set_width(460.);
-                        let step = |ui: &mut egui::Ui, text: &str| {
-                            ui.label(RichText::new(text).strong());
-                        };
-                        step(ui, tr("What did Amazon give you?"));
-                        ui.add_space(4.);
-                        choice(ui, tr("A QR code"), |ui| {
-                            if form.copy.is_none() {
-                                ui.label(tr("Open your Amazon orders, pick the return that shows the QR code, and press Use this return. ThermalPrint reads the whole page and fills in the label."));
-                            }
-                            ui.horizontal_wrapped(|ui| {
-                                ai_panel::logo_named(ui, "amazon", 22.);
-                                egui::ComboBox::from_id_salt("amazon-site")
-                                    .selected_text(form.site.as_str())
-                                    .show_ui(ui, |ui| {
-                                        for site in AMAZON_SITES {
-                                            if ui.selectable_label(form.site == *site, *site).clicked()
-                                            {
-                                                form.site = (*site).into();
-                                                self.amazon_site_request = Some(form.site.clone());
-                                            }
-                                        }
-                                    })
-                                    .response
-                                    .accessible_name(tr("Amazon store"));
-                                let ready = amazon_window::available()
-                                    && form.amazon.is_none()
-                                    && form.reading.is_none();
-                                if primary_button(ui, ready, "Add QR code", tr("Open Amazon in ThermalPrint"), Vec2::ZERO).clicked() {
-                                    form.open_amazon(ctx);
-                                }
-                            });
-                            if form.amazon.is_some() {
-                                ui.horizontal(|ui| {
-                                    ui.spinner();
-                                    ui.add(egui::Label::new(tr("Amazon is open in its own window. Open your return there, then press Use this return.")).wrap());
-                                });
-                            } else if !amazon_window::available() {
-                                ui.colored_label(ui.visuals().warn_fg_color, tr(MISSING));
-                            } else if form.copy.is_none() {
-                                ui.label(
-                                    RichText::new(tr("You sign in to Amazon there. ThermalPrint keeps that sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return."))
-                                        .small()
-                                        .weak(),
-                                );
-                            }
-                        });
-                        // Once the code is in, the steps make room for the label.
-                        if form.copy.is_none() {
-                            choice(ui, tr("A full label (PDF)"), |ui| {
-                                ui.label(tr("It opens in Import & Convert, which fits it to your paper and prints it unchanged."));
-                                if icon_button_enabled(ui, form.choosing.is_none(), "Import label", tr("Choose a PDF…")).clicked() {
-                                    form.choose(ctx);
-                                }
-                            });
+                        ui.set_width(500.);
+                        progress(
+                            ui,
+                            match (&form.copy, form.printed || form.printing.is_some()) {
+                                (None, _) => 0,
+                                (Some(_), false) => 1,
+                                (Some(_), true) => 2,
+                            },
+                        );
+                        ui.separator();
+                        if form.copy.is_none() && form.reading.is_none() {
+                            self.return_choices(ui, &mut form);
                         }
                         if let Some(error) = &form.error {
                             ui.colored_label(ui.visuals().error_fg_color, error);
                         }
-                        if form.reading.is_some() || form.copy.is_some() {
-                            form.result(ui);
+                        if form.reading.is_some() {
+                            waiting(ui, tr("Reading the page…"));
                         }
                         if form.copy.is_none() {
                             return;
                         }
-                        ui.add_space(8.);
-                        step(ui, tr("Check the details and choose the label size"));
+                        if form.amazon.is_some() {
+                            waiting(ui, tr(IN_AMAZON));
+                        }
+                        ui.label(
+                            RichText::new(tr("Check the details and choose the label size")).strong(),
+                        );
                         egui::Grid::new("return-details")
                             .num_columns(2)
                             .spacing([12., 8.])
@@ -293,7 +305,7 @@ impl Designer {
                                     ui.add(
                                         egui::TextEdit::singleline(text)
                                             .hint_text(tr("Optional"))
-                                            .desired_width(300.),
+                                            .desired_width(340.),
                                     )
                                     .text_menu(text)
                                     .accessible_name(tr(label));
@@ -385,8 +397,6 @@ impl ReturnForm {
         }
         self.printed = false;
         self.copy = None;
-        self.picture = None;
-        self.details = None;
         self.reading = Some(rx);
         std::thread::spawn(move || {
             let _ = tx.send(work());
@@ -398,19 +408,7 @@ impl ReturnForm {
     fn poll(&mut self, ctx: &egui::Context) -> Option<PathBuf> {
         if let Some(reading) = &self.reading {
             match reading.try_recv() {
-                Ok(Read {
-                    view,
-                    copy,
-                    details,
-                }) => {
-                    self.picture = view.map(|view| {
-                        let size = [view.width() as usize, view.height() as usize];
-                        ctx.load_texture(
-                            "return-picture",
-                            egui::ColorImage::from_rgb(size, view.as_raw()),
-                            egui::TextureOptions::LINEAR,
-                        )
-                    });
+                Ok(Read { copy, details }) => {
                     // The newest picture's details replace what was there.
                     if let Some(found) = &details {
                         for (field, value) in [
@@ -422,7 +420,6 @@ impl ReturnForm {
                             }
                         }
                     }
-                    self.details = details;
                     match copy {
                         Ok(copy) => self.copy = Some(copy),
                         Err(error) => self.error = Some(format!("{error:#}")),
@@ -560,22 +557,31 @@ impl ReturnForm {
             tr("Print")
         };
         ui.add_space(6.);
-        let (print, edit) = ui
+        let (print, next) = ui
             .horizontal(|ui| {
                 let size = Vec2::new(150., 40.);
                 let print = primary_button(ui, idle && target.is_ok(), "Print device", label, size);
                 (
                     print.clicked(),
-                    ui.button(tr("Edit in Label Designer")).clicked(),
+                    ui.add_enabled(
+                        idle && self.amazon.is_none(),
+                        egui::Button::new(tr("Next return")),
+                    )
+                    .clicked(),
                 )
             })
             .inner;
-        let done = tr("Sent to the printer. Paste the next return when you are ready.");
+        if next {
+            self.open_amazon(ui.ctx());
+        }
+        let done =
+            tr("Sent to the printer. Stick the label on this product, then press Next return.");
         match target {
             Ok((settings, printer)) => {
                 if self.printed {
                     let accent = crate::ui::theme::accent(ui.visuals());
-                    ui.label(RichText::new(format!("✔ {done}")).strong().color(accent));
+                    let done = RichText::new(format!("✔ {done}")).strong().color(accent);
+                    ui.add(egui::Label::new(done).wrap());
                 } else {
                     let on =
                         crate::i18n::trf!("Prints one label on {printer}", printer = printer.name);
@@ -589,42 +595,7 @@ impl ReturnForm {
                 ui.colored_label(ui.visuals().warn_fg_color, why);
             }
         }
-        edit
-    }
-
-    /// What was read, with a small view of the page.
-    fn result(&self, ui: &mut egui::Ui) {
-        ui.add_space(4.);
-        ui.horizontal(|ui| {
-            if self.reading.is_some() {
-                ui.spinner();
-                ui.label(tr("Reading the page…"));
-                return;
-            }
-            if let Some(picture) = &self.picture {
-                ui.add(egui::Image::new(picture).max_size(Vec2::new(150., 92.)));
-                ui.add_space(8.);
-            }
-            ui.vertical(|ui| {
-                let accent = crate::ui::theme::accent(ui.visuals());
-                let details = self.details.clone().unwrap_or_default();
-                let mut found = vec![tr("QR code read")];
-                if details.number.is_some() {
-                    found.push(tr("RMA number read"));
-                }
-                if details.product.is_some() {
-                    found.push(tr("Product name read"));
-                }
-                let all = found.len() == 3;
-                for text in found {
-                    ui.label(RichText::new(format!("✔ {text}")).strong().color(accent));
-                }
-                if !all {
-                    let next = tr("Type what is missing below.");
-                    ui.label(RichText::new(next).small());
-                }
-            });
-        });
+        ui.link(tr("Edit in Label Designer")).clicked()
     }
 
     fn size_picker(&mut self, ui: &mut egui::Ui, printer: &[(String, String, f32, f32)]) {
@@ -685,16 +656,126 @@ const MISSING: &str = if cfg!(windows) {
     "This needs WebKitGTK. Install libwebkit2gtk-4.1-0 (Ubuntu, Debian) or webkit2gtk4.1 (Fedora), then open ThermalPrint again."
 };
 
+/// Shown while the person looks for the return.
+const IN_AMAZON: &str =
+    "Amazon is open in its own window. Open your return there, then press Use this return.";
+
+fn waiting(ui: &mut egui::Ui, text: &str) {
+    ui.horizontal(|ui| {
+        ui.spinner();
+        ui.add(egui::Label::new(text).wrap());
+    });
+}
+
+/// Where the person is, from getting the return to the label on the product.
+fn progress(ui: &mut egui::Ui, now: usize) {
+    let steps = [
+        tr("Get the return"),
+        tr("Check the label"),
+        tr("Print and stick it on"),
+    ];
+    let visuals = ui.visuals().clone();
+    let accent = crate::ui::theme::accent(&visuals);
+    let quiet = visuals.widgets.noninteractive.bg_stroke.color;
+    let width = ui.available_width() / steps.len() as f32;
+    let galleys: Vec<_> = steps
+        .iter()
+        .enumerate()
+        .map(|(index, text)| {
+            let mut job = egui::text::LayoutJob::simple(
+                (*text).to_owned(),
+                egui::FontId::proportional(13.),
+                if index == now {
+                    visuals.strong_text_color()
+                } else {
+                    visuals.weak_text_color()
+                },
+                width - 12.,
+            );
+            job.halign = egui::Align::Center;
+            ui.painter().layout_job(job)
+        })
+        .collect();
+    let text_h = galleys.iter().map(|g| g.size().y).fold(0., f32::max);
+    let (rect, response) = ui.allocate_exact_size(
+        Vec2::new(ui.available_width(), 26. + 5. + text_h),
+        Sense::hover(),
+    );
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Label, true, steps[now]));
+    for (index, galley) in galleys.into_iter().enumerate() {
+        let center = Pos2::new(rect.left() + width * (index as f32 + 0.5), rect.top() + 13.);
+        if index > 0 {
+            let line = [
+                center - Vec2::new(width - 21., 0.),
+                center - Vec2::new(21., 0.),
+            ];
+            let color = if index <= now { accent } else { quiet };
+            ui.painter().line_segment(line, Stroke::new(2., color));
+        }
+        badge(ui, center, 13., index + 1, index <= now, index < now);
+        ui.painter().galley(
+            Pos2::new(center.x, rect.top() + 31.),
+            galley,
+            visuals.text_color(),
+        );
+    }
+}
+
+/// A numbered circle, or a tick once that step is done.
+fn badge(ui: &egui::Ui, center: Pos2, radius: f32, number: usize, filled: bool, done: bool) {
+    let painter = ui.painter();
+    let color = if filled {
+        painter.circle_filled(center, radius, crate::ui::theme::ACCENT_LIGHT);
+        Color32::WHITE
+    } else {
+        let edge = ui.visuals().widgets.noninteractive.bg_stroke.color;
+        painter.circle_stroke(center, radius - 0.75, Stroke::new(1.5, edge));
+        ui.visuals().weak_text_color()
+    };
+    if done {
+        let tick = [(-4.5, 0.5), (-1.5, 3.5), (4.5, -3.5)];
+        let points = tick.map(|(x, y)| center + Vec2::new(x, y)).to_vec();
+        painter.line(points, Stroke::new(2., color));
+    } else {
+        painter.text(
+            center,
+            egui::Align2::CENTER_CENTER,
+            number,
+            egui::FontId::proportional(radius * 1.1),
+            color,
+        );
+    }
+}
+
+/// One numbered line of what to do.
+fn instruction(ui: &mut egui::Ui, number: usize, text: &str) {
+    ui.scope(|ui| {
+        // Closer together than buttons are.
+        ui.spacing_mut().interact_size.y = 22.;
+        ui.horizontal(|ui| {
+            let (rect, _) = ui.allocate_exact_size(Vec2::splat(20.), Sense::hover());
+            badge(ui, rect.center(), 10., number, true, false);
+            ui.add(egui::Label::new(text).wrap());
+        });
+    });
+}
+
 /// One of the two things Amazon can give, in a frame of its own.
-fn choice(ui: &mut egui::Ui, title: &str, content: impl FnOnce(&mut egui::Ui)) {
+fn choice(ui: &mut egui::Ui, icon: &str, title: &str, content: impl FnOnce(&mut egui::Ui)) {
+    let accent = crate::ui::theme::accent(ui.visuals());
     egui::Frame::group(ui.style())
-        .inner_margin(egui::Margin::symmetric(14, 10))
+        .corner_radius(12.)
+        .inner_margin(egui::Margin::symmetric(16, 12))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new(title).strong().size(16.));
+            ui.horizontal(|ui| {
+                let (rect, _) = ui.allocate_exact_size(Vec2::splat(24.), Sense::hover());
+                paint_tool_icon_scaled(ui.painter(), rect.center(), accent, icon, 1.3);
+                ui.label(RichText::new(title).strong().size(17.));
+            });
+            ui.add_space(2.);
             content(ui);
         });
-    ui.add_space(4.);
 }
 
 /// The paper in use when it is a label. A code for a return never needs a full page.
@@ -745,8 +826,6 @@ fn read_page(image: &image::RgbImage, page: Option<return_page::Page>) -> Read {
         Ok((copy, at)) => (Ok(copy), at),
         Err(error) => (Err(error), (0., 0.)),
     };
-    let longest = image.width().max(image.height()).max(1);
-    let side = |length: u32| (length * VIEW.min(longest) / longest).max(1);
     let details = copy.as_ref().ok().and_then(|copy| {
         if let Some(page) = &page {
             let found = return_page::find_on(page, at, &copy.text);
@@ -759,15 +838,7 @@ fn read_page(image: &image::RgbImage, page: Option<return_page::Page>) -> Read {
         let found = return_page::find(lines.as_deref().unwrap_or_default(), &copy.text);
         (lines.is_some() || found != Details::default()).then_some(found)
     });
-    Read {
-        view: Some(image::imageops::thumbnail(
-            image,
-            side(image.width()),
-            side(image.height()),
-        )),
-        copy,
-        details,
-    }
+    Read { copy, details }
 }
 
 fn choose_file() -> Option<PathBuf> {

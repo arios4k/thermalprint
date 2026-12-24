@@ -146,6 +146,8 @@ struct Window {
     /// The label that was downloaded.
     file: Option<PathBuf>,
     failed: bool,
+    /// The page is being read, and the bar says so.
+    busy: bool,
 }
 
 pub fn run(site: &str) -> Result<()> {
@@ -236,6 +238,7 @@ pub fn run(site: &str) -> Result<()> {
             picture: Vec::new(),
             file: None,
             failed: false,
+            busy: false,
         }));
         let f = &(*state).functions;
         for (object, signal, handler) in [
@@ -290,6 +293,9 @@ unsafe extern "C" fn on_close(_: Object, window: *mut Window) {
 
 unsafe extern "C" fn on_address(view: Object, _: Object, window: *mut Window) {
     unsafe {
+        if (*window).busy {
+            return;
+        }
         let f = &(*window).functions;
         let uri = (f.webkit_web_view_get_uri)(view);
         if !uri.is_null() {
@@ -407,6 +413,9 @@ unsafe extern "C" fn on_test_loaded(view: Object, event: c_int, window: *mut Win
 
 unsafe extern "C" fn on_choose(_: Object, window: *mut Window) {
     unsafe {
+        if std::mem::replace(&mut (*window).busy, true) {
+            return;
+        }
         let f = &(*window).functions;
         (f.gtk_widget_set_sensitive)((*window).choose, 0);
         let reading = CString::new(crate::i18n::tr("Reading the page…")).unwrap_or_default();
@@ -497,6 +506,7 @@ unsafe extern "C" fn picture_ready(view: Object, result: Object, window: *mut c_
                     return;
                 }
                 Next::Stay(why) => {
+                    (*window).busy = false;
                     (*window).picture.clear();
                     let why = CString::new(why).unwrap_or_default();
                     (f.gtk_label_set_text)((*window).address, why.as_ptr());
