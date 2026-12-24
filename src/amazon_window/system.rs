@@ -52,7 +52,9 @@ pub fn take(site: &str) -> Result<Option<Chosen>> {
     }
     // A path is absolute, so it cannot be mistaken for a picture.
     if answer[0] == b'/' {
-        return Ok(Some(Chosen::File(std::ffi::OsString::from_vec(answer).into())));
+        return Ok(Some(Chosen::File(
+            std::ffi::OsString::from_vec(answer).into(),
+        )));
     }
     Ok(Some(Chosen::Picture(image::load_from_memory(&answer)?)))
 }
