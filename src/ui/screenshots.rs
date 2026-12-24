@@ -65,6 +65,7 @@ const MANUAL_SCREENS: &[&str] = &[
     "ai-formatted",
     "ai-attachments",
     "amazon-return",
+    "amazon-return-paste",
     "amazon-return-label",
 ];
 
@@ -258,7 +259,14 @@ impl Capture {
                     }
                 }
                 "designer-gallery" => app.designer.demo_window("gallery"),
-                "amazon-return" => app.designer.demo_return(false),
+                "amazon-return" => {
+                    if let Some(printer) = app.printers.first_mut() {
+                        printer.media.push("2x1".into());
+                        printer.media_sizes.insert("2x1".into(), (50.8, 25.4));
+                    }
+                    app.designer.demo_return(false);
+                }
+                "amazon-return-paste" => app.designer.open_return(),
                 "amazon-return-label" => app.designer.demo_return(true),
                 "designer-sheet" | "designer-range" => {
                     if let Some(printer) = app.printers.first_mut() {

@@ -1093,7 +1093,7 @@ impl Designer {
                 .on_hover_text(crate::i18n::tr("Attach files: pictures, PDFs, text, CSV, spreadsheets or ZPL. You can also paste them in the message or drop them on the window."))
                 .clicked()
                 && let Some(paths) = rfd::FileDialog::new()
-                    .add_filter(crate::i18n::tr("Files for the AI"), &ai::attachments::extensions())
+                    .add_filter(crate::i18n::tr("Files for the AI"), &crate::ui::any_case(&ai::attachments::extensions()))
                     .pick_files()
             {
                 self.ai_attach(&ctx, paths);

@@ -4451,10 +4451,37 @@ const ES: &[(&str, &str)] = &[
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Abre el PDF o la imagen. ThermalPrint encuentra la etiqueta en la página y la ajusta a tu papel.",
     ),
-    ("Choose the label…", "Elegir la etiqueta…"),
-    ("Choose a picture…", "Elegir una imagen…"),
+    ("Choose a PDF or picture…", "Elegir un PDF o una imagen…"),
+    ("PDFs and pictures", "PDF e imágenes"),
+    ("All files", "Todos los archivos"),
     ("Paste a picture", "Pegar una imagen"),
-    ("Reading the QR code…", "Leyendo el código QR…"),
+    (
+        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
+        "Lo mejor: haz una captura de toda la página de la devolución. ThermalPrint también lee en ella el número de RMA y el nombre del producto.",
+    ),
+    (
+        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
+        "O solo el código: en el navegador, haz clic derecho en el código QR y elige Copiar imagen.",
+    ),
+    (
+        "Paste the return page or QR code here",
+        "Pega aquí la página de la devolución o el código QR",
+    ),
+    (
+        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
+        "Haz clic aquí o pulsa {keys} para pegar la imagen que copiaste, o suelta aquí su archivo.",
+    ),
+    ("RMA number read", "Número de RMA leído"),
+    ("Product name read", "Nombre del producto leído"),
+    (
+        "Check the details below before you print.",
+        "Revisa los datos de abajo antes de imprimir.",
+    ),
+    (
+        "Type the RMA number and product name below if you want them on the label.",
+        "Escribe abajo el número de RMA y el nombre del producto si los quieres en la etiqueta.",
+    ),
+    ("Reading the picture…", "Leyendo la imagen…"),
     ("QR code read", "Código QR leído"),
     (
         "3. Add the details and choose the label size",
@@ -4469,10 +4496,26 @@ const ES: &[(&str, &str)] = &[
         "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
         "Este código tiene muchos datos, por lo que sus cuadros son muy pequeños en este tamaño. Usa una etiqueta más grande o escanea antes una impresión de prueba.",
     ),
-    ("Create the return label", "Crear la etiqueta de devolución"),
+    ("Print again", "Imprimir de nuevo"),
     (
-        "Opens in Label Designer, ready to check and print",
-        "Se abre en el Diseñador de etiquetas, lista para revisar e imprimir",
+        "Prints one label on {printer}",
+        "Imprime una etiqueta en {printer}",
+    ),
+    (
+        "Sent to the printer. Paste the next return when you are ready.",
+        "Enviada a la impresora. Pega la siguiente devolución cuando quieras.",
+    ),
+    (
+        "Edit in Label Designer",
+        "Editar en el Diseñador de etiquetas",
+    ),
+    (
+        "The label could not be printed",
+        "No se pudo imprimir la etiqueta",
+    ),
+    (
+        "Your printer has no paper of this size. Choose one of its sizes above, or edit the label in Label Designer.",
+        "Tu impresora no tiene papel de este tamaño. Elige arriba uno de sus tamaños o edita la etiqueta en el Diseñador de etiquetas.",
     ),
     (
         "Return label ready · scan the preview or a test print before you go",
@@ -4480,8 +4523,8 @@ const ES: &[(&str, &str)] = &[
     ),
     ("The picture could not be read", "No se pudo leer la imagen"),
     (
-        "There is no picture to paste. Copy a screenshot of the QR code first",
-        "No hay ninguna imagen que pegar. Copia primero una captura de pantalla del código QR",
+        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
+        "Aún no hay ninguna imagen que pegar. Haz una captura de la página de la devolución, o haz clic derecho en el código QR en el navegador y elige Copiar imagen, y vuelve a pegar",
     ),
     (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
@@ -8680,10 +8723,37 @@ const DE: &[(&str, &str)] = &[
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Öffnen Sie die PDF-Datei oder das Bild. ThermalPrint findet das Etikett auf der Seite und passt es an Ihr Papier an.",
     ),
-    ("Choose the label…", "Etikett auswählen…"),
-    ("Choose a picture…", "Bild auswählen…"),
+    ("Choose a PDF or picture…", "PDF oder Bild auswählen…"),
+    ("PDFs and pictures", "PDFs und Bilder"),
+    ("All files", "Alle Dateien"),
     ("Paste a picture", "Bild einfügen"),
-    ("Reading the QR code…", "QR-Code wird gelesen…"),
+    (
+        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
+        "Am besten: Machen Sie einen Screenshot der ganzen Rücksendeseite. ThermalPrint liest daraus auch die RMA-Nummer und den Produktnamen.",
+    ),
+    (
+        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
+        "Oder nur den Code: Klicken Sie im Browser mit der rechten Maustaste auf den QR-Code und wählen Sie „Bild kopieren“.",
+    ),
+    (
+        "Paste the return page or QR code here",
+        "Rücksendeseite oder QR-Code hier einfügen",
+    ),
+    (
+        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
+        "Klicken Sie hier oder drücken Sie {keys}, um das kopierte Bild einzufügen, oder legen Sie die Datei hier ab.",
+    ),
+    ("RMA number read", "RMA-Nummer gelesen"),
+    ("Product name read", "Produktname gelesen"),
+    (
+        "Check the details below before you print.",
+        "Prüfen Sie die Angaben unten vor dem Drucken.",
+    ),
+    (
+        "Type the RMA number and product name below if you want them on the label.",
+        "Geben Sie unten die RMA-Nummer und den Produktnamen ein, wenn sie auf dem Etikett stehen sollen.",
+    ),
+    ("Reading the picture…", "Bild wird gelesen…"),
     ("QR code read", "QR-Code gelesen"),
     (
         "3. Add the details and choose the label size",
@@ -8698,10 +8768,23 @@ const DE: &[(&str, &str)] = &[
         "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
         "Dieser Code enthält viele Daten, daher sind seine Quadrate bei dieser Größe sehr klein. Verwenden Sie ein größeres Etikett oder scannen Sie zuerst einen Testdruck.",
     ),
-    ("Create the return label", "Rücksendeetikett erstellen"),
+    ("Print again", "Erneut drucken"),
     (
-        "Opens in Label Designer, ready to check and print",
-        "Öffnet sich im Etikettendesigner, bereit zum Prüfen und Drucken",
+        "Prints one label on {printer}",
+        "Druckt ein Etikett auf {printer}",
+    ),
+    (
+        "Sent to the printer. Paste the next return when you are ready.",
+        "An den Drucker gesendet. Fügen Sie die nächste Rücksendung ein, wenn Sie bereit sind.",
+    ),
+    ("Edit in Label Designer", "Im Etikettendesigner bearbeiten"),
+    (
+        "The label could not be printed",
+        "Das Etikett konnte nicht gedruckt werden",
+    ),
+    (
+        "Your printer has no paper of this size. Choose one of its sizes above, or edit the label in Label Designer.",
+        "Ihr Drucker hat kein Papier in dieser Größe. Wählen Sie oben eine seiner Größen, oder bearbeiten Sie das Etikett im Etikettendesigner.",
     ),
     (
         "Return label ready · scan the preview or a test print before you go",
@@ -8712,8 +8795,8 @@ const DE: &[(&str, &str)] = &[
         "Das Bild konnte nicht gelesen werden",
     ),
     (
-        "There is no picture to paste. Copy a screenshot of the QR code first",
-        "Es gibt kein Bild zum Einfügen. Kopieren Sie zuerst einen Screenshot des QR-Codes",
+        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
+        "Es gibt noch kein Bild zum Einfügen. Machen Sie einen Screenshot der Rücksendeseite, oder klicken Sie im Browser mit der rechten Maustaste auf den QR-Code und wählen Sie „Bild kopieren“, und fügen Sie es erneut ein",
     ),
     (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
@@ -12996,10 +13079,37 @@ const FR: &[(&str, &str)] = &[
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Ouvrez le PDF ou l'image. ThermalPrint trouve l'étiquette sur la page et l'adapte à votre papier.",
     ),
-    ("Choose the label…", "Choisir l'étiquette…"),
-    ("Choose a picture…", "Choisir une image…"),
+    ("Choose a PDF or picture…", "Choisir un PDF ou une image…"),
+    ("PDFs and pictures", "PDF et images"),
+    ("All files", "Tous les fichiers"),
     ("Paste a picture", "Coller une image"),
-    ("Reading the QR code…", "Lecture du QR code…"),
+    (
+        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
+        "Le mieux : faites une capture de toute la page de retour. ThermalPrint y lit aussi le numéro RMA et le nom du produit.",
+    ),
+    (
+        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
+        "Ou seulement le code : dans votre navigateur, faites un clic droit sur le QR code et choisissez Copier l'image.",
+    ),
+    (
+        "Paste the return page or QR code here",
+        "Collez ici la page de retour ou le QR code",
+    ),
+    (
+        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
+        "Cliquez ici ou appuyez sur {keys} pour coller l'image copiée, ou déposez son fichier ici.",
+    ),
+    ("RMA number read", "Numéro RMA lu"),
+    ("Product name read", "Nom du produit lu"),
+    (
+        "Check the details below before you print.",
+        "Vérifiez les informations ci-dessous avant d'imprimer.",
+    ),
+    (
+        "Type the RMA number and product name below if you want them on the label.",
+        "Saisissez ci-dessous le numéro RMA et le nom du produit si vous les voulez sur l'étiquette.",
+    ),
+    ("Reading the picture…", "Lecture de l'image…"),
     ("QR code read", "QR code lu"),
     (
         "3. Add the details and choose the label size",
@@ -13014,10 +13124,26 @@ const FR: &[(&str, &str)] = &[
         "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
         "Ce code contient beaucoup de données, ses carrés sont donc très petits à cette taille. Utilisez une étiquette plus grande ou scannez d'abord un test d'impression.",
     ),
-    ("Create the return label", "Créer l'étiquette de retour"),
+    ("Print again", "Imprimer à nouveau"),
     (
-        "Opens in Label Designer, ready to check and print",
-        "S'ouvre dans le Concepteur d'étiquettes, prête à vérifier et à imprimer",
+        "Prints one label on {printer}",
+        "Imprime une étiquette sur {printer}",
+    ),
+    (
+        "Sent to the printer. Paste the next return when you are ready.",
+        "Envoyée à l'imprimante. Collez le retour suivant quand vous êtes prêt.",
+    ),
+    (
+        "Edit in Label Designer",
+        "Modifier dans le concepteur d'étiquettes",
+    ),
+    (
+        "The label could not be printed",
+        "L'étiquette n'a pas pu être imprimée",
+    ),
+    (
+        "Your printer has no paper of this size. Choose one of its sizes above, or edit the label in Label Designer.",
+        "Votre imprimante n'a pas de papier de cette taille. Choisissez une de ses tailles ci-dessus, ou modifiez l'étiquette dans le concepteur d'étiquettes.",
     ),
     (
         "Return label ready · scan the preview or a test print before you go",
@@ -13028,8 +13154,8 @@ const FR: &[(&str, &str)] = &[
         "L'image n'a pas pu être lue",
     ),
     (
-        "There is no picture to paste. Copy a screenshot of the QR code first",
-        "Il n'y a pas d'image à coller. Copiez d'abord une capture d'écran du QR code",
+        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
+        "Il n'y a pas encore d'image à coller. Faites une capture de la page de retour, ou faites un clic droit sur le QR code dans votre navigateur et choisissez Copier l'image, puis collez à nouveau",
     ),
     (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
@@ -17265,10 +17391,37 @@ const PT: &[(&str, &str)] = &[
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Abra o PDF ou a imagem. O ThermalPrint encontra a etiqueta na página e a ajusta ao seu papel.",
     ),
-    ("Choose the label…", "Escolher a etiqueta…"),
-    ("Choose a picture…", "Escolher uma imagem…"),
+    ("Choose a PDF or picture…", "Escolher um PDF ou uma imagem…"),
+    ("PDFs and pictures", "PDFs e imagens"),
+    ("All files", "Todos os arquivos"),
     ("Paste a picture", "Colar uma imagem"),
-    ("Reading the QR code…", "Lendo o código QR…"),
+    (
+        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
+        "Melhor: faça uma captura de tela da página inteira da devolução. O ThermalPrint também lê nela o número de RMA e o nome do produto.",
+    ),
+    (
+        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
+        "Ou só o código: no navegador, clique com o botão direito no código QR e escolha Copiar imagem.",
+    ),
+    (
+        "Paste the return page or QR code here",
+        "Cole aqui a página da devolução ou o código QR",
+    ),
+    (
+        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
+        "Clique aqui ou pressione {keys} para colar a imagem copiada, ou solte o arquivo aqui.",
+    ),
+    ("RMA number read", "Número de RMA lido"),
+    ("Product name read", "Nome do produto lido"),
+    (
+        "Check the details below before you print.",
+        "Confira os dados abaixo antes de imprimir.",
+    ),
+    (
+        "Type the RMA number and product name below if you want them on the label.",
+        "Digite abaixo o número de RMA e o nome do produto se quiser que apareçam na etiqueta.",
+    ),
+    ("Reading the picture…", "Lendo a imagem…"),
     ("QR code read", "Código QR lido"),
     (
         "3. Add the details and choose the label size",
@@ -17283,10 +17436,23 @@ const PT: &[(&str, &str)] = &[
         "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
         "Este código tem muitos dados, por isso seus quadrados ficam muito pequenos neste tamanho. Use uma etiqueta maior ou leia antes uma impressão de teste.",
     ),
-    ("Create the return label", "Criar a etiqueta de devolução"),
+    ("Print again", "Imprimir de novo"),
     (
-        "Opens in Label Designer, ready to check and print",
-        "Abre no Editor de etiquetas, pronta para conferir e imprimir",
+        "Prints one label on {printer}",
+        "Imprime uma etiqueta em {printer}",
+    ),
+    (
+        "Sent to the printer. Paste the next return when you are ready.",
+        "Enviada à impressora. Cole a próxima devolução quando quiser.",
+    ),
+    ("Edit in Label Designer", "Editar no Editor de etiquetas"),
+    (
+        "The label could not be printed",
+        "Não foi possível imprimir a etiqueta",
+    ),
+    (
+        "Your printer has no paper of this size. Choose one of its sizes above, or edit the label in Label Designer.",
+        "Sua impressora não tem papel deste tamanho. Escolha acima um dos tamanhos dela ou edite a etiqueta no Editor de etiquetas.",
     ),
     (
         "Return label ready · scan the preview or a test print before you go",
@@ -17297,8 +17463,8 @@ const PT: &[(&str, &str)] = &[
         "Não foi possível ler a imagem",
     ),
     (
-        "There is no picture to paste. Copy a screenshot of the QR code first",
-        "Não há imagem para colar. Copie primeiro uma captura de tela do código QR",
+        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
+        "Ainda não há imagem para colar. Faça uma captura de tela da página da devolução, ou clique com o botão direito no código QR no navegador e escolha Copiar imagem, e cole novamente",
     ),
     (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
@@ -21582,10 +21748,37 @@ const IT: &[(&str, &str)] = &[
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Apri il PDF o l'immagine. ThermalPrint trova l'etichetta nella pagina e la adatta alla tua carta.",
     ),
-    ("Choose the label…", "Scegli l'etichetta…"),
-    ("Choose a picture…", "Scegli un'immagine…"),
+    ("Choose a PDF or picture…", "Scegli un PDF o un'immagine…"),
+    ("PDFs and pictures", "PDF e immagini"),
+    ("All files", "Tutti i file"),
     ("Paste a picture", "Incolla un'immagine"),
-    ("Reading the QR code…", "Lettura del codice QR…"),
+    (
+        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
+        "Meglio: fai uno screenshot dell'intera pagina del reso. ThermalPrint vi legge anche il numero RMA e il nome del prodotto.",
+    ),
+    (
+        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
+        "Oppure solo il codice: nel browser, fai clic destro sul codice QR e scegli Copia immagine.",
+    ),
+    (
+        "Paste the return page or QR code here",
+        "Incolla qui la pagina del reso o il codice QR",
+    ),
+    (
+        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
+        "Fai clic qui o premi {keys} per incollare l'immagine copiata, oppure trascina qui il file.",
+    ),
+    ("RMA number read", "Numero RMA letto"),
+    ("Product name read", "Nome del prodotto letto"),
+    (
+        "Check the details below before you print.",
+        "Controlla i dati qui sotto prima di stampare.",
+    ),
+    (
+        "Type the RMA number and product name below if you want them on the label.",
+        "Scrivi qui sotto il numero RMA e il nome del prodotto se li vuoi sull'etichetta.",
+    ),
+    ("Reading the picture…", "Lettura dell'immagine…"),
     ("QR code read", "Codice QR letto"),
     (
         "3. Add the details and choose the label size",
@@ -21600,10 +21793,23 @@ const IT: &[(&str, &str)] = &[
         "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
         "Questo codice contiene molti dati, quindi i suoi quadrati sono molto piccoli a questa dimensione. Usa un'etichetta più grande o scansiona prima una stampa di prova.",
     ),
-    ("Create the return label", "Crea l'etichetta di reso"),
+    ("Print again", "Stampa di nuovo"),
     (
-        "Opens in Label Designer, ready to check and print",
-        "Si apre nell'Editor etichette, pronta da controllare e stampare",
+        "Prints one label on {printer}",
+        "Stampa un'etichetta su {printer}",
+    ),
+    (
+        "Sent to the printer. Paste the next return when you are ready.",
+        "Inviata alla stampante. Incolla il prossimo reso quando vuoi.",
+    ),
+    ("Edit in Label Designer", "Modifica nell'Editor etichette"),
+    (
+        "The label could not be printed",
+        "Impossibile stampare l'etichetta",
+    ),
+    (
+        "Your printer has no paper of this size. Choose one of its sizes above, or edit the label in Label Designer.",
+        "La stampante non ha carta di questa misura. Scegli sopra una delle sue misure, oppure modifica l'etichetta nell'Editor etichette.",
     ),
     (
         "Return label ready · scan the preview or a test print before you go",
@@ -21614,8 +21820,8 @@ const IT: &[(&str, &str)] = &[
         "Impossibile leggere l'immagine",
     ),
     (
-        "There is no picture to paste. Copy a screenshot of the QR code first",
-        "Non c'è nessuna immagine da incollare. Copia prima uno screenshot del codice QR",
+        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
+        "Non c'è ancora nessuna immagine da incollare. Fai uno screenshot della pagina del reso, oppure fai clic destro sul codice QR nel browser e scegli Copia immagine, poi incolla di nuovo",
     ),
     (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",
@@ -25715,10 +25921,37 @@ const ID: &[(&str, &str)] = &[
         "Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper.",
         "Buka PDF atau gambarnya. ThermalPrint menemukan label di halaman dan menyesuaikannya dengan kertas Anda.",
     ),
-    ("Choose the label…", "Pilih label…"),
-    ("Choose a picture…", "Pilih gambar…"),
+    ("Choose a PDF or picture…", "Pilih PDF atau gambar…"),
+    ("PDFs and pictures", "PDF dan gambar"),
+    ("All files", "Semua file"),
     ("Paste a picture", "Tempel gambar"),
-    ("Reading the QR code…", "Membaca kode QR…"),
+    (
+        "Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it.",
+        "Terbaik: ambil tangkapan layar seluruh halaman pengembalian. ThermalPrint juga membaca nomor RMA dan nama produk darinya.",
+    ),
+    (
+        "Or only the code: in your browser, right-click the QR code and choose Copy image.",
+        "Atau hanya kodenya: di browser, klik kanan kode QR lalu pilih Salin gambar.",
+    ),
+    (
+        "Paste the return page or QR code here",
+        "Tempel halaman pengembalian atau kode QR di sini",
+    ),
+    (
+        "Click here or press {keys} to paste the picture you copied, or drop its file here.",
+        "Klik di sini atau tekan {keys} untuk menempel gambar yang Anda salin, atau jatuhkan filenya di sini.",
+    ),
+    ("RMA number read", "Nomor RMA terbaca"),
+    ("Product name read", "Nama produk terbaca"),
+    (
+        "Check the details below before you print.",
+        "Periksa detail di bawah sebelum mencetak.",
+    ),
+    (
+        "Type the RMA number and product name below if you want them on the label.",
+        "Ketik nomor RMA dan nama produk di bawah jika Anda ingin keduanya ada di label.",
+    ),
+    ("Reading the picture…", "Membaca gambar…"),
     ("QR code read", "Kode QR terbaca"),
     (
         "3. Add the details and choose the label size",
@@ -25733,10 +25966,23 @@ const ID: &[(&str, &str)] = &[
         "This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first.",
         "Kode ini berisi banyak data, jadi kotaknya sangat kecil pada ukuran ini. Gunakan label yang lebih besar, atau pindai hasil cetak uji dulu.",
     ),
-    ("Create the return label", "Buat label pengembalian"),
+    ("Print again", "Cetak lagi"),
     (
-        "Opens in Label Designer, ready to check and print",
-        "Terbuka di Desainer Label, siap diperiksa dan dicetak",
+        "Prints one label on {printer}",
+        "Mencetak satu label di {printer}",
+    ),
+    (
+        "Sent to the printer. Paste the next return when you are ready.",
+        "Dikirim ke printer. Tempel pengembalian berikutnya saat Anda siap.",
+    ),
+    ("Edit in Label Designer", "Edit di Desainer Label"),
+    (
+        "The label could not be printed",
+        "Label tidak dapat dicetak",
+    ),
+    (
+        "Your printer has no paper of this size. Choose one of its sizes above, or edit the label in Label Designer.",
+        "Printer Anda tidak memiliki kertas ukuran ini. Pilih salah satu ukurannya di atas, atau edit label di Desainer Label.",
     ),
     (
         "Return label ready · scan the preview or a test print before you go",
@@ -25744,8 +25990,8 @@ const ID: &[(&str, &str)] = &[
     ),
     ("The picture could not be read", "Gambar tidak dapat dibaca"),
     (
-        "There is no picture to paste. Copy a screenshot of the QR code first",
-        "Tidak ada gambar untuk ditempel. Salin dulu tangkapan layar kode QR",
+        "There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again",
+        "Belum ada gambar untuk ditempel. Ambil tangkapan layar halaman pengembalian, atau klik kanan kode QR di browser dan pilih Salin gambar, lalu tempel lagi",
     ),
     (
         "Exact copy of the code in your picture. Changing the content or adding a logo makes a new code.",

@@ -28,6 +28,7 @@ pub mod qr_reader;
 pub mod raw;
 pub mod recovery;
 pub mod return_label;
+pub mod return_page;
 pub mod settings;
 pub mod sheet;
 pub mod ship_to;

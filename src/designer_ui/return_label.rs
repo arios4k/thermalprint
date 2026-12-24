@@ -5,6 +5,7 @@ use crate::{
     design::QrCopy,
     i18n::tr,
     return_label::{self, AMAZON_SITES},
+    return_page::{self, Details},
 };
 
 /// Common small label sizes, offered with the printer's own.
@@ -17,7 +18,16 @@ const SIZES: [(&str, f32, f32); 6] = [
     ("4 × 6 in", 101.6, 152.4),
 ];
 
-type Reading = mpsc::Receiver<anyhow::Result<QrCopy>>;
+/// What a picture held.
+struct Read {
+    /// A small view of it, when it could be opened.
+    view: Option<image::RgbImage>,
+    copy: anyhow::Result<QrCopy>,
+    /// What else its page says; `None` when its words could not be read.
+    details: Option<Details>,
+}
+/// Longest side, in pixels, of the view of the chosen picture.
+const VIEW: u32 = 240;
 
 #[derive(Default)]
 pub(super) struct ReturnForm {
@@ -26,10 +36,20 @@ pub(super) struct ReturnForm {
     /// Amazon gave a QR code, not a label to print.
     qr: bool,
     copy: Option<QrCopy>,
-    reading: Option<Reading>,
+    reading: Option<mpsc::Receiver<Read>>,
+    /// The picture last pasted, dropped or chosen.
+    picture: Option<egui::TextureHandle>,
+    /// The file window, open on its own thread so the app keeps responding.
+    choosing: Option<mpsc::Receiver<Option<PathBuf>>>,
+    paste_keys: ai_files::PasteKeys,
     error: Option<String>,
     number: String,
     product: String,
+    /// What the picture's page says, already copied to the two fields above.
+    details: Option<Details>,
+    /// A print on its way, and whether the label shown was printed.
+    printing: Option<mpsc::Receiver<anyhow::Result<String>>>,
+    printed: bool,
     /// Label width and height in mm; zero until the window is first drawn.
     size: (f32, f32),
     /// The label as last drawn, or why it cannot be.
@@ -59,22 +79,31 @@ impl Designer {
                 && code[(x - 4, y - 4)] == qrcode::Color::Dark;
             image::Rgb([if dark { 0 } else { 255 }; 3])
         });
-        let form = ReturnForm {
+        let Ok(copy) = crate::qr_reader::read(&image) else {
+            return;
+        };
+        let number = "DxR4tKq2RRMA";
+        let product = "Wireless Noise Cancelling Headphones, Over-Ear, Black";
+        if finished {
+            let doc = return_label::build(&copy, number, product, 50.8, 25.4);
+            self.replace_document(doc, None, false);
+            return;
+        }
+        let (tx, rx) = mpsc::channel();
+        let _ = tx.send(Read {
+            view: Some(image),
+            copy: Ok(copy),
+            details: Some(Details {
+                number: Some(number.into()),
+                product: Some(product.into()),
+            }),
+        });
+        self.return_form = Some(ReturnForm {
             qr: true,
-            copy: crate::qr_reader::read(&image).ok(),
-            number: "DxR4tKq2RRMA".into(),
-            product: "Wireless Noise Cancelling Headphones, Over-Ear, Black".into(),
+            reading: Some(rx),
             size: (50.8, 25.4),
             ..Default::default()
-        };
-        if finished {
-            if let Some(copy) = &form.copy {
-                let doc = return_label::build(copy, &form.number, &form.product, 50.8, 25.4);
-                self.replace_document(doc, None, false);
-            }
-        } else {
-            self.return_form = Some(form);
-        }
+        });
     }
 
     /// The Home card that opens the window.
@@ -148,23 +177,7 @@ impl Designer {
             return;
         };
         if form.qr {
-            form.read(ctx, move || {
-                // Amazon's page saved as a PDF can have the code on a later page.
-                let first = crate::document::load(&path, 0)?;
-                let count = first.count.min(5);
-                let mut result = crate::qr_reader::read(&first.image);
-                for index in 1..count {
-                    if result.is_ok() {
-                        break;
-                    }
-                    if let Ok(copy) = crate::document::load(&path, index)
-                        .and_then(|page| crate::qr_reader::read(&page.image))
-                    {
-                        result = Ok(copy);
-                    }
-                }
-                result
-            });
+            form.read(ctx, move || read_file(&path));
         } else {
             self.show_import_request = Some(path);
             self.return_form = None;
@@ -188,10 +201,11 @@ impl Designer {
         }
         // Home can open this window before the Label Designer was ever shown.
         self.printer_sizes = printer_sizes(settings, printers);
-        form.poll(ctx);
+        let chosen = form.poll(ctx);
         let mut open = true;
-        let mut chosen = None;
         let mut finish = false;
+        // The label as drawn, when it can be printed.
+        let mut ready = None;
         egui::Window::new(tr("Return an item to Amazon"))
             .default_pos(window_start(ctx))
             .open(&mut open)
@@ -203,7 +217,9 @@ impl Designer {
             )
             .show(ctx, |ui| {
                 // As tall as its content, and scrolling only when the app window is short.
-                let height = (ctx.content_rect().height() - 150.).max(240.);
+                // Print stays below it, always in sight.
+                let below = if form.copy.is_some() { 225. } else { 150. };
+                let height = (ctx.content_rect().height() - below).max(200.);
                 egui::ScrollArea::vertical()
                     .max_height(height)
                     .min_scrolled_height(height)
@@ -234,11 +250,14 @@ impl Designer {
                                 )));
                             }
                         });
+                        // Once a picture is in, the steps make room for the label.
+                        if form.copy.is_none() {
                         ui.label(
                             RichText::new(tr("Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account."))
                                 .small()
                                 .weak(),
                         );
+                        }
                         ui.add_space(8.);
                         step(ui, tr("2. What did Amazon give you?"));
                         ui.horizontal_wrapped(|ui| {
@@ -247,30 +266,32 @@ impl Designer {
                         });
                         if !form.qr {
                             ui.label(tr("Open the PDF or picture. ThermalPrint finds the label on the page and fits it to your paper."));
-                            if primary_button(ui, true, "Import label", tr("Choose the label…"), Vec2::ZERO)
+                            if primary_button(ui, form.choosing.is_none(), "Import label", tr("Choose a PDF or picture…"), Vec2::ZERO)
                                 .clicked()
                             {
-                                chosen = choose_file();
+                                form.choose(ctx);
                             }
                             return;
                         }
+                        if form.copy.is_none() {
+                        for how in [
+                            tr("Best: take a screenshot of the whole return page. ThermalPrint also reads the RMA number and product name from it."),
+                            tr("Or only the code: in your browser, right-click the QR code and choose Copy image."),
+                        ] {
+                            ui.label(RichText::new(format!("• {how}")).small());
+                        }
+                        }
+                        if form.paste_area(ui).clicked() {
+                            form.paste(ctx);
+                        }
+                        ui.add_space(4.);
                         ui.horizontal_wrapped(|ui| {
                             let ready = form.reading.is_none();
-                            if icon_button_enabled(ui, ready, "Import label", tr("Choose a picture…")).clicked() {
-                                chosen = choose_file();
-                            }
                             if icon_button_enabled(ui, ready, "Duplicate", tr("Paste a picture")).clicked() {
                                 form.paste(ctx);
                             }
-                            if form.reading.is_some() {
-                                ui.spinner();
-                                ui.label(tr("Reading the QR code…"));
-                            } else if form.copy.is_some() {
-                                ui.label(
-                                    RichText::new(format!("✔ {}", tr("QR code read")))
-                                        .strong()
-                                        .color(crate::ui::theme::accent(ui.visuals())),
-                                );
+                            if icon_button_enabled(ui, ready && form.choosing.is_none(), "Import label", tr("Choose a PDF or picture…")).clicked() {
+                                form.choose(ctx);
                             }
                         });
                         if let Some(error) = &form.error {
@@ -320,7 +341,7 @@ impl Designer {
                         let ok = match form.preview.as_ref().map(|(_, drawn)| drawn) {
                             Some(Ok(texture)) => {
                                 let size = texture.size_vec2();
-                                let scale = (420. / size.x).min(210. / size.y).min(1.);
+                                let scale = (420. / size.x).min(150. / size.y).min(1.);
                                 ui.vertical_centered(|ui| {
                                     egui::Frame::new()
                                         .fill(Color32::WHITE)
@@ -346,30 +367,29 @@ impl Designer {
                                 tr("This code has a lot of data, so its squares are very small at this size. Use a larger label, or scan a test print first."),
                             );
                         }
-                        ui.add_space(6.);
-                        ui.vertical_centered(|ui| {
-                            finish = primary_button(
-                                ui,
-                                ok,
-                                "Design label",
-                                tr("Create the return label"),
-                                Vec2::new(220., 36.),
-                            )
-                            .on_hover_text(tr("Opens in Label Designer, ready to check and print"))
-                            .clicked();
-                        });
+                        if ok {
+                            ready = Some(doc);
+                        }
                     });
+                if let Some(doc) = &ready {
+                    let target = print_target(settings, printers, form.size);
+                    finish = form.print_row(ui, doc, target);
+                }
             });
-        // Ctrl+V of a screenshot works anywhere in the window.
+        // Pasting works anywhere in the window; text pasted into a box stays there.
         if form.qr && form.reading.is_none() {
-            let pasted = ctx.input(|input| {
-                input.events.iter().find_map(|event| match event {
+            let typing = ctx.egui_wants_keyboard_input();
+            let (picture, pasted) = ctx.input(|input| {
+                let picture = input.events.iter().find_map(|event| match event {
                     egui::Event::PasteImage(image) => ai_files::picture(image),
                     _ => None,
-                })
+                });
+                (picture, form.paste_keys.pasted(&input.events))
             });
-            if let Some(image) = pasted {
+            if let Some(image) = picture {
                 form.read_picture(ctx, image);
+            } else if pasted && !typing {
+                form.paste(ctx);
             }
         }
         if finish && let Some((doc, _)) = form.preview.take() {
@@ -388,15 +408,19 @@ impl Designer {
 
 impl ReturnForm {
     /// Read a code in the background; large photos take a moment.
-    fn read(
-        &mut self,
-        ctx: &egui::Context,
-        work: impl FnOnce() -> anyhow::Result<QrCopy> + Send + 'static,
-    ) {
+    fn read(&mut self, ctx: &egui::Context, work: impl FnOnce() -> Read + Send + 'static) {
         let (tx, rx) = mpsc::channel();
         let ctx = ctx.clone();
         self.error = None;
+        // Another picture is another item: its label must not keep the last one's details.
+        if self.copy.is_some() {
+            self.number.clear();
+            self.product.clear();
+        }
+        self.printed = false;
         self.copy = None;
+        self.picture = None;
+        self.details = None;
         self.reading = Some(rx);
         std::thread::spawn(move || {
             let _ = tx.send(work());
@@ -405,35 +429,262 @@ impl ReturnForm {
     }
 
     fn read_picture(&mut self, ctx: &egui::Context, image: image::DynamicImage) {
-        self.read(ctx, move || {
-            crate::qr_reader::read(&crate::document::opaque(image))
+        self.read(ctx, move || read_image(&crate::document::opaque(image)));
+    }
+
+    /// Take what the background work finished; returns a file chosen in the file window.
+    fn poll(&mut self, ctx: &egui::Context) -> Option<PathBuf> {
+        if let Some(reading) = &self.reading {
+            match reading.try_recv() {
+                Ok(Read {
+                    view,
+                    copy,
+                    details,
+                }) => {
+                    self.picture = view.map(|view| {
+                        let size = [view.width() as usize, view.height() as usize];
+                        ctx.load_texture(
+                            "return-picture",
+                            egui::ColorImage::from_rgb(size, view.as_raw()),
+                            egui::TextureOptions::LINEAR,
+                        )
+                    });
+                    // The newest picture's details replace what was there.
+                    if let Some(found) = &details {
+                        for (field, value) in [
+                            (&mut self.number, &found.number),
+                            (&mut self.product, &found.product),
+                        ] {
+                            if let Some(value) = value {
+                                value.clone_into(field);
+                            }
+                        }
+                    }
+                    self.details = details;
+                    match copy {
+                        Ok(copy) => self.copy = Some(copy),
+                        Err(error) => self.error = Some(format!("{error:#}")),
+                    }
+                    self.reading = None;
+                }
+                Err(mpsc::TryRecvError::Empty) => {
+                    ctx.request_repaint_after(std::time::Duration::from_millis(100));
+                }
+                Err(mpsc::TryRecvError::Disconnected) => {
+                    self.error = Some(tr("The picture could not be read").into());
+                    self.reading = None;
+                }
+            }
+        }
+        if let Some(printing) = &self.printing {
+            match printing.try_recv() {
+                Err(mpsc::TryRecvError::Empty) => {
+                    ctx.request_repaint_after(std::time::Duration::from_millis(100));
+                }
+                result => {
+                    match result {
+                        Ok(Ok(_)) => self.printed = true,
+                        Ok(Err(error)) => self.error = Some(format!("{error:#}")),
+                        Err(_) => self.error = Some(tr("The label could not be printed").into()),
+                    }
+                    self.printing = None;
+                }
+            }
+        }
+        match self.choosing.as_ref()?.try_recv() {
+            Err(mpsc::TryRecvError::Empty) => None,
+            result => {
+                self.choosing = None;
+                result.ok().flatten()
+            }
+        }
+    }
+
+    /// Open the file window.
+    fn choose(&mut self, ctx: &egui::Context) {
+        let (tx, rx) = mpsc::channel();
+        self.choosing = Some(rx);
+        let ctx = ctx.clone();
+        let work = move || {
+            let _ = tx.send(choose_file());
+            ctx.request_repaint();
+        };
+        // macOS only allows windows on the main thread.
+        if cfg!(target_os = "macos") {
+            work();
+        } else {
+            std::thread::spawn(work);
+        }
+    }
+
+    /// Print the label on `printer`, on its paper of the label's size, as the Label Designer does.
+    fn print(
+        &mut self,
+        ctx: &egui::Context,
+        doc: LabelDocument,
+        settings: Settings,
+        printer: Printer,
+    ) {
+        let (tx, rx) = mpsc::channel();
+        self.error = None;
+        self.printed = false;
+        self.printing = Some(rx);
+        let ctx = ctx.clone();
+        std::thread::spawn(move || {
+            let work = || {
+                let output = design_render::render_label(&doc, settings.dpi)?;
+                let submitted = printing::submit(&output, &settings, &printer)?;
+                crate::history::record(
+                    crate::history::design_entry(&doc, None, &settings.printer, 1)
+                        .with_settings(&settings, None),
+                );
+                Ok(submitted)
+            };
+            let _ = tx.send(work());
+            ctx.request_repaint();
         });
     }
 
-    fn poll(&mut self, ctx: &egui::Context) {
-        let Some(reading) = &self.reading else {
-            return;
+    /// Print, and what it prints on. Returns whether to open the label in Label Designer.
+    fn print_row(
+        &mut self,
+        ui: &mut egui::Ui,
+        doc: &LabelDocument,
+        target: Result<(Settings, Printer), &'static str>,
+    ) -> bool {
+        let idle = self.printing.is_none() && self.reading.is_none();
+        let label = if !idle {
+            tr("Printing")
+        } else if self.printed {
+            tr("Print again")
+        } else {
+            tr("Print")
         };
-        match reading.try_recv() {
-            Ok(Ok(copy)) => self.copy = Some(copy),
-            Ok(Err(error)) => self.error = Some(format!("{error:#}")),
-            Err(mpsc::TryRecvError::Empty) => {
-                ctx.request_repaint_after(std::time::Duration::from_millis(100));
-                return;
+        ui.add_space(6.);
+        let (print, edit) = ui
+            .horizontal(|ui| {
+                let size = Vec2::new(150., 40.);
+                let print = primary_button(ui, idle && target.is_ok(), "Print device", label, size);
+                (
+                    print.clicked(),
+                    ui.button(tr("Edit in Label Designer")).clicked(),
+                )
+            })
+            .inner;
+        let done = tr("Sent to the printer. Paste the next return when you are ready.");
+        match target {
+            Ok((settings, printer)) => {
+                if self.printed {
+                    let accent = crate::ui::theme::accent(ui.visuals());
+                    ui.label(RichText::new(format!("✔ {done}")).strong().color(accent));
+                } else {
+                    let on =
+                        crate::i18n::trf!("Prints one label on {printer}", printer = printer.name);
+                    ui.label(RichText::new(on).small().weak());
+                }
+                if print {
+                    self.print(ui.ctx(), doc.clone(), settings, printer);
+                }
             }
-            Err(mpsc::TryRecvError::Disconnected) => {
-                self.error = Some(tr("The picture could not be read").into());
+            Err(why) => {
+                ui.colored_label(ui.visuals().warn_fg_color, why);
             }
         }
-        self.reading = None;
+        edit
+    }
+
+    /// The box that shows where to paste or drop the QR code, then the picture itself.
+    fn paste_area(&self, ui: &mut egui::Ui) -> egui::Response {
+        let accent = crate::ui::theme::accent(ui.visuals());
+        let (rect, response) =
+            ui.allocate_exact_size(Vec2::new(ui.available_width(), 112.), Sense::click());
+        let title = tr("Paste the return page or QR code here");
+        response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, title));
+        let dropping = ui.input(|input| !input.raw.hovered_files.is_empty());
+        let active = response.hovered() || response.has_focus() || dropping;
+        if response.hovered() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+        }
+        ui.painter()
+            .rect_filled(rect, 10., ui.visuals().faint_bg_color);
+        let edge = rect.shrink(1.);
+        ui.painter().extend(egui::Shape::dashed_line(
+            &[
+                edge.left_top(),
+                edge.right_top(),
+                edge.right_bottom(),
+                edge.left_bottom(),
+                edge.left_top(),
+            ],
+            Stroke::new(if active { 2.5 } else { 1.5 }, accent),
+            7.,
+            5.,
+        ));
+        let mut inner = ui.new_child(
+            egui::UiBuilder::new()
+                .max_rect(rect.shrink(10.))
+                .layout(egui::Layout::left_to_right(egui::Align::Center)),
+        );
+        let ui = &mut inner;
+        if self.reading.is_some() {
+            ui.spinner();
+            ui.label(tr("Reading the picture…"));
+        } else if let Some(picture) = &self.picture {
+            ui.add(
+                egui::Image::new(picture)
+                    .max_size(Vec2::new(150., 92.))
+                    .sense(Sense::hover()),
+            );
+            ui.add_space(8.);
+            if self.copy.is_some() {
+                ui.vertical(|ui| {
+                    ui.add_space(8.);
+                    let mut found = vec![tr("QR code read")];
+                    let details = self.details.clone().unwrap_or_default();
+                    if details.number.is_some() {
+                        found.push(tr("RMA number read"));
+                    }
+                    if details.product.is_some() {
+                        found.push(tr("Product name read"));
+                    }
+                    let any = found.len() > 1;
+                    for text in found {
+                        ui.label(RichText::new(format!("✔ {text}")).strong().color(accent));
+                    }
+                    ui.label(
+                        RichText::new(if any {
+                            tr("Check the details below before you print.")
+                        } else {
+                            tr("Type the RMA number and product name below if you want them on the label.")
+                        })
+                        .small(),
+                    );
+                });
+            }
+        } else {
+            ui.vertical_centered(|ui| {
+                ui.add_space(8.);
+                let keys = if cfg!(target_os = "macos") {
+                    "Cmd+V"
+                } else {
+                    "Ctrl+V"
+                };
+                let how = tr("Click here or press {keys} to paste the picture you copied, or drop its file here.")
+                    .replace("{keys}", keys);
+                ui.add(
+                    egui::Label::new(RichText::new(title).size(16.).strong().color(accent))
+                        .selectable(false),
+                );
+                ui.add(egui::Label::new(how).selectable(false).wrap());
+            });
+        }
+        response
     }
 
     /// Use the picture, or the copied picture file, on the clipboard.
     fn paste(&mut self, ctx: &egui::Context) {
         if let Some(path) = ai_files::copied_files().and_then(|files| files.into_iter().next()) {
-            self.read(ctx, move || {
-                crate::qr_reader::read(&crate::document::load(&path, 0)?.image)
-            });
+            self.read(ctx, move || read_file(&path));
             return;
         }
         let image = arboard::Clipboard::new()
@@ -450,7 +701,7 @@ impl ReturnForm {
             Some(image) => self.read_picture(ctx, image.into()),
             None => {
                 self.error = Some(
-                    tr("There is no picture to paste. Copy a screenshot of the QR code first")
+                    tr("There is no picture to paste yet. Take a screenshot of the return page, or right-click the QR code in your browser and choose Copy image, then paste again")
                         .into(),
                 );
             }
@@ -508,13 +759,97 @@ impl ReturnForm {
     }
 }
 
+/// The settings and printer for a label of this size, or what is missing.
+fn print_target(
+    settings: &Settings,
+    printers: &[Printer],
+    (width, height): (f32, f32),
+) -> Result<(Settings, Printer), &'static str> {
+    let printer = printers
+        .iter()
+        .find(|printer| printer.name == settings.printer)
+        .ok_or_else(|| tr("Choose a printer in Print Center"))?;
+    let matches = |code: &String| {
+        printer
+            .media_sizes
+            .get(code)
+            .is_some_and(|(w, h)| (w - width).abs() < 1. && (h - height).abs() < 1.)
+    };
+    // The paper already chosen comes first: a printer can have several of one size.
+    let media = std::iter::once(&settings.media)
+        .chain(&printer.media)
+        .find(|code| matches(code))
+        .ok_or_else(|| {
+            tr("Your printer has no paper of this size. Choose one of its sizes above, or edit the label in Label Designer.")
+        })?;
+    let settings = Settings {
+        media: media.clone(),
+        copies: 1,
+        footer: Default::default(),
+        ..settings.clone()
+    };
+    Ok((settings, printer.clone()))
+}
+
+/// Find the QR code and the return's details in a picture or PDF file.
+fn read_file(path: &std::path::Path) -> Read {
+    let first = match crate::document::load(path, 0) {
+        Ok(page) => page,
+        Err(error) => {
+            return Read {
+                view: None,
+                copy: Err(error),
+                details: None,
+            };
+        }
+    };
+    let (count, mut image) = (first.count.min(5), first.image);
+    let mut copy = crate::qr_reader::read(&image);
+    // Amazon's page saved as a PDF can have the code on a later page.
+    for index in 1..count {
+        if copy.is_ok() {
+            break;
+        }
+        if let Ok(page) = crate::document::load(path, index)
+            && let Ok(found) = crate::qr_reader::read(&page.image)
+        {
+            (image, copy) = (page.image, Ok(found));
+        }
+    }
+    finish_read(&image, copy, return_page::pdf_lines(path))
+}
+
+fn read_image(image: &image::RgbImage) -> Read {
+    finish_read(image, crate::qr_reader::read(image), None)
+}
+
+/// Add the details from the page's own text or, without any, from the picture.
+fn finish_read(
+    image: &image::RgbImage,
+    copy: anyhow::Result<QrCopy>,
+    text: Option<Vec<String>>,
+) -> Read {
+    let longest = image.width().max(image.height()).max(1);
+    let side = |length: u32| (length * VIEW.min(longest) / longest).max(1);
+    let details = copy.as_ref().ok().and_then(|copy| {
+        let lines = text.or_else(|| return_page::picture_lines(image));
+        // The code itself can hold the number even when no words could be read.
+        let found = return_page::find(lines.as_deref().unwrap_or_default(), &copy.text);
+        (lines.is_some() || found != Details::default()).then_some(found)
+    });
+    Read {
+        view: Some(image::imageops::thumbnail(
+            image,
+            side(image.width()),
+            side(image.height()),
+        )),
+        copy,
+        details,
+    }
+}
+
 fn choose_file() -> Option<PathBuf> {
-    let mut dialog = rfd::FileDialog::new().add_filter(
-        tr("Labels"),
-        &[
-            "png", "jpg", "jpeg", "webp", "pdf", "bmp", "tif", "tiff", "zpl", "prn",
-        ],
-    );
+    let mut dialog = crate::ui::label_file_dialog();
     if let Some(downloads) = directories::UserDirs::new()
         .and_then(|dirs| dirs.download_dir().map(std::path::Path::to_path_buf))
     {
@@ -603,5 +938,61 @@ mod tests {
         designer.return_read(&ctx, path.clone());
         assert_eq!(designer.show_import_request, Some(path));
         assert!(!designer.return_takes_files());
+    }
+
+    #[test]
+    fn the_next_picture_never_keeps_the_last_items_details() {
+        let ctx = egui::Context::default();
+        let mut designer = Designer::new();
+        designer.demo_return(false);
+        let form = designer.return_form.as_mut().unwrap();
+        form.poll(&ctx);
+        assert_eq!(form.number, "DxR4tKq2RRMA");
+        assert!(form.product.starts_with("Wireless"));
+        // Only a code this time, so nothing is known about the item.
+        let code = qrcode::QrCode::new("NEXT").unwrap();
+        let side = (code.width() as u32 + 8) * 5;
+        let next = image::RgbImage::from_fn(side, side, |x, y| {
+            let (x, y) = ((x / 5) as usize, (y / 5) as usize);
+            let inside = 4..code.width() + 4;
+            let dark = inside.contains(&x)
+                && inside.contains(&y)
+                && code[(x - 4, y - 4)] == qrcode::Color::Dark;
+            image::Rgb([if dark { 0 } else { 255 }; 3])
+        });
+        form.printed = true;
+        form.read_picture(&ctx, next.into());
+        for _ in 0..200 {
+            form.poll(&ctx);
+            if form.reading.is_none() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        assert_eq!(form.copy.as_ref().unwrap().text, "NEXT");
+        assert_eq!((form.number.as_str(), form.product.as_str()), ("", ""));
+        assert!(!form.printed);
+    }
+
+    #[test]
+    fn printing_uses_the_printers_paper_of_the_labels_size_or_says_why_not() {
+        let mut printer = Printer {
+            name: "Thermal".into(),
+            media: vec!["big".into(), "small".into()],
+            ..Default::default()
+        };
+        printer.media_sizes.insert("big".into(), (101.6, 152.4));
+        printer.media_sizes.insert("small".into(), (50.8, 25.4));
+        let settings = Settings {
+            printer: "Thermal".into(),
+            media: "big".into(),
+            copies: 5,
+            ..Default::default()
+        };
+        let printers = [printer];
+        let (used, _) = print_target(&settings, &printers, (50.8, 25.4)).unwrap();
+        assert_eq!((used.media.as_str(), used.copies), ("small", 1));
+        assert!(print_target(&settings, &printers, (76.2, 25.4)).is_err());
+        assert!(print_target(&settings, &[], (50.8, 25.4)).is_err());
     }
 }

@@ -1300,7 +1300,10 @@ impl Designer {
         let mut extensions = vec!["csv", "tsv", "txt"];
         extensions.extend(crate::batch::WORKBOOK_EXTENSIONS);
         let Some(path) = rfd::FileDialog::new()
-            .add_filter(crate::i18n::tr("Spreadsheets"), &extensions)
+            .add_filter(
+                crate::i18n::tr("Spreadsheets"),
+                &crate::ui::any_case(&extensions),
+            )
             .pick_file()
         else {
             return;
@@ -3662,7 +3665,7 @@ impl Designer {
                 if let Some(path) = rfd::FileDialog::new()
                     .add_filter(
                         crate::i18n::tr("Image"),
-                        &["png", "jpg", "jpeg", "webp", "bmp"],
+                        &crate::ui::any_case(&["png", "jpg", "jpeg", "webp", "bmp"]),
                     )
                     .pick_file()
                 {
@@ -4666,7 +4669,10 @@ impl Designer {
             });
         if add_font
             && let Some(path) = rfd::FileDialog::new()
-                .add_filter(crate::i18n::tr("Font"), &["ttf", "otf"])
+                .add_filter(
+                    crate::i18n::tr("Font"),
+                    &crate::ui::any_case(&["ttf", "otf"]),
+                )
                 .pick_file()
         {
             match crate::fonts::install(&path) {
@@ -4690,7 +4696,7 @@ impl Designer {
             && let Some(path) = rfd::FileDialog::new()
                 .add_filter(
                     crate::i18n::tr("Image"),
-                    &["png", "jpg", "jpeg", "webp", "bmp"],
+                    &crate::ui::any_case(&["png", "jpg", "jpeg", "webp", "bmp"]),
                 )
                 .pick_file()
         {

@@ -84,6 +84,7 @@ copyright = "2026, Alexis Rios-Negron"
 section = "graphics"
 priority = "optional"
 depends = "$auto, cups-client, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, poppler-utils, shared-mime-info, desktop-file-utils"
+recommends = "tesseract-ocr"
 extended-description = "ThermalPrint imports shipping labels, extracts the printable region, and prints through CUPS. It also includes a custom thermal label designer with real barcodes and QR codes."
 assets = [
     ["target/release/thermalprint", "usr/bin/", "755"],

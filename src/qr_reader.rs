@@ -20,6 +20,9 @@ use rxing::{
 const SIDES: [u32; 4] = [1600, 1000, 2600, 600];
 /// How far a small picture is enlarged.
 const MAX_ENLARGE: f32 = 3.;
+/// Codes drawn with separate dots only read once the dots run together: the longest side to
+/// scale to, and how much to blur.
+const DOTS: [(u32, f32); 5] = [(600, 5.), (600, 3.), (300, 4.), (300, 2.), (600, 8.)];
 
 /// The one QR code in `image`.
 pub fn read(image: &RgbImage) -> Result<QrCopy> {
@@ -33,9 +36,10 @@ pub fn read(image: &RgbImage) -> Result<QrCopy> {
             sides.push(side);
         }
     }
-    for side in sides {
+    let tries = sides.into_iter().map(|side| (side, 0.)).chain(DOTS);
+    for (side, blur) in tries {
         let scale = side as f32 / longest as f32;
-        let scaled = if side == longest {
+        let mut scaled = if side == longest {
             gray.clone()
         } else {
             imageops::resize(
@@ -45,6 +49,9 @@ pub fn read(image: &RgbImage) -> Result<QrCopy> {
                 imageops::FilterType::Triangle,
             )
         };
+        if blur > 0. {
+            scaled = imageops::blur(&scaled, blur);
+        }
         for inverted in [false, true] {
             let mut luma = scaled.clone();
             if inverted {
@@ -293,6 +300,28 @@ mod tests {
         assert_eq!(read(&blurred).unwrap(), expected);
         let tilted = crate::straighten::image(&plain(&code, 8), 11.);
         assert_eq!(read(&tilted).unwrap(), expected);
+    }
+
+    #[test]
+    fn codes_drawn_with_dots_are_read() {
+        for text in [
+            "DxR4tKq2RRMA",
+            "https://example.com/returns/114-5551234-7654321?carrier=1&code=DxR4tKq2RRMA",
+        ] {
+            let code = QrCode::new(text).unwrap();
+            for module in [8, 14, 24] {
+                let mut image = plain(&code, module);
+                let middle = module as f32 / 2.;
+                for (x, y, pixel) in image.enumerate_pixels_mut() {
+                    let from_middle = |at: u32| (at % module) as f32 + 0.5 - middle;
+                    if from_middle(x).hypot(from_middle(y)) > middle {
+                        *pixel = Rgb([255; 3]);
+                    }
+                }
+                let copy = read(&image).unwrap();
+                assert_eq!(modules(&copy).unwrap().0, dark(code.to_colors()));
+            }
+        }
     }
 
     #[test]

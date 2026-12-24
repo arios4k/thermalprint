@@ -23,6 +23,7 @@ Requires:       shared-mime-info
 Requires:       desktop-file-utils
 Requires:       cups-client
 Requires:       poppler-utils
+Recommends:     tesseract
 Requires:       libX11
 Requires:       libXcursor
 Requires:       libXi

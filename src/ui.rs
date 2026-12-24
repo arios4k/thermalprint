@@ -27,6 +27,29 @@ use std::{
 };
 use text_menu::TextMenu;
 
+/// The file endings for a file window. Linux compares names letter by letter, so capital
+/// endings such as .JPG are listed too.
+pub(crate) fn any_case(endings: &[&str]) -> Vec<String> {
+    endings
+        .iter()
+        .flat_map(|ending| [ending.to_lowercase(), ending.to_uppercase()])
+        .collect()
+}
+
+/// A file window for labels and pictures, where "All files" shows files with other names.
+pub(crate) fn label_file_dialog() -> rfd::FileDialog {
+    let endings = any_case(&[
+        "pdf", "png", "jpg", "jpeg", "jfif", "webp", "bmp", "tif", "tiff", "zpl", "prn",
+    ]);
+    let dialog = rfd::FileDialog::new().add_filter(crate::i18n::tr("PDFs and pictures"), &endings);
+    // The Mac file window joins all filters into one, so it has no use for this one.
+    if cfg!(target_os = "macos") {
+        dialog
+    } else {
+        dialog.add_filter(crate::i18n::tr("All files"), &["*"])
+    }
+}
+
 /// The tabs of Print Center.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum PrintTab {
@@ -440,12 +463,7 @@ impl ThermalPrint {
     /// Choose label files, starting in `dir` when it exists.
     fn open_in(&mut self, dir: Option<PathBuf>) {
         self.task(crate::i18n::tr("Choose shipping labels…"), move || {
-            let mut dialog = rfd::FileDialog::new().add_filter(
-                crate::i18n::tr("Labels"),
-                &[
-                    "pdf", "zpl", "prn", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp",
-                ],
-            );
+            let mut dialog = label_file_dialog();
             if let Some(dir) = dir.filter(|d| d.is_dir()) {
                 dialog = dialog.set_directory(dir);
             }

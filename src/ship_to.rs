@@ -19,7 +19,7 @@ pub fn name_in_file(path: &Path) -> Option<String> {
         let dir = tempfile::tempdir().ok()?;
         let image = dir.path().join("page.png");
         page.image.save(&image).ok()?;
-        return find_name(&ocr_lines(&image)?);
+        return find_name(&ocr_lines(&image, "4")?);
     }
     None
 }
@@ -42,15 +42,15 @@ fn text_lines(path: &Path) -> Option<Vec<String>> {
             .inspect_err(|error| tracing::debug!(error=%error, "cannot read PDF text"))
             .ok();
     }
-    ocr_lines(path)
+    ocr_lines(path, "4")
 }
 
-/// Read a picture's text with Tesseract. `None` when Tesseract is not installed or fails.
-fn ocr_lines(path: &Path) -> Option<Vec<String>> {
+/// Read a picture's text with Tesseract, in its page layout mode `layout`. `None` when Tesseract is not installed or fails.
+pub(crate) fn ocr_lines(path: &Path, layout: &str) -> Option<Vec<String>> {
     let mut command = std::process::Command::new("tesseract");
     command
         .arg(path)
-        .args(["stdout", "-l", "eng", "--psm", "4"]);
+        .args(["stdout", "-l", "eng", "--psm", layout]);
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
