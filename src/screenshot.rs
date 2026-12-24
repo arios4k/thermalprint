@@ -16,7 +16,7 @@ mod system {
     use std::{
         collections::HashMap,
         path::{Path, PathBuf},
-        time::{Duration, Instant},
+        time::{Duration, Instant, SystemTime},
     };
     use zbus::{
         blocking::{Connection, Proxy},
@@ -24,11 +24,71 @@ mod system {
     };
 
     pub fn take() -> Result<Option<DynamicImage>> {
-        let Some(path) = ask(&Connection::session()?)? else {
-            return Ok(None);
+        let asked = SystemTime::now();
+        let path = match ask(&Connection::session()?)? {
+            Answer::Picture(path) => path,
+            Answer::Cancelled => return Ok(None),
+            Answer::Nothing => {
+                // GNOME 46 answers this way both for Cancel and when it looks for the picture
+                // a moment before it is saved, so see whether one appears.
+                let folder = directories::UserDirs::new()
+                    .and_then(|dirs| dirs.picture_dir().map(Path::to_path_buf));
+                let Some(path) =
+                    folder.and_then(|folder| appears(&folder, asked, Duration::from_secs(2)))
+                else {
+                    return Ok(None);
+                };
+                path
+            }
         };
         // The desktop's tool may keep its picture, as it does for any other screenshot.
         open(&path, Duration::from_secs(5)).map(Some)
+    }
+
+    #[derive(Debug, PartialEq)]
+    pub(super) enum Answer {
+        Picture(PathBuf),
+        Cancelled,
+        /// The tool ended without naming a picture.
+        Nothing,
+    }
+
+    /// The newest PNG picture saved after `since` in `folder` or a folder in it, such as
+    /// Screenshots, whose name depends on the language.
+    pub(super) fn appears(folder: &Path, since: SystemTime, patience: Duration) -> Option<PathBuf> {
+        let start = Instant::now();
+        loop {
+            let entries = |folder: &Path| {
+                std::fs::read_dir(folder)
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|entry| Some(entry.ok()?.path()))
+                    .collect::<Vec<_>>()
+            };
+            let mut files = entries(folder);
+            let inside: Vec<_> = files
+                .iter()
+                .filter(|path| path.is_dir())
+                .flat_map(|path| entries(path))
+                .collect();
+            files.extend(inside);
+            let newest = files
+                .into_iter()
+                .filter(|path| {
+                    path.extension()
+                        .is_some_and(|ending| ending.eq_ignore_ascii_case("png"))
+                })
+                .filter_map(|path| Some((path.metadata().ok()?.modified().ok()?, path)))
+                .filter(|(saved, _)| *saved >= since)
+                .max();
+            if let Some((_, path)) = newest {
+                return Some(path);
+            }
+            if start.elapsed() >= patience {
+                return None;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
     }
 
     /// Open the picture, which the tool may still be writing when it answers.
@@ -50,7 +110,7 @@ mod system {
 
     /// The desktop portal: GNOME, KDE and others show their own tool, also on Wayland and
     /// for the Snap.
-    pub(super) fn ask(connection: &Connection) -> Result<Option<PathBuf>> {
+    pub(super) fn ask(connection: &Connection) -> Result<Answer> {
         const PORTAL: &str = "org.freedesktop.portal.Desktop";
         static COUNT: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
         let count = COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -84,10 +144,13 @@ mod system {
         match code {
             0 => {
                 let uri = results.get("uri").context("no picture was returned")?;
-                Ok(Some(file_path(uri.downcast_ref::<&str>()?)?))
+                Ok(Answer::Picture(file_path(uri.downcast_ref::<&str>()?)?))
             }
-            1 => Ok(None),
-            _ => anyhow::bail!("the screenshot tool answered {code}: {results:?}"),
+            1 => Ok(Answer::Cancelled),
+            _ => {
+                tracing::info!("The screenshot tool answered {code}: {results:?}");
+                Ok(Answer::Nothing)
+            }
         }
     }
 
@@ -180,7 +243,7 @@ mod system {
 
 #[cfg(all(test, target_os = "linux"))]
 mod tests {
-    use super::system::{ask, file_path, open};
+    use super::system::{Answer, appears, ask, file_path, open};
     use std::{
         collections::HashMap,
         io::BufRead,
@@ -205,6 +268,32 @@ mod tests {
             assert_eq!(file_path(uri).unwrap(), Path::new(path));
         }
         assert!(file_path("https://example.com/a.png").is_err());
+    }
+
+    /// GNOME 46 says there is no picture about 0.1 seconds before it saves it.
+    #[test]
+    fn a_picture_saved_after_the_answer_is_found() {
+        use std::time::{Duration, SystemTime};
+        let folder = tempfile::tempdir().unwrap();
+        let shots = folder.path().join("Capturas de pantalla");
+        std::fs::create_dir(&shots).unwrap();
+        std::fs::write(shots.join("old.png"), "old").unwrap();
+        std::thread::sleep(Duration::from_millis(50));
+        let asked = SystemTime::now();
+        // Cancelled: nothing new, and older pictures are left alone.
+        assert_eq!(
+            appears(folder.path(), asked, Duration::from_millis(200)),
+            None
+        );
+        let new = shots.join("Screenshot from 2026-12-24 06-53-48.png");
+        let late = new.clone();
+        let writer = std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_millis(150));
+            std::fs::write(late, "new").unwrap();
+        });
+        let found = appears(folder.path(), asked, Duration::from_secs(3));
+        assert_eq!(found, Some(new));
+        writer.join().unwrap();
     }
 
     #[test]
@@ -289,9 +378,9 @@ mod tests {
         let client = Builder::address(address).unwrap().build().unwrap();
         assert!(ask(&client).is_err(), "there is no portal yet");
         for (code, expected) in [
-            (0, Some(Some(Path::new("/tmp/my page.png")))),
-            (1, Some(None)),
-            (2, None),
+            (0, Answer::Picture("/tmp/my page.png".into())),
+            (1, Answer::Cancelled),
+            (2, Answer::Nothing),
         ] {
             let portal = Builder::address(address)
                 .unwrap()
@@ -301,8 +390,7 @@ mod tests {
                 .unwrap()
                 .build()
                 .unwrap();
-            let answer = ask(&client).ok();
-            assert_eq!(answer.as_ref().map(|path| path.as_deref()), expected);
+            assert_eq!(ask(&client).unwrap(), expected);
             drop(portal);
         }
     }
