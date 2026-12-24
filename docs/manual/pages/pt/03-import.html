@@ -58,52 +58,37 @@ summary: Abra rótulos de PDF e imagens, recorte instruções, verifique o resul
 <h3 id="amazon-return-quick">Passos rápidos</h3>
 <ol>
   <li>Clique em <strong>Devoluções</strong> (com o logotipo da Amazon) na parte superior do Editor de etiquetas, ou em <strong>Devolver um item à Amazon</strong> na página inicial. Em uma janela estreita, o botão mostra só o logotipo.</li>
-  <li>Abra a sua devolução na Amazon, de uma das duas formas em <a href="#amazon-return-ways">Duas formas de obter a devolução da Amazon</a>.</li>
-  <li>Confira o número de RMA e o nome do produto.</li>
-  <li>Escolha o tamanho da etiqueta, como 2 × 1 in.</li>
-  <li>Clique em <strong>Imprimir</strong> e cole a etiqueta nesse produto.</li>
+  <li>Escolha o que a Amazon deu a você. Para <strong>Um código QR</strong>, clique em <strong>Abrir a Amazon no ThermalPrint</strong>. Para <strong>Uma etiqueta completa (PDF)</strong>, clique em <strong>Escolher um PDF…</strong> e escolha o arquivo; ele abre em Importar e converter.</li>
+  <li>Na janela da Amazon, entre na sua conta, abra a devolução que mostra o código QR e clique em <strong>Usar esta devolução</strong>.</li>
+  <li>Confira o número de RMA e o nome do produto, e escolha o tamanho da etiqueta, como 2 × 1 in.</li>
+  <li>Clique em <strong>Imprimir</strong> e cole a etiqueta nesse produto. Para o próximo produto, clique em <strong>Próxima devolução</strong>.</li>
 </ol>
+{{figure:amazon-return-start-pt|A janela de devolução com três passos no topo e as duas opções: um código QR ou uma etiqueta completa (PDF)|A janela de devolução: a linha no topo mostra em que passo você está.}}
 
 <h3 id="amazon-return-ways">Duas formas de obter a devolução da Amazon</h3>
 <table>
-  <tr><th></th><th>Janela da Amazon</th><th>Seu próprio navegador</th></tr>
-  <tr><td>Botão</td><td><strong>Abrir a Amazon no ThermalPrint</strong></td><td><strong>Abrir meus pedidos da Amazon</strong></td></tr>
-  <tr><td>Funciona em</td><td>Linux</td><td>Linux, Windows e Mac</td></tr>
-  <tr><td>Entrar</td><td>Uma vez, nessa janela</td><td>Como de costume no seu navegador</td></tr>
-  <tr><td>Depois clique em</td><td><strong>Usar esta devolução</strong></td><td><strong>Fazer uma captura de tela</strong></td></tr>
+  <tr><th>A Amazon deu a você</th><th>Um código QR</th><th>Uma etiqueta completa (PDF)</th></tr>
+  <tr><td>Botão</td><td><strong>Abrir a Amazon no ThermalPrint</strong></td><td><strong>Escolher um PDF…</strong></td></tr>
+  <tr><td>Funciona em</td><td>Linux, Windows e Mac</td><td>Linux, Windows e Mac</td></tr>
+  <tr><td>Você obtém</td><td>O código QR com o número de RMA e o nome do produto, em uma etiqueta de qualquer tamanho</td><td>A etiqueta da própria Amazon, sem mudanças e ajustada ao seu papel</td></tr>
 </table>
 
-<h3 id="amazon-window">Forma A: a janela da Amazon (Linux)</h3>
+<h3 id="amazon-window">Um código QR: a janela da Amazon</h3>
 <ol>
-  <li>Escolha a sua loja da Amazon e clique em <strong>Abrir a Amazon no ThermalPrint</strong>. A Amazon abre em uma janela própria.</li>
+  <li>Escolha a sua loja da Amazon e clique em <strong>Abrir a Amazon no ThermalPrint</strong>. Seus pedidos abrem em uma janela própria. Ela funciona igual no Linux, Windows e Mac.</li>
   <li>Entre na conta. Isso é separado do seu navegador, então é necessário uma vez mesmo se você já entrou na conta lá.</li>
   <li>Abra a devolução que mostra o código QR. Você não precisa rolar até ele. Abra uma seção que esteja fechada. Se a página mostrar várias devoluções, role até a que você quer.</li>
   <li>Clique em <strong>Usar esta devolução</strong>. “Lendo a página…” aparece por alguns segundos enquanto o ThermalPrint percorre a página. A janela fecha e o código QR, o número de RMA e o nome do produto são preenchidos.</li>
 </ol>
-<p>O acesso permanece neste computador até você clicar em <strong>Sair e esquecer</strong>. O ThermalPrint lê a página só quando você clica em <strong>Usar esta devolução</strong>, e nunca a sua senha. O botão só aparece quando o WebKitGTK está instalado (<code>libwebkit2gtk-4.1-0</code> no Ubuntu e Debian, <code>webkit2gtk4.1</code> no Fedora), e não aparece no Snap. Sem ele, use a forma B.</p>
-
-<h3 id="amazon-screenshot">Forma B: o seu navegador e uma captura de tela (em todos os sistemas)</h3>
-<ol>
-  <li>Clique em <strong>Abrir meus pedidos da Amazon</strong>. O seu navegador abre; entre na conta e abra a devolução com o código QR.</li>
-  <li>Volte ao ThermalPrint e clique em <strong>Fazer uma captura de tela</strong>. O ThermalPrint sai da frente e a ferramenta de captura do sistema abre.</li>
-  <li>Selecione a devolução e confirme. O ThermalPrint volta com <strong>✔ Código QR lido</strong>, e <strong>✔ Número de RMA lido</strong> e <strong>✔ Nome do produto lido</strong> quando os encontrou. Cancelar não muda nada.</li>
-</ol>
-{{figure:amazon-return-paste-pt|A janela de devolução vazia antes de adicionar uma imagem, com o desenho que mostra o que capturar|A janela de devolução antes de você adicionar uma imagem: o desenho mostra o que capturar.}}
-<h4 id="amazon-capture">O que capturar</h4>
-<p>Capture o código QR inteiro com a borda branca ao redor, o nome do produto e o número de RMA se a página o mostrar. Só uma devolução: deixe de fora outros produtos, anúncios e outros códigos QR. Se não couber na tela, diminua o zoom do navegador. A imagem acima mostra o desenho que o aplicativo dá.</p>
-<p><strong>Outras formas de trazer a imagem:</strong></p>
-<ul>
-  <li>Colar: copie uma captura e clique na caixa <strong>Cole aqui a página da devolução ou o código QR</strong>, ou pressione <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> em um Mac).</li>
-  <li>Só o código: clique com o botão direito nele no navegador, escolha <strong>Copiar imagem</strong> e cole. Digite o resto.</li>
-  <li>Uma imagem salva (PNG, JPG, WebP, BMP, TIFF): clique em <strong>Escolher um PDF ou uma imagem…</strong> ou solte o arquivo na janela.</li>
-</ul>
-<div class="callout note"><p>O ThermalPrint não salva a captura, mas o sistema pode guardar uma cópia (no GNOME, em Imagens › Capturas de tela). Ela pode mostrar dados do pedido, então apague se não quiser guardá-la. Em um Mac, o macOS pede uma vez permissão para a gravação de tela em Ajustes do Sistema › Privacidade e Segurança.</p></div>
+<p>Se a página não mostrar nenhum código QR, ou mostrar mais de um ao mesmo tempo, a janela continua aberta e avisa. Abra a devolução certa, ou role até que só o código dela apareça, e clique em <strong>Usar esta devolução</strong> de novo.</p>
+<p>O acesso fica neste computador até você clicar em <strong>Sair e esquecer</strong>. O ThermalPrint lê a página só quando você clica em <strong>Usar esta devolução</strong>, e nunca a sua senha.</p>
+<p>Não é preciso instalar nada em um Mac, no Windows 11 nem para o Snap. No Linux, os pacotes deb e RPM trazem o WebKitGTK (<code>libwebkit2gtk-4.1-0</code> no Ubuntu e Debian, <code>webkit2gtk4.1</code> no Fedora).</p>
 
 <h3 id="amazon-print">Conferir e imprimir</h3>
 <ol>
-  <li>Compare o número de RMA e o nome do produto com a página da Amazon; uma imagem pode ser lida errado. Ambos são opcionais e podem ser digitados.</li>
+  <li>Compare o número de RMA e o nome do produto com a página da Amazon e corrija-os se precisar. Ambos são opcionais.</li>
   <li>Escolha o tamanho da etiqueta na sua impressora. A prévia acompanha cada mudança.</li>
-  <li>Clique em <strong>Imprimir</strong>. Envia uma etiqueta para a impressora indicada abaixo do botão e depois mostra “Enviada à impressora. Cole a próxima devolução quando quiser.”.</li>
+  <li>Clique em <strong>Imprimir</strong>. Envia uma etiqueta para a impressora indicada abaixo do botão e depois mostra “Enviado para a impressora. Cole a etiqueta neste produto e clique em Próxima devolução”.</li>
   <li>Leia a primeira etiqueta com um telefone. Cole-a plana, sem cobrir uma borda ou costura.</li>
 </ol>
 {{figure:amazon-return-pt|A janela de devolução com o código, o número de RMA e o nome do produto preenchidos e a prévia da etiqueta|A janela de devolução pronta para imprimir: confira os dados, escolha o tamanho e clique em Imprimir.}}
@@ -111,18 +96,18 @@ summary: Abra rótulos de PDF e imagens, recorte instruções, verifique o resul
 {{figure:amazon-return-label-pt|A etiqueta aberta no Editor de etiquetas com o código QR, o nome do produto e o número de RMA|Editar no Editor de etiquetas: confira ou mude a etiqueta antes de imprimir.}}
 
 <h3 id="amazon-several">Várias devoluções</h3>
-<p>Termine um produto antes do próximo: obtenha a devolução, confira, imprima, cole. A janela fica aberta, e cada nova devolução substitui o último código, o número de RMA e o nome do produto.</p>
+<p>Termine um produto antes do próximo: obtenha a devolução, confira, imprima, cole. A janela fica aberta, e cada nova devolução substitui o último código, o número de RMA e o nome do produto. Clique em <strong>Próxima devolução</strong> para abrir a Amazon de novo para o próximo produto.</p>
 
 <h3 id="amazon-pdf">Quando a Amazon fornece uma etiqueta em PDF</h3>
 <p>É uma etiqueta de envio pronta, então o ThermalPrint não a muda nem a redesenha.</p>
 <ul>
   <li>Na janela da Amazon, clique na etiqueta: ela é salva em Downloads e abre em Importar e converter.</li>
-  <li>No seu navegador, baixe-a e use <strong>Escolher um PDF ou uma imagem…</strong> ou solte-a na janela de devolução. Ela também abre em Importar e converter, esteja selecionado <strong>Um código QR</strong> ou <strong>Uma etiqueta para imprimir</strong>.</li>
+  <li>Se você a baixou no navegador, clique em <strong>Escolher um PDF…</strong> ou solte o arquivo na janela de devolução. Ela também abre em Importar e converter.</li>
   <li>Lá, o ThermalPrint encontra a etiqueta na página e a ajusta ao papel. Use 4 × 6 in: em 2 × 1 in o código de barras é pequeno demais para ler. Ela só é impressa quando você clica em Imprimir.</li>
 </ul>
 
 <h3 id="amazon-good-to-know">Vale saber</h3>
-<p>O código é uma cópia exata do código da Amazon, com todos os seus dados. Ler o número de RMA e o nome do produto de uma captura precisa do Tesseract (incluído no Snap, recomendado pelos pacotes deb e RPM, instalado à parte no Windows e Mac); sem ele, digite-os. O ThermalPrint não é afiliado à Amazon.</p>
+<p>O código é uma cópia exata do código da Amazon, com todos os seus dados. O número de RMA e o nome do produto vêm da própria página; se faltar algum, digite-o. O ThermalPrint não é afiliado à Amazon.</p>
 
 <h2>A fila de impressão</h2>
 <p>Tudo o que você adiciona entra na <strong>fila de impressão</strong>. A fila mostra o <em>Rótulo 1 de 3</em> com os botões anterior e próximo, uma faixa de pequenas <strong>miniaturas</strong> e uma lista de <strong>Rótulos na fila</strong>.</p>

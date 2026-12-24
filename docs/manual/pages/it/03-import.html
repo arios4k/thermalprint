@@ -58,52 +58,37 @@ summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il ri
 <h3 id="amazon-return-quick">Passaggi rapidi</h3>
 <ol>
   <li>Fai clic su <strong>Resi</strong> (con il logo Amazon) in cima all'Editor etichette, oppure su <strong>Restituisci un articolo ad Amazon</strong> nella schermata iniziale. In una finestra stretta il pulsante mostra solo il logo.</li>
-  <li>Apri il tuo reso su Amazon, in uno dei due modi in <a href="#amazon-return-ways">Due modi per ottenere il reso da Amazon</a>.</li>
-  <li>Controlla il numero RMA e il nome del prodotto.</li>
-  <li>Scegli la dimensione dell'etichetta, ad esempio 2 × 1 in.</li>
-  <li>Fai clic su <strong>Stampa</strong> e incolla l'etichetta su quel prodotto.</li>
+  <li>Scegli che cosa ti ha dato Amazon. Per <strong>Un codice QR</strong>, fai clic su <strong>Apri Amazon in ThermalPrint</strong>. Per <strong>Un'etichetta completa (PDF)</strong>, fai clic su <strong>Scegli un PDF…</strong> e scegli il file; si apre in Importa e converti.</li>
+  <li>Nella finestra Amazon, accedi, apri il reso che mostra il suo codice QR e fai clic su <strong>Usa questo reso</strong>.</li>
+  <li>Controlla il numero RMA e il nome del prodotto, e scegli la dimensione dell'etichetta, ad esempio 2 × 1 in.</li>
+  <li>Fai clic su <strong>Stampa</strong> e incolla l'etichetta su quel prodotto. Per il prodotto successivo, fai clic su <strong>Reso successivo</strong>.</li>
 </ol>
+{{figure:amazon-return-start-it|La finestra del reso con tre passaggi in alto e le due scelte: un codice QR o un'etichetta completa (PDF)|La finestra del reso: la linea in alto mostra a che punto sei.}}
 
 <h3 id="amazon-return-ways">Due modi per ottenere il reso da Amazon</h3>
 <table>
-  <tr><th></th><th>Finestra Amazon</th><th>Il tuo browser</th></tr>
-  <tr><td>Pulsante</td><td><strong>Apri Amazon in ThermalPrint</strong></td><td><strong>Apri i miei ordini Amazon</strong></td></tr>
-  <tr><td>Funziona su</td><td>Linux</td><td>Linux, Windows e Mac</td></tr>
-  <tr><td>Accesso</td><td>Una volta, in quella finestra</td><td>Come al solito nel browser</td></tr>
-  <tr><td>Poi clicca</td><td><strong>Usa questo reso</strong></td><td><strong>Fai uno screenshot</strong></td></tr>
+  <tr><th>Amazon ti ha dato</th><th>Un codice QR</th><th>Un'etichetta completa (PDF)</th></tr>
+  <tr><td>Pulsante</td><td><strong>Apri Amazon in ThermalPrint</strong></td><td><strong>Scegli un PDF…</strong></td></tr>
+  <tr><td>Funziona su</td><td>Linux, Windows e Mac</td><td>Linux, Windows e Mac</td></tr>
+  <tr><td>Ottieni</td><td>Il codice QR con il numero RMA e il nome del prodotto, su un'etichetta di qualsiasi dimensione</td><td>L'etichetta di Amazon, invariata e adattata alla tua carta</td></tr>
 </table>
 
-<h3 id="amazon-window">Modo A: la finestra Amazon (Linux)</h3>
+<h3 id="amazon-window">Un codice QR: la finestra Amazon</h3>
 <ol>
-  <li>Scegli il tuo negozio Amazon, poi fai clic su <strong>Apri Amazon in ThermalPrint</strong>. Amazon si apre in una finestra propria.</li>
+  <li>Scegli il tuo negozio Amazon, poi fai clic su <strong>Apri Amazon in ThermalPrint</strong>. I tuoi ordini si aprono in una finestra a parte. Funziona allo stesso modo su Linux, Windows e Mac.</li>
   <li>Accedi. È separato dal browser, quindi serve una volta anche se lì sei già entrato.</li>
   <li>Apri il reso che mostra il codice QR. Non devi scorrere fino a lui. Apri una sezione chiusa. Se la pagina mostra più resi, scorri fino a quello che vuoi.</li>
   <li>Fai clic su <strong>Usa questo reso</strong>. “Lettura della pagina…” appare per qualche secondo mentre ThermalPrint scorre la pagina. La finestra poi si chiude, e il codice QR, il numero RMA e il nome del prodotto sono compilati.</li>
 </ol>
-<p>L'accesso resta su questo computer finché non fai clic su <strong>Esci e dimentica</strong>. ThermalPrint legge la pagina solo quando fai clic su <strong>Usa questo reso</strong>, e mai la tua password. Il pulsante appare solo quando WebKitGTK è installato (<code>libwebkit2gtk-4.1-0</code> su Ubuntu e Debian, <code>webkit2gtk4.1</code> su Fedora), e non appare nello Snap. Senza di esso, usa il modo B.</p>
-
-<h3 id="amazon-screenshot">Modo B: il tuo browser e uno screenshot (su ogni sistema)</h3>
-<ol>
-  <li>Fai clic su <strong>Apri i miei ordini Amazon</strong>. Si apre il browser; accedi e apri il reso con il codice QR.</li>
-  <li>Torna in ThermalPrint e fai clic su <strong>Fai uno screenshot</strong>. ThermalPrint si sposta e si apre lo strumento di screenshot del sistema.</li>
-  <li>Seleziona il reso e conferma. ThermalPrint torna con <strong>✔ Codice QR letto</strong>, e <strong>✔ Numero RMA letto</strong> e <strong>✔ Nome del prodotto letto</strong> quando li ha trovati. Annullare non cambia nulla.</li>
-</ol>
-{{figure:amazon-return-paste-it|La finestra del reso vuota prima di aggiungere un'immagine, con il disegno che mostra che cosa catturare|La finestra del reso prima di aggiungere un'immagine: il disegno mostra che cosa catturare.}}
-<h4 id="amazon-capture">Che cosa catturare</h4>
-<p>Cattura l'intero codice QR con il bordo bianco intorno, il nome del prodotto e il numero RMA se la pagina lo mostra. Un solo reso: escludi altri prodotti, annunci e altri codici QR. Se non entra nello schermo, riduci lo zoom del browser. L'immagine qui sopra mostra il disegno che dà l'app.</p>
-<p><strong>Altri modi per portare l'immagine:</strong></p>
-<ul>
-  <li>Incollare: copia uno screenshot, poi fai clic sul riquadro <strong>Incolla qui la pagina del reso o il codice QR</strong> o premi <kbd>Ctrl</kbd>+<kbd>V</kbd> (<kbd>Cmd</kbd>+<kbd>V</kbd> su un Mac).</li>
-  <li>Solo il codice: fagli clic destro nel browser, scegli <strong>Copia immagine</strong> e incollalo. Digita il resto.</li>
-  <li>Un'immagine salvata (PNG, JPG, WebP, BMP, TIFF): fai clic su <strong>Scegli un PDF o un'immagine…</strong> o trascina il file nella finestra.</li>
-</ul>
-<div class="callout note"><p>ThermalPrint non salva lo screenshot, ma il sistema può tenerne una copia (su GNOME in Immagini › Schermate). Può mostrare dettagli dell'ordine, quindi eliminalo se non lo vuoi. Su un Mac, macOS chiede una volta di permettere la registrazione schermo in Impostazioni di Sistema › Privacy e sicurezza.</p></div>
+<p>Se la pagina non mostra nessun codice QR, o più di uno insieme, la finestra resta aperta e lo segnala. Apri il reso giusto, o scorri finché si vede solo il suo codice, e fai di nuovo clic su <strong>Usa questo reso</strong>.</p>
+<p>L'accesso resta su questo computer finché non fai clic su <strong>Esci e dimentica</strong>. ThermalPrint legge la pagina solo quando fai clic su <strong>Usa questo reso</strong>, e mai la tua password.</p>
+<p>Non serve installare nulla su un Mac, su Windows 11 né per lo Snap. Su Linux, i pacchetti deb e RPM portano con sé WebKitGTK (<code>libwebkit2gtk-4.1-0</code> su Ubuntu e Debian, <code>webkit2gtk4.1</code> su Fedora).</p>
 
 <h3 id="amazon-print">Controlla e stampa</h3>
 <ol>
-  <li>Confronta il numero RMA e il nome del prodotto con la pagina di Amazon; da un'immagine possono essere letti male. Entrambi sono facoltativi e si possono digitare.</li>
+  <li>Confronta il numero RMA e il nome del prodotto con la pagina di Amazon e correggili se serve. Entrambi sono facoltativi.</li>
   <li>Scegli la dimensione dell'etichetta nella tua stampante. L'anteprima segue ogni modifica.</li>
-  <li>Fai clic su <strong>Stampa</strong>. Invia un'etichetta alla stampante indicata sotto il pulsante, poi mostra “Inviata alla stampante. Incolla il prossimo reso quando vuoi.”.</li>
+  <li>Fai clic su <strong>Stampa</strong>. Invia un'etichetta alla stampante indicata sotto il pulsante, poi mostra “Inviato alla stampante. Attacca l'etichetta su questo prodotto, poi premi Reso successivo”.</li>
   <li>Scansiona la prima etichetta con un telefono. Incollala piatta, non su un bordo o una cucitura.</li>
 </ol>
 {{figure:amazon-return-it|La finestra del reso con codice, numero RMA e nome del prodotto compilati e l'anteprima dell'etichetta|La finestra del reso pronta per stampare: controlla i dati, scegli la dimensione e fai clic su Stampa.}}
@@ -111,18 +96,18 @@ summary: Apri etichette PDF ed immagini, ritaglia le istruzioni, controlla il ri
 {{figure:amazon-return-label-it|L'etichetta aperta nell'Editor etichette con il codice QR, il nome del prodotto e il numero RMA|Modifica nell'Editor etichette: controlla o modifica l'etichetta prima di stamparla.}}
 
 <h3 id="amazon-several">Più resi</h3>
-<p>Finisci un prodotto prima del successivo: ottieni il reso, controlla, stampa, incolla. La finestra resta aperta, e ogni nuovo reso sostituisce l'ultimo codice, il numero RMA e il nome del prodotto.</p>
+<p>Finisci un prodotto prima del successivo: ottieni il reso, controlla, stampa, incolla. La finestra resta aperta, e ogni nuovo reso sostituisce l'ultimo codice, il numero RMA e il nome del prodotto. Fai clic su <strong>Reso successivo</strong> per riaprire Amazon per il prodotto successivo.</p>
 
 <h3 id="amazon-pdf">Quando Amazon dà un'etichetta PDF</h3>
 <p>È un'etichetta di spedizione pronta, quindi ThermalPrint non la cambia e non la ridisegna.</p>
 <ul>
   <li>Nella finestra Amazon, fai clic sull'etichetta: viene salvata in Download e si apre in Importa e converti.</li>
-  <li>Dal browser, scaricala, poi usa <strong>Scegli un PDF o un'immagine…</strong> o trascinala nella finestra del reso. Si apre anche in Importa e converti, sia selezionato <strong>Un codice QR</strong> o <strong>Un'etichetta da stampare</strong>.</li>
+  <li>Se l'hai scaricata nel browser, fai clic su <strong>Scegli un PDF…</strong> o trascina il file nella finestra del reso. Si apre anche in Importa e converti.</li>
   <li>Lì, ThermalPrint trova l'etichetta nella pagina e la adatta alla carta. Usa 4 × 6 in: su 2 × 1 in il codice a barre è troppo piccolo per la scansione. Si stampa solo quando fai clic su Stampa.</li>
 </ul>
 
 <h3 id="amazon-good-to-know">Buono a sapersi</h3>
-<p>Il codice è una copia esatta di quello di Amazon, con tutti i suoi dati. Leggere il numero RMA e il nome del prodotto da uno screenshot richiede Tesseract (incluso nello Snap, consigliato dai pacchetti deb e RPM, installato a parte su Windows e Mac); senza, digitali. ThermalPrint non è affiliato ad Amazon.</p>
+<p>Il codice è una copia esatta di quello di Amazon, con tutti i suoi dati. Il numero RMA e il nome del prodotto vengono dalla pagina stessa; se ne manca uno, digitalo. ThermalPrint non è affiliato ad Amazon.</p>
 
 <h2>La coda di stampa</h2>
 <p>Tutto ciò che aggiungi si unisce alla <strong>coda di stampa</strong>. La coda mostra <em>Etichetta 1 di 3</em> con i pulsanti Precedente e Successivo, una striscia di piccole <strong>miniature</strong> e un elenco di <strong>Etichette in coda</strong>.</p>

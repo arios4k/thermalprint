@@ -37,7 +37,7 @@ description: |
 
   Privacy and permissions
   - Documents are processed on your computer; nothing is uploaded.
-  - The Snap uses strict confinement. It requests only printing (cups interface), your home folder, and network access (for opening help links). It does not request printer administration or direct USB access.
+  - The Snap uses strict confinement. It requests only printing (cups interface), your home folder, and network access (for help links, services you connect, and the Amazon window, which uses the browser-support interface). It does not request printer administration or direct USB access.
   - Removable-media access is optional (see the optional steps below).
 
   After installing
@@ -80,6 +80,8 @@ apps:
       - unity7
       - home
       - network
+      # The Amazon window (WebKitGTK, from the GNOME platform).
+      - browser-support
       - removable-media
       # Voice typing in the AI assistant (connect with: snap connect thermalprint:audio-record).
       - audio-playback

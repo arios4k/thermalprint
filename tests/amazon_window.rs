@@ -41,6 +41,10 @@ fn long_page() -> String {
 
 /// Serve `body` as the answer to everything and give the window's own answer.
 fn open(kind: &'static str, body: Vec<u8>) -> Option<Vec<u8>> {
+    // Released builds have no test page: they would open the real Amazon.
+    if !cfg!(debug_assertions) {
+        return None;
+    }
     if !thermalprint::amazon_window::available() {
         eprintln!("This computer has no web view");
         return None;
