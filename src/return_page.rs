@@ -1,6 +1,6 @@
-//! Read the return number and product name from a picture or PDF of a shop's return page.
+//! Read the return number and product name from a shop's return page.
 //!
-//! The words come from the PDF itself or from Tesseract, and pages differ, so these are
+//! The words come from the Amazon window or, for a picture, from Tesseract. Pages differ, so these are
 //! suggestions for the user to check. Anything uncertain is left empty.
 use image::{RgbImage, imageops};
 
@@ -139,6 +139,126 @@ pub fn find(lines: &[String], code: &str) -> Details {
         number: in_code.map(str::to_owned).or_else(|| number(&lines)),
         product: product(&lines),
     }
+}
+
+/// A page of Amazon's own window: its words are exact, and where they are is known.
+#[derive(Clone, Debug, Default, serde::Deserialize)]
+pub struct Page {
+    width: f32,
+    height: f32,
+    texts: Vec<Block>,
+    pictures: Vec<Block>,
+    /// Text that is not shown, such as the whole of a name that was shortened.
+    others: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default, serde::Deserialize)]
+struct Block {
+    x: f32,
+    y: f32,
+    w: f32,
+    h: f32,
+    text: String,
+    /// A product photo, not an icon.
+    #[serde(default)]
+    product: bool,
+}
+
+/// Longer names are shortened; a label has little room, and Amazon's can have 200 letters.
+const LONGEST_NAME: usize = 90;
+
+/// Find the details on a page whose QR code has its middle at `at`, in fractions of the page.
+pub fn find_on(page: &Page, at: (f32, f32), code: &str) -> Details {
+    let lines: Vec<String> = page.texts.iter().map(|block| block.text.clone()).collect();
+    let mut details = find(&lines, code);
+    if let Some(name) = page.name_near((at.0 * page.width, at.1 * page.height)) {
+        details.product = Some(name);
+    }
+    details.product = details.product.map(|name| shorten(&page.whole_name(name)));
+    details
+}
+
+impl Page {
+    /// The name beside or below the photo closest to the code. The same page also shows
+    /// photos of other products, further away.
+    fn name_near(&self, (x, y): (f32, f32)) -> Option<String> {
+        let mut pictures: Vec<&Block> = self
+            .pictures
+            .iter()
+            .filter(|p| p.w >= 24. && p.h >= 24.)
+            // The code itself.
+            .filter(|p| !(p.x < x && x < p.x + p.w && p.y < y && y < p.y + p.h))
+            .collect();
+        let distance = |p: &Block| (p.x + p.w / 2. - x).hypot(p.y + p.h / 2. - y);
+        pictures
+            .sort_by(|a, b| (b.product.cmp(&a.product)).then(distance(a).total_cmp(&distance(b))));
+        pictures
+            .into_iter()
+            // The item's photo is right by its code. Further away are other products.
+            .filter(|p| distance(p) < if p.product { 450. } else { 250. })
+            .find_map(|picture| {
+                self.name_beside(picture)
+                    .or_else(|| is_title(&picture.text).then_some(picture.text.as_str()))
+            })
+            .map(str::to_owned)
+    }
+
+    fn name_beside(&self, picture: &Block) -> Option<&str> {
+        let (right, bottom) = (picture.x + picture.w, picture.y + picture.h);
+        let beside = |t: &&Block| {
+            (-4. ..80.).contains(&(t.x - right)) && t.y < bottom + 8. && t.y + t.h > picture.y - 8.
+        };
+        let below = |t: &&Block| {
+            (-4. ..40.).contains(&(t.y - bottom)) && t.x < right && t.x + t.w > picture.x
+        };
+        let topmost = |near: &dyn Fn(&&Block) -> bool| {
+            self.texts
+                .iter()
+                .filter(|t| near(t) && is_title(&t.text))
+                .min_by(|a, b| a.y.total_cmp(&b.y))
+                .map(|t| t.text.as_str())
+        };
+        topmost(&beside).or_else(|| topmost(&below))
+    }
+
+    /// A name that was cut off with dots, as it is elsewhere on the page.
+    fn whole_name(&self, name: String) -> String {
+        if !is_cut(&name) {
+            return name;
+        }
+        let start = name.trim_end_matches(['.', '…', ' ']);
+        let texts = self.texts.iter().chain(&self.pictures).map(|b| &b.text);
+        texts
+            .chain(&self.others)
+            .filter(|text| start.chars().count() >= 8 && text.starts_with(start))
+            .max_by_key(|text| (!is_cut(text), text.chars().count()))
+            .cloned()
+            .unwrap_or(name)
+    }
+}
+
+/// Whether text next to a product photo can be its name. The place says most of it, so the
+/// words are not judged: "Gift Box Store Labels" is a product too.
+fn is_title(text: &str) -> bool {
+    let letters = text.chars().filter(|c| c.is_alphabetic()).count();
+    letters >= 4 && (letters >= 25 || !text.contains([':', '$', '€', '£']))
+}
+
+fn shorten(name: &str) -> String {
+    let name = whole_words(name);
+    let Some((end, _)) = name.char_indices().nth(LONGEST_NAME) else {
+        return name;
+    };
+    let start = &name[..end];
+    // Names are lists of features: end after one when that keeps enough, else after a word.
+    let kept = start
+        .rfind([',', '|', '(', ';'])
+        .filter(|at| *at >= end / 2)
+        .or_else(|| start.rfind(' '))
+        .unwrap_or(end);
+    start[..kept]
+        .trim_end_matches(|c: char| !c.is_alphanumeric() && c != ')')
+        .to_owned()
 }
 
 /// Amazon's own return numbers look like "DxR4tKq2RRMA".
@@ -308,6 +428,57 @@ mod tests {
     }
     fn some(number: &str, product: &str) -> (Option<String>, Option<String>) {
         (Some(number.into()), Some(product.into()))
+    }
+
+    #[test]
+    fn the_amazon_window_gives_the_name_next_to_the_code() {
+        let whole = "ACME 2 Pack for Phone 16 Plus Screen Protector, 1-Step Install | Auto Dust Removal, Full Coverage, Case Friendly, Gift Box";
+        // Laid out like Amazon's page: the item twice, instructions with icons, the code, and
+        // other products at the side.
+        let page: Page = serde_json::from_value(serde_json::json!({
+            "width": 1300, "height": 1200,
+            "texts": [
+                {"x": 390, "y": 400, "w": 640, "h": 20, "text": "ACME 2 Pack for Phone 16 Plus Screen Protector, 1-Step Install | Auto Dust Removal, Full Coverag…"},
+                {"x": 390, "y": 425, "w": 80, "h": 20, "text": "Quantity: 1"},
+                {"x": 390, "y": 768, "w": 170, "h": 20, "text": "No shipping box required"},
+                {"x": 882, "y": 755, "w": 140, "h": 60, "text": "ACME 2 Pack for Phone 16 Plus Screen Protector, 1-Step…"},
+                {"x": 875, "y": 855, "w": 80, "h": 20, "text": "Return code"},
+                {"x": 1202, "y": 278, "w": 100, "h": 20, "text": "Some Other Phone 16 for sale"}
+            ],
+            "pictures": [
+                {"x": 295, "y": 384, "w": 80, "h": 75, "text": "", "product": true},
+                {"x": 326, "y": 768, "w": 36, "h": 36, "text": ""},
+                {"x": 812, "y": 752, "w": 44, "h": 44, "text": "", "product": true},
+                {"x": 846, "y": 885, "w": 135, "h": 135, "text": "QR code"},
+                {"x": 1096, "y": 276, "w": 80, "h": 100, "text": "Some Other Phone", "product": true}
+            ],
+            "others": [whole]
+        }))
+        .unwrap();
+        let at = (913. / 1300., 952. / 1200.);
+        let short =
+            "ACME 2 Pack for Phone 16 Plus Screen Protector, 1-Step Install | Auto Dust Removal";
+        let details = find_on(&page, at, "x|DxR4tKq2RRMA|1");
+        assert_eq!(details.number.as_deref(), Some("DxR4tKq2RRMA"));
+        assert_eq!(details.product.as_deref(), Some(short));
+
+        // Without the hidden whole name, the longest one shown is used.
+        let mut shown = page.clone();
+        shown.others.clear();
+        let product = find_on(&shown, at, "").product.unwrap();
+        assert_eq!(product, format!("{short}, Full"));
+
+        // Without texts, the photo's own description is.
+        shown.texts.clear();
+        shown.pictures[2].text = "Gift Label Store Tape".into();
+        assert_eq!(
+            find_on(&shown, at, "").product.as_deref(),
+            Some("Gift Label Store Tape")
+        );
+        // Another product is never taken for the item.
+        shown.pictures.remove(2);
+        assert_eq!(find_on(&shown, at, "").product, None);
+        assert_eq!(find_on(&Page::default(), at, ""), Details::default());
     }
 
     #[test]

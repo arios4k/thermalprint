@@ -56,7 +56,27 @@ pub fn take(site: &str) -> Result<Option<Chosen>> {
             std::ffi::OsString::from_vec(answer).into(),
         )));
     }
-    Ok(Some(Chosen::Picture(image::load_from_memory(&answer)?)))
+    let (page, picture) = split(&answer);
+    Ok(Some(Chosen::Picture(
+        image::load_from_memory(picture)?,
+        page,
+    )))
+}
+
+/// The page's words, one line of JSON when there are any, and the picture after them. A
+/// picture never starts with a brace.
+fn split(answer: &[u8]) -> (Option<Page>, &[u8]) {
+    let Some(end) = answer
+        .starts_with(b"{")
+        .then(|| answer.iter().position(|byte| *byte == b'\n'))
+        .flatten()
+    else {
+        return (None, answer);
+    };
+    let page = serde_json::from_slice(&answer[..end])
+        .inspect_err(|error| tracing::warn!("Cannot read the page's words: {error}"))
+        .ok();
+    (page, &answer[end + 1..])
 }
 
 /// Where a downloaded label goes: a new file, never outside the folder.
@@ -147,11 +167,26 @@ functions! {
     webkit_policy_decision_download: fn(Object);
     webkit_download_set_destination: fn(Object, *const c_char);
     webkit_navigation_action_get_request: fn(Object) -> Object;
+    jsc_value_to_string: fn(Object) -> *mut c_char;
+    g_object_unref: fn(Object);
     webkit_web_view_get_snapshot: fn(Object, c_int, c_uint, Object, Option<Ready>, *mut c_void);
     webkit_web_view_get_snapshot_finish: fn(Object, Object, *mut Object) -> Object;
     cairo_surface_write_to_png_stream: fn(Object, unsafe extern "C" fn(*mut c_void, *const u8, c_uint) -> c_int, *mut c_void) -> c_int;
     cairo_surface_destroy: fn(Object);
 }
+/// Runs a script; WebKitGTK 2.40 and later.
+type Evaluate = unsafe extern "C" fn(
+    Object,
+    *const c_char,
+    isize,
+    *const c_char,
+    *const c_char,
+    Object,
+    Option<Ready>,
+    *mut c_void,
+);
+type Evaluated = unsafe extern "C" fn(Object, Object, *mut Object) -> Object;
+
 unsafe extern "C" {
     fn dup2(from: c_int, to: c_int) -> c_int;
 }
@@ -164,7 +199,10 @@ struct Window {
     address: Object,
     choose: Object,
     orders: CString,
-    /// The picture, once "Use this return" was pressed.
+    evaluate: Option<(Evaluate, Evaluated)>,
+    /// The page's words, once "Use this return" was pressed.
+    words: Vec<u8>,
+    /// The picture that follows them.
     picture: Vec<u8>,
     /// The label that was downloaded.
     file: Option<PathBuf>,
@@ -191,6 +229,13 @@ pub fn run(site: &str) -> Result<()> {
         // This one takes a list of any length, which the macro does not describe.
         let new_data: unsafe extern "C" fn(*const c_char, ...) -> Object =
             *library.get(b"webkit_website_data_manager_new")?;
+        let evaluate = library
+            .get(b"webkit_web_view_evaluate_javascript")
+            .and_then(|start| {
+                let finish = library.get(b"webkit_web_view_evaluate_javascript_finish")?;
+                Ok((*start, *finish))
+            })
+            .ok();
         (f.g_set_prgname)(c"org.thermalprint.ThermalPrint".as_ptr());
         if (f.gtk_init_check)(null_mut(), null_mut()) == 0 {
             anyhow::bail!("no display");
@@ -246,6 +291,8 @@ pub fn run(site: &str) -> Result<()> {
             address,
             choose,
             orders,
+            evaluate,
+            words: Vec::new(),
             picture: Vec::new(),
             file: None,
             failed: false,
@@ -269,11 +316,17 @@ pub fn run(site: &str) -> Result<()> {
         if (*state).failed {
             anyhow::bail!("no picture could be taken");
         }
-        let answer = match &(*state).file {
-            Some(file) => file.as_os_str().as_bytes(),
-            None => (*state).picture.as_slice(),
-        };
-        std::fs::File::from(pipe).write_all(answer)?;
+        let mut pipe = std::fs::File::from(pipe);
+        match &(*state).file {
+            Some(file) => pipe.write_all(file.as_os_str().as_bytes())?,
+            None => {
+                // Closed without choosing: nothing at all.
+                if !(*state).picture.is_empty() {
+                    pipe.write_all(&(*state).words)?;
+                }
+                pipe.write_all(&(*state).picture)?;
+            }
+        }
     }
     Ok(())
 }
@@ -402,10 +455,58 @@ unsafe extern "C" fn forgotten(_: Object, _: Object, window: *mut c_void) {
 }
 
 unsafe extern "C" fn on_choose(_: Object, window: *mut Window) {
-    const VISIBLE: c_int = 0;
+    const SCRIPT: &CStr =
+        match CStr::from_bytes_with_nul(concat!(include_str!("page.js"), "\0").as_bytes()) {
+            Ok(script) => script,
+            Err(_) => panic!("the script holds a zero"),
+        };
     unsafe {
         let f = &(*window).functions;
         (f.gtk_widget_set_sensitive)((*window).choose, 0);
+        match (*window).evaluate {
+            // In a world of its own, the page's scripts cannot change what is read.
+            Some((evaluate, _)) => evaluate(
+                (*window).view,
+                SCRIPT.as_ptr(),
+                -1,
+                c"ThermalPrint".as_ptr(),
+                null(),
+                null_mut(),
+                Some(words_ready),
+                window.cast(),
+            ),
+            None => take_picture(window),
+        }
+    }
+}
+
+/// Keep the page's words, if there are any, then take the picture.
+unsafe extern "C" fn words_ready(view: Object, result: Object, window: *mut c_void) {
+    let window: *mut Window = window.cast();
+    unsafe {
+        let f = &(*window).functions;
+        if let Some((_, finish)) = (*window).evaluate {
+            let value = finish(view, result, null_mut());
+            if !value.is_null() {
+                let text = (f.jsc_value_to_string)(value);
+                if !text.is_null() {
+                    let words = CStr::from_ptr(text).to_bytes();
+                    if words.starts_with(b"{") {
+                        (*window).words = [words, b"\n"].concat();
+                    }
+                    (f.g_free)(text);
+                }
+                (f.g_object_unref)(value);
+            }
+        }
+        take_picture(window);
+    }
+}
+
+unsafe fn take_picture(window: *mut Window) {
+    const VISIBLE: c_int = 0;
+    unsafe {
+        let f = &(*window).functions;
         (f.webkit_web_view_get_snapshot)(
             (*window).view,
             VISIBLE,
@@ -456,6 +557,16 @@ mod tests {
         std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o755)).unwrap();
         private_folder(&dir).unwrap();
         assert_eq!(mode(), 0o700);
+    }
+
+    #[test]
+    fn the_words_and_the_picture_are_told_apart() {
+        let words = br#"{"width":2,"height":1,"texts":[],"pictures":[],"others":["a\nb"]}"#;
+        let (page, picture) = split(b"\x89PNG\n{");
+        assert!(page.is_none() && picture == b"\x89PNG\n{");
+        let answer = [&words[..], b"\n\x89PNG\n"].concat();
+        let (page, picture) = split(&answer);
+        assert!(page.is_some() && picture == b"\x89PNG\n");
     }
 
     #[test]

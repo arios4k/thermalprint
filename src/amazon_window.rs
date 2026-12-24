@@ -1,21 +1,23 @@
 //! Amazon's website in a window of its own, for "Return an item to Amazon".
 //!
 //! The person signs in and opens the return there. Only when they press "Use this return"
-//! is a picture taken of the page as shown, which is then read like any other screenshot. A
-//! PDF label they download there is saved in Downloads and handed over instead.
-//! ThermalPrint never reads the page itself, what is typed in it, or the sign-in.
+//! is a picture taken of the page as shown, together with its words, which give the product's
+//! name without the mistakes of reading letters from a picture. A PDF label they download
+//! there is saved in Downloads and handed over instead. ThermalPrint never reads any other
+//! page, what is typed in one, or the sign-in.
 //!
 //! The window is a process of its own: GTK needs a main thread to itself, and a problem in
 //! a web page cannot take the open label with it. The picture, or the path of the PDF, comes
 //! back through a pipe, so the picture is never a file.
+use crate::return_page::Page;
 use anyhow::{Context, Result};
 use image::DynamicImage;
 use std::path::PathBuf;
 
 /// What the person chose in the window.
 pub enum Chosen {
-    /// The page as it was shown.
-    Picture(DynamicImage),
+    /// The page as it was shown, and its words when they could be read.
+    Picture(DynamicImage, Option<Page>),
     /// A label they downloaded.
     File(PathBuf),
 }

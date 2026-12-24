@@ -26,6 +26,11 @@ const DOTS: [(u32, f32); 5] = [(600, 5.), (600, 3.), (300, 4.), (300, 2.), (600,
 
 /// The one QR code in `image`.
 pub fn read(image: &RgbImage) -> Result<QrCopy> {
+    read_at(image).map(|(copy, _)| copy)
+}
+
+/// The one QR code in `image` and its middle, as fractions of the width and height.
+pub fn read_at(image: &RgbImage) -> Result<(QrCopy, (f32, f32))> {
     let gray = imageops::grayscale(image);
     let longest = gray.width().max(gray.height()).max(1);
     // The picture as it is comes first: it is the sharpest.
@@ -57,12 +62,12 @@ pub fn read(image: &RgbImage) -> Result<QrCopy> {
             if inverted {
                 imageops::invert(&mut luma);
             }
-            let mut found: Vec<QrCopy> = Vec::new();
+            let mut found: Vec<(QrCopy, (f32, f32))> = Vec::new();
             for result in search(luma) {
                 if let Ok(copy) = copy_of(&result)
-                    && !found.contains(&copy)
+                    && !found.iter().any(|(other, _)| *other == copy)
                 {
-                    found.push(copy);
+                    found.push((copy, middle(&result, scaled.dimensions())));
                 }
             }
             match found.len() {
@@ -83,6 +88,18 @@ pub fn read(image: &RgbImage) -> Result<QrCopy> {
             "No QR code could be read in this picture. Select the whole code, with the white border around it, and try again"
         )
     )
+}
+
+fn middle(result: &RXingResult, (width, height): (u32, u32)) -> (f32, f32) {
+    // The first three points are the large squares: bottom left, top left and top right.
+    // Halfway between the first and the third is the middle of the code.
+    match result.getPoints() {
+        [a, _, c, ..] => (
+            (a.x + c.x) / 2. / width as f32,
+            (a.y + c.y) / 2. / height as f32,
+        ),
+        _ => (0.5, 0.5),
+    }
 }
 
 fn search(luma: image::GrayImage) -> Vec<RXingResult> {

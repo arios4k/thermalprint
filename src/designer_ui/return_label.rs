@@ -270,7 +270,7 @@ impl Designer {
                         if form.copy.is_none() {
                         ui.label(
                             RichText::new(if amazon_window::available() {
-                                tr("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.")
+                                tr("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.")
                             } else {
                                 tr("Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.")
                             })
@@ -508,7 +508,11 @@ impl ReturnForm {
                     self.capturing = None;
                     self.in_amazon = false;
                     match result {
-                        Ok(Ok(Some(Chosen::Picture(picture)))) => self.read_picture(ctx, picture),
+                        Ok(Ok(Some(Chosen::Picture(picture, page)))) => {
+                            self.read(ctx, move || {
+                                read_page(&crate::document::opaque(picture), page)
+                            });
+                        }
                         Ok(Ok(Some(Chosen::File(path)))) => self.pasted_file = Some(path),
                         Ok(Err(error)) => {
                             tracing::warn!("Cannot get the return: {error:#}");
@@ -560,7 +564,10 @@ impl ReturnForm {
                 // Give the desktop time to finish hiding it.
                 std::thread::sleep(std::time::Duration::from_millis(500));
             }
-            let _ = tx.send(crate::screenshot::take().map(|picture| picture.map(Chosen::Picture)));
+            let _ = tx.send(
+                crate::screenshot::take()
+                    .map(|picture| picture.map(|picture| Chosen::Picture(picture, None))),
+            );
             if window_can_hide {
                 ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
                 ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
@@ -999,10 +1006,24 @@ fn read_file(path: &std::path::Path) -> Read {
 }
 
 fn read_image(image: &image::RgbImage) -> Read {
-    let copy = crate::qr_reader::read(image);
+    read_page(image, None)
+}
+
+/// Read a picture of a page, whose words are known when it comes from the Amazon window.
+fn read_page(image: &image::RgbImage, page: Option<return_page::Page>) -> Read {
+    let (copy, at) = match crate::qr_reader::read_at(image) {
+        Ok((copy, at)) => (Ok(copy), at),
+        Err(error) => (Err(error), (0., 0.)),
+    };
     let longest = image.width().max(image.height()).max(1);
     let side = |length: u32| (length * VIEW.min(longest) / longest).max(1);
     let details = copy.as_ref().ok().and_then(|copy| {
+        if let Some(page) = &page {
+            let found = return_page::find_on(page, at, &copy.text);
+            if found.product.is_some() {
+                return Some(found);
+            }
+        }
         let lines = return_page::picture_lines(image);
         // The code itself can hold the number even when no words could be read.
         let found = return_page::find(lines.as_deref().unwrap_or_default(), &copy.text);
