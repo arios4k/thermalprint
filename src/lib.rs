@@ -1,5 +1,6 @@
 pub mod address_book;
 pub mod ai;
+pub mod amazon_window;
 pub mod autoprint;
 pub mod background;
 pub mod batch;

@@ -24,6 +24,7 @@ Requires:       desktop-file-utils
 Requires:       cups-client
 Requires:       poppler-utils
 Recommends:     tesseract
+Recommends:     webkit2gtk4.1
 Requires:       libX11
 Requires:       libXcursor
 Requires:       libXi

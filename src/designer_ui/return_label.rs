@@ -2,6 +2,7 @@
 //! label it gives you, or put its QR code on a label with the return number and product.
 use super::*;
 use crate::{
+    amazon_window,
     design::QrCopy,
     i18n::tr,
     return_label::{self, AMAZON_SITES},
@@ -43,6 +44,8 @@ pub(super) struct ReturnForm {
     choosing: Option<mpsc::Receiver<Option<PathBuf>>>,
     /// A screenshot being taken; it holds nothing when it was cancelled.
     capturing: Option<mpsc::Receiver<anyhow::Result<Option<image::DynamicImage>>>>,
+    /// The picture comes from the Amazon window, which is open.
+    in_amazon: bool,
     paste_keys: ai_files::PasteKeys,
     error: Option<String>,
     number: String,
@@ -252,11 +255,20 @@ impl Designer {
                                     &form.site,
                                 )));
                             }
+                            if amazon_window::available()
+                                && icon_button_enabled(ui, form.capturing.is_none(), "Add QR code", tr("Open Amazon in ThermalPrint")).clicked()
+                            {
+                                form.open_amazon(ctx);
+                            }
                         });
                         // Once a picture is in, the steps make room for the label.
                         if form.copy.is_none() {
                         ui.label(
-                            RichText::new(tr("Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account."))
+                            RichText::new(if amazon_window::available() {
+                                tr("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and takes a picture of the page only when you press Use this return.")
+                            } else {
+                                tr("Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.")
+                            })
                                 .small()
                                 .weak(),
                         );
@@ -285,7 +297,7 @@ impl Designer {
                         ui.add_space(4.);
                         ui.horizontal_wrapped(|ui| {
                             let ready = form.reading.is_none();
-                            if icon_button_enabled(ui, ready, "Crop label", tr("Take a screenshot")).clicked() {
+                            if icon_button_enabled(ui, ready && !form.in_amazon, "Crop label", tr("Take a screenshot")).clicked() {
                                 form.capture(ctx, window_can_hide);
                             }
                             if icon_button_enabled(ui, ready && form.choosing.is_none(), "Import label", tr("Choose a PDF or picture…")).clicked() {
@@ -481,6 +493,7 @@ impl ReturnForm {
                 }
                 result => {
                     self.capturing = None;
+                    self.in_amazon = false;
                     match result {
                         Ok(Ok(Some(picture))) => self.read_picture(ctx, picture),
                         Ok(Err(error)) => {
@@ -538,6 +551,21 @@ impl ReturnForm {
                 ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
                 ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
             }
+            ctx.request_repaint();
+        });
+    }
+
+    /// Show Amazon in a window of its own, until the person uses a return or closes it.
+    fn open_amazon(&mut self, ctx: &egui::Context) {
+        let (tx, rx) = mpsc::channel();
+        self.error = None;
+        self.qr = true;
+        self.capturing = Some(rx);
+        self.in_amazon = true;
+        let (ctx, site) = (ctx.clone(), self.site.clone());
+        std::thread::spawn(move || {
+            let _ = tx.send(amazon_window::take(&site));
+            ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
             ctx.request_repaint();
         });
     }

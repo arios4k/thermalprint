@@ -66,6 +66,7 @@
         <ul>
           <li>Click Return, with the Amazon logo, at the top of the Label Designer, or Return an item to Amazon on Home. It opens your orders on Amazon in your browser, then prints what Amazon gives you: a return label fitted to your paper, or a QR code on a label with the RMA number and product name.</li>
           <li>Click Take a screenshot and select the return on Amazon's page, or paste or drop a picture of it: ThermalPrint reads the QR code, and with Tesseract installed the RMA number and product name too. Check them, click Print, and paste the next one.</li>
+          <li>Or click Open Amazon in ThermalPrint to sign in to Amazon in a window of its own (needs WebKitGTK). Open the return and click Use this return: the window closes and the details are filled in. The sign-in stays on your computer until you click Sign out and forget, and a picture is taken only when you click.</li>
           <li>On Linux, file windows also show files whose endings are in capital letters, such as .JPEG.</li>
           <li>The QR code is an exact copy: ThermalPrint reads it from a saved or pasted picture and redraws it sharp with all of its data, at any label size, down to 2 × 1 in and smaller.</li>
           <li>The label is laid out for the size you choose, with nothing overlapping, and opens in the Label Designer to check, change and print.</li>

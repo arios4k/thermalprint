@@ -9,6 +9,10 @@ fn main() -> eframe::Result {
     if let Some(code) = thermalprint::thumbnail::run_from_args(&args) {
         std::process::exit(code);
     }
+    // The return window starts `thermalprint --amazon-window STORE` to show Amazon's website.
+    if let Some(code) = thermalprint::amazon_window::run_from_args(&args) {
+        std::process::exit(code);
+    }
     // `thermalprint COMMAND …` runs a command (or the MCP server) without opening a window.
     if let Some(code) = thermalprint::cli::run_from_args(&std::env::args_os().collect::<Vec<_>>()) {
         std::process::exit(code);
