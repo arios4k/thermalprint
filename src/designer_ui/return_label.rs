@@ -270,7 +270,7 @@ impl Designer {
                         if form.copy.is_none() {
                         ui.label(
                             RichText::new(if amazon_window::available() {
-                                tr("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.")
+                                tr("Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.")
                             } else {
                                 tr("Your orders open in your browser, where you sign in to Amazon. Start or open the return there, then save its label, or save or copy a picture of its QR code. ThermalPrint never sees your Amazon account.")
                             })

@@ -141,11 +141,18 @@ pub fn find(lines: &[String], code: &str) -> Details {
     }
 }
 
-/// A page of Amazon's own window: its words are exact, and where they are is known.
+/// A page of Amazon's own window: its words are exact, and where they are is known. All of the
+/// page is here; places count from the corner of the part in the picture.
 #[derive(Clone, Debug, Default, serde::Deserialize)]
 pub struct Page {
     width: f32,
     height: f32,
+    /// Other pictures on the page can still be the QR code.
+    #[serde(default)]
+    pub more: bool,
+    /// What the script needs to go on to the next one.
+    #[serde(default)]
+    pub state: serde_json::Value,
     texts: Vec<Block>,
     pictures: Vec<Block>,
     /// Text that is not shown, such as the whole of a name that was shortened.

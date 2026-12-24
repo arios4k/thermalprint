@@ -4444,8 +4444,8 @@ const ES: &[(&str, &str)] = &[
     ("Use this return", "Usar esta devolución"),
     ("Sign out and forget", "Cerrar sesión y olvidar"),
     (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.",
-        "Abre tus pedidos en el navegador o en ThermalPrint, inicia sesión en Amazon allí y abre la devolución que muestra el código QR. ThermalPrint guarda su propia sesión en este equipo hasta que pulses Cerrar sesión y olvidar. Nunca lee tu contraseña y solo lee la página que ves, y solo cuando pulsas Usar esta devolución.",
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
+        "Abre tus pedidos en el navegador o en ThermalPrint, inicia sesión en Amazon allí y abre la devolución que muestra el código QR. ThermalPrint guarda su propia sesión en este equipo hasta que pulses Cerrar sesión y olvidar. Nunca lee tu contraseña y solo lee la página abierta, y solo cuando pulsas Usar esta devolución.",
     ),
     (
         "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
@@ -4502,6 +4502,7 @@ const ES: &[(&str, &str)] = &[
         "Escribe abajo lo que falta, o repite la captura para que aparezca en la imagen.",
     ),
     ("Reading the picture…", "Leyendo la imagen…"),
+    ("Reading the page…", "Leyendo la página…"),
     ("QR code read", "Código QR leído"),
     (
         "3. Add the details and choose the label size",
@@ -8733,8 +8734,8 @@ const DE: &[(&str, &str)] = &[
     ("Use this return", "Diese Rücksendung verwenden"),
     ("Sign out and forget", "Abmelden und vergessen"),
     (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.",
-        "Öffne deine Bestellungen im Browser oder in ThermalPrint, melde dich dort bei Amazon an und öffne die Rücksendung, die den QR-Code zeigt. ThermalPrint behält seine eigene Anmeldung auf diesem Computer, bis du auf Abmelden und vergessen klickst. Es liest nie dein Passwort und liest nur die angezeigte Seite, und nur wenn du auf Diese Rücksendung verwenden klickst.",
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
+        "Öffne deine Bestellungen im Browser oder in ThermalPrint, melde dich dort bei Amazon an und öffne die Rücksendung, die den QR-Code zeigt. ThermalPrint behält seine eigene Anmeldung auf diesem Computer, bis du auf Abmelden und vergessen klickst. Es liest nie dein Passwort und liest nur die geöffnete Seite, und nur wenn du auf Diese Rücksendung verwenden klickst.",
     ),
     (
         "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
@@ -8794,6 +8795,7 @@ const DE: &[(&str, &str)] = &[
         "Geben Sie unten ein, was fehlt, oder machen Sie den Screenshot noch einmal, sodass es im Bild ist.",
     ),
     ("Reading the picture…", "Bild wird gelesen…"),
+    ("Reading the page…", "Seite wird gelesen…"),
     ("QR code read", "QR-Code gelesen"),
     (
         "3. Add the details and choose the label size",
@@ -13109,8 +13111,8 @@ const FR: &[(&str, &str)] = &[
     ("Use this return", "Utiliser ce retour"),
     ("Sign out and forget", "Se déconnecter et oublier"),
     (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.",
-        "Ouvrez vos commandes dans votre navigateur ou dans ThermalPrint, connectez-vous à Amazon et ouvrez le retour qui affiche le code QR. ThermalPrint garde sa propre connexion sur cet ordinateur jusqu'à ce que vous cliquiez sur Se déconnecter et oublier. Il ne lit jamais votre mot de passe et ne lit que la page affichée, et seulement lorsque vous cliquez sur Utiliser ce retour.",
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
+        "Ouvrez vos commandes dans votre navigateur ou dans ThermalPrint, connectez-vous à Amazon et ouvrez le retour qui affiche le code QR. ThermalPrint garde sa propre connexion sur cet ordinateur jusqu'à ce que vous cliquiez sur Se déconnecter et oublier. Il ne lit jamais votre mot de passe et ne lit que la page ouverte, et seulement lorsque vous cliquez sur Utiliser ce retour.",
     ),
     (
         "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
@@ -13170,6 +13172,7 @@ const FR: &[(&str, &str)] = &[
         "Saisissez ci-dessous ce qui manque, ou refaites la capture en l'incluant dans l'image.",
     ),
     ("Reading the picture…", "Lecture de l'image…"),
+    ("Reading the page…", "Lecture de la page…"),
     ("QR code read", "QR code lu"),
     (
         "3. Add the details and choose the label size",
@@ -17444,8 +17447,8 @@ const PT: &[(&str, &str)] = &[
     ("Use this return", "Usar esta devolução"),
     ("Sign out and forget", "Sair e esquecer"),
     (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.",
-        "Abra seus pedidos no navegador ou no ThermalPrint, entre na Amazon por lá e abra a devolução que mostra o código QR. O ThermalPrint guarda o próprio acesso neste computador até você clicar em Sair e esquecer. Ele nunca lê sua senha e só lê a página que você está vendo, e apenas quando você clica em Usar esta devolução.",
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
+        "Abra seus pedidos no navegador ou no ThermalPrint, entre na Amazon por lá e abra a devolução que mostra o código QR. O ThermalPrint guarda o próprio acesso neste computador até você clicar em Sair e esquecer. Ele nunca lê sua senha e só lê a página aberta, e apenas quando você clica em Usar esta devolução.",
     ),
     (
         "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
@@ -17505,6 +17508,7 @@ const PT: &[(&str, &str)] = &[
         "Digite abaixo o que falta ou refaça a captura incluindo isso na imagem.",
     ),
     ("Reading the picture…", "Lendo a imagem…"),
+    ("Reading the page…", "Lendo a página…"),
     ("QR code read", "Código QR lido"),
     (
         "3. Add the details and choose the label size",
@@ -21818,8 +21822,8 @@ const IT: &[(&str, &str)] = &[
     ("Use this return", "Usa questo reso"),
     ("Sign out and forget", "Esci e dimentica"),
     (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.",
-        "Apri i tuoi ordini nel browser o in ThermalPrint, accedi ad Amazon e apri il reso che mostra il codice QR. ThermalPrint conserva il proprio accesso su questo computer finché non premi Esci e dimentica. Non legge mai la tua password e legge solo la pagina che vedi, e solo quando premi Usa questo reso.",
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
+        "Apri i tuoi ordini nel browser o in ThermalPrint, accedi ad Amazon e apri il reso che mostra il codice QR. ThermalPrint conserva il proprio accesso su questo computer finché non premi Esci e dimentica. Non legge mai la tua password e legge solo la pagina aperta, e solo quando premi Usa questo reso.",
     ),
     (
         "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
@@ -21879,6 +21883,7 @@ const IT: &[(&str, &str)] = &[
         "Scrivi qui sotto ciò che manca, oppure rifai lo screenshot includendolo nell'immagine.",
     ),
     ("Reading the picture…", "Lettura dell'immagine…"),
+    ("Reading the page…", "Lettura della pagina…"),
     ("QR code read", "Codice QR letto"),
     (
         "3. Add the details and choose the label size",
@@ -26011,8 +26016,8 @@ const ID: &[(&str, &str)] = &[
     ("Use this return", "Gunakan pengembalian ini"),
     ("Sign out and forget", "Keluar dan lupakan"),
     (
-        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page you see, and only when you press Use this return.",
-        "Buka pesanan Anda di browser atau di ThermalPrint, masuk ke Amazon di sana, lalu buka pengembalian yang menampilkan kode QR. ThermalPrint menyimpan proses masuknya sendiri di komputer ini sampai Anda menekan Keluar dan lupakan. Aplikasi ini tidak pernah membaca kata sandi Anda, dan hanya membaca halaman yang Anda lihat saat Anda menekan Gunakan pengembalian ini.",
+        "Open your orders in your browser or in ThermalPrint, sign in to Amazon there, and open the return that shows the QR code. ThermalPrint keeps its own sign-in on this computer until you press Sign out and forget. It never reads your password, and reads only the page that is open, and only when you press Use this return.",
+        "Buka pesanan Anda di browser atau di ThermalPrint, masuk ke Amazon di sana, lalu buka pengembalian yang menampilkan kode QR. ThermalPrint menyimpan proses masuknya sendiri di komputer ini sampai Anda menekan Keluar dan lupakan. Aplikasi ini tidak pernah membaca kata sandi Anda, dan hanya membaca halaman yang terbuka saat Anda menekan Gunakan pengembalian ini.",
     ),
     (
         "The Amazon window could not be used. Open your orders in your browser and take a screenshot instead",
@@ -26072,6 +26077,7 @@ const ID: &[(&str, &str)] = &[
         "Ketik yang belum ada di bawah, atau ambil ulang tangkapan layar yang memuatnya.",
     ),
     ("Reading the picture…", "Membaca gambar…"),
+    ("Reading the page…", "Membaca halaman…"),
     ("QR code read", "Kode QR terbaca"),
     (
         "3. Add the details and choose the label size",

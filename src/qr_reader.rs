@@ -24,6 +24,13 @@ const MAX_ENLARGE: f32 = 3.;
 /// scale to, and how much to blur.
 const DOTS: [(u32, f32); 5] = [(600, 5.), (600, 3.), (300, 4.), (300, 2.), (600, 8.)];
 
+const SEVERAL: &str = "The picture has more than one QR code. Select only one return and try again";
+
+/// Whether [`read`] failed because there was more than one code, not none.
+pub fn is_several(error: &anyhow::Error) -> bool {
+    error.to_string() == crate::i18n::tr(SEVERAL)
+}
+
 /// The one QR code in `image`.
 pub fn read(image: &RgbImage) -> Result<QrCopy> {
     read_at(image).map(|(copy, _)| copy)
@@ -73,12 +80,7 @@ pub fn read_at(image: &RgbImage) -> Result<(QrCopy, (f32, f32))> {
             match found.len() {
                 0 => {}
                 1 => return Ok(found.remove(0)),
-                _ => bail!(
-                    "{}",
-                    crate::i18n::tr(
-                        "The picture has more than one QR code. Select only one return and try again"
-                    )
-                ),
+                _ => bail!("{}", crate::i18n::tr(SEVERAL)),
             }
         }
     }

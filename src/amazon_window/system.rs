@@ -174,11 +174,12 @@ functions! {
     cairo_surface_write_to_png_stream: fn(Object, unsafe extern "C" fn(*mut c_void, *const u8, c_uint) -> c_int, *mut c_void) -> c_int;
     cairo_surface_destroy: fn(Object);
 }
-/// Runs a script; WebKitGTK 2.40 and later.
+/// Runs a script that takes a while; WebKitGTK 2.40 and later.
 type Evaluate = unsafe extern "C" fn(
     Object,
     *const c_char,
     isize,
+    Object,
     *const c_char,
     *const c_char,
     Object,
@@ -230,9 +231,10 @@ pub fn run(site: &str) -> Result<()> {
         let new_data: unsafe extern "C" fn(*const c_char, ...) -> Object =
             *library.get(b"webkit_website_data_manager_new")?;
         let evaluate = library
-            .get(b"webkit_web_view_evaluate_javascript")
+            .get(b"webkit_web_view_call_async_javascript_function")
             .and_then(|start| {
-                let finish = library.get(b"webkit_web_view_evaluate_javascript_finish")?;
+                let finish =
+                    library.get(b"webkit_web_view_call_async_javascript_function_finish")?;
                 Ok((*start, *finish))
             })
             .ok();
@@ -455,20 +457,28 @@ unsafe extern "C" fn forgotten(_: Object, _: Object, window: *mut c_void) {
 }
 
 unsafe extern "C" fn on_choose(_: Object, window: *mut Window) {
-    const SCRIPT: &CStr =
-        match CStr::from_bytes_with_nul(concat!(include_str!("page.js"), "\0").as_bytes()) {
-            Ok(script) => script,
-            Err(_) => panic!("the script holds a zero"),
-        };
     unsafe {
         let f = &(*window).functions;
         (f.gtk_widget_set_sensitive)((*window).choose, 0);
+        let reading = CString::new(crate::i18n::tr("Reading the page…")).unwrap_or_default();
+        (f.gtk_label_set_text)((*window).address, reading.as_ptr());
+        read_page(window, &serde_json::Value::Null);
+    }
+}
+
+/// Bring the next picture that can be the code into view and read the page's words.
+unsafe fn read_page(window: *mut Window, before: &serde_json::Value) {
+    // Holds no zeros, as JSON writes them as text.
+    let script = format!("const before = {before};\n{}", include_str!("page.js"));
+    let script = CString::new(script).unwrap_or_default();
+    unsafe {
         match (*window).evaluate {
             // In a world of its own, the page's scripts cannot change what is read.
             Some((evaluate, _)) => evaluate(
                 (*window).view,
-                SCRIPT.as_ptr(),
+                script.as_ptr(),
                 -1,
+                null_mut(),
                 c"ThermalPrint".as_ptr(),
                 null(),
                 null_mut(),
@@ -485,6 +495,7 @@ unsafe extern "C" fn words_ready(view: Object, result: Object, window: *mut c_vo
     let window: *mut Window = window.cast();
     unsafe {
         let f = &(*window).functions;
+        (*window).words.clear();
         if let Some((_, finish)) = (*window).evaluate {
             let value = finish(view, result, null_mut());
             if !value.is_null() {
@@ -518,7 +529,7 @@ unsafe fn take_picture(window: *mut Window) {
     }
 }
 
-/// Keep the picture and close the window.
+/// Keep the picture and close the window, or go on when the code is not in it.
 unsafe extern "C" fn picture_ready(view: Object, result: Object, window: *mut c_void) {
     let window: *mut Window = window.cast();
     unsafe {
@@ -529,9 +540,22 @@ unsafe extern "C" fn picture_ready(view: Object, result: Object, window: *mut c_
         if !surface.is_null() {
             (f.cairo_surface_destroy)(surface);
         }
+        if written && let Some(state) = look_further(&(*window).words, &(*window).picture) {
+            (*window).picture.clear();
+            read_page(window, &state);
+            return;
+        }
         (*window).failed = !written;
         (f.gtk_main_quit)();
     }
+}
+
+/// How to go on when this picture has no code and another part of the page can still have it.
+fn look_further(words: &[u8], picture: &[u8]) -> Option<serde_json::Value> {
+    let page = split(words).0.filter(|page| page.more)?;
+    let picture = crate::document::opaque(image::load_from_memory(picture).ok()?);
+    let error = crate::qr_reader::read(&picture).err()?;
+    (!crate::qr_reader::is_several(&error)).then_some(page.state)
 }
 
 unsafe extern "C" fn add_bytes(window: *mut c_void, bytes: *const u8, count: c_uint) -> c_int {
