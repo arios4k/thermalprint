@@ -9,6 +9,7 @@ summary: Drucken, überwachte Ordner, Hintergrundstart, gespeicherte Designs und
 <h2>Was ohne Setup funktioniert</h2>
 <ul>
   <li>Drucken über die Druckverbindung, die mit der Snap Store-Installation geliefert wird.</li>
+  <li><strong>Amazon in ThermalPrint öffnen</strong> (das Amazon-Fenster) über die Verbindung browser-support, die WebKitGTK aus der GNOME-Plattform nutzt.</li>
   <li>Dateien in Ihrem <strong>Start-Ordner</strong> lesen und speichern (einschließlich Dokumente, Downloads und Desktop).</li>
   <li>Öffnen Sie Dateien, die Sie in der Dateiauswahl auswählen, wo immer sie sich befinden.</li>
   <li>Das Systemdesign, der Dunkelmodus und Ihre Systemsprache.</li>
@@ -44,11 +45,11 @@ summary: Drucken, überwachte Ordner, Hintergrundstart, gespeicherte Designs und
 <p>Ihr Desktop muss einen StatusNotifier/AppIndicator-Tray-Host bereitstellen. Ist dies nicht der Fall, lässt ThermalPrint sein Fenster sichtbar und erklärt, dass die Fachunterstützung fehlt. Der Snap deklariert den standardmäßigen <code>unity7</code>-Fachanschluss; Überprüfen Sie es mit <code>snap connections thermalprint</code>, wenn der Desktop über eine Taskleistenunterstützung verfügt, das Symbol jedoch nicht verfügbar ist. Der Computer muss aktiv und angemeldet sein und der überwachte Ordner muss innerhalb der Sperre zugänglich bleiben.</p>
 <p>Durch das Schließen des Fensters bleibt derselbe Prozess am Laufen; Wenn Sie <strong>Beenden</strong> wählen, wird es beendet. Beim Anmeldestart wird dieselbe App im Hintergrund gestartet, anstatt einen Systemdienst zu installieren. Durch Deaktivieren der Hintergrundoption wird der Starteintrag deaktiviert. Doppelte Datensätze, Aktienprofile und der Verlauf bleiben in den privaten Daten des Snaps und bleiben von nativen Installationen getrennt.</p>
 
-<h2>Öffnen dieses Handbuchs und der Weblinks</h2>
-<p>Die Schaltfläche „Hilfe“ öffnet das Handbuch in Ihrem Standard-Webbrowser. Dabei wird die Netzwerkberechtigung von Snap nur dazu verwendet, den Link an Ihren Browser weiterzuleiten; ThermalPrint lädt selbst nichts herunter.</p>
+<h2>Netzwerkzugriff, dieses Handbuch und das Amazon-Fenster</h2>
+<p>Die Schaltfläche „Hilfe“ öffnet das Handbuch in Ihrem Standard-Webbrowser. Die Netzwerkberechtigung von Snap wird auch für Dienste verwendet, die Sie verbinden, und für das Amazon-Fenster; ThermalPrint lädt selbst nichts herunter. Das Amazon-Fenster verwendet die Verbindung browser-support, die normalerweise automatisch verbunden wird.</p>
 
 <h2>Wo der Snap Ihre Daten speichert</h2>
-<p>Einstellungen, Druckerprofile, Druckverlauf sowie Ihre eigenen Vorlagen, Logos, Schriftarten und Ihr Adressbuch werden im Snap-eigenen Ordner gespeichert, sodass sie nicht mit den Daten einer Nicht-Snap-Installation vermischt werden. Einstellungen, die in einer Nicht-Snap-Installation vorgenommen wurden, werden nicht kopiert. Die Pfade finden Sie unter <a href="settings.html#where-your-data-lives">Einstellungen und Datenschutz</a>.</p>
+<p>Einstellungen, Druckerprofile, Druckverlauf sowie Ihre eigenen Vorlagen, Logos, Schriftarten und Ihr Adressbuch werden im Snap-eigenen Ordner gespeichert, sodass sie nicht mit den Daten einer Nicht-Snap-Installation vermischt werden. Einstellungen, die in einer Nicht-Snap-Installation vorgenommen wurden, werden nicht kopiert. Die Pfade finden Sie unter <a href="settings.html#where-your-data-lives">Einstellungen und Datenschutz</a>. Amazon-Website-Daten aus dem Fenster werden ebenfalls im Snap-Ordner gespeichert, bis Sie auf <strong>Abmelden und vergessen</strong> klicken.</p>
 
 <h2>Snap-Kanäle</h2>
 <p>Die Store-Version verfolgt den <code>stable</code>-Kanal und aktualisiert sich im Hintergrund. Um zu einer früheren Version zurückzukehren, führen Sie <code>sudo snap revert thermalprint</code> aus.</p>

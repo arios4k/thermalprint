@@ -9,6 +9,7 @@ summary: Impression, dossiers surveillés, démarrage en arrière-plan, concepti
 <h2>Ce qui fonctionne sans configuration</h2>
 <ul>
   <li>Impression, via la connexion d'impression fournie avec l'installation de Snap Store.</li>
+  <li><strong>Ouvrir Amazon dans ThermalPrint</strong> (la fenêtre Amazon), via la connexion browser-support, qui utilise WebKitGTK de la plateforme GNOME.</li>
   <li>Lecture et enregistrement de fichiers dans votre <strong>dossier personnel</strong> (y compris Documents, Téléchargements et Bureau).</li>
   <li>Ouvrir les fichiers que vous choisissez dans le sélecteur de fichiers, où qu'ils se trouvent.</li>
   <li>Le thème du système, le mode sombre et la langue de votre système.</li>
@@ -44,11 +45,11 @@ summary: Impression, dossiers surveillés, démarrage en arrière-plan, concepti
 <p>Votre ordinateur de bureau doit fournir un hôte de barre d'état StatusNotifier/AppIndicator. Si ce n'est pas le cas, ThermalPrint garde sa fenêtre visible et explique que le support du bac est manquant. Le Snap déclare la connexion standard du plateau <code>unity7</code> ; vérifiez-le avec <code>snap connections thermalprint</code> si le bureau prend en charge la barre d'état système mais que l'icône n'est pas disponible. L'ordinateur doit être éveillé et connecté, et le dossier surveillé doit rester accessible en confinement.</p>
 <p>La fermeture de la fenêtre maintient le même processus en cours ; choisir <strong>Quitter</strong> l'arrête. Le démarrage de la connexion démarre cette même application en arrière-plan, plutôt que d'installer un service système. La désactivation de l'option d'arrière-plan désactive son entrée de démarrage. Les enregistrements en double, les profils de stock et l'historique restent dans les données privées du Snap et restent séparés des installations natives.</p>
 
-<h2>Ouverture de ce manuel et des liens Web</h2>
-<p>Le bouton Aide ouvre le manuel dans votre navigateur Web par défaut. Cela utilise l'autorisation réseau de Snap uniquement pour transmettre le lien à votre navigateur ; ThermalPrint ne télécharge rien lui-même.</p>
+<h2>Accès réseau, ce manuel et la fenêtre Amazon</h2>
+<p>Le bouton Aide ouvre le manuel dans votre navigateur Web par défaut. L'autorisation réseau de Snap sert aussi aux services que vous connectez et à la fenêtre Amazon ; ThermalPrint ne télécharge rien lui-même. La fenêtre Amazon utilise la connexion browser-support, qui est normalement connectée automatiquement.</p>
 
 <h2>Où le Snap conserve vos données</h2>
-<p>Les préférences, les profils d'imprimante, l'historique d'impression ainsi que vos propres modèles, logos, polices et carnet d'adresses sont stockés dans le dossier propre de Snap, afin qu'ils ne se mélangent pas avec les données d'une installation autre que Snap. Les paramètres définis dans une installation autre que Snap ne sont pas copiés. Voir <a href="settings.html#where-your-data-lives">Paramètres et confidentialité</a> pour les chemins.</p>
+<p>Les préférences, les profils d'imprimante, l'historique d'impression ainsi que vos propres modèles, logos, polices et carnet d'adresses sont stockés dans le dossier propre de Snap, afin qu'ils ne se mélangent pas avec les données d'une installation autre que Snap. Les paramètres définis dans une installation autre que Snap ne sont pas copiés. Voir <a href="settings.html#where-your-data-lives">Paramètres et confidentialité</a> pour les chemins. Les données du site Amazon issues de la fenêtre sont aussi stockées dans le dossier de Snap jusqu'à ce que vous cliquiez sur <strong>Se déconnecter et oublier</strong>.</p>
 
 <h2>Canaux Snap</h2>
 <p>La version Store suit la chaîne <code>stable</code> et se met à jour en arrière-plan. Pour revenir à une version précédente, exécutez <code>sudo snap revert thermalprint</code>.</p>
