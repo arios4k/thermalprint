@@ -9,6 +9,7 @@ summary: Printing, watched folders, background startup, saved designs, and the S
 <h2>What works with no setup</h2>
 <ul>
   <li>Printing, through the printing connection that comes with the Snap Store install.</li>
+  <li><strong>Open Amazon in ThermalPrint</strong> (the Amazon window), through the browser-support connection, which uses WebKitGTK from the GNOME platform.</li>
   <li>Reading and saving files in your <strong>home folder</strong> (including Documents, Downloads, and Desktop).</li>
   <li>Opening files you choose in the file chooser, wherever they are.</li>
   <li>The system theme, dark mode, and your system language.</li>
@@ -44,11 +45,11 @@ summary: Printing, watched folders, background startup, saved designs, and the S
 <p>Your desktop must provide a StatusNotifier/AppIndicator tray host. If it does not, ThermalPrint keeps its window visible and explains that tray support is missing. The Snap declares the standard <code>unity7</code> tray connection; check it with <code>snap connections thermalprint</code> if the desktop has tray support but the icon is unavailable. The computer must be awake and signed in, and the watched folder must remain accessible inside confinement.</p>
 <p>Closing the window keeps the same process running; choosing <strong>Quit</strong> stops it. Login startup starts that same app in the background, rather than installing a system service. Turning the background option off disables its startup entry. Duplicate records, stock profiles, and history stay in the Snap's private data and remain separate from native installations.</p>
 
-<h2>Opening this manual and web links</h2>
-<p>The Help button opens the manual in your default web browser. This uses the Snap's network permission only to hand the link to your browser; ThermalPrint does not download anything itself.</p>
+<h2>Network access, this manual, and the Amazon window</h2>
+<p>The Help button opens the manual in your default web browser. The Snap's network permission is also used for services you connect and for the Amazon window; ThermalPrint does not download anything on its own. The Amazon window uses the browser-support connection, which is normally connected automatically.</p>
 
 <h2>Where the Snap keeps your data</h2>
-<p>Preferences, printer profiles, print history, and your own templates, logos, fonts, and address book are stored in the Snap's own folder, so they do not mix with the data of a non-Snap installation. Settings made in a non-Snap installation are not copied. See <a href="settings.html#where-your-data-lives">Settings and privacy</a> for the paths.</p>
+<p>Preferences, printer profiles, print history, and your own templates, logos, fonts, and address book are stored in the Snap's own folder, so they do not mix with the data of a non-Snap installation. Settings made in a non-Snap installation are not copied. See <a href="settings.html#where-your-data-lives">Settings and privacy</a> for the paths. Amazon website data from the window is also stored in the Snap's folder until you click <strong>Sign out and forget</strong>.</p>
 
 <h2>Snap channels</h2>
 <p>The Store version tracks the <code>stable</code> channel and updates itself in the background. To go back to a previous version, run <code>sudo snap revert thermalprint</code>.</p>

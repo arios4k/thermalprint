@@ -9,6 +9,7 @@ summary: Pencetakan, folder pantauan, startup latar belakang, desain tersimpan, 
 <h2>Yang berfungsi tanpa pengaturan</h2>
 <ul>
   <li>Pencetakan, melalui koneksi pencetakan yang disertakan dengan instalasi Snap Store.</li>
+  <li><strong>Buka Amazon di ThermalPrint</strong> (jendela Amazon), melalui koneksi browser-support, yang memakai WebKitGTK dari platform GNOME.</li>
   <li>Membaca dan menyimpan file di <strong>folder home</strong> Anda (termasuk Dokumen, Unduhan, dan Desktop).</li>
   <li>Membuka file yang Anda pilih di pemilih file, di mana pun lokasinya.</li>
   <li>Tema sistem, mode gelap, dan bahasa sistem Anda.</li>
@@ -44,11 +45,11 @@ summary: Pencetakan, folder pantauan, startup latar belakang, desain tersimpan, 
 <p>Desktop Anda harus menyediakan host baki StatusNotifier/AppIndicator. Jika tidak, ThermalPrint tetap menampilkan jendelanya dan menjelaskan bahwa dukungan baki tidak ada. Snap mendeklarasikan koneksi baki standar <code>unity7</code>; periksa dengan <code>snap connections thermalprint</code> jika desktop memiliki dukungan baki tetapi ikonnya tidak tersedia. Komputer harus menyala dan masuk ke akun, dan folder pantauan harus tetap dapat diakses di dalam kurungan.</p>
 <p>Menutup jendela membuat proses yang sama tetap berjalan; memilih <strong>Keluar</strong> menghentikannya. Startup saat login memulai aplikasi yang sama di latar belakang, bukan menginstal layanan sistem. Menonaktifkan opsi latar belakang menonaktifkan entri startup-nya. Catatan duplikat, profil stok, dan riwayat tetap berada di data pribadi Snap dan terpisah dari instalasi native.</p>
 
-<h2>Membuka manual ini dan tautan web</h2>
-<p>Tombol Bantuan membuka manual di browser web bawaan Anda. Ini menggunakan izin jaringan Snap hanya untuk menyerahkan tautan ke browser Anda; ThermalPrint tidak mengunduh apa pun sendiri.</p>
+<h2>Akses jaringan, manual ini, dan jendela Amazon</h2>
+<p>Tombol Bantuan membuka manual di browser web bawaan Anda. Izin jaringan Snap juga dipakai untuk layanan yang Anda hubungkan dan untuk jendela Amazon; ThermalPrint tidak mengunduh apa pun sendiri. Jendela Amazon memakai koneksi browser-support, yang biasanya terhubung otomatis.</p>
 
 <h2>Tempat Snap menyimpan data Anda</h2>
-<p>Preferensi, profil printer, riwayat cetak, serta templat, logo, font, dan buku alamat Anda sendiri disimpan di folder Snap sendiri, sehingga tidak tercampur dengan data instalasi non-Snap. Pengaturan yang dibuat di instalasi non-Snap tidak disalin. Lihat <a href="settings.html#where-your-data-lives">Pengaturan dan privasi</a> untuk jalurnya.</p>
+<p>Preferensi, profil printer, riwayat cetak, serta templat, logo, font, dan buku alamat Anda sendiri disimpan di folder Snap sendiri, sehingga tidak tercampur dengan data instalasi non-Snap. Pengaturan yang dibuat di instalasi non-Snap tidak disalin. Lihat <a href="settings.html#where-your-data-lives">Pengaturan dan privasi</a> untuk jalurnya. Data situs Amazon dari jendela itu juga disimpan di folder Snap sampai Anda mengklik <strong>Keluar dan lupakan</strong>.</p>
 
 <h2>Kanal Snap</h2>
 <p>Versi Store mengikuti kanal <code>stable</code> dan memperbarui dirinya di latar belakang. Untuk kembali ke versi sebelumnya, jalankan <code>sudo snap revert thermalprint</code>.</p>
