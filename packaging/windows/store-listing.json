@@ -20,9 +20,12 @@
       "releaseNotes": "Version 1.6.1\n• Return an item to Amazon: click Open Amazon in ThermalPrint, sign in, open your return and click Use this return. Its QR code is put on a label of any size, such as 2 × 1 in, with the RMA number and product name, so you don't need your phone. The code is copied exactly. If Amazon gives you a PDF label, choose it and print it unchanged.\n\nVersion 1.5.7\n• Fixes closing the window on Linux. Nothing changes on Windows.\n\nVersion 1.5.6\n• Paste pictures, copied files (PDF, spreadsheets, CSV, ZPL) or long text into the AI assistant's message box. Each one shows as a preview card you can remove before sending, and it stays visible in the chat.\n• Ctrl+C and Ctrl+V copy and paste objects in the Label Designer again.\n\nVersion 1.5.5\n• A label printed sideways on a full page, such as a USPS Click-N-Ship page with instructions and a receipt, is cropped to just the label and turned upright for 4 × 6 paper by itself.",
       "descriptionIntro": "New: make labels with AI. Connect ThermalPrint to Claude or another AI app on your PC, then describe the label you want in your own words, such as “40 shelf labels for aisles A to D with a barcode on each”. The AI designs the label, shows you a preview in the chat, and prints it on your printer when you say so. ThermalPrint’s built-in MCP server runs only on your computer and opens no network connection, and nothing prints until you allow it. Works with Claude Desktop and Claude Code; other AI apps that run local MCP servers should work too. Setup takes two minutes: see “Make labels with AI” in the manual.",
       "leadFeature": "Make labels with AI: ask Claude or another AI app on your PC, in your own words, to design, preview, and print any label. The built-in MCP server runs only on your computer.",
-      "releaseScreenshots": [
-        "docs/store/screenshots/en-us/assist-crop.png",
-        "docs/store/screenshots/en-us/label-check.png"
+      "screenshots": [
+        "docs/store/screenshots/en-us/home.png",
+        "docs/store/screenshots/en-us/designer.png",
+        "docs/store/screenshots/en-us/import.png",
+        "docs/store/screenshots/en-us/print-center.png",
+        "docs/store/screenshots/en-us/ai-assistant.png"
       ]
     },
     "es": {
@@ -39,9 +42,12 @@
       "releaseNotes": "Versión 1.6.1\n• Devolver un artículo a Amazon: haz clic en Abrir Amazon en ThermalPrint, inicia sesión, abre tu devolución y haz clic en Usar esta devolución. Su código QR se pone en una etiqueta de cualquier tamaño, como 2 × 1 in, con el número de RMA y el nombre del producto, así que no necesitas el teléfono. El código se copia exactamente. Si Amazon te da una etiqueta en PDF, elígela e imprímela sin cambios.\n\nVersión 1.5.7\n• Corrige el cierre de la ventana en Linux. Nada cambia en Windows.\n\nVersión 1.5.6\n• Pega imágenes, archivos copiados (PDF, hojas de cálculo, CSV, ZPL) o textos largos en el cuadro de mensaje del asistente de IA. Cada uno aparece como una tarjeta con vista previa que puedes quitar antes de enviar, y sigue visible en el chat.\n• Ctrl+C y Ctrl+V vuelven a copiar y pegar objetos en el Diseñador de etiquetas.\n\nVersión 1.5.5\n• Una etiqueta impresa de lado en una página completa, como una de USPS Click-N-Ship con instrucciones y recibo, se recorta solo a la etiqueta y se endereza sola para papel de 4 × 6.",
       "descriptionIntro": "Novedad: crea etiquetas con IA. Conecta ThermalPrint a Claude o a otra app de IA de tu PC y describe con tus palabras la etiqueta que quieres, por ejemplo «40 etiquetas de estante para los pasillos A a D con un código de barras en cada una». La IA diseña la etiqueta, te muestra una vista previa en el chat y la imprime en tu impresora cuando se lo pides. El servidor MCP integrado de ThermalPrint se ejecuta solo en tu equipo, no abre ninguna conexión de red y no imprime nada sin tu permiso. Funciona con Claude Desktop y Claude Code; otras apps de IA que ejecutan servidores MCP locales también deberían funcionar. Se configura en dos minutos: consulta «Crear etiquetas con IA» en el manual.",
       "leadFeature": "Crea etiquetas con IA: pide con tus palabras a Claude o a otra app de IA de tu PC que diseñe, previsualice e imprima cualquier etiqueta. El servidor MCP integrado solo se ejecuta en tu equipo.",
-      "releaseScreenshots": [
-        "docs/store/screenshots/es/assist-crop.png",
-        "docs/store/screenshots/es/label-check.png"
+      "screenshots": [
+        "docs/store/screenshots/es/home.png",
+        "docs/store/screenshots/es/designer.png",
+        "docs/store/screenshots/es/import.png",
+        "docs/store/screenshots/es/print-center.png",
+        "docs/store/screenshots/es/ai-assistant.png"
       ]
     },
     "de": {
@@ -58,9 +64,12 @@
       "releaseNotes": "Version 1.6.1\n• Artikel an Amazon zurücksenden: Klicke auf „Amazon in ThermalPrint öffnen“, melde dich an, öffne deine Rücksendung und klicke auf „Diese Rücksendung verwenden“. Der QR-Code kommt auf ein Etikett beliebiger Größe, etwa 2 × 1 in, mit RMA-Nummer und Produktname, ganz ohne Telefon. Der Code wird exakt kopiert. Gibt Amazon ein PDF-Etikett aus, wähle es aus und drucke es unverändert.\n\nVersion 1.5.7\n• Behebt das Schließen des Fensters unter Linux. Unter Windows ändert sich nichts.\n\nVersion 1.5.6\n• Füge Bilder, kopierte Dateien (PDF, Tabellen, CSV, ZPL) oder langen Text in das Nachrichtenfeld des KI-Assistenten ein. Jedes erscheint als Vorschaukarte, die sich vor dem Senden entfernen lässt, und bleibt im Chat sichtbar.\n• Strg+C und Strg+V kopieren und fügen Objekte im Etikettendesigner wieder ein.\n\nVersion 1.5.5\n• Ein seitlich auf eine ganze Seite gedrucktes Etikett, etwa eine USPS-Click-N-Ship-Seite mit Anleitung und Beleg, wird von selbst auf das Etikett zugeschnitten und für 4 × 6-Papier aufgerichtet.",
       "descriptionIntro": "Neu: Etiketten mit KI erstellen. Verbinden Sie ThermalPrint mit Claude oder einer anderen KI-App auf Ihrem PC und beschreiben Sie das gewünschte Etikett in eigenen Worten, etwa „40 Regaletiketten für die Gänge A bis D mit je einem Barcode“. Die KI gestaltet das Etikett, zeigt Ihnen im Chat eine Vorschau und druckt es auf Ihrem Drucker, sobald Sie es sagen. Der integrierte MCP-Server von ThermalPrint läuft nur auf Ihrem Computer, öffnet keine Netzwerkverbindung und druckt nichts ohne Ihre Erlaubnis. Funktioniert mit Claude Desktop und Claude Code; andere KI-Apps, die lokale MCP-Server ausführen, sollten ebenfalls funktionieren. Die Einrichtung dauert zwei Minuten: siehe „Etiketten mit KI erstellen“ im Handbuch.",
       "leadFeature": "Etiketten mit KI erstellen: Bitten Sie Claude oder eine andere KI-App auf Ihrem PC in eigenen Worten, beliebige Etiketten zu gestalten, anzuzeigen und zu drucken. Der MCP-Server läuft nur lokal.",
-      "releaseScreenshots": [
-        "docs/store/screenshots/de/assist-crop.png",
-        "docs/store/screenshots/de/label-check.png"
+      "screenshots": [
+        "docs/store/screenshots/de/home.png",
+        "docs/store/screenshots/de/designer.png",
+        "docs/store/screenshots/de/import.png",
+        "docs/store/screenshots/de/print-center.png",
+        "docs/store/screenshots/de/ai-assistant.png"
       ]
     },
     "fr": {
@@ -77,9 +86,12 @@
       "releaseNotes": "Version 1.6.1\n• Retourner un article à Amazon : cliquez sur Ouvrir Amazon dans ThermalPrint, connectez-vous, ouvrez votre retour et cliquez sur Utiliser ce retour. Son QR code est placé sur une étiquette de n’importe quelle taille, comme 2 × 1 in, avec le numéro RMA et le nom du produit : plus besoin du téléphone. Le code est copié à l’identique. Si Amazon donne une étiquette PDF, choisissez-la et imprimez-la sans modification.\n\nVersion 1.5.7\n• Corrige la fermeture de la fenêtre sous Linux. Rien ne change sous Windows.\n\nVersion 1.5.6\n• Collez des images, des fichiers copiés (PDF, tableurs, CSV, ZPL) ou de longs textes dans le champ de message de l’assistant IA. Chacun s’affiche sous forme de carte d’aperçu, que vous pouvez retirer avant l’envoi, et reste visible dans la conversation.\n• Ctrl+C et Ctrl+V copient et collent de nouveau les objets dans le concepteur d’étiquettes.\n\nVersion 1.5.5\n• Une étiquette imprimée de côté sur une page entière, comme une page USPS Click-N-Ship avec instructions et reçu, est recadrée sur la seule étiquette et redressée d’elle-même pour du papier 4 × 6.",
       "descriptionIntro": "Nouveau : créez des étiquettes avec l’IA. Connectez ThermalPrint à Claude ou à une autre app d’IA de votre PC, puis décrivez l’étiquette voulue avec vos propres mots, par exemple « 40 étiquettes d’étagère pour les allées A à D avec un code-barres sur chacune ». L’IA crée l’étiquette, vous en montre un aperçu dans la conversation et l’imprime sur votre imprimante quand vous le demandez. Le serveur MCP intégré de ThermalPrint ne s’exécute que sur votre ordinateur, n’ouvre aucune connexion réseau et n’imprime rien sans votre accord. Fonctionne avec Claude Desktop et Claude Code ; les autres apps d’IA qui exécutent des serveurs MCP locaux devraient aussi fonctionner. La configuration prend deux minutes : voir « Créer des étiquettes avec l’IA » dans le manuel.",
       "leadFeature": "Créez des étiquettes avec l’IA : demandez avec vos mots à Claude ou à une autre app d’IA de votre PC de créer, prévisualiser et imprimer n’importe quelle étiquette. Le serveur MCP reste local.",
-      "releaseScreenshots": [
-        "docs/store/screenshots/fr/assist-crop.png",
-        "docs/store/screenshots/fr/label-check.png"
+      "screenshots": [
+        "docs/store/screenshots/fr/home.png",
+        "docs/store/screenshots/fr/designer.png",
+        "docs/store/screenshots/fr/import.png",
+        "docs/store/screenshots/fr/print-center.png",
+        "docs/store/screenshots/fr/ai-assistant.png"
       ]
     },
     "pt-br": {
@@ -98,16 +110,14 @@
       "leadFeature": "Crie etiquetas com IA: peça com suas palavras ao Claude ou a outro app de IA do seu PC para criar, pré-visualizar e imprimir qualquer etiqueta. O servidor MCP integrado roda só no seu computador.",
       "newListing": {
         "title": "ThermalPrint",
-        "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia.",
-        "screenshots": [
-          "docs/store/screenshots/pt-br/home.png",
-          "docs/store/screenshots/pt-br/designer.png",
-          "docs/store/screenshots/pt-br/import.png"
-        ]
+        "description": "ThermalPrint cria, prepara e imprime etiquetas em impressoras térmicas de etiquetas e também em impressoras a laser e jato de tinta.\n\n• Crie etiquetas com texto, endereços, logotipos, formas, códigos de barras (incluindo GS1) e códigos QR.\n• Importe etiquetas em PDF ou imagem, recorte as instruções e imprima em ordem.\n• Imprima sequências numeradas, uma etiqueta por linha de planilha ou várias etiquetas em uma folha.\n• Monitore uma pasta e, se quiser, imprima as novas etiquetas automaticamente.\n• Exporte em PDF, PNG, SVG, ZPL ou TSPL.\n\nOs documentos são processados no seu computador. Sem conta, anúncios ou rastreamento. O ThermalPrint não vende postagem nem gera códigos de rastreio. Imprima uma etiqueta de teste e leia o código antes de usar no dia a dia."
       },
-      "releaseScreenshots": [
-        "docs/store/screenshots/pt-br/assist-crop.png",
-        "docs/store/screenshots/pt-br/label-check.png"
+      "screenshots": [
+        "docs/store/screenshots/pt-br/home.png",
+        "docs/store/screenshots/pt-br/designer.png",
+        "docs/store/screenshots/pt-br/import.png",
+        "docs/store/screenshots/pt-br/print-center.png",
+        "docs/store/screenshots/pt-br/ai-assistant.png"
       ]
     },
     "it": {
@@ -126,16 +136,14 @@
       "leadFeature": "Crea etichette con l’IA: chiedi con parole tue a Claude o a un’altra app di IA del tuo PC di creare, mostrare in anteprima e stampare qualsiasi etichetta. Il server MCP resta sul tuo PC.",
       "newListing": {
         "title": "ThermalPrint",
-        "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano.",
-        "screenshots": [
-          "docs/store/screenshots/it/home.png",
-          "docs/store/screenshots/it/designer.png",
-          "docs/store/screenshots/it/import.png"
-        ]
+        "description": "ThermalPrint crea, prepara e stampa etichette con stampanti termiche per etichette e anche con stampanti laser e a getto d’inchiostro.\n\n• Disegna etichette con testo, indirizzi, loghi, forme, codici a barre (anche GS1) e codici QR.\n• Importa etichette PDF o immagine, ritaglia le istruzioni e stampale in ordine.\n• Stampa serie numerate, un’etichetta per riga di un foglio di calcolo o più etichette su un foglio.\n• Monitora una cartella e, se vuoi, stampa automaticamente le nuove etichette.\n• Esporta in PDF, PNG, SVG, ZPL o TSPL.\n\nI documenti vengono elaborati sul tuo computer. Nessun account, pubblicità o tracciamento. ThermalPrint non vende affrancature e non genera numeri di tracciamento. Stampa un’etichetta di prova e scansiona il codice prima dell’uso quotidiano."
       },
-      "releaseScreenshots": [
-        "docs/store/screenshots/it/assist-crop.png",
-        "docs/store/screenshots/it/label-check.png"
+      "screenshots": [
+        "docs/store/screenshots/it/home.png",
+        "docs/store/screenshots/it/designer.png",
+        "docs/store/screenshots/it/import.png",
+        "docs/store/screenshots/it/print-center.png",
+        "docs/store/screenshots/it/ai-assistant.png"
       ]
     },
     "id": {
@@ -154,16 +162,14 @@
       "leadFeature": "Buat label dengan AI: minta Claude atau aplikasi AI lain di PC Anda, dengan kata-kata Anda sendiri, untuk mendesain, menampilkan pratinjau, dan mencetak label apa pun. Server MCP tetap di PC Anda.",
       "newListing": {
         "title": "ThermalPrint",
-        "description": "ThermalPrint mendesain, menyiapkan, dan mencetak label dengan printer label termal, serta dengan printer laser dan inkjet.\n\n• Desain label dengan teks, alamat, logo, bentuk, barcode (termasuk GS1), dan kode QR.\n• Impor label PDF atau gambar, potong instruksinya, dan cetak secara berurutan.\n• Cetak rangkaian bernomor, satu label per baris spreadsheet, atau beberapa label pada satu lembar.\n• Pantau folder dan, jika Anda mau, cetak label baru secara otomatis.\n• Ekspor ke PDF, PNG, SVG, ZPL, atau TSPL.\n\nDokumen diproses di komputer Anda. Tanpa akun, iklan, atau pelacakan. ThermalPrint tidak menjual prangko dan tidak membuat nomor pelacakan. Cetak label uji dan pindai kodenya sebelum penggunaan sehari-hari.",
-        "screenshots": [
-          "docs/store/screenshots/id/home.png",
-          "docs/store/screenshots/id/designer.png",
-          "docs/store/screenshots/id/import.png"
-        ]
+        "description": "ThermalPrint mendesain, menyiapkan, dan mencetak label dengan printer label termal, serta dengan printer laser dan inkjet.\n\n• Desain label dengan teks, alamat, logo, bentuk, barcode (termasuk GS1), dan kode QR.\n• Impor label PDF atau gambar, potong instruksinya, dan cetak secara berurutan.\n• Cetak rangkaian bernomor, satu label per baris spreadsheet, atau beberapa label pada satu lembar.\n• Pantau folder dan, jika Anda mau, cetak label baru secara otomatis.\n• Ekspor ke PDF, PNG, SVG, ZPL, atau TSPL.\n\nDokumen diproses di komputer Anda. Tanpa akun, iklan, atau pelacakan. ThermalPrint tidak menjual prangko dan tidak membuat nomor pelacakan. Cetak label uji dan pindai kodenya sebelum penggunaan sehari-hari."
       },
-      "releaseScreenshots": [
-        "docs/store/screenshots/id/assist-crop.png",
-        "docs/store/screenshots/id/label-check.png"
+      "screenshots": [
+        "docs/store/screenshots/id/home.png",
+        "docs/store/screenshots/id/designer.png",
+        "docs/store/screenshots/id/import.png",
+        "docs/store/screenshots/id/print-center.png",
+        "docs/store/screenshots/id/ai-assistant.png"
       ]
     }
   }

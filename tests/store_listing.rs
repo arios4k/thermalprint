@@ -62,7 +62,7 @@ fn the_package_declares_exactly_the_listed_languages() {
 
 /// Languages added after the first submission carry what the Store needs to create them.
 #[test]
-fn new_listings_have_a_title_description_and_store_sized_screenshots() {
+fn new_listings_have_a_title_and_description() {
     let listing = listing();
     for language in ["pt-br", "it", "id"] {
         let new = &listing["listings"][language]["newListing"];
@@ -71,34 +71,23 @@ fn new_listings_have_a_title_description_and_store_sized_screenshots() {
             .as_str()
             .unwrap_or_else(|| panic!("{language} needs a description"));
         assert!(!description.is_empty() && description.chars().count() <= 10_000);
-        let screenshots = new["screenshots"]
-            .as_array()
-            .unwrap_or_else(|| panic!("{language} needs screenshots"));
-        assert!((1..=10).contains(&screenshots.len()), "{language}");
-        for path in screenshots {
-            let path = path.as_str().expect("screenshot paths are strings");
-            let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path);
-            let (width, height) =
-                image::image_dimensions(&file).unwrap_or_else(|error| panic!("{path}: {error}"));
-            assert!(width >= 1366 && height >= 768, "{path} is too small");
-        }
     }
 }
 
+/// The submission replaces every live screenshot with these, in this order.
 #[test]
-fn release_screenshots_cover_both_features_in_every_language() {
+fn every_listing_shows_the_same_screens_in_its_own_language() {
     let listing = listing();
     for language in LANGUAGES {
-        let screenshots = listing["listings"][language]["releaseScreenshots"]
+        let screenshots = listing["listings"][language]["screenshots"]
             .as_array()
-            .unwrap_or_else(|| panic!("{language} needs release screenshots"));
-        assert_eq!(screenshots.len(), 2);
-        for (path, feature) in screenshots.iter().zip(["assist-crop", "label-check"]) {
-            let path = path.as_str().expect("screenshot paths are strings");
-            assert_eq!(
-                path,
-                format!("docs/store/screenshots/{language}/{feature}.png")
-            );
+            .unwrap_or_else(|| panic!("{language} needs screenshots"));
+        let expected: Vec<String> = ["home", "designer", "import", "print-center", "ai-assistant"]
+            .iter()
+            .map(|screen| format!("docs/store/screenshots/{language}/{screen}.png"))
+            .collect();
+        assert_eq!(screenshots, &expected, "{language}");
+        for path in &expected {
             let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(path);
             let (width, height) =
                 image::image_dimensions(&file).unwrap_or_else(|error| panic!("{path}: {error}"));

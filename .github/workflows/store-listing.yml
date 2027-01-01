@@ -1,0 +1,33 @@
+name: Microsoft Store listing
+# Updates the Store listing (screenshots and text) from packaging/windows/store-listing.json and
+# submits it for certification. The published package stays, so nobody gets an app update.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  listing:
+    runs-on: windows-latest
+    environment: microsoft-store
+    concurrency:
+      group: microsoft-store
+      cancel-in-progress: false
+    env:
+      MSSTORE_TENANT_ID: ${{ secrets.MSSTORE_TENANT_ID }}
+      MSSTORE_SELLER_ID: ${{ secrets.MSSTORE_SELLER_ID }}
+      MSSTORE_CLIENT_ID: ${{ secrets.MSSTORE_CLIENT_ID }}
+      MSSTORE_CLIENT_SECRET: ${{ secrets.MSSTORE_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/microsoft-store-apppublisher@v1.1
+      - name: Sign in to Partner Center
+        shell: pwsh
+        run: msstore reconfigure --tenantId $env:MSSTORE_TENANT_ID --sellerId $env:MSSTORE_SELLER_ID --clientId $env:MSSTORE_CLIENT_ID --clientSecret $env:MSSTORE_CLIENT_SECRET
+      - name: Update the listing and submit
+        shell: pwsh
+        run: |
+          $options = @{}
+          if ('${{ vars.THERMALPRINT_STORE_SUBMIT }}' -eq 'draft') { $options.NoSubmit = $true }
+          ./packaging/windows/submit-store.ps1 -ListingOnly @options
